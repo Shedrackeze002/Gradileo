@@ -162,15 +162,16 @@ function PartInput({
       );
       break;
     case 'manual':
-      input = locked && canvas ? (
+      // Once locked (a submitted attempt, or the teacher's grading view) the answer is shown as it
+      // was given, read-only: the typed text, the canvas pages, or a note that nothing was given.
+      input = locked ? (
         <CanvasAnswerView text={value} canvas={canvas} />
-      ) : onCanvas && !locked ? (
+      ) : onCanvas ? (
         <CanvasAnswer text={value} onText={onChange} canvas={canvas} onCanvas={onCanvas} placeholder="Write your answer. Explain your reasoning in full sentences." />
       ) : (
         <textarea
           className="input min-h-[140px] leading-relaxed"
           value={value}
-          disabled={locked}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Write your answer. Explain your reasoning in full sentences."
         />
