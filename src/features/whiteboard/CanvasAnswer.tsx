@@ -188,7 +188,7 @@ export function CanvasAnswerView({ text, canvas }: { text: string; canvas?: stri
         </figure>
       ))}
       {text.trim() && <div className="whitespace-pre-wrap rounded-xl border border-line bg-surface-2 px-3.5 py-3 text-[15.5px] leading-relaxed">{text}</div>}
-      {last < 0 && !text.trim() && <p className="text-sm text-ink-3">No answer.</p>}
+      {last < 0 && !text.trim() && <p className="rounded-xl border border-dashed border-line-strong px-3.5 py-3 text-sm text-ink-3">No answer was given. Nothing was typed or drawn for this question.</p>}
     </div>
   );
 }

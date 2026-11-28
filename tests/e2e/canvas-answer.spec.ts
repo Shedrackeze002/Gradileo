@@ -72,3 +72,56 @@ test('a student solves a written question on the canvas, and the teacher sees th
   await expect(page.getByText('Grade saved')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('the grading view shows a written answer read-only, and says when nothing was given', async ({ page }) => {
+  const errors = trackErrors(page);
+  const title = `Read-only answers ${Date.now() % 100000}`;
+
+  // The teacher sets homework with one written question.
+  await signInDemo(page, 'Teacher');
+  await page.goto('/t/c/c_math10a/assignments/new?type=homework');
+  await page.getByLabel('Title').fill(title);
+  await page.getByRole('button', { name: 'Written', exact: true }).click();
+  await page.getByPlaceholder(/Explain why/).fill('Find the $x$- and $y$-intercepts of $y=-3x+9$. Show the substitution used for each intercept.');
+  await page.getByRole('button', { name: 'Publish & notify students' }).click();
+  await page.waitForURL(/\/assignments\/a_/);
+  const assignmentId = page.url().split('/assignments/')[1];
+  await signOut(page);
+
+  // The student opens the canvas but submits without typing or drawing anything.
+  await signInDemo(page, 'Student');
+  await page.goto(`/s/work/${assignmentId}`);
+  await page.getByRole('button', { name: /^Start/ }).click();
+  await page.waitForURL(/\/take$/);
+  await page.getByRole('radio', { name: 'Lined paper' }).click();
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await expect(page.getByText(/unanswered question/)).toBeVisible();
+  await page.getByRole('dialog').getByRole('button', { name: 'Submit' }).click();
+  await page.waitForURL(/\/s\/work\/a_[^/]+$/);
+  const sub = (await storedSubmission(page, assignmentId))!;
+  await signOut(page);
+
+  // The teacher sees a clear note, never an empty box that looks like it can be typed in.
+  await signInDemo(page, 'Teacher');
+  await page.goto(`/t/c/c_math10a/submissions/${sub.id}`);
+  await expect(page.getByText('No answer was given. Nothing was typed or drawn for this question.')).toBeVisible();
+  await expect(page.getByPlaceholder('Write your answer. Explain your reasoning in full sentences.')).toHaveCount(0);
+  await signOut(page);
+
+  // A typed answer on its own is shown as text, read-only.
+  await page.evaluate(
+    ({ id }) => {
+      const db = JSON.parse(localStorage.getItem('educore-demo-db-v1')!);
+      const s = db.submissions.find((x: { id: string }) => x.id === id);
+      s.responses[0] = { ...(s.responses[0] ?? { hintsUsed: 0 }), answers: ['Set y = 0, so x = 3. Set x = 0, so y = 9.'] };
+      localStorage.setItem('educore-demo-db-v1', JSON.stringify(db));
+    },
+    { id: sub.id },
+  );
+  await signInDemo(page, 'Teacher');
+  await page.goto(`/t/c/c_math10a/submissions/${sub.id}`);
+  await expect(page.getByText('Set y = 0, so x = 3. Set x = 0, so y = 9.')).toBeVisible();
+  await expect(page.getByRole('textbox', { name: /answer/i })).toHaveCount(0);
+  await expect(page.getByPlaceholder('Write your answer. Explain your reasoning in full sentences.')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
