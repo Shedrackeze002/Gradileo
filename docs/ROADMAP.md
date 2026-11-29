@@ -137,6 +137,11 @@ items ship or decisions change.
   wide monitor the text, answer boxes, buttons, figures and the column itself scale up to one and
   a half times, the question numbers wrap so all of them show, and phones, tablets and laptops
   keep their usual size.
+- Adding questions to an assignment with Draft with AI (owner, 29 Nov 2026): when the work
+  already has questions, "Add to them" is now the choice it starts on, the AI is shown the
+  questions already there and told not to repeat them, and any question it writes that copies
+  one of them (or another in the same draft) is left out and the teacher is told how many.
+  Generated questions are topped up so the number added is still the number asked for.
 
 ## Next, in order
 

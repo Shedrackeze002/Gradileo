@@ -62,11 +62,62 @@ test('without the AI, the draft uses the course’s generated questions', async 
   const dialog = page.getByRole('dialog');
   // The lesson already in the assignment is chosen; replace its questions with a draft of 6.
   await expect(dialog.getByRole('button', { name: /Remove 1\.2 / })).toBeVisible();
-  await dialog.getByLabel('Number of questions').fill('6');
   await dialog.getByRole('button', { name: 'Replace them' }).click();
+  await dialog.getByLabel('Number of questions').fill('6');
   await dialog.getByRole('button', { name: 'Draft with AI' }).click();
   await expect(dialog).toBeHidden();
   await expect(page.getByText(/AI is not available right now/)).toBeVisible();
   await expect(page.getByText('Drafted: 6 questions')).toBeVisible();
+  expect(errors).toEqual([]);
+});
+
+test('drafting again adds to the questions, and leaves out a copy of one already there', async ({ page }) => {
+  const errors = trackErrors(page);
+  await signInDemo(page, 'Teacher');
+  await page.evaluate(() => {
+    const db = JSON.parse(localStorage.getItem('educore-demo-db-v1')!);
+    db.aiKey = 'test-key';
+    localStorage.setItem('educore-demo-db-v1', JSON.stringify(db));
+  });
+  // The second draft repeats the pace question (in other punctuation) and adds a new one.
+  const more = {
+    ...reply,
+    sections: [{ skillId: 'm1-referents', count: 1, difficulty: 'mixed' }],
+    questions: [
+      { format: 'short', skillId: 'm1-estimate', prompt: 'A pace is about 0.8 m: about how far is 25 paces in metres?', value: 20, check: '25 * 0.8', solution: '$25 \\times 0.8 = 20$ m.' },
+      { format: 'short', skillId: 'm1-estimate', prompt: 'A hand span is about $20$ cm. About how many spans make $1$ m?', value: 5, check: '100 / 20', solution: '$100 \\div 20 = 5$.' },
+    ],
+  };
+  let sentExisting: string[] | undefined;
+  await page.route('https://api.minimax.io/**', (route) => {
+    const body = JSON.parse(route.request().postData() ?? '{}');
+    const user = body.messages?.find((m: { role: string }) => m.role === 'user')?.content ?? '';
+    const existing = /alreadyInAssignment/.test(user) ? (JSON.parse(user).alreadyInAssignment as string[]) : undefined;
+    if (existing) sentExisting = existing;
+    return route.fulfill({ json: { model: 'MiniMax-M3.1-Flash', choices: [{ message: { content: JSON.stringify(existing ? more : reply) } }] } });
+  });
+
+  await page.goto('/t/c/c_math10a/assignments/new?type=quiz');
+  await page.getByRole('button', { name: 'Draft with AI' }).click();
+  let dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Unit').selectOption({ index: 0 });
+  await dialog.getByLabel(/^1\.1 /).check();
+  await dialog.getByLabel('Number of questions').fill('7');
+  await dialog.getByText('Written response', { exact: true }).click();
+  await dialog.getByRole('button', { name: 'Draft with AI' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText('Written by AI: check the answer')).toHaveCount(2);
+
+  // Again: adding is the choice when there are questions, and the AI is shown the ones already there.
+  await page.getByRole('button', { name: 'Draft with AI' }).click();
+  dialog = page.getByRole('dialog');
+  await expect(dialog.getByRole('button', { name: 'Add to them' })).toHaveAttribute('aria-pressed', 'true');
+  await dialog.getByLabel('Questions to add').fill('3');
+  await dialog.getByRole('button', { name: 'Draft with AI' }).click();
+  await expect(dialog).toBeHidden();
+  expect(sentExisting).toHaveLength(2);
+  await expect(page.getByText(/1 question the AI wrote repeated one already in this assignment/)).toBeVisible();
+  await expect(page.getByText('Added 3 questions: 10 in all')).toBeVisible();
+  await expect(page.getByText('Written by AI: check the answer')).toHaveCount(3);
   expect(errors).toEqual([]);
 });

@@ -44,6 +44,11 @@ export interface DraftRequest {
   focusWeak: boolean;
   /** The teacher's own wishes, in their words. */
   notes: string;
+  /**
+   * When the draft is added to an assignment that already has questions: the questions already
+   * there, as their wording, so the AI writes different ones and any copy it still writes is left out.
+   */
+  existing?: string[];
 }
 
 export interface DraftSkill {
@@ -84,6 +89,9 @@ export interface DraftResult {
 
 export const MAX_DRAFT_QUESTIONS = 40;
 const MAX_LESSONS = 30;
+/** The existing questions sent with a draft that is added to an assignment, and the length of each. */
+const MAX_EXISTING = 60;
+const EXISTING_LENGTH = 400;
 
 const text = (v: unknown, max: number): string => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
@@ -107,7 +115,52 @@ export function normalizeDraftRequest(v: unknown, courseId: string): DraftReques
     formats,
     focusWeak: o.focusWeak === true,
     notes: text(o.notes, 600),
+    existing: Array.isArray(o.existing) ? o.existing.map((x) => text(x, EXISTING_LENGTH)).filter(Boolean).slice(0, MAX_EXISTING) : [],
   };
+}
+
+// ---------------------------------------------------------------- repeated questions
+
+/** A question's words, lower case, without maths markers or punctuation (numbers are kept). */
+function words(prompt: string): string[] {
+  return prompt
+    .toLowerCase()
+    .replace(/\\[a-z]+/g, ' ')
+    .replace(/[^a-z0-9.]+/g, ' ')
+    .split(' ')
+    .map((w) => w.replace(/^\.+|\.+$/g, ''))
+    .filter(Boolean);
+}
+
+/**
+ * Whether two questions are the same question: the same words once maths markers, punctuation and
+ * case are ignored, or, for a question of six words or more, nearly all of the same words (at least
+ * 85% in common). A question that only shares its topic, or has different numbers, is not a copy.
+ */
+export function sameQuestion(a: string, b: string): boolean {
+  const x = words(a);
+  const y = words(b);
+  if (!x.length || !y.length) return false;
+  if (x.join(' ') === y.join(' ')) return true;
+  if (Math.min(x.length, y.length) < 6) return false;
+  const sx = new Set(x);
+  const sy = new Set(y);
+  const shared = [...sx].filter((w) => sy.has(w)).length;
+  return shared / (sx.size + sy.size - shared) >= 0.85;
+}
+
+/** The end of the reason a drafted question that repeats one already in the assignment was left out. */
+export const REPEAT_REASON = 'it repeats a question already in the assignment';
+
+/** The questions that do not repeat one already in the assignment or an earlier one in the list. */
+export function withoutRepeats<Q extends { prompt: string }>(questions: readonly Q[], existing: readonly string[]): { kept: Q[]; repeated: Q[] } {
+  const kept: Q[] = [];
+  const repeated: Q[] = [];
+  for (const q of questions) {
+    if (existing.some((e) => sameQuestion(e, q.prompt)) || kept.some((k) => sameQuestion(k.prompt, q.prompt))) repeated.push(q);
+    else kept.push(q);
+  }
+  return { kept, repeated };
 }
 
 /** The class's average mastery (0 to 1) of each skill its students have practised. */
@@ -230,7 +283,7 @@ ${own.length ? `- Your own questions, only in these formats: ${own.join(', ')} (
 ${formatRules(own, ctx.subject)}` : '- Do not write questions of your own.'}
 ${ACCURACY_RULES}
 - Difficulty: ${req.difficulty === 'easier' ? 'mostly easy, some medium' : req.difficulty === 'harder' ? 'mostly medium and hard' : 'a range from easy to hard'}.${req.focusWeak ? '\n- Give more of the questions to the skills with low class mastery (the class\'s average chance of knowing the skill, 0 to 1; null means no data yet).' : ''}
-- Follow the teacher's notes where they fit these rules.
+- Follow the teacher's notes where they fit these rules.${req.existing?.length ? `\n- The assignment already has the questions in "alreadyInAssignment"; yours are added to them. Write new questions only: never repeat one of them, reword one, or ask the same thing again with other numbers.` : ''}
 - "title": short, like "Homework: The Pythagorean Theorem". "instructions": one or two sentences to the students. "rationale": one or two sentences to the teacher about your choices.
 Output ONLY one JSON object, no prose and no code fences: {"title": string, "instructions": string, "rationale": string, "sections": [{"skillId": string, "count": number, "difficulty": 1 | 2 | 3 | "mixed"}], "questions": [${QUESTION_JSON}]}`,
     user: JSON.stringify({
@@ -238,6 +291,7 @@ Output ONLY one JSON object, no prose and no code fences: {"title": string, "ins
       kind: TYPE_LABEL[req.type],
       questions: req.count,
       notes: req.notes || undefined,
+      alreadyInAssignment: req.existing?.length ? req.existing : undefined,
       lessons: ctx.lessons.map((l) => ({ lesson: `${l.number} ${l.title}`, skills: l.skills.map((s) => ({ id: s.id, name: s.name, description: s.description, mastery: s.mastery === null ? null : Math.round(s.mastery * 100) / 100 })) })),
     }),
   };
@@ -301,8 +355,10 @@ function parseDraftParts(raw: unknown, req: DraftRequest, ctx: DraftContext, new
     }
   }
 
-  const { custom, dropped: left } = parseQuestions(o.questions, req.formats, allowed, newId);
+  const { custom: written, dropped: left } = parseQuestions(o.questions, req.formats, allowed, newId);
   dropped.push(...left);
+  const { kept: custom, repeated } = withoutRepeats(written, req.existing ?? []);
+  for (const q of repeated) dropped.push(`"${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? '…' : ''}": ${REPEAT_REASON}`);
   return { sections, custom, dropped };
 }
 

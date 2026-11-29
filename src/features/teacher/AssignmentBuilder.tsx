@@ -28,7 +28,7 @@ import { VideoEmbed, videoEmbedUrl } from '@/features/lessons/LessonBlocks.tsx';
 import { fmtDateTime, fromLocalInput, toLocalInput } from '@/lib/dates.ts';
 import { uid } from '@/lib/ids.ts';
 import { cn } from '@/lib/cn.ts';
-import { writtenFormatOf, type DraftResult, type DraftType } from '@engine/ai/builder.ts';
+import { REPEAT_REASON, withoutRepeats, writtenFormatOf, type DraftResult, type DraftType } from '@engine/ai/builder.ts';
 import { adviseSettings, classPace, estimateWork } from '@engine/timing.ts';
 import { TypeIcon } from '../shared/TypeIcon.tsx';
 import { skillLabel } from '../shared/derive.ts';
@@ -295,10 +295,15 @@ export default function AssignmentBuilder() {
 
   function applyDraft(r: DraftResult, mode: DraftMode) {
     const x = r.draft;
-    const content = { ...d.content, sections: mode === 'add' ? mergeSections(d.content.sections, x.sections) : x.sections, custom: mode === 'add' ? [...d.content.custom, ...x.custom] : x.custom };
+    // Added questions never repeat one already in the assignment (the AI was told; this catches any it wrote anyway).
+    const added = mode === 'add' ? withoutRepeats(x.custom, d.content.custom.map((q) => q.prompt)) : { kept: x.custom, repeated: [] };
+    const content = { ...d.content, sections: mode === 'add' ? mergeSections(d.content.sections, x.sections) : x.sections, custom: mode === 'add' ? [...d.content.custom, ...added.kept] : x.custom };
+    const repeats = (r.dropped ?? []).filter((m) => m.endsWith(REPEAT_REASON)).length + added.repeated.length;
+    const failed = (r.dropped ?? []).filter((m) => !m.endsWith(REPEAT_REASON)).length;
     const notes = [
       x.rationale,
-      r.dropped?.length ? `${r.dropped.length} question${r.dropped.length === 1 ? '' : 's'} the AI wrote did not pass the checks and ${r.dropped.length === 1 ? 'was' : 'were'} left out.` : '',
+      failed ? `${failed} question${failed === 1 ? '' : 's'} the AI wrote did not pass the checks and ${failed === 1 ? 'was' : 'were'} left out.` : '',
+      repeats ? `${repeats} question${repeats === 1 ? '' : 's'} the AI wrote repeated ${repeats === 1 ? 'one' : 'ones'} already in this assignment and ${repeats === 1 ? 'was' : 'were'} left out.` : '',
       r.unchecked ? 'The AI could not solve its questions a second time to check their answers, so check each answer it wrote before you publish.' : '',
       r.source === 'offline' && !/not available/.test(x.rationale) ? 'The AI is not available right now, so this draft uses the course’s generated questions only.' : '',
     ].filter(Boolean);
@@ -306,7 +311,8 @@ export default function AssignmentBuilder() {
     setDrafting(false);
     setAdvising(true);
     const n = content.sections.reduce((t, s) => t + s.count, 0) + content.custom.length;
-    toast({ kind: 'success', title: `Drafted: ${n} question${n === 1 ? '' : 's'}`, body: x.custom.length ? 'Check each question the AI wrote (marked below), preview it as a student, then publish.' : 'Preview it as a student, adjust anything, then publish.' });
+    const before = mode === 'add' ? questionCount(d) : 0;
+    toast({ kind: 'success', title: before ? `Added ${n - before} question${n - before === 1 ? '' : 's'}: ${n} in all` : `Drafted: ${n} question${n === 1 ? '' : 's'}`, body: x.custom.length ? 'Check each question the AI wrote (marked below), preview it as a student, then publish.' : 'Preview it as a student, adjust anything, then publish.' });
   }
 
   async function onSave(andPublish: boolean) {
@@ -578,6 +584,7 @@ export default function AssignmentBuilder() {
           initialLessons={lessonsInDraft(d, course.id, published)}
           published={published}
           hasContent={questionCount(d) > 0}
+          existing={d.content.custom.map((q) => q.prompt).filter((p) => p.trim())}
           onClose={() => setDrafting(false)}
           onDraft={applyDraft}
         />

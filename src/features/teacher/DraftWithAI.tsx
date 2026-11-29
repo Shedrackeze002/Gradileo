@@ -31,6 +31,7 @@ export function DraftWithAI({
   initialLessons,
   published,
   hasContent,
+  existing = [],
   onClose,
   onDraft,
 }: {
@@ -40,6 +41,8 @@ export function DraftWithAI({
   initialLessons: string[];
   published: Set<string>;
   hasContent: boolean;
+  /** The wording of the questions already in the assignment, so added questions do not repeat them. */
+  existing?: string[];
   onClose: () => void;
   onDraft: (result: DraftResult, mode: DraftMode) => void;
 }) {
@@ -53,7 +56,7 @@ export function DraftWithAI({
   const [formats, setFormats] = useState<Set<DraftFormat>>(new Set(['generated', 'choice', 'short']));
   const [focusWeak, setFocusWeak] = useState(true);
   const [notes, setNotes] = useState('');
-  const [mode, setMode] = useState<DraftMode>('replace');
+  const [mode, setMode] = useState<DraftMode>('add');
   const draft = useDraftAssignment(classId);
   const unit = course.units.find((u) => u.id === unitId)!;
 
@@ -66,9 +69,10 @@ export function DraftWithAI({
   const ready = lessons.size > 0 && formats.size > 0 && count >= 1;
 
   async function run() {
-    const request: DraftRequest = { type: draftType, lessonIds: course.lessons.map((l) => l.id).filter((id) => lessons.has(id)), count, difficulty, formats: [...formats], focusWeak, notes: notes.trim() };
+    const adding = hasContent && mode === 'add';
+    const request: DraftRequest = { type: draftType, lessonIds: course.lessons.map((l) => l.id).filter((id) => lessons.has(id)), count, difficulty, formats: [...formats], focusWeak, notes: notes.trim(), ...(adding && existing.length ? { existing } : {}) };
     const result = await draft.mutateAsync(request);
-    onDraft(result, hasContent ? mode : 'replace');
+    onDraft(result, adding ? 'add' : 'replace');
   }
 
   return (
@@ -128,7 +132,7 @@ export function DraftWithAI({
 
         <section className="grid gap-4 sm:grid-cols-2">
           <label className="block">
-            <span className="label">Number of questions</span>
+            <span className="label">{hasContent && mode === 'add' ? 'Questions to add' : 'Number of questions'}</span>
             <input type="number" min={1} max={MAX_DRAFT_QUESTIONS} className="input" value={count} onChange={(e) => setCount(Math.max(1, Math.min(MAX_DRAFT_QUESTIONS, Math.round(Number(e.target.value) || 1))))} />
           </label>
           <div>
@@ -164,12 +168,13 @@ export function DraftWithAI({
           <div>
             <span className="label">This assignment already has questions</span>
             <div className="inline-flex rounded-xl bg-surface-2 p-1" role="group" aria-label="What to do with them">
-              {(['replace', 'add'] as const).map((m) => (
+              {(['add', 'replace'] as const).map((m) => (
                 <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)} className={cn('rounded-lg px-3 py-1.5 text-sm font-medium', mode === m ? 'bg-surface text-ink shadow-card' : 'text-ink-3')}>
                   {m === 'replace' ? 'Replace them' : 'Add to them'}
                 </button>
               ))}
             </div>
+            <p className="mt-1.5 text-xs text-ink-3">{mode === 'add' ? 'The new questions go after the ones you have. The AI sees your questions and does not repeat them, and any copy is left out.' : 'Every question already in this assignment is removed and the draft takes its place.'}</p>
           </div>
         )}
 
