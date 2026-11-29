@@ -334,7 +334,7 @@ function Shape({ fig }: { fig: SolidSpec }) {
 
 export function SolidFigure({ fig }: { fig: SolidSpec }) {
   return (
-    <svg viewBox="0 0 360 265" className="figure-svg mx-auto h-auto w-full max-w-[380px]" role="img" aria-label={`${fig.shape} diagram`}>
+    <svg viewBox="0 0 360 265" className="figure-svg mx-auto h-auto w-full max-w-[23.75rem]" role="img" aria-label={`${fig.shape} diagram`}>
       <Shape fig={fig} />
     </svg>
   );

@@ -512,7 +512,23 @@ function UserMenu({ name, color, email, onSignOut, role, isAdmin }: { name: stri
   );
 }
 
+/** Root class that lets the focused screens grow with a large display (see index.css). */
+const FOCUS_SCALE = 'focus-scale';
+// A loading shell can hand over to the real one, so the class stays while any shell is mounted.
+let focusShells = 0;
+
 export function FocusShell({ children }: { children: ReactNode }) {
+  // Homework, quizzes, exams and practice scale up on wide screens. Everything they draw is sized
+  // in rem, so raising the root font size enlarges text, buttons and the column together.
+  useEffect(() => {
+    const root = document.documentElement;
+    focusShells += 1;
+    root.classList.add(FOCUS_SCALE);
+    return () => {
+      focusShells -= 1;
+      if (focusShells === 0) root.classList.remove(FOCUS_SCALE);
+    };
+  }, []);
   return (
     <div className="min-h-screen bg-canvas">
       <NotificationsBridge />

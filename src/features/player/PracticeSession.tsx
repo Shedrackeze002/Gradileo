@@ -142,7 +142,7 @@ function Session({ sub, skillIds, initial }: { sub: Submission; skillIds: string
   return (
     <FocusShell>
       <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-4xl items-center gap-3 px-4">
+        <div className="mx-auto flex h-14 max-w-4xl 2xl:max-w-5xl items-center gap-3 px-4">
           <button type="button" onClick={() => finish()} className="rounded-lg p-2 text-ink-2 hover:bg-surface-2" aria-label="Finish practice">
             <X className="h-5 w-5" />
           </button>
@@ -157,7 +157,7 @@ function Session({ sub, skillIds, initial }: { sub: Submission; skillIds: string
             Finish
           </Button>
         </div>
-        <div className="mx-auto flex max-w-4xl flex-wrap gap-3 px-4 pb-2.5">
+        <div className="mx-auto flex max-w-4xl 2xl:max-w-5xl flex-wrap gap-3 px-4 pb-2.5">
           {skillIds.map((s) => {
             const st = states.get(s) ?? emptySkillState(s);
             return (
@@ -174,7 +174,7 @@ function Session({ sub, skillIds, initial }: { sub: Submission; skillIds: string
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 pb-32 pt-6">
+      <main className="mx-auto max-w-4xl 2xl:max-w-5xl px-4 pb-32 pt-6">
         {reachedGoal && (
           <div className="mb-4 flex animate-pop items-center gap-3 rounded-2xl border border-good/30 bg-good-soft p-4">
             <Sparkles className="h-5 w-5 text-good" />
@@ -221,7 +221,7 @@ function Session({ sub, skillIds, initial }: { sub: Submission; skillIds: string
       </main>
 
       <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-        <div className="mx-auto flex max-w-4xl items-center justify-end gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-4xl 2xl:max-w-5xl items-center justify-end gap-3 px-4 py-3">
           {!checked ? (
             <Button size="lg" onClick={check} disabled={!resp.answers.some((a) => a && a.trim())}>
               Check answer

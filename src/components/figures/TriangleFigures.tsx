@@ -85,7 +85,7 @@ export function RightTriangle({ fig }: { fig: RightTriangleFigure }) {
   };
 
   return (
-    <svg viewBox={`${minX} ${minY} ${W} ${H}`} className="figure-svg mx-auto h-auto w-full max-w-[380px]" role="img" aria-label="Right triangle diagram">
+    <svg viewBox={`${minX} ${minY} ${W} ${H}`} className="figure-svg mx-auto h-auto w-full max-w-[23.75rem]" role="img" aria-label="Right triangle diagram">
       {scene && <Scene scene={scene} R={R} A={A} B={B} />}
       <polygon points={[R, A, B].map((p) => p.join(',')).join(' ')} fill="rgb(var(--series-1) / 0.07)" stroke={STROKE} strokeWidth={2.2} strokeLinejoin="round" />
       <polyline points={[box[0], box[1], box[2]].map((p) => p.join(',')).join(' ')} fill="none" stroke={STROKE} strokeWidth={1.5} />
@@ -169,7 +169,7 @@ export function TwoTriangles({ fig }: { fig: TwoTriangleFigure }) {
     const P1: P = [40, 200];
     const P2: P = [330, 200];
     return (
-      <svg viewBox="0 0 380 240" className="figure-svg mx-auto h-auto w-full max-w-[420px]" role="img" aria-label="Two right triangles sharing a tower">
+      <svg viewBox="0 0 380 240" className="figure-svg mx-auto h-auto w-full max-w-[26.25rem]" role="img" aria-label="Two right triangles sharing a tower">
         <line x1={10} x2={370} y1={200} y2={200} stroke={ground} strokeWidth={2} />
         <rect x={193} y={40} width={14} height={160} fill="rgb(var(--surface-3))" stroke={STROKE} />
         <line x1={P1[0]} y1={P1[1]} x2={T[0]} y2={T[1]} stroke={STROKE} strokeWidth={2} />
@@ -198,7 +198,7 @@ export function TwoTriangles({ fig }: { fig: TwoTriangleFigure }) {
   if (fig.arrangement === 'same') {
     const T: P = [40, 40];
     return (
-      <svg viewBox="0 0 380 240" className="figure-svg mx-auto h-auto w-full max-w-[420px]" role="img" aria-label="Two boats seen from a lighthouse">
+      <svg viewBox="0 0 380 240" className="figure-svg mx-auto h-auto w-full max-w-[26.25rem]" role="img" aria-label="Two boats seen from a lighthouse">
         <rect x={26} y={40} width={14} height={160} fill="rgb(var(--surface-3))" stroke={STROKE} />
         <line x1={0} x2={380} y1={200} y2={200} stroke={ground} strokeWidth={2} />
         <line x1={T[0]} x2={370} y1={T[1]} y2={T[1]} stroke={ground} strokeDasharray="5 5" />
@@ -225,7 +225,7 @@ export function TwoTriangles({ fig }: { fig: TwoTriangleFigure }) {
     );
   }
   return (
-    <svg viewBox="0 0 380 260" className="figure-svg mx-auto h-auto w-full max-w-[420px]" role="img" aria-label="A flagpole on a building">
+    <svg viewBox="0 0 380 260" className="figure-svg mx-auto h-auto w-full max-w-[26.25rem]" role="img" aria-label="A flagpole on a building">
       <line x1={0} x2={380} y1={230} y2={230} stroke={ground} strokeWidth={2} />
       <rect x={40} y={110} width={60} height={120} fill="rgb(var(--surface-3))" stroke={STROKE} />
       <line x1={100} x2={100} y1={110} y2={40} stroke={STROKE} strokeWidth={3} />
