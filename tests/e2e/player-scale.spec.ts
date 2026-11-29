@@ -31,7 +31,7 @@ test('the question screen grows on a large display and returns to normal size on
 
   // A wide 1440p monitor: bigger text, a wider column, and every question number on show.
   await page.setViewportSize({ width: 2560, height: 1440 });
-  expect(await rootPx(page)).toBeGreaterThan(20);
+  expect(await rootPx(page)).toBeGreaterThan(27);
   expect(await width(page, 'main .card')).toBeGreaterThan(laptopCard * 1.4);
   const strip = page.getByRole('button', { name: 'Question 1', exact: true }).locator('..');
   expect(await strip.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
