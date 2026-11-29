@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CustomQuestion } from '../assemble.ts';
-import { answerCheckPrompt, applyAnswerChecks, checkValue, draftAssignment, draftContext, draftPrompt, normalizeDraftRequest, normalizeRegenerateRequest, offlineDraft, parseDraft, parseRegenerated, regenerateQuestion, regeneratePrompt, repairLatex, writtenFormatOf, type DraftRequest, type RegenerateRequest } from './builder.ts';
+import { answerCheckPrompt, applyAnswerChecks, checkValue, draftAssignment, draftContext, draftPrompt, normalizeDraftRequest, normalizeRegenerateRequest, offlineDraft, parseDraft, parseRegenerated, regenerateQuestion, regeneratePrompt, repairLatex, sameQuestion, withoutRepeats, writtenFormatOf, type DraftRequest, type RegenerateRequest } from './builder.ts';
 
 const request = (patch: Partial<DraftRequest> = {}): DraftRequest => ({
   type: 'homework',
@@ -103,6 +103,36 @@ describe('the AI’s draft', () => {
     const { draft } = parseDraft(raw, request({ count: 3, formats: ['choice', 'written'] }), ctx, ids);
     expect(draft.sections).toEqual([]);
     expect(draft.custom.map((q) => q.kind)).toEqual(['mc', 'manual']);
+  });
+
+  it('adds to an assignment without repeating its questions', () => {
+    const existing = ['Which side is the hypotenuse?', 'Explain why $5$, $12$, $13$ is a right triangle.'];
+    const req = request({ count: 9, existing });
+    const p = draftPrompt(req, ctx);
+    expect(p.system).toMatch(/never repeat one of them/);
+    expect(JSON.parse(p.user).alreadyInAssignment).toEqual(existing);
+    expect(JSON.parse(draftPrompt(request(), ctx).user).alreadyInAssignment).toBeUndefined();
+    const { draft, dropped } = parseDraft(raw, req, ctx, ids);
+    // The two copies are left out (maths markers and punctuation aside), and generated questions make up the count.
+    expect(draft.custom.map((q) => q.kind)).toEqual(['numeric', 'text']);
+    expect(dropped.filter((m) => m.endsWith('it repeats a question already in the assignment'))).toHaveLength(2);
+    expect(draft.sections.reduce((t, s) => t + s.count, 0) + draft.custom.length).toBe(9);
+  });
+
+  it('counts a question as a copy only when its words are the same or nearly all the same', () => {
+    expect(sameQuestion('Solve $2x + 3 = 7$.', 'solve 2x+3=7')).toBe(true);
+    expect(sameQuestion('Solve $2x + 3 = 7$.', 'Solve $3x + 5 = 11$.')).toBe(false);
+    expect(sameQuestion('A ladder 10 m long leans against a wall with its foot 6 m from the wall. How high does it reach?', 'A ladder 10 m long leans against the wall, with its foot 6 m from the wall. How high does it reach?')).toBe(true);
+    expect(sameQuestion('A ladder 10 m long leans against a wall with its foot 6 m from the wall. How high does it reach?', 'A ramp 12 m long rises 5 m. How far along the ground does it go?')).toBe(false);
+    const { kept, repeated } = withoutRepeats([{ prompt: 'Name the longest side.' }, { prompt: 'name the longest side' }, { prompt: 'Name the shortest side.' }], []);
+    expect(kept.map((q) => q.prompt)).toEqual(['Name the longest side.', 'Name the shortest side.']);
+    expect(repeated).toHaveLength(1);
+  });
+
+  it('keeps at most 60 existing questions from a browser, each cut to 400 characters', () => {
+    const r = normalizeDraftRequest({ lessonIds: ['m8-1-3'], formats: ['choice'], existing: [...Array(80)].map((_, i) => `Q${i} ${'x'.repeat(500)}`).concat([7 as unknown as string, '']) }, 'math-8');
+    expect(r.existing).toHaveLength(60);
+    expect(r.existing!.every((q) => q.length === 400)).toBe(true);
   });
 
   it('repairs LaTeX whose backslashes were not doubled, and checks plain arithmetic only', () => {
