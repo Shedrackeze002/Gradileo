@@ -134,9 +134,9 @@ items ship or decisions change.
   Settings. Found while fixing: onboarding offered English only from Grade 9; it now starts at
   Grade 5.
 - Homework, quiz, exam and practice screens grow with a large display (owner, 29 Nov 2026): on a
-  wide monitor the text, answer boxes, buttons, figures and the column itself scale up to one and
-  a half times, the question numbers wrap so all of them show, and phones, tablets and laptops
-  keep their usual size.
+  wide monitor the text, answer boxes, buttons, figures and the column itself scale up to twice
+  their size (owner approved the larger samples the same day), the question numbers wrap so all
+  of them show, and phones, tablets and laptops keep their usual size.
 
 ## Next, in order
 

@@ -233,9 +233,10 @@
   /* Homework, quiz, exam and practice screens (FocusShell) grow with a large display, so a student
      on a wide monitor is not reading a narrow column of small text. The root size follows the
      smaller of the width and the height, never drops below the reader's own default (phones,
-     tablets and laptops stay as they are) and stops at one and a half times that default. */
+     tablets and laptops stay as they are) and stops at twice that default: about 21px on a
+     1920 by 1080 monitor, 28px at 2560 by 1440 and 32px on the widest screens. */
   html.focus-scale {
-    font-size: clamp(100%, min(0.25rem + 0.75vw, 0.25rem + 1.5vh), 150%);
+    font-size: clamp(100%, min(1.1vw, 2.4vh), 200%);
   }
 }
 
