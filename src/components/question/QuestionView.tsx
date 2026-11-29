@@ -40,7 +40,7 @@ export function QuestionView({ item, responses, onChange, result, locked, showAn
     <div className="space-y-5" data-question="">
       {header}
       <div className="flex items-start gap-3">
-        <Markdown md={item.prompt} className="min-w-0 flex-1 text-[17px] leading-[1.65]" sanitize={item.id.startsWith('custom:')} />
+        <Markdown md={item.prompt} className="min-w-0 flex-1 text-[1.0625rem] leading-[1.65]" sanitize={item.id.startsWith('custom:')} />
         {item.calculator && (
           <span className="mt-1 hidden shrink-0 items-center gap-1 rounded-full bg-surface-2 px-2 py-1 text-xs text-ink-3 sm:inline-flex" title="A calculator is appropriate for this question">
             <Calculator className="h-3.5 w-3.5" /> Calculator
@@ -170,7 +170,7 @@ function PartInput({
         <CanvasAnswer text={value} onText={onChange} canvas={canvas} onCanvas={onCanvas} placeholder="Write your answer. Explain your reasoning in full sentences." />
       ) : (
         <textarea
-          className="input min-h-[140px] leading-relaxed"
+          className="input min-h-[8.75rem] leading-relaxed"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Write your answer. Explain your reasoning in full sentences."
@@ -297,7 +297,7 @@ function ChoiceList({
               {showGood ? <Check className="h-3.5 w-3.5" /> : showWrong ? <X className="h-3.5 w-3.5" /> : String.fromCharCode(65 + i)}
             </span>
             <span className="min-w-0 flex-1">
-              {c.md && <Markdown md={c.md} inline className="text-[15.5px] leading-relaxed" />}
+              {c.md && <Markdown md={c.md} inline className="text-[0.96875rem] leading-relaxed" />}
               {c.figure && <Figure fig={c.figure} compact className="mt-1 border-0 p-0" />}
             </span>
           </button>
@@ -327,7 +327,7 @@ function OrderList({ items, ends = ['Least', 'Greatest'], value, onChange, locke
         {order.map((id, i) => (
           <li key={id} className="flex items-center gap-3 rounded-xl border border-line bg-surface px-3 py-2">
             <span className="w-5 text-sm font-semibold text-ink-3">{i + 1}</span>
-            <Markdown md={byId.get(id)?.md ?? id} inline className="flex-1 text-[16px]" />
+            <Markdown md={byId.get(id)?.md ?? id} inline className="flex-1 text-[1rem]" />
             {!locked && (
               <span className="flex gap-1">
                 <button type="button" aria-label="Move up" className="rounded-lg border border-line p-1.5 text-ink-2 hover:bg-surface-2 disabled:opacity-30" disabled={i === 0} onClick={() => move(i, -1)}>
@@ -355,7 +355,7 @@ export function HintPanel({ hints, used, onReveal, disabled }: { hints: string[]
           <Lightbulb className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
           <div className="min-w-0">
             <div className="text-xs font-semibold uppercase tracking-wide text-warn-ink">Hint {i + 1}</div>
-            <Markdown md={h} className="text-[15px]" />
+            <Markdown md={h} className="text-[0.9375rem]" />
           </div>
         </div>
       ))}
@@ -380,12 +380,12 @@ export function SolutionPanel({ item, className }: { item: Item; className?: str
         {item.solution.map((s, i) => (
           <li key={i} className="flex gap-3">
             <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-800">{i + 1}</span>
-            <Markdown md={s} className="min-w-0 flex-1 text-[15.5px]" />
+            <Markdown md={s} className="min-w-0 flex-1 text-[0.96875rem]" />
           </li>
         ))}
       </ol>
       {item.answerDisplay && (
-        <div className="mt-3 border-t border-brand-200 pt-3 text-[15px]">
+        <div className="mt-3 border-t border-brand-200 pt-3 text-[0.9375rem]">
           <span className="font-semibold">Answer: </span>
           <Markdown md={item.answerDisplay} inline />
         </div>

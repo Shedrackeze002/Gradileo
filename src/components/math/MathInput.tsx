@@ -101,7 +101,7 @@ export function MathInput({
   return (
     <div className="w-full">
       <div className="flex items-center gap-2">
-        {label && <span className="shrink-0 text-[15px] text-ink-2">{label}</span>}
+        {label && <span className="shrink-0 text-[0.9375rem] text-ink-2">{label}</span>}
         <div className="relative min-w-0 flex-1">
           <input
             ref={ref}
@@ -124,7 +124,7 @@ export function MathInput({
             spellCheck={false}
             inputMode={mode === 'number' ? 'decimal' : 'text'}
             className={cn(
-              'input h-12 font-mono text-[16px] tracking-wide',
+              'input h-12 font-mono text-[1rem] tracking-wide',
               suffix && 'pr-16',
               status === 'correct' && 'border-good bg-good-soft/40 focus:border-good focus:ring-good/15',
               status === 'incorrect' && 'border-bad bg-bad-soft/40 focus:border-bad focus:ring-bad/15',

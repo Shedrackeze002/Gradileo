@@ -18,7 +18,7 @@ export function NumberLine({ fig }: { fig: NumberLineFigure }) {
   const labelEvery = ticks.length > 12 ? Math.ceil(ticks.length / 10) : 1;
   const pts = [...(fig.points ?? [])].sort((a, b) => a.value - b.value);
   return (
-    <svg viewBox={`0 0 ${W} 120`} className="figure-svg mx-auto h-auto w-full max-w-[520px]" role="img" aria-label="Number line">
+    <svg viewBox={`0 0 ${W} 120`} className="figure-svg mx-auto h-auto w-full max-w-[32.5rem]" role="img" aria-label="Number line">
       <line x1={x0 - 12} x2={x1 + 12} y1={y} y2={y} stroke={INK} strokeWidth={2} />
       <path d={`M${x1 + 16},${y} l-8,-5 v10 Z`} fill={INK} />
       <path d={`M${x0 - 16},${y} l8,-5 v10 Z`} fill={INK} />
@@ -148,7 +148,7 @@ export function AreaModel({ fig }: { fig: AreaModelFigure }) {
           <tr>
             <th className="w-14" />
             {fig.top.map((t, i) => (
-              <th key={i} className="px-3 py-1 text-[15px] font-semibold text-brand-700">
+              <th key={i} className="px-3 py-1 text-[0.9375rem] font-semibold text-brand-700">
                 <Tex tex={t} />
               </th>
             ))}
@@ -185,7 +185,7 @@ export function ArrowDiagram({ fig }: { fig: ArrowDiagramFigure }) {
   const ly = (i: number) => 50 + i * rowH + ((n - fig.left.length) * rowH) / 2;
   const ry = (i: number) => 50 + i * rowH + ((n - fig.right.length) * rowH) / 2;
   return (
-    <svg viewBox={`0 0 380 ${H}`} className="figure-svg mx-auto h-auto w-full max-w-[400px]" role="img" aria-label="Arrow diagram">
+    <svg viewBox={`0 0 380 ${H}`} className="figure-svg mx-auto h-auto w-full max-w-[25rem]" role="img" aria-label="Arrow diagram">
       <defs>
         <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
           <path d="M0,0 L8,4 L0,8 Z" fill={SERIES} />

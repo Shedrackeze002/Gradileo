@@ -50,7 +50,7 @@ export function BarChart({ fig }: { fig: BarChartFigure }) {
   const labels = fig.categories.map((c) => wrap(texToText(c), n > 5 ? 9 : 14));
   const summary = fig.categories.map((c, i) => `${texToText(c)}: ${fmt(fig.values[i] ?? 0)}`).join(', ');
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="figure-svg mx-auto h-auto w-full max-w-[520px]" role="img" aria-label={`Bar graph${fig.caption ? `: ${texToText(fig.caption)}` : fig.valueLabel ? ` of ${texToText(fig.valueLabel)}` : ''}. ${summary}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="figure-svg mx-auto h-auto w-full max-w-[32.5rem]" role="img" aria-label={`Bar graph${fig.caption ? `: ${texToText(fig.caption)}` : fig.valueLabel ? ` of ${texToText(fig.valueLabel)}` : ''}. ${summary}`}>
       {ticks.map((t) => (
         <g key={t}>
           <line x1={left} x2={W - right} y1={toY(t)} y2={toY(t)} stroke={GRID} strokeWidth={1} />
@@ -131,7 +131,7 @@ export function CircleGraph({ fig }: { fig: CircleGraphFigure }) {
   const summary = slices.map((s) => `${texToText(s.label)}${show === 'none' ? '' : ` ${detail(s)}`}`).join(', ');
   return (
     <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 py-1">
-      <svg viewBox="0 0 200 200" className="figure-svg h-auto w-full max-w-[200px]" role="img" aria-label={`Circle graph${fig.caption ? `: ${texToText(fig.caption)}` : ''}. ${summary}`}>
+      <svg viewBox="0 0 200 200" className="figure-svg h-auto w-full max-w-[12.5rem]" role="img" aria-label={`Circle graph${fig.caption ? `: ${texToText(fig.caption)}` : ''}. ${summary}`}>
         {paths}
       </svg>
       <ul className="space-y-1.5 text-sm text-ink" aria-hidden="true">
@@ -196,7 +196,7 @@ export function DotPlot({ fig }: { fig: DotPlotFigure }) {
   const H = axisY + (fig.label ? 54 : 32);
   const summary = [...counts].sort((a, b) => a[0] - b[0]).map(([v, k]) => `${fmt(v)}: ${k}`).join(', ');
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="figure-svg mx-auto h-auto w-full max-w-[520px]" role="img" aria-label={`Dot plot${fig.label ? ` of ${texToText(fig.label)}` : ''}. ${summary}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="figure-svg mx-auto h-auto w-full max-w-[32.5rem]" role="img" aria-label={`Dot plot${fig.label ? ` of ${texToText(fig.label)}` : ''}. ${summary}`}>
       {[...counts].map(([v, k]) =>
         Array.from({ length: k }, (_, j) => <circle key={`${v}-${j}`} cx={toX(v)} cy={axisY - 6 - gap / 2 - j * gap} r={r} fill={SERIES} />),
       )}
@@ -221,7 +221,7 @@ export function BoxPlot({ fig }: { fig: BoxPlotFigure }) {
     .map((p) => `${p.label ? `${texToText(p.label)}: ` : ''}minimum ${fmt(p.min)}, lower quartile ${fmt(p.q1)}, median ${fmt(p.median)}, upper quartile ${fmt(p.q3)}, maximum ${fmt(p.max)}`)
     .join('; ');
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="figure-svg mx-auto h-auto w-full max-w-[520px]" role="img" aria-label={`Box plot${fig.label ? ` of ${texToText(fig.label)}` : ''}. ${summary}`}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="figure-svg mx-auto h-auto w-full max-w-[32.5rem]" role="img" aria-label={`Box plot${fig.label ? ` of ${texToText(fig.label)}` : ''}. ${summary}`}>
       {ticks.map((t) => (
         <line key={t} x1={toX(t)} x2={toX(t)} y1={top} y2={axisY} stroke={GRID} strokeWidth={1} />
       ))}

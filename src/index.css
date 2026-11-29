@@ -230,6 +230,13 @@
   html.screen-lock {
     touch-action: manipulation;
   }
+  /* Homework, quiz, exam and practice screens (FocusShell) grow with a large display, so a student
+     on a wide monitor is not reading a narrow column of small text. The root size follows the
+     smaller of the width and the height, never drops below the reader's own default (phones,
+     tablets and laptops stay as they are) and stops at one and a half times that default. */
+  html.focus-scale {
+    font-size: clamp(100%, min(0.25rem + 0.75vw, 0.25rem + 1.5vh), 150%);
+  }
 }
 
 @layer components {
@@ -237,7 +244,7 @@
     @apply rounded-2xl border border-line bg-surface shadow-card;
   }
   .input {
-    @apply w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-[15px] text-ink placeholder:text-ink-3 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 disabled:bg-surface-2 disabled:text-ink-3;
+    @apply w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-[0.9375rem] text-ink placeholder:text-ink-3 transition focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-500/15 disabled:bg-surface-2 disabled:text-ink-3;
   }
   .label {
     @apply mb-1.5 block text-sm font-medium text-ink-2;
@@ -254,7 +261,7 @@
    Rich text (lesson prose, prompts, solutions)
 --------------------------------------------------------------------------- */
 .prose-edu {
-  @apply text-[16px] leading-[1.7] text-ink;
+  @apply text-[1rem] leading-[1.7] text-ink;
 }
 .prose-edu > * + * {
   margin-top: 0.85em;
@@ -290,7 +297,7 @@
   @apply rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[0.88em] text-brand-700;
 }
 .prose-edu table {
-  @apply my-2 w-full border-separate border-spacing-0 overflow-hidden rounded-xl border border-line text-[15px];
+  @apply my-2 w-full border-separate border-spacing-0 overflow-hidden rounded-xl border border-line text-[0.9375rem];
 }
 .prose-edu th {
   @apply bg-surface-2 px-3 py-2 text-left font-semibold text-ink-2;

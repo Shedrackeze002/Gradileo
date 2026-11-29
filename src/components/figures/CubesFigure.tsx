@@ -47,7 +47,7 @@ export function CubesFigure({ fig }: { fig: CubesSpec }) {
   const head = (a: number) => [arrowTo[0] - 10 * Math.cos(ang + a), arrowTo[1] - 10 * Math.sin(ang + a)] as [number, number];
 
   return (
-    <svg viewBox={`${minX.toFixed(1)} ${minY.toFixed(1)} ${(maxX - minX).toFixed(1)} ${(maxY - minY).toFixed(1)}`} className="figure-svg mx-auto h-auto w-full" style={{ maxWidth: Math.min(420, maxX - minX + 40) }} role="img" aria-label={fig.caption ?? `A structure of ${count} cube${count === 1 ? '' : 's'}`}>
+    <svg viewBox={`${minX.toFixed(1)} ${minY.toFixed(1)} ${(maxX - minX).toFixed(1)} ${(maxY - minY).toFixed(1)}`} className="figure-svg mx-auto h-auto w-full" style={{ maxWidth: `${Math.min(420, maxX - minX + 40) / 16}rem` }} role="img" aria-label={fig.caption ?? `A structure of ${count} cube${count === 1 ? '' : 's'}`}>
       {cubes.map(([x, y, z]) => (
         <g key={`${x}-${y}-${z}`}>
           {face('t', [proj(x, y, z + 1), proj(x + 1, y, z + 1), proj(x + 1, y + 1, z + 1), proj(x, y + 1, z + 1)], 0.08)}
