@@ -7,9 +7,10 @@
 import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
 import { TYPE_LABEL, type AssignmentType } from '@engine/assemble.ts';
-import { MAX_DRAFT_QUESTIONS, type DraftFormat, type DraftRequest, type DraftResult, type DraftType } from '@engine/ai/builder.ts';
+import { draftInRounds, MAX_ADMIN_DRAFT_QUESTIONS, MAX_DRAFT_QUESTIONS, type DraftFormat, type DraftRequest, type DraftResult, type DraftType } from '@engine/ai/builder.ts';
 import { getCourse, lessonById } from '@engine/curriculum/index.ts';
 import { useDraftAssignment } from '@/data/hooks.ts';
+import { useMe } from '@/features/auth/AuthProvider.tsx';
 import { Badge, Button, Checkbox, Modal, Select, Switch, Textarea } from '@/components/ui/index.ts';
 import { cn } from '@/lib/cn.ts';
 
@@ -58,6 +59,12 @@ export function DraftWithAI({
   const [notes, setNotes] = useState('');
   const [mode, setMode] = useState<DraftMode>('add');
   const draft = useDraftAssignment(classId);
+  // Administrators may ask for any number: the draft is then made in rounds of MAX_DRAFT_QUESTIONS.
+  const me = useMe();
+  const max = me.platformAdmin && !me.disabled ? MAX_ADMIN_DRAFT_QUESTIONS : MAX_DRAFT_QUESTIONS;
+  const [busy, setBusy] = useState(false);
+  const [made, setMade] = useState(0);
+  const [failed, setFailed] = useState<string | null>(null);
   const unit = course.units.find((u) => u.id === unitId)!;
 
   const toggle = <T,>(set: Set<T>, value: T, on: boolean) => {
@@ -71,24 +78,34 @@ export function DraftWithAI({
   async function run() {
     const adding = hasContent && mode === 'add';
     const request: DraftRequest = { type: draftType, lessonIds: course.lessons.map((l) => l.id).filter((id) => lessons.has(id)), count, difficulty, formats: [...formats], focusWeak, notes: notes.trim(), ...(adding && existing.length ? { existing } : {}) };
-    const result = await draft.mutateAsync(request);
-    onDraft(result, adding ? 'add' : 'replace', request.count);
+    setBusy(true);
+    setMade(0);
+    setFailed(null);
+    try {
+      const result = await draftInRounds(request, (r) => draft.mutateAsync(r), setMade);
+      onDraft(result, adding ? 'add' : 'replace', request.count);
+    } catch (e) {
+      setFailed((e as Error).message || 'The draft could not be made. Please try again.');
+    } finally {
+      setBusy(false);
+    }
   }
+  const label = !busy ? 'Draft with AI' : count > MAX_DRAFT_QUESTIONS ? `Drafting… ${made} of ${count}` : 'Drafting… (up to a minute)';
 
   return (
     <Modal
       open
-      onClose={draft.isPending ? () => undefined : onClose}
+      onClose={busy ? () => undefined : onClose}
       title={`Draft ${TYPE_LABEL[draftType].toLowerCase()} with AI`}
       description="Choose what it should cover. You check and edit every question before students see it."
       size="lg"
       footer={
         <>
-          <Button variant="ghost" onClick={onClose} disabled={draft.isPending}>
+          <Button variant="ghost" onClick={onClose} disabled={busy}>
             Cancel
           </Button>
-          <Button icon={<Sparkles className="h-4 w-4" />} onClick={run} loading={draft.isPending} disabled={!ready}>
-            {draft.isPending ? 'Drafting… (up to a minute)' : 'Draft with AI'}
+          <Button icon={<Sparkles className="h-4 w-4" />} onClick={run} loading={busy} disabled={!ready}>
+            {label}
           </Button>
         </>
       }
@@ -133,7 +150,8 @@ export function DraftWithAI({
         <section className="grid gap-4 sm:grid-cols-2">
           <label className="block">
             <span className="label">{hasContent && mode === 'add' ? 'Questions to add' : 'Number of questions'}</span>
-            <input type="number" min={1} max={MAX_DRAFT_QUESTIONS} className="input" value={count} onChange={(e) => setCount(Math.max(1, Math.min(MAX_DRAFT_QUESTIONS, Math.round(Number(e.target.value) || 1))))} />
+            <input type="number" min={1} max={max} className="input" value={count} onChange={(e) => setCount(Math.max(1, Math.min(max, Math.round(Number(e.target.value) || 1))))} />
+            {max > MAX_DRAFT_QUESTIONS && <span className="mt-1 block text-xs text-ink-3">As an administrator you can ask for up to {max}. Over {MAX_DRAFT_QUESTIONS}, they are drafted {MAX_DRAFT_QUESTIONS} at a time, about a minute for each.</span>}
           </label>
           <div>
             <span className="label">Difficulty</span>
@@ -178,7 +196,7 @@ export function DraftWithAI({
           </div>
         )}
 
-        {draft.isError && <p className="rounded-xl bg-bad-soft p-3 text-sm text-bad-ink">{(draft.error as Error).message || 'The draft could not be made. Please try again.'}</p>}
+        {failed && <p className="rounded-xl bg-bad-soft p-3 text-sm text-bad-ink">{failed}</p>}
       </div>
     </Modal>
   );
