@@ -44,7 +44,7 @@ export function DraftWithAI({
   /** The wording of the questions already in the assignment, so added questions do not repeat them. */
   existing?: string[];
   onClose: () => void;
-  onDraft: (result: DraftResult, mode: DraftMode) => void;
+  onDraft: (result: DraftResult, mode: DraftMode, asked: number) => void;
 }) {
   const course = getCourse(courseId)!;
   const draftType = (['homework', 'practice', 'classwork', 'quiz', 'exam'] as const).includes(type as DraftType) ? (type as DraftType) : 'homework';
@@ -72,7 +72,7 @@ export function DraftWithAI({
     const adding = hasContent && mode === 'add';
     const request: DraftRequest = { type: draftType, lessonIds: course.lessons.map((l) => l.id).filter((id) => lessons.has(id)), count, difficulty, formats: [...formats], focusWeak, notes: notes.trim(), ...(adding && existing.length ? { existing } : {}) };
     const result = await draft.mutateAsync(request);
-    onDraft(result, adding ? 'add' : 'replace');
+    onDraft(result, adding ? 'add' : 'replace', request.count);
   }
 
   return (

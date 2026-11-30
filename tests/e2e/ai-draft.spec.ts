@@ -93,7 +93,8 @@ test('drafting again adds to the questions, and leaves out a copy of one already
     const body = JSON.parse(route.request().postData() ?? '{}');
     const user = body.messages?.find((m: { role: string }) => m.role === 'user')?.content ?? '';
     const existing = /alreadyInAssignment/.test(user) ? (JSON.parse(user).alreadyInAssignment as string[]) : undefined;
-    if (existing) sentExisting = existing;
+    // The first call is the draft itself; later ones ask for questions the checks left out.
+    if (existing && !sentExisting) sentExisting = existing;
     return route.fulfill({ json: { model: 'MiniMax-M3.1-Flash', choices: [{ message: { content: JSON.stringify(existing ? more : reply) } }] } });
   });
 
@@ -116,8 +117,42 @@ test('drafting again adds to the questions, and leaves out a copy of one already
   await dialog.getByRole('button', { name: 'Draft with AI' }).click();
   await expect(dialog).toBeHidden();
   expect(sentExisting).toHaveLength(2);
-  await expect(page.getByText(/1 question the AI wrote repeated one already in this assignment/)).toBeVisible();
+  await expect(page.getByText(/questions? the AI wrote repeated ones? already in this assignment and (was|were) left out/)).toBeVisible();
   await expect(page.getByText('Added 3 questions: 10 in all')).toBeVisible();
   await expect(page.getByText('Written by AI: check the answer')).toHaveCount(3);
+  expect(errors).toEqual([]);
+});
+
+test('a draft that cannot reach the number asked for says so plainly', async ({ page }) => {
+  const errors = trackErrors(page);
+  await signInDemo(page, 'Teacher');
+  await page.evaluate(() => {
+    const db = JSON.parse(localStorage.getItem('educore-demo-db-v1')!);
+    db.aiKey = 'test-key';
+    localStorage.setItem('educore-demo-db-v1', JSON.stringify(db));
+  });
+  // Every call, including the ones asking for the missing questions, gets the same two questions back.
+  const two = { ...reply, sections: [], questions: reply.questions.filter((q) => q.format === 'short' && q.value === 20).concat([{ format: 'short', skillId: 'm1-estimate', prompt: 'A hand span is about $20$ cm. About how many spans make $1$ m?', value: 5, check: '100 / 20', solution: '$100 \\div 20 = 5$.' }]) };
+  let calls = 0;
+  await page.route('https://api.minimax.io/**', (route) => {
+    calls++;
+    return route.fulfill({ json: { model: 'MiniMax-M3.1-Flash', choices: [{ message: { content: JSON.stringify(two) } }] } });
+  });
+
+  await page.goto('/t/c/c_math10a/assignments/new?type=quiz');
+  await page.getByRole('button', { name: 'Draft with AI' }).click();
+  const dialog = page.getByRole('dialog');
+  await dialog.getByLabel('Unit').selectOption({ index: 0 });
+  await dialog.getByLabel(/^1\.1 /).check();
+  await dialog.getByLabel('Number of questions').fill('12');
+  // Only questions the AI writes, so generated questions cannot make up the rest.
+  await dialog.getByText('Generated questions', { exact: true }).click();
+  await dialog.getByText('Multiple choice', { exact: true }).click();
+  await dialog.getByRole('button', { name: 'Draft with AI' }).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByText(/You asked for 12 questions, but only 2 could be made that passed the checks/)).toBeVisible();
+  await expect(page.getByText('Drafted: 2 questions of the 12 you asked for')).toBeVisible();
+  // The draft, its check, then the missing ten asked for in batches (with their checks skipped as they repeat).
+  expect(calls).toBeGreaterThan(2);
   expect(errors).toEqual([]);
 });

@@ -85,9 +85,25 @@ export interface DraftResult {
   dropped?: string[];
   /** The second solution could not be made, so the answers of the AI's own questions are unchecked. */
   unchecked?: boolean;
+  /** Set when the draft has fewer questions than asked for (every kind allowed was tried): how many it has. */
+  short?: { asked: number; made: number };
 }
 
 export const MAX_DRAFT_QUESTIONS = 40;
+/** The most generated questions one skill row can have (the builder's + button stops here too). */
+export const MAX_SKILL_COUNT = 15;
+/** Questions the AI writes in one extra call when a draft comes back short, and the calls made at once. */
+const REFILL_BATCH = 10;
+const REFILL_CALLS = 3;
+/**
+ * The whole draft must answer within the Edge Function's 150 seconds: extra calls stop by this time
+ * after the draft began, and one is only started when it has at least REFILL_MIN_MS to write in.
+ */
+const DRAFT_DEADLINE_MS = 135_000;
+const REFILL_MIN_MS = 25_000;
+const REFILL_MAX_MS = 50_000;
+/** Time kept back for checking a batch's answers. */
+const CHECK_MIN_MS = 15_000;
 const MAX_LESSONS = 30;
 /** The existing questions sent with a draft that is added to an assignment, and the length of each. */
 const MAX_EXISTING = 60;
@@ -237,7 +253,7 @@ export function offlineDraft(req: DraftRequest, ctx: DraftContext): AssignmentDr
   const order = skillOrder(req, ctx);
   // With few questions and many skills, the focus decides which skills are in.
   const chosen = req.focusWeak ? order.slice(0, Math.max(1, Math.min(order.length, req.count))) : order;
-  const counts = spread(chosen, req.count);
+  const counts = spread(chosen, req.count, MAX_SKILL_COUNT);
   const sections = chosen.filter((s) => counts.has(s.id)).map((s) => ({ skillId: s.id, count: counts.get(s.id)!, difficulty: difficultyOf(req.difficulty) }));
   const onlyWritten = !req.formats.includes('generated');
   return {
@@ -418,10 +434,11 @@ function finishDraft(o: Record<string, unknown>, sections: SkillSection[], custo
   for (; total > req.count && sections.length; total--) sections.pop();
   if (total < req.count && req.formats.includes('generated')) {
     const order = skillOrder(req, ctx);
-    for (let k = 0; total < req.count && k < order.length * 6; k++) {
+    // A skill gives every student fresh numbers each time, so it can fill up to the builder's limit.
+    for (let k = 0; total < req.count && k < order.length * MAX_SKILL_COUNT; k++) {
       const s = order[k % order.length];
       const sec = sections.find((x) => x.skillId === s.id);
-      if (sec && sec.count >= 6) continue;
+      if (sec && sec.count >= MAX_SKILL_COUNT) continue;
       if (sec) sec.count++;
       else sections.push({ skillId: s.id, count: 1, difficulty: difficultyOf(req.difficulty) });
       total++;
@@ -500,11 +517,11 @@ export function applyAnswerChecks(questions: CustomQuestion[], raw: unknown): { 
 }
 
 /** The second solution, from MiniMax; when it cannot be made, every question stays and is marked unchecked. */
-async function checkAnswers(questions: CustomQuestion[], ctx: DraftContext, ai: MiniMaxConfig): Promise<{ questions: CustomQuestion[]; dropped: string[]; unchecked?: boolean }> {
+async function checkAnswers(questions: CustomQuestion[], ctx: DraftContext, ai: MiniMaxConfig, timeoutMs = 90_000): Promise<{ questions: CustomQuestion[]; dropped: string[]; unchecked?: boolean }> {
   if (!questions.some(checkable)) return { questions, dropped: [] };
   try {
     const p = answerCheckPrompt(questions, ctx);
-    const res = await minimaxChat({ ...ai, maxTokens: 8000, timeoutMs: 90_000, temperature: 0.1 }, [
+    const res = await minimaxChat({ ...ai, maxTokens: 8000, timeoutMs, temperature: 0.1 }, [
       { role: 'system', content: p.system },
       { role: 'user', content: p.user },
     ]);
@@ -516,7 +533,8 @@ async function checkAnswers(questions: CustomQuestion[], ctx: DraftContext, ai: 
 
 /** A draft for the teacher: MiniMax when configured, else (or on any failure) the offline draft. */
 export async function draftAssignment(req: DraftRequest, ctx: DraftContext, ai?: MiniMaxConfig | null, newId?: (prefix: string) => string): Promise<DraftResult> {
-  if (!ai?.apiKey) return { draft: offlineDraft(req, ctx), source: 'offline', model: null };
+  if (!ai?.apiKey) return offlineResult(req, ctx);
+  const started = Date.now();
   try {
     const p = draftPrompt(req, ctx);
     const res = await minimaxChat({ ...ai, maxTokens: 12_000, timeoutMs: 120_000, temperature: 0.4 }, [
@@ -525,14 +543,78 @@ export async function draftAssignment(req: DraftRequest, ctx: DraftContext, ai?:
     ]);
     const raw = extractJson(res.content);
     const parts = parseDraftParts(raw, req, ctx, newId ?? defaultId);
-    const checked = await checkAnswers(parts.custom, ctx, ai);
-    // Questions left out by the second solution are replaced like any other: the draft is topped up.
+    const checked = await checkAnswers(parts.custom, ctx, ai, Math.max(CHECK_MIN_MS, Math.min(90_000, started + DRAFT_DEADLINE_MS - Date.now())));
     const dropped = [...parts.dropped, ...checked.dropped];
-    const { draft } = finishDraft((raw ?? {}) as Record<string, unknown>, parts.sections, checked.questions, dropped, req, ctx);
-    return { draft, source: 'minimax', model: res.model, ...(dropped.length ? { dropped } : {}), ...(checked.unchecked ? { unchecked: true } : {}) };
+    // The model often writes fewer questions than asked for, and some fail the checks: it writes
+    // the missing ones in smaller batches, then generated questions fill whatever is still missing.
+    const more = await refill(req, ctx, ai, parts.sections, checked.questions, started, newId ?? defaultId);
+    dropped.push(...more.dropped);
+    const { draft } = finishDraft((raw ?? {}) as Record<string, unknown>, parts.sections, more.questions, dropped, req, ctx);
+    const made = draftSize(draft);
+    return { draft, source: 'minimax', model: res.model, ...(dropped.length ? { dropped } : {}), ...(checked.unchecked || more.unchecked ? { unchecked: true } : {}), ...(made < req.count ? { short: { asked: req.count, made } } : {}) };
   } catch (e) {
-    return { draft: offlineDraft(req, ctx), source: 'offline', model: null, error: e instanceof Error ? e.message : String(e) };
+    return { ...offlineResult(req, ctx), error: e instanceof Error ? e.message : String(e) };
   }
+}
+
+/** The questions in a draft: each generated question and each question written for it. */
+export function draftSize(d: Pick<AssignmentDraft, 'sections' | 'custom'>): number {
+  return d.sections.reduce((t, s) => t + s.count, 0) + d.custom.length;
+}
+
+function offlineResult(req: DraftRequest, ctx: DraftContext): DraftResult {
+  const draft = offlineDraft(req, ctx);
+  const made = draftSize(draft);
+  return { draft, source: 'offline', model: null, ...(made < req.count ? { short: { asked: req.count, made } } : {}) };
+}
+
+/**
+ * The AI's own questions, with more written when the draft is short: the missing questions are asked
+ * for in batches of at most REFILL_BATCH, all at once, each told every question already there so it
+ * writes different ones; each batch is checked like the draft. Up to two rounds, while there is time
+ * before DRAFT_DEADLINE_MS.
+ */
+async function refill(req: DraftRequest, ctx: DraftContext, ai: MiniMaxConfig, sections: SkillSection[], custom: CustomQuestion[], started: number, newId: (prefix: string) => string): Promise<{ questions: CustomQuestion[]; dropped: string[]; unchecked?: boolean }> {
+  const formats = req.formats.filter((f) => f !== 'generated');
+  const questions = [...custom];
+  const dropped: string[] = [];
+  let unchecked = false;
+  for (let round = 0; round < 2 && formats.length; round++) {
+    const gap = req.count - draftSize({ sections, custom: questions });
+    const write = Math.min(REFILL_MAX_MS, started + DRAFT_DEADLINE_MS - CHECK_MIN_MS - Date.now());
+    if (gap <= 0 || write < REFILL_MIN_MS) break;
+    const sizes: number[] = [];
+    for (let left = gap; left > 0 && sizes.length < REFILL_CALLS; left -= REFILL_BATCH) sizes.push(Math.min(REFILL_BATCH, left));
+    const already = [...(req.existing ?? []), ...questions.map((q) => q.prompt.slice(0, EXISTING_LENGTH))];
+    const batches = await Promise.all(
+      sizes.map(async (count) => {
+        const more: DraftRequest = { ...req, count, formats, existing: already };
+        try {
+          const p = draftPrompt(more, ctx);
+          const res = await minimaxChat({ ...ai, maxTokens: 8000, timeoutMs: write, temperature: 0.6 }, [
+            { role: 'system', content: p.system },
+            { role: 'user', content: p.user },
+          ]);
+          const parts = parseDraftParts(extractJson(res.content), more, ctx, newId);
+          const checked = await checkAnswers(parts.custom.slice(0, count), ctx, ai, Math.max(CHECK_MIN_MS, started + DRAFT_DEADLINE_MS - Date.now()));
+          return { questions: checked.questions, dropped: [...parts.dropped, ...checked.dropped], unchecked: !!checked.unchecked };
+        } catch {
+          return { questions: [], dropped: [], unchecked: false };
+        }
+      }),
+    );
+    // Batches written at the same time can repeat each other.
+    const { kept, repeated } = withoutRepeats(
+      batches.flatMap((b) => b.questions),
+      already,
+    );
+    questions.push(...kept);
+    for (const b of batches) dropped.push(...b.dropped);
+    for (const q of repeated) dropped.push(`"${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? '…' : ''}": ${REPEAT_REASON}`);
+    unchecked ||= batches.some((b) => b.unchecked);
+    if (!kept.length) break;
+  }
+  return { questions, dropped, ...(unchecked ? { unchecked: true } : {}) };
 }
 
 // ---------------------------------------------------------------- one question again

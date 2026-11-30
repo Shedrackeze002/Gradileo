@@ -241,14 +241,20 @@ describe('a second, independent solution of the AI’s answers', () => {
 
   it('drafts, checks and tops up, and says when the answers could not be checked', async () => {
     const draft = { title: 'Quiz', instructions: '', rationale: 'r', sections: [{ skillId: 'm8-pythagoras-leg', count: 2, difficulty: 1 }], questions: [{ format: 'short', skillId: 'm8-pythagoras-leg', prompt: 'Legs 6 and 8: the hypotenuse?', value: 14, check: '6 + 8', solution: 's' }] };
-    const fetch = vi.fn().mockResolvedValueOnce(reply(draft)).mockImplementationOnce(async () => {
-      return reply({ answers: [{ id: 'q99', value: 10 }] });
-    });
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(reply(draft))
+      .mockImplementationOnce(async () => {
+        return reply({ answers: [{ id: 'q99', value: 10 }] });
+      })
+      // The draft is now one short, so the AI is asked for one more question; here it is busy.
+      .mockResolvedValueOnce(new Response('busy', { status: 503 }));
     vi.stubGlobal('fetch', fetch);
     // The second solution answers by the question's id, which the draft gives it.
     let k = 98;
     const one = await draftAssignment(request({ count: 3 }), ctx, { apiKey: 'k' }, (prefix) => `${prefix}${++k}`);
-    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch).toHaveBeenCalledTimes(3);
+    expect(one.short).toBeUndefined();
     expect(one.dropped).toEqual(['Question 1: a second, independent solution got 10, not 14']);
     expect(one.draft.custom).toEqual([]);
     expect(one.draft.sections.reduce((t, s) => t + s.count, 0)).toBe(3);
@@ -259,6 +265,38 @@ describe('a second, independent solution of the AI’s answers', () => {
     expect(two.source).toBe('minimax');
     expect(two.unchecked).toBe(true);
     expect(two.draft.custom).toHaveLength(1);
+  });
+
+  it('asks for the missing questions again when the draft is short, and says when it still is', async () => {
+    const q = (prompt: string, value: number, check: string) => ({ format: 'short', skillId: 'm8-pythagoras-leg', prompt, value, check, solution: 's' });
+    const first = { title: 'Quiz', instructions: '', rationale: 'r', questions: [q('A ladder of 10 m with its foot 6 m from a wall: how high does it reach?', 8, '(10^2 - 6^2)^0.5'), q('Legs 6 and 8: the hypotenuse?', 10, '(6^2 + 8^2)^0.5')] };
+    // The extra batch repeats the first question (with a comma added) and adds two new ones.
+    const more = { questions: [q('A ladder of 10 m, with its foot 6 m from a wall: how high does it reach?', 8, '(10^2 - 6^2)^0.5'), q('Legs 5 and 12: the hypotenuse?', 13, '(5^2 + 12^2)^0.5'), q('Legs 9 and 12: the hypotenuse?', 15, '(9^2 + 12^2)^0.5')] };
+    const asked: string[][] = [];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init: RequestInit) => {
+        const [system, user] = JSON.parse(String(init.body)).messages.map((m: { content: string }) => m.content);
+        if (/Solve each question yourself/.test(system)) return reply({ answers: [] });
+        const already = JSON.parse(user).alreadyInAssignment as string[] | undefined;
+        if (already) asked.push(already);
+        return reply(already ? more : first);
+      }),
+    );
+    const r = await draftAssignment(request({ count: 5, formats: ['short'] }), ctx, { apiKey: 'k' }, ids);
+    // First the three missing questions, told the two it has; then the one still missing, told all four.
+    expect(asked.map((a) => a.length)).toEqual([2, 4]);
+    expect(r.draft.custom.map((x) => x.prompt)).toEqual([first.questions[0].prompt, first.questions[1].prompt, more.questions[1].prompt, more.questions[2].prompt]);
+    expect(r.dropped?.filter((m) => m.endsWith('it repeats a question already in the assignment'))).toHaveLength(4);
+    expect(r.short).toEqual({ asked: 5, made: 4 });
+  });
+
+  it('fills a large draft with generated questions, up to 15 for a skill', async () => {
+    const offline = await draftAssignment(request({ count: 30, formats: ['generated'] }), ctx, null);
+    expect(offline.draft.sections.map((s) => s.count)).toEqual([15, 15]);
+    expect(offline.short).toBeUndefined();
+    const most = await draftAssignment(request({ count: 40, formats: ['generated'] }), ctx, null);
+    expect(most.short).toEqual({ asked: 40, made: 30 });
   });
 
   it('turns down a regenerated question whose second solution disagrees', async () => {
