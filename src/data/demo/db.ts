@@ -25,6 +25,7 @@ import type {
 } from '../types.ts';
 import { getItem, removeItem, setItem } from '@/lib/storage.ts';
 import type { DemoForumPost } from './forum.ts';
+import type { OwnAiInput } from '../api.ts';
 
 export interface DemoUser extends Profile {
   password: string;
@@ -58,6 +59,8 @@ export interface DemoDB {
   reminderLog: string[];
   aiKey: string | null;
   aiModel: string | null;
+  /** Each teacher's own AI service, by user id (added later; older saved demos lack it). */
+  ownAi?: Record<string, OwnAiInput & { updatedAt: string }>;
   /** Platform administration (added later; older saved demos may lack these). */
   settings?: PlatformSettings;
   audit?: DemoAuditRow[];

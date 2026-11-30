@@ -7,6 +7,7 @@ import type { Integrity } from '@engine/integrity.ts';
 import type { TutorAnswer, TutorChunk, TutorQuestion, TutorScript } from '@engine/ai/tutor.ts';
 import type { DraftRequest, DraftResult, RegenerateRequest, RegenerateResult } from '@engine/ai/builder.ts';
 import type { MarkResult } from '@engine/ai/marking.ts';
+import type { ProviderId } from '@engine/ai/providers.ts';
 import type { RubricLevels } from '@engine/rubric.ts';
 import type { ReportCardContent } from '@engine/ai/reportCard.ts';
 import type {
@@ -78,10 +79,29 @@ export interface SignUpInput {
 export type TutorReply<T> = T & { source: 'minimax' | 'offline'; model: string | null };
 
 export interface AiConfigStatus {
-  /** Whether live MiniMax analysis is available. */
+  /** Whether live AI analysis is available. */
   live: boolean;
   model: string | null;
   note: string;
+  /** The teacher's own AI service, when they added a key of their own (then without the platform's limits). */
+  own?: OwnAiInfo | null;
+}
+
+/** A teacher's own AI service, as they see it: never the key itself, only its last characters. */
+export interface OwnAiInfo {
+  provider: ProviderId;
+  model: string;
+  baseUrl: string;
+  hint: string;
+  updatedAt: string;
+}
+
+/** What the teacher types to add or change their own AI service. A blank key keeps the saved one. */
+export interface OwnAiInput {
+  provider: ProviderId;
+  model: string;
+  baseUrl: string;
+  apiKey: string;
 }
 
 export interface DataApi {
@@ -232,6 +252,11 @@ export interface DataApi {
 
   // AI teaching assistant
   aiStatus(): Promise<AiConfigStatus>;
+  /** A teacher's own AI service and key ("bring your own key"), used for their AI work in place of Gradileo's. */
+  getOwnAi(): Promise<OwnAiInfo | null>;
+  /** Tests the service with one small request, then saves it (the key encrypted on the server). */
+  saveOwnAi(input: OwnAiInput): Promise<OwnAiInfo>;
+  deleteOwnAi(): Promise<void>;
   listInsights(classId: string, studentId?: string | null): Promise<Insight[]>;
   generateInsight(classId: string, studentId: string | null): Promise<Insight>;
   setActionStatus(insightId: string, actionId: string, status: ProposedAction['status']): Promise<void>;

@@ -152,8 +152,14 @@ items ship or decisions change.
 - Question limits (owner, 30 Nov 2026): platform administrators can ask Draft with AI for any
   number of questions (up to 500), drafted 40 at a time, each round told the questions before
   it; teachers keep 40 a draft. The 15-question limit on a generated skill row is gone (it only
-  stops a runaway number now, at 100). Next: teachers bring their own AI key to go past the cap
-  (Gradileo stays free and non-commercial, and their own key pays for their extra use).
+  stops a runaway number now, at 100).
+- A teacher's own AI key (owner, 30 Nov 2026): Gradileo stays free and non-commercial, so instead
+  of a paid plan a teacher can add a key for an AI service they choose in Settings (OpenAI,
+  Anthropic, Google Gemini, MiniMax, Z.ai, Kimi, DeepSeek, OpenRouter, OpenCode Zen, Groq, Mistral,
+  Ollama or any OpenAI-compatible address) and the model they want. Their drafts, regenerated
+  questions, suggested marks, report cards and class analyses then go to that service, billed to
+  them, with up to 500 questions a draft and no hourly limits. The key is tested before it is
+  saved, stored encrypted in `teacher_ai_keys` and never shown again (only its last characters).
 
 ## Next, in order
 

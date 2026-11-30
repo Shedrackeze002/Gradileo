@@ -107,6 +107,14 @@ Notes:
   same key as the repository secret `MINIMAX_API_KEY`.
 - Analyses are limited to 60 per class per hour (`AI_INSIGHTS_PER_HOUR` changes this), and "Draft with
   AI" in the assignment builder to 30 drafts per teacher per hour (`AI_DRAFTS_PER_HOUR`).
+- A teacher can add their own AI key in *Settings → Your own AI key* (OpenAI, Anthropic, Google
+  Gemini, MiniMax, Z.ai, Kimi, DeepSeek, OpenRouter, OpenCode Zen, Groq, Mistral, Ollama or any
+  OpenAI-compatible address). Their AI work then goes to that service, billed to them, without the
+  hourly limits or the 40-question cap on a draft. The `ai-agent` function tests the key with one
+  request, then stores it encrypted (AES-GCM) in `teacher_ai_keys`, a table only the service role
+  can reach. The encryption key is derived from the optional `AI_KEY_SECRET` secret, or from the
+  service role key when that is unset; changing either makes saved keys unreadable, and teachers are
+  then asked to add theirs again.
 - To try MiniMax in the **demo**, a teacher can paste a key in *Class settings → AI teaching
   assistant*. That key is stored only in their browser.
 

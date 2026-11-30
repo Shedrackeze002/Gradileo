@@ -11,7 +11,7 @@ import { freshSeed } from '@engine/rng.ts';
 import { getCourse } from '@engine/curriculum/index.ts';
 import { isQuestionType, type StoredResponse } from '@engine/assemble.ts';
 import type { Integrity } from '@engine/integrity.ts';
-import type { AiConfigStatus, DataApi, SignUpInput, SubmissionFilter, TutorReply } from '../api.ts';
+import type { AiConfigStatus, DataApi, OwnAiInfo, OwnAiInput, SignUpInput, SubmissionFilter, TutorReply } from '../api.ts';
 import { offlineScript, type TutorAnswer, type TutorChunk, type TutorQuestion, type TutorScript } from '@engine/ai/tutor.ts';
 import type { DraftRequest, DraftResult, RegenerateRequest, RegenerateResult } from '@engine/ai/builder.ts';
 import type { MarkResult } from '@engine/ai/marking.ts';
@@ -876,6 +876,18 @@ export class SupabaseApi implements DataApi {
     } catch (e) {
       return { live: false, model: null, note: `AI service unavailable: ${(e as Error).message}` };
     }
+  }
+
+  async getOwnAi(): Promise<OwnAiInfo | null> {
+    return (await this.invoke<{ own: OwnAiInfo | null }>('ai-agent', { action: 'own_ai_get' })).own;
+  }
+
+  async saveOwnAi(input: OwnAiInput): Promise<OwnAiInfo> {
+    return (await this.invoke<{ own: OwnAiInfo }>('ai-agent', { action: 'own_ai_save', settings: input })).own;
+  }
+
+  async deleteOwnAi(): Promise<void> {
+    await this.invoke('ai-agent', { action: 'own_ai_delete' });
   }
 
   async listInsights(classId: string, studentId?: string | null) {

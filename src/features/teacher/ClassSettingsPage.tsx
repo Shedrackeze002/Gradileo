@@ -316,7 +316,7 @@ function AiCard({ classId, autopilot, onAutopilot }: { classId: string; autopilo
           </div>
         ) : (
           <div className="rounded-xl bg-surface-2/60 p-4 text-sm text-ink-2">
-            The MiniMax key is configured on the server (<code>MINIMAX_API_KEY</code> secret on the <code>ai-agent</code> edge function). Without it, Gradileo uses its offline analyst so insights always work. See <code>docs/SETUP.md</code>.
+            The MiniMax key is configured on the server (<code>MINIMAX_API_KEY</code> secret on the <code>ai-agent</code> edge function). Without it, Gradileo uses its offline analyst so insights always work. See <code>docs/SETUP.md</code>. A teacher can also add their own AI key in Settings, used for their AI work without Gradileo’s limits.
           </div>
         )}
       </CardBody>
