@@ -142,6 +142,13 @@ items ship or decisions change.
   questions already there and told not to repeat them, and any question it writes that copies
   one of them (or another in the same draft) is left out and the teacher is told how many.
   Generated questions are topped up so the number added is still the number asked for.
+- Draft with AI gives the number of questions asked for (owner, 30 Nov 2026): asking for 40 gave
+  28, 16 or 37, because the AI often writes fewer questions than asked, the ones that failed the
+  checks or repeated a question were not replaced, and generated questions stopped at 6 for a
+  skill. The AI is now asked again for the missing questions, in batches of up to 10 written at
+  once and checked the same way, then generated questions fill the rest, up to 15 for a skill.
+  When a draft still cannot reach the number (for example with only AI-written questions and
+  little time left), the builder says how many it has and how to add the rest.
 
 ## Next, in order
 

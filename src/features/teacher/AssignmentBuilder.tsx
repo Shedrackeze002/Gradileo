@@ -28,7 +28,7 @@ import { VideoEmbed, videoEmbedUrl } from '@/features/lessons/LessonBlocks.tsx';
 import { fmtDateTime, fromLocalInput, toLocalInput } from '@/lib/dates.ts';
 import { uid } from '@/lib/ids.ts';
 import { cn } from '@/lib/cn.ts';
-import { REPEAT_REASON, withoutRepeats, writtenFormatOf, type DraftResult, type DraftType } from '@engine/ai/builder.ts';
+import { MAX_SKILL_COUNT, REPEAT_REASON, withoutRepeats, writtenFormatOf, type DraftResult, type DraftType } from '@engine/ai/builder.ts';
 import { adviseSettings, classPace, estimateWork } from '@engine/timing.ts';
 import { TypeIcon } from '../shared/TypeIcon.tsx';
 import { skillLabel } from '../shared/derive.ts';
@@ -216,13 +216,29 @@ function lessonsInDraft(d: Draft, courseId: string, published: Set<string>): str
   return newest ? [newest.id] : [];
 }
 
-/** Sections with a draft's added: a skill already there gets the extra questions. */
-function mergeSections(a: SkillSection[], b: SkillSection[]): SkillSection[] {
+/**
+ * Sections with a draft's added: a skill already there gets the extra questions, up to the most a
+ * skill row can have, and any beyond that go to the draft's other skills that still have room.
+ */
+export function mergeSections(a: SkillSection[], b: SkillSection[]): SkillSection[] {
   const out = a.map((s) => ({ ...s }));
+  let over = 0;
   for (const s of b) {
-    const same = out.find((x) => x.skillId === s.skillId);
-    if (same) same.count = Math.min(15, same.count + s.count);
-    else out.push({ ...s });
+    let row = out.find((x) => x.skillId === s.skillId);
+    if (!row) {
+      row = { ...s, count: 0 };
+      out.push(row);
+    }
+    const add = Math.min(s.count, MAX_SKILL_COUNT - row.count);
+    row.count += add;
+    over += s.count - add;
+  }
+  for (const row of out) {
+    if (!over) break;
+    if (!b.some((x) => x.skillId === row.skillId)) continue;
+    const add = Math.min(over, MAX_SKILL_COUNT - row.count);
+    row.count += add;
+    over -= add;
   }
   return out;
 }
@@ -293,14 +309,18 @@ export default function AssignmentBuilder() {
     setDraft({ ...d, type, content: { ...content, shuffle: type === 'exam' || type === 'quiz' ? true : content.shuffle }, settings: { ...DEFAULT_SETTINGS[type] }, dueAt: d.id ? d.dueAt : defaultDue(type), allowLate: type !== 'exam' });
   }
 
-  function applyDraft(r: DraftResult, mode: DraftMode) {
+  function applyDraft(r: DraftResult, mode: DraftMode, asked: number) {
     const x = r.draft;
     // Added questions never repeat one already in the assignment (the AI was told; this catches any it wrote anyway).
     const added = mode === 'add' ? withoutRepeats(x.custom, d.content.custom.map((q) => q.prompt)) : { kept: x.custom, repeated: [] };
     const content = { ...d.content, sections: mode === 'add' ? mergeSections(d.content.sections, x.sections) : x.sections, custom: mode === 'add' ? [...d.content.custom, ...added.kept] : x.custom };
     const repeats = (r.dropped ?? []).filter((m) => m.endsWith(REPEAT_REASON)).length + added.repeated.length;
     const failed = (r.dropped ?? []).filter((m) => !m.endsWith(REPEAT_REASON)).length;
+    const n = content.sections.reduce((t, s) => t + s.count, 0) + content.custom.length;
+    const before = mode === 'add' ? questionCount(d) : 0;
+    const made = n - before;
     const notes = [
+      made < asked ? `You asked for ${asked} question${asked === 1 ? '' : 's'}, but only ${made} could be made that passed the checks, so the draft has ${made}. Press Draft with AI again to add the rest (it adds to these and does not repeat them), or add your own below.` : '',
       x.rationale,
       failed ? `${failed} question${failed === 1 ? '' : 's'} the AI wrote did not pass the checks and ${failed === 1 ? 'was' : 'were'} left out.` : '',
       repeats ? `${repeats} question${repeats === 1 ? '' : 's'} the AI wrote repeated ${repeats === 1 ? 'one' : 'ones'} already in this assignment and ${repeats === 1 ? 'was' : 'were'} left out.` : '',
@@ -310,9 +330,11 @@ export default function AssignmentBuilder() {
     setDraft({ ...d, title: d.title.trim() ? d.title : x.title, instructions: d.instructions.trim() ? d.instructions : x.instructions, content, aiRationale: notes.join(' ') || null });
     setDrafting(false);
     setAdvising(true);
-    const n = content.sections.reduce((t, s) => t + s.count, 0) + content.custom.length;
-    const before = mode === 'add' ? questionCount(d) : 0;
-    toast({ kind: 'success', title: before ? `Added ${n - before} question${n - before === 1 ? '' : 's'}: ${n} in all` : `Drafted: ${n} question${n === 1 ? '' : 's'}`, body: x.custom.length ? 'Check each question the AI wrote (marked below), preview it as a student, then publish.' : 'Preview it as a student, adjust anything, then publish.' });
+    toast({
+      kind: made < asked ? 'info' : 'success',
+      title: (before ? `Added ${made} question${made === 1 ? '' : 's'}: ${n} in all` : `Drafted: ${n} question${n === 1 ? '' : 's'}`) + (made < asked ? ` of the ${asked} you asked for` : ''),
+      body: made < asked ? 'The note at the top of the builder says why and how to add the rest.' : x.custom.length ? 'Check each question the AI wrote (marked below), preview it as a student, then publish.' : 'Preview it as a student, adjust anything, then publish.',
+    });
   }
 
   async function onSave(andPublish: boolean) {
@@ -767,7 +789,7 @@ function SectionsEditor({ d, setContent, onAdd, mastery, published, courseId }: 
                   <Minus className="h-4 w-4" />
                 </IconButton>
                 <span className="w-6 text-center text-sm font-semibold tabular-nums">{s.count}</span>
-                <IconButton label="More" className="h-8 w-8" onClick={() => update(i, { count: Math.min(15, s.count + 1) })}>
+                <IconButton label="More" className="h-8 w-8" onClick={() => update(i, { count: Math.min(MAX_SKILL_COUNT, s.count + 1) })}>
                   <Plus className="h-4 w-4" />
                 </IconButton>
               </div>
