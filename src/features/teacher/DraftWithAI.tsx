@@ -9,7 +9,8 @@ import { Sparkles } from 'lucide-react';
 import { TYPE_LABEL, type AssignmentType } from '@engine/assemble.ts';
 import { draftInRounds, MAX_ADMIN_DRAFT_QUESTIONS, MAX_DRAFT_QUESTIONS, type DraftFormat, type DraftRequest, type DraftResult, type DraftType } from '@engine/ai/builder.ts';
 import { getCourse, lessonById } from '@engine/curriculum/index.ts';
-import { useDraftAssignment } from '@/data/hooks.ts';
+import { useAiStatus, useDraftAssignment } from '@/data/hooks.ts';
+import { Link } from 'react-router-dom';
 import { useMe } from '@/features/auth/AuthProvider.tsx';
 import { Badge, Button, Checkbox, Modal, Select, Switch, Textarea } from '@/components/ui/index.ts';
 import { cn } from '@/lib/cn.ts';
@@ -59,9 +60,12 @@ export function DraftWithAI({
   const [notes, setNotes] = useState('');
   const [mode, setMode] = useState<DraftMode>('add');
   const draft = useDraftAssignment(classId);
-  // Administrators may ask for any number: the draft is then made in rounds of MAX_DRAFT_QUESTIONS.
+  // Administrators, and teachers using their own AI key (billed to them), may ask for any number:
+  // the draft is then made in rounds of MAX_DRAFT_QUESTIONS.
   const me = useMe();
-  const max = me.platformAdmin && !me.disabled ? MAX_ADMIN_DRAFT_QUESTIONS : MAX_DRAFT_QUESTIONS;
+  const ownKey = !!useAiStatus().data?.own;
+  const admin = me.platformAdmin && !me.disabled;
+  const max = admin || ownKey ? MAX_ADMIN_DRAFT_QUESTIONS : MAX_DRAFT_QUESTIONS;
   const [busy, setBusy] = useState(false);
   const [made, setMade] = useState(0);
   const [failed, setFailed] = useState<string | null>(null);
@@ -151,7 +155,19 @@ export function DraftWithAI({
           <label className="block">
             <span className="label">{hasContent && mode === 'add' ? 'Questions to add' : 'Number of questions'}</span>
             <input type="number" min={1} max={max} className="input" value={count} onChange={(e) => setCount(Math.max(1, Math.min(max, Math.round(Number(e.target.value) || 1))))} />
-            {max > MAX_DRAFT_QUESTIONS && <span className="mt-1 block text-xs text-ink-3">As an administrator you can ask for up to {max}. Over {MAX_DRAFT_QUESTIONS}, they are drafted {MAX_DRAFT_QUESTIONS} at a time, about a minute for each.</span>}
+            {max > MAX_DRAFT_QUESTIONS ? (
+              <span className="mt-1 block text-xs text-ink-3">
+                {admin ? 'As an administrator' : 'With your own AI key'} you can ask for up to {max}. Over {MAX_DRAFT_QUESTIONS}, they are drafted {MAX_DRAFT_QUESTIONS} at a time, about a minute for each.
+              </span>
+            ) : (
+              <span className="mt-1 block text-xs text-ink-3">
+                Up to {MAX_DRAFT_QUESTIONS} with Gradileo’s AI. For more, add your own AI key in{' '}
+                <Link className="text-brand hover:underline" to="/settings" target="_blank" rel="noreferrer">
+                  Settings
+                </Link>
+                .
+              </span>
+            )}
           </label>
           <div>
             <span className="label">Difficulty</span>

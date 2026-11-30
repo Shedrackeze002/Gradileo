@@ -14,7 +14,7 @@ import { Rng } from '@engine/rng.ts';
 import { refSkillIds } from '@/lib/useSkills.ts';
 import { dueReminders } from '@engine/reminders.ts';
 import { draftFromAction } from '@engine/actions.ts';
-import { generateInsight, DEFAULT_MODEL, buildStudentContext } from '@engine/ai/index.ts';
+import { generateInsight, DEFAULT_MODEL, buildStudentContext, keyHint, normalizeOwnAi, PROVIDERS, testAi, type MiniMaxConfig } from '@engine/ai/index.ts';
 import { writeReportCard, type ReportCardContent } from '@engine/ai/reportCard.ts';
 import { answerTutorQuestion, normalizeChunk, normalizeQuestion, writeTutorScript, type TutorAnswer, type TutorChunk, type TutorQuestion, type TutorScript } from '@engine/ai/tutor.ts';
 import { classMastery, draftAssignment, draftContext, normalizeDraftRequest, normalizeRegenerateRequest, regenerateQuestion, type DraftRequest, type DraftResult, type RegenerateRequest, type RegenerateResult } from '@engine/ai/builder.ts';
@@ -23,7 +23,7 @@ import type { SkillState } from '@engine/mastery.ts';
 import type { RubricLevels } from '@engine/rubric.ts';
 import { exitCount, isLocked, mergeIntegrity, overtimeLabel, overtimeSeconds, type Integrity } from '@engine/integrity.ts';
 import { DEMO_EMAIL_CODE } from './emailCode.ts';
-import type { AiConfigStatus, DataApi, SignUpInput, SubmissionFilter, TutorReply } from '../api.ts';
+import type { AiConfigStatus, DataApi, OwnAiInfo, OwnAiInput, SignUpInput, SubmissionFilter, TutorReply } from '../api.ts';
 import type {
   AdminAuditEntry,
   AdminClassRow,
@@ -1475,12 +1475,54 @@ export class DemoApi implements DataApi {
     return { key: this.db.aiKey, model: this.db.aiModel };
   }
 
-  private aiConfig() {
+  /** The signed-in teacher's own AI service in the demo (kept in this browser), as the server keeps it encrypted. */
+  private ownAi() {
+    const me = this.meOrNull();
+    return me?.role === 'teacher' ? (this.db.ownAi?.[me.id] ?? null) : null;
+  }
+
+  private ownInfo(): OwnAiInfo | null {
+    const o = this.ownAi();
+    return o ? { provider: o.provider, model: o.model, baseUrl: o.baseUrl, hint: keyHint(o.apiKey), updatedAt: o.updatedAt } : null;
+  }
+
+  async getOwnAi(): Promise<OwnAiInfo | null> {
+    await this.ready;
+    return this.ownInfo();
+  }
+
+  async saveOwnAi(input: OwnAiInput): Promise<OwnAiInfo> {
+    await this.ready;
+    const me = this.me();
+    if (me.role !== 'teacher') throw new Error('Only teachers can add their own AI key.');
+    const saved = this.ownAi();
+    const settings = normalizeOwnAi({ ...input, apiKey: input.apiKey || (saved?.provider === input.provider ? saved.apiKey : '') });
+    try {
+      await testAi(settings);
+    } catch (e) {
+      throw new Error(`The test request to ${PROVIDERS[settings.provider].label} did not work, so nothing was saved. ${(e as Error).message.slice(0, 300)}`);
+    }
+    this.db.ownAi = { ...this.db.ownAi, [me.id]: { ...settings, updatedAt: nowIso() } };
+    this.persist();
+    return this.ownInfo()!;
+  }
+
+  async deleteOwnAi(): Promise<void> {
+    await this.ready;
+    if (this.db.ownAi) delete this.db.ownAi[this.me().id];
+    this.persist();
+  }
+
+  private aiConfig(): MiniMaxConfig | null {
+    const own = this.ownAi();
+    if (own) return { provider: own.provider, apiKey: own.apiKey, model: own.model, baseUrl: own.baseUrl };
     return this.db.aiKey ? { apiKey: this.db.aiKey, model: this.db.aiModel || DEFAULT_MODEL } : null;
   }
 
   async aiStatus(): Promise<AiConfigStatus> {
     await this.ready;
+    const own = this.ownInfo();
+    if (own) return { live: true, model: own.model, own, note: `Using your own ${PROVIDERS[own.provider].label} key with ${own.model}, called from this browser. If it is unavailable, the offline analyst answers instead.` };
     return this.db.aiKey
       ? { live: true, model: this.db.aiModel || DEFAULT_MODEL, note: 'Demo mode: calling MiniMax directly from this browser with your key.' }
       : { live: false, model: null, note: 'Demo mode uses Gradileo’s offline analyst. Add a MiniMax key in Settings, or connect Supabase for production AI.' };

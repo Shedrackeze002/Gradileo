@@ -17,6 +17,16 @@ export * from './tutor.ts';
 export * from './builder.ts';
 export * from './marking.ts';
 export * from './reportCard.ts';
+export * from './providers.ts';
+
+/**
+ * Checks a teacher's own AI before it is saved: one tiny request. Throws with the service's own
+ * message (cut short) when the key, model or address does not work.
+ */
+export async function testAi(cfg: MiniMaxConfig): Promise<string> {
+  const res = await minimaxChat({ ...cfg, maxTokens: 1024, timeoutMs: 45_000 }, [{ role: 'user', content: 'Reply with the single word OK.' }]);
+  return res.model;
+}
 
 export interface InsightResult {
   data: InsightData;

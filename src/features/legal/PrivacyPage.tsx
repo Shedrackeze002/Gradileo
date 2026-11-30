@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      updated="November 11, 2026"
+      updated="November 30, 2026"
       intro={
         <>
           <p>
@@ -121,6 +121,12 @@ export default function PrivacyPage() {
           asked or answered. These records are needed only for the last day, and records older than a day are deleted from time to time while
           the AI tutor is in use.
         </p>
+        <p>
+          A teacher can add their own key for an AI service they choose (such as OpenAI, Anthropic, Google Gemini or MiniMax) in Settings. Their
+          analyses, assignment drafts, suggested marks and report card drafts then go to that service instead of MiniMax, with the same information
+          described above and never a student’s name or email address, under that service’s own terms with the teacher. Gradileo stores the key
+          encrypted, uses it only for that teacher’s requests and deletes it when the teacher removes it.
+        </p>
         <p>The student coach and the course placement check run inside the student’s browser and do not send information to an AI provider.</p>
       </Section>
 
@@ -142,7 +148,7 @@ export default function PrivacyPage() {
             <strong>Cloudflare</strong>: hosts the Gradileo website, counts visits to it without cookies (section 6) and handles email sent to gradileo.com addresses.
           </li>
           <li>
-            <strong>MiniMax</strong>: the AI model provider for teacher-requested analyses, assignment drafts, suggested marks, report card drafts and the AI tutor, as described in section 3.
+            <strong>MiniMax</strong>: the AI model provider for teacher-requested analyses, assignment drafts, suggested marks, report card drafts and the AI tutor, as described in section 3, unless a teacher chose their own AI service for their requests.
           </li>
           <li>
             <strong>Resend</strong>: our email delivery provider. It sends account emails (such as the one that confirms a new account’s email address)

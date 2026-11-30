@@ -9,6 +9,7 @@ import { Avatar, Badge, Button, Card, CardBody, CardHeader, Input, PageHeader, u
 import { useTheme } from '@/lib/theme.ts';
 import { cn } from '@/lib/cn.ts';
 import { NotificationEmailCard } from './NotificationEmailCard.tsx';
+import { OwnAiCard } from './OwnAiCard.tsx';
 
 const COLORS = ['#6a43e3', '#2a78d6', '#0e8a6a', '#c2410c', '#be185d', '#7c3aed', '#0f766e', '#b45309', '#4338ca', '#475569'];
 
@@ -139,6 +140,8 @@ export default function SettingsPage() {
       </Card>
 
       {noEmail && <NotificationEmailCard />}
+
+      {me.role === 'teacher' && <OwnAiCard />}
 
       <Card>
         <CardHeader title="Password" icon={<KeyRound className="h-5 w-5" />} />
