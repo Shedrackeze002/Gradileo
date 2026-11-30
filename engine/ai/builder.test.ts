@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CustomQuestion } from '../assemble.ts';
-import { answerCheckPrompt, applyAnswerChecks, checkValue, draftAssignment, draftContext, draftPrompt, normalizeDraftRequest, normalizeRegenerateRequest, offlineDraft, parseDraft, parseRegenerated, regenerateQuestion, regeneratePrompt, repairLatex, sameQuestion, withoutRepeats, writtenFormatOf, type DraftRequest, type RegenerateRequest } from './builder.ts';
+import { answerCheckPrompt, applyAnswerChecks, draftInRounds, draftSize, checkValue, draftAssignment, draftContext, draftPrompt, normalizeDraftRequest, normalizeRegenerateRequest, offlineDraft, parseDraft, parseRegenerated, regenerateQuestion, regeneratePrompt, repairLatex, sameQuestion, withoutRepeats, writtenFormatOf, type DraftRequest, type RegenerateRequest } from './builder.ts';
 
 const request = (patch: Partial<DraftRequest> = {}): DraftRequest => ({
   type: 'homework',
@@ -291,12 +291,42 @@ describe('a second, independent solution of the AI’s answers', () => {
     expect(r.short).toEqual({ asked: 5, made: 4 });
   });
 
-  it('fills a large draft with generated questions, up to 15 for a skill', async () => {
+  it('fills a large draft with generated questions, spread over the skills', async () => {
     const offline = await draftAssignment(request({ count: 30, formats: ['generated'] }), ctx, null);
     expect(offline.draft.sections.map((s) => s.count)).toEqual([15, 15]);
     expect(offline.short).toBeUndefined();
     const most = await draftAssignment(request({ count: 40, formats: ['generated'] }), ctx, null);
-    expect(most.short).toEqual({ asked: 40, made: 30 });
+    expect(most.draft.sections.map((s) => s.count)).toEqual([20, 20]);
+    expect(most.short).toBeUndefined();
+  });
+
+  it('drafts more than 40 questions in rounds, each told the questions before it', async () => {
+    const asked: Array<{ count: number; existing: number }> = [];
+    let k = 0;
+    const round = async (r: DraftRequest) => {
+      asked.push({ count: r.count, existing: r.existing?.length ?? 0 });
+      const written = Math.min(r.count, 10);
+      // The third round repeats a question from the first.
+      const custom = [...Array(written)].map((_, i) => ({ id: `q${++k}`, kind: 'text' as const, prompt: asked.length === 3 && i === 0 ? 'Question number 1 about right triangles and their sides' : `Question number ${k} about right triangles and their sides`, accepted: ['x'], points: 1, aiWritten: true as const }));
+      return { draft: { title: 't', instructions: '', rationale: 'r', sections: [{ skillId: 'm8-pythagoras-leg', count: r.count - written, difficulty: 'mixed' as const }], custom }, source: 'minimax' as const, model: 'm' };
+    };
+    const made: number[] = [];
+    const r = await draftInRounds(request({ count: 100 }), round, (n) => made.push(n));
+    // The repeat leaves the third round one short, so a fourth asks for the last question.
+    expect(asked).toEqual([{ count: 40, existing: 0 }, { count: 40, existing: 10 }, { count: 20, existing: 20 }, { count: 1, existing: 29 }]);
+    expect(made).toEqual([40, 80, 99, 100]);
+    expect(r.draft.sections).toEqual([{ skillId: 'm8-pythagoras-leg', count: 70, difficulty: 'mixed' }]);
+    expect(draftSize(r.draft)).toBe(100);
+    expect(r.short).toBeUndefined();
+    expect(r.dropped).toHaveLength(1);
+    // A round that fails keeps what was made; a first round that fails is an error.
+    let calls = 0;
+    const flaky = async (q: DraftRequest) => {
+      if (++calls === 2) throw new Error('busy');
+      return round(q);
+    };
+    expect((await draftInRounds(request({ count: 80 }), flaky)).short?.made).toBe(40);
+    await expect(draftInRounds(request({ count: 80 }), async () => Promise.reject(new Error('off')))).rejects.toThrow('off');
   });
 
   it('turns down a regenerated question whose second solution disagrees', async () => {

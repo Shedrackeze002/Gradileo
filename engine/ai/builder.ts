@@ -90,8 +90,16 @@ export interface DraftResult {
 }
 
 export const MAX_DRAFT_QUESTIONS = 40;
-/** The most generated questions one skill row can have (the builder's + button stops here too). */
-export const MAX_SKILL_COUNT = 15;
+/**
+ * The most generated questions one skill row can have (the builder's + button stops here too). Every
+ * question gives each student fresh numbers, so this is only a guard against a runaway number.
+ */
+export const MAX_SKILL_COUNT = 100;
+/**
+ * A platform administrator may ask for more than MAX_DRAFT_QUESTIONS: the browser then drafts in
+ * rounds of MAX_DRAFT_QUESTIONS (each one request to the AI, within its time limit) up to this many.
+ */
+export const MAX_ADMIN_DRAFT_QUESTIONS = 500;
 /** Questions the AI writes in one extra call when a draft comes back short, and the calls made at once. */
 const REFILL_BATCH = 10;
 const REFILL_CALLS = 3;
@@ -555,6 +563,59 @@ export async function draftAssignment(req: DraftRequest, ctx: DraftContext, ai?:
   } catch (e) {
     return { ...offlineResult(req, ctx), error: e instanceof Error ? e.message : String(e) };
   }
+}
+
+/**
+ * A draft of any size, made in rounds of at most MAX_DRAFT_QUESTIONS: each round is told every
+ * question written so far (the most recent MAX_EXISTING), its skills are added together and its
+ * written questions are kept unless they repeat one already there. A round that fails or adds
+ * nothing ends the drafting with what was made, marked short (so does a later round that fell back
+ * to generated questions when they were not allowed).
+ */
+export async function draftInRounds(req: DraftRequest, draft: (r: DraftRequest) => Promise<DraftResult>, progress?: (made: number) => void): Promise<DraftResult> {
+  let out: DraftResult | null = null;
+  const existing = req.existing ?? [];
+  for (let made = 0; made < req.count; ) {
+    const round: DraftRequest = { ...req, count: Math.min(MAX_DRAFT_QUESTIONS, req.count - made), existing: [...existing, ...(out?.draft.custom ?? []).map((q) => q.prompt.slice(0, EXISTING_LENGTH))].slice(-MAX_EXISTING) };
+    let r: DraftResult;
+    try {
+      r = await draft(round);
+    } catch (e) {
+      if (!out) throw e;
+      break;
+    }
+    // A later round the AI could not write falls back to generated questions: only use those when
+    // the teacher allowed them.
+    if (out && r.source === 'offline' && !req.formats.includes('generated')) break;
+    const before = made;
+    out = out ? combineDrafts(out, r, existing) : r;
+    made = draftSize(out.draft);
+    progress?.(made);
+    if (made <= before) break;
+  }
+  const result = out!;
+  const made = draftSize(result.draft);
+  const { short: _short, ...rest } = result;
+  return { ...rest, ...(made < req.count ? { short: { asked: req.count, made } } : {}) };
+}
+
+/** Two rounds of a draft as one: the first round's title and notes, both rounds' questions. */
+export function combineDrafts(a: DraftResult, b: DraftResult, existing: readonly string[] = []): DraftResult {
+  const sections = a.draft.sections.map((s) => ({ ...s }));
+  for (const s of b.draft.sections) {
+    const row = sections.find((x) => x.skillId === s.skillId);
+    if (row) row.count = Math.min(MAX_SKILL_COUNT, row.count + s.count);
+    else sections.push({ ...s });
+  }
+  const { kept, repeated } = withoutRepeats(b.draft.custom, [...existing, ...a.draft.custom.map((q) => q.prompt)]);
+  const dropped = [...(a.dropped ?? []), ...(b.dropped ?? []), ...repeated.map((q) => `"${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? '…' : ''}": ${REPEAT_REASON}`)];
+  return {
+    draft: { ...a.draft, sections, custom: [...a.draft.custom, ...kept] },
+    source: a.source === 'minimax' || b.source === 'minimax' ? 'minimax' : 'offline',
+    model: a.model ?? b.model,
+    ...(dropped.length ? { dropped } : {}),
+    ...(a.unchecked || b.unchecked ? { unchecked: true } : {}),
+  };
 }
 
 /** The questions in a draft: each generated question and each question written for it. */

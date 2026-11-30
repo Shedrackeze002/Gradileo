@@ -149,6 +149,11 @@ items ship or decisions change.
   once and checked the same way, then generated questions fill the rest, up to 15 for a skill.
   When a draft still cannot reach the number (for example with only AI-written questions and
   little time left), the builder says how many it has and how to add the rest.
+- Question limits (owner, 30 Nov 2026): platform administrators can ask Draft with AI for any
+  number of questions (up to 500), drafted 40 at a time, each round told the questions before
+  it; teachers keep 40 a draft. The 15-question limit on a generated skill row is gone (it only
+  stops a runaway number now, at 100). Next: teachers bring their own AI key to go past the cap
+  (Gradileo stays free and non-commercial, and their own key pays for their extra use).
 
 ## Next, in order
 
