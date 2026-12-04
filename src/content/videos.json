@@ -125553,7 +125553,7 @@
   "p10-1-1": {
     "lessonId": "p10-1-1",
     "title": "Quantities, Units and Vectors",
-    "duration": 292,
+    "duration": 353,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125562,37 +125562,41 @@
       },
       {
         "title": "A number needs a unit",
-        "t": 17.637
+        "t": 33
       },
       {
         "title": "SI units",
-        "t": 52.299
+        "t": 67.522
       },
       {
         "title": "Prefixes",
-        "t": 80.851
+        "t": 96.074
       },
       {
         "title": "Kilometres per hour",
-        "t": 132.159
+        "t": 147.382
       },
       {
         "title": "Scalars and vectors",
-        "t": 182.796
+        "t": 198.019
       },
       {
         "title": "Your turn",
-        "t": 227.551
+        "t": 242.774
       },
       {
-        "title": "Summary",
-        "t": 258.902
+        "title": "Recap",
+        "t": 274.125
+      },
+      {
+        "title": "A spacecraft and a unit",
+        "t": 310.131
       }
     ],
     "cues": [
       {
         "id": "p10-1-1:q",
-        "t": 237.338,
+        "t": 252.561,
         "prompt": "A car travels at 90 km/h. What is its speed in metres per second?",
         "choices": [
           "$324\\ \\text{m/s}$",
@@ -125608,7 +125612,7 @@
   "p10-1-2": {
     "lessonId": "p10-1-2",
     "title": "Speed, Distance and Time",
-    "duration": 280,
+    "duration": 348,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125617,37 +125621,41 @@
       },
       {
         "title": "What speed means",
-        "t": 16.748
+        "t": 40.729
       },
       {
         "title": "A faster cart",
-        "t": 45.505
+        "t": 69.486
       },
       {
         "title": "The speed formula",
-        "t": 72.554
+        "t": 96.536
       },
       {
         "title": "Finding a distance or a time",
-        "t": 100.541
+        "t": 124.523
       },
       {
         "title": "Average speed",
-        "t": 141.39
+        "t": 165.372
       },
       {
         "title": "Your turn",
-        "t": 208.422
+        "t": 232.404
       },
       {
-        "title": "Summary",
-        "t": 251.381
+        "title": "Recap",
+        "t": 275.363
+      },
+      {
+        "title": "The runner and the car",
+        "t": 302.804
       }
     ],
     "cues": [
       {
         "id": "p10-1-2:q",
-        "t": 224.312,
+        "t": 248.294,
         "prompt": "A runner covers 240 m in the first 40 s of a run, then 160 m in the next 60 s. What is the runner’s average speed for the whole run?",
         "choices": [
           "$6\\ \\text{m/s}$",
@@ -125663,7 +125671,7 @@
   "p10-1-3": {
     "lessonId": "p10-1-3",
     "title": "Displacement and Velocity",
-    "duration": 292,
+    "duration": 335,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125672,33 +125680,37 @@
       },
       {
         "title": "Distance and displacement",
-        "t": 20.113
+        "t": 34.405
       },
       {
         "title": "Positive and negative",
-        "t": 67.711
+        "t": 82.003
       },
       {
         "title": "Velocity",
-        "t": 112.965
+        "t": 127.257
       },
       {
         "title": "Average speed and average velocity",
-        "t": 163.114
+        "t": 177.406
       },
       {
         "title": "Your turn",
-        "t": 216.155
+        "t": 230.447
       },
       {
-        "title": "Summary",
-        "t": 262.394
+        "title": "Recap",
+        "t": 276.686
+      },
+      {
+        "title": "Back to the track",
+        "t": 307.499
       }
     ],
     "cues": [
       {
         "id": "p10-1-3:q",
-        "t": 234.563,
+        "t": 248.855,
         "prompt": "A swimmer swims one 50 m length of a pool in 40 s, then turns and swims 50 m back to the start in 60 s. What are the average speed and the average velocity for the whole swim?",
         "choices": [
           "speed 1 m/s, velocity 0 m/s",
@@ -125714,7 +125726,7 @@
   "p10-1-4": {
     "lessonId": "p10-1-4",
     "title": "Acceleration",
-    "duration": 294,
+    "duration": 361,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125723,37 +125735,41 @@
       },
       {
         "title": "A changing velocity",
-        "t": 20.801
+        "t": 33.952
       },
       {
         "title": "Fast or accelerating?",
-        "t": 64.414
+        "t": 77.565
       },
       {
         "title": "The acceleration formula",
-        "t": 106.486
+        "t": 119.637
       },
       {
         "title": "Slowing down",
-        "t": 145.709
+        "t": 158.86
       },
       {
         "title": "Predicting a velocity",
-        "t": 187.086
+        "t": 200.237
       },
       {
         "title": "Your turn",
-        "t": 228.079
+        "t": 241.23
       },
       {
-        "title": "Summary",
-        "t": 261.469
+        "title": "Recap",
+        "t": 274.62
+      },
+      {
+        "title": "Back to the two cars",
+        "t": 308.702
       }
     ],
     "cues": [
       {
         "id": "p10-1-4:q",
-        "t": 240.317,
+        "t": 253.468,
         "prompt": "A car speeds up from 6 m/s to 21 m/s in 5 s. What is its acceleration?",
         "choices": [
           "$5.4\\ \\text{m/s}^2$",
@@ -125769,7 +125785,7 @@
   "p10-1-5": {
     "lessonId": "p10-1-5",
     "title": "Motion Graphs",
-    "duration": 255,
+    "duration": 275,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125778,33 +125794,33 @@
       },
       {
         "title": "Distance-time graphs",
-        "t": 20.593
+        "t": 33.26
       },
       {
         "title": "A curved line",
-        "t": 74.575
+        "t": 87.242
       },
       {
         "title": "Velocity-time graphs",
-        "t": 95.472
+        "t": 108.139
       },
       {
         "title": "The area under the line",
-        "t": 151.55
+        "t": 164.217
       },
       {
         "title": "Your turn",
-        "t": 195.161
+        "t": 207.828
       },
       {
-        "title": "Summary",
-        "t": 229.817
+        "title": "Recap",
+        "t": 242.484
       }
     ],
     "cues": [
       {
         "id": "p10-1-5:q",
-        "t": 210.427,
+        "t": 223.094,
         "prompt": "On a velocity-time graph, a straight line rises from 0 m/s to 12 m/s in 4 s. How far does the object travel in those 4 s?",
         "choices": [
           "$48\\ \\text{m}$",
