@@ -11,7 +11,7 @@ import type { CircuitEl, CircuitPart } from '../script.ts';
 import { brightest, circuitAt, circuitParts, type PartState } from '../circuit.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Arrow, clamp01, Clock, INK2, Text } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, TONES, rgba } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** Charge and current are yellow, electrons blue, voltage pink and power orange in every circuit. */
@@ -19,10 +19,11 @@ const CHARGE = TONES.theta;
 const ELECTRON = TONES.adj;
 const VOLTAGE = TONES.hyp;
 const POWER = TONES.opp;
-const BACK = '#17143c';
+const BACK = P.back;
 /** The colour of a charge that has given up its energy. */
 const SPENT: [number, number, number] = [96, 108, 170];
-const FULL: [number, number, number] = [255, 209, 102];
+/** The colour of a charge that still carries its energy: the charge tone, as numbers to mix. */
+const FULL = [1, 3, 5].map((i) => parseInt(CHARGE.slice(i, i + 2), 16)) as [number, number, number];
 /** How far apart the charges are drawn along a wire, in pixels. */
 const SPACING = 34;
 
@@ -171,7 +172,7 @@ export function CircuitView({ el, st, w, h, plays }: { el: CircuitEl; st: ElStat
     ].filter((l) => inside && l.opacity > 0);
     out.push(
       <g key="battery">
-        <rect x={x0 - 26} y={yb - 16} width={52} height={32} fill="rgb(13 12 36)" />
+        <rect x={x0 - 26} y={yb - 16} width={52} height={32} fill={P.page} />
         <line x1={x0 - 24} y1={yb - 10} x2={x0 + 24} y2={yb - 10} stroke={INK} strokeWidth={4} strokeLinecap="round" />
         <line x1={x0 - 12} y1={yb + 10} x2={x0 + 12} y2={yb + 10} stroke={INK} strokeWidth={8} strokeLinecap="round" />
         {inside && <rect x={x0 - 11} y={yb - 68} width={22} height={36} rx={3} fill={BACK} stroke={INK} strokeWidth={3} />}
@@ -206,7 +207,7 @@ export function CircuitView({ el, st, w, h, plays }: { el: CircuitEl; st: ElStat
     const [sx, sy] = switchAt;
     out.push(
       <g key="switch">
-        <rect x={sx - 30} y={sy - 6} width={60} height={12} fill="rgb(13 12 36)" />
+        <rect x={sx - 30} y={sy - 6} width={60} height={12} fill={P.page} />
         <line x1={sx - 30} y1={sy} x2={sx + 28 * (state.closed ? 1 : 0.82)} y2={sy - (state.closed ? 0 : 26)} stroke={INK} strokeWidth={4} strokeLinecap="round" />
         <circle cx={sx - 30} cy={sy} r={5} fill={INK} />
         <circle cx={sx + 30} cy={sy} r={5} fill={INK} />
@@ -246,7 +247,7 @@ export function CircuitView({ el, st, w, h, plays }: { el: CircuitEl; st: ElStat
     const metered = series && voltage > 0;
     const reach = Math.min(62, (x1 - x0) / (n + 1) / 2 - 8);
     out.push(
-      <g key={`part-${cp.id}`} style={glow > 0 ? { filter: `drop-shadow(0 0 ${14 * glow}px #fff)` } : undefined}>
+      <g key={`part-${cp.id}`} style={glow > 0 ? { filter: `drop-shadow(0 0 ${14 * glow}px ${P.glow})` } : undefined}>
         {metered && (
           <g opacity={voltage}>
             <polyline points={`${x - reach},${y} ${x - reach},${y + 62} ${x + reach},${y + 62} ${x + reach},${y}`} fill="none" stroke={VOLTAGE} strokeWidth={2.5} strokeLinejoin="round" opacity={0.75} />
@@ -322,8 +323,8 @@ export function CircuitView({ el, st, w, h, plays }: { el: CircuitEl; st: ElStat
   if (state.note)
     out.push(
       <g key="note">
-        <rect x={w / 2 - 120} y={0} width={240} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={w / 2} y={19.5} size={19} color="#fff">
+        <rect x={w / 2 - 120} y={0} width={240} height={38} rx={19} fill={rgba('brand', 0.2)} stroke={rgba('brand', 0.6)} />
+        <Text x={w / 2} y={19.5} size={19} color={P.ink}>
           {state.note}
         </Text>
       </g>,

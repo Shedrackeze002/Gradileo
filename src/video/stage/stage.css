@@ -219,3 +219,12 @@ body {
   color: rgb(var(--v-ink-3));
   opacity: 0.8;
 }
+
+/* Cards on paper: a white card with an ink edge and a short shadow, as the paper cards are. */
+.v-paper .v-card {
+  background: #fffdf8 !important;
+  border: 3px solid rgb(28 26 36);
+  box-shadow:
+    0 8px 0 rgb(28 26 36 / 0.12),
+    0 18px 36px rgb(28 26 36 / 0.08);
+}

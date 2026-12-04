@@ -10,7 +10,7 @@ import type { Tone, WaveEl, WaveLane } from '../script.ts';
 import { largestAmplitude, shortestWavelength, standingOf, waveAt, type LaneState } from '../wave.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Arrow, BODY_TONES, clamp01, Clock, fine, FONT, INK2, live, NET, short, Text, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, TONES, rgba } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** Lane colours when the script gives none, by the lane's place in the list. */
@@ -133,7 +133,7 @@ function Rope({ el, lane, state, f, y0, color, glow, parts, mark, passed }: { el
       for (let px = f.left; px <= endPx + 0.01; px += 4) edge.push(`${px.toFixed(1)},${(y0 - side * state.amplitude * Math.sin(standing.k * (metres(px) - el.span[0])) * scale).toFixed(1)}`);
       out.push(<polyline key={`edge${side}`} points={edge.join(' ')} fill="none" stroke={color} strokeWidth={2} strokeDasharray="5 7" opacity={0.4} />);
     }
-  } else out.push(<rect key="slot" x={f.left - 10} y={y0 - ampPx - 16} width={20} height={2 * ampPx + 32} rx={10} fill="rgb(255 255 255 / 0.06)" stroke="rgb(255 255 255 / 0.16)" />);
+  } else out.push(<rect key="slot" x={f.left - 10} y={y0 - ampPx - 16} width={20} height={2 * ampPx + 32} rx={10} fill={rgba('wash', 0.06)} stroke={rgba('wash', 0.16)} />);
 
   // Each pulse on its own, under the rope that carries their sum.
   if (parts.pulses > 0)
@@ -163,7 +163,7 @@ function Rope({ el, lane, state, f, y0, color, glow, parts, mark, passed }: { el
   for (let i = 1; i <= beads; i++) {
     const px = f.left + (i * (f.right - f.left)) / (beads + 0.5);
     if (px > endPx - 6) continue;
-    out.push(<circle key={`b${i}`} cx={px} cy={Y(metres(px))} r={4.2} fill="#15123a" stroke={color} strokeWidth={2} />);
+    out.push(<circle key={`b${i}`} cx={px} cy={Y(metres(px))} r={4.2} fill={P.deep} stroke={color} strokeWidth={2} />);
   }
   // How fast the points of the rope are moving, up or down: an arrow on each bead. A rope
   // that is flat for an instant while two pulses cancel is moving fastest then.
@@ -176,8 +176,8 @@ function Rope({ el, lane, state, f, y0, color, glow, parts, mark, passed }: { el
       if (Math.abs(len) >= 5) out.push(<Arrow key={`m${i}`} x={px} y={Y(metres(px))} len={len} axis="y" color={VELOCITY} weight={5} opacity={parts.motion} />);
     }
   }
-  if (joinPx !== undefined) out.push(<circle key="knot" cx={joinPx} cy={Y(state.join!)} r={8} fill={INK} stroke="#15123a" strokeWidth={2} />);
-  if (!standing) out.push(<circle key="hand" cx={f.left} cy={Y(el.span[0])} r={11} fill={INK} stroke="#15123a" strokeWidth={2} />);
+  if (joinPx !== undefined) out.push(<circle key="knot" cx={joinPx} cy={Y(state.join!)} r={8} fill={INK} stroke={P.deep} strokeWidth={2} />);
+  if (!standing) out.push(<circle key="hand" cx={f.left} cy={Y(el.span[0])} r={11} fill={INK} stroke={P.deep} strokeWidth={2} />);
 
   const inView = (x: number) => f.X(x) >= f.left + 26 && f.X(x) <= f.right - 26;
   const crests = state.crests.filter(inView);
@@ -241,7 +241,7 @@ function Rope({ el, lane, state, f, y0, color, glow, parts, mark, passed }: { el
           <line key={`a${x}`} x1={f.X(x)} y1={y0 - widest} x2={f.X(x)} y2={y0 + widest} stroke={NET} strokeWidth={2} strokeDasharray="4 5" opacity={0.75} />
         ))}
         {state.nodes.map((x) => (
-          <circle key={`n${x}`} cx={f.X(x)} cy={y0} r={7} fill="#fff" stroke="#15123a" strokeWidth={2.5} />
+          <circle key={`n${x}`} cx={f.X(x)} cy={y0} r={7} fill={P.bright} stroke={P.deep} strokeWidth={2.5} />
         ))}
         <Text x={f.X(named)} y={y0 + 26} size={20}>node</Text>
         {most2 !== undefined && <Text x={f.X(most2)} y={y0 - widest - 20} size={20} color={NET}>antinode</Text>}
@@ -348,8 +348,8 @@ function Rope({ el, lane, state, f, y0, color, glow, parts, mark, passed }: { el
   if (parts.particle > 0) {
     out.push(
       <g key="particle" opacity={parts.particle}>
-        <line x1={f.X(mark)} y1={y0 - ampPx - 12} x2={f.X(mark)} y2={y0 + ampPx + 12} stroke="#fff" strokeWidth={2} strokeDasharray="5 6" opacity={0.6} />
-        <circle cx={f.X(mark)} cy={Y(mark)} r={10} fill="#fff" stroke={color} strokeWidth={4} />
+        <line x1={f.X(mark)} y1={y0 - ampPx - 12} x2={f.X(mark)} y2={y0 + ampPx + 12} stroke={P.bright} strokeWidth={2} strokeDasharray="5 6" opacity={0.6} />
+        <circle cx={f.X(mark)} cy={Y(mark)} r={10} fill={P.bright} stroke={color} strokeWidth={4} />
         {el.markLabel && <Text x={f.X(mark)} y={y0 + ampPx + 28} size={19}>{el.markLabel}</Text>}
       </g>,
     );
@@ -408,8 +408,8 @@ function Tube({ el, lane, state, f, y0, color, glow, parts, mark, passed }: { el
   // The tube itself stops at its mouth; the air just outside it moves too.
   const mouthPx = state.mouth !== undefined ? f.X(state.mouth) : endPx;
   if (standing) {
-    out.push(<rect key="air" x={f.left} y={top - 5} width={mouthPx - f.left} height={tubeH + 10} fill="rgb(255 255 255 / 0.04)" />);
-    out.push(<path key="tube" d={`M ${mouthPx} ${top - 5} H ${f.left} V ${top + tubeH + 5} H ${mouthPx}`} fill="none" stroke={`rgb(255 255 255 / ${0.5 + 0.3 * glow})`} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />);
+    out.push(<rect key="air" x={f.left} y={top - 5} width={mouthPx - f.left} height={tubeH + 10} fill={rgba('wash', 0.04)} />);
+    out.push(<path key="tube" d={`M ${mouthPx} ${top - 5} H ${f.left} V ${top + tubeH + 5} H ${mouthPx}`} fill="none" stroke={rgba('wash', 0.5 + 0.3 * glow)} strokeWidth={3} strokeLinejoin="round" strokeLinecap="round" />);
     // The length of the air column, from the closed end to the mouth of the tube.
     if (parts.length > 0 && state.mouth !== undefined)
       out.push(
@@ -418,7 +418,7 @@ function Tube({ el, lane, state, f, y0, color, glow, parts, mark, passed }: { el
           <Text x={(f.left + mouthPx) / 2} y={top - 44} size={20}>{`${String(Math.round((state.mouth - el.span[0]) * 1000) / 10)} cm`}</Text>
         </g>,
       );
-  } else out.push(<rect key="tube" x={f.left - 34} y={top - 5} width={f.right - f.left + 40} height={tubeH + 10} rx={10} fill="rgb(255 255 255 / 0.04)" stroke={`rgb(255 255 255 / ${0.16 + 0.3 * glow})`} strokeWidth={1.5} />);
+  } else out.push(<rect key="tube" x={f.left - 34} y={top - 5} width={f.right - f.left + 40} height={tubeH + 10} rx={10} fill={rgba('wash', 0.04)} stroke={rgba('wash', 0.16 + 0.3 * glow)} strokeWidth={1.5} />);
   // How squashed the air is at a place, from −1 (most spread out) to 1 (most crowded): how fast
   // the displacement falls along the strip, against the most it ever does.
   const steepest = (most * TAU) / Math.min(...el.lanes.filter((l) => l.kind === lane.kind).map((l) => shortestWavelength(el, l)));
@@ -472,7 +472,7 @@ function Tube({ el, lane, state, f, y0, color, glow, parts, mark, passed }: { el
         <polyline points={curve(1)} fill="none" stroke={NET} strokeWidth={2.5} opacity={0.85} />
         <polyline points={curve(-1)} fill="none" stroke={NET} strokeWidth={2.5} opacity={0.85} />
         {state.nodes.map((x) => (
-          <circle key={`n${x}`} cx={f.X(x)} cy={y0} r={6} fill="#fff" stroke="#15123a" strokeWidth={2.5} />
+          <circle key={`n${x}`} cx={f.X(x)} cy={y0} r={6} fill={P.bright} stroke={P.deep} strokeWidth={2.5} />
         ))}
         {named && <Text x={first} y={y + 14} size={19} anchor="start">node</Text>}
         {named && <Text x={narrow ? Math.max(open - 20, first + 62) : open} y={y + 14} size={19} color={NET} anchor={narrow ? 'start' : 'end'}>antinode</Text>}
@@ -527,8 +527,8 @@ function Tube({ el, lane, state, f, y0, color, glow, parts, mark, passed }: { el
     const x = f.X(mark);
     out.push(
       <g key="particle" opacity={parts.particle}>
-        <line x1={x - swing - 8} y1={y} x2={x + swing + 8} y2={y} stroke="#fff" strokeWidth={2} strokeDasharray="5 6" opacity={0.75} />
-        <circle cx={x + state.at(mark) * scale} cy={y} r={9} fill="#fff" stroke={color} strokeWidth={4} />
+        <line x1={x - swing - 8} y1={y} x2={x + swing + 8} y2={y} stroke={P.bright} strokeWidth={2} strokeDasharray="5 6" opacity={0.75} />
+        <circle cx={x + state.at(mark) * scale} cy={y} r={9} fill={P.bright} stroke={color} strokeWidth={4} />
         {el.markLabel && <Text x={x} y={top + tubeH + 26} size={19}>{el.markLabel}</Text>}
       </g>,
     );
@@ -623,8 +623,8 @@ export function WaveView({ el, st, w, h, plays }: { el: WaveEl; st: ElState | un
   if (state.note)
     out.push(
       <g key="note">
-        <rect x={w / 2 - 120} y={0} width={240} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={w / 2} y={19.5} size={19} color="#fff">
+        <rect x={w / 2 - 120} y={0} width={240} height={38} rx={19} fill={rgba('brand', 0.2)} stroke={rgba('brand', 0.6)} />
+        <Text x={w / 2} y={19.5} size={19} color={P.ink}>
           {state.note}
         </Text>
       </g>,
