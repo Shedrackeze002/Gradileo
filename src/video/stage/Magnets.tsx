@@ -18,7 +18,7 @@ import { balanceReading, barForce, coilEmf, coilOutput, coilSides, fieldAt, magn
 import { ownPart, type ElState } from '../timeline.ts';
 import { Num, Span } from './Gravity.tsx';
 import { Arrow, clamp01, FONT, INK2, Text } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 const NORTH = TONES.bad;
@@ -27,7 +27,7 @@ const FIELD = TONES.brand;
 const CURRENT = TONES.theta;
 const PUSH = TONES.opp;
 const WEIGHT = TONES.hyp;
-const BACK = '#17143c';
+const BACK = P.back;
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const deg = (r: number) => (r * 180) / Math.PI;
 
@@ -61,7 +61,7 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
   const state = magnetsAt(el, played);
   const part = (name: string) => ownPart(st, name);
   const [linesPart, compassPart, fieldPart, distancePart, forcePart, weightPart, currentPart, polesPart, tracePart] = ['lines', 'compass', 'field', 'distance', 'force', 'weight', 'current', 'poles', 'trace'].map(part);
-  const glow = (id: string) => ((st?.focus[id] ?? 0) > 0 ? { filter: `drop-shadow(0 0 ${14 * (st?.focus[id] ?? 0)}px #fff)` } : undefined);
+  const glow = (id: string) => ((st?.focus[id] ?? 0) > 0 ? { filter: `drop-shadow(0 0 ${14 * (st?.focus[id] ?? 0)}px ${P.glow})` } : undefined);
   const [bars, wires, iron] = [el.bars ?? [], el.wires ?? [], el.iron ?? []];
   const figures = el.figures ?? 2;
   const length = el.length ?? { metres: 1, symbol: 'm' };
@@ -90,7 +90,7 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
           <rect x={ox} y={oy} width={pw} height={ph} rx={14} />
         </clipPath>
       </defs>
-      <rect x={ox} y={oy} width={pw} height={ph} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />
+      <rect x={ox} y={oy} width={pw} height={ph} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />
     </g>,
   );
 
@@ -100,7 +100,7 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
     const R = el.earth * S;
     out.push(
       <g key="earth" clipPath={`url(#${clip})`}>
-        <circle cx={cx} cy={cy} r={R} fill="rgb(56 132 214 / 0.28)" stroke="rgb(130 190 255 / 0.7)" strokeWidth={2.5} />
+        <circle cx={cx} cy={cy} r={R} fill={rgba('adj', 0.28)} stroke={rgba('adj', 0.7)} strokeWidth={2.5} />
         <line x1={cx} y1={cy - R - 14} x2={cx} y2={cy + R + 14} stroke={INK3} strokeWidth={2} strokeDasharray="5 7" />
         <Text x={cx + 12} y={cy - R - 20} anchor="start" size={19} color={INK2}>Geographic north</Text>
         <Text x={cx + 12} y={cy + R + 22} anchor="start" size={19} color={INK2}>Geographic south</Text>
@@ -154,11 +154,11 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
         <path d={`M${xl - T},${yt} H${xl} V${yb} H${mid} V${yb + B} H${xl - T} Z`} fill={left} />
         <path d={`M${xr + T},${yt} H${xr} V${yb} H${mid} V${yb + B} H${xr + T} Z`} fill={right} />
         {B > 0 ? (
-          <path d={`M${xl - T},${yt} H${xl} V${yb} H${xr} V${yt} H${xr + T} V${yb + B} H${xl - T} Z`} fill="none" stroke="#0d0c24" strokeWidth={2} strokeLinejoin="round" />
+          <path d={`M${xl - T},${yt} H${xl} V${yb} H${xr} V${yt} H${xr + T} V${yb + B} H${xl - T} Z`} fill="none" stroke={P.edge} strokeWidth={2} strokeLinejoin="round" />
         ) : (
           <>
-            <rect x={xl - T} y={yt} width={T} height={yb - yt} fill="none" stroke="#0d0c24" strokeWidth={2} />
-            <rect x={xr} y={yt} width={T} height={yb - yt} fill="none" stroke="#0d0c24" strokeWidth={2} />
+            <rect x={xl - T} y={yt} width={T} height={yb - yt} fill="none" stroke={P.edge} strokeWidth={2} />
+            <rect x={xr} y={yt} width={T} height={yb - yt} fill="none" stroke={P.edge} strokeWidth={2} />
           </>
         )}
         <Text x={xl - T / 2} y={(yt + yb) / 2} size={letter} color="#fff" weight={700}>{left === NORTH ? 'N' : 'S'}</Text>
@@ -173,9 +173,9 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
       out.push(
         <g key="balance">
           <rect x={l} y={under} width={r - l} height={8} rx={3} fill={INK2} />
-          <rect x={mid - 18} y={under + 8} width={36} height={9} fill="#55527a" />
-          <rect x={l + 26} y={under + 17} width={r - l - 52} height={48} rx={9} fill="#2a2752" stroke={INK3} strokeWidth={2} />
-          <rect x={mid - 86} y={under + 24} width={172} height={34} rx={5} fill="#0d0c24" stroke="rgb(188 217 255 / 0.35)" strokeWidth={1.5} />
+          <rect x={mid - 18} y={under + 8} width={36} height={9} fill={P.box2} />
+          <rect x={l + 26} y={under + 17} width={r - l - 52} height={48} rx={9} fill={P.box} stroke={INK3} strokeWidth={2} />
+          <rect x={mid - 86} y={under + 24} width={172} height={34} rx={5} fill={P.edge} stroke={rgba('ground', 0.35)} strokeWidth={1.5} />
           <text x={mid} y={under + 42} fill={TONES.good} fontSize={23} fontWeight={600} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums' }}>
             {`${reading.toFixed(el.balance.decimals ?? 2)} g`}
           </text>
@@ -196,7 +196,7 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
     const at = beside(cx, cy, 'below', T / 2 + 20);
     out.push(
       <g key={`iron-${b.id}`} style={glow(b.id)}>
-        <rect x={cx - L / 2} y={cy - T / 2} width={L} height={T} rx={5} fill="rgb(58 56 96 / 0.9)" stroke={INK2} strokeWidth={2.5} />
+        <rect x={cx - L / 2} y={cy - T / 2} width={L} height={T} rx={5} fill={P.box2} stroke={INK2} strokeWidth={2.5} />
         {Array.from({ length: cols * rows }, (_, k) => {
           const [dx, dy] = [cx - L / 2 + ((k % cols) + 0.5) * (L / cols), cy - T / 2 + (Math.floor(k / cols) + 0.5) * (T / rows)];
           // Each domain starts at an angle of its own (the golden angle spreads them every way), and turns the short way round.
@@ -236,9 +236,9 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
         {Array.from({ length: drawn }, (_, j) => (
           <line key={j} x1={left + (j + 0.5) * pitch} y1={cy - a} x2={left + (j + 1) * pitch} y2={cy + a} stroke="#6f6a99" strokeWidth={5} strokeLinecap="round" />
         ))}
-        <path d={`M${left},${cy + a} V${my} H${mx - 60 * small} M${right},${cy + a} V${my} H${mx + 60 * small}`} fill="none" stroke="#b9b4dc" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={`M${left},${cy + a} V${my} H${mx - 60 * small} M${right},${cy + a} V${my} H${mx + 60 * small}`} fill="none" stroke={P.wire} strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
         <g transform={`translate(${mx} ${my}) scale(${small}) translate(${-mx} ${-my})`}>
-          <rect x={mx - 62} y={my - 42} width={124} height={84} rx={12} fill="#2a2752" stroke={INK3} strokeWidth={2} />
+          <rect x={mx - 62} y={my - 42} width={124} height={84} rx={12} fill={P.box} stroke={INK3} strokeWidth={2} />
           <path d={`M${px - 46 * Math.sin(rad(52))},${py - 46 * Math.cos(rad(52))} A46,46 0 0 1 ${px + 46 * Math.sin(rad(52))},${py - 46 * Math.cos(rad(52))}`} fill="none" stroke={INK3} strokeWidth={2.5} />
           {[-52, -26, 0, 26, 52].map((mark) => (
             <line key={mark} x1={px + 46 * Math.sin(rad(mark))} y1={py - 46 * Math.cos(rad(mark))} x2={px + (mark === 0 ? 56 : 52) * Math.sin(rad(mark))} y2={py - (mark === 0 ? 56 : 52) * Math.cos(rad(mark))} stroke={mark === 0 ? INK : INK3} strokeWidth={mark === 0 ? 3 : 2} strokeLinecap="round" />
@@ -263,7 +263,7 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
         <g transform={`translate(${cx} ${cy}) rotate(${-a})`}>
           <rect x={-L / 2} y={-T / 2} width={L / 2} height={T} fill={SOUTH} />
           <rect x={0} y={-T / 2} width={L / 2} height={T} fill={NORTH} />
-          <rect x={-L / 2} y={-T / 2} width={L} height={T} rx={3} fill="none" stroke="#0d0c24" strokeWidth={2} />
+          <rect x={-L / 2} y={-T / 2} width={L} height={T} rx={3} fill="none" stroke={P.edge} strokeWidth={2} />
         </g>
         {T >= 16 && (
           <>
@@ -299,12 +299,12 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
     out.push(
       <g key="pickup-front" style={glow(k.id)}>
         {Array.from({ length: drawn }, (_, j) => (
-          <line key={j} x1={left + j * pitch} y1={cy + a} x2={left + (j + 0.5) * pitch} y2={cy - a} stroke="#d9d5f2" strokeWidth={5} strokeLinecap="round" />
+          <line key={j} x1={left + j * pitch} y1={cy + a} x2={left + (j + 0.5) * pitch} y2={cy - a} stroke={P.wire} strokeWidth={5} strokeLinecap="round" />
         ))}
         {currentPart > 0 &&
           strength > 0 &&
           Array.from({ length: drawn }, (_, j) => (
-            <polygon key={j} points="13,0 -8,8.5 -8,-8.5" transform={`translate(${left + (j + 0.25) * pitch} ${cy}) rotate(${deg(way)})`} fill={CURRENT} stroke="#0d0c24" strokeWidth={1.5} opacity={currentPart * strength} />
+            <polygon key={j} points="13,0 -8,8.5 -8,-8.5" transform={`translate(${left + (j + 0.25) * pitch} ${cy}) rotate(${deg(way)})`} fill={CURRENT} stroke={P.edge} strokeWidth={1.5} opacity={currentPart * strength} />
           ))}
         {polesPart > 0 &&
           strength > 0 &&
@@ -313,7 +313,7 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
             [right + 2, now.emf > 0 ? 'N' : 'S'],
           ].map(([x, letter]) => (
             <g key={letter as string} opacity={polesPart * strength}>
-              <rect x={(x as number) - 17} y={cy - a - 50} width={34} height={34} rx={7} fill={letter === 'N' ? NORTH : SOUTH} stroke="#0d0c24" strokeWidth={2} />
+              <rect x={(x as number) - 17} y={cy - a - 50} width={34} height={34} rx={7} fill={letter === 'N' ? NORTH : SOUTH} stroke={P.edge} strokeWidth={2} />
               <Text x={x as number} y={cy - a - 33} size={22} color="#fff" weight={700}>{letter as string}</Text>
             </g>
           ))}
@@ -387,7 +387,7 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
     const sides = coilSides(el, state);
     const [cx, cy] = [X(state.at[c.id][0]), Y(state.at[c.id][1])];
     const ends = sides.map((side): [number, number] => [X(side.at[0]), Y(side.at[1])]);
-    const tones = ['#f1eefc', '#8d88b5'];
+    const tones = [P.light, '#8d88b5'];
     const R = 30;
     const on = (a: number, radius: number) => `${(cx + radius * Math.cos(rad(a))).toFixed(1)},${(cy - radius * Math.sin(rad(a))).toFixed(1)}`;
     const [ax, ay] = fieldAt(el, state, state.at[c.id][0], state.at[c.id][1]);
@@ -416,7 +416,7 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
             <circle cx={cx} cy={lampY} r={15 + 14 * bright} fill={CURRENT} opacity={0.3 * bright} />
             <circle cx={cx} cy={lampY} r={15} fill={BACK} stroke={INK2} strokeWidth={2.5} />
             <circle cx={cx} cy={lampY} r={15} fill={CURRENT} opacity={0.95 * bright} />
-            <path d={`M${cx - 9},${lampY - 9} L${cx + 9},${lampY + 9} M${cx - 9},${lampY + 9} L${cx + 9},${lampY - 9}`} stroke={bright > 0.5 ? '#0d0c24' : INK2} strokeWidth={2.2} strokeLinecap="round" />
+            <path d={`M${cx - 9},${lampY - 9} L${cx + 9},${lampY + 9} M${cx - 9},${lampY + 9} L${cx + 9},${lampY - 9}`} stroke={bright > 0.5 ? P.edge : INK2} strokeWidth={2.2} strokeLinecap="round" />
           </>
         )}
         {driven && Math.abs(turning) > 1e-9 && reach > 110 && (
@@ -437,8 +437,8 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
               <path key={k} d={`M${on(state.spin!.angle + half - 74, R)} A${R},${R} 0 0 0 ${on(state.spin!.angle + half + 74, R)}`} fill="none" stroke={tones[k]} strokeWidth={10} />
             ))}
             <g transform={`rotate(${-along} ${cx} ${cy})`}>
-              <rect x={cx + R + 6} y={cy - 13} width={14} height={26} rx={2} fill="#3b3866" stroke={INK2} strokeWidth={2} />
-              <rect x={cx - R - 20} y={cy - 13} width={14} height={26} rx={2} fill="#3b3866" stroke={INK2} strokeWidth={2} />
+              <rect x={cx + R + 6} y={cy - 13} width={14} height={26} rx={2} fill={P.box2} stroke={INK2} strokeWidth={2} />
+              <rect x={cx - R - 20} y={cy - 13} width={14} height={26} rx={2} fill={P.box2} stroke={INK2} strokeWidth={2} />
             </g>
           </>
         )}
@@ -448,13 +448,13 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
             <circle cx={cx} cy={cy} r={R + 1} fill={BACK} />
             <circle cx={cx} cy={cy} r={R - 4} fill="none" stroke={tones[0]} strokeWidth={8} />
             <circle cx={cx} cy={cy} r={14} fill="none" stroke={tones[1]} strokeWidth={8} />
-            <circle cx={cx + (R - 4) * Math.cos(rad(state.spin.angle))} cy={cy - (R - 4) * Math.sin(rad(state.spin.angle))} r={2.6} fill="#0d0c24" />
-            <circle cx={cx - 14 * Math.cos(rad(state.spin.angle))} cy={cy + 14 * Math.sin(rad(state.spin.angle))} r={2.6} fill="#0d0c24" />
+            <circle cx={cx + (R - 4) * Math.cos(rad(state.spin.angle))} cy={cy - (R - 4) * Math.sin(rad(state.spin.angle))} r={2.6} fill={P.edge} />
+            <circle cx={cx - 14 * Math.cos(rad(state.spin.angle))} cy={cy + 14 * Math.sin(rad(state.spin.angle))} r={2.6} fill={P.edge} />
             <g transform={`rotate(${-along} ${cx} ${cy})`}>
-              <rect x={cx + R + 1} y={cy - 13} width={14} height={26} rx={2} fill="#3b3866" stroke={INK2} strokeWidth={2} />
+              <rect x={cx + R + 1} y={cy - 13} width={14} height={26} rx={2} fill={P.box2} stroke={INK2} strokeWidth={2} />
               {/* The other brush reaches past the outer ring to the inner one. */}
-              <rect x={cx - R - 15} y={cy - 13} width={14} height={26} rx={2} fill="#3b3866" stroke={INK2} strokeWidth={2} />
-              <rect x={cx - R - 3} y={cy - 5} width={R + 3 - 18} height={10} rx={2} fill="#3b3866" stroke={INK2} strokeWidth={2} />
+              <rect x={cx - R - 15} y={cy - 13} width={14} height={26} rx={2} fill={P.box2} stroke={INK2} strokeWidth={2} />
+              <rect x={cx - R - 3} y={cy - 5} width={R + 3 - 18} height={10} rx={2} fill={P.box2} stroke={INK2} strokeWidth={2} />
             </g>
           </>
         )}
@@ -465,7 +465,7 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
               {side * forward > 0 ? '+' : '−'}
             </Text>
           ))}
-        <circle cx={cx} cy={cy} r={5.5} fill={INK2} stroke="#0d0c24" strokeWidth={1.5} />
+        <circle cx={cx} cy={cy} r={5.5} fill={INK2} stroke={P.edge} strokeWidth={1.5} />
         {ends.map((end, k) => (
           <Ring key={k} cx={end[0]} cy={end[1]} amps={sides[k].amps} />
         ))}
@@ -505,7 +505,7 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
     const time = (seconds: number) => (t.seconds >= 1 ? `${Number(seconds.toPrecision(3))} s` : `${Number((seconds * 1000).toPrecision(3))} ms`);
     out.push(
       <g key="trace" opacity={tracePart}>
-        <rect x={gl} y={gt} width={gr - gl} height={gb - gt} rx={4} fill="rgb(13 12 36 / 0.72)" />
+        <rect x={gl} y={gt} width={gr - gl} height={gb - gt} rx={4} fill={P.inset} />
         {[-1, -0.5, 0.5, 1].map((f) => (
           <line key={f} x1={gl} y1={mid - f * half} x2={gr} y2={mid - f * half} stroke={INK3} strokeWidth={1.5} strokeDasharray="4 7" opacity={0.6} />
         ))}
@@ -530,7 +530,7 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
           </>
         )}
         {state.trace.length > 1 && <polyline points={state.trace.map(([seconds, volts]) => `${TX(seconds).toFixed(1)},${TY(volts).toFixed(1)}`).join(' ')} fill="none" stroke={CURRENT} strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round" />}
-        {last && <circle cx={TX(last[0])} cy={TY(last[1])} r={6} fill={CURRENT} stroke="#0d0c24" strokeWidth={1.5} />}
+        {last && <circle cx={TX(last[0])} cy={TY(last[1])} r={6} fill={CURRENT} stroke={P.edge} strokeWidth={1.5} />}
       </g>,
     );
   }
@@ -545,11 +545,11 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
       const at = c.label ? beside(cx, cy, c.labelAt ?? 'below', r + 16) : null;
       out.push(
         <g key={`compass-${c.id}`} opacity={compassPart} style={glow(c.id)}>
-          <circle cx={cx} cy={cy} r={r} fill="rgb(13 12 36 / 0.92)" stroke={INK2} strokeWidth={2.5} />
+          <circle cx={cx} cy={cy} r={r} fill={P.inset} stroke={INK2} strokeWidth={2.5} />
           <g transform={`translate(${cx} ${cy}) rotate(${turn})`}>
             <polygon points={`0,-6 ${r - 3},0 0,6`} fill={NORTH} />
-            <polygon points={`0,-6 ${-(r - 3)},0 0,6`} fill="#e8e6f7" />
-            <circle r={2} fill="#0d0c24" />
+            <polygon points={`0,-6 ${-(r - 3)},0 0,6`} fill={P.light} />
+            <circle r={2} fill={P.edge} />
           </g>
           {at && <Text x={at.x} y={at.y} anchor={at.anchor} size={19} color={INK2}>{c.label ?? ''}</Text>}
         </g>,

@@ -13,13 +13,13 @@ import type { OpticsEl } from '../script.ts';
 import { beamOf, describeImage, focalOf, imageAt, imagePlace, isMirror, opticsAt, raysOf, sagOf, type OpticsRay } from '../optics.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { clamp01, FONT, INK2, Text } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the picture is designed at; it is scaled to the room it is given. */
 const WIDE = 1136;
 const PAD = 34;
-const RAY: Record<OpticsRay['id'], string> = { parallel: TONES.theta, focal: TONES.opp, central: TONES.good, beam: '#FFE9A8' };
+const RAY: Record<OpticsRay['id'], string> = { parallel: TONES.theta, focal: TONES.opp, central: TONES.good, beam: P.lamp };
 const IMAGE = TONES.brand;
 
 type P = [number, number];
@@ -63,7 +63,7 @@ function Name({ x, y, children, color }: { x: number; y: number; children: strin
   const wide = children.length * 10.5 + 14;
   return (
     <g>
-      <rect x={x - wide / 2} y={y - 13} width={wide} height={26} rx={8} fill="rgb(13 12 36 / 0.82)" />
+      <rect x={x - wide / 2} y={y - 13} width={wide} height={26} rx={8} fill={P.inset} />
       <Text x={x} y={y} size={19} color={color}>{children}</Text>
     </g>
   );
@@ -72,7 +72,7 @@ function Name({ x, y, children, color }: { x: number; y: number; children: strin
 /** A quantity with a subscript: "dₒ = 30 cm". */
 function Quantity({ x, y, sub, value, anchor, color = INK, opacity = 1 }: { x: number; y: number; sub: string; value: string; anchor: 'start' | 'end'; color?: string; opacity?: number }) {
   return (
-    <text x={x} y={y} fill={color} fontSize={22} fontWeight={600} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.85)', strokeWidth: 4, strokeLinejoin: 'round' }}>
+    <text x={x} y={y} fill={color} fontSize={22} fontWeight={600} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: P.inset, strokeWidth: 4, strokeLinejoin: 'round' }}>
       <tspan fontStyle="italic">{sub[0]}</tspan>
       {sub.length > 1 && (
         <>
@@ -106,7 +106,7 @@ export function OpticsView({ el, st, w, h, plays, fit }: { el: OpticsEl; st: ElS
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
 
   const mirror = isMirror(el);
   const f = focalOf(el);
@@ -141,7 +141,7 @@ export function OpticsView({ el, st, w, h, plays, fit }: { el: OpticsEl; st: ElS
     out.push(
       <g key="device" fill="none" strokeLinecap="round">
         <path d={arc(6)} stroke="#5d5b93" strokeWidth={9} />
-        <path d={arc(0)} stroke="#e8ecff" strokeWidth={4.5} />
+        <path d={arc(0)} stroke={P.light} strokeWidth={4.5} />
       </g>,
     );
   } else {
@@ -149,8 +149,8 @@ export function OpticsView({ el, st, w, h, plays, fit }: { el: OpticsEl; st: ElS
     const d = el.device === 'converging' ? `M${x0},${cy - A} Q${x0 + t * 2},${cy} ${x0},${cy + A} Q${x0 - t * 2},${cy} ${x0},${cy - A} Z` : `M${x0 - t - 6},${cy - A} L${x0 + t + 6},${cy - A} Q${x0 + t - 16},${cy} ${x0 + t + 6},${cy + A} L${x0 - t - 6},${cy + A} Q${x0 - t + 16},${cy} ${x0 - t - 6},${cy - A} Z`;
     out.push(
       <g key="device">
-        <path d={d} fill="rgb(120 170 255 / 0.22)" stroke="#bcd0ff" strokeWidth={3} strokeLinejoin="round" />
-        <line x1={x0} y1={cy - A} x2={x0} y2={cy + A} stroke="#bcd0ff" strokeWidth={1.2} strokeDasharray="4 6" opacity={0.7} />
+        <path d={d} fill={rgba('adj', 0.22)} stroke={P.glass} strokeWidth={3} strokeLinejoin="round" />
+        <line x1={x0} y1={cy - A} x2={x0} y2={cy + A} stroke={P.glass} strokeWidth={1.2} strokeDasharray="4 6" opacity={0.7} />
       </g>,
     );
   }
@@ -219,7 +219,7 @@ export function OpticsView({ el, st, w, h, plays, fit }: { el: OpticsEl; st: ElS
         {dashes.length > 0 && <path d={dashes.join(' ')} stroke={color} strokeWidth={2} strokeDasharray="6 7" fill="none" opacity={0.7} />}
         <path d={d} stroke={color} strokeWidth={3} fill="none" strokeLinejoin="round" opacity={0.9} />
         {/* Light runs along the ray while a clip plays. */}
-        <path d={d} stroke="#fffbe6" strokeWidth={3} fill="none" strokeLinejoin="round" strokeLinecap="round" strokeDasharray="12 92" strokeDashoffset={-state.time * 150} opacity={0.9} />
+        <path d={d} stroke={P.lamp} strokeWidth={3} fill="none" strokeLinejoin="round" strokeLinecap="round" strokeDasharray="12 92" strokeDashoffset={-state.time * 150} opacity={0.9} />
         <Head from={T} to={S} share={0.5} color={color} />
         <Head from={S} to={meet && real ? meet : [S[0] + (dir[0] / len) * 300, S[1] + (dir[1] / len) * 300]} share={0.45} color={color} />
       </g>,
@@ -243,7 +243,7 @@ export function OpticsView({ el, st, w, h, plays, fit }: { el: OpticsEl; st: ElS
     const [ox, tipY] = at(-state.at, object.height);
     out.push(
       <g key="object">
-        <Standing x={ox} foot={cy} tip={tipY} color="#f4f5ff" />
+        <Standing x={ox} foot={cy} tip={tipY} color={P.light} />
         <Name x={ox} y={tipY - 24} color={INK2}>{object.label ?? 'Object'}</Name>
       </g>,
     );

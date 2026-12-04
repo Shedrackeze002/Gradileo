@@ -16,22 +16,22 @@ import type { PowerlineEl, TransformerEl } from '../script.ts';
 import { lineLoss, peakLineAmps, peakVolts, powerlineAt, primaryAmps, secondaryAmps, secondaryVolts, sweepOf, transformerAt, transformerWatts } from '../transformer.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { clamp01, FONT, INK2, Text } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 const FIELD = TONES.brand;
 const CURRENT = TONES.theta;
 const HEAT = TONES.opp;
-const WIRE = '#d9d5f2';
-const BACK = '#17143c';
-const IRON = '#454269';
+const WIRE = P.wire;
+const BACK = P.back;
+const IRON = P.box2;
 /** The size the pictures are designed at; they are scaled to the room they are given. */
 const WIDE = 1136;
 
 /** A quantity with a subscript: V with a small p, then the rest. */
 function Named({ x, y, letter, sub, rest, color = INK, anchor = 'middle', size = 21, opacity = 1 }: { x: number; y: number; letter: string; sub: string; rest: string; color?: string; anchor?: 'start' | 'middle' | 'end'; size?: number; opacity?: number }) {
   return (
-    <text x={x} y={y} fill={color} fontSize={size} fontWeight={600} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.85)', strokeWidth: 4, strokeLinejoin: 'round' }}>
+    <text x={x} y={y} fill={color} fontSize={size} fontWeight={600} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: P.inset, strokeWidth: 4, strokeLinejoin: 'round' }}>
       {letter}
       <tspan dy="0.32em" fontSize="0.68em">
         {sub}
@@ -62,7 +62,7 @@ function Lamp({ x, y, r, bright }: { x: number; y: number; r: number; bright: nu
       <circle cx={x} cy={y} r={r + 16 * bright} fill={CURRENT} opacity={0.3 * bright} />
       <circle cx={x} cy={y} r={r} fill={BACK} stroke={INK2} strokeWidth={2.5} />
       <circle cx={x} cy={y} r={r} fill={CURRENT} opacity={0.95 * bright} />
-      <path d={`M${x - d},${y - d} L${x + d},${y + d} M${x - d},${y + d} L${x + d},${y - d}`} stroke={bright > 0.5 ? '#0d0c24' : INK2} strokeWidth={2.4} strokeLinecap="round" />
+      <path d={`M${x - d},${y - d} L${x + d},${y + d} M${x - d},${y + d} L${x + d},${y - d}`} stroke={bright > 0.5 ? P.edge : INK2} strokeWidth={2.4} strokeLinecap="round" />
     </>
   );
 }
@@ -87,7 +87,7 @@ export function TransformerView({ el, st, w, h, plays, crop }: { el: Transformer
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={wide} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={wide} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
 
   // The iron core: a frame, with a limb for each coil.
   const [cl, cr, ct, cb, T] = [438, 698, mid - 130, mid + 130, 50];
@@ -114,7 +114,7 @@ export function TransformerView({ el, st, w, h, plays, crop }: { el: Transformer
         <rect x={fl} y={ft} width={fr - fl} height={fb - ft} rx={10} fill="none" stroke={FIELD} strokeWidth={3 + 5 * size} opacity={0.18 + 0.82 * size} />
         {size > 0.04 &&
           heads.map(([x, y, turn], k) => (
-            <polygon key={k} points="13,0 -9,9 -9,-9" transform={`translate(${x} ${y}) rotate(${turn + (way > 0 ? 0 : 180)}) scale(${0.55 + 0.6 * size})`} fill={FIELD} stroke="#0d0c24" strokeWidth={1.2} />
+            <polygon key={k} points="13,0 -9,9 -9,-9" transform={`translate(${x} ${y}) rotate(${turn + (way > 0 ? 0 : 180)}) scale(${0.55 + 0.6 * size})`} fill={FIELD} stroke={P.edge} strokeWidth={1.2} />
           ))}
       </g>,
     );
@@ -218,10 +218,10 @@ export function TransformerView({ el, st, w, h, plays, crop }: { el: Transformer
       <g key={key}>
         {voltagePart > 0 && (
           <g opacity={voltagePart}>
-            <rect x={gl} y={gt} width={gr - gl} height={gb - gt} rx={6} fill="rgb(13 12 36 / 0.8)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />
+            <rect x={gl} y={gt} width={gr - gl} height={gb - gt} rx={6} fill={P.inset} stroke={P.frame} strokeWidth={1.5} />
             <line x1={gl} y1={mid} x2={gr} y2={mid} stroke={INK3} strokeWidth={1.5} strokeDasharray="4 7" />
             {state.trace.length > 1 && <polyline points={state.trace.map((point) => `${TX(point[0]).toFixed(1)},${TY(point[which]).toFixed(1)}`).join(' ')} fill="none" stroke={CURRENT} strokeWidth={3.5} strokeLinejoin="round" strokeLinecap="round" />}
-            {last && <circle cx={TX(last[0])} cy={TY(last[which])} r={5.5} fill={CURRENT} stroke="#0d0c24" strokeWidth={1.5} />}
+            {last && <circle cx={TX(last[0])} cy={TY(last[which])} r={5.5} fill={CURRENT} stroke={P.edge} strokeWidth={1.5} />}
             <Named x={gl} y={gt - 26} anchor="start" letter="V" sub={sub} rest={` = ${figuresOf(volts, figures)} V`} color={CURRENT} size={23} />
           </g>
         )}
@@ -276,14 +276,14 @@ export function PowerlineView({ el, st, w, h, plays }: { el: PowerlineEl; st: El
         {el.label}
       </text>,
     );
-  out.push(<rect key="panel" x={0} y={top} width={WIDE} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={0} y={top} width={WIDE} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
 
   // The ground, the power station on the left and the town on the right.
   out.push(
     <g key="land">
       <line x1={24} y1={ground} x2={WIDE - 24} y2={ground} stroke={INK3} strokeWidth={2.5} strokeLinecap="round" />
-      <path d={`M52,${ground} V${ground - 62} H132 V${ground} Z`} fill="#3b3866" stroke={INK2} strokeWidth={2.5} strokeLinejoin="round" />
-      <path d={`M140,${ground} C150,${ground - 40} 150,${ground - 66} 146,${ground - 92} H180 C176,${ground - 66} 176,${ground - 40} 186,${ground} Z`} fill="#3b3866" stroke={INK2} strokeWidth={2.5} strokeLinejoin="round" />
+      <path d={`M52,${ground} V${ground - 62} H132 V${ground} Z`} fill={P.box2} stroke={INK2} strokeWidth={2.5} strokeLinejoin="round" />
+      <path d={`M140,${ground} C150,${ground - 40} 150,${ground - 66} 146,${ground - 92} H180 C176,${ground - 66} 176,${ground - 40} 186,${ground} Z`} fill={P.box2} stroke={INK2} strokeWidth={2.5} strokeLinejoin="round" />
       {[66, 92, 118].map((x) => (
         <rect key={x} x={x - 6} y={ground - 46} width={12} height={14} rx={2} fill={CURRENT} opacity={0.85} />
       ))}
@@ -294,7 +294,7 @@ export function PowerlineView({ el, st, w, h, plays }: { el: PowerlineEl; st: El
         [1076, 42],
       ].map(([x, tall]) => (
         <g key={x}>
-          <path d={`M${x - 22},${ground} V${ground - tall} L${x},${ground - tall - 22} L${x + 22},${ground - tall} V${ground} Z`} fill="#3b3866" stroke={INK2} strokeWidth={2.5} strokeLinejoin="round" />
+          <path d={`M${x - 22},${ground} V${ground - tall} L${x},${ground - tall - 22} L${x + 22},${ground - tall} V${ground} Z`} fill={P.box2} stroke={INK2} strokeWidth={2.5} strokeLinejoin="round" />
           <rect x={x - 7} y={ground - tall + 8} width={14} height={14} rx={2} fill={CURRENT} opacity={0.85} />
         </g>
       ))}
@@ -331,7 +331,7 @@ export function PowerlineView({ el, st, w, h, plays }: { el: PowerlineEl; st: El
       {/* A transformer at each end of the line, as a box with two coils. */}
       {[216, 920].map((x) => (
         <g key={x}>
-          <rect x={x - 24} y={ground - 30} width={48} height={30} rx={4} fill="#2a2752" stroke={INK2} strokeWidth={2.5} />
+          <rect x={x - 24} y={ground - 30} width={48} height={30} rx={4} fill={P.box} stroke={INK2} strokeWidth={2.5} />
           <path d={`M${x - 13},${ground - 22} q8,3.5 0,7 q8,3.5 0,7 M${x + 13},${ground - 22} q-8,3.5 0,7 q-8,3.5 0,7`} fill="none" stroke={WIRE} strokeWidth={2.2} strokeLinecap="round" />
         </g>
       ))}
@@ -351,7 +351,7 @@ export function PowerlineView({ el, st, w, h, plays }: { el: PowerlineEl; st: El
     const dots: ReactElement[] = [];
     for (let d = shift; d < total; d += gap) {
       const [x, y] = along(d);
-      dots.push(<circle key={d.toFixed(1)} cx={x} cy={y} r={5.5} fill={CURRENT} stroke="#0d0c24" strokeWidth={1.2} />);
+      dots.push(<circle key={d.toFixed(1)} cx={x} cy={y} r={5.5} fill={CURRENT} stroke={P.edge} strokeWidth={1.2} />);
     }
     out.push(
       <g key="current" opacity={currentPart}>

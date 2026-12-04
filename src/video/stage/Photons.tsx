@@ -25,7 +25,7 @@ import { ownPart, type ElState } from '../timeline.ts';
 import { NEGATIVE } from './Charges.tsx';
 import { Value, written } from './Light.tsx';
 import { clamp01, FONT, INK2, NET, Text } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, PAPER, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the pictures are designed at; they are scaled to the room they are given. */
@@ -39,10 +39,11 @@ type P = [number, number];
 
 /** The colour of light of a wavelength: its own colour when it can be seen, a pale violet for ultraviolet, a pale blue for X-rays and a pale red for infrared. */
 export function photonColour(nm: number): string {
-  if (nm < 10) return '#bfe3ff';
-  if (nm < 380) return '#d0bcff';
-  if (nm > 750) return '#ffab9a';
-  const [r, g, b] = visibleColour(nm);
+  if (nm < 10) return PAPER ? TONES.adj : '#bfe3ff';
+  if (nm < 380) return PAPER ? TONES.brand : '#d0bcff';
+  if (nm > 750) return PAPER ? TONES.bad : '#ffab9a';
+  // On the light page, a little deeper, so that yellow and green still show.
+  const [r, g, b] = visibleColour(nm).map((c) => Math.round(c * (PAPER ? 0.78 : 1)));
   return `rgb(${r} ${g} ${b})`;
 }
 
@@ -84,7 +85,7 @@ function Wavelength({ x, y, nm, color, anchor, opacity }: { x: number; y: number
 function Electron({ x, y, glow, opacity = 1 }: { x: number; y: number; glow: boolean; opacity?: number }) {
   return (
     <g opacity={opacity} style={glow ? { filter: `drop-shadow(0 0 7px ${FAST})` } : undefined}>
-      <circle cx={x} cy={y} r={8} fill={NEGATIVE} stroke={glow ? FAST : '#0d0c24'} strokeWidth={glow ? 2.5 : 1.5} />
+      <circle cx={x} cy={y} r={8} fill={NEGATIVE} stroke={glow ? FAST : P.edge} strokeWidth={glow ? 2.5 : 1.5} />
       <line x1={x - 4} y1={y} x2={x + 4} y2={y} stroke="#fff" strokeWidth={2.4} strokeLinecap="round" />
     </g>
   );
@@ -95,7 +96,7 @@ function Lamp({ x, y, turn, nm }: { x: number; y: number; turn: number; nm: numb
   const color = photonColour(nm);
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn})`}>
-      <rect x={-44} y={-20} width={62} height={40} rx={9} fill="#2b2860" stroke={INK3} strokeWidth={2} />
+      <rect x={-44} y={-20} width={62} height={40} rx={9} fill={P.back} stroke={INK3} strokeWidth={2} />
       <rect x={18} y={-26} width={14} height={52} rx={5} fill={color} style={{ filter: `drop-shadow(0 0 9px ${color})` }} />
     </g>
   );
@@ -120,7 +121,7 @@ function drawBeam(el: PhotonsEl, plays: Array<[string, number]>, { out, top, HIG
   const color = photonColour(state.nm);
 
   out.push(<Lamp key="lamp" x={80} y={cy} turn={0} nm={state.nm} />);
-  out.push(<rect key="detector" x={x1} y={cy - 84} width={22} height={168} rx={6} fill="#1f1c4a" stroke={INK3} strokeWidth={2} />);
+  out.push(<rect key="detector" x={x1} y={cy - 84} width={22} height={168} rx={6} fill={P.back} stroke={INK3} strokeWidth={2} />);
 
   for (const ph of state.sent) {
     const age = state.time - ph.at;
@@ -160,7 +161,7 @@ function drawBeam(el: PhotonsEl, plays: Array<[string, number]>, { out, top, HIG
     const [bx, by, per] = [WIDE / 2 - 220, HIGH - 72 - 32 * Math.max(1, rows), 110];
     out.push(
       <g key="bars" opacity={bars}>
-        <rect x={bx} y={by - 9} width={4 * per} height={18} rx={4} fill="rgb(188 217 255 / 0.08)" stroke="rgb(188 217 255 / 0.3)" strokeWidth={1.2} />
+        <rect x={bx} y={by - 9} width={4 * per} height={18} rx={4} fill={rgba('ground', 0.08)} stroke={rgba('ground', 0.3)} strokeWidth={1.2} />
         <rect x={bx} y={by - 9} width={Math.min(4, photonVolts(state.nm)) * per} height={18} rx={4} fill={color} />
         {[0, 1, 2, 3, 4].map((n) => (
           <g key={n}>
@@ -209,7 +210,7 @@ function drawMetal(el: PhotonsEl, plays: Array<[string, number]>, { out, top, HI
   // The light: a faint beam from the lamp to the face of the metal, brighter when more photons arrive.
   out.push(<polygon key="beam" points={`${from[0]},${from[1]} ${EX},${cy - half + 10} ${EX},${cy + half - 10}`} fill={color} opacity={Math.min(0.16, 0.022 * state.rate)} />);
 
-  if (tube) out.push(<rect key="glass" x={EX - 62} y={cy - half - 16} width={gap + 140} height={2 * half + 32} rx={44} fill="rgb(140 180 255 / 0.05)" stroke="rgb(188 217 255 / 0.42)" strokeWidth={2} />);
+  if (tube) out.push(<rect key="glass" x={EX - 62} y={cy - half - 16} width={gap + 140} height={2 * half + 32} rx={44} fill={rgba('adj', 0.05)} stroke={rgba('ground', 0.42)} strokeWidth={2} />);
 
   // The circuit: a supply that makes the collecting plate negative, and a meter for the electrons that cross.
   if (meter > 0) {
@@ -227,7 +228,7 @@ function drawMetal(el: PhotonsEl, plays: Array<[string, number]>, { out, top, HI
         <line x1={sx + 14} y1={wire - 11} x2={sx + 14} y2={wire + 11} stroke={INK} strokeWidth={5} />
         <line x1={sx - 30} y1={wire + 26} x2={sx + 30} y2={wire - 26} stroke={TONES.theta} strokeWidth={2.2} />
         <polygon points={`${sx + 30},${wire - 26} ${sx + 19},${wire - 23} ${sx + 26},${wire - 15}`} fill={TONES.theta} />
-        <circle cx={ax} cy={wire} r={22} fill="#17143c" stroke={INK2} strokeWidth={2.5} />
+        <circle cx={ax} cy={wire} r={22} fill={P.back} stroke={INK2} strokeWidth={2.5} />
         <line x1={ax} y1={wire + 9} x2={ax + 22 * Math.sin((needle * Math.PI) / 180)} y2={wire + 9 - 22 * Math.cos((needle * Math.PI) / 180)} stroke={TONES.bad} strokeWidth={2.6} strokeLinecap="round" />
         <circle cx={ax} cy={wire + 9} r={2.8} fill={INK} />
         {sign !== 0 && (
@@ -414,7 +415,7 @@ function drawMetal(el: PhotonsEl, plays: Array<[string, number]>, { out, top, HI
           <>
             {e > 0 && <line x1={X(f)} y1={Y(0)} x2={X(f)} y2={Y(e)} stroke={color} strokeWidth={1.6} strokeDasharray="4 4" />}
             {e > 0 && <line x1={gx0} y1={Y(e)} x2={X(f)} y2={Y(e)} stroke={color} strokeWidth={1.6} strokeDasharray="4 4" />}
-            <circle cx={X(f)} cy={Y(e)} r={8} fill={color} stroke="#0d0c24" strokeWidth={2} style={{ filter: `drop-shadow(0 0 6px ${color})` }} />
+            <circle cx={X(f)} cy={Y(e)} r={8} fill={color} stroke={P.edge} strokeWidth={2} style={{ filter: `drop-shadow(0 0 6px ${color})` }} />
           </>
         )}
       </g>,
@@ -442,9 +443,9 @@ function drawPush(el: PhotonsEl, plays: Array<[string, number]>, { out, top, HIG
   out.push(
     <defs key="defs">
       <linearGradient id={`${el.id}-mirror`} x1="0" x2="1" y1="0" y2="1">
-        <stop offset="0" stopColor="#f4f8ff" />
+        <stop offset="0" stopColor={P.light} />
         <stop offset="0.5" stopColor="#93a6cf" />
-        <stop offset="1" stopColor="#e3ebff" />
+        <stop offset="1" stopColor={P.light} />
       </linearGradient>
     </defs>,
   );
@@ -484,8 +485,8 @@ function drawPush(el: PhotonsEl, plays: Array<[string, number]>, { out, top, HIG
     // The surface, on its wheels.
     out.push(
       <g key={`card${i}`}>
-        <rect x={cx} y={cy - 52} width={14} height={100} rx={3} fill={mirror ? `url(#${el.id}-mirror)` : '#07070f'} stroke={mirror ? '#f4f8ff' : '#8b8fb5'} strokeWidth={1.8} />
-        <rect x={cx - 20} y={cy + 46} width={56} height={9} rx={4} fill="#3a3870" stroke={INK3} strokeWidth={1.5} />
+        <rect x={cx} y={cy - 52} width={14} height={100} rx={3} fill={mirror ? `url(#${el.id}-mirror)` : '#07070f'} stroke={mirror ? P.light : '#8b8fb5'} strokeWidth={1.8} />
+        <rect x={cx - 20} y={cy + 46} width={56} height={9} rx={4} fill={P.box2} stroke={INK3} strokeWidth={1.5} />
         <circle cx={cx - 9} cy={cy + 58} r={5} fill={INK2} />
         <circle cx={cx + 25} cy={cy + 58} r={5} fill={INK2} />
       </g>,
@@ -557,7 +558,7 @@ function drawCompton(el: PhotonsEl, plays: Array<[string, number]>, { out, top, 
     const electronAt = along(at, electronDir, electronGone);
     const photonSeen = fade * clamp01((room(photonDir) - photonGone - 20) / 40);
     const electronSeen = fade * clamp01((room(electronDir) - electronGone - 50) / 40);
-    if (since < 0.35 && last.angle > 3) out.push(<circle key="flash" cx={at[0]} cy={cy} r={8 + 22 * (since / 0.35)} fill="#fff" opacity={0.6 * (1 - since / 0.35)} />);
+    if (since < 0.35 && last.angle > 3) out.push(<circle key="flash" cx={at[0]} cy={cy} r={8 + 22 * (since / 0.35)} fill={P.glow} opacity={0.6 * (1 - since / 0.35)} />);
     out.push(<Packet key="leave" at={photonAt} dir={photonDir} nm={el.nm} wave={(CRESTS * hit.after) / pm} opacity={photonSeen} />);
     out.push(<Electron key="recoil" x={electronAt[0]} y={electronAt[1]} glow={false} opacity={electronSeen} />);
     if (hit.beta > 0.01) out.push(<Shaft key="recoil-v" from={along(electronAt, electronDir, 13)} dir={electronDir} len={16 + 90 * hit.beta} color={FAST} opacity={electronSeen} weight={3.5} />);
@@ -634,7 +635,7 @@ export function PhotonsView({ el, st, w, h, plays, fit }: { el: PhotonsEl; st: E
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
   const frame: Frame = { out, top, HIGH, part: (name) => ownPart(st, name) };
   if (el.metal) drawMetal(el, played, frame);
   else if (el.push) drawPush(el, played, frame);

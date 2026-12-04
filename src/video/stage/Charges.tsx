@@ -16,7 +16,7 @@ import { written } from '../gravity.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Num, Span } from './Gravity.tsx';
 import { Arrow, clamp01, FONT, INK2, NET, Text, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 export const POSITIVE = TONES.bad;
@@ -24,7 +24,7 @@ export const NEGATIVE = TONES.adj;
 const PUSH = TONES.opp;
 const WEIGHT = TONES.hyp;
 export const FIELD = TONES.brand;
-const METAL = '#c9c6e8';
+const METAL = P.metal;
 
 /** A whole number of five digits or more, with a space between each three ("15 000"). */
 const grouped = (text: string) => (/^-?\d{5,}$/.test(text) ? text.replace(/\B(?=(\d{3})+$)/g, ' ') : text);
@@ -39,7 +39,7 @@ const rad = (deg: number) => (deg * Math.PI) / 180;
 function Electron({ x, y, r, glow = false }: { x: number; y: number; r: number; glow?: boolean }) {
   return (
     <g style={glow ? { filter: `drop-shadow(0 0 7px ${NEGATIVE})` } : undefined}>
-      <circle cx={x} cy={y} r={r} fill={NEGATIVE} stroke="#0d0c24" strokeWidth={1.5} />
+      <circle cx={x} cy={y} r={r} fill={NEGATIVE} stroke={P.edge} strokeWidth={1.5} />
       <line x1={x - r * 0.5} y1={y} x2={x + r * 0.5} y2={y} stroke="#fff" strokeWidth={Math.max(1.6, r * 0.3)} strokeLinecap="round" />
     </g>
   );
@@ -98,10 +98,10 @@ export function ChargesView({ el, st, w, h, plays, age }: { el: ChargesEl; st: E
           <rect x={ox} y={oy} width={pw} height={ph} rx={14} />
         </clipPath>
       </defs>
-      <rect x={ox} y={oy} width={pw} height={ph} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />
+      <rect x={ox} y={oy} width={pw} height={ph} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />
       {state.floor !== null && (
         <g clipPath={`url(#${clip})`}>
-          <rect x={ox} y={Y(state.floor)} width={pw} height={Math.max(0, oy + ph - Y(state.floor))} fill="rgb(255 255 255 / 0.05)" />
+          <rect x={ox} y={Y(state.floor)} width={pw} height={Math.max(0, oy + ph - Y(state.floor))} fill={rgba('wash', 0.05)} />
           <line x1={ox} y1={Y(state.floor)} x2={ox + pw} y2={Y(state.floor)} stroke={INK3} strokeWidth={2} />
         </g>
       )}
@@ -146,8 +146,8 @@ export function ChargesView({ el, st, w, h, plays, age }: { el: ChargesEl; st: E
             const [x, y, wd, ht] = upright ? [Math.min(q0[0], q0[0] + out1 * T), Math.min(q0[1], q1[1]), T, Math.abs(q1[1] - q0[1])] : [Math.min(q0[0], q1[0]), Math.min(q0[1], q0[1] + out1 * T), Math.abs(q1[0] - q0[0]), T];
             return (
               <g key={j}>
-                <rect x={x} y={y} width={wd} height={ht} rx={5} fill="#1b1846" stroke={METAL} strokeWidth={2.5} />
-                <rect x={x} y={y} width={wd} height={ht} rx={5} fill="#fff" fillOpacity={0.06} />
+                <rect x={x} y={y} width={wd} height={ht} rx={5} fill={P.back} stroke={METAL} strokeWidth={2.5} />
+                <rect x={x} y={y} width={wd} height={ht} rx={5} fill={P.shine} fillOpacity={0.06} />
               </g>
             );
           })}
@@ -351,8 +351,8 @@ export function ChargesView({ el, st, w, h, plays, age }: { el: ChargesEl; st: E
       const foot = Y(state.floor);
       out.push(
         <g key={`stand-${k.b.id}`}>
-          <rect x={k.c[0] - 5} y={k.c[1] + k.L - 2} width={10} height={Math.max(0, foot - k.c[1] - k.L + 2)} fill="#5b5786" />
-          <rect x={k.c[0] - k.L * 0.5} y={foot - 9} width={k.L} height={9} rx={3} fill="#5b5786" />
+          <rect x={k.c[0] - 5} y={k.c[1] + k.L - 2} width={10} height={Math.max(0, foot - k.c[1] - k.L + 2)} fill={P.stand} />
+          <rect x={k.c[0] - k.L * 0.5} y={foot - 9} width={k.L} height={9} rx={3} fill={P.stand} />
         </g>,
       );
     }
@@ -390,7 +390,7 @@ export function ChargesView({ el, st, w, h, plays, age }: { el: ChargesEl; st: E
       const half = k.L * 0.45;
       shape = (
         <g>
-          <circle cx={k.c[0]} cy={k.c[1]} r={k.L} fill="#1b1846" stroke={k.sign} strokeWidth={3} strokeDasharray={k.b.test ? '4 4' : undefined} />
+          <circle cx={k.c[0]} cy={k.c[1]} r={k.L} fill={P.back} stroke={k.sign} strokeWidth={3} strokeDasharray={k.b.test ? '4 4' : undefined} />
           <circle cx={k.c[0]} cy={k.c[1]} r={k.L} fill={k.sign} fillOpacity={0.35} />
           {!k.none && (
             <g stroke="#fff" strokeWidth={Math.max(2.2, k.L * 0.16)} strokeLinecap="round">
@@ -406,22 +406,22 @@ export function ChargesView({ el, st, w, h, plays, age }: { el: ChargesEl; st: E
           {ATOM_SHELLS.map((r, i) => (
             <circle key={i} cx={k.c[0]} cy={k.c[1]} r={r * k.L} fill="none" stroke={INK3} strokeWidth={2} strokeOpacity={i === 0 || (k.b.pairs ?? 0) > 2 || k.s.minus.length > 2 ? 0.8 : 0.3} />
           ))}
-          <circle cx={k.c[0]} cy={k.c[1]} r={ATOM_NUCLEUS * k.L} fill="#1b1846" stroke={POSITIVE} strokeWidth={2.5} />
+          <circle cx={k.c[0]} cy={k.c[1]} r={ATOM_NUCLEUS * k.L} fill={P.back} stroke={POSITIVE} strokeWidth={2.5} />
           <circle cx={k.c[0]} cy={k.c[1]} r={ATOM_NUCLEUS * k.L} fill={POSITIVE} fillOpacity={0.22} />
         </g>
       );
     } else if (k.shape === 'sphere') {
       shape = (
         <g>
-          <circle cx={k.c[0]} cy={k.c[1]} r={k.L} fill="#1b1846" stroke={METAL} strokeWidth={3} />
-          <circle cx={k.c[0]} cy={k.c[1]} r={k.L} fill="#fff" fillOpacity={0.06} />
+          <circle cx={k.c[0]} cy={k.c[1]} r={k.L} fill={P.back} stroke={METAL} strokeWidth={3} />
+          <circle cx={k.c[0]} cy={k.c[1]} r={k.L} fill={P.shine} fillOpacity={0.06} />
         </g>
       );
     } else {
       const cloth = k.shape === 'cloth';
       shape = (
         <g transform={`translate(${k.c[0]} ${k.c[1]}) rotate(${-(k.b.turn ?? 0)})`}>
-          <rect x={-k.L} y={-k.T} width={2 * k.L} height={2 * k.T} rx={cloth ? 16 : k.T * 0.6} fill="#1b1846" />
+          <rect x={-k.L} y={-k.T} width={2 * k.L} height={2 * k.T} rx={cloth ? 16 : k.T * 0.6} fill={P.back} />
           <rect x={-k.L} y={-k.T} width={2 * k.L} height={2 * k.T} rx={cloth ? 16 : k.T * 0.6} fill={k.color} fillOpacity={cloth ? 0.16 : 0.24} stroke={k.color} strokeWidth={3} strokeDasharray={cloth ? '1 7' : undefined} strokeLinecap="round" />
         </g>
       );
@@ -705,7 +705,7 @@ export function ChargesView({ el, st, w, h, plays, age }: { el: ChargesEl; st: E
           const shown = Math.abs(joules) < 5e-4 * peak.energy ? 0 : Number((joules / per).toPrecision(3));
           return (
             <g key={name}>
-              <rect x={x} y={foot - tall} width={bw} height={tall} rx={6} fill="rgb(255 255 255 / 0.05)" stroke={INK3} strokeOpacity={0.5} strokeWidth={1.5} />
+              <rect x={x} y={foot - tall} width={bw} height={tall} rx={6} fill={rgba('wash', 0.05)} stroke={INK3} strokeOpacity={0.5} strokeWidth={1.5} />
               <rect x={x} y={foot - high} width={bw} height={high} rx={Math.min(6, high / 2)} fill={color} fillOpacity={0.85} />
               <Num x={x + bw / 2} y={foot - tall - 18} n={shown} unit={symbol} figures={3} color={color} size={18} />
               <Text x={x + bw / 2} y={foot + 20} size={17} color={INK2}>
@@ -723,8 +723,8 @@ export function ChargesView({ el, st, w, h, plays, age }: { el: ChargesEl; st: E
     const wide = Math.max(160, state.note.length * 10.5 + 40);
     out.push(
       <g key="note">
-        <rect x={ox + 14} y={oy + 14} width={wide} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={ox + 14 + wide / 2} y={oy + 33.5} size={19} color="#fff">
+        <rect x={ox + 14} y={oy + 14} width={wide} height={38} rx={19} fill={rgba('brand', 0.2)} stroke={rgba('brand', 0.6)} />
+        <Text x={ox + 14 + wide / 2} y={oy + 33.5} size={19} color={P.bright}>
           {state.note}
         </Text>
       </g>,

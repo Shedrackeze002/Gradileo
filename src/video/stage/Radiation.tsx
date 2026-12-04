@@ -14,12 +14,12 @@ import { NEGATIVE, POSITIVE } from './Charges.tsx';
 import { clamp01, FONT, INK2, Text } from './motionKit.tsx';
 import { NEUTRON } from './Nucleus.tsx';
 import { Packet } from './Photons.tsx';
-import { TONES } from './tex.ts';
+import { P, PAPER, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the pictures are designed at; they are scaled to the room they are given. */
 const WIDE = 1136;
-const GAMMA = '#bfe3ff';
+const GAMMA = PAPER ? TONES.adj : '#bfe3ff';
 const COLOURS: Record<Ray, string> = { alpha: POSITIVE, beta: NEGATIVE, gamma: GAMMA };
 /** The seconds that an ion stays in the picture. */
 const ION = 2.4;
@@ -40,7 +40,7 @@ function Particle({ ray, x, y, opacity = 1, dir = [1, 0] }: { ray: Ray; x: numbe
   if (ray === 'beta')
     return (
       <g opacity={opacity} style={{ filter: `drop-shadow(0 0 5px ${NEGATIVE})` }}>
-        <circle cx={x} cy={y} r={6} fill={NEGATIVE} stroke="#0d0c24" strokeWidth={1.2} />
+        <circle cx={x} cy={y} r={6} fill={NEGATIVE} stroke={P.edge} strokeWidth={1.2} />
         <text x={x} y={y + 4} textAnchor="middle" fontSize={12} fontWeight={700} fill="#fff" style={{ fontFamily: FONT }}>
           −
         </text>
@@ -55,7 +55,7 @@ function Particle({ ray, x, y, opacity = 1, dir = [1, 0] }: { ray: Ray; x: numbe
   return (
     <g opacity={opacity} style={{ filter: `drop-shadow(0 0 5px ${POSITIVE})` }}>
       {four.map(([dx, dy, color], i) => (
-        <circle key={i} cx={x + dx} cy={y + dy} r={6.5} fill={color} stroke="#0d0c24" strokeWidth={1.2} />
+        <circle key={i} cx={x + dx} cy={y + dy} r={6.5} fill={color} stroke={P.edge} strokeWidth={1.2} />
       ))}
     </g>
   );
@@ -66,9 +66,9 @@ function Source({ x, ys, open, name }: { x: number; ys: number[]; open: boolean;
   const [y0, y1] = [Math.min(...ys) - 46, Math.max(...ys) + 46];
   return (
     <g>
-      <rect x={x - 112} y={y0} width={112} height={y1 - y0} rx={10} fill="#2a2850" stroke="rgb(188 217 255 / 0.5)" strokeWidth={2} />
+      <rect x={x - 112} y={y0} width={112} height={y1 - y0} rx={10} fill={P.back} stroke={rgba('ground', 0.5)} strokeWidth={2} />
       {ys.map((y) => (
-        <rect key={y} x={x - 16} y={y - 13} width={16} height={26} fill={open ? '#0d0c24' : '#55527e'} />
+        <rect key={y} x={x - 16} y={y - 13} width={16} height={26} fill={open ? P.edge : P.box2} />
       ))}
       {name > 0 && (
         <Text x={x - 56} y={y0 - 20} color={INK2} size={18} opacity={name}>
@@ -136,7 +136,7 @@ function drawThrough({ out, el, state, top, HIGH, part }: Frame): void {
     const times = clicks(el, state);
     const last = times.length ? time - times[times.length - 1] : Infinity;
     const flash = clamp01(1 - last / 0.22);
-    out.push(<rect key="tube" x={COUNTER} y={y0} width={96} height={y1 - y0} rx={22} fill={`rgb(52 211 153 / ${0.08 + 0.4 * flash})`} stroke={TONES.good} strokeWidth={2 + 3 * flash} opacity={counter} />);
+    out.push(<rect key="tube" x={COUNTER} y={y0} width={96} height={y1 - y0} rx={22} fill={rgba('good', 0.08 + 0.4 * flash)} stroke={TONES.good} strokeWidth={2 + 3 * flash} opacity={counter} />);
     out.push(<line key="wire" x1={COUNTER + 48} y1={y0 + 16} x2={COUNTER + 48} y2={y1 - 16} stroke={TONES.good} strokeWidth={2} opacity={0.7 * counter} />);
     out.push(<Text key="tube-n" x={COUNTER + 48} y={top + 16} color={TONES.good} size={18} opacity={counter}>Counter</Text>);
     out.push(<Text key="tube-c" x={COUNTER + 48} y={HIGH - 24} color={INK} size={19} opacity={counter}>{`Clicks: ${times.length}`}</Text>);
@@ -169,7 +169,7 @@ function drawFields({ out, el, state, top, HIGH, part }: Frame): void {
     }
   }
   if (field === 'magnetic' && strength > 0) {
-    out.push(<rect key="region" x={x0} y={cy - 135} width={x1 - x0} height={270} rx={12} fill="rgb(167 139 250 / 0.07)" stroke={TONES.brand} strokeWidth={1.5} strokeDasharray="6 7" opacity={strength} />);
+    out.push(<rect key="region" x={x0} y={cy - 135} width={x1 - x0} height={270} rx={12} fill={rgba('brand', 0.07)} stroke={TONES.brand} strokeWidth={1.5} strokeDasharray="6 7" opacity={strength} />);
     for (let i = 0; i < 8; i++)
       for (let j = 0; j < 5; j++) {
         const [x, y] = [x0 + 30 + i * 51.5, cy - 108 + j * 54];
@@ -186,7 +186,7 @@ function drawFields({ out, el, state, top, HIGH, part }: Frame): void {
     out.push(<polyline key={`path-${ray}`} points={pts.join(' ')} fill="none" stroke={COLOURS[ray]} strokeWidth={1.6} strokeDasharray="3 8" opacity={0.5} />);
   }
   if (screen > 0) {
-    out.push(<rect key="wall" x={wall} y={top + 18} width={10} height={HIGH - top - 36} rx={4} fill="rgb(188 217 255 / 0.35)" opacity={screen} />);
+    out.push(<rect key="wall" x={wall} y={top + 18} width={10} height={HIGH - top - 36} rx={4} fill={rgba('ground', 0.35)} opacity={screen} />);
     // The names sit beside the places where the radiations land, kept apart when those are close together.
     const lands = rays.map((ray) => ({ ray, y: pathOf(ray, wall) })).sort((a, b) => a.y - b.y);
     const places = lands.map((l) => l.y);
@@ -227,7 +227,7 @@ export function RadiationView({ el, st, w, h, plays, fit }: { el: RadiationEl; s
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
   const frame: Frame = { out, el, state: radiationAt(el, played), top, HIGH, part: (name) => ownPart(st, name) };
   if (el.picture === 'fields') drawFields(frame);
   else drawThrough(frame);
