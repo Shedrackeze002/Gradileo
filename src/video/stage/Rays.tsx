@@ -12,7 +12,7 @@ import type { RaysEl } from '../script.ts';
 import { fronts, raysAt, reflectedShare } from '../rays.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { clamp01, INK2, Text } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, TONES, rgba } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** Light is yellow; each angle keeps one colour: incidence blue, reflection orange, refraction pink. */
@@ -65,7 +65,7 @@ export function RaysView({ el, st, w, h, plays }: { el: RaysEl; st: ElState | un
   // The second material: the one light is slower in is shaded.
   if (!mirror) {
     const [before, after] = el.speeds!;
-    const shade = 'rgb(77 163 255 / 0.14)';
+    const shade = rgba('adj', 0.14);
     if (after < before !== below) out.push(<rect key="below" x={0} y={oy} width={w} height={h - oy} rx={14} fill={shade} />);
     if (after > before !== below) out.push(<rect key="above" x={0} y={top} width={w} height={oy - top} rx={14} fill={shade} />);
     out.push(<line key="surface" x1={0} y1={oy} x2={w} y2={oy} stroke={INK2} strokeWidth={3} />);
@@ -82,7 +82,7 @@ export function RaysView({ el, st, w, h, plays }: { el: RaysEl; st: ElState | un
         {Array.from({ length: Math.floor((2 * half) / 22) }, (_, k) => (
           <line key={k} x1={ox - half + 12 + k * 22} y1={oy + 3} x2={ox - half + k * 22} y2={oy + 17} stroke={INK3} strokeWidth={2} opacity={0.7} />
         ))}
-        <line x1={ox - half} y1={oy} x2={ox + half} y2={oy} stroke="#dfe7ff" strokeWidth={5} strokeLinecap="round" />
+        <line x1={ox - half} y1={oy} x2={ox + half} y2={oy} stroke={P.glass} strokeWidth={5} strokeLinecap="round" />
         <Text x={ox + half} y={oy + 30} anchor="end" size={19} color={INK3}>mirror</Text>
       </g>,
     );
@@ -137,7 +137,7 @@ export function RaysView({ el, st, w, h, plays }: { el: RaysEl; st: ElState | un
   const share = !mirror && !reflects && partial > 0 ? reflectedShare(state.angle, el.speeds![0], el.speeds![1]) : 0;
   out.push(ray('in', from, [0, 0], true), ray('out', [0, 0], to, true, 1 - partial * 0.6 * share ** 0.6));
   if (!mirror && !reflects && partial > 0) out.push(ray('partial', [0, 0], [R * Math.sin(i), R * Math.cos(i)], true, partial * (0.14 + 0.86 * share ** 0.6)));
-  out.push(<circle key="lamp" cx={X(from[0])} cy={Y(from[1])} r={10} fill={LIGHT} stroke="#15123a" strokeWidth={2} style={{ filter: `drop-shadow(0 0 10px ${LIGHT})` }} />);
+  out.push(<circle key="lamp" cx={X(from[0])} cy={Y(from[1])} r={10} fill={LIGHT} stroke={P.deep} strokeWidth={2} style={{ filter: `drop-shadow(0 0 10px ${LIGHT})` }} />);
 
   // The image in a mirror: the reflected ray seems to come from a lamp as far behind the mirror as the real one is in front.
   const image = part('image');
@@ -199,8 +199,8 @@ export function RaysView({ el, st, w, h, plays }: { el: RaysEl; st: ElState | un
   if (state.note)
     out.push(
       <g key="note">
-        <rect x={w / 2 - 120} y={0} width={240} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={w / 2} y={19.5} size={19} color="#fff">
+        <rect x={w / 2 - 120} y={0} width={240} height={38} rx={19} fill={rgba('brand', 0.2)} stroke={rgba('brand', 0.6)} />
+        <Text x={w / 2} y={19.5} size={19} color={P.ink}>
           {state.note}
         </Text>
       </g>,
