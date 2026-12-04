@@ -7,13 +7,13 @@ import type { HalflifeEl } from '../script.ts';
 import { amountLeft, decayMoments, halflifeAt, nucleiLeft, shareLeft, tidy, videoTimeOf } from '../halflife.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { clamp01, FONT, INK2, Text } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the picture is designed at; it is scaled to the room it is given. */
 const WIDE = 1136;
 const LIVE = TONES.theta;
-const SPENT = '#45426b';
+const SPENT = P.box2;
 
 export function HalflifeView({ el, st, w, h, plays, fit }: { el: HalflifeEl; st: ElState | undefined; w: number; h: number; plays?: Array<[string, number]>; fit?: number }) {
   const p = st?.p ?? 0;
@@ -30,7 +30,7 @@ export function HalflifeView({ el, st, w, h, plays, fit }: { el: HalflifeEl; st:
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
 
   const part = (name: string) => ownPart(st, name);
   const [names, readout, graph, halves, ahead] = [part('names'), part('left'), part('graph'), part('halves'), part('ahead')];
@@ -63,7 +63,7 @@ export function HalflifeView({ el, st, w, h, plays, fit }: { el: HalflifeEl; st:
       // A flash as it decays.
       const at = videoTimeOf(state, moments[i] * T);
       const since = at === undefined ? Infinity : time - at;
-      if (since < 0.4) out.push(<circle key={`f${i}`} cx={x} cy={y} r={step * (0.4 + 1.6 * since)} fill="none" stroke="#fff" strokeWidth={2} opacity={(1 - since / 0.4) * 0.9} />);
+      if (since < 0.4) out.push(<circle key={`f${i}`} cx={x} cy={y} r={step * (0.4 + 1.6 * since)} fill="none" stroke={P.glow} strokeWidth={2} opacity={(1 - since / 0.4) * 0.9} />);
     }
   }
   if (names > 0) {
@@ -116,7 +116,7 @@ export function HalflifeView({ el, st, w, h, plays, fit }: { el: HalflifeEl; st:
         out.push(<Text key={`hn${k}`} x={last ? x - 6 : x + 10} y={y - 16} color={TONES.adj} size={18} anchor={last ? 'end' : 'start'} opacity={halves * graph}>{`1/${2 ** k}`}</Text>);
       }
     const shown = Math.min(clock, span * T);
-    out.push(<circle key="now" cx={xOf(shown)} cy={yOf(amount * shareLeft(shown, T))} r={8} fill={LIVE} stroke="#0d0c24" strokeWidth={2} opacity={graph} style={{ filter: `drop-shadow(0 0 6px ${LIVE})` }} />);
+    out.push(<circle key="now" cx={xOf(shown)} cy={yOf(amount * shareLeft(shown, T))} r={8} fill={LIVE} stroke={P.edge} strokeWidth={2} opacity={graph} style={{ filter: `drop-shadow(0 0 6px ${LIVE})` }} />);
   }
   // The clock, and how much is left.
   if (readout > 0) {

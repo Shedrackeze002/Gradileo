@@ -13,19 +13,19 @@ import { ampsOf, circuitRect, emfOf, fluxOf, fluxRect, inductionAt, peakTesla, r
 import { ownPart, type ElState } from '../timeline.ts';
 import { Num } from './Gravity.tsx';
 import { Arrow, clamp01, FONT, INK2, Text, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 const FIELD = TONES.brand;
 const CURRENT = TONES.theta;
 const PUSH = TONES.opp;
-const WIRE = '#d9d5f2';
-const BACK = '#17143c';
+const WIRE = P.wire;
+const BACK = P.back;
 
 /** A dark plate behind something written over the field, so that the marks of the field do not show through it. `chars` is how many characters are written. */
 function Plate({ x, y, chars, anchor = 'middle', opacity = 1 }: { x: number; y: number; chars: number; anchor?: 'start' | 'middle' | 'end'; opacity?: number }) {
   const wide = chars * 12.5 + 22;
-  return <rect x={anchor === 'middle' ? x - wide / 2 : anchor === 'end' ? x - wide + 10 : x - 10} y={y - 17} width={wide} height={34} rx={9} fill="#0f0d2b" opacity={0.92 * opacity} />;
+  return <rect x={anchor === 'middle' ? x - wide / 2 : anchor === 'end' ? x - wide + 10 : x - 10} y={y - 17} width={wide} height={34} rx={9} fill={P.back} opacity={0.92 * opacity} />;
 }
 
 const peaks = new WeakMap<InductionEl, number>();
@@ -50,7 +50,7 @@ export function InductionView({ el, st, w, h, plays }: { el: InductionEl; st: El
   const state: InductionState = inductionAt(el, plays ?? st?.plays ?? []);
   const part = (name: string) => ownPart(st, name);
   const [fieldPart, fluxPart, emfPart, currentPart, velocityPart, forcePart, chargePart] = ['field', 'flux', 'emf', 'current', 'velocity', 'force', 'charge'].map(part);
-  const glow = (id: string) => ((st?.focus[id] ?? 0) > 0 ? { filter: `drop-shadow(0 0 ${14 * (st?.focus[id] ?? 0)}px #fff)` } : undefined);
+  const glow = (id: string) => ((st?.focus[id] ?? 0) > 0 ? { filter: `drop-shadow(0 0 ${14 * (st?.focus[id] ?? 0)}px ${P.glow})` } : undefined);
   const figures = el.figures ?? 2;
   const out: ReactElement[] = [];
 
@@ -77,7 +77,7 @@ export function InductionView({ el, st, w, h, plays }: { el: InductionEl; st: El
           <rect x={ox} y={oy} width={pw} height={ph} rx={14} />
         </clipPath>
       </defs>
-      <rect x={ox} y={oy} width={pw} height={ph} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />
+      <rect x={ox} y={oy} width={pw} height={ph} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />
     </g>,
   );
 
@@ -163,8 +163,8 @@ export function InductionView({ el, st, w, h, plays }: { el: InductionEl; st: El
         {many && <Text x={(xl + xr) / 2} y={yb + 32} size={20} color={INK2}>{`${k.turns} turns`}</Text>}
         {!k.ohms && (
           <>
-            <rect x={mx - 58} y={midY - 32} width={132} height={64} rx={11} fill="#2a2752" stroke={INK3} strokeWidth={2} />
-            <rect x={mx - 48} y={midY - 22} width={112} height={44} rx={6} fill="#0d0c24" stroke="rgb(188 217 255 / 0.35)" strokeWidth={1.5} />
+            <rect x={mx - 58} y={midY - 32} width={132} height={64} rx={11} fill={P.box} stroke={INK3} strokeWidth={2} />
+            <rect x={mx - 48} y={midY - 22} width={112} height={44} rx={6} fill={P.edge} stroke={rgba('ground', 0.35)} strokeWidth={1.5} />
             <text x={mx + 8} y={midY + 1} fill={TONES.good} fontSize={24} fontWeight={600} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums' }}>
               {emfPart > 0 ? `${Math.abs(emf) < 0.005 ? '0.00' : emf.toFixed(Math.abs(emf) >= 10 ? 1 : 2).replace('-', '−')} V` : 'V'}
             </text>
@@ -183,10 +183,10 @@ export function InductionView({ el, st, w, h, plays }: { el: InductionEl; st: El
     out.push(
       <g key="rails" style={glow(k.id)}>
         <path d={`M${re},${yt} H${rs} V${midY - box / 2} M${rs},${midY + box / 2} V${yb} H${re}`} fill="none" stroke={WIRE} strokeWidth={4.5} strokeLinecap="round" strokeLinejoin="round" />
-        <rect x={rs - 14} y={midY - box / 2} width={28} height={box} rx={4} fill="#2a2752" stroke={INK2} strokeWidth={2.5} />
+        <rect x={rs - 14} y={midY - box / 2} width={28} height={box} rx={4} fill={P.box} stroke={INK2} strokeWidth={2.5} />
         <Plate x={rs - 26} y={midY} chars={5} anchor="end" />
         <Num x={rs - 26} y={midY} n={k.ohms} unit="Ω" figures={figures} keep anchor="end" color={INK2} />
-        <rect x={rodX - 6.5} y={yt - 18} width={13} height={yb - yt + 36} rx={5} fill="#f1eefc" stroke="#0d0c24" strokeWidth={1.5} />
+        <rect x={rodX - 6.5} y={yt - 18} width={13} height={yb - yt + 36} rx={5} fill={P.light} stroke={P.edge} strokeWidth={1.5} />
       </g>,
     );
     // The ends of the rod the field pushes its charges to: the current leaves the positive end.

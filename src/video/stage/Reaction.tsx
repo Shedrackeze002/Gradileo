@@ -14,7 +14,7 @@ import { POSITIVE } from './Charges.tsx';
 import { Arrow, clamp01, FONT, INK2, Text } from './motionKit.tsx';
 import { NEUTRON, Sphere } from './Nucleus.tsx';
 import { Packet } from './Photons.tsx';
-import { TONES } from './tex.ts';
+import { P, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the pictures are designed at; they are scaled to the room they are given. */
@@ -70,7 +70,7 @@ function Dart({ from, to, color, opacity = 1, width = 5 }: { from: [number, numb
 /** A ring that spreads from a place where energy is released. */
 function flash(out: ReactElement[], key: string, x: number, y: number, since: number, reach = 260): void {
   if (since <= 0 || since >= 0.7) return;
-  out.push(<circle key={key} cx={x} cy={y} r={24 + reach * since} fill="none" stroke="#fff" strokeWidth={3} opacity={(1 - since / 0.7) * 0.85} />);
+  out.push(<circle key={key} cx={x} cy={y} r={24 + reach * since} fill="none" stroke={P.glow} strokeWidth={3} opacity={(1 - since / 0.7) * 0.85} />);
 }
 
 /** Nucleons that come together into a nucleus, and the mass that goes missing. */
@@ -167,7 +167,7 @@ function drawCurve({ out, el, state, top, HIGH, part }: Frame): void {
   if (names > 0)
     for (const m of marks) {
       const [x, y] = [xOf(m.a), yOf(bindingAt(m.a))];
-      out.push(<circle key={`m${m.a}`} cx={x} cy={y} r={6} fill={TONES.adj} stroke="#0d0c24" strokeWidth={1.5} opacity={names} />);
+      out.push(<circle key={`m${m.a}`} cx={x} cy={y} r={6} fill={TONES.adj} stroke={P.edge} strokeWidth={1.5} opacity={names} />);
       // A light nucleus is named to the right of the steep part of the graph and below it, a heavy one above the graph (the fission arrow is below it), and one between them below the graph on its left (the marker's guide is on its right at the peak).
       const [light, heavy] = [m.a < 20, m.a > 200];
       out.push(<Text key={`m${m.a}n`} x={light ? xOf(m.a + 10) : heavy ? x : x - 10} y={light ? y + 26 : heavy ? y - 24 : y + 24} color={TONES.adj} size={17} anchor={light ? 'start' : 'end'} opacity={names}>{m.label}</Text>);
@@ -186,7 +186,7 @@ function drawCurve({ out, el, state, top, HIGH, part }: Frame): void {
   if (value > 0) {
     const [x, y] = [xOf(state.at), yOf(bindingAt(state.at))];
     out.push(<path key="read" d={`M ${x} ${gy1} L ${x} ${y} L ${gx0} ${y}`} fill="none" stroke={LIVE} strokeWidth={1.6} strokeDasharray="5 6" opacity={0.7 * value} />);
-    out.push(<circle key="now" cx={x} cy={y} r={8} fill={LIVE} stroke="#0d0c24" strokeWidth={2} opacity={value} style={{ filter: `drop-shadow(0 0 6px ${LIVE})` }} />);
+    out.push(<circle key="now" cx={x} cy={y} r={8} fill={LIVE} stroke={P.edge} strokeWidth={2} opacity={value} style={{ filter: `drop-shadow(0 0 6px ${LIVE})` }} />);
     out.push(<Text key="value" x={gx1 + 14} y={top + 24} color={LIVE} size={20} anchor="end" opacity={value}>{`A = ${Math.round(state.at)}: ${bindingAt(state.at).toFixed(1)} MeV for each nucleon`}</Text>);
   }
 }
@@ -427,7 +427,7 @@ export function ReactionView({ el, st, w, h, plays, fit }: { el: ReactionEl; st:
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
   const frame: Frame = { out, el, state: reactionAt(el, played), top, HIGH, part: (name) => ownPart(st, name) };
   const picture = el.picture ?? 'weigh';
   if (picture === 'curve') drawCurve(frame);

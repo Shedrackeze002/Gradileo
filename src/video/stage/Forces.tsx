@@ -11,11 +11,11 @@ import type { ForcesEl } from '../script.ts';
 import { forcesAt, type ForceArrow } from '../forces.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Arrow, clamp01, Clock, FONT, INK2, live, NET, short, Text, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK3 } from './Triangle.tsx';
 
-const TRACK = '#bcd9ff';
-const ROPE = 'rgb(201 198 232 / 0.75)';
+const TRACK = P.ground;
+const ROPE = rgba('ink2', 0.75);
 const COLOR: Record<ForceArrow['kind'], string> = { weight: TONES.hyp, tension: TONES.brand, applied: TONES.opp };
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const easeOut = (x: number) => 1 - (1 - clamp01(x)) ** 3;
@@ -117,7 +117,7 @@ export function ForcesView({ el, st, w, h, plays }: { el: ForcesEl; st: ElState 
     for (let y = Math.ceil(y0); y <= y1 + 1e-9; y++) lines.push(<line key={`y${y}`} x1={X(x0)} y1={Y(y)} x2={X(x1)} y2={Y(y)} stroke={INK3} strokeWidth={1} opacity={0.18} />);
     out.push(
       <g key="floor">
-        <rect x={X(x0)} y={Y(y1)} width={(x1 - x0) * S} height={(y1 - y0) * S} rx={14} fill="rgb(77 163 255 / 0.07)" stroke="rgb(188 217 255 / 0.3)" strokeWidth={1.5} />
+        <rect x={X(x0)} y={Y(y1)} width={(x1 - x0) * S} height={(y1 - y0) * S} rx={14} fill={rgba('adj', 0.07)} stroke={rgba('ground', 0.3)} strokeWidth={1.5} />
         {lines}
         <Arrow x={X(x1) - 34} y={Y(y1) + 76} len={40} axis="y" color={INK2} weight={4} />
         <Text x={X(x1) - 34} y={Y(y1) + 20} color={INK2} size={18}>
@@ -234,12 +234,12 @@ export function ForcesView({ el, st, w, h, plays }: { el: ForcesEl; st: ElState 
     <g key="body" style={f > 0 ? { filter: `drop-shadow(0 0 ${16 * f}px ${tone})` } : undefined}>
       {hung ? (
         <>
-          <rect x={cx - half[0]} y={cy - half[1]} width={2 * half[0]} height={2 * half[1]} rx={10} fill="#1b1846" stroke={tone} strokeWidth={3} />
+          <rect x={cx - half[0]} y={cy - half[1]} width={2 * half[0]} height={2 * half[1]} rx={10} fill={P.body} stroke={tone} strokeWidth={3} />
           <rect x={cx - half[0]} y={cy - half[1]} width={2 * half[0]} height={2 * half[1]} rx={10} fill={tone} fillOpacity={0.3} />
         </>
       ) : (
         <>
-          <circle cx={cx} cy={cy} r={half[0]} fill="#1b1846" stroke={tone} strokeWidth={3} />
+          <circle cx={cx} cy={cy} r={half[0]} fill={P.body} stroke={tone} strokeWidth={3} />
           <circle cx={cx} cy={cy} r={half[0]} fill={tone} fillOpacity={0.3} />
         </>
       )}
@@ -266,8 +266,8 @@ export function ForcesView({ el, st, w, h, plays }: { el: ForcesEl; st: ElState 
   if (state.note)
     out.push(
       <g key="note">
-        <rect x={w / 2 - 120} y={h - 62} width={240} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={w / 2} y={h - 42.5} size={19} color="#fff">
+        <rect x={w / 2 - 120} y={h - 62} width={240} height={38} rx={19} fill={rgba('brand', 0.2)} stroke={rgba('brand', 0.6)} />
+        <Text x={w / 2} y={h - 42.5} size={19} color={P.bright}>
           {state.note}
         </Text>
       </g>,

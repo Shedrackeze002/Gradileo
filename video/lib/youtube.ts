@@ -24,7 +24,7 @@ export interface Snippet {
 }
 
 /** Every video the channel has uploaded, with its snippet and privacy. */
-export async function uploads(): Promise<Array<{ id: string; snippet: Snippet; status: { privacyStatus: string } }>> {
+export async function uploads(): Promise<Array<{ id: string; snippet: Snippet; status: { privacyStatus: string; publishAt?: string } }>> {
   const channels = await youtube<{ items: Array<{ contentDetails: { relatedPlaylists: { uploads: string } } }> }>(
     `${API}/channels?part=contentDetails&mine=true`,
   );
@@ -39,7 +39,7 @@ export async function uploads(): Promise<Array<{ id: string; snippet: Snippet; s
     ids.push(...list.items.map((i) => i.contentDetails.videoId));
     page = list.nextPageToken ?? '';
   } while (page);
-  const videos: Array<{ id: string; snippet: Snippet; status: { privacyStatus: string } }> = [];
+  const videos: Array<{ id: string; snippet: Snippet; status: { privacyStatus: string; publishAt?: string } }> = [];
   for (let i = 0; i < ids.length; i += 50) {
     const list = await youtube<{ items: typeof videos }>(`${API}/videos?part=snippet,status&id=${ids.slice(i, i + 50).join(',')}`);
     videos.push(...list.items);
@@ -224,4 +224,40 @@ export async function sortPlaylist(playlist: Playlist, rank: (videoId: string) =
   }
   if (!dryRun) playlist.videos = items.map((i) => i.videoId);
   return moved;
+}
+
+/** Takes every entry of a video out of a playlist (50 units each); returns how many it took out. */
+export async function removeFromPlaylist(playlist: Playlist, videoId: string): Promise<number> {
+  const items = (await playlistItems(playlist.id)).filter((i) => i.videoId === videoId);
+  for (const item of items) await google('YOUTUBE', `${API}/playlistItems?id=${item.id}`, { method: 'DELETE' });
+  playlist.videos = playlist.videos.filter((v) => v !== videoId);
+  return items.length;
+}
+
+/**
+ * Makes a video unlisted: it keeps playing from links people saved but leaves search and the
+ * channel page. Its other status settings (made for kids, licence, embedding) are sent back as they
+ * are, since an update resets any it leaves out. Costs about 51 units.
+ */
+export async function unlistVideo(videoId: string): Promise<void> {
+  const list = await youtube<{ items: Array<{ status: Record<string, unknown> }> }>(`${API}/videos?part=status&id=${videoId}`);
+  const status = list.items[0]?.status;
+  if (!status) throw new Error(`YouTube has no video ${videoId}`);
+  // publishAt goes too: a scheduled copy may only keep it while private.
+  const { uploadStatus: _u, failureReason: _f, rejectionReason: _r, madeForKids: _m, publishAt: _p, ...keep } = status;
+  await youtube(`${API}/videos?part=status`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+    body: JSON.stringify({ id: videoId, status: { ...keep, privacyStatus: 'unlisted' } }),
+  });
+}
+
+/** The privacy of each of some videos, and when a scheduled one goes public, by YouTube id (1 unit for each 50); a deleted video is left out. */
+export async function privacies(ids: string[]): Promise<Map<string, { privacyStatus: string; publishAt?: string }>> {
+  const out = new Map<string, { privacyStatus: string; publishAt?: string }>();
+  for (let i = 0; i < ids.length; i += 50) {
+    const list = await youtube<{ items: Array<{ id: string; status: { privacyStatus: string; publishAt?: string } }> }>(`${API}/videos?part=status&id=${ids.slice(i, i + 50).join(',')}`);
+    for (const v of list.items) out.set(v.id, v.status);
+  }
+  return out;
 }

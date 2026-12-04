@@ -19,15 +19,15 @@ import { ownPart, type ElState } from '../timeline.ts';
 import { FIELD, NEGATIVE, POSITIVE } from './Charges.tsx';
 import { Value } from './Light.tsx';
 import { Arrow, clamp01, FONT, INK2, Text, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the pictures are designed at; they are scaled to the room they are given. */
 const WIDE = 1136;
 const GLOW = TONES.good;
 const PUSH = TONES.opp;
-const METAL = '#c9c6e8';
-const GLASS = 'rgb(188 217 255 / 0.5)';
+const METAL = P.metal;
+const GLASS = rgba('ground', 0.5);
 /** The glass begins this far behind the cathode and ends this far past the screen, in metres. */
 const BACK = 0.02;
 const PAST = 0.006;
@@ -96,7 +96,7 @@ function Ray({ pts, lit, time, shift = 0, weight = 5 }: { pts: P[]; lit: number;
 /** The glass of the tube, with the lead of the cathode through its end. */
 function glass({ out, X, Y }: Frame): void {
   const [x0, x1, y0, y1] = [X(-BACK), X(TUBE.screen + PAST), Y(TUBE.wall), Y(-TUBE.wall)];
-  out.push(<rect key="glass" x={x0} y={y0} width={x1 - x0} height={y1 - y0} rx={(y1 - y0) * 0.24} fill="rgb(188 217 255 / 0.05)" stroke={GLASS} strokeWidth={2.2} />);
+  out.push(<rect key="glass" x={x0} y={y0} width={x1 - x0} height={y1 - y0} rx={(y1 - y0) * 0.24} fill={rgba('ground', 0.05)} stroke={GLASS} strokeWidth={2.2} />);
   out.push(<line key="lead" x1={x0 - 26} y1={Y(0)} x2={X(0)} y2={Y(0)} stroke={METAL} strokeWidth={3} />);
 }
 
@@ -115,7 +115,7 @@ function air({ out, state, X, Y }: Frame): void {
 /** A sign beside an electrode. */
 const Sign = ({ x, y, plus, opacity = 1 }: { x: number; y: number; plus: boolean; opacity?: number }) => (
   <g opacity={opacity}>
-    <circle cx={x} cy={y} r={11} fill={plus ? POSITIVE : NEGATIVE} stroke="#0d0c24" strokeWidth={1.5} />
+    <circle cx={x} cy={y} r={11} fill={plus ? POSITIVE : NEGATIVE} stroke={P.edge} strokeWidth={1.5} />
     <line x1={x - 5.5} y1={y} x2={x + 5.5} y2={y} stroke="#fff" strokeWidth={2.6} strokeLinecap="round" />
     {plus && <line x1={x} y1={y - 5.5} x2={x} y2={y + 5.5} stroke="#fff" strokeWidth={2.6} strokeLinecap="round" />}
   </g>
@@ -263,7 +263,7 @@ function drawRay(frame: Frame): void {
       <g key="forces" opacity={force}>
         <Arrow x={mx} y={my} len={electric} axis="y" color={PUSH} weight={7} />
         <Arrow x={mx} y={my} len={magnetic} turn={(Math.atan2(dy, dx) * 180) / Math.PI} color={FIELD} weight={7} />
-        <circle cx={mx} cy={my} r={9} fill={NEGATIVE} stroke="#0d0c24" strokeWidth={1.5} />
+        <circle cx={mx} cy={my} r={9} fill={NEGATIVE} stroke={P.edge} strokeWidth={1.5} />
         <line x1={mx - 4.5} y1={my} x2={mx + 4.5} y2={my} stroke="#fff" strokeWidth={2.4} strokeLinecap="round" />
         {Math.abs(electric) > 12 && (
           <Text x={mx + 16} y={my - Math.sign(electric) * Math.max(22, Math.abs(electric) - 8)} color={PUSH} size={17} anchor="start">
@@ -335,11 +335,11 @@ function drawWheel(frame: Frame): void {
   // The wheel: six vanes on an axle, which turns as it rolls.
   const [wx, R] = [X(state.wheel.x), W.radius * S];
   const vanes: ReactElement[] = [];
-  for (let i = 0; i < 6; i++) vanes.push(<line key={i} x1={0.18 * R} y1={0} x2={R} y2={0} stroke={i === 0 ? TONES.theta : '#e9e6ff'} strokeWidth={5} strokeLinecap="round" transform={`rotate(${i * 60})`} />);
+  for (let i = 0; i < 6; i++) vanes.push(<line key={i} x1={0.18 * R} y1={0} x2={R} y2={0} stroke={i === 0 ? TONES.theta : P.light} strokeWidth={5} strokeLinecap="round" transform={`rotate(${i * 60})`} />);
   out.push(
     <g key="wheel" transform={`translate(${wx.toFixed(1)} ${ry.toFixed(1)}) rotate(${((state.wheel.angle * 180) / Math.PI).toFixed(1)})`}>
       {vanes}
-      <circle r={6} fill={METAL} stroke="#0d0c24" strokeWidth={1.5} />
+      <circle r={6} fill={METAL} stroke={P.edge} strokeWidth={1.5} />
     </g>,
   );
   if (names > 0) {
@@ -373,7 +373,7 @@ function drawShadow(frame: Frame): void {
   out.push(
     <g key="cross" transform={`translate(${X(C.at).toFixed(1)} ${Y(-hinge).toFixed(1)}) rotate(${fold.toFixed(1)})`}>
       <line x1={0} y1={0} x2={0} y2={-low * S} stroke={METAL} strokeWidth={2.5} />
-      <rect x={-4} y={-high * S} width={8} height={(high - low) * S} rx={2} fill="#e9e6ff" stroke="#0d0c24" strokeWidth={1} />
+      <rect x={-4} y={-high * S} width={8} height={(high - low) * S} rx={2} fill={P.light} stroke={P.edge} strokeWidth={1} />
     </g>,
   );
   // The rays: each goes straight on until it meets the cross, or the end of the tube.
@@ -421,11 +421,11 @@ function drawShadow(frame: Frame): void {
         <clipPath id={clip}>
           <circle cx={fx} cy={fy} r={(C.rays + 0.003) * k} />
         </clipPath>
-        <circle cx={fx} cy={fy} r={R} fill="rgb(188 217 255 / 0.05)" stroke={GLASS} strokeWidth={2.2} />
+        <circle cx={fx} cy={fy} r={R} fill={rgba('ground', 0.05)} stroke={GLASS} strokeWidth={2.2} />
         {arrived && <circle cx={fx} cy={fy} r={(C.rays + 0.003) * k} fill={GLOW} opacity={0.6} style={{ filter: `drop-shadow(0 0 10px ${GLOW})` }} />}
         {arrived && cos > 0.02 && (
           <g clipPath={`url(#${clip})`}>
-            <g transform={`translate(${fx.toFixed(1)} ${cy.toFixed(1)}) scale(1 ${cos.toFixed(3)})`} fill="#0c0b24">
+            <g transform={`translate(${fx.toFixed(1)} ${cy.toFixed(1)}) scale(1 ${cos.toFixed(3)})`} fill={P.edge}>
               <rect x={-arm * k} y={-C.half * k} width={2 * arm * k} height={2 * C.half * k} />
               <rect x={-C.half * k} y={-arm * k} width={2 * C.half * k} height={2 * arm * k} />
               <rect x={-1.2} y={0} width={2.4} height={wall * k} />
@@ -461,7 +461,7 @@ export function CathodeView({ el, st, w, h, plays, fit }: { el: CathodeEl; st: E
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
   // The tube is drawn to scale: `scale` pixels to a centimetre, with its beam at a share of the height.
   const S = (el.scale ?? 44) * 100;
   const long = (BACK + TUBE.screen + PAST) * S;

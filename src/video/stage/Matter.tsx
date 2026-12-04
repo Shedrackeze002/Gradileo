@@ -22,7 +22,7 @@ import { ownPart, type ElState } from '../timeline.ts';
 import { NEGATIVE, POSITIVE } from './Charges.tsx';
 import { Value } from './Light.tsx';
 import { clamp01, FONT, INK2, Text } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the pictures are designed at; they are scaled to the room they are given. */
@@ -46,14 +46,14 @@ function Body({ x, y, body, opacity = 1, r = 9 }: { x: number; y: number; body: 
   if (body !== undefined && typeof body === 'object')
     return (
       <g opacity={opacity}>
-        <circle cx={x} cy={y} r={r + 7} fill="#f3f0e6" stroke="#0d0c24" strokeWidth={1.5} />
+        <circle cx={x} cy={y} r={r + 7} fill="#f3f0e6" stroke={P.edge} strokeWidth={1.5} />
         <path d={`M ${x - 9} ${y - 12} Q ${x - 2} ${y} ${x - 9} ${y + 12} M ${x + 9} ${y - 12} Q ${x + 2} ${y} ${x + 9} ${y + 12}`} fill="none" stroke="#d24b4b" strokeWidth={1.8} />
       </g>
     );
   const proton = body === 'proton';
   return (
     <g opacity={opacity}>
-      <circle cx={x} cy={y} r={r} fill={proton ? POSITIVE : NEGATIVE} stroke="#0d0c24" strokeWidth={1.5} />
+      <circle cx={x} cy={y} r={r} fill={proton ? POSITIVE : NEGATIVE} stroke={P.edge} strokeWidth={1.5} />
       <line x1={x - r / 2} y1={y} x2={x + r / 2} y2={y} stroke="#fff" strokeWidth={2.4} strokeLinecap="round" />
       {proton && <line x1={x} y1={y - r / 2} x2={x} y2={y + r / 2} stroke="#fff" strokeWidth={2.4} strokeLinecap="round" />}
     </g>
@@ -64,7 +64,7 @@ function Body({ x, y, body, opacity = 1, r = 9 }: { x: number; y: number; body: 
 function Gun({ x, y, turn, color }: { x: number; y: number; turn: number; color: string }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn})`}>
-      <rect x={-46} y={-19} width={64} height={38} rx={9} fill="#2b2860" stroke={INK3} strokeWidth={2} />
+      <rect x={-46} y={-19} width={64} height={38} rx={9} fill={P.back} stroke={INK3} strokeWidth={2} />
       <rect x={18} y={-9} width={12} height={18} rx={3} fill={color} style={{ filter: `drop-shadow(0 0 7px ${color})` }} />
     </g>
   );
@@ -159,7 +159,7 @@ function drawWave(el: MatterEl, state: MatterState, { out, top, HIGH, part }: Fr
     // An atom, about 0.25 nm across, to the same scale.
     const r = 0.125 * scale;
     const [ax, ay] = [x1 - r - 8, top + 22 + r];
-    out.push(<circle key="atom" cx={ax} cy={ay} r={r} fill="rgb(167 139 250 / 0.12)" stroke={INK2} strokeWidth={1.8} strokeDasharray="5 5" opacity={atom} />);
+    out.push(<circle key="atom" cx={ax} cy={ay} r={r} fill={rgba('brand', 0.12)} stroke={INK2} strokeWidth={1.8} strokeDasharray="5 5" opacity={atom} />);
     out.push(<Text key="atom-name" x={ax - r - 14} y={ay} color={INK2} size={19} anchor="end" opacity={atom}>An atom, to the same scale</Text>);
   }
 
@@ -189,10 +189,10 @@ function drawCrystal(_el: MatterEl, state: MatterState, { out, top, HIGH, part }
 
   // The crystal: rows of atoms, with its face to the gun.
   const atoms: ReactElement[] = [];
-  for (let row = 0; row < 3; row++) for (let i = -5; i <= 5; i++) atoms.push(<circle key={`${row}:${i}`} cx={C[0] + i * 22 + (row % 2 ? 11 : 0)} cy={C[1] + 12 + row * 19} r={8.5} fill="#8fa3c8" stroke="#0d0c24" strokeWidth={1.2} />);
+  for (let row = 0; row < 3; row++) for (let i = -5; i <= 5; i++) atoms.push(<circle key={`${row}:${i}`} cx={C[0] + i * 22 + (row % 2 ? 11 : 0)} cy={C[1] + 12 + row * 19} r={8.5} fill="#8fa3c8" stroke={P.edge} strokeWidth={1.2} />);
   out.push(
     <g key="crystal">
-      <rect x={C[0] - 128} y={C[1]} width={267} height={64} rx={8} fill="rgb(143 163 200 / 0.14)" stroke="rgb(188 217 255 / 0.35)" strokeWidth={1.4} />
+      <rect x={C[0] - 128} y={C[1]} width={267} height={64} rx={8} fill={rgba('adj', 0.14)} stroke={rgba('ground', 0.35)} strokeWidth={1.4} />
       {atoms}
     </g>,
   );
@@ -205,7 +205,7 @@ function drawCrystal(_el: MatterEl, state: MatterState, { out, top, HIGH, part }
   const det = on(state.detector, arc + 16);
   out.push(
     <g key="detector" transform={`translate(${det[0].toFixed(1)} ${det[1].toFixed(1)}) rotate(${state.detector})`}>
-      <rect x={-20} y={-17} width={40} height={30} rx={7} fill="#2b2860" stroke={TONES.theta} strokeWidth={2.2} />
+      <rect x={-20} y={-17} width={40} height={30} rx={7} fill={P.back} stroke={TONES.theta} strokeWidth={2.2} />
       <rect x={-12} y={11} width={24} height={7} rx={2} fill={TONES.theta} />
     </g>,
   );
@@ -269,7 +269,7 @@ function drawCrystal(_el: MatterEl, state: MatterState, { out, top, HIGH, part }
     const pts: string[] = [];
     for (let a = state.swept[0]; a <= state.swept[1] + 1e-9; a += 0.5) pts.push(`${GX(a).toFixed(1)},${GY(comeOff(a, nmNow, d)).toFixed(1)}`);
     if (pts.length > 1) out.push(<polyline key="trace" points={pts.join(' ')} fill="none" stroke={TONES.theta} strokeWidth={3} strokeLinejoin="round" opacity={plot} />);
-    out.push(<circle key="now" cx={GX(state.detector)} cy={GY(comeOff(state.detector, nmNow, d))} r={7} fill={TONES.theta} stroke="#0d0c24" strokeWidth={1.5} opacity={plot} />);
+    out.push(<circle key="now" cx={GX(state.detector)} cy={GY(comeOff(state.detector, nmNow, d))} r={7} fill={TONES.theta} stroke={P.edge} strokeWidth={1.5} opacity={plot} />);
   }
   const strong = strongAngle(nmNow, d);
   if (peak > 0 && strong !== undefined) {
@@ -296,15 +296,15 @@ function drawRings(el: MatterEl, state: MatterState, { out, top, HIGH, part }: F
   // From the side: the gun, the foil and the screen on its edge.
   out.push(<Gun key="gun" x={gunX} y={cy} turn={0} color={NEGATIVE} />);
   out.push(<line key="beam" x1={gunX + 30} y1={cy} x2={foilX} y2={cy} stroke={NEGATIVE} strokeWidth={1.5} strokeDasharray="4 7" opacity={0.55} />);
-  out.push(<rect key="foil" x={foilX - 3} y={cy - 44} width={6} height={88} rx={2} fill="#c9b458" stroke="#0d0c24" strokeWidth={1} />);
-  out.push(<rect key="edge" x={sideX} y={cy - side - 16} width={7} height={2 * side + 32} rx={3} fill="#1f5c46" stroke="rgb(188 217 255 / 0.4)" strokeWidth={1.2} />);
+  out.push(<rect key="foil" x={foilX - 3} y={cy - 44} width={6} height={88} rx={2} fill="#c9b458" stroke={P.edge} strokeWidth={1} />);
+  out.push(<rect key="edge" x={sideX} y={cy - side - 16} width={7} height={2 * side + 32} rx={3} fill="#1f5c46" stroke={rgba('ground', 0.4)} strokeWidth={1.2} />);
   RINGS.forEach((_, k) => {
     const r = Math.min(1.05, ringRadius(nmNow, k, spread)) * side;
     for (const s of [-1, 1]) out.push(<line key={`cone${k}${s}`} x1={foilX} y1={cy} x2={sideX} y2={cy + s * r} stroke={WAVE} strokeWidth={1.2} opacity={0.45} />);
   });
 
   // From the front: the screen, with the dots that still glow.
-  out.push(<circle key="screen" cx={centre[0]} cy={centre[1]} r={R} fill="#0d2a22" stroke="rgb(188 217 255 / 0.4)" strokeWidth={1.6} />);
+  out.push(<circle key="screen" cx={centre[0]} cy={centre[1]} r={R} fill="#0d2a22" stroke={rgba('ground', 0.4)} strokeWidth={1.6} />);
   const [t1, t2] = [(foilX - gunX - 30) / 520, (sideX - foilX) / 520];
   const buckets: P[][] = [[], [], [], []];
   const flying: P[] = [];
@@ -372,7 +372,7 @@ function drawSlits(el: MatterEl, state: MatterState, { out, top, HIGH, part }: F
   out.push(<Gun key="source" x={srcX} y={cy} turn={0} color={color} />);
   const wall = [top + 16, slits[0] - 7, slits[0] + 7, slits[1] - 7, slits[1] + 7, HIGH - 16];
   for (let i = 0; i < 3; i++) out.push(<rect key={`wall${i}`} x={wallX - 5} y={wall[2 * i]} width={10} height={wall[2 * i + 1] - wall[2 * i]} rx={2} fill="#8b8fb5" />);
-  out.push(<rect key="screen" x={sx0} y={top + 16} width={sx1 - sx0} height={HIGH - top - 32} rx={5} fill="rgb(8 7 28 / 0.9)" stroke="rgb(188 217 255 / 0.4)" strokeWidth={1.4} />);
+  out.push(<rect key="screen" x={sx0} y={top + 16} width={sx1 - sx0} height={HIGH - top - 32} rx={5} fill={P.inset} stroke={rgba('ground', 0.4)} strokeWidth={1.4} />);
 
   // The particles that have landed, and the ones on their way.
   const flight = TO_SLITS + TO_SCREEN;
@@ -460,7 +460,7 @@ export function MatterView({ el, st, w, h, plays, fit }: { el: MatterEl; st: ElS
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
   const frame: Frame = { out, top, HIGH, part: (name) => ownPart(st, name) };
   const state = matterAt(el, played);
   if (el.picture === 'wave') drawWave(el, state, frame);

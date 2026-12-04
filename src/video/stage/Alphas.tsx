@@ -24,7 +24,7 @@ import { ownPart, type ElState } from '../timeline.ts';
 import { NEGATIVE, POSITIVE } from './Charges.tsx';
 import { Value } from './Light.tsx';
 import { Arrow, clamp01, FONT, INK2, Text, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { ink, P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the pictures are designed at; they are scaled to the room they are given. */
@@ -32,7 +32,8 @@ const WIDE = 1136;
 const ALPHA = TONES.theta;
 const PUSH = TONES.opp;
 const GLOW = TONES.good;
-const GOLD = '#E8C55A';
+// Gold reads on the dark page; on paper ink() deepens it so the foil and its label stay readable.
+const GOLD = ink([232, 197, 90]);
 const DEG = Math.PI / 180;
 
 type P = [number, number];
@@ -47,14 +48,14 @@ interface Frame {
 }
 
 /** An alpha particle: a small bright ball. */
-const Ball = ({ x, y, r = 7, opacity = 1 }: { x: number; y: number; r?: number; opacity?: number }) => <circle cx={x} cy={y} r={r} fill={ALPHA} stroke="#0d0c24" strokeWidth={1.4} opacity={opacity} style={{ filter: `drop-shadow(0 0 5px ${ALPHA})` }} />;
+const Ball = ({ x, y, r = 7, opacity = 1 }: { x: number; y: number; r?: number; opacity?: number }) => <circle cx={x} cy={y} r={r} fill={ALPHA} stroke={P.edge} strokeWidth={1.4} opacity={opacity} style={{ filter: `drop-shadow(0 0 5px ${ALPHA})` }} />;
 
 /** A source of alpha particles: a block with a channel that opens to the right. */
 function Source({ x, y }: { x: number; y: number }) {
   return (
     <g>
-      <rect x={x - 62} y={y - 34} width={62} height={68} rx={8} fill="#2b2860" stroke={INK3} strokeWidth={2} />
-      <rect x={x - 30} y={y - 6} width={30} height={12} fill="#0d0c24" />
+      <rect x={x - 62} y={y - 34} width={62} height={68} rx={8} fill={P.back} stroke={INK3} strokeWidth={2} />
+      <rect x={x - 30} y={y - 6} width={30} height={12} fill={P.edge} />
       <circle cx={x - 38} cy={y} r={9} fill={ALPHA} opacity={0.9} />
     </g>
   );
@@ -99,7 +100,7 @@ function drawPudding({ out, el, state, top, HIGH, part }: Frame): void {
     const [x, y] = [cx + r * Math.cos(a) + 3 * Math.sin(state.time * 2.3 + i), cy + r * Math.sin(a) + 3 * Math.cos(state.time * 1.9 + 2 * i)];
     electrons.push(
       <g key={i}>
-        <circle cx={x} cy={y} r={8} fill={NEGATIVE} stroke="#0d0c24" strokeWidth={1.4} />
+        <circle cx={x} cy={y} r={8} fill={NEGATIVE} stroke={P.edge} strokeWidth={1.4} />
         <line x1={x - 4} y1={y} x2={x + 4} y2={y} stroke="#fff" strokeWidth={2.2} strokeLinecap="round" />
       </g>,
     );
@@ -228,7 +229,7 @@ function drawPast({ out, el, state, top, HIGH, part }: Frame): void {
   out.push(...tags);
   // The nucleus, to the same scale as the paths.
   const r = Math.max(5, NUCLEUS_FM * S);
-  out.push(<circle key="nucleus" cx={nx} cy={cy} r={r} fill={POSITIVE} stroke="#0d0c24" strokeWidth={1.4} style={{ filter: `drop-shadow(0 0 8px ${POSITIVE})` }} />);
+  out.push(<circle key="nucleus" cx={nx} cy={cy} r={r} fill={POSITIVE} stroke={P.edge} strokeWidth={1.4} style={{ filter: `drop-shadow(0 0 8px ${POSITIVE})` }} />);
   if (names > 0) {
     out.push(<Text key="n-nucleus" x={nx + r + 12} y={cy + r + 16} color={POSITIVE} size={19} anchor="start" opacity={names}>{`${state.name} nucleus, +${state.z}e`}</Text>);
     out.push(<Text key="n-alpha" x={34} y={top + 30} color={ALPHA} size={19} anchor="start" opacity={names}>Alpha particles, +2e</Text>);
@@ -265,7 +266,7 @@ function drawHead({ out, el, state, top, HIGH, part }: Frame): void {
 
   out.push(<line key="axis" x1={40} y1={cy} x2={nx} y2={cy} stroke={INK3} strokeWidth={1.5} strokeDasharray="4 8" />);
   const nr = Math.max(8, NUCLEUS_FM * S);
-  out.push(<circle key="nucleus" cx={nx} cy={cy} r={nr} fill={POSITIVE} stroke="#0d0c24" strokeWidth={1.4} style={{ filter: `drop-shadow(0 0 9px ${POSITIVE})` }} />);
+  out.push(<circle key="nucleus" cx={nx} cy={cy} r={nr} fill={POSITIVE} stroke={P.edge} strokeWidth={1.4} style={{ filter: `drop-shadow(0 0 9px ${POSITIVE})` }} />);
 
   // Where the alpha particles before this one stopped, each marked with its energy.
   if (distance > 0) {
@@ -316,7 +317,7 @@ function drawHead({ out, el, state, top, HIGH, part }: Frame): void {
       const ry = y + i * 54;
       out.push(
         <g key={`bar${i}`} opacity={energy}>
-          <rect x={x} y={ry} width={wide} height={16} rx={8} fill="rgb(255 255 255 / 0.08)" />
+          <rect x={x} y={ry} width={wide} height={16} rx={8} fill={rgba('wash', 0.08)} />
           <rect x={x} y={ry} width={Math.max(0, (wide * value) / most)} height={16} rx={8} fill={color} />
         </g>,
       );
@@ -354,7 +355,7 @@ function drawOrbit({ out, el, state, top, HIGH, part }: Frame): void {
       </g>,
     );
   }
-  out.push(<circle key="nucleus" cx={cx} cy={cy} r={nr} fill={POSITIVE} stroke="#0d0c24" strokeWidth={1.4} style={{ filter: `drop-shadow(0 0 9px ${POSITIVE})` }} />);
+  out.push(<circle key="nucleus" cx={cx} cy={cy} r={nr} fill={POSITIVE} stroke={P.edge} strokeWidth={1.4} style={{ filter: `drop-shadow(0 0 9px ${POSITIVE})` }} />);
   const electrons: ReactElement[] = [];
   for (let i = 0; i < count; i++) {
     // Each electron further in circles faster, as a planet nearer the Sun does.
@@ -379,7 +380,7 @@ function drawOrbit({ out, el, state, top, HIGH, part }: Frame): void {
       const [x, y] = [cx + r * Math.cos(a), cy - r * Math.sin(a)];
       electrons.push(
         <g key={`e${i}`}>
-          <circle cx={x} cy={y} r={8} fill={NEGATIVE} stroke="#0d0c24" strokeWidth={1.4} />
+          <circle cx={x} cy={y} r={8} fill={NEGATIVE} stroke={P.edge} strokeWidth={1.4} />
           <line x1={x - 4} y1={y} x2={x + 4} y2={y} stroke="#fff" strokeWidth={2.2} strokeLinecap="round" />
         </g>,
       );
@@ -407,7 +408,7 @@ export function AlphasView({ el, st, w, h, plays, fit }: { el: AlphasEl; st: ElS
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
   const frame: Frame = { out, el, state: alphasAt(el, played), top, HIGH, part: (name) => ownPart(st, name) };
   if (el.picture === 'pudding') drawPudding(frame);
   else if (el.picture === 'ring') drawRing(frame);

@@ -12,7 +12,7 @@ import type { FlightBody, FlightEl } from '../script.ts';
 import { carried, fastest, flightAt, momentumOf, radiusOf } from '../flight.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Arrow, BODY_TONES, clamp01, Clock, FONT, INK2, live, NET, short, speedText, Text, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK3 } from './Triangle.tsx';
 
 const ACROSS = TONES.adj;
@@ -122,12 +122,12 @@ export function FlightView({ el, st, w, h, plays }: { el: FlightEl; st: ElState 
 
   // The scene.
   if (scene === 'ground') {
-    out.push(<rect key="sky" x={px} y={py} width={pw} height={ph} rx={12} fill="rgb(255 255 255 / 0.03)" />);
+    out.push(<rect key="sky" x={px} y={py} width={pw} height={ph} rx={12} fill={rgba('wash', 0.03)} />);
     if (el.ledge) {
       const [lx, ly] = el.ledge;
       out.push(
         <g key="ledge">
-          <rect x={X(x0)} y={Y(ly)} width={X(lx) - X(x0)} height={Y(0) - Y(ly)} fill="rgb(167 139 250 / 0.14)" stroke={INK3} strokeWidth={2} />
+          <rect x={X(x0)} y={Y(ly)} width={X(lx) - X(x0)} height={Y(0) - Y(ly)} fill={rgba('brand', 0.14)} stroke={INK3} strokeWidth={2} />
           <line x1={X(x0)} y1={Y(ly)} x2={X(lx)} y2={Y(ly)} stroke={INK2} strokeWidth={4} strokeLinecap="round" />
         </g>,
       );
@@ -157,17 +157,17 @@ export function FlightView({ el, st, w, h, plays }: { el: FlightEl; st: ElState 
       );
     }
   } else if (scene === 'map') {
-    out.push(<rect key="map" x={px} y={py} width={pw} height={ph} rx={12} fill="rgb(255 255 255 / 0.03)" stroke="rgb(255 255 255 / 0.1)" />);
-    for (let m = Math.ceil(x0 / tick) * tick; m <= x1 + 1e-9; m += tick) out.push(<line key={`gx${m.toFixed(4)}`} x1={X(m)} y1={py} x2={X(m)} y2={py + ph} stroke="#fff" strokeWidth={1} opacity={0.07} />);
-    for (let m = Math.ceil(y0 / tick) * tick; m <= y1 + 1e-9; m += tick) out.push(<line key={`gy${m.toFixed(4)}`} x1={px} y1={Y(m)} x2={px + pw} y2={Y(m)} stroke="#fff" strokeWidth={1} opacity={0.07} />);
+    out.push(<rect key="map" x={px} y={py} width={pw} height={ph} rx={12} fill={rgba('wash', 0.03)} stroke={rgba('wash', 0.1)} />);
+    for (let m = Math.ceil(x0 / tick) * tick; m <= x1 + 1e-9; m += tick) out.push(<line key={`gx${m.toFixed(4)}`} x1={X(m)} y1={py} x2={X(m)} y2={py + ph} stroke={P.bright} strokeWidth={1} opacity={0.07} />);
+    for (let m = Math.ceil(y0 / tick) * tick; m <= y1 + 1e-9; m += tick) out.push(<line key={`gy${m.toFixed(4)}`} x1={px} y1={Y(m)} x2={px + pw} y2={Y(m)} stroke={P.bright} strokeWidth={1} opacity={0.07} />);
     // Two roads that cross at the origin, seen from above.
     if (el.roads) {
       const half = (el.roads * S) / 2;
       const [mx, my] = [X(0), Y(0)];
       out.push(
         <g key="roads" clipPath={`url(#${clip})`}>
-          <rect x={px} y={my - half} width={pw} height={2 * half} fill="rgb(255 255 255 / 0.06)" />
-          <rect x={mx - half} y={py} width={2 * half} height={ph} fill="rgb(255 255 255 / 0.06)" />
+          <rect x={px} y={my - half} width={pw} height={2 * half} fill={rgba('wash', 0.06)} />
+          <rect x={mx - half} y={py} width={2 * half} height={ph} fill={rgba('wash', 0.06)} />
           {[-1, 1].map((k) => (
             <g key={k} stroke={INK3} strokeWidth={2} opacity={0.7}>
               <line x1={px} y1={my + k * half} x2={mx - half} y2={my + k * half} />
@@ -176,7 +176,7 @@ export function FlightView({ el, st, w, h, plays }: { el: FlightEl; st: ElState 
               <line x1={mx + k * half} y1={my + half} x2={mx + k * half} y2={py + ph} />
             </g>
           ))}
-          <g stroke="#fff" strokeWidth={2} strokeDasharray="14 14" opacity={0.22}>
+          <g stroke={P.bright} strokeWidth={2} strokeDasharray="14 14" opacity={0.22}>
             <line x1={px} y1={my} x2={mx - half} y2={my} />
             <line x1={mx + half} y1={my} x2={px + pw} y2={my} />
             <line x1={mx} y1={py} x2={mx} y2={my - half} />
@@ -201,8 +201,8 @@ export function FlightView({ el, st, w, h, plays }: { el: FlightEl; st: ElState 
     const [b0, b1] = el.stream?.band ?? [y0, y1];
     out.push(
       <g key="river" clipPath={`url(#${clip})`}>
-        <rect x={px} y={py} width={pw} height={ph} fill="rgb(52 211 153 / 0.1)" />
-        <rect x={px} y={Y(b1)} width={pw} height={Y(b0) - Y(b1)} fill="rgb(77 163 255 / 0.16)" />
+        <rect x={px} y={py} width={pw} height={ph} fill={rgba('good', 0.1)} />
+        <rect x={px} y={Y(b1)} width={pw} height={Y(b0) - Y(b1)} fill={rgba('adj', 0.16)} />
         <line x1={px} y1={Y(b0)} x2={px + pw} y2={Y(b0)} stroke={INK2} strokeWidth={3} />
         <line x1={px} y1={Y(b1)} x2={px + pw} y2={Y(b1)} stroke={INK2} strokeWidth={3} />
       </g>,
@@ -365,7 +365,7 @@ export function FlightView({ el, st, w, h, plays }: { el: FlightEl; st: ElState 
       // A disc seen from above, to scale, with its name inside.
       out.push(
         <g key={b.id} style={glow}>
-          <circle cx={bx} cy={by} r={R - 1.5} fill="#1b1846" />
+          <circle cx={bx} cy={by} r={R - 1.5} fill={P.body} />
           <circle cx={bx} cy={by} r={R - 1.5} fill={c} fillOpacity={0.3} stroke={c} strokeWidth={3} />
           <circle cx={bx} cy={by} r={R * 0.62} fill="none" stroke={c} strokeOpacity={0.35} strokeWidth={1.5} />
           {b.label && b.label.length <= 2 && <Text x={bx} y={by + 1} size={Math.min(24, R * 0.8)} weight={700}>{b.label}</Text>}
@@ -376,7 +376,7 @@ export function FlightView({ el, st, w, h, plays }: { el: FlightEl; st: ElState 
       const [long, wide] = [R * 2, R * 1.08];
       out.push(
         <g key={b.id} transform={`translate(${bx} ${by}) rotate(${-s.heading})`} style={glow}>
-          <rect x={-long / 2} y={-wide / 2} width={long} height={wide} rx={wide * 0.28} fill="#1b1846" />
+          <rect x={-long / 2} y={-wide / 2} width={long} height={wide} rx={wide * 0.28} fill={P.body} />
           <rect x={-long / 2} y={-wide / 2} width={long} height={wide} rx={wide * 0.28} fill={c} fillOpacity={0.35} stroke={c} strokeWidth={3} />
           <rect x={long * 0.08} y={-wide * 0.36} width={long * 0.2} height={wide * 0.72} rx={3} fill="#fff" opacity={0.28} />
           <rect x={-long * 0.36} y={-wide * 0.34} width={long * 0.12} height={wide * 0.68} rx={3} fill="#fff" opacity={0.14} />
@@ -385,7 +385,7 @@ export function FlightView({ el, st, w, h, plays }: { el: FlightEl; st: ElState 
     } else if (shape === 'boat') {
       out.push(
         <g key={b.id} transform={`translate(${bx} ${by}) rotate(${-steer})`} style={glow}>
-          <path d="M-22,-11 L8,-11 Q24,-6 28,0 Q24,6 8,11 L-22,11 Z" fill="#1b1846" />
+          <path d="M-22,-11 L8,-11 Q24,-6 28,0 Q24,6 8,11 L-22,11 Z" fill={P.body} />
           <path d="M-22,-11 L8,-11 Q24,-6 28,0 Q24,6 8,11 L-22,11 Z" fill={c} fillOpacity={0.4} stroke={c} strokeWidth={3} strokeLinejoin="round" />
           <rect x={-12} y={-5} width={14} height={10} rx={3} fill="#fff" opacity={0.25} />
         </g>,
@@ -393,14 +393,14 @@ export function FlightView({ el, st, w, h, plays }: { el: FlightEl; st: ElState 
     } else if (shape === 'plane') {
       out.push(
         <g key={b.id} transform={`translate(${bx} ${by}) rotate(${-steer})`} style={glow}>
-          <path d="M28,0 L8,-5 L0,-24 L-7,-24 L-3,-5 L-18,-4 L-23,-12 L-28,-12 L-25,0 L-28,12 L-23,12 L-18,4 L-3,5 L-7,24 L0,24 L8,5 Z" fill="#1b1846" />
+          <path d="M28,0 L8,-5 L0,-24 L-7,-24 L-3,-5 L-18,-4 L-23,-12 L-28,-12 L-25,0 L-28,12 L-23,12 L-18,4 L-3,5 L-7,24 L0,24 L8,5 Z" fill={P.body} />
           <path d="M28,0 L8,-5 L0,-24 L-7,-24 L-3,-5 L-18,-4 L-23,-12 L-28,-12 L-25,0 L-28,12 L-23,12 L-18,4 L-3,5 L-7,24 L0,24 L8,5 Z" fill={c} fillOpacity={0.45} stroke={c} strokeWidth={2.5} strokeLinejoin="round" />
         </g>,
       );
     } else {
       out.push(
         <g key={b.id} style={glow}>
-          <circle cx={bx} cy={by} r={R} fill="#1b1846" />
+          <circle cx={bx} cy={by} r={R} fill={P.body} />
           <circle cx={bx} cy={by} r={R} fill={c} fillOpacity={0.45} stroke={c} strokeWidth={3} />
           {shape === 'ball' && <circle cx={bx - 5} cy={by - 5} r={4} fill="#fff" opacity={0.3} />}
         </g>,
@@ -496,7 +496,7 @@ export function FlightView({ el, st, w, h, plays }: { el: FlightEl; st: ElState 
     const [hx, hy] = [X(state.hit.x), Y(state.hit.y)];
     out.push(
       <g key="hit" opacity={1 - k}>
-        <circle cx={hx} cy={hy} r={8 + 46 * k} fill="none" stroke="#fff" strokeWidth={3} />
+        <circle cx={hx} cy={hy} r={8 + 46 * k} fill="none" stroke={P.bright} strokeWidth={3} />
         {[20, 70, 110, 160, 200, 250, 290, 340].map((a) => (
           <line key={a} x1={hx + (14 + 20 * k) * Math.cos(a / DEG)} y1={hy + (14 + 20 * k) * Math.sin(a / DEG)} x2={hx + (26 + 44 * k) * Math.cos(a / DEG)} y2={hy + (26 + 44 * k) * Math.sin(a / DEG)} stroke={TONES.theta} strokeWidth={3} strokeLinecap="round" />
         ))}
@@ -526,8 +526,8 @@ export function FlightView({ el, st, w, h, plays }: { el: FlightEl; st: ElState 
             const ry = y + 30 + i * ROW;
             return (
               <g key={r.name} opacity={r.show}>
-                <Text x={x + nameW} y={ry + 17} anchor="end" size={19} color={r.name === 'Total' ? NET : '#fff'}>{r.name}</Text>
-                <rect x={x + nameW + 12} y={ry + 3} width={room} height={28} rx={7} fill="rgb(255 255 255 / 0.05)" />
+                <Text x={x + nameW} y={ry + 17} anchor="end" size={19} color={r.name === 'Total' ? NET : P.bright}>{r.name}</Text>
+                <rect x={x + nameW + 12} y={ry + 3} width={room} height={28} rx={7} fill={rgba('wash', 0.05)} />
                 <rect x={len < 0 ? zero + len : zero} y={ry + 3} width={Math.abs(len)} height={28} rx={7} fill={r.c} fillOpacity={0.8} />
                 <Text x={zero + Math.max(len, 0) + 10} y={ry + 17} anchor="start" size={19} color={r.c}>{momentumText(r.p, max)}</Text>
               </g>
@@ -587,8 +587,8 @@ export function FlightView({ el, st, w, h, plays }: { el: FlightEl; st: ElState 
   if (state.note)
     out.push(
       <g key="note">
-        <rect x={px + pw / 2 - 120} y={0} width={240} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={px + pw / 2} y={19.5} size={19} color="#fff">
+        <rect x={px + pw / 2 - 120} y={0} width={240} height={38} rx={19} fill={rgba('brand', 0.2)} stroke={rgba('brand', 0.6)} />
+        <Text x={px + pw / 2} y={19.5} size={19} color={P.bright}>
           {state.note}
         </Text>
       </g>,

@@ -28,13 +28,13 @@ import type { LightEl, LightShape } from '../script.ts';
 import { C, FACE, FIBRE, GRATING_COLOURS, PRISM_COLOURS, REGIONS, TOLERANCE, chargeAt, gratingAngle, gratingAt, gratingBrightness, gratingOrders, gratingSpacing, fibreAt, fibreCentre, fibreCritical, fibreIndex, fibrePath, fibreSlope, fieldAt, lightWaveAt, prismAt, prismIndex, prismPath, prismShape, realHertz, realMetres, reflectRay, regionOf, roundTrip, samplePixels, spectrumAt, spectrumShare, spinAt, tiltOf, tripAt, tripMetres, turnInTrip, visibleColour, type Vec } from '../light.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Arrow, clamp01, FONT, INK2, Text } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { ink, P, PAPER, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 const ELECTRIC = TONES.theta;
 const MAGNETIC = TONES.brand;
-const LIGHT = '#FFE9A8';
-const BACK = '#17143c';
+const LIGHT = P.lamp;
+const BACK = P.back;
 /** The size the pictures are designed at; they are scaled to the room they are given. */
 const WIDE = 1136;
 
@@ -90,7 +90,7 @@ export function hertzIn(hertz: number): [number, string] {
 export function Value({ x, y, pre, n, unit, figures = 3, color = INK, anchor = 'middle', size = 21, opacity = 1 }: { x: number; y: number; pre: string; n: number; unit: string; figures?: number; color?: string; anchor?: 'start' | 'middle' | 'end'; size?: number; opacity?: number }) {
   const [mantissa, power] = written(n, figures);
   return (
-    <text x={x} y={y} fill={color} fontSize={size} fontWeight={600} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.85)', strokeWidth: 4, strokeLinejoin: 'round' }}>
+    <text x={x} y={y} fill={color} fontSize={size} fontWeight={600} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: P.inset, strokeWidth: 4, strokeLinejoin: 'round' }}>
       {pre}
       {mantissa}
       {power !== null && (
@@ -132,7 +132,7 @@ function Flash({ x, y, back, opacity = 1 }: { x: number; y: number; back: [numbe
       <line x1={x} y1={y} x2={x + back[0] * 70} y2={y + back[1] * 70} stroke={LIGHT} strokeWidth={5} strokeLinecap="round" opacity={0.28} />
       <line x1={x} y1={y} x2={x + back[0] * 34} y2={y + back[1] * 34} stroke={LIGHT} strokeWidth={5} strokeLinecap="round" opacity={0.5} />
       <circle cx={x} cy={y} r={17} fill={ELECTRIC} opacity={0.3} />
-      <circle cx={x} cy={y} r={7} fill="#fff8e0" />
+      <circle cx={x} cy={y} r={7} fill={P.lamp} />
     </g>
   );
 }
@@ -218,7 +218,7 @@ function drawWave(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH,
     }
     out.push(
       <g key="filter">
-        <polygon points={`${corner(hy, hz)} ${corner(hy, -hz)} ${corner(-hy, -hz)} ${corner(-hy, hz)}`} fill="rgb(120 130 190 / 0.16)" stroke={INK2} strokeWidth={2.5} strokeLinejoin="round" />
+        <polygon points={`${corner(hy, hz)} ${corner(hy, -hz)} ${corner(-hy, -hz)} ${corner(-hy, hz)}`} fill={rgba('adj', 0.16)} stroke={INK2} strokeWidth={2.5} strokeLinejoin="round" />
         {lines}
         <Text x={xf + 18} y={Math.max(top + 22, mid - hy * A - hz * Z[1] * A - 20)} size={19} color={INK2}>Polarizing filter</Text>
       </g>,
@@ -229,11 +229,11 @@ function drawWave(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH,
   const swing = A * 0.78;
   out.push(
     <g key="aerial">
-      <line x1={x0} y1={mid - A - 14} x2={x0} y2={mid + A + 14} stroke="#d9d5f2" strokeWidth={6} strokeLinecap="round" />
-      <rect x={x0 - 26} y={mid + A + 12} width={52} height={24} rx={5} fill="#3b3866" stroke={INK2} strokeWidth={2.2} />
+      <line x1={x0} y1={mid - A - 14} x2={x0} y2={mid + A + 14} stroke={P.wire} strokeWidth={6} strokeLinecap="round" />
+      <rect x={x0 - 26} y={mid + A + 12} width={52} height={24} rx={5} fill={P.box2} stroke={INK2} strokeWidth={2.2} />
       <circle cx={x0} cy={mid - chargeAt(state) * swing} r={17} fill={TONES.adj} opacity={0.3} />
-      <circle cx={x0} cy={mid - chargeAt(state) * swing} r={11} fill={TONES.adj} stroke="#0d0c24" strokeWidth={2} />
-      <line x1={x0 - 5} y1={mid - chargeAt(state) * swing} x2={x0 + 5} y2={mid - chargeAt(state) * swing} stroke="#0d0c24" strokeWidth={2.6} strokeLinecap="round" />
+      <circle cx={x0} cy={mid - chargeAt(state) * swing} r={11} fill={TONES.adj} stroke={P.edge} strokeWidth={2} />
+      <line x1={x0 - 5} y1={mid - chargeAt(state) * swing} x2={x0 + 5} y2={mid - chargeAt(state) * swing} stroke={P.edge} strokeWidth={2.6} strokeLinecap="round" />
       <Text x={x0 - 22} y={mid - A - 30} size={18} color={INK2} anchor="middle">Aerial</Text>
     </g>,
   );
@@ -285,10 +285,10 @@ function drawWave(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH,
 /** The colour a wave of a wavelength is drawn in: its own colour if it can be seen, a dull red below red and a violet beyond violet, and a pale blue otherwise. */
 function waveColour(metres: number): string {
   const id = regionOf(metres).id;
-  if (id === 'visible') return `rgb(${visibleColour(metres * 1e9).join(' ')})`;
-  if (id === 'infrared') return '#f0a79a';
-  if (id === 'ultraviolet') return '#c3b0ff';
-  return '#cfd6ff';
+  if (id === 'visible') return ink(visibleColour(metres * 1e9));
+  if (id === 'infrared') return PAPER ? TONES.bad : '#f0a79a';
+  if (id === 'ultraviolet') return PAPER ? TONES.brand : '#c3b0ff';
+  return PAPER ? TONES.adj : '#cfd6ff';
 }
 
 function drawSpectrum(el: LightEl, plays: Array<[string, number]>, { out, top, part }: Frame): void {
@@ -353,7 +353,7 @@ function drawSpectrum(el: LightEl, plays: Array<[string, number]>, { out, top, p
     }
     boxes.push(
       <g key={r.id}>
-        <rect x={a} y={bandTop} width={b - a} height={bandHigh} fill={here ? 'rgb(167 139 250 / 0.3)' : 'rgb(120 130 190 / 0.12)'} stroke={here ? INK : INK3} strokeWidth={here ? 2.5 : 1.5} />
+        <rect x={a} y={bandTop} width={b - a} height={bandHigh} fill={here ? rgba('brand', 0.3) : rgba('adj', 0.12)} stroke={here ? INK : INK3} strokeWidth={here ? 2.5 : 1.5} />
         <Text x={(a + b) / 2} y={bandTop + bandHigh / 2} size={17} color={here ? INK : INK2} weight={here ? 700 : 500}>{r.name}</Text>
       </g>,
     );
@@ -416,8 +416,8 @@ function drawSpectrum(el: LightEl, plays: Array<[string, number]>, { out, top, p
         {/* The lines that open the band out step aside for the labels that are written across them. */}
         <path d={`M${sa},${bandBottom + 5} L${va},${vy} M${sb},${bandBottom + 5} L${vb},${vy}`} stroke={INK3} strokeWidth={1.5} strokeDasharray="4 5" fill="none" opacity={1 - Math.max(arrowsPart, ionizingPart)} />
         <rect x={va} y={vy} width={vb - va} height={vh} rx={5} fill={`url(#${el.id}-rainbow)`} stroke={INK} strokeWidth={1.5} />
-        <Text x={va - 14} y={vy + vh / 2} anchor="end" size={18} color={`rgb(${visibleColour(680).join(' ')})`}>red, 700 nm</Text>
-        <Text x={vb + 14} y={vy + vh / 2} anchor="start" size={18} color={`rgb(${visibleColour(410).join(' ')})`}>violet, 400 nm</Text>
+        <Text x={va - 14} y={vy + vh / 2} anchor="end" size={18} color={ink(visibleColour(680))}>red, 700 nm</Text>
+        <Text x={vb + 14} y={vy + vh / 2} anchor="start" size={18} color={ink(visibleColour(410))}>violet, 400 nm</Text>
       </g>,
     );
   }
@@ -449,7 +449,7 @@ function Shape({ shape, x, y, faces }: { shape: LightShape; x: number; y: number
     case 'moon':
       return (
         <g>
-          <circle cx={x} cy={y} r={26} fill="#cfd0dc" stroke="#f2f2fa" strokeWidth={2} />
+          <circle cx={x} cy={y} r={26} fill="#cfd0dc" stroke={P.light} strokeWidth={2} />
           <circle cx={x - 8} cy={y - 6} r={5} fill="#a9aabb" />
           <circle cx={x + 8} cy={y + 8} r={7} fill="#a9aabb" />
           <circle cx={x + 6} cy={y - 12} r={3} fill="#a9aabb" />
@@ -468,8 +468,8 @@ function Shape({ shape, x, y, faces }: { shape: LightShape; x: number; y: number
     case 'dish':
       return (
         <g>
-          <path d={`M${x - 20},${y + 62} L${x},${y + 8} L${x + 20},${y + 62} Z`} fill="#3b3866" stroke={INK2} strokeWidth={2.5} strokeLinejoin="round" />
-          <path d={`M${x + faces * 6},${y - 44} Q${x - faces * 34},${y} ${x + faces * 6},${y + 44} Z`} fill="#4a4780" stroke={INK} strokeWidth={2.8} strokeLinejoin="round" />
+          <path d={`M${x - 20},${y + 62} L${x},${y + 8} L${x + 20},${y + 62} Z`} fill={P.box2} stroke={INK2} strokeWidth={2.5} strokeLinejoin="round" />
+          <path d={`M${x + faces * 6},${y - 44} Q${x - faces * 34},${y} ${x + faces * 6},${y + 44} Z`} fill={P.box2} stroke={INK} strokeWidth={2.8} strokeLinejoin="round" />
           <line x1={x - faces * 12} y1={y} x2={x + faces * 30} y2={y} stroke={INK} strokeWidth={2.5} strokeLinecap="round" />
           <circle cx={x + faces * 30} cy={y} r={5} fill={ELECTRIC} />
         </g>
@@ -477,22 +477,22 @@ function Shape({ shape, x, y, faces }: { shape: LightShape; x: number; y: number
     case 'plane':
       return (
         <g transform={`translate(${x} ${y}) scale(${-faces} 1)`}>
-          <path d="M-52,0 Q-40,-9 -6,-9 L30,-9 L44,-30 L54,-30 L48,-8 Q54,-4 54,0 Q54,5 44,7 L-6,9 Q-40,9 -52,0 Z" fill="#cfd6ff" stroke="#0d0c24" strokeWidth={1.5} strokeLinejoin="round" />
-          <path d="M-8,2 L18,34 L30,34 L16,2 Z" fill="#aab2e6" stroke="#0d0c24" strokeWidth={1.5} strokeLinejoin="round" />
-          <path d="M-36,-3 h9" stroke="#0d0c24" strokeWidth={3} strokeLinecap="round" />
+          <path d="M-52,0 Q-40,-9 -6,-9 L30,-9 L44,-30 L54,-30 L48,-8 Q54,-4 54,0 Q54,5 44,7 L-6,9 Q-40,9 -52,0 Z" fill="#cfd6ff" stroke={P.edge} strokeWidth={1.5} strokeLinejoin="round" />
+          <path d="M-8,2 L18,34 L30,34 L16,2 Z" fill="#aab2e6" stroke={P.edge} strokeWidth={1.5} strokeLinejoin="round" />
+          <path d="M-36,-3 h9" stroke={P.edge} strokeWidth={3} strokeLinecap="round" />
         </g>
       );
     case 'lamp':
       return (
         <g>
-          <rect x={x - 30} y={y - 22} width={60} height={44} rx={7} fill="#3b3866" stroke={INK2} strokeWidth={2.5} />
+          <rect x={x - 30} y={y - 22} width={60} height={44} rx={7} fill={P.box2} stroke={INK2} strokeWidth={2.5} />
           <circle cx={x + faces * 30} cy={y} r={10} fill={ELECTRIC} stroke="#fff3c4" strokeWidth={2} />
         </g>
       );
     default:
       return (
         <g>
-          <rect x={x - 5} y={y - 50} width={10} height={100} rx={2} fill="#e8ecff" />
+          <rect x={x - 5} y={y - 50} width={10} height={100} rx={2} fill={P.light} />
           {Array.from({ length: 7 }, (_, k) => (
             <line key={k} x1={x + faces * -5} y1={y - 44 + k * 15} x2={x + faces * -17} y2={y - 34 + k * 15} stroke={INK3} strokeWidth={2} />
           ))}
@@ -552,7 +552,7 @@ function drawTrip(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH,
     const text = total >= 100 ? String(Math.round(now)) : now.toFixed(total >= 10 ? 1 : 2);
     out.push(
       <g key="clock" opacity={clockPart}>
-        <rect x={WIDE / 2 - 100} y={top + 14} width={200} height={42} rx={21} fill="rgb(255 255 255 / 0.07)" stroke="rgb(255 255 255 / 0.16)" />
+        <rect x={WIDE / 2 - 100} y={top + 14} width={200} height={42} rx={21} fill={rgba('wash', 0.07)} stroke={rgba('wash', 0.16)} />
         <Text x={WIDE / 2} y={top + 35.5} size={21} color={state.done ? TONES.good : INK}>{`t = ${text} ${unit.unit}`}</Text>
       </g>,
     );
@@ -606,7 +606,7 @@ function drawSpin(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH,
   // The fixed mirror: two mirrors at right angles, which send the light back along a lower line.
   out.push(
     <g key="fixed">
-      <path d={`M${xm - 26},${M1[1] - 26} L${xm + 26},${M1[1] + 26} M${xm - 26},${M2[1] + 26} L${xm + 26},${M2[1] - 26}`} stroke="#e8ecff" strokeWidth={5} strokeLinecap="round" fill="none" />
+      <path d={`M${xm - 26},${M1[1] - 26} L${xm + 26},${M1[1] + 26} M${xm - 26},${M2[1] + 26} L${xm + 26},${M2[1] - 26}`} stroke={P.light} strokeWidth={5} strokeLinecap="round" fill="none" />
       <Text x={xm} y={M1[1] - 52} size={19} color={INK2}>Fixed mirror</Text>
     </g>,
   );
@@ -618,7 +618,7 @@ function drawSpin(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH,
   out.push(
     <g key="source">
       <line x1={P1[0]} y1={sourceY + 22} x2={P1[0]} y2={P1[1]} stroke={LIGHT} strokeWidth={3} opacity={0.75} />
-      <rect x={P1[0] - 28} y={sourceY - 22} width={56} height={44} rx={7} fill="#3b3866" stroke={INK2} strokeWidth={2.5} />
+      <rect x={P1[0] - 28} y={sourceY - 22} width={56} height={44} rx={7} fill={P.box2} stroke={INK2} strokeWidth={2.5} />
       <circle cx={P1[0]} cy={sourceY + 22} r={9} fill={ELECTRIC} stroke="#fff3c4" strokeWidth={2} />
       <Text x={P1[0] + 42} y={sourceY} size={19} color={INK2} anchor="start">Light source</Text>
     </g>,
@@ -626,7 +626,7 @@ function drawSpin(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH,
   out.push(
     <g key="detector">
       <circle cx={P2[0]} cy={detectorY} r={30 + 16 * lit} fill={ELECTRIC} opacity={0.34 * lit} />
-      <rect x={P2[0] - 28} y={detectorY - 22} width={56} height={44} rx={7} fill="#3b3866" stroke={lit > 0.05 ? ELECTRIC : INK2} strokeWidth={2.5} />
+      <rect x={P2[0] - 28} y={detectorY - 22} width={56} height={44} rx={7} fill={P.box2} stroke={lit > 0.05 ? ELECTRIC : INK2} strokeWidth={2.5} />
       <circle cx={P2[0]} cy={detectorY - 22} r={9} fill={BACK} stroke={INK2} strokeWidth={2} />
       <circle cx={P2[0]} cy={detectorY - 22} r={9} fill={ELECTRIC} opacity={lit} />
       <Text x={P2[0] + 42} y={detectorY} size={19} color={lit > 0.05 ? ELECTRIC : INK2} anchor="start">{lit > 0.05 ? 'Detector: light!' : 'Detector'}</Text>
@@ -655,7 +655,7 @@ function drawSpin(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH,
         [`M${g0},${M2[1]} H${P2[0]} V${detectorY - 26}`, xm - P1[0] + (M2[1] - P1[1]) + (xm - g0)],
       ];
       out.push(
-        <g key="flow" stroke="#fffbe6" strokeWidth={3.5} fill="none" strokeDasharray="44 126" strokeLinecap="round" opacity={0.85 * clamp01((grown - 1) / 0.2)}>
+        <g key="flow" stroke={P.lamp} strokeWidth={3.5} fill="none" strokeDasharray="44 126" strokeLinecap="round" opacity={0.85 * clamp01((grown - 1) / 0.2)}>
           {pieces.map(([d, start], i) => (
             <path key={i} d={d} strokeDashoffset={start - run} />
           ))}
@@ -698,7 +698,7 @@ function drawSpin(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH,
   }
   out.push(
     <g key="mirror">
-      <polygon points={corners.join(' ')} fill="#2c2a55" stroke="#e8ecff" strokeWidth={4.5} strokeLinejoin="round" />
+      <polygon points={corners.join(' ')} fill={P.back} stroke={P.light} strokeWidth={4.5} strokeLinejoin="round" />
       <circle cx={cx} cy={cy} r={9} fill={INK2} />
       <circle cx={cx + a * 0.62 * Math.cos(state.angle)} cy={cy - a * 0.62 * Math.sin(state.angle)} r={6} fill={TONES.hyp} />
       {state.hertz > 0 && (
@@ -760,13 +760,13 @@ function drawPrism(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
 
   out.push(
     <g key="screen">
-      <line x1={screen + 3} y1={top + 40} x2={screen + 3} y2={HIGH - 22} stroke="#e8ecff" strokeWidth={5} strokeLinecap="round" />
+      <line x1={screen + 3} y1={top + 40} x2={screen + 3} y2={HIGH - 22} stroke={P.light} strokeWidth={5} strokeLinecap="round" />
       <Text x={screen + 3} y={top + 20} size={18} color={INK2}>Screen</Text>
     </g>,
   );
   out.push(
     <g key="prism">
-      <polygon points={[shape.left, shape.top, shape.right].map((corner) => at(corner).join(',')).join(' ')} fill="rgb(150 190 255 / 0.13)" stroke="#cfe0ff" strokeWidth={2.5} strokeLinejoin="round" />
+      <polygon points={[shape.left, shape.top, shape.right].map((corner) => at(corner).join(',')).join(' ')} fill={rgba('adj', 0.13)} stroke={P.glass} strokeWidth={2.5} strokeLinejoin="round" />
       <Text x={px} y={Math.min(HIGH - 20, base + 24)} size={18} color={INK2}>Glass prism</Text>
     </g>,
   );
@@ -775,8 +775,8 @@ function drawPrism(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
   if (grown > 0)
     out.push(
       <g key="white">
-        <path d={pathOf([start, enter])} stroke="#fffdf2" strokeWidth={5} strokeLinecap="round" fill="none" strokeDasharray={`${Math.min(grown, arriving).toFixed(1)} 9999`} style={{ filter: `drop-shadow(0 0 6px ${LIGHT}aa)` }} />
-        <Text x={(start[0] + enter[0]) / 2 - 16} y={(start[1] + enter[1]) / 2 - 30} size={19} color="#fffdf2" opacity={clamp01(grown / 120)}>White light</Text>
+        <path d={pathOf([start, enter])} stroke={P.white} strokeWidth={5} strokeLinecap="round" fill="none" strokeDasharray={`${Math.min(grown, arriving).toFixed(1)} 9999`} style={{ filter: `drop-shadow(0 0 6px ${LIGHT}aa)` }} />
+        <Text x={(start[0] + enter[0]) / 2 - 16} y={(start[1] + enter[1]) / 2 - 30} size={19} color={P.white} opacity={clamp01(grown / 120)}>White light</Text>
       </g>,
     );
 
@@ -804,7 +804,7 @@ function drawPrism(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
     const length = lengthOf(pts);
     longest = Math.max(longest, length);
     ends.push({ nm, pts, lands });
-    const colour = `rgb(${visibleColour(nm).join(' ')})`;
+    const colour = ink(visibleColour(nm));
     const shown = Math.max(0, Math.min(grown - arriving, length));
     if (shown <= 0) continue;
     colours.push(<path key={nm} d={pathOf(pts)} stroke={colour} strokeWidth={3.4} strokeLinejoin="round" fill="none" strokeDasharray={`${shown.toFixed(1)} 9999`} />);
@@ -817,7 +817,7 @@ function drawPrism(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
   if (whole > 0)
     out.push(
       <g key="flow" opacity={0.8 * whole} style={{ mixBlendMode: 'screen' }}>
-        <path d={pathOf([start, enter])} stroke="#fffdf2" strokeWidth={6} strokeLinecap="round" fill="none" strokeDasharray="22 128" strokeDashoffset={(-(state.time * FLOW)).toFixed(1)} />
+        <path d={pathOf([start, enter])} stroke={P.white} strokeWidth={6} strokeLinecap="round" fill="none" strokeDasharray="22 128" strokeDashoffset={(-(state.time * FLOW)).toFixed(1)} />
         {flows}
       </g>,
     );
@@ -831,8 +831,8 @@ function drawPrism(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
     const falls = (red.pts[2][1] - red.pts[1][1]) * side < 0;
     out.push(
       <g key="names" opacity={namesPart * whole}>
-        <Text x={r[0] + (falls ? 12 : -12)} y={r[1] + side * 30} anchor={falls ? 'start' : 'end'} size={20} color={`rgb(${visibleColour(660).join(' ')})`}>Red: bent least</Text>
-        <Text x={v[0] + (falls ? -12 : 12)} y={v[1] - side * 30} anchor={falls ? 'end' : 'start'} size={20} color={`rgb(${visibleColour(430).join(' ')})`}>Violet: bent most</Text>
+        <Text x={r[0] + (falls ? 12 : -12)} y={r[1] + side * 30} anchor={falls ? 'start' : 'end'} size={20} color={ink(visibleColour(660))}>Red: bent least</Text>
+        <Text x={v[0] + (falls ? -12 : 12)} y={v[1] - side * 30} anchor={falls ? 'end' : 'start'} size={20} color={ink(visibleColour(430))}>Violet: bent most</Text>
       </g>,
     );
   }
@@ -840,15 +840,15 @@ function drawPrism(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
     out.push(
       <g key="values" opacity={valuesPart}>
         <Text x={36} y={top + 32} anchor="start" size={20} color={INK2}>In this glass</Text>
-        <Text x={36} y={top + 60} anchor="start" size={21} color={`rgb(${visibleColour(660).join(' ')})`}>{`Red: n = ${prismIndex(el, 700).toFixed(2)}`}</Text>
-        <Text x={36} y={top + 88} anchor="start" size={21} color={`rgb(${visibleColour(430).join(' ')})`}>{`Violet: n = ${prismIndex(el, 400).toFixed(2)}`}</Text>
+        <Text x={36} y={top + 60} anchor="start" size={21} color={ink(visibleColour(660))}>{`Red: n = ${prismIndex(el, 700).toFixed(2)}`}</Text>
+        <Text x={36} y={top + 88} anchor="start" size={21} color={ink(visibleColour(430))}>{`Violet: n = ${prismIndex(el, 400).toFixed(2)}`}</Text>
       </g>,
     );
 }
 
 // ── An optical fibre ──────────────────────────────────────────────────────────────────────────
 
-const CORE = '#9fd0ff';
+const CORE = ink([159, 208, 255]);
 
 function drawFibre(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH, part }: Frame): void {
   const state = fibreAt(el, plays);
@@ -864,9 +864,9 @@ function drawFibre(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
   const band = (a: number, b: number) => [...wall(a), ...wall(b).reverse()].map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' ');
   out.push(
     <g key="fibre">
-      <polygon points={band(FIBRE.half + COAT, FIBRE.half)} fill="rgb(201 198 232 / 0.2)" />
-      <polygon points={band(-FIBRE.half, -FIBRE.half - COAT)} fill="rgb(201 198 232 / 0.2)" />
-      <polygon points={band(FIBRE.half, -FIBRE.half)} fill="rgb(120 190 255 / 0.13)" />
+      <polygon points={band(FIBRE.half + COAT, FIBRE.half)} fill={rgba('ink2', 0.2)} />
+      <polygon points={band(-FIBRE.half, -FIBRE.half - COAT)} fill={rgba('ink2', 0.2)} />
+      <polygon points={band(FIBRE.half, -FIBRE.half)} fill={rgba('adj', 0.13)} />
       {[FIBRE.half + COAT, -FIBRE.half - COAT].map((offset) => (
         <path key={offset} d={pathOf(wall(offset))} fill="none" stroke={INK3} strokeWidth={1.5} />
       ))}
@@ -918,7 +918,7 @@ function drawFibre(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
     pulses.push(
       <g key={pulses.length} opacity={strength ** 0.6}>
         <circle cx={x} cy={y} r={14} fill={ELECTRIC} opacity={0.32} />
-        <circle cx={x} cy={y} r={6.5} fill="#fff8e0" />
+        <circle cx={x} cy={y} r={6.5} fill={P.lamp} />
       </g>,
     );
   }
@@ -932,7 +932,7 @@ function drawFibre(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
       <Shape shape="lamp" x={first[0] - 46} y={first[1]} faces={1} />
       <Text x={first[0] - 46} y={first[1] + 40} size={18} color={INK2}>Lamp</Text>
       <circle cx={last[0] + 16} cy={last[1]} r={30 + 14 * lit} fill={ELECTRIC} opacity={0.34 * lit} />
-      <rect x={last[0] + 16} y={last[1] - 28} width={44} height={56} rx={7} fill="#3b3866" stroke={lit > 0.05 ? ELECTRIC : INK2} strokeWidth={2.5} />
+      <rect x={last[0] + 16} y={last[1] - 28} width={44} height={56} rx={7} fill={P.box2} stroke={lit > 0.05 ? ELECTRIC : INK2} strokeWidth={2.5} />
       <circle cx={last[0] + 16} cy={last[1]} r={9} fill={BACK} stroke={INK2} strokeWidth={2} />
       <circle cx={last[0] + 16} cy={last[1]} r={9} fill={ELECTRIC} opacity={lit} />
       <Text x={last[0] + 60} y={last[1] + 88} size={18} anchor="end" color={lit > 0.05 ? ELECTRIC : INK2}>{lit > 0.5 ? 'Detector: light!' : 'Detector'}</Text>
@@ -1003,21 +1003,21 @@ function drawGrating(el: LightEl, plays: Array<[string, number]>, { out, top, HI
   const grown = state.time * GROW;
   const reach = Math.max(0, Math.min(R, grown - arriving));
   const whole = clamp01((grown - arriving - R) / 80);
-  const colourOf = (nm: number) => `rgb(${visibleColour(nm).join(' ')})`;
-  const own = g.white ? '#fffdf2' : colourOf(state.nm);
+  const colourOf = (nm: number) => ink(visibleColour(nm));
+  const own = g.white ? P.white : colourOf(state.nm);
   const tip = (degrees: number, r: number): Vec => [gx + r * Math.cos(degrees * DEG), mid - r * Math.sin(degrees * DEG)];
   const limit = (most: number) => (g.most === undefined ? most : Math.min(most, g.most));
 
   out.push(
     <g key="screen">
-      <path d={`M${gx},${mid - R} A${R},${R} 0 0 1 ${gx},${mid + R}`} fill="none" stroke="#e8ecff" strokeWidth={4} strokeLinecap="round" opacity={0.5} />
+      <path d={`M${gx},${mid - R} A${R},${R} 0 0 1 ${gx},${mid + R}`} fill="none" stroke={P.light} strokeWidth={4} strokeLinecap="round" opacity={0.5} />
       <Text x={gx - 12} y={mid - R} anchor="end" size={18} color={INK2}>Screen</Text>
     </g>,
   );
   const tall = Math.min(64, R * 0.4);
   out.push(
     <g key="grating">
-      <line x1={gx} y1={mid - tall} x2={gx} y2={mid + tall} stroke="#cfe0ff" strokeWidth={10} strokeDasharray="3 3" />
+      <line x1={gx} y1={mid - tall} x2={gx} y2={mid + tall} stroke={P.glass} strokeWidth={10} strokeDasharray="3 3" />
       <Text x={gx - 14} y={mid + tall + 20} anchor="end" size={18} color={INK2}>Grating</Text>
     </g>,
   );
@@ -1051,8 +1051,8 @@ function drawGrating(el: LightEl, plays: Array<[string, number]>, { out, top, HI
       }
     }
     if (g.white) {
-      rays.push(<line key="centre" x1={gx} y1={mid} x2={gx + reach} y2={mid} stroke="#fffdf2" strokeWidth={3.6} strokeLinecap="round" />);
-      if (reach >= R) lands.push(<circle key="centre" cx={gx + R} cy={mid} r={6.5} fill="#fffdf2" />);
+      rays.push(<line key="centre" x1={gx} y1={mid} x2={gx + reach} y2={mid} stroke={P.white} strokeWidth={3.6} strokeLinecap="round" />);
+      if (reach >= R) lands.push(<circle key="centre" cx={gx + R} cy={mid} r={6.5} fill={P.white} />);
     }
   } else if (reach > 0 && state.slits !== undefined) {
     for (let degrees = -89.5; degrees <= 89.5; degrees += 0.5) {
@@ -1141,7 +1141,7 @@ function drawGrating(el: LightEl, plays: Array<[string, number]>, { out, top, HI
     // The wall, with two slits in it.
     let from = topY - 40;
     for (const y of [topY, lowY, lowY + 60]) {
-      drawn.push(<line key={`wall${y}`} x1={wx} y1={from} x2={wx} y2={Math.min(y - 8, lowY + 40)} stroke="#cfe0ff" strokeWidth={8} />);
+      drawn.push(<line key={`wall${y}`} x1={wx} y1={from} x2={wx} y2={Math.min(y - 8, lowY + 40)} stroke={P.glass} strokeWidth={8} />);
       from = y + 8;
     }
     [topY, lowY].forEach((y, k) => {
@@ -1186,7 +1186,7 @@ export function LightView({ el, st, w, h, plays, fit }: { el: LightEl; st: ElSta
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
   const frame: Frame = { out, top, HIGH, part: (name) => ownPart(st, name), figures: el.figures ?? 3 };
   if (el.wave) drawWave(el, played, frame);
   else if (el.spectrum) drawSpectrum(el, played, frame);
