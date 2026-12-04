@@ -12,7 +12,7 @@ import { visibleColour } from '../light.ts';
 import { arrival, arriving, crestsOf, fringeAt, loudness, received, ripplesAt, settled, sourceAt, wavelengthOf, type Point } from '../ripples.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Arrow, BODY_TONES, clamp01, Clock, fine, INK2, NET, short, Text, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** Source colours when the script gives none, by the source's place in the list. */
@@ -173,7 +173,7 @@ export function RipplesView({ el: given, st, w, h, plays }: { el: RipplesEl; st:
     let start = top;
     for (const hole of [...holes, Infinity]) {
       const end = Math.min(top + ph, hole - open);
-      if (end > start) blocks.push(<rect key={blocks.length} x={wall - 5} y={start} width={10} height={end - start} fill="#b9c2ee" />);
+      if (end > start) blocks.push(<rect key={blocks.length} x={wall - 5} y={start} width={10} height={end - start} fill={P.barrier} />);
       start = hole + open;
     }
     inside.push(<g key="wall">{blocks}</g>);
@@ -189,7 +189,7 @@ export function RipplesView({ el: given, st, w, h, plays }: { el: RipplesEl; st:
       </clipPath>
     </defs>,
   );
-  out.push(<rect key="frame" x={left} y={top} width={pw} height={ph} rx={14} fill="rgb(255 255 255 / 0.03)" stroke="rgb(255 255 255 / 0.14)" strokeWidth={1.5} />);
+  out.push(<rect key="frame" x={left} y={top} width={pw} height={ph} rx={14} fill={rgba('wash', 0.03)} stroke={rgba('wash', 0.14)} strokeWidth={1.5} />);
   out.push(
     <g key="inside" clipPath={`url(#${clip})`}>
       {inside}
@@ -259,7 +259,7 @@ export function RipplesView({ el: given, st, w, h, plays }: { el: RipplesEl; st:
         <g key={`centres-${s.id}`} opacity={centres} fill={tone(s)}>
           {crestsOf(el, s, state.time).map(({ centre }, i) => {
             const [cx, cy] = at(centre);
-            return cx >= left && cx <= left + pw && cy >= top && cy <= top + ph ? <circle key={i} cx={cx} cy={cy} r={5} stroke="#15123a" strokeWidth={1.5} /> : null;
+            return cx >= left && cx <= left + pw && cy >= top && cy <= top + ph ? <circle key={i} cx={cx} cy={cy} r={5} stroke={P.deep} strokeWidth={1.5} /> : null;
           })}
         </g>,
       );
@@ -327,8 +327,8 @@ export function RipplesView({ el: given, st, w, h, plays }: { el: RipplesEl; st:
             <Text x={x} y={y + 30} size={20} color={VELOCITY}>{`${short(speed)} m/s`}</Text>
           </g>
         )}
-        {!el.barrier && <circle cx={x} cy={y} r={11} fill={color} stroke="#15123a" strokeWidth={3} />}
-        {!el.barrier && <circle cx={x} cy={y} r={4} fill="#15123a" />}
+        {!el.barrier && <circle cx={x} cy={y} r={11} fill={color} stroke={P.deep} strokeWidth={3} />}
+        {!el.barrier && <circle cx={x} cy={y} r={4} fill={P.deep} />}
         {s.label && (
           <Text x={label.x} y={label.y} anchor={label.anchor} size={20} color={color}>
             {s.label}
@@ -353,7 +353,7 @@ export function RipplesView({ el: given, st, w, h, plays }: { el: RipplesEl; st:
     const under = l.side === 'below' ? 54 : 28;
     out.push(
       <g key={`listener-${l.id}`}>
-        <circle cx={x} cy={y} r={10} fill="#fff" stroke="#15123a" strokeWidth={3} />
+        <circle cx={x} cy={y} r={10} fill={P.bright} stroke={P.deep} strokeWidth={3} />
         {l.label && (
           <Text x={label.x} y={label.y} anchor={label.anchor} size={20}>
             {l.label}
@@ -419,7 +419,7 @@ export function RipplesView({ el: given, st, w, h, plays }: { el: RipplesEl; st:
             </Text>
             <line x1={tx0} y1={mid} x2={tx1} y2={mid} stroke={INK3} strokeWidth={2} strokeDasharray="3 8" opacity={0.6} />
             <polyline points={pts.join(' ')} fill="none" stroke={row.color} strokeWidth={row.key === 'sum' ? 4 : 3} strokeLinecap="round" strokeLinejoin="round" />
-            <circle cx={tx1} cy={mid - row.value(state.time) * unit} r={6} fill={row.color} stroke="#15123a" strokeWidth={2} />
+            <circle cx={tx1} cy={mid - row.value(state.time) * unit} r={6} fill={row.color} stroke={P.deep} strokeWidth={2} />
           </g>,
         );
         y += row.tall;
@@ -439,7 +439,7 @@ export function RipplesView({ el: given, st, w, h, plays }: { el: RipplesEl; st:
       out.push(
         <g key="loudness" opacity={loud}>
           <Text x={px} y={y} anchor="start" size={20} color={INK2}>{lit ? 'Brightness' : 'Loudness'}</Text>
-          <rect x={px} y={y + 20} width={full} height={26} rx={7} fill="rgb(255 255 255 / 0.06)" />
+          <rect x={px} y={y + 20} width={full} height={26} rx={7} fill={rgba('wash', 0.06)} />
           <rect x={px} y={y + 20} width={full * level * level} height={26} rx={Math.min(7, (full * level * level) / 2)} fill={sum} fillOpacity={0.85} />
           <Text x={px + full + 16} y={y + 33} anchor="start" size={24} color={NET}>
             {word}
@@ -455,8 +455,8 @@ export function RipplesView({ el: given, st, w, h, plays }: { el: RipplesEl; st:
     const mid = left + pw / 2;
     out.push(
       <g key="note">
-        <rect x={mid - 120} y={0} width={240} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={mid} y={19.5} size={19} color="#fff">
+        <rect x={mid - 120} y={0} width={240} height={38} rx={19} fill={rgba('brand', 0.2)} stroke={rgba('brand', 0.6)} />
+        <Text x={mid} y={19.5} size={19} color={P.bright}>
           {state.note}
         </Text>
       </g>,

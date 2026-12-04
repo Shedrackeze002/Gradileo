@@ -43,16 +43,16 @@ export const TONES: Record<keyof typeof DARK_TONES, string> = PAPER ? PAPER_TONE
  * fill of a body, the ground, a faint panel.
  */
 export const P = PAPER
-  ? { ink: 'rgb(28 26 36)', ink2: 'rgb(74 70 90)', ink3: 'rgb(140 134 150)', body: '#FFFDF8', page: '#F5F2EA', ground: '#1C1A24', rough: '#9C7A5E', spring: '#4A465A', shine: '#1C1A24', panel: 'rgb(28 26 36 / 0.035)', panelLine: 'rgb(28 26 36 / 0.16)', track: 'rgb(28 26 36 / 0.06)', beam: 'rgb(28 26 36 / 0.1)', halo: 'rgb(245 242 234 / 0.9)', deep: '#FFFDF8', back: '#FFFDF8', bright: '#1C1A24', glow: 'rgb(109 74 255 / 0.55)', glass: '#4A465A', code: '#FFFDF8' }
-  : { ink: 'rgb(244 243 255)', ink2: 'rgb(201 198 232)', ink3: 'rgb(142 138 184)', body: '#1b1846', page: '#0d0c24', ground: '#bcd9ff', rough: '#c9a08c', spring: '#d9d4ff', shine: '#fff', panel: 'rgb(255 255 255 / 0.045)', panelLine: 'rgb(255 255 255 / 0.1)', track: 'rgb(255 255 255 / 0.05)', beam: 'rgb(188 217 255 / 0.22)', halo: 'rgb(13 12 36 / 0.85)', deep: '#15123a', back: '#17143c', bright: '#fff', glow: '#fff', glass: '#dfe7ff', code: '#07071a' };
+  ? { ink: 'rgb(28 26 36)', ink2: 'rgb(74 70 90)', ink3: 'rgb(140 134 150)', body: '#FFFDF8', page: '#F5F2EA', ground: '#1C1A24', rough: '#9C7A5E', spring: '#4A465A', shine: '#1C1A24', panel: 'rgb(28 26 36 / 0.035)', panelLine: 'rgb(28 26 36 / 0.16)', track: 'rgb(28 26 36 / 0.06)', beam: 'rgb(28 26 36 / 0.1)', halo: 'rgb(245 242 234 / 0.9)', deep: '#FFFDF8', back: '#FFFDF8', bright: '#1C1A24', glow: 'rgb(109 74 255 / 0.55)', glass: '#4A465A', code: '#FFFDF8', space: 'rgb(28 26 36 / 0.04)', barrier: '#8C86A0' }
+  : { ink: 'rgb(244 243 255)', ink2: 'rgb(201 198 232)', ink3: 'rgb(142 138 184)', body: '#1b1846', page: '#0d0c24', ground: '#bcd9ff', rough: '#c9a08c', spring: '#d9d4ff', shine: '#fff', panel: 'rgb(255 255 255 / 0.045)', panelLine: 'rgb(255 255 255 / 0.1)', track: 'rgb(255 255 255 / 0.05)', beam: 'rgb(188 217 255 / 0.22)', halo: 'rgb(13 12 36 / 0.85)', deep: '#15123a', back: '#17143c', bright: '#fff', glow: '#fff', glass: '#dfe7ff', code: '#07071a', space: 'rgb(8 7 28 / 0.55)', barrier: '#b9c2ee' };
 
 /**
  * A see-through colour: a wash over the page (white on the dark style, ink on paper) or one of the
  * tones, at opacity `a` (a number, or an expression in a template).
  */
 const WASH = PAPER
-  ? { wash: '28 26 36', theta: '194 124 14', good: '14 148 104', brand: '109 74 255', adj: '47 111 235' }
-  : { wash: '255 255 255', theta: '255 209 102', good: '52 211 153', brand: '167 139 250', adj: '77 163 255' };
+  ? { wash: '28 26 36', theta: '194 124 14', good: '14 148 104', brand: '109 74 255', adj: '47 111 235', ground: '28 26 36', ink2: '74 70 90' }
+  : { wash: '255 255 255', theta: '255 209 102', good: '52 211 153', brand: '167 139 250', adj: '77 163 255', ground: '188 217 255', ink2: '201 198 232' };
 export const rgba = (c: keyof typeof WASH, a: number | string) => `rgb(${WASH[c]} / ${a})`;
 
 // "##" is a literal "#" inside a KaTeX macro (a single "#" starts an argument).

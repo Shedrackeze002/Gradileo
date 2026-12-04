@@ -9,10 +9,10 @@ import { oscillations, widthOf, type MotionState } from '../motion.ts';
 import { trackOf } from '../path.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Arrow, clamp01, Clock, Count, ENERGY_ROW, labelCase, EnergyBars, energyRows, FONT, INK2, live, NET, short, speedText, Text, toneOf, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK3 } from './Triangle.tsx';
 
-const TRACK = '#bcd9ff';
+const TRACK = P.ground;
 
 export function PathView({ el, st, w, h, state }: { el: MotionEl; st: ElState | undefined; w: number; h: number; state: MotionState }) {
   const p = st?.p ?? 0;
@@ -70,7 +70,7 @@ export function PathView({ el, st, w, h, state }: { el: MotionEl; st: ElState | 
   } else {
     out.push(
       <g key="track">
-        <polygon points={`${X(x0)},${Y(0)} ${line} ${X(x1)},${Y(0)}`} fill="rgb(77 163 255 / 0.1)" />
+        <polygon points={`${X(x0)},${Y(0)} ${line} ${X(x1)},${Y(0)}`} fill={rgba('adj', 0.1)} />
         <line x1={X(x0)} y1={Y(0)} x2={X(x1)} y2={Y(0)} stroke={INK3} strokeWidth={1.5} opacity={0.7} />
         <polyline points={line} fill="none" stroke={TRACK} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" />
       </g>,
@@ -123,15 +123,15 @@ export function PathView({ el, st, w, h, state }: { el: MotionEl; st: ElState | 
       <g key={b.id} style={f > 0 ? { filter: `drop-shadow(0 0 ${16 * f}px ${c})` } : undefined}>
         {b.shape === 'ball' || track.pivot ? (
           <>
-            <circle cx={cx} cy={cy} r={r - 1.5} fill="#1b1846" stroke={c} strokeWidth={3} />
+            <circle cx={cx} cy={cy} r={r - 1.5} fill={P.body} stroke={c} strokeWidth={3} />
             <circle cx={cx} cy={cy} r={r - 1.5} fill={c} fillOpacity={0.3} />
           </>
         ) : (
           <g transform={`translate(${tx} ${ty}) rotate(${-tilt})`}>
-            <rect x={-r * 1.25} y={-2 * r + 6} width={r * 2.5} height={2 * r - 14} rx={9} fill="#1b1846" stroke={c} strokeWidth={3} />
+            <rect x={-r * 1.25} y={-2 * r + 6} width={r * 2.5} height={2 * r - 14} rx={9} fill={P.body} stroke={c} strokeWidth={3} />
             <rect x={-r * 1.25} y={-2 * r + 6} width={r * 2.5} height={2 * r - 14} rx={9} fill={c} fillOpacity={0.3} />
             {[-0.7, 0.7].map((k) => (
-              <circle key={k} cx={k * r} cy={-8} r={8} fill="#15123a" stroke={c} strokeWidth={3} />
+              <circle key={k} cx={k * r} cy={-8} r={8} fill={P.deep} stroke={c} strokeWidth={3} />
             ))}
           </g>
         )}
@@ -217,8 +217,8 @@ export function PathView({ el, st, w, h, state }: { el: MotionEl; st: ElState | 
   if (state.note)
     out.push(
       <g key="note">
-        <rect x={noteX - 120} y={0} width={240} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={noteX} y={19.5} size={19} color="#fff">
+        <rect x={noteX - 120} y={0} width={240} height={38} rx={19} fill={rgba('brand', 0.2)} stroke={rgba('brand', 0.6)} />
+        <Text x={noteX} y={19.5} size={19} color={P.bright}>
           {state.note}
         </Text>
       </g>,
