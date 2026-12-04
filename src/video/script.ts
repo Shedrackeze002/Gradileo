@@ -3427,7 +3427,63 @@ export interface ReactionEl {
   height?: number;
 }
 
-export type El = TitleEl | TextEl | QuoteEl | MathEl | BulletsEl | CalloutEl | TableEl | TriangleEl | SimilarEl | DiagramEl | CalcEl | TryEl | ScreenEl | MotionEl | ParticlesEl | WaveEl | RipplesEl | RaysEl | CircuitEl | FlightEl | RampEl | ForcesEl | GravityEl | ChargesEl | MagnetsEl | InductionEl | TransformerEl | PowerlineEl | LightEl | OpticsEl | PhotonsEl | MatterEl | CathodeEl | AlphasEl | LevelsEl | NucleusEl | RadiationEl | HalflifeEl | ReactionEl | CircleEl | AtomsEl | MoleculesEl | ScatterEl;
+/**
+ * Elements of the paper style (`style: 'paper'`), after the owner's reference video of
+ * 4 December 2026: one idea at a time, large type, and things that pop in as they are named.
+ */
+
+/** A large headline that types itself on, with an optional question under it in the accent colour. */
+export interface HeadlineEl {
+  kind: 'headline';
+  id: string;
+  /** A small label over it ("Momentum"). */
+  kicker?: string;
+  md: string;
+  /** Shown as part "question". */
+  question?: string;
+  align?: 'left' | 'center';
+}
+
+/** One card of a `cards` row: words or a number, or an operator ("×", "=", "+") drawn bare. */
+export type Card = string | { text: string; tone?: Tone; on?: boolean };
+
+/**
+ * Rows of cards ("12,000 kg", "×", "3 m/s", "=", "36,000 kg·m/s") that pop in one after another
+ * when the row is shown ("eq.0", "eq.1"); `on` fills a card with its tone, as an answer.
+ */
+export interface CardsEl {
+  kind: 'cards';
+  id: string;
+  rows: Card[][];
+  size?: 'lg' | 'md';
+}
+
+/** Bars that grow to their values when shown ("bars.0"), each with a label at its end. */
+export interface BarsEl {
+  kind: 'bars';
+  id: string;
+  items: Array<{ label: string; value: number; tone?: Tone; note?: string }>;
+  /** The value of a full-width bar (the largest value by default). */
+  max?: number;
+}
+
+/** The numbered step at the top left of a scene ("1  mass × velocity"). */
+export interface StepEl {
+  kind: 'step';
+  id: string;
+  n: number | string;
+  label: string;
+}
+
+/** Simple drawings that slide in when shown ("art.0"): a truck, a ball, a cart, a wall, a person. */
+export interface ArtEl {
+  kind: 'art';
+  id: string;
+  items: Array<{ draw: 'truck' | 'ball' | 'cart' | 'clay' | 'wall' | 'apple'; label?: string; tone?: Tone; size?: number }>;
+  height?: number;
+}
+
+export type El = TitleEl | TextEl | QuoteEl | MathEl | BulletsEl | CalloutEl | TableEl | TriangleEl | SimilarEl | DiagramEl | CalcEl | TryEl | ScreenEl | MotionEl | ParticlesEl | WaveEl | RipplesEl | RaysEl | CircuitEl | FlightEl | RampEl | ForcesEl | GravityEl | ChargesEl | MagnetsEl | InductionEl | TransformerEl | PowerlineEl | LightEl | OpticsEl | PhotonsEl | MatterEl | CathodeEl | AlphasEl | LevelsEl | NucleusEl | RadiationEl | HalflifeEl | ReactionEl | CircleEl | AtomsEl | MoleculesEl | ScatterEl | HeadlineEl | CardsEl | BarsEl | StepEl | ArtEl;
 
 export interface Line {
   /** What the narrator says, written as it should be spoken. */
@@ -3491,6 +3547,11 @@ export interface Explainer {
    * Question" and its YouTube description carries the source line.
    */
   exam?: ExamSource;
+  /**
+   * The paper style: a light page, one accent colour, large serif type and no header, with the
+   * headline, cards, bars, step and art elements (sample of 4 December 2026).
+   */
+  style?: 'paper';
   scenes: Scene[];
 }
 

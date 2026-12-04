@@ -170,3 +170,52 @@ body {
 .v-mono {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 }
+
+/*
+ * The paper style (a script with `style: 'paper'`, sample of 4 December 2026): dark ink on a warm
+ * page with a dot grid, one accent colour, large serif type, and no header.
+ */
+.v-paper {
+  --v-ink: 28 26 36;
+  --v-ink-2: 74 70 90;
+  --v-ink-3: 140 134 150;
+  --v-theta: 194 124 14;
+  --v-opp: 224 89 42;
+  --v-adj: 47 111 235;
+  --v-hyp: 210 63 134;
+  --v-brand: 109 74 255;
+  --v-good: 14 148 104;
+  --v-bad: 214 69 69;
+  background: #f5f2ea;
+}
+
+.v-paper::before {
+  background-image: radial-gradient(rgb(28 26 36 / 0.16) 1.3px, transparent 1.6px);
+  background-size: 30px 30px;
+}
+
+.v-paper .v-body {
+  top: 96px;
+  bottom: 36px;
+}
+
+.v-paper .v-display {
+  font-family: 'Fraunces Variable', Georgia, serif;
+}
+
+.v-paper .v-rich strong {
+  color: rgb(var(--v-ink));
+}
+
+.v-mark {
+  position: absolute;
+  right: 34px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgb(var(--v-ink-3));
+  opacity: 0.8;
+}

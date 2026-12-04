@@ -1,12 +1,12 @@
 /** Right triangles for the video stage, drawn on, with sides and angles coloured as they are named. */
 import type { SimilarEl, TriangleEl, TriPart } from '../script.ts';
 import { partShown, type ElState } from '../timeline.ts';
-import { tex, TONES } from './tex.ts';
+import { P as PAL, tex, TONES } from './tex.ts';
 
 type P = [number, number];
 
-export const INK = 'rgb(244 243 255)';
-export const INK3 = 'rgb(142 138 184)';
+export const INK = PAL.ink;
+export const INK3 = PAL.ink3;
 const sub = (a: P, b: P): P => [a[0] - b[0], a[1] - b[1]];
 const add = (a: P, b: P): P => [a[0] + b[0], a[1] + b[1]];
 const mul = (a: P, k: number): P => [a[0] * k, a[1] * k];

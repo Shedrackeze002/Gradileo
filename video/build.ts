@@ -103,6 +103,9 @@ async function stage(page: Page, id: string, tl: Timeline) {
   await page.evaluate(([i, t]) => (window as unknown as { __stage: StageApi }).__stage.load(i, t), [id, tl] as const);
 }
 
+/** The stage page; a paper-style video opens it with ?style=paper, which sets its colours (src/video/stage/tex.ts). */
+const stageUrl = (base: string, x: Explainer) => `${base}video/stage.html${x.style === 'paper' ? '?style=paper' : ''}`;
+
 const seek = (page: Page, t: number) => page.evaluate((s) => (window as unknown as { __stage: StageApi }).__stage.seek(s), t);
 
 async function renderVideo(page: Page, tl: Timeline, wav: string, file: string) {
@@ -166,9 +169,10 @@ function updateManifest(x: Explainer, tl: Timeline) {
 }
 
 /** The video's thumbnail, 1280×720, as thumbnail.png in its folder. */
-async function thumbnail(browser: Browser, base: string, id: string, dir: string) {
+async function thumbnail(browser: Browser, base: string, x: Explainer, dir: string) {
+  const id = x.id;
   const thumb = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  await thumb.goto(`${base}video/stage.html`);
+  await thumb.goto(stageUrl(base, x));
   await thumb.evaluate((i) => (window as unknown as { __stage: StageApi }).__stage.thumbnail(i), id);
   await thumb.screenshot({ path: path.join(dir, 'thumbnail.png') });
   await thumb.close();
@@ -194,7 +198,7 @@ async function main() {
       const dir = path.join(OUT, id);
       mkdirSync(dir, { recursive: true });
       if (flag('thumbnail')) {
-        await thumbnail(browser, base, id, dir);
+        await thumbnail(browser, base, x, dir);
         log(`${id}: thumbnail in ${path.relative(ROOT, dir)}`);
         continue;
       }
@@ -215,7 +219,7 @@ async function main() {
       const sound = () => {
         if (errors.length) throw new Error(`${id}: the stage reported errors:\n${[...new Set(errors)].join('\n')}`);
       };
-      await page.goto(`${base}video/stage.html`);
+      await page.goto(stageUrl(base, x));
       await stage(page, id, tl);
       await page.evaluate(() => document.fonts.ready);
       sound();
@@ -247,7 +251,7 @@ async function main() {
         if (!flag('no-qa')) await qa(x, tl, clips, path.join(dir, 'pronunciation.txt'));
       }
       await page.close();
-      await thumbnail(browser, base, id, dir);
+      await thumbnail(browser, base, x, dir);
       log(`${id}: done, in ${path.relative(ROOT, dir)}`);
     }
   } finally {

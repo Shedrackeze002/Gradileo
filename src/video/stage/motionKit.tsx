@@ -5,12 +5,12 @@
  */
 import type { EnergyBar, MotionBody, MotionEl, Tone } from '../script.ts';
 import type { MotionState } from '../motion.ts';
-import { TONES } from './tex.ts';
+import { P, PAPER, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
-export const FONT = "'Lexend Variable', 'Inter Variable', system-ui, sans-serif";
-export const INK2 = 'rgb(201 198 232)';
+export const FONT = PAPER ? "'Fraunces Variable', Georgia, serif" : "'Lexend Variable', 'Inter Variable', system-ui, sans-serif";
+export const INK2 = P.ink2;
 
 /** Body colours when the script gives none, by the body's place in the list. */
 export const BODY_TONES: Tone[] = ['adj', 'opp', 'hyp', 'brand'];
@@ -64,7 +64,7 @@ export function Arrow({ x, y, len, axis = 'x', turn, color, weight = 9, opacity 
 
 export function Text({ x, y, children, color = INK, size = 21, anchor = 'middle', weight = 600, opacity = 1 }: { x: number; y: number; children: string; color?: string; size?: number; anchor?: 'start' | 'middle' | 'end'; weight?: number; opacity?: number }) {
   return (
-    <text x={x} y={y} fill={color} fontSize={size} fontWeight={weight} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.85)', strokeWidth: 4, strokeLinejoin: 'round' }}>
+    <text x={x} y={y} fill={color} fontSize={size} fontWeight={weight} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: P.halo, strokeWidth: 4, strokeLinejoin: 'round' }}>
       {children}
     </text>
   );
@@ -74,7 +74,7 @@ export function Text({ x, y, children, color = INK, size = 21, anchor = 'middle'
 export function Clock({ w, time, opacity, unit = 's', decimals = 1 }: { w: number; time: number; opacity: number; unit?: string; decimals?: number }) {
   return (
     <g opacity={opacity}>
-      <rect x={w - 170} y={0} width={170} height={38} rx={19} fill="rgb(255 255 255 / 0.07)" stroke="rgb(255 255 255 / 0.14)" />
+      <rect x={w - 170} y={0} width={170} height={38} rx={19} fill={P.panel} stroke={P.panelLine} />
       <Text x={w - 85} y={19.5} size={19} color={INK2}>
         {`t = ${time.toFixed(decimals)} ${unit}`}
       </Text>
@@ -91,7 +91,7 @@ export function Count({ n, opacity, under, word = 'Oscillations' }: { n: number;
   const [x, y] = under === undefined ? [0, 0] : [under - 200, 46];
   return (
     <g opacity={opacity}>
-      <rect x={x} y={y} width={200} height={38} rx={19} fill="rgb(255 255 255 / 0.07)" stroke="rgb(255 255 255 / 0.14)" />
+      <rect x={x} y={y} width={200} height={38} rx={19} fill={P.panel} stroke={P.panelLine} />
       <Text x={x + 100} y={y + 19.5} size={19} color={INK2}>
         {`${word}: ${n}`}
       </Text>
@@ -172,7 +172,7 @@ export function EnergyBars({ el, state, x, y, w, opacity, total, stacked = false
                 {r.name}
               </Text>
             )}
-            <rect x={x0} y={top + 2} width={full} height={28} rx={7} fill="rgb(255 255 255 / 0.05)" />
+            <rect x={x0} y={top + 2} width={full} height={28} rx={7} fill={P.track} />
             <rect x={x0} y={top + 2} width={len} height={28} rx={Math.min(7, len / 2)} fill={c} fillOpacity={0.8} />
             <Text x={x0 + len + 12} y={top + 16} anchor="start" size={20} color={c}>
               {joules(r.value, max)}

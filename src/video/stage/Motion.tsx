@@ -11,7 +11,7 @@ import { easeOut, ownPart, type ElState } from '../timeline.ts';
 import { Count, labelCase, offset, offsetStep, Arrow, BODY_TONES, clamp01, Clock, ENERGY_ROW, EnergyBars, energyRows, FONT, INK2, live, NET, short, speedText, Text, VELOCITY } from './motionKit.tsx';
 import { ForceGraph, niceStep } from './ForceGraph.tsx';
 import { PathView } from './MotionPath.tsx';
-import { TONES } from './tex.ts';
+import { P, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** Displacement is violet, and the path travelled a pale grey, in every physics video. */
@@ -26,7 +26,7 @@ const axisStep = (max: number) => (max <= 6 ? 1 : max <= 12 ? 2 : max <= 30 ? 5 
 function Wheel({ cx, cy, r, turn, color }: { cx: number; cy: number; r: number; turn: number; color: string }) {
   return (
     <g transform={`translate(${cx} ${cy}) rotate(${turn})`}>
-      <circle r={r} fill="#15123a" stroke={color} strokeWidth={3} />
+      <circle r={r} fill={P.body} stroke={color} strokeWidth={3} />
       {[0, 60, 120].map((a) => (
         <line key={a} x1={-r + 3} y1={0} x2={r - 3} y2={0} stroke={color} strokeWidth={2} opacity={0.75} transform={`rotate(${a})`} />
       ))}
@@ -78,7 +78,7 @@ function Graph({ el, state, opacity, box, tone }: { el: MotionEl; state: MotionS
   for (let v = Math.ceil(min / vStep - 1e-9) * vStep; v <= max + 1e-9; v += vStep) values.push(Math.round(v * 1e6) / 1e6 + 0);
   return (
     <g opacity={opacity}>
-      <rect x={gx0 - 64} y={gy0 - 30} width={gx1 - gx0 + 98} height={gy1 - gy0 + 82} rx={16} fill="rgb(255 255 255 / 0.045)" stroke="rgb(255 255 255 / 0.1)" />
+      <rect x={gx0 - 64} y={gy0 - 30} width={gx1 - gx0 + 98} height={gy1 - gy0 + 82} rx={16} fill={P.panel} stroke={P.panelLine} />
       {values.map((v) => (
         <g key={`gv${v}`}>
           <line x1={gx0} y1={gy(v)} x2={gx1} y2={gy(v)} stroke={INK3} strokeWidth={1} opacity={v === 0 ? 0 : 0.28} />
@@ -114,7 +114,7 @@ function Graph({ el, state, opacity, box, tone }: { el: MotionEl; state: MotionS
           <g key={id}>
             {!far && <polygon points={`${gx(pts[0][0])},${gy(0)} ${pts.map(([t, v]) => `${gx(t)},${gy(v)}`).join(' ')} ${gx(last[0])},${gy(0)}`} fill={c} opacity={push ? 0.32 : 0.12} />}
             <polyline points={pts.map(([t, v]) => `${gx(t)},${gy(v)}`).join(' ')} fill="none" stroke={c} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 6px ${c}88)` }} />
-            <circle cx={gx(last[0])} cy={gy(last[1])} r={7} fill={c} stroke="#0d0c24" strokeWidth={2} />
+            <circle cx={gx(last[0])} cy={gy(last[1])} r={7} fill={c} stroke={P.page} strokeWidth={2} />
             {push && (
               <text x={gx1} y={gy0 - 8} fill={INK} fontSize={19} fontWeight={700} textAnchor="end" style={{ fontFamily: FONT }}>
                 {`${el.graph!.area ?? 'Impulse'} = area = ${areaOf(pts).toFixed(1).replace('-', '−')} N·s`}
@@ -177,7 +177,7 @@ function FallView({ el, st, w, h, state }: { el: MotionEl; st: ElState | undefin
     out.push(
       <g key={`col${li}`}>
         <rect x={rx - 7} y={ground} width={cw - 53} height={9} rx={3} fill="rgb(77 163 255 / 0.2)" />
-        <line x1={rx - 7} y1={ground} x2={x0 + cw - 14} y2={ground} stroke="#bcd9ff" strokeWidth={3} strokeLinecap="round" />
+        <line x1={rx - 7} y1={ground} x2={x0 + cw - 14} y2={ground} stroke={P.ground} strokeWidth={3} strokeLinecap="round" />
         <line x1={rx} y1={ground - (el.span[1] - el.span[0]) * S} x2={rx} y2={ground} stroke={INK3} strokeWidth={1.5} opacity={0.7} />
         {lane.label && (
           <text x={x0 + cw / 2} y={14} textAnchor="middle" fill={INK3} fontSize={18} fontWeight={600} style={{ fontFamily: FONT, letterSpacing: '0.08em', textTransform: labelCase(lane.label) }}>
@@ -232,8 +232,8 @@ function FallView({ el, st, w, h, state }: { el: MotionEl; st: ElState | undefin
     const zig = Array.from({ length: 2 * turns + 1 }, (_, i) => `${cx + (i === 0 || i === 2 * turns ? 0 : i % 2 ? -amp : amp)},${beam + lead + (run * i) / (2 * turns)}`);
     out.push(
       <g key="spring">
-        <rect x={cx - 90} y={beam - 14} width={180} height={14} rx={3} fill="rgb(188 217 255 / 0.22)" stroke="#bcd9ff" strokeWidth={2} />
-        <polyline points={`${cx},${beam} ${zig.join(' ')} ${cx},${end}`} fill="none" stroke="#d9d4ff" strokeWidth={3.2} strokeLinejoin="round" strokeLinecap="round" />
+        <rect x={cx - 90} y={beam - 14} width={180} height={14} rx={3} fill={P.beam} stroke={P.ground} strokeWidth={2} />
+        <polyline points={`${cx},${beam} ${zig.join(' ')} ${cx},${end}`} fill="none" stroke={P.spring} strokeWidth={3.2} strokeLinejoin="round" strokeLinecap="round" />
       </g>,
     );
   }
@@ -249,9 +249,9 @@ function FallView({ el, st, w, h, state }: { el: MotionEl; st: ElState | undefin
     const mine = state.forces.filter((f) => f.on === b.id && f.axis !== 'y' && !f.hidden && Math.abs(f.n) > 1e-9);
     const shape = (y: number, key: string, ghost: boolean) =>
       b.shape === 'ball' ? (
-        <circle key={key} cx={cx} cy={y} r={r - 1.5} fill={ghost ? c : '#1b1846'} fillOpacity={ghost ? 0.05 : 1} stroke={c} strokeOpacity={ghost ? 0.4 : 1} strokeWidth={ghost ? 1.5 : 3} strokeDasharray={ghost ? '5 5' : undefined} />
+        <circle key={key} cx={cx} cy={y} r={r - 1.5} fill={ghost ? c : P.body} fillOpacity={ghost ? 0.05 : 1} stroke={c} strokeOpacity={ghost ? 0.4 : 1} strokeWidth={ghost ? 1.5 : 3} strokeDasharray={ghost ? '5 5' : undefined} />
       ) : (
-        <rect key={key} x={cx - r + 1.5} y={y - r + 1.5} width={2 * r - 3} height={2 * r - 3} rx={10} fill={ghost ? c : '#1b1846'} fillOpacity={ghost ? 0.05 : 1} stroke={c} strokeOpacity={ghost ? 0.4 : 1} strokeWidth={ghost ? 1.5 : 3} strokeDasharray={ghost ? '5 5' : undefined} />
+        <rect key={key} x={cx - r + 1.5} y={y - r + 1.5} width={2 * r - 3} height={2 * r - 3} rx={10} fill={ghost ? c : P.body} fillOpacity={ghost ? 0.05 : 1} stroke={c} strokeOpacity={ghost ? 0.4 : 1} strokeWidth={ghost ? 1.5 : 3} strokeDasharray={ghost ? '5 5' : undefined} />
       );
 
     // Strobe marks: where the body was at equal time steps, and a dot on the ruler for each.
@@ -424,7 +424,7 @@ function FallView({ el, st, w, h, state }: { el: MotionEl; st: ElState | undefin
     out.push(
       <g key="note">
         <rect x={noteX - noteW(state.note) / 2} y={noteY} width={noteW(state.note)} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={noteX} y={noteY + 19.5} size={19} color="#fff">
+        <Text x={noteX} y={noteY + 19.5} size={19} color={P.ink}>
           {state.note}
         </Text>
       </g>,
@@ -514,11 +514,11 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
     const rough = lane.surface === 'rough';
     out.push(
       <g key={`lane${li}`}>
-        <rect x={PAD - 12} y={g} width={w - 2 * PAD + 24} height={rough ? 12 : 9} rx={3} fill={rough ? 'rgb(248 113 113 / 0.16)' : 'rgb(77 163 255 / 0.2)'} />
-        <line x1={PAD - 12} y1={g} x2={w - PAD + 12} y2={g} stroke={rough ? '#c9a08c' : '#bcd9ff'} strokeWidth={3} strokeLinecap="round" />
+        <rect x={PAD - 12} y={g} width={w - 2 * PAD + 24} height={rough ? 12 : 9} rx={3} fill={rough ? 'rgb(248 113 113 / 0.16)' : P.track} />
+        <line x1={PAD - 12} y1={g} x2={w - PAD + 12} y2={g} stroke={rough ? P.rough : P.ground} strokeWidth={3} strokeLinecap="round" />
         {rough &&
           Array.from({ length: Math.floor((w - 2 * PAD + 24) / 11) }, (_, i) => (
-            <line key={i} x1={PAD - 8 + i * 11} y1={g + 11} x2={PAD - 2 + i * 11} y2={g + 2} stroke="#c9a08c" strokeWidth={1.6} opacity={0.75} />
+            <line key={i} x1={PAD - 8 + i * 11} y1={g + 11} x2={PAD - 2 + i * 11} y2={g + 2} stroke={P.rough} strokeWidth={1.6} opacity={0.75} />
           ))}
         {lane.label && (
           <text x={lane.labelSide === 'right' ? w - PAD + 10 : PAD - 10} y={top + laneH * li + 14} textAnchor={lane.labelSide === 'right' ? 'end' : 'start'} fill={INK3} fontSize={18} fontWeight={600} style={{ fontFamily: FONT, letterSpacing: '0.08em', textTransform: labelCase(lane.label) }}>
@@ -584,9 +584,9 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
     const zig = Array.from({ length: 2 * turns + 1 }, (_, i) => `${wall + lead + (run * i) / (2 * turns)},${y + (i === 0 || i === 2 * turns ? 0 : i % 2 ? -amp : amp)}`);
     out.push(
       <g key="spring">
-        <rect x={wall - 16} y={g - BLOCK_H * 1.25} width={16} height={BLOCK_H * 1.25} rx={3} fill="rgb(188 217 255 / 0.22)" stroke="#bcd9ff" strokeWidth={2} />
-        <polyline points={`${wall},${y} ${zig.join(' ')} ${end},${y}`} fill="none" stroke="#d9d4ff" strokeWidth={3.2} strokeLinejoin="round" strokeLinecap="round" />
-        {el.spring.loose && <rect x={end - 5} y={y - 20} width={5} height={40} rx={2} fill="#d9d4ff" />}
+        <rect x={wall - 16} y={g - BLOCK_H * 1.25} width={16} height={BLOCK_H * 1.25} rx={3} fill={P.beam} stroke={P.ground} strokeWidth={2} />
+        <polyline points={`${wall},${y} ${zig.join(' ')} ${end},${y}`} fill="none" stroke={P.spring} strokeWidth={3.2} strokeLinejoin="round" strokeLinecap="round" />
+        {el.spring.loose && <rect x={end - 5} y={y - 20} width={5} height={40} rx={2} fill={P.spring} />}
       </g>,
     );
   }
@@ -635,7 +635,7 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
     if (state.forces.some((f) => f.on === b.id && f.resist)) {
       for (let i = 0; i < 5; i++) {
         const ph = (state.time * 2.2 + i * 0.2) % 1;
-        out.push(<circle key={`dust-${b.id}-${i}`} cx={back - dir * ph * 34} cy={g - 5 - ph * (8 + 5 * (i % 3))} r={2 + 5 * ph} fill="#c9a08c" opacity={0.55 * (1 - ph)} />);
+        out.push(<circle key={`dust-${b.id}-${i}`} cx={back - dir * ph * 34} cy={g - 5 - ph * (8 + 5 * (i % 3))} r={2 + 5 * ph} fill={P.rough} opacity={0.55 * (1 - ph)} />);
       }
     }
   }
@@ -656,7 +656,7 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
       const marks = Math.floor(tall / 22);
       out.push(
         <g key={b.id} style={glow}>
-          <rect x={k.left} y={k.top} width={wide} height={tall} rx={5} fill="#1b1846" />
+          <rect x={k.left} y={k.top} width={wide} height={tall} rx={5} fill={P.body} />
           <rect x={k.left} y={k.top} width={wide} height={tall} rx={5} fill={c} fillOpacity={0.22} stroke={c} strokeWidth={3} />
           {Array.from({ length: marks }, (_, i) => (
             <line key={i} x1={k.left + 5} y1={k.top + 26 + i * 22} x2={k.right - 5} y2={k.top + 8 + i * 22} stroke={c} strokeWidth={2.5} strokeLinecap="round" opacity={0.55} />
@@ -669,9 +669,9 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
     } else if (b.shape === 'block') {
       out.push(
         <g key={b.id} style={glow}>
-          <rect x={k.left} y={k.top} width={k.right - k.left} height={BLOCK_H - 1.5} rx={10} fill="#1b1846" />
+          <rect x={k.left} y={k.top} width={k.right - k.left} height={BLOCK_H - 1.5} rx={10} fill={P.body} />
           <rect x={k.left} y={k.top} width={k.right - k.left} height={BLOCK_H - 1.5} rx={10} fill={c} fillOpacity={0.3} stroke={c} strokeWidth={3} />
-          <rect x={k.left + 8} y={k.top + 7} width={k.right - k.left - 16} height={7} rx={3.5} fill="#fff" opacity={0.13} />
+          <rect x={k.left + 8} y={k.top + 7} width={k.right - k.left - 16} height={7} rx={3.5} fill={P.shine} opacity={0.13} />
           <Text x={k.cx} y={k.mid} size={Math.min(28, 0.3 * (k.right - k.left))} weight={700}>
             {label}
           </Text>
@@ -695,9 +695,9 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
           <rect x={cl - bl - 3.5} y={cy - 14} width={7} height={28} rx={3.5} fill={c} />
           <line x1={cr} y1={cy} x2={cr + br} y2={cy} stroke={c} strokeWidth={5} />
           <rect x={cr + br - 3.5} y={cy - 14} width={7} height={28} rx={3.5} fill={c} />
-          <rect x={cl} y={bodyTop} width={cr - cl} height={CART_H} rx={9} fill="#1b1846" />
+          <rect x={cl} y={bodyTop} width={cr - cl} height={CART_H} rx={9} fill={P.body} />
           <rect x={cl} y={bodyTop} width={cr - cl} height={CART_H} rx={9} fill={c} fillOpacity={0.3} stroke={c} strokeWidth={3} />
-          <rect x={cl + 8} y={bodyTop + 6} width={cr - cl - 16} height={6} rx={3} fill="#fff" opacity={0.13} />
+          <rect x={cl + 8} y={bodyTop + 6} width={cr - cl - 16} height={6} rx={3} fill={P.shine} opacity={0.13} />
           <Wheel cx={cl + (cr - cl) * 0.22} cy={g - WHEEL} r={WHEEL} turn={turn} color={c} />
           <Wheel cx={cl + (cr - cl) * 0.78} cy={g - WHEEL} r={WHEEL} turn={turn} color={c} />
           <Text x={k.cx} y={bodyTop + CART_H / 2 - 1} size={Math.min(26, 0.2 * (cr - cl))} weight={700}>
@@ -710,7 +710,7 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
       const turn = ((s.x * S) / r) * (180 / Math.PI);
       out.push(
         <g key={b.id} style={glow}>
-          <circle cx={k.cx} cy={g - r} r={r - 1.5} fill="#1b1846" />
+          <circle cx={k.cx} cy={g - r} r={r - 1.5} fill={P.body} />
           <circle cx={k.cx} cy={g - r} r={r - 1.5} fill={c} fillOpacity={0.3} stroke={c} strokeWidth={3} />
           {!el.plain && <line x1={k.cx} y1={g - r} x2={k.cx + (r - 5) * Math.cos((turn * Math.PI) / 180)} y2={g - r + (r - 5) * Math.sin((turn * Math.PI) / 180)} stroke={c} strokeWidth={3} strokeLinecap="round" opacity={0.8} />}
           <Text x={k.cx} y={el.plain ? g - r + 1 : k.top - 16} size={el.plain ? Math.min(34, r * 1.2) : 20} weight={700}>
@@ -932,7 +932,7 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
     const k = easeOut(age / 0.7);
     out.push(
       <g key="contact" opacity={1 - k}>
-        <circle cx={X(x)} cy={y} r={8 + 46 * k} fill="none" stroke="#fff" strokeWidth={3} />
+        <circle cx={X(x)} cy={y} r={8 + 46 * k} fill="none" stroke={P.ink} strokeWidth={3} />
         {[20, 70, 110, 160, 200, 250, 290, 340].map((a) => (
           <line key={a} x1={X(x) + (14 + 20 * k) * Math.cos((a * Math.PI) / 180)} y1={y + (14 + 20 * k) * Math.sin((a * Math.PI) / 180)} x2={X(x) + (26 + 44 * k) * Math.cos((a * Math.PI) / 180)} y2={y + (26 + 44 * k) * Math.sin((a * Math.PI) / 180)} stroke={TONES.theta} strokeWidth={3} strokeLinecap="round" />
         ))}
@@ -946,7 +946,7 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
     out.push(
       <g key="note">
         <rect x={w / 2 - noteW(state.note) / 2} y={0} width={noteW(state.note)} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={w / 2} y={19.5} size={19} color="#fff">
+        <Text x={w / 2} y={19.5} size={19} color={P.ink}>
           {state.note}
         </Text>
       </g>,
@@ -994,7 +994,7 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
               <Text x={left - 16} y={y + 18} anchor="end" color={last ? NET : INK}>
                 {r.name}
               </Text>
-              <rect x={left} y={y + 2} width={room} height={32} rx={8} fill="rgb(255 255 255 / 0.05)" />
+              <rect x={left} y={y + 2} width={room} height={32} rx={8} fill={P.track} />
               <rect x={r.p < 0 ? x0 - len : x0} y={y + 2} width={Math.max(0, len)} height={32} rx={8} fill={r.c} fillOpacity={last ? 0.85 : 0.75} />
               <Text x={x0 + (r.p < 0 ? 0 : Math.max(len, 0)) + 14} y={y + 18} anchor="start" color={r.c}>
                 {`${speedText(r.p, el.momentumDecimals)} kg·m/s`}
