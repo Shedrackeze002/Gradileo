@@ -6,6 +6,8 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/lexend';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/fraunces/wght-italic.css';
 import 'katex/dist/katex.min.css';
 import './stage.css';
 import { courseOfLesson, lessonById, unitById } from '@engine/curriculum/index.ts';

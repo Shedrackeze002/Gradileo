@@ -8,7 +8,14 @@ import katex from 'katex';
 import 'katex/contrib/mhchem';
 import { marked } from 'marked';
 
-export const TONES = {
+/**
+ * The paper style (a video whose script sets `style: 'paper'`): dark ink on a light page, with one
+ * accent colour. The build opens the stage with ?style=paper, and this module is evaluated before
+ * any view, so every colour below is fixed before the first frame is drawn.
+ */
+export const PAPER = typeof location !== 'undefined' && new URLSearchParams(location.search).get('style') === 'paper';
+
+const DARK_TONES = {
   theta: '#FFD166',
   opp: '#FF8A4C',
   adj: '#4DA3FF',
@@ -17,6 +24,27 @@ export const TONES = {
   good: '#34D399',
   bad: '#F87171',
 } as const;
+
+/** The same meanings on paper, deep enough to read on a light page. */
+const PAPER_TONES: Record<keyof typeof DARK_TONES, string> = {
+  theta: '#C27C0E',
+  opp: '#E0592A',
+  adj: '#2F6FEB',
+  hyp: '#D23F86',
+  brand: '#6D4AFF',
+  good: '#0E9468',
+  bad: '#D64545',
+};
+
+export const TONES: Record<keyof typeof DARK_TONES, string> = PAPER ? PAPER_TONES : DARK_TONES;
+
+/**
+ * Colours the views paint with directly (SVG attributes cannot read CSS variables): the ink, the
+ * fill of a body, the ground, a faint panel.
+ */
+export const P = PAPER
+  ? { ink: 'rgb(28 26 36)', ink2: 'rgb(74 70 90)', ink3: 'rgb(140 134 150)', body: '#FFFDF8', page: '#F5F2EA', ground: '#1C1A24', rough: '#9C7A5E', spring: '#4A465A', shine: '#1C1A24', panel: 'rgb(28 26 36 / 0.035)', panelLine: 'rgb(28 26 36 / 0.16)', track: 'rgb(28 26 36 / 0.06)', beam: 'rgb(28 26 36 / 0.1)', halo: 'rgb(245 242 234 / 0.9)' }
+  : { ink: 'rgb(244 243 255)', ink2: 'rgb(201 198 232)', ink3: 'rgb(142 138 184)', body: '#1b1846', page: '#0d0c24', ground: '#bcd9ff', rough: '#c9a08c', spring: '#d9d4ff', shine: '#fff', panel: 'rgb(255 255 255 / 0.045)', panelLine: 'rgb(255 255 255 / 0.1)', track: 'rgb(255 255 255 / 0.05)', beam: 'rgb(188 217 255 / 0.22)', halo: 'rgb(13 12 36 / 0.85)' };
 
 // "##" is a literal "#" inside a KaTeX macro (a single "#" starts an argument).
 const color = (hex: string) => `\\textcolor{##${hex.slice(1)}}{#1}`;

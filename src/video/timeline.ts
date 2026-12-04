@@ -77,6 +77,14 @@ export function revealTime(kind: El['kind']): number {
     case 'reaction':
     case 'circle':
       return 0.8;
+    case 'headline':
+      return 2.2;
+    case 'cards':
+      return 1.6;
+    case 'bars':
+      return 1.2;
+    case 'art':
+      return 0.9;
     default:
       return 0.6;
   }

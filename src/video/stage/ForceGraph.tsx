@@ -7,7 +7,7 @@
 import type { MotionEl, MotionForce } from '../script.ts';
 import { areaUnder, type MotionState } from '../motion.ts';
 import { FONT, INK2 } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** A round step between the numbers on an axis that reaches `max`: about five of them. */
@@ -59,7 +59,7 @@ export function ForceGraph({ el, state, opacity, box }: { el: MotionEl; state: M
   const most = areaUnder(plan.length > 1 ? plan : [[0, max], [metres, max]], 0, metres);
   return (
     <g opacity={opacity}>
-      <rect x={gx0 - 64} y={gy0 - 44} width={gx1 - gx0 + 98} height={gy1 - gy0 + 96} rx={16} fill="rgb(255 255 255 / 0.045)" stroke="rgb(255 255 255 / 0.1)" />
+      <rect x={gx0 - 64} y={gy0 - 44} width={gx1 - gx0 + 98} height={gy1 - gy0 + 96} rx={16} fill={P.panel} stroke={P.panelLine} />
       {count(max, yStep).map((n) => (
         <g key={`gn${n}`}>
           <line x1={gx0} y1={gy(n)} x2={gx1} y2={gy(n)} stroke={INK3} strokeWidth={1} opacity={n === 0 ? 0 : 0.28} />
@@ -94,7 +94,7 @@ export function ForceGraph({ el, state, opacity, box }: { el: MotionEl; state: M
           <g key={`piece${i}`}>
             {i < force.profile!.length - 2 && <line x1={gx(d1)} y1={gy1} x2={gx(d1)} y2={gy(n1)} stroke={INK2} strokeWidth={1.5} strokeDasharray="4 5" opacity={0.6} />}
             {passed && piece > 0 && (
-              <text x={gx((d0 + d1) / 2) + (n1 < n0 ? -0.12 : n1 > n0 ? 0.12 : 0) * (gx(d1) - gx(d0))} y={gy((n0 + n1) / 5)} fill={INK} fontSize={18} fontWeight={700} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.7)', strokeWidth: 4 }}>
+              <text x={gx((d0 + d1) / 2) + (n1 < n0 ? -0.12 : n1 > n0 ? 0.12 : 0) * (gx(d1) - gx(d0))} y={gy((n0 + n1) / 5)} fill={INK} fontSize={18} fontWeight={700} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, paintOrder: 'stroke', stroke: P.halo, strokeWidth: 4 }}>
                 {`${exactJoules(piece)} J`}
               </text>
             )}
@@ -105,7 +105,7 @@ export function ForceGraph({ el, state, opacity, box }: { el: MotionEl; state: M
         <g>
           <polygon points={`${gx(pts[0][0])},${gy(0)} ${pts.map(([d, n]) => `${gx(d)},${gy(n)}`).join(' ')} ${gx(last[0])},${gy(0)}`} fill={c} opacity={0.32} />
           <polyline points={pts.map(([d, n]) => `${gx(d)},${gy(n)}`).join(' ')} fill="none" stroke={c} strokeWidth={4} strokeLinejoin="round" strokeLinecap="round" style={{ filter: `drop-shadow(0 0 6px ${c}88)` }} />
-          <circle cx={gx(last[0])} cy={gy(last[1])} r={7} fill={c} stroke="#0d0c24" strokeWidth={2} />
+          <circle cx={gx(last[0])} cy={gy(last[1])} r={7} fill={c} stroke={P.page} strokeWidth={2} />
         </g>
       )}
       <text x={gx1 + 22} y={gy0 - 20} fill={c} fontSize={19} fontWeight={700} textAnchor="end" dominantBaseline="central" style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums' }}>

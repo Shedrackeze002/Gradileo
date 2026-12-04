@@ -33,6 +33,7 @@ import { ParticlesView } from './Particles.tsx';
 import { RaysView } from './Rays.tsx';
 import { BulletsView, CalcView, CalloutView, MathView, QuoteView, TableView, TextView, TitleView, TryView } from './elements.tsx';
 import { ScreenView } from './Screen.tsx';
+import { ArtView, BarsView, CardsView, HeadlineView, StepView } from './Paper.tsx';
 import { rich, TONES } from './tex.ts';
 import { SimilarView, TriangleView } from './Triangle.tsx';
 import { RipplesView } from './Ripples.tsx';
@@ -146,6 +147,16 @@ function ElView({ el, st, area, crowded, leftWidth }: { el: El; st: ElState | un
       return <CalcView el={el} st={st} />;
     case 'try':
       return <TryView el={el} st={st} />;
+    case 'headline':
+      return <HeadlineView el={el} st={st} />;
+    case 'cards':
+      return <CardsView el={el} st={st} />;
+    case 'bars':
+      return <BarsView el={el} st={st} />;
+    case 'step':
+      return <StepView el={el} st={st} />;
+    case 'art':
+      return <ArtView el={el} st={st} />;
     case 'screen':
       // A picture of the app takes all the height it is given.
       return <ScreenView el={el} st={st} w={area === 'main' ? BODY : fig.w} h={crowded ? 470 : 584} />;
@@ -157,7 +168,7 @@ function Column({ els, state, area, className, leftWidth = LEFT }: { els: El[] |
   return (
     <div className={className}>
       {list.map((el) => (
-        <ElView key={el.id} el={el} st={state.els[el.id]} area={area} crowded={list.length > 1} leftWidth={leftWidth} />
+        <ElView key={el.id} el={el} st={state.els[el.id]} area={area} crowded={list.filter((e) => e.kind !== 'step').length > 1} leftWidth={leftWidth} />
       ))}
     </div>
   );
@@ -165,9 +176,17 @@ function Column({ els, state, area, className, leftWidth = LEFT }: { els: El[] |
 
 export function Stage({ x, state, label }: { x: Explainer; state: FrameState; label: string }) {
   const scene = x.scenes[state.scene];
+  const paper = x.style === 'paper';
   return (
-    <div className="v-stage">
-      <div className="v-header">
+    <div className={paper ? 'v-stage v-paper' : 'v-stage'}>
+      {paper && (
+        // The paper style keeps the frame clear: only a small mark in the corner.
+        <div className="v-mark">
+          <Logo size={22} />
+          <span className="v-display">{BRAND}</span>
+        </div>
+      )}
+      <div className="v-header" style={paper ? { display: 'none' } : undefined}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <Logo />
           <span className="v-display" style={{ color: 'rgb(var(--v-ink))', fontSize: 19, fontWeight: 600 }}>
