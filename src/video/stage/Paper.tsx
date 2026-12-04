@@ -89,7 +89,8 @@ export function CardsView({ el, st }: { el: CardsEl; st?: ElState }) {
         return (
           <div key={r} style={{ display: 'flex', gap: big ? 22 : 16, alignItems: 'center', justifyContent: 'center', minHeight: big ? 72 : 58 }}>
             {row.map((card, i) => (
-              <CardBox key={i} card={card} big={big} k={staggered(k, 1.6, i, 0.17, 0.5)} />
+              // The stagger shrinks for a long row, so every card has landed by the end of the reveal.
+              <CardBox key={i} card={card} big={big} k={k >= 1 ? 1 : staggered(k, 1.6, i, Math.min(0.17, 1.1 / Math.max(1, row.length - 1)), 0.5)} />
             ))}
           </div>
         );
