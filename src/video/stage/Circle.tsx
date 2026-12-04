@@ -10,11 +10,11 @@ import type { CircleEl, Tone } from '../script.ts';
 import { circleAt, type CircleForce } from '../circle.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Arrow, BODY_TONES, clamp01, Clock, FONT, INK2, live, NET, short, Text, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK3 } from './Triangle.tsx';
 
-const TRACK = '#bcd9ff';
-const ROPE = 'rgb(201 198 232 / 0.8)';
+const TRACK = P.ground;
+const ROPE = rgba('ink2', 0.8);
 const COLOR: Record<CircleForce['kind'], string> = { tension: TONES.brand, friction: TONES.bad, normal: TONES.adj, weight: TONES.hyp };
 const newtons = (n: number) => (Math.abs(n) >= 999.5 || Math.abs(n - Math.round(n)) < 0.005 ? String(Math.round(n) + 0) : live(n));
 const figures = (n: number) => (Math.abs(n) >= 99.95 ? String(Math.round(n)) : Math.abs(n) >= 9.995 ? n.toFixed(1) : n.toFixed(2));
@@ -57,13 +57,13 @@ export function CircleView({ el, st, w, h, plays, thumb = false }: { el: CircleE
     );
 
   // A level surface seen from above is a panel; an upright circle hangs from a pin in the open.
-  if (!el.vertical && !thumb) out.push(<rect key="floor" x={0} y={top} width={w} height={h - top} rx={14} fill="rgb(77 163 255 / 0.07)" stroke="rgb(188 217 255 / 0.3)" strokeWidth={1.5} />);
+  if (!el.vertical && !thumb) out.push(<rect key="floor" x={0} y={top} width={w} height={h - top} rx={14} fill={rgba('adj', 0.07)} stroke={rgba('ground', 0.3)} strokeWidth={1.5} />);
   const scene: ReactElement[] = [];
   if (el.disc) {
     const turn = -(state.bodies[el.bodies[0].id].angle - (el.bodies[0].at ?? 0));
     scene.push(
       <g key="disc" transform={`rotate(${turn} ${cx} ${cy})`}>
-        <circle cx={cx} cy={cy} r={el.disc * S} fill="rgb(188 217 255 / 0.1)" stroke={TRACK} strokeOpacity={0.55} strokeWidth={3} />
+        <circle cx={cx} cy={cy} r={el.disc * S} fill={rgba('ground', 0.1)} stroke={TRACK} strokeOpacity={0.55} strokeWidth={3} />
         {[0, 45, 90, 135].map((a) => (
           <line key={a} x1={cx - el.disc! * S} y1={cy} x2={cx + el.disc! * S} y2={cy} stroke={TRACK} strokeOpacity={0.22} strokeWidth={2} transform={`rotate(${a} ${cx} ${cy})`} />
         ))}
@@ -71,7 +71,7 @@ export function CircleView({ el, st, w, h, plays, thumb = false }: { el: CircleE
     );
   }
   for (const r of new Set(el.bodies.map((b) => b.r))) {
-    if (el.by === 'friction') scene.push(<circle key={`road-${r}`} cx={cx} cy={cy} r={r * S} fill="none" stroke="rgb(255 255 255 / 0.08)" strokeWidth={52} />);
+    if (el.by === 'friction') scene.push(<circle key={`road-${r}`} cx={cx} cy={cy} r={r * S} fill="none" stroke={rgba('wash', 0.08)} strokeWidth={52} />);
     if (el.by === 'track') scene.push(<circle key={`track-${r}`} cx={cx} cy={cy} r={r * S + 20} fill="none" stroke={TRACK} strokeOpacity={0.7} strokeWidth={5} />);
     scene.push(<circle key={`path-${r}`} cx={cx} cy={cy} r={r * S} fill="none" stroke={INK3} strokeWidth={2} strokeDasharray="5 8" opacity={el.by === 'track' ? 0.35 : 0.8} />);
   }
@@ -183,13 +183,13 @@ export function CircleView({ el, st, w, h, plays, thumb = false }: { el: CircleE
         <g style={f > 0 ? { filter: `drop-shadow(0 0 ${16 * f}px ${tone})` } : undefined}>
           {b.shape === 'car' ? (
             <g transform={`translate(${bx} ${by}) rotate(${(Math.atan2(t[1], t[0]) * 180) / Math.PI})`}>
-              <rect x={-24} y={-13} width={48} height={26} rx={8} fill="#1b1846" stroke={tone} strokeWidth={3} />
+              <rect x={-24} y={-13} width={48} height={26} rx={8} fill={P.body} stroke={tone} strokeWidth={3} />
               <rect x={-24} y={-13} width={48} height={26} rx={8} fill={tone} fillOpacity={0.35} />
               <rect x={4} y={-9} width={10} height={18} rx={3} fill={tone} fillOpacity={0.7} />
             </g>
           ) : (
             <>
-              <circle cx={bx} cy={by} r={16} fill="#1b1846" stroke={tone} strokeWidth={3} />
+              <circle cx={bx} cy={by} r={16} fill={P.body} stroke={tone} strokeWidth={3} />
               <circle cx={bx} cy={by} r={16} fill={tone} fillOpacity={0.35} />
             </>
           )}
@@ -272,9 +272,9 @@ export function CircleView({ el, st, w, h, plays, thumb = false }: { el: CircleE
         <Text x={mx} y={my} anchor="start" size={19} color={over ? TONES.bad : color}>
           {s.free ? 'No force towards the centre' : `${kind?.name ?? 'Force'} needed: ${newtons(s.needed)} N`}
         </Text>
-        <rect x={mx} y={my + 18} width={mw} height={22} rx={6} fill="rgb(255 255 255 / 0.06)" />
+        <rect x={mx} y={my + 18} width={mw} height={22} rx={6} fill={rgba('wash', 0.06)} />
         <rect x={mx} y={my + 18} width={clamp01(s.needed / full) * mw} height={22} rx={6} fill={over ? TONES.bad : color} fillOpacity={0.85} />
-        <line x1={mx + (el.limit / full) * mw} y1={my + 12} x2={mx + (el.limit / full) * mw} y2={my + 46} stroke="#fff" strokeWidth={3} strokeLinecap="round" />
+        <line x1={mx + (el.limit / full) * mw} y1={my + 12} x2={mx + (el.limit / full) * mw} y2={my + 46} stroke={P.bright} strokeWidth={3} strokeLinecap="round" />
         <Text x={mx} y={my + 62} anchor="start" size={18} color={INK2}>
           {`Greatest it can be: ${newtons(el.limit)} N`}
         </Text>
@@ -294,8 +294,8 @@ export function CircleView({ el, st, w, h, plays, thumb = false }: { el: CircleE
     const ny = meter > 0 && w < 700 ? top + 12 : h - 56;
     out.push(
       <g key="note">
-        <rect x={w / 2 - 130} y={ny} width={260} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={w / 2} y={ny + 19.5} size={19} color="#fff">
+        <rect x={w / 2 - 130} y={ny} width={260} height={38} rx={19} fill={rgba('brand', 0.2)} stroke={rgba('brand', 0.6)} />
+        <Text x={w / 2} y={ny + 19.5} size={19} color={P.bright}>
           {state.note}
         </Text>
       </g>,

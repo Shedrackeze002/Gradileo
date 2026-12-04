@@ -13,11 +13,11 @@ import type { RampEl, Tone } from '../script.ts';
 import { FRICTION, NET_WORK, NORMAL, RAMP_G, rampAt, TENSION, tilts, WEIGHT, type RampArrow, type RampBodyState } from '../ramp.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Arrow, BODY_TONES, clamp01, Clock, FONT, INK2, live, NET, short, Text, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
-const TRACK = '#bcd9ff';
-const ROPE = 'rgb(201 198 232 / 0.75)';
+const TRACK = P.ground;
+const ROPE = rgba('ink2', 0.75);
 const COLOR: Record<RampArrow['kind'], string> = { weight: TONES.hyp, normal: TONES.adj, friction: TONES.bad, applied: TONES.opp, tension: TONES.brand };
 /** Displacement is violet in every physics video. */
 const DISPLACEMENT = TONES.brand;
@@ -138,7 +138,7 @@ export function RampView({ el, st, w, h, plays }: { el: RampEl; st: ElState | un
     if (rough) for (let d = 7; d < el.length * S; d += 14) marks.push(<line key={`r${d}`} x1={A[0] + u[0] * d} y1={A[1] + u[1] * d} x2={A[0] + u[0] * (d - 6) - nrm[0] * 6} y2={A[1] + u[1] * (d - 6) - nrm[1] * 6} stroke={TRACK} strokeWidth={1.5} opacity={0.45} />);
     out.push(
       <g key="surface">
-        {(raise > 0 || th > 0.05) && <polygon points={`${A[0]},${A[1]} ${B[0]},${B[1]} ${B[0]},${floorY} ${A[0]},${floorY}`} fill="rgb(77 163 255 / 0.1)" />}
+        {(raise > 0 || th > 0.05) && <polygon points={`${A[0]},${A[1]} ${B[0]},${B[1]} ${B[0]},${floorY} ${A[0]},${floorY}`} fill={rgba('adj', 0.1)} />}
         {(raise > 0 || hi > 0) && <line x1={A[0] - 40} y1={floorY} x2={Math.max(B[0], A[0] + span) + (el.hanging ? 220 : 40)} y2={floorY} stroke={INK3} strokeWidth={1.5} opacity={0.7} />}
         {marks}
         <line x1={A[0]} y1={A[1]} x2={B[0]} y2={B[1]} stroke={TRACK} strokeWidth={4} strokeLinecap="round" />
@@ -162,7 +162,7 @@ export function RampView({ el, st, w, h, plays }: { el: RampEl; st: ElState | un
       out.push(
         <g key="pulley">
           <line x1={B[0]} y1={B[1]} x2={pulley[0]} y2={pulley[1]} stroke={INK3} strokeWidth={5} strokeLinecap="round" />
-          <circle cx={pulley[0]} cy={pulley[1]} r={RP} fill="#1b1846" stroke={INK2} strokeWidth={3} />
+          <circle cx={pulley[0]} cy={pulley[1]} r={RP} fill={P.body} stroke={INK2} strokeWidth={3} />
           <circle cx={pulley[0]} cy={pulley[1]} r={3.5} fill={INK2} />
         </g>,
       );
@@ -171,7 +171,7 @@ export function RampView({ el, st, w, h, plays }: { el: RampEl; st: ElState | un
   if (upright && pulley)
     out.push(
       <g key="pulley">
-        <circle cx={pulley[0]} cy={pulley[1]} r={RP} fill="#1b1846" stroke={INK2} strokeWidth={3} />
+        <circle cx={pulley[0]} cy={pulley[1]} r={RP} fill={P.body} stroke={INK2} strokeWidth={3} />
         <circle cx={pulley[0]} cy={pulley[1]} r={5} fill={INK2} />
       </g>,
     );
@@ -250,7 +250,7 @@ export function RampView({ el, st, w, h, plays }: { el: RampEl; st: ElState | un
     out.push(
       <g key={k.id} style={f > 0 ? { filter: `drop-shadow(0 0 ${16 * f}px ${c})` } : undefined}>
         <g transform={`translate(${k.c[0]} ${k.c[1]}) rotate(${-k.turned})`}>
-          <rect x={-k.half[0]} y={-k.half[1]} width={2 * k.half[0]} height={2 * k.half[1]} rx={9} fill="#1b1846" stroke={c} strokeWidth={3} />
+          <rect x={-k.half[0]} y={-k.half[1]} width={2 * k.half[0]} height={2 * k.half[1]} rx={9} fill={P.body} stroke={c} strokeWidth={3} />
           <rect x={-k.half[0]} y={-k.half[1]} width={2 * k.half[0]} height={2 * k.half[1]} rx={9} fill={c} fillOpacity={0.3} />
         </g>
         <Text x={k.c[0]} y={k.c[1] - (k.hangs ? 0 : 2)} size={Math.min(21, k.half[0] * 0.42)} weight={700}>
@@ -440,7 +440,7 @@ export function RampView({ el, st, w, h, plays }: { el: RampEl; st: ElState | un
     const whole = Math.max(Math.abs(range[0]), range[1]) >= 100;
     out.push(
       <g key="work" opacity={work}>
-        <rect x={x0} y={y0 - 4} width={x1 - x0} height={rows.length * ROW - 2} rx={8} fill="rgb(255 255 255 / 0.04)" />
+        <rect x={x0} y={y0 - 4} width={x1 - x0} height={rows.length * ROW - 2} rx={8} fill={rgba('wash', 0.04)} />
         {rows.map((name, i) => {
           const j = worked.s.work[name] ?? 0;
           const applied = worked.s.forces.find((f) => f.kind === 'applied' && f.name === name);
@@ -469,8 +469,8 @@ export function RampView({ el, st, w, h, plays }: { el: RampEl; st: ElState | un
   if (state.note)
     out.push(
       <g key="note">
-        <rect x={w / 2 - 120} y={upright ? h - 38 : 0} width={240} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={w / 2} y={upright ? h - 18.5 : 19.5} size={19} color="#fff">
+        <rect x={w / 2 - 120} y={upright ? h - 38 : 0} width={240} height={38} rx={19} fill={rgba('brand', 0.2)} stroke={rgba('brand', 0.6)} />
+        <Text x={w / 2} y={upright ? h - 18.5 : 19.5} size={19} color={P.bright}>
           {state.note}
         </Text>
       </g>,

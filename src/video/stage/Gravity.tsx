@@ -12,11 +12,11 @@ import type { GravityEl, Tone } from '../script.ts';
 import { BIG_G, fieldStrength, gravityAt, written } from '../gravity.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Arrow, BODY_TONES, clamp01, Clock, FONT, INK2, Text, VELOCITY } from './motionKit.tsx';
-import { TONES } from './tex.ts';
+import { P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 const PULL = TONES.hyp;
-const FIELD = '#bcd9ff';
+const FIELD = P.ground;
 const rad = (deg: number) => (deg * Math.PI) / 180;
 const minus = (s: string) => s.replace('-', '−');
 const frac = (x: number) => x - Math.floor(x);
@@ -25,7 +25,7 @@ const frac = (x: number) => x - Math.floor(x);
 export function Num({ x, y, pre = '', n, unit, figures = 3, sci = false, keep = false, color = INK, size = 21, anchor = 'middle', opacity = 1 }: { x: number; y: number; pre?: string; n: number; unit: string; figures?: number; sci?: boolean; keep?: boolean; color?: string; size?: number; anchor?: 'start' | 'middle' | 'end'; opacity?: number }) {
   const { text, power } = written(n, figures, sci, keep);
   return (
-    <text x={x} y={y} fill={color} fontSize={size} fontWeight={600} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.85)', strokeWidth: 4, strokeLinejoin: 'round' }}>
+    <text x={x} y={y} fill={color} fontSize={size} fontWeight={600} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: P.halo, strokeWidth: 4, strokeLinejoin: 'round' }}>
       {`${pre}${minus(text)}`}
       {power !== null && (
         <>
@@ -90,7 +90,7 @@ export function GravityView({ el, st, w, h, plays }: { el: GravityEl; st: ElStat
         {el.label}
       </text>,
     );
-  const stars = Array.from({ length: 70 }, (_, i) => <circle key={i} cx={ox + frac(Math.sin((i + 1) * 12.9898) * 43758.5453) * pw} cy={oy + frac(Math.sin((i + 1) * 78.233) * 12543.21) * ph} r={0.8 + frac(i * 0.37) * 1.1} fill="#fff" opacity={0.12 + frac(i * 0.61) * 0.3} />);
+  const stars = Array.from({ length: 70 }, (_, i) => <circle key={i} cx={ox + frac(Math.sin((i + 1) * 12.9898) * 43758.5453) * pw} cy={oy + frac(Math.sin((i + 1) * 78.233) * 12543.21) * ph} r={0.8 + frac(i * 0.37) * 1.1} fill={P.bright} opacity={0.12 + frac(i * 0.61) * 0.3} />);
   out.push(
     <g key="space">
       <defs>
@@ -98,7 +98,7 @@ export function GravityView({ el, st, w, h, plays }: { el: GravityEl; st: ElStat
           <rect x={ox} y={oy} width={pw} height={ph} rx={14} />
         </clipPath>
       </defs>
-      <rect x={ox} y={oy} width={pw} height={ph} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />
+      <rect x={ox} y={oy} width={pw} height={ph} rx={14} fill={P.space} stroke={rgba('ground', 0.25)} strokeWidth={1.5} />
       {stars}
     </g>,
   );
@@ -150,7 +150,7 @@ export function GravityView({ el, st, w, h, plays }: { el: GravityEl; st: ElStat
   const line = (pts: Array<[number, number]>) => pts.map(([x, y]) => `${X(x).toFixed(1)},${Y(y).toFixed(1)}`).join(' ');
   if (el.mountain && source?.planet) {
     const [bx, by, half] = [source.c[0], source.c[1] - source.r, Math.max(10, el.mountain * S * 0.42)];
-    paths.push(<polygon key="mountain" points={`${bx - half},${by + 6} ${bx},${by - el.mountain * S + 6} ${bx + half},${by + 6}`} fill="#1b1846" stroke={source.color} strokeWidth={3} strokeLinejoin="round" />);
+    paths.push(<polygon key="mountain" points={`${bx - half},${by + 6} ${bx},${by - el.mountain * S + 6} ${bx + half},${by + 6}`} fill={P.body} stroke={source.color} strokeWidth={3} strokeLinejoin="round" />);
   }
   if (trail > 0) {
     state.ghosts.forEach((g, i) => paths.push(<polyline key={`ghost-${i}`} points={line(g)} fill="none" stroke={INK2} strokeWidth={3} strokeLinecap="round" strokeDasharray="2 8" opacity={0.5 * trail} />));
@@ -169,7 +169,7 @@ export function GravityView({ el, st, w, h, plays }: { el: GravityEl; st: ElStat
     out.push(
       <g key={`b-${k.b.id}`} clipPath={k.planet ? `url(#${clip})` : undefined}>
         <g style={f > 0 ? { filter: `drop-shadow(0 0 ${16 * f}px ${k.color})` } : undefined}>
-          <circle cx={k.c[0]} cy={k.c[1]} r={k.r} fill="#1b1846" stroke={k.color} strokeWidth={3} />
+          <circle cx={k.c[0]} cy={k.c[1]} r={k.r} fill={P.body} stroke={k.color} strokeWidth={3} />
           <circle cx={k.c[0]} cy={k.c[1]} r={k.r} fill={k.color} fillOpacity={0.3} />
           {k.planet && <circle cx={k.c[0]} cy={k.c[1]} r={4} fill={k.color} />}
         </g>
@@ -292,8 +292,8 @@ export function GravityView({ el, st, w, h, plays }: { el: GravityEl; st: ElStat
   if (state.note)
     out.push(
       <g key="note">
-        <rect x={w / 2 - 120} y={h - 50} width={240} height={38} rx={19} fill="rgb(167 139 250 / 0.2)" stroke="rgb(167 139 250 / 0.6)" />
-        <Text x={w / 2} y={h - 30.5} size={19} color="#fff">
+        <rect x={w / 2 - 120} y={h - 50} width={240} height={38} rx={19} fill={rgba('brand', 0.2)} stroke={rgba('brand', 0.6)} />
+        <Text x={w / 2} y={h - 30.5} size={19} color={P.bright}>
           {state.note}
         </Text>
       </g>,
