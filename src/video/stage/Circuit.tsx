@@ -22,7 +22,8 @@ const POWER = TONES.opp;
 const BACK = P.back;
 /** The colour of a charge that has given up its energy. */
 const SPENT: [number, number, number] = [96, 108, 170];
-const FULL: [number, number, number] = [255, 209, 102];
+/** The colour of a charge that still carries its energy: the charge tone, as numbers to mix. */
+const FULL = [1, 3, 5].map((i) => parseInt(CHARGE.slice(i, i + 2), 16)) as [number, number, number];
 /** How far apart the charges are drawn along a wire, in pixels. */
 const SPACING = 34;
 
