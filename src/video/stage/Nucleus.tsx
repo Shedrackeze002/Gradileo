@@ -13,7 +13,7 @@ import { ownPart, type ElState } from '../timeline.ts';
 import { NEGATIVE, POSITIVE } from './Charges.tsx';
 import { Arrow, clamp01, FONT, INK2, Text } from './motionKit.tsx';
 import { Packet } from './Photons.tsx';
-import { TONES } from './tex.ts';
+import { P, PAPER, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the pictures are designed at; they are scaled to the room they are given. */
@@ -53,7 +53,7 @@ interface Ball {
 export function Sphere({ x, y, r, color, opacity = 1, sign }: { x: number; y: number; r: number; color: string; opacity?: number; sign?: string }) {
   return (
     <g opacity={opacity}>
-      <circle cx={x} cy={y} r={r} fill={color} stroke="#0d0c24" strokeWidth={Math.max(0.8, r * 0.09)} />
+      <circle cx={x} cy={y} r={r} fill={color} stroke={P.edge} strokeWidth={Math.max(0.8, r * 0.09)} />
       <circle cx={x - r * 0.3} cy={y - r * 0.32} r={r * 0.42} fill="#fff" opacity={0.28} />
       {sign && r >= 8 && (
         <text x={x} y={y + r * 0.36} textAnchor="middle" fontSize={r * 1.15} fontWeight={700} fill="#fff" opacity={0.92} style={{ fontFamily: FONT }}>
@@ -202,7 +202,7 @@ function drawBuild({ out, el, state, top, HIGH, part }: Frame): void {
     } else if (change.kind === 'gamma') {
       const seen = clamp01((REACH - 30 - (edge + 1.5 * FLY * t)) / 70);
       if (t > 0) out.push(<Packet key="gamma" at={[cx + edge + 30 + 1.5 * FLY * t, cy]} dir={[1, 0]} nm={0.001} wave={7} opacity={seen} />);
-      if (names > 0 && t > 0.2) out.push(<Text key="gamma-n" x={cx + edge + 30 + 1.5 * FLY * t} y={cy - 30} color="#bfe3ff" size={18} opacity={names * clamp01((t - 0.2) / 0.3) * seen}>Gamma ray</Text>);
+      if (names > 0 && t > 0.2) out.push(<Text key="gamma-n" x={cx + edge + 30 + 1.5 * FLY * t} y={cy - 30} color={PAPER ? TONES.adj : '#bfe3ff'} size={18} opacity={names * clamp01((t - 0.2) / 0.3) * seen}>Gamma ray</Text>);
     } else if (t > 0) {
       const minus = change.kind === 'beta-';
       const B = nucleons(change.to.z, change.to.n);
@@ -250,7 +250,7 @@ function drawBuild({ out, el, state, top, HIGH, part }: Frame): void {
       const angle = ((i - ring) / 2 / onRing) * 2 * Math.PI + (ring ? -0.45 : 0.6) * time;
       const away = i >= has ? ease(moved) : i >= had ? 1 - ease(moved) : 0;
       const far = edge + 34 + 26 * ring + 170 * away;
-      out.push(<circle key={`e${i}`} cx={cx + far * Math.cos(angle)} cy={cy - far * Math.sin(angle)} r={5.5} fill={NEGATIVE} stroke="#0d0c24" strokeWidth={1} opacity={ion * (1 - away)} />);
+      out.push(<circle key={`e${i}`} cx={cx + far * Math.cos(angle)} cy={cy - far * Math.sin(angle)} r={5.5} fill={NEGATIVE} stroke={P.edge} strokeWidth={1} opacity={ion * (1 - away)} />);
     }
     out.push(<Text key="e-note" x={cx} y={cy + edge + 88} color={NEGATIVE} size={18} opacity={ion}>Electrons, drawn far closer than they are</Text>);
   }
@@ -345,14 +345,14 @@ function drawPair({ out, el, state, top, HIGH, part }: Frame): void {
   const by = top + (HIGH - top) / 2 - 62;
   if (electric > 0) {
     out.push(<Text key="e-n" x={bx} y={by} color={TONES.opp} size={19} anchor="start" opacity={electric}>Electric repulsion</Text>);
-    out.push(<rect key="e-b0" x={bx} y={by + 14} width={bw} height={16} rx={8} fill="rgb(255 255 255 / 0.08)" opacity={electric} />);
+    out.push(<rect key="e-b0" x={bx} y={by + 14} width={bw} height={16} rx={8} fill={rgba('wash', 0.08)} opacity={electric} />);
     if (both) out.push(<rect key="e-b" x={bx} y={by + 14} width={Math.max(4, Math.min(bw, (F / ALONE) * zoom * bw))} height={16} rx={8} fill={TONES.opp} opacity={electric} />);
     out.push(<Text key="e-v" x={bx} y={by + 52} color={INK} size={19} anchor="start" opacity={electric}>{both ? `F = ke² ÷ r² = ${F >= 100 ? F.toFixed(0) : F >= 10 ? F.toFixed(1) : F.toFixed(2)} N` : 'None: a neutron has no charge'}</Text>);
   }
   if (strong > 0) {
     const y = by + 96;
     out.push(<Text key="s-n" x={bx} y={y} color={STRONG} size={19} anchor="start" opacity={strong}>Strong attraction</Text>);
-    out.push(<rect key="s-b0" x={bx} y={y + 14} width={bw} height={16} rx={8} fill="rgb(255 255 255 / 0.08)" opacity={strong} />);
+    out.push(<rect key="s-b0" x={bx} y={y + 14} width={bw} height={16} rx={8} fill={rgba('wash', 0.08)} opacity={strong} />);
     if (pull > 0.004) out.push(<rect key="s-b" x={bx} y={y + 14} width={Math.max(4, pull * bw)} height={16} rx={8} fill={STRONG} opacity={strong} />);
     out.push(<Text key="s-v" x={bx} y={y + 52} color={INK} size={19} anchor="start" opacity={strong}>{pull > 0.6 ? 'Far stronger: they almost touch' : pull <= 0.004 ? 'Nothing: out of range' : pull * TOUCH > (both ? F : 0) ? 'Fading fast' : 'Weaker than the repulsion now'}</Text>);
   }
@@ -371,7 +371,7 @@ function drawMix({ out, el, state, top, HIGH, part }: Frame): void {
   for (let i = 0; i < 100; i++) {
     const isFirst = (rank.get(i) ?? 0) < first;
     const [x, y] = [gx + (i % 10) * step + 2.2 * Math.sin(state.time * (2 + chance(i + 1, 66)) + i), gy + Math.floor(i / 10) * step + 2.2 * Math.cos(state.time * (2 + chance(i + 1, 67)) + 2 * i)];
-    out.push(<circle key={`a${i}`} cx={x} cy={y} r={isFirst ? 9 : 11} fill={colours[isFirst ? 0 : 1]} stroke="#0d0c24" strokeWidth={1.2} />);
+    out.push(<circle key={`a${i}`} cx={x} cy={y} r={isFirst ? 9 : 11} fill={colours[isFirst ? 0 : 1]} stroke={P.edge} strokeWidth={1.2} />);
   }
   if (names > 0) out.push(<Text key="sample" x={gx + 4.5 * step} y={gy - 30} color={INK2} size={18} opacity={names}>{`100 atoms of ${name.toLowerCase()}`}</Text>);
   const tx = 470;
@@ -416,7 +416,7 @@ export function NucleusView({ el, st, w, h, plays, fit }: { el: NucleusEl; st: E
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
   const frame: Frame = { out, el, state: nucleusAt(el, played), top, HIGH, part: (name) => ownPart(st, name) };
   if (el.picture === 'pair') drawPair(frame);
   else if (el.picture === 'mix') drawMix(frame);

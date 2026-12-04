@@ -19,8 +19,8 @@ import { ownPart, type ElState } from '../timeline.ts';
 import { NEGATIVE, POSITIVE } from './Charges.tsx';
 import { Value } from './Light.tsx';
 import { clamp01, FONT, INK2, Text } from './motionKit.tsx';
-import { Packet, photonColour } from './Photons.tsx';
-import { TONES } from './tex.ts';
+import { Packet, glowColour, photonColour } from './Photons.tsx';
+import { ink, P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the pictures are designed at; they are scaled to the room they are given. */
@@ -60,7 +60,7 @@ export function lightName(nm: number): string {
 
 const Electron = ({ x, y, opacity = 1 }: { x: number; y: number; opacity?: number }) => (
   <g opacity={opacity}>
-    <circle cx={x} cy={y} r={7} fill={NEGATIVE} stroke="#0d0c24" strokeWidth={1.4} />
+    <circle cx={x} cy={y} r={7} fill={NEGATIVE} stroke={P.edge} strokeWidth={1.4} />
     <line x1={x - 3.5} y1={y} x2={x + 3.5} y2={y} stroke="#fff" strokeWidth={2} strokeLinecap="round" />
   </g>
 );
@@ -98,7 +98,7 @@ function drawAtom({ out, el, state, top, HIGH, part }: Frame): void {
       out.push(<Text key={`on${n}`} x={x + 4} y={y + 10} color={here ? INK : INK2} size={17} anchor="start" opacity={names}>{`n = ${n}`}</Text>);
     }
   }
-  out.push(<circle key="nucleus" cx={ax} cy={cy} r={5.5} fill={POSITIVE} stroke="#0d0c24" strokeWidth={1.2} style={{ filter: `drop-shadow(0 0 7px ${POSITIVE})` }} />);
+  out.push(<circle key="nucleus" cx={ax} cy={cy} r={5.5} fill={POSITIVE} stroke={P.edge} strokeWidth={1.2} style={{ filter: `drop-shadow(0 0 7px ${POSITIVE})` }} />);
 
   // The ladder of energy levels: zero at the top, where the electron is free.
   const [lx0, lx1] = [700, 930];
@@ -149,7 +149,7 @@ function drawAtom({ out, el, state, top, HIGH, part }: Frame): void {
   if (state.level > 0 || hop < 1) {
     const from = last ? yLevel(last.kind === 'pass' ? last.to : last.from) : yLevel(state.level);
     const y = last ? from + (yLevel(state.level) - from) * hop : from;
-    out.push(<circle key="dot" cx={lx0 + 26} cy={y} r={7} fill={NEGATIVE} stroke="#0d0c24" strokeWidth={1.4} opacity={state.level === 0 ? 1 - hop : 1} />);
+    out.push(<circle key="dot" cx={lx0 + 26} cy={y} r={7} fill={NEGATIVE} stroke={P.edge} strokeWidth={1.4} opacity={state.level === 0 ? 1 - hop : 1} />);
   }
 
   // The photons: one leaves from the electron when it drops, and one arrives from the left when it rises.
@@ -233,7 +233,7 @@ function drawSpectrum({ out, el, state, top, HIGH, part }: Frame): void {
     </defs>,
   );
   const gasName = (el.name ?? 'hydrogen').toLowerCase();
-  const GAS = '#ff8fc7';
+  const GAS = ink([255, 143, 199]);
   const TITLES = { solid: 'Continuous spectrum: every colour', gas: 'Emission spectrum: bright lines', through: 'Absorption spectrum: dark lines' } as const;
 
   // One kind of source, with its light spread out on the strip.
@@ -243,7 +243,7 @@ function drawSpectrum({ out, el, state, top, HIGH, part }: Frame): void {
     const sx = 120;
     // The source: a lamp with a hot filament, or a tube of glowing gas.
     if (lamp) {
-      bits.push(<circle key="lamp" cx={sx} cy={row} r={24} fill="#fff6d8" style={{ filter: 'drop-shadow(0 0 14px #ffe9a8)' }} />);
+      bits.push(<circle key="lamp" cx={sx} cy={row} r={24} fill={P.lamp} style={{ filter: 'drop-shadow(0 0 14px #ffe9a8)' }} />);
       if (names > 0) bits.push(<Text key="lamp-n" x={Math.max(sx, 40 + 5 * (el.lamp ?? '').length)} y={row + 50} color={INK2} size={18} opacity={names}>{el.lamp ?? 'Hot solid'}</Text>);
     } else {
       bits.push(<rect key="tube" x={sx - 54} y={row - 20} width={108} height={40} rx={20} fill={GAS} fillOpacity={0.3 + 0.08 * Math.sin(state.time * 9)} stroke={GAS} strokeWidth={2} style={{ filter: `drop-shadow(0 0 12px ${GAS})` }} />);
@@ -251,13 +251,13 @@ function drawSpectrum({ out, el, state, top, HIGH, part }: Frame): void {
       if (names > 0) bits.push(<Text key="tube-n" x={sx} y={row + 50} color={GAS} size={18} opacity={names}>{`Glowing ${gasName} gas`}</Text>);
     }
     // The beam to the prism, with marks that travel along it.
-    const beam = lamp ? '#fffbe8' : GAS;
+    const beam = lamp ? P.lamp : GAS;
     bits.push(<line key="beam" x1={sx + (lamp ? 26 : 56)} y1={row} x2={px - 16} y2={row} stroke={beam} strokeWidth={5} opacity={0.5} />);
     bits.push(<line key="beam-m" x1={sx + (lamp ? 26 : 56)} y1={row} x2={px - 16} y2={row} stroke={beam} strokeWidth={5} strokeDasharray="10 22" strokeDashoffset={-state.time * 150} opacity={0.9} />);
     if (source === 'through') {
       // The cool gas in the way: its atoms take in the photons that match their jumps, and give them out again in all directions.
       const [gx, gw, gh] = [330, 130, 76];
-      bits.push(<rect key="cell" x={gx - gw / 2} y={row - gh / 2} width={gw} height={gh} rx={10} fill="rgb(120 160 255 / 0.12)" stroke={INK2} strokeWidth={1.8} />);
+      bits.push(<rect key="cell" x={gx - gw / 2} y={row - gh / 2} width={gw} height={gh} rx={10} fill={rgba('adj', 0.12)} stroke={INK2} strokeWidth={1.8} />);
       for (let i = 1; i <= 12; i++) bits.push(<circle key={`c${i}`} cx={gx - gw / 2 + 12 + (gw - 24) * chance(i, 74)} cy={row - gh / 2 + 10 + (gh - 20) * chance(i, 75)} r={3} fill={INK2} opacity={0.7} />);
       const every = 0.32;
       const tick = Math.floor(state.time / every);
@@ -283,7 +283,7 @@ function drawSpectrum({ out, el, state, top, HIGH, part }: Frame): void {
     // The strip.
     bits.push(<rect key="strip" x={x0} y={sy} width={x1 - x0} height={sh} fill={source === 'gas' ? '#03030c' : `url(#${grad})`} />);
     for (const line of lines)
-      bits.push(source === 'gas' ? <rect key={`s${line.from}-${line.to}`} x={xOf(line.nm) - 3} y={sy} width={6} height={sh} fill={photonColour(line.nm)} style={{ filter: `drop-shadow(0 0 6px ${photonColour(line.nm)})` }} /> : source === 'through' ? <rect key={`s${line.from}-${line.to}`} x={xOf(line.nm) - 3} y={sy} width={6} height={sh} fill={DARK} /> : <g key={`s${line.from}-${line.to}`} />);
+      bits.push(source === 'gas' ? <rect key={`s${line.from}-${line.to}`} x={xOf(line.nm) - 3} y={sy} width={6} height={sh} fill={glowColour(line.nm)} style={{ filter: `drop-shadow(0 0 6px ${glowColour(line.nm)})` }} /> : source === 'through' ? <rect key={`s${line.from}-${line.to}`} x={xOf(line.nm) - 3} y={sy} width={6} height={sh} fill={DARK} /> : <g key={`s${line.from}-${line.to}`} />);
     if (names > 0) bits.push(<Text key="title" x={x0} y={sy - 22} color={INK} size={20} anchor="start" opacity={names}>{TITLES[source]}</Text>);
     return (
       <g key={`kind-${source}`} opacity={opacity}>
@@ -296,8 +296,8 @@ function drawSpectrum({ out, el, state, top, HIGH, part }: Frame): void {
 
   // The slit, the prism and the frame of the strip are the same for every source.
   out.push(<path key="slit" d={`M ${px - 110} ${row - 34} v 26 M ${px - 110} ${row + 8} v 26`} stroke={INK2} strokeWidth={5} strokeLinecap="round" />);
-  out.push(<polygon key="prism" points={`${px - 36},${row + 30} ${px + 36},${row + 30} ${px},${row - 32}`} fill="rgb(200 220 255 / 0.14)" stroke={INK2} strokeWidth={2} strokeLinejoin="round" />);
-  out.push(<rect key="frame" x={x0} y={sy} width={x1 - x0} height={sh} fill="none" stroke="rgb(188 217 255 / 0.35)" strokeWidth={1.5} />);
+  out.push(<polygon key="prism" points={`${px - 36},${row + 30} ${px + 36},${row + 30} ${px},${row - 32}`} fill={rgba('adj', 0.14)} stroke={INK2} strokeWidth={2} strokeLinejoin="round" />);
+  out.push(<rect key="frame" x={x0} y={sy} width={x1 - x0} height={sh} fill="none" stroke={rgba('ground', 0.35)} strokeWidth={1.5} />);
   if (names > 0) {
     out.push(<Text key="slit-n" x={px - 110} y={row + 54} color={INK2} size={17} opacity={names}>Slit</Text>);
     out.push(<Text key="prism-n" x={px + 48} y={row - 6} color={INK2} size={17} anchor="start" opacity={names}>Prism</Text>);
@@ -321,7 +321,7 @@ function drawWave({ out, state, top, HIGH, part }: Frame): void {
   const A = 24;
   const at = (theta: number, off: number): string => `${(cx + (R + off) * Math.cos(theta)).toFixed(1)},${(cy - (R + off) * Math.sin(theta)).toFixed(1)}`;
   out.push(<circle key="orbit" cx={cx} cy={cy} r={R} fill="none" stroke={INK3} strokeWidth={1.5} strokeDasharray="4 7" />);
-  out.push(<circle key="nucleus" cx={cx} cy={cy} r={6} fill={POSITIVE} stroke="#0d0c24" strokeWidth={1.2} style={{ filter: `drop-shadow(0 0 7px ${POSITIVE})` }} />);
+  out.push(<circle key="nucleus" cx={cx} cy={cy} r={6} fill={POSITIVE} stroke={P.edge} strokeWidth={1.2} style={{ filter: `drop-shadow(0 0 7px ${POSITIVE})` }} />);
   if (whole) {
     // A standing wave: it joins up with itself, and keeps its shape as it swings.
     const n = Math.round(w);
@@ -371,7 +371,7 @@ export function LevelsView({ el, st, w, h, plays, fit }: { el: LevelsEl; st: ElS
       </text>,
     );
   const top = el.label ? 30 : 0;
-  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill="rgb(8 7 28 / 0.55)" stroke="rgb(188 217 255 / 0.25)" strokeWidth={1.5} />);
+  out.push(<rect key="panel" x={left} y={top} width={across} height={HIGH - top} rx={14} fill={P.space} stroke={P.frame} strokeWidth={1.5} />);
   const frame: Frame = { out, el, state: levelsAt(el, played), top, HIGH, part: (name) => ownPart(st, name) };
   if (el.picture === 'spectrum') drawSpectrum(frame);
   else if (el.picture === 'wave') drawWave(frame);
