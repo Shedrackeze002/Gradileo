@@ -24,7 +24,7 @@ export interface Snippet {
 }
 
 /** Every video the channel has uploaded, with its snippet and privacy. */
-export async function uploads(): Promise<Array<{ id: string; snippet: Snippet; status: { privacyStatus: string } }>> {
+export async function uploads(): Promise<Array<{ id: string; snippet: Snippet; status: { privacyStatus: string; publishAt?: string } }>> {
   const channels = await youtube<{ items: Array<{ contentDetails: { relatedPlaylists: { uploads: string } } }> }>(
     `${API}/channels?part=contentDetails&mine=true`,
   );
@@ -39,7 +39,7 @@ export async function uploads(): Promise<Array<{ id: string; snippet: Snippet; s
     ids.push(...list.items.map((i) => i.contentDetails.videoId));
     page = list.nextPageToken ?? '';
   } while (page);
-  const videos: Array<{ id: string; snippet: Snippet; status: { privacyStatus: string } }> = [];
+  const videos: Array<{ id: string; snippet: Snippet; status: { privacyStatus: string; publishAt?: string } }> = [];
   for (let i = 0; i < ids.length; i += 50) {
     const list = await youtube<{ items: typeof videos }>(`${API}/videos?part=snippet,status&id=${ids.slice(i, i + 50).join(',')}`);
     videos.push(...list.items);
@@ -252,12 +252,12 @@ export async function unlistVideo(videoId: string): Promise<void> {
   });
 }
 
-/** The privacy of each of some videos, by YouTube id (1 unit for each 50); a deleted video is left out. */
-export async function privacies(ids: string[]): Promise<Map<string, string>> {
-  const out = new Map<string, string>();
+/** The privacy of each of some videos, and when a scheduled one goes public, by YouTube id (1 unit for each 50); a deleted video is left out. */
+export async function privacies(ids: string[]): Promise<Map<string, { privacyStatus: string; publishAt?: string }>> {
+  const out = new Map<string, { privacyStatus: string; publishAt?: string }>();
   for (let i = 0; i < ids.length; i += 50) {
-    const list = await youtube<{ items: Array<{ id: string; status: { privacyStatus: string } }> }>(`${API}/videos?part=status&id=${ids.slice(i, i + 50).join(',')}`);
-    for (const v of list.items) out.set(v.id, v.status.privacyStatus);
+    const list = await youtube<{ items: Array<{ id: string; status: { privacyStatus: string; publishAt?: string } }> }>(`${API}/videos?part=status&id=${ids.slice(i, i + 50).join(',')}`);
+    for (const v of list.items) out.set(v.id, v.status);
   }
   return out;
 }

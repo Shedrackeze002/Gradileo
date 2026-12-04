@@ -340,7 +340,9 @@ if (replaceChanged) {
   for (const [id, old] of replace) if (retired.has(old)) replace.delete(id);
   if (!dryRun) await saveReplace(replace);
 }
-/** Old copies still public on the channel; they are unlisted after the uploads. */
+/** Whether an old copy can still be seen: public, or scheduled to go public. */
+const showing = (status: { privacyStatus: string; publishAt?: string }) => status.privacyStatus === 'public' || Boolean(status.publishAt);
+/** Old copies that can still be seen; they are unlisted after the uploads. */
 const stillListed = new Set<string>();
 /** Old copies that YouTube's list of the channel's uploads showed. */
 const seenRetired = new Set<string>();
@@ -351,7 +353,7 @@ try {
     // An old copy has the same title as its remake, so it is known by its YouTube id.
     if (retired.has(v.id)) {
       seenRetired.add(v.id);
-      if (v.status.privacyStatus === 'public') stillListed.add(v.id);
+      if (showing(v.status)) stillListed.add(v.id);
       continue;
     }
     const id = scriptOf(v.snippet.title, v.snippet.description) ?? examByTitle.get(v.snippet.title.split(' | ')[0].trim());
@@ -402,6 +404,8 @@ if (replacing) {
     if (!dryRun) await saveReplace(replace);
   }
 }
+/** The videos to upload: those not on the channel, and those whose copy waits for its remake. */
+const waiting = ids.filter((id) => !onChannel.has(id) || replace.get(id) === onChannel.get(id)).length;
 let notRendered = 0;
 for (const id of ids) {
   const known = onChannel.get(id);
@@ -517,7 +521,7 @@ for (const id of ids) {
 // The list of uploads can leave a video out, so the privacy of an old copy missing from it is asked for.
 try {
   const unseen = [...retired.keys()].filter((old) => !seenRetired.has(old));
-  for (const [old, status] of await privacies(unseen)) if (status === 'public') stillListed.add(old);
+  for (const [old, status] of await privacies(unseen)) if (showing(status)) stillListed.add(old);
 } catch (e) {
   console.error(`old copies: privacy not checked: ${(e as Error).message.slice(0, 200)}`);
 }
@@ -557,7 +561,8 @@ for (const { list, order } of touched.values()) {
   }
 }
 
-const left = ids.filter((id) => !onChannel.has(id)).length - (dryRun ? 0 : done) - notRendered;
+// A copy still waiting for its remake counts as not on YouTube yet.
+const left = waiting - (dryRun ? 0 : done) - notRendered;
 console.log(
   `${done} ${dryRun ? 'to upload' : 'uploaded'}${failed ? `, ${failed} failed` : ''}; ${left} of ${ids.length} not on YouTube yet` +
     (notRendered ? `; ${notRendered} exam question videos not rendered yet` : '') +
