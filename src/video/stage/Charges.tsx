@@ -393,7 +393,7 @@ export function ChargesView({ el, st, w, h, plays, age }: { el: ChargesEl; st: E
           <circle cx={k.c[0]} cy={k.c[1]} r={k.L} fill={P.back} stroke={k.sign} strokeWidth={3} strokeDasharray={k.b.test ? '4 4' : undefined} />
           <circle cx={k.c[0]} cy={k.c[1]} r={k.L} fill={k.sign} fillOpacity={0.35} />
           {!k.none && (
-            <g stroke="#fff" strokeWidth={Math.max(2.2, k.L * 0.16)} strokeLinecap="round">
+            <g stroke={P.bright} strokeWidth={Math.max(2.2, k.L * 0.16)} strokeLinecap="round">
               <line x1={k.c[0] - half} y1={k.c[1]} x2={k.c[0] + half} y2={k.c[1]} />
               {k.s.charge > 0 && <line x1={k.c[0]} y1={k.c[1] - half} x2={k.c[0]} y2={k.c[1] + half} />}
             </g>

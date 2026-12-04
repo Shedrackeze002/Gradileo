@@ -55,6 +55,21 @@ const WASH = PAPER
   : { wash: '255 255 255', theta: '255 209 102', good: '52 211 153', brand: '167 139 250', adj: '77 163 255', ground: '188 217 255', ink2: '201 198 232', page: '13 12 36', bad: '248 113 113' };
 export const rgba = (c: keyof typeof WASH, a: number | string) => `rgb(${WASH[c]} / ${a})`;
 
+/**
+ * A colour of light, made readable as a line or a label: on the paper page a bright colour such as
+ * yellow is darkened, keeping its hue, until it has at least about 3.5:1 contrast with the page. The
+ * dark style keeps the colour as it is.
+ */
+export function ink([r, g, b]: readonly [number, number, number] | readonly number[]): string {
+  if (!PAPER) return `rgb(${r} ${g} ${b})`;
+  const lin = (c: number) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const lum = (k: number) => 0.2126 * lin(r * k) + 0.7152 * lin(g * k) + 0.0722 * lin(b * k);
+  // The page (#F5F2EA) has a luminance of about 0.88; 0.2 gives a contrast of about 3.7 to 1.
+  let k = 1;
+  while (lum(k) > 0.2 && k > 0.05) k -= 0.02;
+  return `rgb(${Math.round(r * k)} ${Math.round(g * k)} ${Math.round(b * k)})`;
+}
+
 // "##" is a literal "#" inside a KaTeX macro (a single "#" starts an argument).
 const color = (hex: string) => `\\textcolor{##${hex.slice(1)}}{#1}`;
 const MACROS: Record<string, string> = {

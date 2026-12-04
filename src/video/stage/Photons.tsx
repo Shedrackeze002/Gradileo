@@ -25,7 +25,7 @@ import { ownPart, type ElState } from '../timeline.ts';
 import { NEGATIVE } from './Charges.tsx';
 import { Value, written } from './Light.tsx';
 import { clamp01, FONT, INK2, NET, Text } from './motionKit.tsx';
-import { P, PAPER, rgba, TONES } from './tex.ts';
+import { ink, P, PAPER, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the pictures are designed at; they are scaled to the room they are given. */
@@ -42,9 +42,14 @@ export function photonColour(nm: number): string {
   if (nm < 10) return PAPER ? TONES.adj : '#bfe3ff';
   if (nm < 380) return PAPER ? TONES.brand : '#d0bcff';
   if (nm > 750) return PAPER ? TONES.bad : '#ffab9a';
-  // On the light page, a little deeper, so that yellow and green still show.
-  const [r, g, b] = visibleColour(nm).map((c) => Math.round(c * (PAPER ? 0.78 : 1)));
-  return `rgb(${r} ${g} ${b})`;
+  // On the light page, deepened until it reads against the page.
+  return ink(visibleColour(nm));
+}
+
+/** The bright colour of light of a wavelength, for lines drawn on a dark strip (as in a spectrum). */
+export function glowColour(nm: number): string {
+  if (nm < 380 || nm > 750) return photonColour(nm);
+  return `rgb(${visibleColour(nm).join(' ')})`;
 }
 
 /** An energy in electronvolts, to the hundredth. */

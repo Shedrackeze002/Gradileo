@@ -28,7 +28,7 @@ import type { LightEl, LightShape } from '../script.ts';
 import { C, FACE, FIBRE, GRATING_COLOURS, PRISM_COLOURS, REGIONS, TOLERANCE, chargeAt, gratingAngle, gratingAt, gratingBrightness, gratingOrders, gratingSpacing, fibreAt, fibreCentre, fibreCritical, fibreIndex, fibrePath, fibreSlope, fieldAt, lightWaveAt, prismAt, prismIndex, prismPath, prismShape, realHertz, realMetres, reflectRay, regionOf, roundTrip, samplePixels, spectrumAt, spectrumShare, spinAt, tiltOf, tripAt, tripMetres, turnInTrip, visibleColour, type Vec } from '../light.ts';
 import { ownPart, type ElState } from '../timeline.ts';
 import { Arrow, clamp01, FONT, INK2, Text } from './motionKit.tsx';
-import { P, PAPER, rgba, TONES } from './tex.ts';
+import { ink, P, PAPER, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 const ELECTRIC = TONES.theta;
@@ -285,7 +285,7 @@ function drawWave(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH,
 /** The colour a wave of a wavelength is drawn in: its own colour if it can be seen, a dull red below red and a violet beyond violet, and a pale blue otherwise. */
 function waveColour(metres: number): string {
   const id = regionOf(metres).id;
-  if (id === 'visible') return `rgb(${visibleColour(metres * 1e9).join(' ')})`;
+  if (id === 'visible') return ink(visibleColour(metres * 1e9));
   if (id === 'infrared') return PAPER ? TONES.bad : '#f0a79a';
   if (id === 'ultraviolet') return PAPER ? TONES.brand : '#c3b0ff';
   return PAPER ? TONES.adj : '#cfd6ff';
@@ -416,8 +416,8 @@ function drawSpectrum(el: LightEl, plays: Array<[string, number]>, { out, top, p
         {/* The lines that open the band out step aside for the labels that are written across them. */}
         <path d={`M${sa},${bandBottom + 5} L${va},${vy} M${sb},${bandBottom + 5} L${vb},${vy}`} stroke={INK3} strokeWidth={1.5} strokeDasharray="4 5" fill="none" opacity={1 - Math.max(arrowsPart, ionizingPart)} />
         <rect x={va} y={vy} width={vb - va} height={vh} rx={5} fill={`url(#${el.id}-rainbow)`} stroke={INK} strokeWidth={1.5} />
-        <Text x={va - 14} y={vy + vh / 2} anchor="end" size={18} color={`rgb(${visibleColour(680).join(' ')})`}>red, 700 nm</Text>
-        <Text x={vb + 14} y={vy + vh / 2} anchor="start" size={18} color={`rgb(${visibleColour(410).join(' ')})`}>violet, 400 nm</Text>
+        <Text x={va - 14} y={vy + vh / 2} anchor="end" size={18} color={ink(visibleColour(680))}>red, 700 nm</Text>
+        <Text x={vb + 14} y={vy + vh / 2} anchor="start" size={18} color={ink(visibleColour(410))}>violet, 400 nm</Text>
       </g>,
     );
   }
@@ -804,7 +804,7 @@ function drawPrism(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
     const length = lengthOf(pts);
     longest = Math.max(longest, length);
     ends.push({ nm, pts, lands });
-    const colour = `rgb(${visibleColour(nm).join(' ')})`;
+    const colour = ink(visibleColour(nm));
     const shown = Math.max(0, Math.min(grown - arriving, length));
     if (shown <= 0) continue;
     colours.push(<path key={nm} d={pathOf(pts)} stroke={colour} strokeWidth={3.4} strokeLinejoin="round" fill="none" strokeDasharray={`${shown.toFixed(1)} 9999`} />);
@@ -831,8 +831,8 @@ function drawPrism(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
     const falls = (red.pts[2][1] - red.pts[1][1]) * side < 0;
     out.push(
       <g key="names" opacity={namesPart * whole}>
-        <Text x={r[0] + (falls ? 12 : -12)} y={r[1] + side * 30} anchor={falls ? 'start' : 'end'} size={20} color={`rgb(${visibleColour(660).join(' ')})`}>Red: bent least</Text>
-        <Text x={v[0] + (falls ? -12 : 12)} y={v[1] - side * 30} anchor={falls ? 'end' : 'start'} size={20} color={`rgb(${visibleColour(430).join(' ')})`}>Violet: bent most</Text>
+        <Text x={r[0] + (falls ? 12 : -12)} y={r[1] + side * 30} anchor={falls ? 'start' : 'end'} size={20} color={ink(visibleColour(660))}>Red: bent least</Text>
+        <Text x={v[0] + (falls ? -12 : 12)} y={v[1] - side * 30} anchor={falls ? 'end' : 'start'} size={20} color={ink(visibleColour(430))}>Violet: bent most</Text>
       </g>,
     );
   }
@@ -840,8 +840,8 @@ function drawPrism(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
     out.push(
       <g key="values" opacity={valuesPart}>
         <Text x={36} y={top + 32} anchor="start" size={20} color={INK2}>In this glass</Text>
-        <Text x={36} y={top + 60} anchor="start" size={21} color={`rgb(${visibleColour(660).join(' ')})`}>{`Red: n = ${prismIndex(el, 700).toFixed(2)}`}</Text>
-        <Text x={36} y={top + 88} anchor="start" size={21} color={`rgb(${visibleColour(430).join(' ')})`}>{`Violet: n = ${prismIndex(el, 400).toFixed(2)}`}</Text>
+        <Text x={36} y={top + 60} anchor="start" size={21} color={ink(visibleColour(660))}>{`Red: n = ${prismIndex(el, 700).toFixed(2)}`}</Text>
+        <Text x={36} y={top + 88} anchor="start" size={21} color={ink(visibleColour(430))}>{`Violet: n = ${prismIndex(el, 400).toFixed(2)}`}</Text>
       </g>,
     );
 }
@@ -1003,7 +1003,7 @@ function drawGrating(el: LightEl, plays: Array<[string, number]>, { out, top, HI
   const grown = state.time * GROW;
   const reach = Math.max(0, Math.min(R, grown - arriving));
   const whole = clamp01((grown - arriving - R) / 80);
-  const colourOf = (nm: number) => `rgb(${visibleColour(nm).join(' ')})`;
+  const colourOf = (nm: number) => ink(visibleColour(nm));
   const own = g.white ? P.white : colourOf(state.nm);
   const tip = (degrees: number, r: number): Vec => [gx + r * Math.cos(degrees * DEG), mid - r * Math.sin(degrees * DEG)];
   const limit = (most: number) => (g.most === undefined ? most : Math.min(most, g.most));

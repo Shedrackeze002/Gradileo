@@ -19,7 +19,7 @@ import { ownPart, type ElState } from '../timeline.ts';
 import { NEGATIVE, POSITIVE } from './Charges.tsx';
 import { Value } from './Light.tsx';
 import { clamp01, FONT, INK2, Text } from './motionKit.tsx';
-import { Packet, photonColour } from './Photons.tsx';
+import { Packet, glowColour, photonColour } from './Photons.tsx';
 import { P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
@@ -283,7 +283,7 @@ function drawSpectrum({ out, el, state, top, HIGH, part }: Frame): void {
     // The strip.
     bits.push(<rect key="strip" x={x0} y={sy} width={x1 - x0} height={sh} fill={source === 'gas' ? '#03030c' : `url(#${grad})`} />);
     for (const line of lines)
-      bits.push(source === 'gas' ? <rect key={`s${line.from}-${line.to}`} x={xOf(line.nm) - 3} y={sy} width={6} height={sh} fill={photonColour(line.nm)} style={{ filter: `drop-shadow(0 0 6px ${photonColour(line.nm)})` }} /> : source === 'through' ? <rect key={`s${line.from}-${line.to}`} x={xOf(line.nm) - 3} y={sy} width={6} height={sh} fill={DARK} /> : <g key={`s${line.from}-${line.to}`} />);
+      bits.push(source === 'gas' ? <rect key={`s${line.from}-${line.to}`} x={xOf(line.nm) - 3} y={sy} width={6} height={sh} fill={glowColour(line.nm)} style={{ filter: `drop-shadow(0 0 6px ${glowColour(line.nm)})` }} /> : source === 'through' ? <rect key={`s${line.from}-${line.to}`} x={xOf(line.nm) - 3} y={sy} width={6} height={sh} fill={DARK} /> : <g key={`s${line.from}-${line.to}`} />);
     if (names > 0) bits.push(<Text key="title" x={x0} y={sy - 22} color={INK} size={20} anchor="start" opacity={names}>{TITLES[source]}</Text>);
     return (
       <g key={`kind-${source}`} opacity={opacity}>
