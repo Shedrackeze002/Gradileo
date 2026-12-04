@@ -1,4 +1,4 @@
-// Usage: npx tsx video/tools/youtube-upload.ts [--dry-run] [--private | --unlisted] [--captions] [--limit N] <video id | unit id | course id> ...
+// Usage: npx tsx video/tools/youtube-upload.ts [--dry-run] [--private | --unlisted] [--captions] [--replace] [--limit N] <video id | unit id | course id> ...
 //
 // Uploads finished videos to the Gradileo YouTube channel, in course order: the MP4 with its title,
 // description and tags (made again from the script and src/content/videos.json, so they match
@@ -32,6 +32,13 @@
 // "<video id> -> https://youtu.be/<youtube id>", for the Videos page of the admin console, and each
 // video it finishes as "<video id>: finishing on YouTube: …".
 //
+// A video remade after it went on the channel is replaced by a new upload. --replace puts the named
+// videos' copies on the channel in youtube-replace.json in Drive (with --limit 0 it does only that),
+// and from then on every run treats each of them as not on YouTube: it uploads the remake from Drive
+// in its turn, then makes the old copy unlisted, so links people saved still play it, takes it out
+// of its playlist and records it in youtube-retired.json, so no run takes it for the video again.
+// The remake prints the usual "<video id> -> https://youtu.be/<youtube id>" line, for video_links.
+//
 // Signs in with the YOUTUBE_* variables, and the GDRIVE_* ones for videos taken from Drive.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -39,16 +46,29 @@ import type { CourseMeta, UnitMeta } from '../../engine/types.ts';
 import { fieldsFromText } from '../../src/video/youtube-text.ts';
 import { FIRST_NAME, MANIFEST, SCRIPT_FILES, scriptOf, youtubeFieldsFor } from '../lib/catalog.ts';
 import { download, examPlace, examVideos, find, folderAt, place, ROOT_FOLDER, unitVideos, videoFolder, videoIds, type ExamPlace } from '../lib/google.ts';
-import { loadUnfinished, loadUploaded, saveUnfinished, saveUploaded, type Missing } from '../lib/unfinished.ts';
+import {
+  loadReplace,
+  loadRetired,
+  loadUnfinished,
+  loadUploaded,
+  saveReplace,
+  saveRetired,
+  saveUnfinished,
+  saveUploaded,
+  type Missing,
+} from '../lib/unfinished.ts';
 import {
   addToPlaylist,
   createPlaylist,
   insertCaptions,
   insertVideo,
   playlists,
+  privacies,
+  removeFromPlaylist,
   renamePlaylist,
   setThumbnail,
   sortPlaylist,
+  unlistVideo,
   uploads,
   type Playlist,
   type Privacy,
@@ -224,6 +244,18 @@ async function intoPlaylist(id: string, youtubeId: string, dryRun: boolean): Pro
   return `added to "${list.title}"`;
 }
 
+/**
+ * Retires a video's old copy once its remake is up: makes it unlisted (links people saved still
+ * play it) and takes it out of the video's playlist. Returns what it did, for the log.
+ */
+async function retire(id: string, old: string, unlist = true): Promise<string> {
+  if (unlist) await unlistVideo(old);
+  const { list } = await playlistFor(id);
+  const out = list ? await removeFromPlaylist(list, old) : 0;
+  const did = [unlist ? 'unlisted' : '', out ? `taken out of "${list!.title}"` : ''].filter(Boolean).join(' and ');
+  return `old copy https://youtu.be/${old} ${did || 'already retired'}`;
+}
+
 /** True for the errors that end the day's uploading: quota or the channel's upload limit. */
 const dayIsOver = (e: Error) => /quotaExceeded|uploadLimitExceeded|rateLimitExceeded/.test(e.message);
 
@@ -258,13 +290,14 @@ async function finish(id: string, youtubeId: string, missing: Missing[], have?: 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
 const withCaptions = args.includes('--captions');
+const replacing = args.includes('--replace');
 const extras: Missing[] = withCaptions ? ['thumbnail', 'captions'] : ['thumbnail'];
 const privacy: Privacy = args.includes('--private') ? 'private' : args.includes('--unlisted') ? 'unlisted' : 'public';
 const at = args.indexOf('--limit');
 const limit = at >= 0 ? Number(args[at + 1]) : Infinity;
 const targets = args.filter((a, i) => !a.startsWith('--') && !(at >= 0 && i === at + 1));
 if (!targets.length) {
-  console.error('Usage: npx tsx video/tools/youtube-upload.ts [--dry-run] [--private | --unlisted] [--limit N] <video | unit | course id> ...');
+  console.error('Usage: npx tsx video/tools/youtube-upload.ts [--dry-run] [--private | --unlisted] [--captions] [--replace] [--limit N] <video | unit | course id> ...');
   process.exit(1);
 }
 
@@ -285,9 +318,44 @@ exams = await examVideos();
 const examByTitle = new Map<string, string>();
 for (const e of exams) examByTitle.set((await import(SCRIPT_FILES.get(e.id)!)).default.title as string, e.id);
 
+// YouTube's list of the channel's uploads can leave a video out, so the videos uploaded earlier are
+// also kept in a list of their own: one in it counts as on YouTube, and is never uploaded again.
+const uploaded = await loadUploaded();
+let uploadedChanged = false;
+
+// Remade videos waiting to replace their copy on the channel, and the old copies already replaced.
+const replace = await loadReplace();
+const retired = await loadRetired();
+let replaceChanged = false;
+// A remake that went up in a run that stopped before it retired the old copy.
+for (const [id, old] of replace) {
+  const now = uploaded.get(id);
+  if (!now || now === old) continue;
+  retired.set(old, id);
+  replaceChanged = true;
+}
+// The retired list is saved before the queue loses the old copy, so an interrupted run loses nothing.
+if (replaceChanged) {
+  if (!dryRun) await saveRetired(retired);
+  for (const [id, old] of replace) if (retired.has(old)) replace.delete(id);
+  if (!dryRun) await saveReplace(replace);
+}
+/** Whether an old copy can still be seen: public, or scheduled to go public. */
+const showing = (status: { privacyStatus: string; publishAt?: string }) => status.privacyStatus === 'public' || Boolean(status.publishAt);
+/** Old copies that can still be seen; they are unlisted after the uploads. */
+const stillListed = new Set<string>();
+/** Old copies that YouTube's list of the channel's uploads showed. */
+const seenRetired = new Set<string>();
+
 const onChannel = new Map<string, string>();
 try {
   for (const v of await uploads()) {
+    // An old copy has the same title as its remake, so it is known by its YouTube id.
+    if (retired.has(v.id)) {
+      seenRetired.add(v.id);
+      if (showing(v.status)) stillListed.add(v.id);
+      continue;
+    }
     const id = scriptOf(v.snippet.title, v.snippet.description) ?? examByTitle.get(v.snippet.title.split(' | ')[0].trim());
     if (id) onChannel.set(id, v.id);
     if (id) scriptOfYoutube.set(v.id, id);
@@ -300,10 +368,6 @@ try {
   process.exit(0);
 }
 
-// YouTube's list of the channel's uploads can leave a video out, so the videos uploaded earlier are
-// also kept in a list of their own: one in it counts as on YouTube, and is never uploaded again.
-const uploaded = await loadUploaded();
-let uploadedChanged = false;
 let unlisted = 0;
 for (const [id, youtubeId] of uploaded) {
   if (onChannel.has(id)) continue;
@@ -325,10 +389,28 @@ const examTargets = targets.flatMap((t) =>
   t === 'exams' ? exams.map((e) => e.id) : t.startsWith('exams:') ? exams.filter((e) => e.course.id === t.slice(6)).map((e) => e.id) : [t],
 );
 const ids = videoIds(examTargets, (v) => v in MANIFEST);
+// --replace: the named videos on the channel wait for their remakes, from this run on.
+if (replacing) {
+  for (const id of ids) {
+    const known = onChannel.get(id);
+    if (!known || replace.has(id)) continue;
+    // The copy queued is the one on record, or the start of the next run would take it for a remake.
+    if (uploaded.get(id) !== known) {
+      uploaded.set(id, known);
+      if (!dryRun) await saveUploaded(uploaded);
+    }
+    replace.set(id, known);
+    console.log(`${id}: https://youtu.be/${known} ${dryRun ? 'would be' : 'is'} replaced by its remake`);
+    if (!dryRun) await saveReplace(replace);
+  }
+}
+/** The videos to upload: those not on the channel, and those whose copy waits for its remake. */
+const waiting = ids.filter((id) => !onChannel.has(id) || replace.get(id) === onChannel.get(id)).length;
 let notRendered = 0;
 for (const id of ids) {
   const known = onChannel.get(id);
-  if (known) {
+  // A copy waiting for its remake counts as not on the channel, so the remake goes up.
+  if (known && replace.get(id) !== known) {
     try {
       console.log(`${id}: already on YouTube (https://youtu.be/${known}), ${await intoPlaylist(id, known, dryRun)}`);
     } catch (e) {
@@ -371,7 +453,11 @@ for (const id of ids) {
     const text = await fieldsOf(id);
     if (dryRun) {
       const { title, list } = await playlistFor(id);
-      console.log(`${id}: would upload "${text.title}" (${privacy}${kids ? ', made for kids' : ''}) into "${list?.title ?? `a new playlist, "${title}"`}"`);
+      const old = replace.get(id);
+      console.log(
+        `${id}: would upload "${text.title}" (${privacy}${kids ? ', made for kids' : ''}) into "${list?.title ?? `a new playlist, "${title}"`}"` +
+          (old ? `, then unlist the old copy https://youtu.be/${old}` : ''),
+      );
       done++;
       continue;
     }
@@ -395,6 +481,26 @@ for (const id of ids) {
         if (dayIsOver(err)) over = err;
       }
     }
+    // A remake: the old copy is retired at once, so no later run takes it for the video again.
+    const old = replace.get(id);
+    if (old) {
+      // Saved in this order, so an interrupted run never loses the old copy's id.
+      retired.set(old, id);
+      await saveRetired(retired);
+      replace.delete(id);
+      await saveReplace(replace);
+      if (over) stillListed.add(old);
+      else {
+        try {
+          notes.push(await retire(id, old));
+        } catch (e) {
+          const err = e as Error;
+          stillListed.add(old);
+          notes.push(`old copy https://youtu.be/${old} not unlisted yet: ${err.message.slice(0, 160)}`);
+          if (dayIsOver(err)) over = err;
+        }
+      }
+    }
     done++;
     console.log(`${id} -> https://youtu.be/${video.id} (${video.privacy}, from ${f.from})${notes.length ? `; ${notes.join('; ')}` : ''}`);
     if (over) {
@@ -408,6 +514,32 @@ for (const id of ids) {
       break;
     }
     console.error(`${id}: ${err.message}`);
+    failed++;
+  }
+}
+// Old copies still public or still in a playlist, from a run that stopped part-way, are retired now.
+// The list of uploads can leave a video out, so the privacy of an old copy missing from it is asked for.
+try {
+  const unseen = [...retired.keys()].filter((old) => !seenRetired.has(old));
+  for (const [old, status] of await privacies(unseen)) if (showing(status)) stillListed.add(old);
+} catch (e) {
+  console.error(`old copies: privacy not checked: ${(e as Error).message.slice(0, 200)}`);
+}
+for (const [old, id] of retired) {
+  try {
+    const { list } = await playlistFor(id);
+    const inList = Boolean(list?.videos.includes(old));
+    if (!stillListed.has(old) && !inList) continue;
+    if (dryRun) {
+      console.log(`${id}: would unlist the old copy https://youtu.be/${old}${inList ? ` and take it out of "${list!.title}"` : ''}`);
+      continue;
+    }
+    console.log(`${id}: ${await retire(id, old, stillListed.has(old))}`);
+    stillListed.delete(old);
+  } catch (e) {
+    const err = e as Error;
+    console.error(`${id}: old copy https://youtu.be/${old} not retired: ${err.message.slice(0, 200)}`);
+    if (dayIsOver(err)) break;
     failed++;
   }
 }
@@ -429,7 +561,8 @@ for (const { list, order } of touched.values()) {
   }
 }
 
-const left = ids.filter((id) => !onChannel.has(id)).length - (dryRun ? 0 : done) - notRendered;
+// A copy still waiting for its remake counts as not on YouTube yet.
+const left = waiting - (dryRun ? 0 : done) - notRendered;
 console.log(
   `${done} ${dryRun ? 'to upload' : 'uploaded'}${failed ? `, ${failed} failed` : ''}; ${left} of ${ids.length} not on YouTube yet` +
     (notRendered ? `; ${notRendered} exam question videos not rendered yet` : '') +
