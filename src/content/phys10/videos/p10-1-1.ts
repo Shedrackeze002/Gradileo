@@ -51,6 +51,7 @@ const video: Explainer = {
   id: 'p10-1-1',
   lessonId: 'p10-1-1',
   title: 'Quantities, Units and Vectors',
+  style: 'paper',
   thumbnailTitle: 'Units and Vectors',
   thumbnail: 'sim',
   summary:
@@ -58,26 +59,32 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Describing Motion', title: 'Quantities, Units and Vectors', subtitle: 'What a measurement needs before it means anything' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Quantities, Units and Vectors', md: 'A road sign says 10.', question: 'Ten what?' },
+        { kind: 'art', id: 'art', height: 250, items: [{ draw: 'car', tone: 'adj', size: 1.15 }, { draw: 'sign', text: '10', tone: 'good', size: 1.15 }] },
+      ],
       lines: [
-        { say: 'Physics describes the world with measurements. How far, how fast, how heavy, how long.', show: 'title' },
-        { say: 'In this lesson, you will see what a measurement needs before it means anything: a unit, and sometimes a direction as well.' },
+        { say: 'Imagine you are driving along a quiet road.', show: ['hook', 'art.0'] },
+        { say: 'A sign at the side of the road says just one thing: the number ten.', show: 'art.1' },
+        { say: 'Is the next town ten metres away, or ten kilometres? Is it ten minutes? Is ten the speed limit? Ten what?', show: 'hook.question' },
+        { say: 'A number on its own tells you almost nothing.' },
+        { say: 'By the end of this video, you will know what every measurement needs before it means anything: a unit, and sometimes a direction as well.' },
       ],
     },
     {
       chapter: 'A number needs a unit',
       layout: 'center',
-      main: [roll, { kind: 'callout', id: 'def', tone: 'definition', title: 'Physical quantity', md: 'Anything that can be **measured**. It is written as a **number and a unit**, such as 10 m, 5 s or 60 kg.' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a number and a unit' }, roll, { kind: 'callout', id: 'def', tone: 'definition', title: 'Physical quantity', md: 'Anything that can be **measured**. It is written as a **number and a unit**, such as 10 m, 5 s or 60 kg.' }],
       lines: [
-        { say: 'Here is a cart on a track. Watch it roll, and keep an eye on the clock.', show: ['sim', 'sim.clock', 'sim.distance'], play: 'sim.go', playDelay: 3 },
-        { say: 'How far did it go? If I only say ten, you cannot tell what I mean. Ten what? The track is marked in metres, so the cart went ten metres. And the clock shows that it took five seconds.', focus: 'sim.cart' },
+        { say: 'Here is a cart on a track. Watch it roll, and keep an eye on the clock.', show: ['step', 'sim', 'sim.clock', 'sim.distance'], play: 'sim.go', playDelay: 3 },
+        { say: 'How far did it go? Ten, like the road sign, means nothing on its own. The track is marked in metres, so the cart went ten metres. And the clock shows that it took five seconds.', focus: 'sim.cart' },
         { say: 'Anything we can measure is called a physical quantity. A quantity is always written as a number and a unit. The number on its own means nothing.', show: 'def', focus: 'sim' },
       ],
     },
     {
       chapter: 'SI units',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'one set of units' },
         { kind: 'text', id: 'si', size: 'lg', md: 'Scientists everywhere use the same units: the **SI units**.' },
         {
           kind: 'table',
@@ -92,7 +99,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Scientists everywhere use one agreed set of units, called the S I units. That way, a measurement made in one country means the same in every other.', caption: 'Scientists everywhere use one agreed set of units, called the SI units. That way, a measurement made in one country means the same in every other.', show: 'si' },
+        { say: 'Scientists everywhere use one agreed set of units, called the S I units. That way, a measurement made in one country means the same in every other.', caption: 'Scientists everywhere use one agreed set of units, called the SI units. That way, a measurement made in one country means the same in every other.', show: ['step', 'si'] },
         { say: 'Length is measured in metres.', show: ['units', 'units.0'], focus: 'units.0' },
         { say: 'Mass is measured in kilograms, and time is measured in seconds.', show: ['units.1', 'units.2'], focus: ['units.1', 'units.2'] },
         { say: 'Speed, which you will meet in the next lesson, is measured in metres per second.', show: 'units.3', focus: 'units.3' },
@@ -101,13 +108,13 @@ const video: Explainer = {
     {
       chapter: 'Prefixes',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'kilo, centi, milli' },
         { kind: 'text', id: 'pre', size: 'lg', md: '**kilo** (k) means × 1000 · **centi** (c) means ÷ 100 · **milli** (m) means ÷ 1000' },
         { kind: 'math', id: 'conv', size: 'lg', lines: ['3.5\\ \\text{km} = 3.5 \\times 1000 = \\good{3500\\ \\text{m}}', '250\\ \\text{m} = 250 \\div 1000 = \\good{0.25\\ \\text{km}}'] },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Which way?', md: 'Changing to a **smaller** unit gives a bigger number: **multiply**. Changing to a **larger** unit: **divide**.' },
       ],
       lines: [
-        { say: 'A prefix in front of a unit makes it larger or smaller. Kilo means one thousand times. Centi means one hundredth, and milli means one thousandth.', show: 'pre' },
+        { say: 'A prefix in front of a unit makes it larger or smaller. Kilo means one thousand times. Centi means one hundredth, and milli means one thousandth.', show: ['step', 'pre'] },
         { say: 'A cycle path is three point five kilometres long. A metre is smaller than a kilometre, so there are more of them. Multiply by one thousand, and the path is three thousand five hundred metres long.', show: 'conv.0' },
         { say: 'Now the other way. Two hundred and fifty metres is a short walk, less than one kilometre. Divide by one thousand, and you get zero point two five kilometres.', show: 'conv.1' },
         { say: 'So when you change to a smaller unit, multiply. When you change to a larger unit, divide. Then check that your answer makes sense.', show: 'tip' },
@@ -116,9 +123,9 @@ const video: Explainer = {
     {
       chapter: 'Kilometres per hour',
       layout: 'center',
-      main: [cars, { kind: 'math', id: 'kmh', size: 'md', lines: ['72\\ \\text{km/h} = \\dfrac{72\\,000\\ \\text{m}}{3600\\ \\text{s}} = \\good{20\\ \\text{m/s}} \\qquad \\text{km/h} \\div 3.6 = \\text{m/s}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'km/h to m/s' }, cars, { kind: 'math', id: 'kmh', size: 'md', lines: ['72\\ \\text{km/h} = \\dfrac{72\\,000\\ \\text{m}}{3600\\ \\text{s}} = \\good{20\\ \\text{m/s}} \\qquad \\text{km/h} \\div 3.6 = \\text{m/s}'] }],
       lines: [
-        { say: 'Road signs give speeds in kilometres per hour, but physics uses metres per second. Here are two cars. One is labelled seventy-two kilometres per hour, and the other is labelled twenty metres per second.', show: ['sim', 'sim.clock'] },
+        { say: 'Road signs give speeds in kilometres per hour, but physics uses metres per second. Here are two cars. One is labelled seventy-two kilometres per hour, and the other is labelled twenty metres per second.', show: ['step', 'sim', 'sim.clock'] },
         { say: 'Watch them drive, and see which one is faster.', show: 'sim.strobe', play: 'sim.go', playDelay: 1.2 },
         { say: 'Neither. They stay side by side the whole way. Seventy-two kilometres per hour and twenty metres per second are the same speed, written in different units.' },
         { say: 'Here is why. Seventy-two kilometres is seventy-two thousand metres, and one hour is three thousand six hundred seconds. Divide, and you get twenty metres every second. The shortcut is to divide kilometres per hour by three point six.', show: 'kmh' },
@@ -127,7 +134,7 @@ const video: Explainer = {
     {
       chapter: 'Scalars and vectors',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'size and direction' },
         opposite,
         {
           kind: 'table',
@@ -140,7 +147,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Now look at two carts, A and B. Watch the green arrows as they move.', show: ['sim', 'sim.velocity'], play: 'sim.go', playDelay: 2.4 },
+        { say: 'Now look at two carts, A and B. Watch the green arrows as they move.', show: ['step', 'sim', 'sim.velocity'], play: 'sim.go', playDelay: 2.4 },
         { say: 'Both carts have the same speed, three metres per second. But they are not doing the same thing. Cart A moves to the right, and cart B moves to the left.', focus: ['sim.top', 'sim.bottom'] },
         { say: 'Speed has a size only. A quantity like that is called a scalar. Distance, mass and time are scalars as well.', show: ['sv', 'sv.0'], focus: 'sim' },
         { say: 'To say where a cart is heading, you need a direction too. A quantity with a size and a direction is called a vector. Velocity is a vector: three metres per second to the right. Displacement and force are vectors as well.', show: 'sv.1' },
@@ -165,27 +172,41 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **physical quantity** is a number with a unit',
-            'SI units: the **metre**, the **kilogram** and the **second**',
-            'Smaller unit: multiply. Larger unit: divide',
-            'km/h ÷ 3.6 = m/s',
-            'A **scalar** has a size only; a **vector** has a size and a direction',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['number', '+', 'unit', '=', { text: 'quantity', on: true }],
+            ['metre', 'kilogram', 'second'],
+            ['km/h', '÷', '3.6', '=', 'm/s'],
+            [{ text: 'vector', on: true }, '=', 'size', '+', 'direction'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A physical quantity is a number with a unit.', show: 'sum.0' },
-        { say: 'The S I units of length, mass and time are the metre, the kilogram and the second.', caption: 'The SI units of length, mass and time are the metre, the kilogram and the second.', show: 'sum.1' },
-        { say: 'To change to a smaller unit, multiply. To change to a larger unit, divide. And to change kilometres per hour to metres per second, divide by three point six.', show: ['sum.2', 'sum.3'] },
-        { say: 'A scalar has a size only. A vector has a size and a direction.', show: 'sum.4' },
+        { say: 'So, to recap. A physical quantity is a number with a unit, and the number on its own means nothing.', show: ['step', 'recap.0'] },
+        { say: 'The S I units of length, mass and time are the metre, the kilogram and the second. To change to a smaller unit, multiply, and to change to a larger unit, divide.', caption: 'The SI units of length, mass and time are the metre, the kilogram and the second. To change to a smaller unit, multiply, and to change to a larger unit, divide.', show: 'recap.1' },
+        { say: 'To change kilometres per hour to metres per second, divide by three point six.', show: 'recap.2' },
+        { say: 'And a scalar has a size only, while a vector has a size and a direction.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'A spacecraft and a unit',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Mars, 1999', md: 'A spacecraft lost over a unit.' },
+        { kind: 'cards', id: 'units', size: 'md', rows: [[{ text: 'pound-force seconds', tone: 'opp', on: true }, '≠', { text: 'newton seconds', tone: 'adj', on: true }]] },
+      ],
+      lines: [
+        { say: 'One last story. In September nineteen ninety-nine, a NASA spacecraft called the Mars Climate Orbiter arrived at Mars after more than nine months in space.', caption: 'One last story. In September 1999, a NASA spacecraft called the Mars Climate Orbiter arrived at Mars after more than nine months in space.', show: 'end' },
+        { say: 'One piece of software on the ground gave its numbers in pound-force seconds, an old imperial unit. The navigation team read the same numbers as newton seconds, the S I unit.', caption: 'One piece of software on the ground gave its numbers in pound-force seconds, an old imperial unit. The navigation team read the same numbers as newton seconds, the SI unit.', show: 'units' },
+        { say: 'The spacecraft came in far too close to Mars and was never heard from again, all because nobody checked which unit the numbers were in.' },
+        { say: 'So whenever you write a number in physics, write its unit next to it.' },
       ],
     },
   ],

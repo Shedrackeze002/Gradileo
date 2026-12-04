@@ -125553,7 +125553,7 @@
   "p10-1-1": {
     "lessonId": "p10-1-1",
     "title": "Quantities, Units and Vectors",
-    "duration": 292,
+    "duration": 353,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125562,37 +125562,41 @@
       },
       {
         "title": "A number needs a unit",
-        "t": 17.637
+        "t": 33
       },
       {
         "title": "SI units",
-        "t": 52.299
+        "t": 67.522
       },
       {
         "title": "Prefixes",
-        "t": 80.851
+        "t": 96.074
       },
       {
         "title": "Kilometres per hour",
-        "t": 132.159
+        "t": 147.382
       },
       {
         "title": "Scalars and vectors",
-        "t": 182.796
+        "t": 198.019
       },
       {
         "title": "Your turn",
-        "t": 227.551
+        "t": 242.774
       },
       {
-        "title": "Summary",
-        "t": 258.902
+        "title": "Recap",
+        "t": 274.125
+      },
+      {
+        "title": "A spacecraft and a unit",
+        "t": 310.131
       }
     ],
     "cues": [
       {
         "id": "p10-1-1:q",
-        "t": 237.338,
+        "t": 252.561,
         "prompt": "A car travels at 90 km/h. What is its speed in metres per second?",
         "choices": [
           "$324\\ \\text{m/s}$",
@@ -125608,7 +125612,7 @@
   "p10-1-2": {
     "lessonId": "p10-1-2",
     "title": "Speed, Distance and Time",
-    "duration": 280,
+    "duration": 348,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125617,37 +125621,41 @@
       },
       {
         "title": "What speed means",
-        "t": 16.748
+        "t": 40.729
       },
       {
         "title": "A faster cart",
-        "t": 45.505
+        "t": 69.486
       },
       {
         "title": "The speed formula",
-        "t": 72.554
+        "t": 96.536
       },
       {
         "title": "Finding a distance or a time",
-        "t": 100.541
+        "t": 124.523
       },
       {
         "title": "Average speed",
-        "t": 141.39
+        "t": 165.372
       },
       {
         "title": "Your turn",
-        "t": 208.422
+        "t": 232.404
       },
       {
-        "title": "Summary",
-        "t": 251.381
+        "title": "Recap",
+        "t": 275.363
+      },
+      {
+        "title": "The runner and the car",
+        "t": 302.804
       }
     ],
     "cues": [
       {
         "id": "p10-1-2:q",
-        "t": 224.312,
+        "t": 248.294,
         "prompt": "A runner covers 240 m in the first 40 s of a run, then 160 m in the next 60 s. What is the runner’s average speed for the whole run?",
         "choices": [
           "$6\\ \\text{m/s}$",
@@ -125663,7 +125671,7 @@
   "p10-1-3": {
     "lessonId": "p10-1-3",
     "title": "Displacement and Velocity",
-    "duration": 292,
+    "duration": 335,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125672,33 +125680,37 @@
       },
       {
         "title": "Distance and displacement",
-        "t": 20.113
+        "t": 34.405
       },
       {
         "title": "Positive and negative",
-        "t": 67.711
+        "t": 82.003
       },
       {
         "title": "Velocity",
-        "t": 112.965
+        "t": 127.257
       },
       {
         "title": "Average speed and average velocity",
-        "t": 163.114
+        "t": 177.406
       },
       {
         "title": "Your turn",
-        "t": 216.155
+        "t": 230.447
       },
       {
-        "title": "Summary",
-        "t": 262.394
+        "title": "Recap",
+        "t": 276.686
+      },
+      {
+        "title": "Back to the track",
+        "t": 307.499
       }
     ],
     "cues": [
       {
         "id": "p10-1-3:q",
-        "t": 234.563,
+        "t": 248.855,
         "prompt": "A swimmer swims one 50 m length of a pool in 40 s, then turns and swims 50 m back to the start in 60 s. What are the average speed and the average velocity for the whole swim?",
         "choices": [
           "speed 1 m/s, velocity 0 m/s",
@@ -125714,7 +125726,7 @@
   "p10-1-4": {
     "lessonId": "p10-1-4",
     "title": "Acceleration",
-    "duration": 294,
+    "duration": 361,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125723,37 +125735,41 @@
       },
       {
         "title": "A changing velocity",
-        "t": 20.801
+        "t": 33.952
       },
       {
         "title": "Fast or accelerating?",
-        "t": 64.414
+        "t": 77.565
       },
       {
         "title": "The acceleration formula",
-        "t": 106.486
+        "t": 119.637
       },
       {
         "title": "Slowing down",
-        "t": 145.709
+        "t": 158.86
       },
       {
         "title": "Predicting a velocity",
-        "t": 187.086
+        "t": 200.237
       },
       {
         "title": "Your turn",
-        "t": 228.079
+        "t": 241.23
       },
       {
-        "title": "Summary",
-        "t": 261.469
+        "title": "Recap",
+        "t": 274.62
+      },
+      {
+        "title": "Back to the two cars",
+        "t": 308.702
       }
     ],
     "cues": [
       {
         "id": "p10-1-4:q",
-        "t": 240.317,
+        "t": 253.468,
         "prompt": "A car speeds up from 6 m/s to 21 m/s in 5 s. What is its acceleration?",
         "choices": [
           "$5.4\\ \\text{m/s}^2$",
@@ -125769,7 +125785,7 @@
   "p10-1-5": {
     "lessonId": "p10-1-5",
     "title": "Motion Graphs",
-    "duration": 255,
+    "duration": 275,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125778,33 +125794,33 @@
       },
       {
         "title": "Distance-time graphs",
-        "t": 20.593
+        "t": 33.26
       },
       {
         "title": "A curved line",
-        "t": 74.575
+        "t": 87.242
       },
       {
         "title": "Velocity-time graphs",
-        "t": 95.472
+        "t": 108.139
       },
       {
         "title": "The area under the line",
-        "t": 151.55
+        "t": 164.217
       },
       {
         "title": "Your turn",
-        "t": 195.161
+        "t": 207.828
       },
       {
-        "title": "Summary",
-        "t": 229.817
+        "title": "Recap",
+        "t": 242.484
       }
     ],
     "cues": [
       {
         "id": "p10-1-5:q",
-        "t": 210.427,
+        "t": 223.094,
         "prompt": "On a velocity-time graph, a straight line rises from 0 m/s to 12 m/s in 4 s. How far does the object travel in those 4 s?",
         "choices": [
           "$48\\ \\text{m}$",
@@ -125820,7 +125836,7 @@
   "p10-2-1": {
     "lessonId": "p10-2-1",
     "title": "Forces and Net Force",
-    "duration": 258,
+    "duration": 309,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125829,37 +125845,41 @@
       },
       {
         "title": "What a force is",
-        "t": 18.881
+        "t": 38.888
       },
       {
         "title": "Naming the forces",
-        "t": 63.068
+        "t": 83.075
       },
       {
         "title": "Net force",
-        "t": 104.107
+        "t": 124.114
       },
       {
         "title": "Forces that add",
-        "t": 142.043
+        "t": 162.05
       },
       {
         "title": "Balanced forces",
-        "t": 170.449
+        "t": 190.456
       },
       {
         "title": "Your turn",
-        "t": 194.526
+        "t": 214.533
       },
       {
-        "title": "Summary",
-        "t": 227.439
+        "title": "Recap",
+        "t": 247.446
+      },
+      {
+        "title": "Back to the tug of war",
+        "t": 277.386
       }
     ],
     "cues": [
       {
         "id": "p10-2-1:q",
-        "t": 208.916,
+        "t": 228.923,
         "prompt": "Two people push a cart east with forces of 40 N and 30 N. Friction acts west with 50 N. What is the net force on the cart?",
         "choices": [
           "20 N east",
@@ -125875,7 +125895,7 @@
   "p10-2-2": {
     "lessonId": "p10-2-2",
     "title": "Newton’s First Law and Inertia",
-    "duration": 291,
+    "duration": 350,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125884,37 +125904,41 @@
       },
       {
         "title": "Why things stop",
-        "t": 20.2
+        "t": 33.5
       },
       {
         "title": "Newton’s first law",
-        "t": 61.394
+        "t": 74.694
       },
       {
         "title": "Balanced forces",
-        "t": 93.473
+        "t": 106.773
       },
       {
         "title": "Inertia",
-        "t": 135.872
+        "t": 149.172
       },
       {
         "title": "Inertia on a bus",
-        "t": 180.463
+        "t": 193.764
       },
       {
         "title": "Your turn",
-        "t": 225.147
+        "t": 238.448
       },
       {
-        "title": "Summary",
-        "t": 258.112
+        "title": "Recap",
+        "t": 271.413
+      },
+      {
+        "title": "Still coasting",
+        "t": 304.455
       }
     ],
     "cues": [
       {
         "id": "p10-2-2:q",
-        "t": 238.512,
+        "t": 251.813,
         "prompt": "A crate is pushed across a level floor at a steady velocity with a push of 85 N. How large is the friction on the crate?",
         "choices": [
           "0 N",
@@ -125930,7 +125954,7 @@
   "p10-2-3": {
     "lessonId": "p10-2-3",
     "title": "Newton’s Second Law",
-    "duration": 336,
+    "duration": 378,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125939,37 +125963,41 @@
       },
       {
         "title": "A force changes motion",
-        "t": 21.544
+        "t": 28.287
       },
       {
         "title": "A bigger force",
-        "t": 78.446
+        "t": 85.189
       },
       {
         "title": "A bigger mass",
-        "t": 117.537
+        "t": 124.28
       },
       {
         "title": "Newton’s second law",
-        "t": 149.114
+        "t": 155.857
       },
       {
         "title": "Friction and net force",
-        "t": 190.075
+        "t": 196.818
       },
       {
         "title": "Your turn",
-        "t": 274.668
+        "t": 281.411
       },
       {
-        "title": "Summary",
-        "t": 308.97
+        "title": "Recap",
+        "t": 315.713
+      },
+      {
+        "title": "Back to the carts",
+        "t": 339.529
       }
     ],
     "cues": [
       {
         "id": "p10-2-3:q",
-        "t": 288.408,
+        "t": 295.151,
         "prompt": "A 4 kg box is pushed across a floor with a force of 30 N. Friction on the box is 6 N. What is its acceleration?",
         "choices": [
           "$9\\ \\text{m/s}^2$",
@@ -125985,7 +126013,7 @@
   "p10-2-4": {
     "lessonId": "p10-2-4",
     "title": "Mass, Weight and Gravity",
-    "duration": 234,
+    "duration": 284,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125994,29 +126022,33 @@
       },
       {
         "title": "Mass and weight",
-        "t": 24.684
+        "t": 34.203
       },
       {
         "title": "Gravitational field strength",
-        "t": 74.715
+        "t": 84.234
       },
       {
         "title": "Other worlds",
-        "t": 120.544
+        "t": 130.063
       },
       {
         "title": "Your turn",
-        "t": 168.009
+        "t": 177.528
       },
       {
-        "title": "Summary",
-        "t": 203.727
+        "title": "Recap",
+        "t": 213.246
+      },
+      {
+        "title": "Back to the backpack",
+        "t": 242.485
       }
     ],
     "cues": [
       {
         "id": "p10-2-4:q",
-        "t": 183.288,
+        "t": 192.807,
         "prompt": "An astronaut has a mass of 80 kg. On the Moon, g = 1.6 N/kg. What are the astronaut’s mass and weight on the Moon?",
         "choices": [
           "13 kg and 128 N",
@@ -126032,7 +126064,7 @@
   "p10-2-5": {
     "lessonId": "p10-2-5",
     "title": "Friction and Air Resistance, Part 1: Friction",
-    "duration": 224,
+    "duration": 277,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126041,33 +126073,37 @@
       },
       {
         "title": "Against the sliding",
-        "t": 18.152
+        "t": 40.118
       },
       {
         "title": "More friction, less friction",
-        "t": 46.822
+        "t": 68.788
       },
       {
         "title": "Useful, or a nuisance?",
-        "t": 83.84
+        "t": 105.806
       },
       {
         "title": "Stopping by friction",
-        "t": 116.772
+        "t": 138.738
       },
       {
         "title": "Your turn",
-        "t": 156.292
+        "t": 178.258
       },
       {
-        "title": "Summary",
-        "t": 194.209
+        "title": "Recap",
+        "t": 216.175
+      },
+      {
+        "title": "Back to walking",
+        "t": 245.593
       }
     ],
     "cues": [
       {
         "id": "p10-2-5:q",
-        "t": 172.416,
+        "t": 194.382,
         "prompt": "A 4 kg sledge slides across snow at 10 m/s. The only force along the ground is friction of 8 N. How long does the sledge take to stop?",
         "choices": [
           "$5\\ \\text{s}$",
@@ -126083,7 +126119,7 @@
   "p10-2-5-b": {
     "lessonId": "p10-2-5",
     "title": "Friction and Air Resistance, Part 2: Air Resistance",
-    "duration": 256,
+    "duration": 305,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126092,29 +126128,33 @@
       },
       {
         "title": "A skydiver’s fall",
-        "t": 18.049
+        "t": 31.907
       },
       {
         "title": "The parachute",
-        "t": 100.092
+        "t": 113.95
       },
       {
         "title": "Do heavy things fall faster?",
-        "t": 140.502
+        "t": 154.36
       },
       {
         "title": "Your turn",
-        "t": 175.6
+        "t": 189.458
       },
       {
-        "title": "Summary",
-        "t": 223.286
+        "title": "Recap",
+        "t": 237.144
+      },
+      {
+        "title": "A jump from the edge of space",
+        "t": 269.226
       }
     ],
     "cues": [
       {
         "id": "p10-2-5-b:q",
-        "t": 196.074,
+        "t": 209.932,
         "prompt": "On Earth, g = 9.8 N/kg. A 60 kg skydiver is falling, and at one moment the air resistance is 288 N. What is the skydiver’s acceleration at that moment?",
         "choices": [
           "$9.8\\ \\text{m/s}^2$",
@@ -126130,7 +126170,7 @@
   "p10-2-6": {
     "lessonId": "p10-2-6",
     "title": "Newton’s Third Law",
-    "duration": 289,
+    "duration": 341,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126139,41 +126179,45 @@
       },
       {
         "title": "A push back",
-        "t": 16.761
+        "t": 28.737
       },
       {
         "title": "A third-law pair",
-        "t": 56.235
+        "t": 68.211
       },
       {
         "title": "Equal forces, different accelerations",
-        "t": 91.809
+        "t": 103.785
       },
       {
         "title": "Rockets",
-        "t": 134.513
+        "t": 146.489
       },
       {
         "title": "Balanced forces are not a pair",
-        "t": 158.134
+        "t": 170.11
       },
       {
         "title": "A collision",
-        "t": 187.837
+        "t": 199.813
       },
       {
         "title": "Your turn",
-        "t": 218.934
+        "t": 230.91
       },
       {
-        "title": "Summary",
-        "t": 259.021
+        "title": "Recap",
+        "t": 270.997
+      },
+      {
+        "title": "A newspaper and a rocket",
+        "t": 300.863
       }
     ],
     "cues": [
       {
         "id": "p10-2-6:q",
-        "t": 237.673,
+        "t": 249.649,
         "prompt": "Two skaters stand at rest on smooth ice. A 60 kg skater pushes a 30 kg skater with a force of 90 N. What is the acceleration of the 60 kg skater while they push?",
         "choices": [
           "$3\\ \\text{m/s}^2$",
@@ -126189,7 +126233,7 @@
   "p10-3-1": {
     "lessonId": "p10-3-1",
     "title": "Work",
-    "duration": 219,
+    "duration": 267,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126198,29 +126242,33 @@
       },
       {
         "title": "Work done by a force",
-        "t": 18.279
+        "t": 33.756
       },
       {
         "title": "No movement, no work",
-        "t": 70.068
+        "t": 85.545
       },
       {
         "title": "Where the energy goes",
-        "t": 114.543
+        "t": 130.02
       },
       {
         "title": "Your turn",
-        "t": 156.197
+        "t": 171.674
       },
       {
-        "title": "Summary",
-        "t": 190.399
+        "title": "Recap",
+        "t": 205.876
+      },
+      {
+        "title": "Back to the box",
+        "t": 233.782
       }
     ],
     "cues": [
       {
         "id": "p10-3-1:q",
-        "t": 169.694,
+        "t": 185.171,
         "prompt": "A force of 150 N does 900 J of work on a trolley. How far does the trolley move in the direction of the force?",
         "choices": [
           "6 m",
@@ -126236,7 +126284,7 @@
   "p10-3-2": {
     "lessonId": "p10-3-2",
     "title": "Kinetic Energy",
-    "duration": 225,
+    "duration": 279,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126245,33 +126293,37 @@
       },
       {
         "title": "The energy of motion",
-        "t": 23.532
+        "t": 43.228
       },
       {
         "title": "Twice the mass",
-        "t": 74.001
+        "t": 93.697
       },
       {
         "title": "Twice the speed",
-        "t": 100.162
+        "t": 119.858
       },
       {
         "title": "Why speed is dangerous",
-        "t": 134.668
+        "t": 154.364
       },
       {
         "title": "Your turn",
-        "t": 171.176
+        "t": 190.872
       },
       {
-        "title": "Summary",
-        "t": 199.663
+        "title": "Recap",
+        "t": 219.359
+      },
+      {
+        "title": "Back to the car",
+        "t": 244.254
       }
     ],
     "cues": [
       {
         "id": "p10-3-2:q",
-        "t": 181.533,
+        "t": 201.229,
         "prompt": "A ball of mass 2 kg moves at 6 m/s. What is its kinetic energy?",
         "choices": [
           "6 J",
@@ -126287,7 +126339,7 @@
   "p10-3-3": {
     "lessonId": "p10-3-3",
     "title": "Gravitational Potential Energy",
-    "duration": 228,
+    "duration": 273,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126296,29 +126348,33 @@
       },
       {
         "title": "Lifting stores energy",
-        "t": 23.922
+        "t": 36.564
       },
       {
         "title": "Getting the energy back",
-        "t": 84.832
+        "t": 97.475
       },
       {
         "title": "Only the height counts",
-        "t": 117.408
+        "t": 130.051
       },
       {
         "title": "Your turn",
-        "t": 162.384
+        "t": 175.027
       },
       {
-        "title": "Summary",
-        "t": 199.334
+        "title": "Recap",
+        "t": 211.977
+      },
+      {
+        "title": "A battery made of water",
+        "t": 240.631
       }
     ],
     "cues": [
       {
         "id": "p10-3-3:q",
-        "t": 180.012,
+        "t": 192.655,
         "prompt": "On Earth, g = 9.8 N/kg. A bucket of water of mass 5 kg is lifted through 10 m. How much gravitational potential energy does it gain?",
         "choices": [
           "50 J",
@@ -126334,7 +126390,7 @@
   "p10-3-4": {
     "lessonId": "p10-3-4",
     "title": "Conservation of Energy",
-    "duration": 342,
+    "duration": 389,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126343,33 +126399,37 @@
       },
       {
         "title": "A falling ball",
-        "t": 23.687
+        "t": 33.595
       },
       {
         "title": "A pendulum",
-        "t": 99.441
+        "t": 109.349
       },
       {
         "title": "A roller coaster",
-        "t": 150.535
+        "t": 160.443
       },
       {
         "title": "Where does the energy go?",
-        "t": 214.881
+        "t": 224.789
       },
       {
         "title": "Your turn",
-        "t": 267.888
+        "t": 277.796
       },
       {
-        "title": "Summary",
-        "t": 309.647
+        "title": "Recap",
+        "t": 319.555
+      },
+      {
+        "title": "Falling weights and warm water",
+        "t": 351.376
       }
     ],
     "cues": [
       {
         "id": "p10-3-4:q",
-        "t": 287.119,
+        "t": 297.027,
         "prompt": "On Earth, g = 9.8 N/kg. A 4 kg ball is dropped from rest, 10 m above the ground. Ignore air resistance. How much kinetic energy does it have just before it lands?",
         "choices": [
           "40 J",
@@ -126385,7 +126445,7 @@
   "p10-3-5": {
     "lessonId": "p10-3-5",
     "title": "Power",
-    "duration": 239,
+    "duration": 285,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126394,29 +126454,33 @@
       },
       {
         "title": "The same work, done faster",
-        "t": 18.88
+        "t": 30.419
       },
       {
         "title": "Your own power",
-        "t": 88.967
+        "t": 100.506
       },
       {
         "title": "Energy from power",
-        "t": 144.368
+        "t": 155.907
       },
       {
         "title": "Your turn",
-        "t": 181.384
+        "t": 192.923
       },
       {
-        "title": "Summary",
-        "t": 209.646
+        "title": "Recap",
+        "t": 221.185
+      },
+      {
+        "title": "Watts and horses",
+        "t": 249.864
       }
     ],
     "cues": [
       {
         "id": "p10-3-5:q",
-        "t": 191.269,
+        "t": 202.808,
         "prompt": "A motor transfers 3000 J of energy in 20 s. What is its power?",
         "choices": [
           "150 W",
@@ -126432,7 +126496,7 @@
   "p10-3-6": {
     "lessonId": "p10-3-6",
     "title": "Efficiency and Energy Transfers",
-    "duration": 275,
+    "duration": 332,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126441,33 +126505,37 @@
       },
       {
         "title": "Useful and wasted energy",
-        "t": 21.144
+        "t": 39.908
       },
       {
         "title": "Efficiency",
-        "t": 78.208
+        "t": 96.972
       },
       {
         "title": "A more efficient machine",
-        "t": 121.854
+        "t": 140.618
       },
       {
         "title": "Useful or wasted?",
-        "t": 170.621
+        "t": 189.385
       },
       {
         "title": "Your turn",
-        "t": 205.995
+        "t": 224.759
       },
       {
-        "title": "Summary",
-        "t": 243.008
+        "title": "Recap",
+        "t": 261.772
+      },
+      {
+        "title": "Back to the bulb",
+        "t": 292.918
       }
     ],
     "cues": [
       {
         "id": "p10-3-6:q",
-        "t": 219.191,
+        "t": 237.955,
         "prompt": "A petrol engine is 25% efficient. It is supplied with 2000 J of energy. How much energy is wasted?",
         "choices": [
           "500 J",
@@ -126483,7 +126551,7 @@
   "p10-4-1": {
     "lessonId": "p10-4-1",
     "title": "What a Wave Is",
-    "duration": 288,
+    "duration": 328,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126492,29 +126560,33 @@
       },
       {
         "title": "Energy travels, matter stays",
-        "t": 19.506
+        "t": 32.642
       },
       {
         "title": "Two kinds of wave",
-        "t": 70.683
+        "t": 83.819
       },
       {
         "title": "Measuring a wave",
-        "t": 129.679
+        "t": 142.816
       },
       {
         "title": "Your turn",
-        "t": 206.869
+        "t": 220.006
       },
       {
-        "title": "Summary",
-        "t": 244.415
+        "title": "Recap",
+        "t": 257.552
+      },
+      {
+        "title": "Back to the pond",
+        "t": 300.096
       }
     ],
     "cues": [
       {
         "id": "p10-4-1:q",
-        "t": 223.201,
+        "t": 236.338,
         "prompt": "On a frozen wave, one crest is at 2 m and the next crest is at 8 m. The crests are 4 cm above the rest position. What are the wavelength and the amplitude?",
         "choices": [
           "6 m and 8 cm",
@@ -126530,7 +126602,7 @@
   "p10-4-2": {
     "lessonId": "p10-4-2",
     "title": "The Wave Equation",
-    "duration": 265,
+    "duration": 305,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126539,33 +126611,37 @@
       },
       {
         "title": "Frequency and period",
-        "t": 19.844
+        "t": 29.165
       },
       {
         "title": "The wave equation",
-        "t": 62.899
+        "t": 72.22
       },
       {
         "title": "Same speed, different frequency",
-        "t": 118.699
+        "t": 128.02
       },
       {
         "title": "Using the equation",
-        "t": 158.05
+        "t": 167.371
       },
       {
         "title": "Your turn",
-        "t": 208.759
+        "t": 218.08
       },
       {
-        "title": "Summary",
-        "t": 238.199
+        "title": "Recap",
+        "t": 247.52
+      },
+      {
+        "title": "Back to the pier",
+        "t": 273.543
       }
     ],
     "cues": [
       {
         "id": "p10-4-2:q",
-        "t": 220.316,
+        "t": 229.637,
         "prompt": "A water wave has a frequency of 5 Hz and a wavelength of 0.8 m. What is its speed?",
         "choices": [
           "0.16 m/s",
@@ -126581,7 +126657,7 @@
   "p10-4-3": {
     "lessonId": "p10-4-3",
     "title": "Sound",
-    "duration": 316,
+    "duration": 360,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126590,37 +126666,41 @@
       },
       {
         "title": "How sound travels",
-        "t": 17.305
+        "t": 35.594
       },
       {
         "title": "Pitch",
-        "t": 75.818
+        "t": 94.106
       },
       {
         "title": "Loudness",
-        "t": 116.146
+        "t": 134.434
       },
       {
         "title": "The speed of sound",
-        "t": 148.327
+        "t": 166.615
       },
       {
         "title": "Echoes",
-        "t": 189.979
+        "t": 208.267
       },
       {
         "title": "Your turn",
-        "t": 233.522
+        "t": 251.81
       },
       {
-        "title": "Summary",
-        "t": 273.825
+        "title": "Recap",
+        "t": 292.113
+      },
+      {
+        "title": "Back to space",
+        "t": 331.59
       }
     ],
     "cues": [
       {
         "id": "p10-4-3:q",
-        "t": 252.572,
+        "t": 270.86,
         "prompt": "Sound travels at 1500 m/s in sea water. A ship sends a pulse of sound straight down, and the echo from the sea bed returns 0.4 s later. How deep is the sea?",
         "choices": [
           "300 m",
@@ -126636,7 +126716,7 @@
   "p10-4-4": {
     "lessonId": "p10-4-4",
     "title": "Reflection and Refraction",
-    "duration": 365,
+    "duration": 414,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126645,41 +126725,45 @@
       },
       {
         "title": "The law of reflection",
-        "t": 17.894
+        "t": 37.565
       },
       {
         "title": "Measure from the normal",
-        "t": 72.999
+        "t": 92.67
       },
       {
         "title": "The image in a mirror",
-        "t": 102.265
+        "t": 121.935
       },
       {
         "title": "Refraction",
-        "t": 136.591
+        "t": 156.261
       },
       {
         "title": "Leaving the glass",
-        "t": 197.025
+        "t": 216.695
       },
       {
         "title": "Speed and wavelength",
-        "t": 237.334
+        "t": 257.004
       },
       {
         "title": "Your turn",
-        "t": 294.232
+        "t": 313.902
       },
       {
-        "title": "Summary",
-        "t": 326.244
+        "title": "Recap",
+        "t": 345.914
+      },
+      {
+        "title": "Back to the straw",
+        "t": 383.021
       }
     ],
     "cues": [
       {
         "id": "p10-4-4:q",
-        "t": 305.846,
+        "t": 325.516,
         "prompt": "A ray of light makes an angle of 20° with the surface of a flat mirror. What is the angle of reflection?",
         "choices": [
           "20°",
@@ -126695,7 +126779,7 @@
   "p10-4-5": {
     "lessonId": "p10-4-5",
     "title": "The Electromagnetic Spectrum",
-    "duration": 365,
+    "duration": 414,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126704,33 +126788,37 @@
       },
       {
         "title": "One family of waves",
-        "t": 18.843
+        "t": 35.403
       },
       {
         "title": "The spectrum in order",
-        "t": 80.146
+        "t": 96.706
       },
       {
         "title": "Uses and dangers",
-        "t": 147.831
+        "t": 164.391
       },
       {
         "title": "Using the speed of light",
-        "t": 208.343
+        "t": 224.903
       },
       {
         "title": "Your turn",
-        "t": 279.731
+        "t": 296.291
       },
       {
-        "title": "Summary",
-        "t": 324.376
+        "title": "Recap",
+        "t": 340.936
+      },
+      {
+        "title": "A thermometer past the red",
+        "t": 380.602
       }
     ],
     "cues": [
       {
         "id": "p10-4-5:q",
-        "t": 297.323,
+        "t": 313.883,
         "prompt": "All electromagnetic waves travel at $3.0 \\times 10^{8}$ m/s in a vacuum. Light from the Sun takes 500 s to reach the Earth. How far away is the Sun?",
         "choices": [
           "$6.0 \\times 10^{5}$ m",
@@ -126746,7 +126834,7 @@
   "p10-5-1": {
     "lessonId": "p10-5-1",
     "title": "Charge and Current",
-    "duration": 326,
+    "duration": 372,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126755,37 +126843,41 @@
       },
       {
         "title": "Electric charge",
-        "t": 17.979
+        "t": 31.396
       },
       {
         "title": "Charge that can move",
-        "t": 58.25
+        "t": 71.667
       },
       {
         "title": "Electric current",
-        "t": 106.523
+        "t": 119.94
       },
       {
         "title": "Charge, current and time",
-        "t": 166.603
+        "t": 180.02
       },
       {
         "title": "Current is not used up",
-        "t": 222.703
+        "t": 236.12
       },
       {
         "title": "Your turn",
-        "t": 259.151
+        "t": 272.568
       },
       {
-        "title": "Summary",
-        "t": 285.524
+        "title": "Recap",
+        "t": 298.941
+      },
+      {
+        "title": "Back to the jumper",
+        "t": 338.015
       }
     ],
     "cues": [
       {
         "id": "p10-5-1:try",
-        "t": 270.139,
+        "t": 283.556,
         "prompt": "A current of 3 A flows through a heater for 20 s. How much charge passes through the heater?",
         "choices": [
           "23 C",
@@ -126801,7 +126893,7 @@
   "p10-5-2": {
     "lessonId": "p10-5-2",
     "title": "Voltage, Resistance and Ohm’s Law",
-    "duration": 291,
+    "duration": 344,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126810,33 +126902,37 @@
       },
       {
         "title": "Voltage",
-        "t": 20.809
+        "t": 39.348
       },
       {
         "title": "Resistance",
-        "t": 70.978
+        "t": 89.517
       },
       {
         "title": "Current and voltage",
-        "t": 113.485
+        "t": 132.024
       },
       {
         "title": "Ohm’s law",
-        "t": 157.51
+        "t": 176.049
       },
       {
         "title": "Your turn",
-        "t": 226.61
+        "t": 245.149
       },
       {
-        "title": "Summary",
-        "t": 258.52
+        "title": "Recap",
+        "t": 277.059
+      },
+      {
+        "title": "A teacher called Ohm",
+        "t": 308.305
       }
     ],
     "cues": [
       {
         "id": "p10-5-2:try",
-        "t": 240.422,
+        "t": 258.961,
         "prompt": "A voltage of 6 V across a resistor drives a current of 0.5 A through it. What is the resistance of the resistor?",
         "choices": [
           "12 Ω",
@@ -126852,7 +126948,7 @@
   "p10-5-3": {
     "lessonId": "p10-5-3",
     "title": "Series Circuits",
-    "duration": 255,
+    "duration": 299,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126861,33 +126957,37 @@
       },
       {
         "title": "One loop, one current",
-        "t": 15.52
+        "t": 29.957
       },
       {
         "title": "Sharing the voltage",
-        "t": 76.27
+        "t": 90.707
       },
       {
         "title": "More lamps in series",
-        "t": 130.876
+        "t": 145.314
       },
       {
         "title": "A break anywhere",
-        "t": 163.489
+        "t": 177.927
       },
       {
         "title": "Your turn",
-        "t": 193.094
+        "t": 207.532
       },
       {
-        "title": "Summary",
-        "t": 225.308
+        "title": "Recap",
+        "t": 239.746
+      },
+      {
+        "title": "Back to the lights",
+        "t": 268.166
       }
     ],
     "cues": [
       {
         "id": "p10-5-3:try",
-        "t": 206.452,
+        "t": 220.89,
         "prompt": "Resistors of 3 Ω and 5 Ω are connected in series to a 24 V supply. What current flows in the circuit?",
         "choices": [
           "8 A",
@@ -126903,7 +127003,7 @@
   "p10-5-4": {
     "lessonId": "p10-5-4",
     "title": "Parallel Circuits",
-    "duration": 281,
+    "duration": 325,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126912,33 +127012,37 @@
       },
       {
         "title": "Branches",
-        "t": 19.03
+        "t": 33.895
       },
       {
         "title": "Adding a branch",
-        "t": 90.453
+        "t": 105.318
       },
       {
         "title": "Total resistance in parallel",
-        "t": 127.372
+        "t": 142.237
       },
       {
         "title": "If one branch fails",
-        "t": 178.762
+        "t": 193.627
       },
       {
         "title": "Your turn",
-        "t": 213.59
+        "t": 228.455
       },
       {
-        "title": "Summary",
-        "t": 245.918
+        "title": "Recap",
+        "t": 260.783
+      },
+      {
+        "title": "Back to the house",
+        "t": 294.589
       }
     ],
     "cues": [
       {
         "id": "p10-5-4:try",
-        "t": 224.567,
+        "t": 239.432,
         "prompt": "Resistors of 12 Ω and 4 Ω are connected in parallel. What is their total resistance?",
         "choices": [
           "16 Ω",
@@ -126954,7 +127058,7 @@
   "p10-5-5": {
     "lessonId": "p10-5-5",
     "title": "Electrical Power and Energy",
-    "duration": 306,
+    "duration": 359,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126963,37 +127067,41 @@
       },
       {
         "title": "Electrical power",
-        "t": 19.459
+        "t": 33.697
       },
       {
         "title": "Half the voltage",
-        "t": 63.396
+        "t": 77.634
       },
       {
         "title": "Power in a resistor",
-        "t": 95.591
+        "t": 109.829
       },
       {
         "title": "Electrical energy",
-        "t": 144.368
+        "t": 158.606
       },
       {
         "title": "Kilowatt-hours and cost",
-        "t": 179.003
+        "t": 193.241
       },
       {
         "title": "Your turn",
-        "t": 242.567
+        "t": 256.805
       },
       {
-        "title": "Summary",
-        "t": 271.619
+        "title": "Recap",
+        "t": 285.857
+      },
+      {
+        "title": "Back to the kettle and the lamp",
+        "t": 318.75
       }
     ],
     "cues": [
       {
         "id": "p10-5-5:try",
-        "t": 254.248,
+        "t": 268.486,
         "prompt": "A heater carries a current of 4 A when the voltage across it is 230 V. What is its power?",
         "choices": [
           "57.5 W",
