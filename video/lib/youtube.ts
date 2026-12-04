@@ -250,3 +250,13 @@ export async function unlistVideo(videoId: string): Promise<void> {
     body: JSON.stringify({ id: videoId, status: { ...keep, privacyStatus: 'unlisted' } }),
   });
 }
+
+/** The privacy of each of some videos, by YouTube id (1 unit for each 50); a deleted video is left out. */
+export async function privacies(ids: string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  for (let i = 0; i < ids.length; i += 50) {
+    const list = await youtube<{ items: Array<{ id: string; status: { privacyStatus: string } }> }>(`${API}/videos?part=status&id=${ids.slice(i, i + 50).join(',')}`);
+    for (const v of list.items) out.set(v.id, v.status.privacyStatus);
+  }
+  return out;
+}

@@ -63,6 +63,7 @@ import {
   insertCaptions,
   insertVideo,
   playlists,
+  privacies,
   removeFromPlaylist,
   renamePlaylist,
   setThumbnail,
@@ -331,18 +332,25 @@ for (const [id, old] of replace) {
   const now = uploaded.get(id);
   if (!now || now === old) continue;
   retired.set(old, id);
-  replace.delete(id);
   replaceChanged = true;
 }
-if (replaceChanged && !dryRun) await Promise.all([saveReplace(replace), saveRetired(retired)]);
+// The retired list is saved before the queue loses the old copy, so an interrupted run loses nothing.
+if (replaceChanged) {
+  if (!dryRun) await saveRetired(retired);
+  for (const [id, old] of replace) if (retired.has(old)) replace.delete(id);
+  if (!dryRun) await saveReplace(replace);
+}
 /** Old copies still public on the channel; they are unlisted after the uploads. */
 const stillListed = new Set<string>();
+/** Old copies that YouTube's list of the channel's uploads showed. */
+const seenRetired = new Set<string>();
 
 const onChannel = new Map<string, string>();
 try {
   for (const v of await uploads()) {
     // An old copy has the same title as its remake, so it is known by its YouTube id.
     if (retired.has(v.id)) {
+      seenRetired.add(v.id);
       if (v.status.privacyStatus === 'public') stillListed.add(v.id);
       continue;
     }
@@ -467,9 +475,11 @@ for (const id of ids) {
     // A remake: the old copy is retired at once, so no later run takes it for the video again.
     const old = replace.get(id);
     if (old) {
+      // Saved in this order, so an interrupted run never loses the old copy's id.
       retired.set(old, id);
+      await saveRetired(retired);
       replace.delete(id);
-      await Promise.all([saveRetired(retired), saveReplace(replace)]);
+      await saveReplace(replace);
       if (over) stillListed.add(old);
       else {
         try {
@@ -499,6 +509,13 @@ for (const id of ids) {
   }
 }
 // Old copies still public or still in a playlist, from a run that stopped part-way, are retired now.
+// The list of uploads can leave a video out, so the privacy of an old copy missing from it is asked for.
+try {
+  const unseen = [...retired.keys()].filter((old) => !seenRetired.has(old));
+  for (const [old, status] of await privacies(unseen)) if (status === 'public') stillListed.add(old);
+} catch (e) {
+  console.error(`old copies: privacy not checked: ${(e as Error).message.slice(0, 200)}`);
+}
 for (const [old, id] of retired) {
   try {
     const { list } = await playlistFor(id);
