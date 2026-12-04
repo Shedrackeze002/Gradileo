@@ -57,3 +57,17 @@ export const saveUnfinished = (list: Map<string, Missing[]>) => saveMap('youtube
 /** The videos on the channel, by video id, with their YouTube ids. */
 export const loadUploaded = () => loadMap<string>('youtube-uploaded.json');
 export const saveUploaded = (list: Map<string, string>) => saveMap('youtube-uploaded.json', list);
+
+/**
+ * youtube-replace.json: videos remade after they went on the channel, by video id, with the YouTube
+ * id of the copy to replace. The uploader puts the remake up as a new video and then retires the
+ * old copy (4 December 2026: the owner chose new uploads for the paper-style remakes).
+ *
+ * youtube-retired.json: old copies replaced by a remake, by YouTube id, with their video id. They
+ * are kept unlisted (so links people saved still play) and out of the playlists, and no tool takes
+ * one for the video's copy on the channel again.
+ */
+export const loadReplace = () => loadMap<string>('youtube-replace.json');
+export const saveReplace = (list: Map<string, string>) => saveMap('youtube-replace.json', list);
+export const loadRetired = () => loadMap<string>('youtube-retired.json');
+export const saveRetired = (list: Map<string, string>) => saveMap('youtube-retired.json', list);

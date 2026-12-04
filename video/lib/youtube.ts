@@ -225,3 +225,28 @@ export async function sortPlaylist(playlist: Playlist, rank: (videoId: string) =
   if (!dryRun) playlist.videos = items.map((i) => i.videoId);
   return moved;
 }
+
+/** Takes every entry of a video out of a playlist (50 units each); returns how many it took out. */
+export async function removeFromPlaylist(playlist: Playlist, videoId: string): Promise<number> {
+  const items = (await playlistItems(playlist.id)).filter((i) => i.videoId === videoId);
+  for (const item of items) await google('YOUTUBE', `${API}/playlistItems?id=${item.id}`, { method: 'DELETE' });
+  playlist.videos = playlist.videos.filter((v) => v !== videoId);
+  return items.length;
+}
+
+/**
+ * Makes a video unlisted: it keeps playing from links people saved but leaves search and the
+ * channel page. Its other status settings (made for kids, licence, embedding) are sent back as they
+ * are, since an update resets any it leaves out. Costs about 51 units.
+ */
+export async function unlistVideo(videoId: string): Promise<void> {
+  const list = await youtube<{ items: Array<{ status: Record<string, unknown> }> }>(`${API}/videos?part=status&id=${videoId}`);
+  const status = list.items[0]?.status;
+  if (!status) throw new Error(`YouTube has no video ${videoId}`);
+  const { uploadStatus: _u, failureReason: _f, rejectionReason: _r, madeForKids: _m, ...keep } = status;
+  await youtube(`${API}/videos?part=status`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+    body: JSON.stringify({ id: videoId, status: { ...keep, privacyStatus: 'unlisted' } }),
+  });
+}

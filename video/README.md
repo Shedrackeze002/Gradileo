@@ -1463,6 +1463,16 @@ that is not yet rendered and in Drive is skipped, and counted, until it is:
 
     npx tsx video/tools/youtube-upload.ts --dry-run exams
 
+A video remade after it went on the channel (the paper-style remakes, from December 2026) goes up
+as a new video. Put the remake in Drive first with `drive-upload.ts`, then queue the old copies with
+`--replace`; `--limit 0` queues them without uploading anything, and the twice-daily run then
+uploads each remake in its turn. Once a remake is up, its old copy is made unlisted (links people
+saved still play it) and taken out of its playlist, and it is recorded in `youtube-retired.json` in
+Drive so no run or `youtube-update.ts` takes it for the video again. Record the new YouTube id in
+`public.video_links` as for any upload, so the lesson shows the remake:
+
+    npx tsx video/tools/youtube-upload.ts --replace --limit 0 p10-1-1 p10-1-2
+
 Each upload prints `<video id> -> https://youtu.be/<youtube id>`. Record it in Gradileo so the
 lesson shows the video: **Admin console → Videos**, or straight into `public.video_links`. Every
 upload declares whether the video is made for kids (YouTube turns off comments and personalised ads
