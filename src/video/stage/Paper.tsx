@@ -47,7 +47,7 @@ export function HeadlineView({ el, st }: { el: HeadlineEl; st?: ElState }) {
   );
 }
 
-const OPERATORS = new Set(['×', '=', '+', '−', '÷', '→', '≠', '>', '<', '·', '←', '≈']);
+const OPERATORS = new Set(['×', '=', '+', '−', '÷', '→', '≠', '>', '<', '·', '←', '≈', '↑', '↓']);
 
 function CardBox({ card, k, big }: { card: Card; k: number; big: boolean }) {
   const c = typeof card === 'string' ? { text: card } : card;
