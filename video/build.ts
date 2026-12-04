@@ -172,7 +172,8 @@ function updateManifest(x: Explainer, tl: Timeline) {
 async function thumbnail(browser: Browser, base: string, x: Explainer, dir: string) {
   const id = x.id;
   const thumb = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-  await thumb.goto(stageUrl(base, x));
+  // The thumbnail keeps the dark palette for now: its background is not drawn in the paper style yet.
+  await thumb.goto(`${base}video/stage.html`);
   await thumb.evaluate((i) => (window as unknown as { __stage: StageApi }).__stage.thumbnail(i), id);
   await thumb.screenshot({ path: path.join(dir, 'thumbnail.png') });
   await thumb.close();

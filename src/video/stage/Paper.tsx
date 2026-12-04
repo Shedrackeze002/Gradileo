@@ -99,7 +99,8 @@ export function CardsView({ el, st }: { el: CardsEl; st?: ElState }) {
 }
 
 export function BarsView({ el, st }: { el: BarsEl; st?: ElState }) {
-  const max = el.max ?? Math.max(...el.items.map((b) => Math.abs(b.value)));
+  // All zeros (or no items) would divide by zero; a bar of nothing still draws as a sliver.
+  const max = el.max || Math.max(0, ...el.items.map((b) => Math.abs(b.value))) || 1;
   const FULL = 960;
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 26, width: FULL + 120 }}>
