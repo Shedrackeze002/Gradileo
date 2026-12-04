@@ -24,7 +24,7 @@ import { ownPart, type ElState } from '../timeline.ts';
 import { NEGATIVE, POSITIVE } from './Charges.tsx';
 import { Value } from './Light.tsx';
 import { Arrow, clamp01, FONT, INK2, Text, VELOCITY } from './motionKit.tsx';
-import { P, rgba, TONES } from './tex.ts';
+import { ink, P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the pictures are designed at; they are scaled to the room they are given. */
@@ -32,7 +32,8 @@ const WIDE = 1136;
 const ALPHA = TONES.theta;
 const PUSH = TONES.opp;
 const GLOW = TONES.good;
-const GOLD = '#E8C55A';
+// Gold reads on the dark page; on paper ink() deepens it so the foil and its label stay readable.
+const GOLD = ink([232, 197, 90]);
 const DEG = Math.PI / 180;
 
 type P = [number, number];

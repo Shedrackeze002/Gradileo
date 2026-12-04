@@ -448,8 +448,8 @@ export function MagnetsView({ el, st, w, h, plays }: { el: MagnetsEl; st: ElStat
             <circle cx={cx} cy={cy} r={R + 1} fill={BACK} />
             <circle cx={cx} cy={cy} r={R - 4} fill="none" stroke={tones[0]} strokeWidth={8} />
             <circle cx={cx} cy={cy} r={14} fill="none" stroke={tones[1]} strokeWidth={8} />
-            <circle cx={cx + (R - 4) * Math.cos(rad(state.spin.angle))} cy={cy - (R - 4) * Math.sin(rad(state.spin.angle))} r={2.6} fill={P.edge} />
-            <circle cx={cx - 14 * Math.cos(rad(state.spin.angle))} cy={cy + 14 * Math.sin(rad(state.spin.angle))} r={2.6} fill={P.edge} />
+            <circle cx={cx + (R - 4) * Math.cos(rad(state.spin.angle))} cy={cy - (R - 4) * Math.sin(rad(state.spin.angle))} r={2.6} fill={P.back} />
+            <circle cx={cx - 14 * Math.cos(rad(state.spin.angle))} cy={cy + 14 * Math.sin(rad(state.spin.angle))} r={2.6} fill={P.back} />
             <g transform={`rotate(${-along} ${cx} ${cy})`}>
               <rect x={cx + R + 1} y={cy - 13} width={14} height={26} rx={2} fill={P.box2} stroke={INK2} strokeWidth={2} />
               {/* The other brush reaches past the outer ring to the inner one. */}

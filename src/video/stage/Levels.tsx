@@ -20,7 +20,7 @@ import { NEGATIVE, POSITIVE } from './Charges.tsx';
 import { Value } from './Light.tsx';
 import { clamp01, FONT, INK2, Text } from './motionKit.tsx';
 import { Packet, glowColour, photonColour } from './Photons.tsx';
-import { P, rgba, TONES } from './tex.ts';
+import { ink, P, rgba, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** The size the pictures are designed at; they are scaled to the room they are given. */
@@ -233,7 +233,7 @@ function drawSpectrum({ out, el, state, top, HIGH, part }: Frame): void {
     </defs>,
   );
   const gasName = (el.name ?? 'hydrogen').toLowerCase();
-  const GAS = '#ff8fc7';
+  const GAS = ink([255, 143, 199]);
   const TITLES = { solid: 'Continuous spectrum: every colour', gas: 'Emission spectrum: bright lines', through: 'Absorption spectrum: dark lines' } as const;
 
   // One kind of source, with its light spread out on the strip.

@@ -848,7 +848,7 @@ function drawPrism(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH
 
 // ── An optical fibre ──────────────────────────────────────────────────────────────────────────
 
-const CORE = '#9fd0ff';
+const CORE = ink([159, 208, 255]);
 
 function drawFibre(el: LightEl, plays: Array<[string, number]>, { out, top, HIGH, part }: Frame): void {
   const state = fibreAt(el, plays);
