@@ -243,7 +243,8 @@ export async function unlistVideo(videoId: string): Promise<void> {
   const list = await youtube<{ items: Array<{ status: Record<string, unknown> }> }>(`${API}/videos?part=status&id=${videoId}`);
   const status = list.items[0]?.status;
   if (!status) throw new Error(`YouTube has no video ${videoId}`);
-  const { uploadStatus: _u, failureReason: _f, rejectionReason: _r, madeForKids: _m, ...keep } = status;
+  // publishAt goes too: a scheduled copy may only keep it while private.
+  const { uploadStatus: _u, failureReason: _f, rejectionReason: _r, madeForKids: _m, publishAt: _p, ...keep } = status;
   await youtube(`${API}/videos?part=status`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json; charset=UTF-8' },

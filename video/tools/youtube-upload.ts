@@ -392,6 +392,11 @@ if (replacing) {
   for (const id of ids) {
     const known = onChannel.get(id);
     if (!known || replace.has(id)) continue;
+    // The copy queued is the one on record, or the start of the next run would take it for a remake.
+    if (uploaded.get(id) !== known) {
+      uploaded.set(id, known);
+      if (!dryRun) await saveUploaded(uploaded);
+    }
     replace.set(id, known);
     console.log(`${id}: https://youtu.be/${known} ${dryRun ? 'would be' : 'is'} replaced by its remake`);
     if (!dryRun) await saveReplace(replace);
