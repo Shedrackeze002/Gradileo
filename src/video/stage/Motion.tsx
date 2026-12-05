@@ -483,7 +483,9 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
   const CART_H = Math.max(42, Math.min(72, 0.5 * S));
   const WHEEL = Math.max(11, Math.min(18, 0.14 * S));
   const X = (m: number) => PAD + (m - el.span[0]) * S;
-  const ground = (lane: number) => top + laneH * (lane + 1) - below;
+  /** A truck's trailer is about a fifth as tall as the truck is long, within readable limits. */
+  const trailerH = (b: MotionBody) => Math.max(72, Math.min(130, 0.3 * widthOf(b) * S));
+  const ground =(lane: number) => top + laneH * (lane + 1) - below;
 
   // How far each body's bumpers are squeezed by a neighbour on the same track.
   const squeeze: Record<string, { l: number; r: number }> = Object.fromEntries(el.bodies.map((b) => [b.id, { l: 0, r: 0 }]));
@@ -502,7 +504,7 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
     const g = ground(b.lane ?? 0);
     const half = (widthOf(b) * S) / 2;
     const cx = X(x);
-    const height = b.fixed ? BLOCK_H * 1.3 : b.shape === 'block' ? BLOCK_H : b.shape === 'cart' ? CART_H + WHEEL + 4 : half * 2;
+    const height = b.fixed ? BLOCK_H * 1.3 : b.shape === 'block' ? BLOCK_H : b.shape === 'cart' ? CART_H + WHEEL + 4 : b.shape === 'truck' ? trailerH(b) + 2 * WHEEL + 2 : half * 2;
     return { left: cx - half, right: cx + half, top: g - height, cx, mid: g - height / 2 };
   };
 
@@ -701,6 +703,48 @@ export function MotionView({ el, st, w, h, plays }: { el: MotionEl; st: ElState 
           <Wheel cx={cl + (cr - cl) * 0.22} cy={g - WHEEL} r={WHEEL} turn={turn} color={c} />
           <Wheel cx={cl + (cr - cl) * 0.78} cy={g - WHEEL} r={WHEEL} turn={turn} color={c} />
           <Text x={k.cx} y={bodyTop + CART_H / 2 - 1} size={Math.min(26, 0.2 * (cr - cl))} weight={700}>
+            {label}
+          </Text>
+        </g>,
+      );
+    } else if (b.shape === 'truck') {
+      // A semi: a box trailer behind, the tractor's cab and hood in front, facing the way it set
+      // off. `u` runs from the back of the truck (0) to its front (L), in pixels.
+      const face = (b.v ?? 0) < 0 ? -1 : 1;
+      const L = k.right - k.left;
+      const front = (face > 0 ? squeeze[b.id].r : squeeze[b.id].l) * S;
+      const back = (face > 0 ? squeeze[b.id].l : squeeze[b.id].r) * S;
+      const at = (u: number) => (face > 0 ? k.left + u : k.right - u);
+      const span = (u0: number, u1: number) => ({ x: Math.min(at(u0), at(u1)), width: Math.abs(at(u1) - at(u0)) });
+      const deck = g - 2 * WHEEL - 2;
+      const tall = trailerH(b);
+      const nose = Math.max(0.8 * L, L - front);
+      const cabBack = 0.755 * L;
+      const cabFront = Math.min(0.9 * L, nose - 0.02 * L);
+      const cabTop = deck - tall * 0.88;
+      const hoodTop = deck - tall * 0.45;
+      const turn = ((face * s.x * S) / WHEEL) * (180 / Math.PI);
+      const trailer = span(Math.min(back, 0.3 * L), 0.735 * L);
+      // The cab's outline, with a slanted windscreen; a crumpled nose is drawn as a zigzag.
+      const crushed = front > 3;
+      const zig = crushed ? [0.15, 0.35, 0.55, 0.75].map((f, i) => `L ${at(nose - (i % 2 ? 0 : 0.012 * L))} ${hoodTop + f * (deck - hoodTop)}`).join(' ') : '';
+      const cab = `M ${at(cabBack)} ${deck} L ${at(cabBack)} ${cabTop + 8} Q ${at(cabBack)} ${cabTop} ${at(cabBack + 8)} ${cabTop} L ${at(cabFront - 0.035 * L)} ${cabTop} L ${at(cabFront)} ${hoodTop} L ${at(nose)} ${hoodTop + 6} ${zig} L ${at(nose)} ${deck} Z`;
+      const glass = `M ${at(cabFront - 0.05 * L)} ${cabTop + 8} L ${at(cabFront - 0.03 * L)} ${cabTop + 8} L ${at(cabFront - 0.006 * L)} ${hoodTop - 6} L ${at(cabFront - 0.05 * L)} ${hoodTop - 6} Z`;
+      // The steer axle stays under the cab as its nose crumples.
+      const wheels = [0.07, 0.15, 0.7, 0.78, Math.min(0.9, Math.max(0.84, (nose - WHEEL - 4) / L))];
+      out.push(
+        <g key={b.id} style={glow}>
+          <line x1={at(Math.min(back, 0.3 * L) + 4)} y1={deck + 3} x2={at(nose - 4)} y2={deck + 3} stroke={c} strokeWidth={6} strokeLinecap="round" />
+          <rect x={trailer.x} y={deck - tall} width={trailer.width} height={tall} rx={6} fill={P.body} />
+          <rect x={trailer.x} y={deck - tall} width={trailer.width} height={tall} rx={6} fill={c} fillOpacity={0.3} stroke={c} strokeWidth={3} />
+          <rect x={trailer.x + 10} y={deck - tall + 8} width={Math.max(0, trailer.width - 20)} height={6} rx={3} fill={P.shine} opacity={0.13} />
+          <path d={cab} fill={P.body} />
+          <path d={cab} fill={c} fillOpacity={0.45} stroke={c} strokeWidth={3} strokeLinejoin="round" />
+          <path d={glass} fill={P.body} stroke={c} strokeWidth={2.5} strokeLinejoin="round" />
+          {wheels.map((u) => (
+            <Wheel key={u} cx={at(u * L)} cy={g - WHEEL} r={WHEEL} turn={turn} color={c} />
+          ))}
+          <Text x={(trailer.x * 2 + trailer.width) / 2} y={deck - tall / 2} size={Math.min(28, 0.12 * trailer.width)} weight={700}>
             {label}
           </Text>
         </g>,

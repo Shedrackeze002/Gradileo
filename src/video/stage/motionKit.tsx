@@ -32,15 +32,18 @@ export const ENERGY: Record<EnergyBar, { name: string; color: string }> = {
   total: { name: 'Total energy', color: NET },
 };
 
-/** A number for a label: whole when it is whole, one decimal otherwise. */
+/** A whole number with commas between its thousands ("4,800,000"). */
+const grouped = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+/** A number for a label: whole when it is whole, one decimal otherwise; from 10,000 up, whole with commas. */
 export const short = (n: number) => {
+  if (Math.abs(n) >= 10000) return grouped(n);
   const r = Math.round(n * 10) / 10;
   return Number.isInteger(r) ? String(r) : r.toFixed(1);
 };
 /** A length read off a picture: to the nearest thousandth, without trailing zeros (0.773, 0.8, 2). */
 export const fine = (n: number) => String(Math.round(n * 1000) / 1000);
-/** A changing number: always one decimal, so it does not jump about, and never "-0.0". */
-export const live = (n: number) => (Math.abs(n) < 0.05 ? '0.0' : n.toFixed(1)).replace('-', '−');
+/** A changing number: always one decimal, so it does not jump about, and never "-0.0"; from 10,000 up, whole with commas (a truck's momentum). */
+export const live = (n: number) => (Math.abs(n) >= 10000 ? grouped(n) : Math.abs(n) < 0.05 ? '0.0' : n.toFixed(1)).replace('-', '−');
 
 /** A velocity to `places` decimal places (one by default); from 10 m/s up it keeps one place, so a bullet is not 199.00 m/s. */
 export const speedText = (n: number, places = 1) => (places <= 1 || Math.abs(n) >= 10 ? live(n) : n.toFixed(places).replace('-', '−'));
