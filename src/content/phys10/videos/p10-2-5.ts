@@ -72,6 +72,7 @@ const video: Explainer = {
   id: 'p10-2-5',
   lessonId: 'p10-2-5',
   title: 'Friction and Air Resistance, Part 1: Friction',
+  style: 'paper',
   thumbnailTitle: 'Friction',
   thumbnail: 'sim',
   summary:
@@ -79,21 +80,27 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Newton’s Laws', title: 'Friction', subtitle: 'The force that acts against sliding' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Friction, Part 1', md: 'Walking on ice is hard.', question: 'What does a dry floor give you that ice does not?' },
+        { kind: 'cards', id: 'floors', size: 'md', rows: [['dry floor', '→', { text: 'grip', tone: 'good', on: true }], ['smooth ice', '→', { text: 'slip', tone: 'opp', on: true }]] },
+      ],
       lines: [
-        { say: 'Friction is the reason a sliding book stops. It is also the reason you can walk at all.', show: 'title' },
-        { say: 'In this lesson, you will see which way friction acts, what makes it larger or smaller, and how quickly it stops a sliding object.' },
+        { say: 'On a dry floor, you can walk, run and stop without thinking about it.', show: ['hook', 'floors.0'] },
+        { say: 'Step onto smooth ice, and suddenly every step is a struggle. Your feet slide out from under you.', show: 'floors.1' },
+        { say: 'Your legs are the same, and so are your shoes. So what does a dry floor give you that ice does not?', show: 'hook.question' },
+        { say: 'The answer is friction. It is the reason a sliding book stops, and also the reason you can walk at all.' },
+        { say: 'By the end of this video, you will know which way friction acts, what makes it larger or smaller, and how quickly it stops a sliding object.' },
       ],
     },
     {
       chapter: 'Against the sliding',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'against the sliding' },
         shove,
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Friction', md: 'The force between two surfaces that touch. It acts **against the sliding** of one over the other.' },
       ],
       lines: [
-        { say: 'This block gets a shove to the right, across a rough floor. Watch the red arrow.', show: ['sim', 'sim.velocity'], play: 'sim.right', playDelay: 3.6 },
+        { say: 'This block gets a shove to the right, across a rough floor. Watch the red arrow.', show: ['step', 'sim', 'sim.velocity'], play: 'sim.right', playDelay: 3.6 },
         { say: 'While the block slid to the right, friction pointed to the left, and it brought the block to rest.', focus: 'sim.block' },
         { say: 'Now the block gets a shove to the left.', play: 'sim.left', playDelay: 1.6 },
         { say: 'This time, friction pointed to the right. Friction is the force between two surfaces that touch, and it always acts against the sliding.', show: 'def', focus: 'sim' },
@@ -102,9 +109,9 @@ const video: Explainer = {
     {
       chapter: 'More friction, less friction',
       layout: 'center',
-      main: [surfaces, { kind: 'text', id: 'oil', size: 'md', md: 'Rough, dry surfaces give **more** friction. A **lubricant**, such as oil, gives **less**.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'more or less friction' }, surfaces, { kind: 'text', id: 'oil', size: 'md', md: 'Rough, dry surfaces give **more** friction. A **lubricant**, such as oil, gives **less**.' }],
       lines: [
-        { say: 'How large is friction? That depends on the two surfaces. The top floor is rough and dry. The bottom floor has been oiled. Both blocks start at four metres per second.', show: ['sim', 'sim.velocity', 'sim.clock'], play: 'sim.go', playDelay: 10 },
+        { say: 'How large is friction? That depends on the two surfaces. The top floor is rough and dry. The bottom floor has been oiled. Both blocks start at four metres per second.', show: ['step', 'sim', 'sim.velocity', 'sim.clock'], play: 'sim.go', playDelay: 10 },
         { say: 'On the rough floor, friction was eight newtons, and the block stopped in one second. On the oiled floor, friction was only two newtons, and the block slid four times as far.', focus: 'sim.bottom' },
         { say: 'Oil is a lubricant. It keeps the two surfaces slightly apart, so they slide past each other with less friction.', show: 'oil', focus: 'sim' },
       ],
@@ -112,7 +119,7 @@ const video: Explainer = {
     {
       chapter: 'Useful, or a nuisance?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'useful or a nuisance?' },
         walk,
         {
           kind: 'table',
@@ -125,7 +132,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Friction does not always slow things down. When you set off walking, your foot pushes backwards on the ground. Friction stops your foot from sliding back, so friction pushes you forwards.', show: ['sim', 'sim.velocity'], play: 'sim.go', playDelay: 8.5 },
+        { say: 'Friction does not always slow things down. When you set off walking, your foot pushes backwards on the ground. Friction stops your foot from sliding back, so friction pushes you forwards.', show: ['step', 'sim', 'sim.velocity'], play: 'sim.go', playDelay: 8.5 },
         { say: 'So friction is often useful. Tyres and shoes grip the ground, and brakes use friction to slow a wheel.', show: ['uses', 'uses.0'], focus: 'sim' },
         { say: 'It can be a nuisance as well. Machine parts rub and wear out, and friction turns some of the energy of motion into heat.', show: 'uses.1' },
       ],
@@ -133,12 +140,12 @@ const video: Explainer = {
     {
       chapter: 'Stopping by friction',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'stopping by friction' },
         stop,
         { kind: 'math', id: 'calc', size: 'md', lines: ['a = \\dfrac{F}{m} = \\dfrac{10\\ \\text{N}}{5\\ \\text{kg}} = 2\\ \\text{m/s}^2 \\qquad t = \\dfrac{6\\ \\text{m/s}}{2\\ \\text{m/s}^2} = \\good{3\\ \\text{s}}'] },
       ],
       lines: [
-        { say: 'You can work out how quickly friction stops something. A five kilogram box slides at six metres per second. The only force along the floor is friction, of ten newtons.', show: ['sim', 'sim.velocity', 'sim.clock'], play: 'sim.ready', playDelay: 8 },
+        { say: 'You can work out how quickly friction stops something. A five kilogram box slides at six metres per second. The only force along the floor is friction, of ten newtons.', show: ['step', 'sim', 'sim.velocity', 'sim.clock'], play: 'sim.ready', playDelay: 8 },
         { say: 'The deceleration is force divided by mass. Ten divided by five is two metres per second squared. So the box loses two metres per second, every second. To lose all six takes three seconds.', show: 'calc' },
         { say: 'Let us check. Watch the clock.', play: 'sim.go', playDelay: 0.8 },
         { say: 'The box came to rest after three seconds, just as we worked out.', focus: 'sim.box' },
@@ -163,26 +170,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'end',
-          check: true,
-          items: [
-            '**Friction** acts between touching surfaces, against the sliding',
-            'Rough, dry surfaces: more friction. Lubricants: less',
-            'Friction can be useful (grip, brakes) or a nuisance (wear, heat)',
-            'Deceleration = friction ÷ mass',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'friction', on: true }, '→', 'against the sliding'],
+            ['rough and dry', '→', 'more', '·', 'oiled', '→', 'less'],
+            ['grip and brakes', '·', 'wear and heat'],
+            ['a', '=', 'friction', '÷', 'mass'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Friction acts between surfaces that touch, against the sliding.', show: 'end.0' },
-        { say: 'Rough, dry surfaces give more friction, and lubricants give less.', show: 'end.1' },
-        { say: 'Friction can be useful, for grip and for brakes, or a nuisance that wears parts out and wastes energy as heat.', show: 'end.2' },
-        { say: 'And to find how quickly friction slows an object, divide the friction by the mass.', show: 'end.3' },
+        { say: 'So, to recap. Friction acts between surfaces that touch, against the sliding.', show: ['step', 'recap.0'] },
+        { say: 'Rough, dry surfaces give more friction, and lubricants give less.', show: 'recap.1' },
+        { say: 'Friction can be useful, for grip and for brakes, or a nuisance that wears parts out and wastes energy as heat.', show: 'recap.2' },
+        { say: 'And to find how quickly friction slows an object, divide the friction by the mass.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to walking',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to walking', md: 'Friction pushes you forward.' },
+        { kind: 'cards', id: 'walk', size: 'md', rows: [['foot slides back', '→', { text: 'friction points forward', tone: 'good', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to walking. Each time you take a step, your foot pushes backwards against the floor.', show: 'end' },
+        { say: 'Friction always acts against sliding. Your foot would slide backwards, so friction on your foot points forwards, and that forward force is what moves you along.', show: 'walk' },
+        { say: 'On smooth ice, there is very little friction, so your foot just slides back, and you go nowhere. That is why people put grit on icy paths in winter.' },
       ],
     },
   ],

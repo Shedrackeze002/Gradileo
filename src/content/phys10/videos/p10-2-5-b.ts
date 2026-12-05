@@ -80,6 +80,7 @@ const video: Explainer = {
   id: 'p10-2-5-b',
   lessonId: 'p10-2-5',
   title: 'Friction and Air Resistance, Part 2: Air Resistance',
+  style: 'paper',
   thumbnailTitle: 'Air Resistance',
   thumbnail: 'sim',
   summary:
@@ -87,22 +88,27 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Newton’s Laws', title: 'Air Resistance', subtitle: 'Why a skydiver stops speeding up' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Air Resistance', md: 'A skydiver falls for nearly a minute.', question: 'Why does she not keep speeding up?' },
+        { kind: 'art', id: 'art', height: 220, items: [{ draw: 'parachute', tone: 'opp', size: 1.2 }] },
+      ],
       lines: [
-        { say: 'A skydiver steps out of a plane, and starts to fall. Yet the skydiver does not keep speeding up all the way to the ground.', show: 'title' },
-        { say: 'In this lesson, you will see the force that stops the speed from growing, and what a parachute does to it.' },
+        { say: 'A skydiver steps out of a plane, about four kilometres up, and starts to fall.', show: 'hook' },
+        { say: 'Gravity pulls her down the whole way. So you might expect her to go faster and faster, every second, until she opens her parachute.' },
+        { say: 'But she does not. After ten seconds or so, her speed stops growing. Why?', show: 'hook.question' },
+        { say: 'By the end of this video, you will see the force that stops the speed from growing, and what a parachute does to it.', show: 'art.0' },
       ],
     },
     {
       chapter: 'A skydiver’s fall',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a skydiver’s fall' },
         jump,
         { kind: 'text', id: 'rule', size: 'md', md: '**Air resistance** acts against the motion, and **grows** with **speed**.' },
         { kind: 'text', id: 'def', size: 'md', md: 'At **terminal velocity**, **air resistance equals weight**.' },
       ],
       lines: [
-        { say: 'Here is a skydiver with a mass of seventy kilograms. On Earth, g is nine point eight newtons per kilogram, so the weight is six hundred and eighty-six newtons.', show: ['sim', 'sim.clock'], play: 'sim.ready', playDelay: 6 },
+        { say: 'Here is a skydiver with a mass of seventy kilograms. On Earth, g is nine point eight newtons per kilogram, so the weight is six hundred and eighty-six newtons.', show: ['step', 'sim', 'sim.clock'], play: 'sim.ready', playDelay: 6 },
         { say: 'The air pushes back on anything that moves through it. This force is called air resistance. It acts against the motion, and it grows as the object moves faster.', show: 'rule' },
         { say: 'Just after the jump, the skydiver is slow, so the air resistance is small. The weight is much larger, and the skydiver speeds up quickly.', show: ['sim.velocity', 'sim.net', 'sim.graph'], play: 'sim.jump', playDelay: 0.6 },
         { say: 'As the speed grows, the air resistance grows with it, and the net force shrinks. The skydiver is still speeding up, but more and more gently. On the graph, the line starts to level off.', play: 'sim.faster', playDelay: 0.4 },
@@ -113,9 +119,9 @@ const video: Explainer = {
     {
       chapter: 'The parachute',
       layout: 'center',
-      main: [chute, { kind: 'text', id: 'big', size: 'md', md: 'A larger **area** facing the air gives more air resistance.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the parachute' }, chute, { kind: 'text', id: 'big', size: 'md', md: 'A larger **area** facing the air gives more air resistance.' }],
       lines: [
-        { say: 'Air resistance is also larger for a larger area facing the air. Here, the skydiver is falling at terminal velocity, and is about to open a parachute.', show: ['sim', 'sim.clock', 'sim.velocity', 'sim.net', 'sim.graph'], play: 'sim.fall', playDelay: 7 },
+        { say: 'Air resistance is also larger for a larger area facing the air. Here, the skydiver is falling at terminal velocity, and is about to open a parachute.', show: ['step', 'sim', 'sim.clock', 'sim.velocity', 'sim.net', 'sim.graph'], play: 'sim.fall', playDelay: 7 },
         { say: 'The parachute opens. Its huge area makes the air resistance much larger than the weight. The net force now points upwards, so the skydiver slows down.', show: 'big', play: 'sim.open', playDelay: 0.3 },
         { say: 'As the skydiver slows, the air resistance shrinks again, until it equals the weight once more. The skydiver has reached a new, lower terminal velocity, slow enough to land safely.', play: 'sim.settle', playDelay: 0.3 },
       ],
@@ -123,9 +129,9 @@ const video: Explainer = {
     {
       chapter: 'Do heavy things fall faster?',
       layout: 'center',
-      main: [drop, { kind: 'text', id: 'noair', size: 'md', md: 'With **no air**, all objects fall **together**.' }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'do heavy things fall faster?' }, drop, { kind: 'text', id: 'noair', size: 'md', md: 'With **no air**, all objects fall **together**.' }],
       lines: [
-        { say: 'Do heavy things always fall faster? On Earth, drop a hammer and a feather at the same moment.', show: ['sim', 'sim.velocity', 'sim.clock'], play: 'sim.earth', playDelay: 5.6 },
+        { say: 'Do heavy things always fall faster? On Earth, drop a hammer and a feather at the same moment.', show: ['step', 'sim', 'sim.velocity', 'sim.clock'], play: 'sim.earth', playDelay: 5.6 },
         { say: 'The hammer wins easily. But that is only because air resistance is large, compared with the tiny weight of the feather.', focus: 'sim.feather' },
         { say: 'Now try it on the Moon, where there is no air at all.', play: 'sim.moon', playDelay: 2.4 },
         { say: 'They fall side by side, and land at the same moment. Astronauts really did this experiment on the Moon. With no air, all objects fall together.', show: 'noair', focus: 'sim' },
@@ -150,27 +156,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'end',
-          check: true,
-          items: [
-            '**Air resistance** acts against motion through the air',
-            'It grows with **speed** and with **area**',
-            '**Terminal velocity**: air resistance equals weight, so the velocity is steady',
-            'A parachute gives a much lower terminal velocity',
-            'With no air, all objects fall together',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'air resistance', on: true }, '→', 'grows with speed and area'],
+            ['air resistance', '=', 'weight', '→', { text: 'terminal velocity', tone: 'good', on: true }],
+            ['parachute', '→', 'more area', '→', 'slower'],
+            ['no air', '→', 'all fall together'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Air resistance acts against motion through the air, and it grows with speed and with area.', show: ['end.0', 'end.1'] },
-        { say: 'A falling object speeds up until the air resistance equals its weight. Then it falls at its terminal velocity.', show: 'end.2' },
-        { say: 'A parachute makes the air resistance larger, so the skydiver slows to a much lower terminal velocity.', show: 'end.3' },
-        { say: 'And with no air, all objects fall together.', show: 'end.4' },
+        { say: 'So, to recap. Air resistance acts against motion through the air, and it grows with speed and with area.', show: ['step', 'recap.0'] },
+        { say: 'A falling object speeds up until the air resistance equals its weight. Then it falls at its terminal velocity.', show: 'recap.1' },
+        { say: 'A parachute makes the air resistance larger, so the skydiver slows to a much lower terminal velocity.', show: 'recap.2' },
+        { say: 'And with no air, all objects fall together.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'A jump from the edge of space',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'October 2012', md: 'A jump from 39 kilometres up.' },
+        { kind: 'cards', id: 'thin', size: 'md', rows: [['thin air', '→', 'little air resistance', '→', { text: 'faster than sound', tone: 'opp', on: true }]] },
+      ],
+      lines: [
+        { say: 'One last story. In October twenty twelve, the skydiver Felix Baumgartner jumped from a balloon about thirty-nine kilometres above the ground.', caption: 'One last story. In October 2012, the skydiver Felix Baumgartner jumped from a balloon about 39 kilometres above the ground.', show: 'end' },
+        { say: 'Up there, the air is so thin that there is hardly any air resistance. So he kept speeding up for much longer than a normal skydiver does.', show: 'thin' },
+        { say: 'He reached more than thirteen hundred kilometres per hour, faster than the speed of sound, before the thicker air lower down slowed him again. He landed safely under his parachute.' },
       ],
     },
   ],

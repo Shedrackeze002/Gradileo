@@ -94,22 +94,28 @@ const video: Explainer = {
   id: 'p10-3-4',
   lessonId: 'p10-3-4',
   title: 'Conservation of Energy',
+  style: 'paper',
   thumbnail: 'sim',
   summary:
     'Energy is never created or destroyed: it only moves from one store to another. Watch the energy bars of a falling ball, a pendulum and a roller coaster as height turns into speed and back, and see where the energy goes when friction brings a car to rest.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Work, Energy and Power', title: 'Conservation of Energy', subtitle: 'Where energy goes, and why it never runs out' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Conservation of Energy', md: 'After the first hill, a roller coaster has no engine.', question: 'So how does it climb the next hill?' },
+        { kind: 'cards', id: 'ride', size: 'md', rows: [['pulled to the top', '→', 'let go', '→', 'down', '→', 'up again']] },
+      ],
       lines: [
-        { say: 'A roller coaster is pulled to the top of its first hill, and then let go. From there, no engine drives it. Yet it races down, and climbs the next hill.', show: 'title' },
-        { say: 'It runs on energy that is passed back and forth between height and motion. The rule behind it is one of the most important in all of science.' },
+        { say: 'A roller coaster is pulled slowly to the top of its first hill.', show: 'hook' },
+        { say: 'Then it is let go. From there, no engine drives it. Yet it races down, and climbs the next hill, and the one after that.', show: 'ride' },
+        { say: 'With no engine, where does the energy to climb come from?', show: 'hook.question' },
+        { say: 'It runs on energy that is passed back and forth between height and motion. By the end of this video, you will know the rule behind it, one of the most important in all of science.' },
       ],
     },
     {
       chapter: 'A falling ball',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a falling ball' },
         ball,
         {
           kind: 'math',
@@ -119,7 +125,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Start with something simple. A two kilogram ball is held two and a half metres above the ground.', show: 'sim', play: 'sim.hold', playDelay: 2.5 },
+        { say: 'Start with something simple. A two kilogram ball is held two and a half metres above the ground.', show: ['step', 'sim'], play: 'sim.hold', playDelay: 2.5 },
         {
           say: 'On Earth, g is nine point eight newtons per kilogram. So its gravitational potential energy, m g h, is two, times nine point eight, times two point five. That is forty-nine joules. The ball is not moving, so it has no kinetic energy yet.',
           show: 'sim.energy',
@@ -134,9 +140,9 @@ const video: Explainer = {
     {
       chapter: 'A pendulum',
       layout: 'center',
-      main: [pendulum, { kind: 'text', id: 'law', size: 'md', md: '**Conservation of energy**: energy is never created or destroyed. It only moves between stores.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a pendulum' }, pendulum, { kind: 'text', id: 'law', size: 'md', md: '**Conservation of energy**: energy is never created or destroyed. It only moves between stores.' }],
       lines: [
-        { say: 'A pendulum passes energy back and forth again and again. This one kilogram bob is held one metre above the lowest point of its swing, so it starts with nine point eight joules of potential energy.', show: ['sim', 'sim.height', 'sim.energy', 'sim.total'] },
+        { say: 'A pendulum passes energy back and forth again and again. This one kilogram bob is held one metre above the lowest point of its swing, so it starts with nine point eight joules of potential energy.', show: ['step', 'sim', 'sim.height', 'sim.energy', 'sim.total'] },
         { say: 'Let it go, and stop it at the bottom.', show: 'sim.velocity', play: 'sim.down', playDelay: 1.2 },
         { say: 'At the bottom it is at its lowest and its fastest. All nine point eight joules are kinetic energy now.', focus: 'sim.bob' },
         { say: 'Now let it swing. At each end it stops for an instant, and all of its energy is potential. At the bottom, all of it is kinetic. And the total never changes.', play: 'sim.swing', playDelay: 0.5 },
@@ -146,9 +152,9 @@ const video: Explainer = {
     {
       chapter: 'A roller coaster',
       layout: 'center',
-      main: [coaster, { kind: 'math', id: 'share', size: 'md', lines: ['\\good{\\text{kinetic}} = \\thc{\\text{total}} - \\hyp{\\text{potential}} = 490 - 196 = \\good{294\\ \\text{J}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a roller coaster' }, coaster, { kind: 'math', id: 'share', size: 'md', lines: ['\\good{\\text{kinetic}} = \\thc{\\text{total}} - \\hyp{\\text{potential}} = 490 - 196 = \\good{294\\ \\text{J}}'] }],
       lines: [
-        { say: 'Back to the roller coaster. This model car has a mass of ten kilograms, and it starts at rest, five metres up. Ten, times nine point eight, times five, gives it four hundred and ninety joules of potential energy.', show: ['sim', 'sim.height', 'sim.energy', 'sim.total'] },
+        { say: 'Back to the roller coaster. This model car has a mass of ten kilograms, and it starts at rest, five metres up. Ten, times nine point eight, times five, gives it four hundred and ninety joules of potential energy.', show: ['step', 'sim', 'sim.height', 'sim.energy', 'sim.total'] },
         { say: 'There is no engine, and we will ignore friction. Let it go, and stop it at the top of the second hill.', show: 'sim.velocity', play: 'sim.hill', playDelay: 3 },
         { say: 'This hill is two metres high, so the car has one hundred and ninety-six joules of potential energy here. The total is still four hundred and ninety, so the rest must be kinetic energy. Four hundred and ninety, take away one hundred and ninety-six, is two hundred and ninety-four joules.', show: 'share' },
         { say: 'Now let it run on. In the next dip, every joule is kinetic again. So how high can the car climb on the last hill?', play: 'sim.climb', playDelay: 1 },
@@ -158,9 +164,9 @@ const video: Explainer = {
     {
       chapter: 'Where does the energy go?',
       layout: 'center',
-      main: [rough, { kind: 'text', id: 'used', size: 'md', md: 'Energy is **never used up**. Friction moves it to **heat** in the surroundings.' }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'where does the energy go?' }, rough, { kind: 'text', id: 'used', size: 'md', md: 'Energy is **never used up**. Friction moves it to **heat** in the surroundings.' }],
       lines: [
-        { say: 'Real tracks are not perfectly smooth. Here is the same car, three metres up one side of a dip, with two hundred and ninety-four joules. This time, friction acts along the track.', show: ['sim', 'sim.height', 'sim.energy', 'sim.total', 'sim.velocity'] },
+        { say: 'Real tracks are not perfectly smooth. Here is the same car, three metres up one side of a dip, with two hundred and ninety-four joules. This time, friction acts along the track.', show: ['step', 'sim', 'sim.height', 'sim.energy', 'sim.total', 'sim.velocity'] },
         { say: 'Let it go. Each time, it climbs a little less high than before. Its kinetic and potential energy are draining away, and a new bar is growing: heat.', play: 'sim.go', playDelay: 0.8 },
         { say: 'Friction warms the wheels, the track and the air around them. And look at the total. It has not changed at all.' },
         { say: 'The car has stopped, but its energy has not been destroyed. All two hundred and ninety-four joules are now heat, spread into the surroundings.', focus: 'sim.car' },
@@ -186,26 +192,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'end',
-          check: true,
-          items: [
-            'Energy is never created or destroyed: it only moves between stores',
-            'Falling: potential energy becomes kinetic energy. Rising: the reverse',
-            'With no friction, kinetic + potential energy stays the same',
-            'Friction and air resistance move energy to heat',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'energy', on: true }, '→', 'never created or destroyed'],
+            ['falling', '→', 'potential to kinetic'],
+            ['kinetic', '+', 'potential', '=', 'the same total'],
+            ['friction', '→', { text: 'heat', tone: 'opp', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Energy is never created or destroyed. It only moves from one store to another.', show: 'end.0' },
-        { say: 'As something falls, potential energy becomes kinetic energy. As it rises, the reverse happens.', show: 'end.1' },
-        { say: 'With no friction, the kinetic and potential energy always add up to the same total.', show: 'end.2' },
-        { say: 'And friction and air resistance do not destroy energy. They move it to heat.', show: 'end.3' },
+        { say: 'So, to recap. Energy is never created or destroyed. It only moves from one store to another.', show: ['step', 'recap.0'] },
+        { say: 'As something falls, potential energy becomes kinetic energy. As it rises, the reverse happens.', show: 'recap.1' },
+        { say: 'With no friction, the kinetic and potential energy always add up to the same total.', show: 'recap.2' },
+        { say: 'And friction and air resistance do not destroy energy. They move it to heat.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Falling weights and warm water',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'The eighteen-forties', md: 'Falling weights that warmed water.' },
+        { kind: 'cards', id: 'joule', size: 'md', rows: [['falling weights', '→', 'spinning paddles', '→', { text: 'warmer water', tone: 'opp', on: true }]] },
+      ],
+      lines: [
+        { say: 'One last story. In the eighteen-forties, an English brewer’s son called James Joule built a strange machine.', show: 'end' },
+        { say: 'Falling weights turned a paddle wheel inside a tank of water. As the weights fell, the paddles churned the water, and the water became very slightly warmer.', show: 'joule' },
+        { say: 'Joule measured how much the water warmed for each metre the weights fell. He showed that the energy lost from height did not vanish. It became heat. That is why the unit of energy, the joule, is named after him.' },
       ],
     },
   ],
