@@ -4,6 +4,7 @@ const video: Explainer = {
   id: 'c10-2-3',
   lessonId: 'c10-2-3',
   title: 'Electron Shells, Part 1: Filling the Shells',
+  style: 'paper',
   thumbnailTitle: 'Filling the Shells',
   thumbnail: 'cl',
   summary:
@@ -11,18 +12,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atoms and the Periodic Table · Part 1', title: 'Filling the Shells', subtitle: 'Where the electrons go' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Electron shells', md: 'Strontium burns red, sodium yellow, copper blue-green.', question: 'Where do firework colours come from?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Sr', '→', 'red', '·', 'Na', '→', 'yellow', '·', 'Cu', '→', 'green']] },
+      ],
       lines: [
-        { say: 'Fireworks get their colours from compounds of metals: strontium gives red, sodium gives yellow-orange, and copper gives blue-green.', show: 'title' },
-        { say: 'The heat pushes electrons out to higher energy levels. As they drop back, they give out the extra energy as light, and each element gives its own colours.' },
-        { say: 'In this lesson, you will see how electrons fill these levels, called shells. This part fills the shells. Part two writes the arrangements of the first twenty elements, and part three links them to the periodic table.' },
+        { say: 'Fireworks get their colours from compounds of metals: strontium gives red, sodium gives yellow-orange, and copper gives blue-green.', show: 'hook' },
+        { say: 'Each metal always gives its own colour, every time.', show: 'x' },
+        { say: 'So where do the colours come from, inside an atom?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know how electrons are arranged in shells, and be able to write an electron arrangement.' },
       ],
     },
     {
       chapter: 'Electron shells',
       layout: 'split',
       leftWidth: 560,
-      left: [{
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'electron shells' }, {
           kind: 'atoms',
           id: 'ca',
           span: [6.8, 6.8],
@@ -36,7 +41,7 @@ const video: Explainer = {
         { kind: 'bullets', id: 'b', items: ['first shell: up to **2** electrons', 'second shell: up to **8**', 'third shell: **8**, then the fourth shell takes the next **2**'] },
       ],
       lines: [
-        { say: 'An electron shell, or energy level, is a region at a particular distance from the nucleus where electrons are found.', show: ['def', 'ca', 'ca.labels'] },
+        { say: 'An electron shell, or energy level, is a region at a particular distance from the nucleus where electrons are found.', show: ['step', 'def', 'ca', 'ca.labels'] },
         { say: 'The shell closest to the nucleus has the lowest energy, and it fills first.' },
         { say: 'Each shell holds only a limited number of electrons. For the first twenty elements, the first shell holds up to two,', show: ['b.0', 'ca.arrangement'], play: 'ca.s1', focus: 'b.0' },
         { say: 'the second shell holds up to eight,', show: 'b.1', play: 'ca.s2', focus: 'b.1' },
@@ -48,7 +53,7 @@ const video: Explainer = {
       chapter: 'Electron arrangement',
       layout: 'split',
       leftWidth: 560,
-      left: [{
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'electron arrangement' }, {
           kind: 'atoms',
           id: 'na',
           span: [5.6, 5.6],
@@ -62,7 +67,7 @@ const video: Explainer = {
         { kind: 'text', id: 'arr', size: 'xl', md: 'Sodium: **2,8,1**' },
       ],
       lines: [
-        { say: 'The electron arrangement of an atom lists the number of electrons in each shell, from the innermost shell outwards, separated by commas.', show: 'def' },
+        { say: 'The electron arrangement of an atom lists the number of electrons in each shell, from the innermost shell outwards, separated by commas.', show: ['step', 'def'] },
         { say: 'Sodium has eleven electrons, arranged two, eight, one: two in the first shell,', show: ['arr', 'na', 'na.labels', 'na.arrangement'], play: 'na.s1', focus: 'na' },
         { say: 'eight in the second,', play: 'na.s2', focus: 'na' },
         { say: 'and one in the third.', play: 'na.s3', focus: 'na' },
@@ -73,7 +78,7 @@ const video: Explainer = {
       chapter: 'Chlorine, step by step',
       layout: 'split',
       leftWidth: 560,
-      left: [{
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'chlorine, step by step' }, {
           kind: 'atoms',
           id: 'cl',
           span: [5.6, 5.6],
@@ -92,7 +97,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Write the electron arrangement of chlorine, atomic number seventeen. A neutral chlorine atom has seventeen electrons.', show: ['m.0', 'cl', 'cl.labels'], focus: 'm.0' },
+        { say: 'Write the electron arrangement of chlorine, atomic number seventeen. A neutral chlorine atom has seventeen electrons.', show: ['step', 'm.0', 'cl', 'cl.labels'], focus: 'm.0' },
         { say: 'The first shell takes two, leaving seventeen minus two: fifteen.', show: ['m.1', 'cl.arrangement'], play: 'cl.s1', focus: 'm.1' },
         { say: 'The second shell takes eight, leaving fifteen minus eight: seven.', show: 'm.2', play: 'cl.s2', focus: 'm.2' },
         { say: 'The third shell takes the last seven. So chlorine is two, eight, seven.', show: ['m.3', 'm.4'], play: 'cl.s3', focus: 'm.4' },
@@ -118,24 +123,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Electrons fill **shells** (energy levels) from the inside out.',
-            'For the first $20$ elements, the shells hold **2, 8, 8, 2**.',
-            'An **electron arrangement**, such as 2,8,7 for chlorine, lists the electrons in each shell from the inside out.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['electrons', '→', 'shells', '·', 'inside out'],
+            ['2', '·', '8', '·', '8', '·', '2'],
+            ['chlorine', '=', { text: '2, 8, 7', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Electrons fill shells, or energy levels, from the inside out.', show: 'sum.0' },
-        { say: 'For the first twenty elements, the shells hold two, then eight, then eight, then two.', show: 'sum.1' },
-        { say: 'And an electron arrangement lists the electrons in each shell, from the inside out: chlorine is two, eight, seven. In part two, you will write the arrangements of all of the first twenty elements. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Electrons fill shells, or energy levels, from the inside out.', show: ['step', 'recap.0'] },
+        { say: 'For the first twenty elements, the shells hold two, then eight, then eight, then two.', show: 'recap.1' },
+        { say: 'And an electron arrangement lists the electrons in each shell, from the inside out: chlorine is two, eight, seven.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the fireworks',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the fireworks', md: 'Electrons jump up, then fall back.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['heat', '→', 'higher shell', '→', 'drop back', '→', { text: 'light', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the fireworks. The heat pushes electrons out to higher energy levels, further from the nucleus.', show: ['end', 'ans.0'] },
+        { say: 'As they drop back, they give out the extra energy as light. Each element has its own spacing of energy levels, so it gives out its own colour. In part two, you will write the arrangements of all of the first twenty elements. See you there!' },
       ],
     },
   ],

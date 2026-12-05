@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c10-1-4-b',
   lessonId: 'c10-1-4',
   title: 'Physical and Chemical Change, Part 2: Physical and Chemical Properties',
+  style: 'paper',
   thumbnailTitle: 'Physical and Chemical Properties',
   thumbnail: 'bw',
   summary:
@@ -12,17 +13,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter and the Particle Model · Part 2', title: 'Physical and Chemical Properties', subtitle: 'When evidence misleads, and how substances behave' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Physical and chemical properties', md: 'Boiling water bubbles. A bulb gives out light.', question: 'Has either made a new substance?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['bubbles', '·', 'light', '·', 'heat']] },
+      ],
       lines: [
-        { say: 'Boiling water is full of bubbles, and a light bulb gives out heat and light. Yet neither one makes a new substance.', show: 'title' },
-        { say: 'In this part, you will see when evidence can mislead you, and sort the properties of substances into physical and chemical properties.' },
+        { say: 'Gas bubbles and light are both signs of a chemical change.', show: 'hook' },
+        { say: 'Yet boiling water is full of bubbles, and a light bulb gives out heat and light.', show: 'x' },
+        { say: 'Has either of them made a new substance?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see when evidence can mislead you, and sort properties into physical and chemical ones.' },
       ],
     },
     {
       chapter: 'When evidence misleads',
       layout: 'split',
       leftWidth: 440,
-      left: [boilingWater('bw', 420)],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'when evidence misleads' }, boilingWater('bw', 420)],
       right: [
         { kind: 'callout', id: 'key', tone: 'key', title: 'The real question', md: 'Is a **new substance** made?' },
         {
@@ -37,7 +43,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Evidence can mislead you, so always come back to the real question: is a new substance made?', show: 'key' },
+        { say: 'Evidence can mislead you, so always come back to the real question: is a new substance made?', show: ['step', 'key'] },
         { say: 'Bubbles form when water boils, but the bubbles are water vapour: the same substance in a different state. Watch the molecules: they fly apart, but every one is still a water molecule. Boiling is physical.', show: ['ex.0', 'bw', 'bw.thermo'], play: 'bw.boil' },
         { say: 'A glowing light bulb filament is still the same metal, and it stops glowing when it is switched off. Physical.', show: 'ex.1' },
         { say: 'Melting ice takes in energy, but melted ice is still water. And the fog around dry ice is tiny droplets of water condensed from the air. Both physical.', show: ['ex.2', 'ex.3'] },
@@ -47,12 +53,12 @@ const video: Explainer = {
     {
       chapter: 'Two kinds of property',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'two kinds of property' },
         { kind: 'callout', id: 'phys', tone: 'definition', title: 'Physical property', md: 'Observed or measured **without** making a new substance: colour, state, smell, melting and boiling points, density, hardness, solubility, conductivity, magnetism.' },
         { kind: 'callout', id: 'chem', tone: 'definition', title: 'Chemical property', md: 'How the substance **reacts** to make new substances: whether it is **flammable**, reacts with water, air or acids, breaks down when heated, or does **not** react.' },
       ],
       lines: [
-        { say: 'A property is a characteristic that helps you describe or identify a substance.' },
+        { show: 'step', say: 'A property is a characteristic that helps you describe or identify a substance.' },
         { say: 'A physical property can be observed or measured without changing the substance into a new one: its colour, its melting point, its density, or whether it conducts electricity or is magnetic.', show: 'phys' },
         { say: 'A chemical property describes how the substance reacts to make new substances: whether it is flammable, whether it reacts with water, air or acids, and whether it breaks down when heated.', show: 'chem' },
         { say: 'A physical property needs only looking or measuring. A chemical property needs a reaction, and afterwards, the substance you tested has become something else.' },
@@ -61,7 +67,7 @@ const video: Explainer = {
     {
       chapter: 'Three substances',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'three substances' },
         {
           kind: 'table',
           id: 't',
@@ -74,19 +80,19 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Magnesium is silvery grey and melts at six hundred fifty degrees Celsius: physical properties. It burns in air with a bright white flame: a chemical property.', show: 't.0', focus: 't.0' },
+        { say: 'Magnesium is silvery grey and melts at six hundred fifty degrees Celsius: physical properties. It burns in air with a bright white flame: a chemical property.', show: ['step', 't.0'], focus: 't.0' },
         { say: 'Ethanol is a colourless liquid that boils at seventy-eight degrees, and it is flammable. Gold is yellow and shiny, and it does not react with air, so it never tarnishes.', show: ['t.1', 't.2'], focus: ['t.1', 't.2'] },
       ],
     },
     {
       chapter: 'Sorting properties',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'sorting properties' },
         { kind: 'text', id: 'q', size: 'md', md: 'Which are chemical properties of iron? (a) It is attracted to a magnet. (b) It rusts in damp air. (c) It melts at $1538^\\circ\\text{C}$. (d) It reacts with sulfur when heated.' },
         { kind: 'bullets', id: 'steps', items: ['(a) and (c) can be observed or measured without making anything new: **physical**.', '(b) and (d) are reactions that make rust and iron sulfide: **chemical**.'] },
       ],
       lines: [
-        { say: 'Which of these are chemical properties of iron? It is attracted to a magnet; it rusts in damp air; it melts at a high temperature; it reacts with sulfur when heated.', show: 'q' },
+        { say: 'Which of these are chemical properties of iron? It is attracted to a magnet; it rusts in damp air; it melts at a high temperature; it reacts with sulfur when heated.', show: ['step', 'q'] },
         { say: 'Being magnetic, and the melting point, can be observed or measured without turning the iron into anything new. They are physical properties.', show: 'steps.0' },
         { say: 'Rusting and reacting with sulfur make new substances, rust and iron sulfide, so those two are the chemical properties.', show: 'steps.1' },
       ],
@@ -94,9 +100,9 @@ const video: Explainer = {
     {
       chapter: 'Not reacting counts',
       layout: 'center',
-      main: [{ kind: 'callout', id: 'oops', tone: 'mistake', title: 'Not reacting is a chemical property', md: '“Gold does not react with air” describes how gold behaves in reactions, so it is a **chemical** property. So is “carbon dioxide does not burn”.' }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'not reacting counts' }, { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Not reacting is a chemical property', md: '“Gold does not react with air” describes how gold behaves in reactions, so it is a **chemical** property. So is “carbon dioxide does not burn”.' }],
       lines: [
-        { say: 'Watch out: not reacting is a chemical property too. Gold does not react with air, and carbon dioxide does not burn. Both describe how a substance behaves in reactions.', show: 'oops' },
+        { say: 'Watch out: not reacting is a chemical property too. Gold does not react with air, and carbon dioxide does not burn. Both describe how a substance behaves in reactions.', show: ['step', 'oops'] },
       ],
     },
     {
@@ -118,24 +124,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Evidence can mislead: always ask whether a **new substance** is made.',
-            '**Physical properties**: observed or measured without making a new substance.',
-            '**Chemical properties**: how a substance reacts, or does not react.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['evidence', '→', { text: 'ask: is anything new made?', on: true }],
+            ['physical property', '→', 'observe without a reaction'],
+            ['chemical property', '→', 'how it reacts, or not'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Evidence can mislead, so always ask whether a new substance is made.', show: 'sum.0' },
-        { say: 'Physical properties can be observed or measured without making a new substance.', show: 'sum.1' },
-        { say: 'Chemical properties describe how a substance reacts, or does not react. In part three, you will meet one of the most useful physical properties of all: density. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Evidence can mislead, so always ask whether a new substance is made.', show: ['step', 'recap.0'] },
+        { say: 'Physical properties can be observed or measured without making a new substance.', show: 'recap.1' },
+        { say: 'Chemical properties describe how a substance reacts, or does not react.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the bubbles',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the bubbles', md: 'Neither makes a new substance.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['steam', '=', 'water', '·', 'bulb', '→', { text: 'still the same filament', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the bubbles and the bulb. The bubbles in boiling water are steam, which is still water, so nothing new is made.', show: ['end', 'ans.0'] },
+        { say: 'The bulb’s filament glows because electricity heats it, and it is the same metal afterwards. The signs looked like a reaction, but both changes are physical. In part three, you will meet one of the most useful physical properties of all: density. See you there!' },
       ],
     },
   ],

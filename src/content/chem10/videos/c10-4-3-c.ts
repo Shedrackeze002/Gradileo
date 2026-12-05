@@ -25,6 +25,7 @@ const video: Explainer = {
   id: 'c10-4-3-c',
   lessonId: 'c10-4-3',
   title: 'Types of Reactions, Part 3: Displacement and Reactivity',
+  style: 'paper',
   thumbnailTitle: 'Displacement and Reactivity',
   thumbnail: 'zn',
   summary:
@@ -32,23 +33,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Reactions · Part 3', title: 'Displacement and Reactivity', subtitle: 'Will it react?' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Predicting displacement', md: 'Zinc and silver strips in copper sulfate.', question: 'Why is only one coated with copper?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['zinc', '→', 'coated', '·', 'silver', '→', 'nothing']] },
+      ],
       lines: [
-        { say: 'Dip a strip of zinc into blue copper two sulfate solution, and it is soon coated with copper. Dip a strip of silver in, and nothing happens at all.', caption: 'Dip a strip of zinc into blue copper(II) sulfate solution, and it is soon coated with copper. Dip a strip of silver in, and nothing happens at all.', show: 'title' },
-        { say: 'In this part, you will use a reactivity order to predict whether a single displacement happens, and what it makes.' },
+        { say: 'Dip a strip of zinc into blue copper sulfate solution, and it is soon coated with copper.', show: 'hook' },
+        { say: 'Dip a strip of silver into the same solution, and nothing happens at all.', show: 'x' },
+        { say: 'Both are metals. So why does only zinc react?', show: 'hook.question' },
+        { say: 'By the end of this part, you will use a reactivity order to predict whether a single displacement happens.' },
       ],
     },
     {
       chapter: 'A reactivity series',
       layout: 'split',
       leftWidth: 440,
-      left: [series()],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'a reactivity series' }, series()],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Reactivity series', md: 'A list of metals from the **most reactive** to the least.' },
         { kind: 'callout', id: 'rule', tone: 'key', title: 'Displacement', md: 'A **more reactive** metal displaces a less reactive metal from a solution of its compound. A less reactive metal cannot: **no reaction**.' },
       ],
       lines: [
-        { say: 'Whether a single displacement happens depends on how reactive the elements are. A reactivity series lists metals from the most reactive to the least.', show: ['def', 'rs.up', 'rs.up-label', ...METALS.map((m) => `rs.${m}`)] },
+        { say: 'Whether a single displacement happens depends on how reactive the elements are. A reactivity series lists metals from the most reactive to the least.', show: ['step', 'def', 'rs.up', 'rs.up-label', ...METALS.map((m) => `rs.${m}`)] },
         { say: 'Here is the order this lesson uses, most reactive first: magnesium, zinc, iron, hydrogen, copper and silver. A question always gives you the order to use.' },
         { say: 'A more reactive metal displaces a less reactive metal from a solution of its compound. A less reactive metal cannot displace a more reactive one, so then there is no reaction.', show: 'rule' },
       ],
@@ -56,12 +62,12 @@ const video: Explainer = {
     {
       chapter: 'Zinc, then silver',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'zinc, then silver' },
         swap,
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{Zn(s) + CuSO4(aq) -> ZnSO4(aq) + Cu(s)}', '\\text{silver} + \\text{copper(II) sulfate} \\rightarrow \\text{no reaction}'] },
       ],
       lines: [
-        { say: 'A piece of zinc is placed in copper two sulfate solution. Zinc is above copper in the order, so it is more reactive, and it displaces the copper.', caption: 'A piece of zinc is placed in copper(II) sulfate solution. Zinc is above copper in the order, so it is more reactive, and it displaces the copper.', show: ['zn.zn', 'zn.p1', 'zn.cs'] },
+        { say: 'A piece of zinc is placed in copper two sulfate solution. Zinc is above copper in the order, so it is more reactive, and it displaces the copper.', caption: 'A piece of zinc is placed in copper(II) sulfate solution. Zinc is above copper in the order, so it is more reactive, and it displaces the copper.', show: ['step', 'zn.zn', 'zn.p1', 'zn.cs'] },
         { say: 'The zinc takes the place of the copper beside the sulfate. Zinc sulfate forms in the solution, and copper coats the zinc.', show: ['zn.arr', 'zn.zs', 'zn.p2', 'zn.cu', 'm.0'], focus: ['zn.zs', 'zn.cu'] },
         { say: 'Now a piece of silver in the same solution. Silver is below copper, so it is less reactive, and cannot displace the copper. No reaction happens.', show: 'm.1', focus: 'm.1' },
       ],
@@ -69,9 +75,9 @@ const video: Explainer = {
     {
       chapter: 'Displacement, up close',
       layout: 'center',
-      main: [displacement('dp', { seed: 3 })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'displacement, up close' }, displacement('dp', { seed: 3 })],
       lines: [
-        { say: 'Here is the same idea up close, with iron, which is also above copper. On the left, iron in copper two sulfate solution. On the right, copper in iron two sulfate solution.', caption: 'Here is the same idea up close, with iron, which is also above copper. On the left, iron in copper(II) sulfate solution. On the right, copper in iron(II) sulfate solution.', show: ['dp', 'dp.labels', 'dp.key'] },
+        { say: 'Here is the same idea up close, with iron, which is also above copper. On the left, iron in copper two sulfate solution. On the right, copper in iron two sulfate solution.', caption: 'Here is the same idea up close, with iron, which is also above copper. On the left, iron in copper(II) sulfate solution. On the right, copper in iron(II) sulfate solution.', show: ['step', 'dp', 'dp.labels', 'dp.key'] },
         { say: 'Each copper ion that hits the iron takes an iron atom’s place. Copper builds up as a solid, and iron goes into the solution as ions. On the right, nothing happens: copper is less reactive than iron.', show: 'dp.tally', play: 'dp.go' },
       ],
     },
@@ -79,13 +85,13 @@ const video: Explainer = {
       chapter: 'Metals in acid',
       layout: 'split',
       leftWidth: 440,
-      left: [series()],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'metals in acid' }, series()],
       right: [
         { kind: 'callout', id: 'rule', tone: 'key', title: 'Metals and acids', md: 'A metal **above hydrogen** reacts with a dilute acid to make a **salt and hydrogen**. A metal below hydrogen does not react.' },
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{Fe + 2HCl -> FeCl2 + H2}'] },
       ],
       lines: [
-        { say: 'Hydrogen is in the list because metals react with acids by displacing the hydrogen of the acid.', show: ['rs.up', 'rs.up-label', ...METALS.map((m) => `rs.${m}`)], focus: 'rs.hydrogen' },
+        { say: 'Hydrogen is in the list because metals react with acids by displacing the hydrogen of the acid.', show: ['step', 'rs.up', 'rs.up-label', ...METALS.map((m) => `rs.${m}`)], focus: 'rs.hydrogen' },
         { say: 'A metal above hydrogen reacts with a dilute acid to make a salt and hydrogen. A metal below hydrogen, such as copper, does not react.', show: 'rule' },
         { say: 'Iron filings are added to dilute hydrochloric acid. Iron is above hydrogen, so it displaces the hydrogen. Iron forms iron two compounds here, so iron plus hydrochloric acid gives iron two chloride plus hydrogen.', caption: 'Iron filings are added to dilute hydrochloric acid. Iron is above hydrogen, so it displaces the hydrogen. Iron forms iron(II) compounds here, so iron plus hydrochloric acid gives iron(II) chloride plus hydrogen.', show: 'm', focus: ['m', 'rs.iron'] },
       ],
@@ -93,21 +99,21 @@ const video: Explainer = {
     {
       chapter: 'Metals in acid, up close',
       layout: 'center',
-      main: [metalsInAcid('ma')],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'metals in acid, up close' }, metalsInAcid('ma')],
       lines: [
-        { say: 'Now magnesium, zinc and copper in the same dilute acid, up close.', show: ['ma', 'ma.labels', 'ma.key'] },
+        { say: 'Now magnesium, zinc and copper in the same dilute acid, up close.', show: ['step', 'ma', 'ma.labels', 'ma.key'] },
         { say: 'Magnesium, near the top of the series, fizzes fast. Zinc fizzes more steadily. Copper, below hydrogen, does not react at all.', play: 'ma.fizz' },
       ],
     },
     {
       chapter: 'Halogens',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'halogens' },
         { kind: 'text', id: 't', size: 'md', align: 'center', md: 'The halogens get **less reactive** down group 17: chlorine displaces bromine and iodine, and bromine displaces iodine.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{Br2 + 2KI -> 2KBr + I2}'] },
       ],
       lines: [
-        { say: 'Non-metals can displace each other too. The halogens get less reactive down group seventeen.', show: 't' },
+        { say: 'Non-metals can displace each other too. The halogens get less reactive down group seventeen.', show: ['step', 't'] },
         { say: 'So chlorine displaces bromine and iodine, and bromine displaces iodine. Bromine plus potassium iodide gives potassium bromide plus iodine.', show: 'm', focus: 'm' },
       ],
     },
@@ -130,24 +136,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **more reactive** metal displaces a less reactive one from its compound; otherwise there is **no reaction**.',
-            'A metal **above hydrogen** reacts with a dilute acid to give a salt and hydrogen.',
-            'A more reactive halogen displaces a less reactive one.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['more reactive metal', '→', 'displaces', '·', 'otherwise', '→', 'none'],
+            ['above hydrogen', '+', 'acid', '→', 'salt + hydrogen'],
+            ['halogens', '→', { text: 'same rule', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A more reactive metal displaces a less reactive metal from its compound. Otherwise, there is no reaction.', show: 'sum.0' },
-        { say: 'A metal above hydrogen reacts with a dilute acid to give a salt and hydrogen.', show: 'sum.1' },
-        { say: 'And a more reactive halogen displaces a less reactive one. In part four, you will mix two solutions and predict a precipitate. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A more reactive metal displaces a less reactive metal from its compound. Otherwise, there is no reaction.', show: ['step', 'recap.0'] },
+        { say: 'A metal above hydrogen reacts with a dilute acid to give a salt and hydrogen.', show: 'recap.1' },
+        { say: 'And a more reactive halogen displaces a less reactive one.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the two strips',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two strips', md: 'Zinc is above copper. Silver is below.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Zn', '>', 'Cu', '>', { text: 'Ag', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the two strips. Zinc is more reactive than copper, so it pushes copper out of its compound, and copper coats the strip.', show: ['end', 'ans.0'] },
+        { say: 'Silver is less reactive than copper, so it cannot take copper’s place, and there is no reaction. In part four, you will mix two solutions and predict a precipitate. See you there!' },
       ],
     },
   ],

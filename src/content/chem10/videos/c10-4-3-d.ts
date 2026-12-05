@@ -23,6 +23,7 @@ const video: Explainer = {
   id: 'c10-4-3-d',
   lessonId: 'c10-4-3',
   title: 'Types of Reactions, Part 4: Precipitates',
+  style: 'paper',
   thumbnailTitle: 'Precipitates',
   thumbnail: 'sw',
   summary:
@@ -30,16 +31,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Reactions · Part 4', title: 'Precipitates', subtitle: 'When two solutions swap partners' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Precipitates', md: 'Two clear solutions are mixed.', question: 'Where does the solid come from?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['clear', '+', 'clear', '→', 'cloudy']] },
+      ],
       lines: [
-        { say: 'Mix two clear, colourless solutions, and a cloud of bright yellow solid can appear in an instant.', show: 'title' },
-        { say: 'In this part, you will predict whether mixing two solutions makes a solid, and which compound it is.' },
+        { say: 'Mix two clear, colourless solutions, and a cloud of solid can appear in an instant.', show: 'hook' },
+        { say: 'Barium chloride solution and sodium sulfate solution are both perfectly clear.', show: 'x' },
+        { say: 'Pour them together, and a thick white solid forms. Where does it come from?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to predict whether mixing two solutions makes a solid, and which compound it is.' },
       ],
     },
     {
       chapter: 'Swap and check',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'swap and check' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Precipitate', md: 'A **solid** that forms when two solutions are mixed. Its state symbol is (s).' },
         {
           kind: 'bullets',
@@ -52,7 +58,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'In a double displacement, two solutions are mixed and the compounds swap partners. If one of the new compounds does not dissolve in water, it appears as a solid, a precipitate.', show: 'def' },
+        { say: 'In a double displacement, two solutions are mixed and the compounds swap partners. If one of the new compounds does not dissolve in water, it appears as a solid, a precipitate.', show: ['step', 'def'] },
         { say: 'To predict one, first swap partners. The metal of each compound joins the non-metal part of the other. Write the formulas so the charges balance.', show: 's.0' },
         { say: 'Then check solubility. The question gives the rules. Compounds of sodium and potassium, and all nitrates, dissolve in water, so they never precipitate.', show: 's.1' },
         { say: 'The new compound that does not dissolve is the precipitate. The other stays dissolved.', show: 's.2' },
@@ -61,13 +67,13 @@ const video: Explainer = {
     {
       chapter: 'Barium chloride and sodium sulfate',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'barium chloride and sodium sulfate' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Sodium compounds dissolve; most sulfates dissolve, but barium sulfate does not.' },
         swap,
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{BaCl2(aq) + Na2SO4(aq) -> BaSO4(s) + 2NaCl(aq)}'] },
       ],
       lines: [
-        { say: 'Solutions of barium chloride and sodium sulfate are mixed. The rules: sodium compounds dissolve, and most sulfates dissolve, but barium sulfate does not.', show: ['q', 'sw.bc', 'sw.p1', 'sw.ns'] },
+        { say: 'Solutions of barium chloride and sodium sulfate are mixed. The rules: sodium compounds dissolve, and most sulfates dissolve, but barium sulfate does not.', show: ['step', 'q', 'sw.bc', 'sw.p1', 'sw.ns'] },
         { say: 'Swap partners. Barium with sulfate gives barium sulfate, and sodium with chloride gives sodium chloride.', show: ['sw.arr', 'sw.bs', 'sw.p2', 'sw.nc1', 'sw.nc2'] },
         { say: 'Sodium chloride dissolves. Barium sulfate does not, so it forms a white precipitate.', show: ['sw.solid', 'sw.stays'], focus: 'sw.bs' },
         { say: 'With state symbols, the barium sulfate is solid, and everything else is aqueous.', show: 'm', focus: 'm' },
@@ -76,7 +82,7 @@ const video: Explainer = {
     {
       chapter: 'Barium sulfate, up close',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'barium sulfate, up close' },
         precipitate(
           'bs',
           {
@@ -89,7 +95,7 @@ const video: Explainer = {
         ),
       ],
       lines: [
-        { say: 'Here are the two solutions just mixed, up close: barium, chloride, sodium and sulfate ions among water molecules.', show: ['bs', 'bs.labels', 'bs.key'], play: 'bs.mix' },
+        { say: 'Here are the two solutions just mixed, up close: barium, chloride, sodium and sulfate ions among water molecules.', show: ['step', 'bs', 'bs.labels', 'bs.key'], play: 'bs.mix' },
         { say: 'Each barium ion that meets a sulfate ion locks on to it, and they sink together as the white solid, barium sulfate.', show: 'bs.tally' },
         { say: 'The sodium and chloride ions keep moving freely. They stay dissolved, as sodium chloride solution.' },
       ],
@@ -97,7 +103,7 @@ const video: Explainer = {
     {
       chapter: 'The precipitate is new',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the precipitate is new' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'The precipitate is a new compound', md: 'The two solutions were already dissolved, so neither starting compound can be the precipitate. Check only the **new** pairs.' },
         {
           kind: 'table',
@@ -111,7 +117,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The two solutions you mix were already dissolved, so neither starting compound can be the precipitate. Look only at the new pairs made by swapping partners.', show: 'oops' },
+        { say: 'The two solutions you mix were already dissolved, so neither starting compound can be the precipitate. Look only at the new pairs made by swapping partners.', show: ['step', 'oops'] },
         { say: 'Here are some you will meet. Silver nitrate and sodium chloride give white silver chloride.', show: 't.0' },
         { say: 'Lead two nitrate and potassium iodide give bright yellow lead two iodide.', caption: 'Lead(II) nitrate and potassium iodide give bright yellow lead(II) iodide.', show: 't.1' },
         { say: 'And copper two sulfate and sodium hydroxide give pale blue copper two hydroxide. Iron three chloride and sodium hydroxide give an orange-brown one.', caption: 'And copper(II) sulfate and sodium hydroxide give pale blue copper(II) hydroxide. Iron(III) chloride and sodium hydroxide give an orange-brown one.', show: 't.2' },
@@ -136,24 +142,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'In a double displacement, the two compounds **swap partners**.',
-            'A new compound that does not dissolve is a **precipitate**, (s).',
-            'Sodium and potassium compounds, and all nitrates, never precipitate.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['double displacement', '→', 'swap partners'],
+            ['insoluble product', '→', 'precipitate (s)'],
+            ['sodium, potassium, nitrates', '→', { text: 'never precipitate', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. In a double displacement, the two compounds swap partners.', show: 'sum.0' },
-        { say: 'A new compound that does not dissolve comes out as a solid, a precipitate, with the state symbol S.', caption: 'A new compound that does not dissolve comes out as a solid, a precipitate, with the state symbol (s).', show: 'sum.1' },
-        { say: 'And compounds of sodium and potassium, and all nitrates, never precipitate. That completes this lesson on types of reactions.', show: 'sum.2' },
+        { say: 'So, to recap. In a double displacement, the two compounds swap partners.', show: ['step', 'recap.0'] },
+        { say: 'A new compound that does not dissolve comes out as a solid, a precipitate, with the state symbol S.', caption: 'A new compound that does not dissolve comes out as a solid, a precipitate, with the state symbol (s).', show: 'recap.1' },
+        { say: 'And compounds of sodium and potassium, and all nitrates, never precipitate.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the white solid',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the white solid', md: 'The ions swap partners.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['BaCl₂ + Na₂SO₄', '→', { text: 'BaSO₄(s)', on: true }, '+ 2NaCl']] },
+      ],
+      lines: [
+        { say: 'Now back to the white solid. When the solutions mix, the ions swap partners, and barium meets sulfate.', show: ['end', 'ans.0'] },
+        { say: 'Barium sulfate does not dissolve, so it comes out as a white precipitate. Sodium chloride does dissolve, so it stays in the solution. That completes this lesson on types of reactions.' },
       ],
     },
   ],

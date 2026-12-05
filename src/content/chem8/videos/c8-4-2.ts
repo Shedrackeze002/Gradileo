@@ -55,22 +55,28 @@ const video: Explainer = {
   id: 'c8-4-2',
   lessonId: 'c8-4-2',
   title: 'Rusting and Corrosion',
+  style: 'paper',
   thumbnail: 'r',
   summary:
     'Iron rusts only when water and oxygen are both present, and salt makes it faster. Rusting is a slow oxidation, a chemical change, and only iron and steel rust. Paint, oil, plastic and tin are barriers; galvanizing with zinc also protects when scratched, because zinc is more reactive; stainless steel does not rust.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Reactions and Materials', title: 'Rusting and Corrosion', subtitle: 'What makes iron rust, and how to stop it' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Rusting', md: 'Two iron nails: one in dry air, one in salty water.', question: 'Which one rusts first?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['nail in dry air', '·', 'nail in salt water']] },
+      ],
       lines: [
-        { say: 'Every year, rust eats away a huge amount of iron and steel: car bodies, bridges, ships and railings.', show: 'title' },
-        { say: 'If we understand exactly what makes iron rust, we can stop it. In this video, you will find out what rust needs, and the ways we protect iron.' },
+        { say: 'Every year, rust eats away a huge amount of iron and steel: car bodies, bridges, ships and railings.', show: 'hook' },
+        { say: 'Picture two iron nails, one sealed in dry air and the other half sunk in salty water.', show: 'x' },
+        { say: 'They are the same metal, left for the same week. Which one rusts first?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know what rust needs, and the ways we protect iron.' },
       ],
     },
     {
       chapter: 'What makes iron rust',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'what makes iron rust' },
         { kind: 'math', id: 'eq', size: 'md', lines: ['\\text{iron} + \\text{oxygen} + \\text{water} \\rightarrow \\text{rust}'] },
         {
           kind: 'table',
@@ -85,7 +91,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Rusting is the corrosion of iron and steel. Iron reacts slowly with oxygen and water to make rust, a flaky, reddish-brown form of iron oxide. It is a chemical change, and a slow oxidation.', show: 'eq' },
+        { say: 'Rusting is the corrosion of iron and steel. Iron reacts slowly with oxygen and water to make rust, a flaky, reddish-brown form of iron oxide. It is a chemical change, and a slow oxidation.', show: ['step', 'eq'] },
         { say: 'Rust is weak and flakes off, exposing fresh iron underneath, so rusting carries on until the iron is eaten through.' },
         { say: 'A classic experiment uses four nails. In tube A, with water and air, the nail rusts.', show: ['tubes', 'tubes.0'], focus: 'tubes.0' },
         { say: 'In tube B, the air is kept dry, so there is no water, and the nail does not rust.', show: 'tubes.1', focus: 'tubes.1' },
@@ -96,9 +102,9 @@ const video: Explainer = {
     {
       chapter: 'Rusting up close',
       layout: 'center',
-      main: [rusting],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'rusting up close' }, rusting],
       lines: [
-        { say: 'Let’s look at three pieces of iron, in blue, up close, sped up. The first has both water and oxygen round it, the second only oxygen, and the third only water.', show: ['r', 'r.labels', 'r.tally'], play: 'r.go' },
+        { say: 'Let’s look at three pieces of iron, in blue, up close, sped up. The first has both water and oxygen round it, the second only oxygen, and the third only water.', show: ['step', 'r', 'r.labels', 'r.tally'], play: 'r.go' },
         { say: 'Only the first rusts. Water molecules settle on the iron, and oxygen then joins on to it, turning it into rust, shown in orange: iron joined to oxygen.', focus: 'r.a' },
         { say: 'Without water, or without oxygen, the iron stays as it is. Real rust is weak and flakes off, so the iron underneath is bared and rusts in turn, until the iron is eaten through.', focus: ['r.b', 'r.c'] },
       ],
@@ -106,12 +112,12 @@ const video: Explainer = {
     {
       chapter: 'Stopping rust',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'stopping rust' },
         { kind: 'callout', id: 'bar', tone: 'key', title: 'Barriers', md: 'Paint, oil, plastic and tin keep water and oxygen away from the iron.' },
         { kind: 'callout', id: 'galv', tone: 'tip', title: 'Galvanizing', md: 'A zinc coating. Zinc is **more reactive** than iron, so it reacts instead, even when scratched: **sacrificial protection**.' },
       ],
       lines: [
-        { say: 'Most ways of stopping rust put a barrier between the iron and the water and oxygen. Gates and cars are painted, chains are oiled, and food cans are coated with tin.', show: 'bar' },
+        { say: 'Most ways of stopping rust put a barrier between the iron and the water and oxygen. Gates and cars are painted, chains are oiled, and food cans are coated with tin.', show: ['step', 'bar'] },
         { say: 'Galvanizing means coating iron with zinc. Zinc is more reactive than iron, so even if the coating is scratched, the zinc reacts instead of the iron. This is called sacrificial protection.', show: 'galv' },
       ],
     },
@@ -134,26 +140,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Iron rusts only with **water and oxygen**; salt speeds it up.',
-            'Rusting is a slow oxidation; only iron and steel rust.',
-            'Paint, oil, plastic and tin are barriers.',
-            'Galvanizing with zinc protects even when scratched.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['water', '+', 'oxygen', '→', 'rust', '·', 'salt', '→', 'faster'],
+            ['rusting', '→', 'slow oxidation', '·', 'iron only'],
+            ['paint', '·', 'oil', '·', 'plastic', '→', 'barriers'],
+            ['zinc', '→', { text: 'protects even when scratched', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Iron rusts only when water and oxygen are both present, and salt makes it faster.', show: 'sum.0' },
-        { say: 'Rusting is a slow oxidation. Other metals corrode, but only iron and steel rust.', show: 'sum.1' },
-        { say: 'Paint, oil, plastic and tin protect iron by acting as barriers.', show: 'sum.2' },
-        { say: 'And galvanizing with zinc protects iron even when the coating is scratched. Next, you will see how metals and alloys are chosen for their jobs.', show: 'sum.3' },
+        { say: 'So, to recap. Iron rusts only when water and oxygen are both present, and salt makes it faster.', show: ['step', 'recap.0'] },
+        { say: 'Rusting is a slow oxidation. Other metals corrode, but only iron and steel rust.', show: 'recap.1' },
+        { say: 'Paint, oil, plastic and tin protect iron by acting as barriers.', show: 'recap.2' },
+        { say: 'And galvanizing with zinc protects iron even when the coating is scratched.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the nails',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the nails', md: 'Rust needs water and oxygen together.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['dry air', '→', 'no rust', '·', 'salt water', '→', { text: 'rusts fast', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the nails. In dry air there is oxygen but no water, so the first nail stays bright.', show: ['end', 'ans.0'] },
+        { say: 'The nail in salty water has both water and oxygen, and the salt speeds things up, so it rusts first and fastest, which is why seaside railings need so much paint. Next, you will see how metals and alloys are chosen for their jobs.' },
       ],
     },
   ],

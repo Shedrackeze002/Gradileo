@@ -13,6 +13,7 @@ const video: Explainer = {
   id: 'c10-3-4-b',
   lessonId: 'c10-3-4',
   title: 'Bonding and Properties, Part 2: Molecules and Giant Networks',
+  style: 'paper',
   thumbnailTitle: 'Molecules and Giant Networks',
   thumbnail: 'net',
   summary:
@@ -20,20 +21,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Bonding, Names and Formulas · Part 2', title: 'Molecules and Giant Networks', subtitle: 'Two kinds of covalent substance' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Molecules and giant structures', md: 'Wax and diamond are both held by covalent bonds.', question: 'Why does one melt and the other cut glass?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['wax', '→', 'melts', '·', 'diamond', '→', 'cuts glass']] },
+      ],
       lines: [
-        { say: 'Candle wax melts in the gentle heat of its own flame, yet diamond can cut glass. Both are held together by covalent bonds, so why are they so different?', show: 'title' },
-        { say: 'In this part, you will compare simple molecular substances with giant covalent structures.' },
+        { say: 'Candle wax melts in the gentle heat of its own flame, yet diamond can cut glass.', show: 'hook' },
+        { say: 'Both are held together by covalent bonds, which are very strong.', show: 'x' },
+        { say: 'So why are the two so different?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to compare simple molecular substances with giant covalent structures.' },
       ],
     },
     {
       chapter: 'Simple molecular substances',
       layout: 'split',
       leftWidth: 560,
-      left: [iodine],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'simple molecular substances' }, iodine],
       right: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'Simple molecular substance', md: 'Made of small, separate molecules, such as $\\ce{H2O}$, $\\ce{CO2}$, $\\ce{CH4}$ or $\\ce{I2}$. The atoms inside each molecule are held by **strong** covalent bonds, but the forces **between** the molecules are **weak**.' }],
       lines: [
-        { say: 'A simple molecular substance is made of small, separate molecules, such as water, carbon dioxide, methane or iodine.', show: ['def', 'mol.molecules'] },
+        { say: 'A simple molecular substance is made of small, separate molecules, such as water, carbon dioxide, methane or iodine.', show: ['step', 'def', 'mol.molecules'] },
         { say: 'The atoms inside each molecule are held by strong covalent bonds. But the forces between the molecules, shown dashed, are weak.', show: 'mol.weak', focus: 'mol.weak' },
       ],
     },
@@ -41,7 +47,7 @@ const video: Explainer = {
       chapter: 'Low melting points',
       layout: 'split',
       leftWidth: 600,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'low melting points' },
         {
           kind: 'table',
           id: 't',
@@ -56,7 +62,7 @@ const video: Explainer = {
       ],
       right: [{ kind: 'callout', id: 'oops', tone: 'mistake', title: 'Melting does not break covalent bonds', md: 'When ice melts or water boils, the molecules move apart, but each one is still $\\ce{H2O}$: no O–H bond breaks.' }],
       lines: [
-        { say: 'Melting and boiling only separate the molecules from each other. The covalent bonds inside the molecules do not break.' },
+        { show: 'step', say: 'Melting and boiling only separate the molecules from each other. The covalent bonds inside the molecules do not break.' },
         { say: 'The weak forces between molecules are easily overcome, so many simple molecular substances are gases or liquids at room temperature: oxygen, methane, water.', show: ['t.0', 't.1'], focus: ['t.0', 't.1'] },
         { say: 'Solid ones melt at fairly low temperatures: iodine at one hundred and fourteen degrees Celsius, and sulfur at about one hundred and fifteen.', show: ['t.2', 't.3'], focus: ['t.2', 't.3'] },
         { say: 'So when ice melts or water boils, the water molecules move apart, but each one is still H two O. No bond between oxygen and hydrogen breaks.', caption: 'So when ice melts or water boils, the water molecules move apart, but each one is still H₂O. No O–H bond breaks.', show: 'oops', focus: 't' },
@@ -65,16 +71,16 @@ const video: Explainer = {
     {
       chapter: 'Water boiling, up close',
       layout: 'center',
-      main: [boilingWater('bw')],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'water boiling, up close' }, boilingWater('bw')],
       lines: [
-        { say: 'Let’s check that up close. Here is water, each molecule an oxygen atom with two hydrogen atoms.', show: ['bw', 'bw.labels', 'bw.thermo'] },
+        { say: 'Let’s check that up close. Here is water, each molecule an oxygen atom with two hydrogen atoms.', show: ['step', 'bw', 'bw.labels', 'bw.thermo'] },
         { say: 'Heat it until it boils. The molecules fly apart from one another, but every one stays whole: still H two O.', caption: 'Heat it until it boils. The molecules fly apart from one another, but every one stays whole: still H₂O.', play: 'bw.boil' },
       ],
     },
     {
       chapter: 'Conducting and dissolving',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'conducting and dissolving' },
         {
           kind: 'bullets',
           id: 'b',
@@ -86,7 +92,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Simple molecular substances do not conduct. The molecules have no overall charge, and their electrons are held in bonds, so nothing can carry a current, whether the substance is solid, liquid or dissolved.', show: 'b.0' },
+        { say: 'Simple molecular substances do not conduct. The molecules have no overall charge, and their electrons are held in bonds, so nothing can carry a current, whether the substance is solid, liquid or dissolved.', show: ['step', 'b.0'] },
         { say: 'Their solubility varies. Sugar and ethanol dissolve in water, while wax does not, and iodine hardly at all.', show: 'b.1' },
         { say: 'And a sugar solution still does not conduct, because the sugar stays as neutral molecules.', show: 'b.2' },
       ],
@@ -95,13 +101,13 @@ const video: Explainer = {
       chapter: 'Giant covalent structures',
       layout: 'split',
       leftWidth: 520,
-      left: [diamond],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'giant covalent structures' }, diamond],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Giant covalent structure', md: 'A huge network of atoms, every one joined to its neighbours by covalent bonds, with no separate molecules: diamond, silicon dioxide.' },
         { kind: 'bullets', id: 'b', items: ['very high melting point', 'hard', 'does not conduct', 'insoluble in water'] },
       ],
       lines: [
-        { say: 'A giant covalent structure is a huge network of atoms, every one joined to its neighbours by covalent bonds, with no separate molecules.', show: ['def', 'net.bonds', 'net.atoms'] },
+        { say: 'A giant covalent structure is a huge network of atoms, every one joined to its neighbours by covalent bonds, with no separate molecules.', show: ['step', 'def', 'net.bonds', 'net.atoms'] },
         { say: 'Diamond is a network of carbon atoms, each bonded to four others. Silicon dioxide, found as quartz and in sand, is a network of silicon and oxygen atoms.', focus: 'net.bonds' },
         { say: 'To melt one, many strong covalent bonds must break, not just weak forces between molecules. So diamond and quartz stay solid far above one thousand degrees Celsius.', show: 'b.0' },
         { say: 'They are hard. Diamond is the hardest natural substance, which is why diamond-tipped blades can cut glass and rock.', show: 'b.1' },
@@ -111,9 +117,9 @@ const video: Explainer = {
     {
       chapter: 'Melting, up close',
       layout: 'center',
-      main: [meltTogether('mt', [{ id: 'm', label: 'simple molecular', bond: 1, tone: 'hyp' }, { id: 'g', label: 'giant covalent', bond: 6, tone: 'good' }], 1.2)],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'melting, up close' }, meltTogether('mt', [{ id: 'm', label: 'simple molecular', bond: 1, tone: 'hyp' }, { id: 'g', label: 'giant covalent', bond: 6, tone: 'good' }], 1.2)],
       lines: [
-        { say: 'Let’s warm the two kinds of substance together, up close, so they are always at the same temperature.', show: ['mt', 'mt.labels', 'mt.thermo'] },
+        { say: 'Let’s warm the two kinds of substance together, up close, so they are always at the same temperature.', show: ['step', 'mt', 'mt.labels', 'mt.thermo'] },
         { say: 'The molecules are held to one another only weakly, so they soon break away: the simple molecular solid melts and then boils. The giant covalent one has not even started to melt.', play: 'mt.warm' },
         { say: 'To melt it, strong covalent bonds all through the network must break, which takes a very high temperature.' },
       ],
@@ -142,26 +148,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Simple molecular: small molecules, with strong bonds inside but weak forces between them.',
-            'So a low melting point, and it never conducts. Melting does not break covalent bonds.',
-            'Giant covalent (diamond, silicon dioxide): one network of covalent bonds.',
-            'So a very high melting point; hard, does not conduct, insoluble.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['molecules', '→', 'strong inside', '·', 'weak between'],
+            ['low melting point', '·', 'never conducts'],
+            ['giant covalent', '→', 'one network'],
+            ['very high melting point', '·', { text: 'hard', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A simple molecular substance is made of small molecules, with strong bonds inside them but weak forces between them.', show: 'sum.0' },
-        { say: 'So it has a low melting point, and it never conducts.', show: 'sum.1' },
-        { say: 'A giant covalent structure, such as diamond, is one network of covalent bonds.', show: 'sum.2' },
-        { say: 'So it has a very high melting point, it is hard, and it does not conduct or dissolve. In part three, you will meet graphite and the metals. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. A simple molecular substance is made of small molecules, with strong bonds inside them but weak forces between them.', show: ['step', 'recap.0'] },
+        { say: 'So it has a low melting point, and it never conducts.', show: 'recap.1' },
+        { say: 'A giant covalent structure, such as diamond, is one network of covalent bonds.', show: 'recap.2' },
+        { say: 'So it has a very high melting point, it is hard, and it does not conduct or dissolve.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to wax and diamond',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to wax and diamond', md: 'Melting wax breaks no covalent bonds.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['wax', '→', 'weak forces broken', '·', 'diamond', '→', { text: 'every bond broken', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to wax and diamond. Melting wax only separates whole molecules from each other, and the forces between them are weak.', show: ['end', 'ans.0'] },
+        { say: 'Diamond is one giant network of covalent bonds, so melting or scratching it means breaking strong bonds, and that is why it is so hard. In part three, you will meet graphite and the metals. See you there!' },
       ],
     },
   ],

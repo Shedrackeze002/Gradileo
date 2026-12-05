@@ -28,6 +28,7 @@ const video: Explainer = {
   id: 'c10-3-4-d',
   lessonId: 'c10-3-4',
   title: 'Bonding and Properties, Part 4: Identifying a Structure',
+  style: 'paper',
   thumbnailTitle: 'Identifying a Structure',
   thumbnail: 'fc',
   summary:
@@ -35,18 +36,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Bonding, Names and Formulas · Part 4', title: 'Identifying a Structure', subtitle: 'Three questions, in order' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Identifying a structure', md: 'A white solid melts at 801 °C and conducts only when molten.', question: 'What kind of structure does it have?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['801 °C', '·', 'solid ✗', '·', 'molten ✓']] },
+      ],
       lines: [
-        { say: 'A chemist has a white solid and a few simple tests: does it melt easily, and does it conduct electricity? That is enough to tell what kind of structure it has.', show: 'title' },
-        { say: 'In this last part, you will work through the clues in the right order, and identify the structures of unknown substances.' },
+        { say: 'A chemist has a white solid and a few simple tests.', show: 'hook' },
+        { say: 'It melts at eight hundred and one degrees. As a solid it does not conduct, but when molten it does.', show: 'x' },
+        { say: 'That is all we know. What kind of structure does it have?', show: 'hook.question' },
+        { say: 'By the end of this part, you will work through the clues in the right order to identify any structure.' },
       ],
     },
     {
       chapter: 'Three questions',
       layout: 'center',
-      main: [flow],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'three questions' }, flow],
       lines: [
-        { say: 'Work through the clues in this order. First: does it conduct as a solid? If yes, it is a metal.', show: ['fc.q1', 'fc.q1-yes', 'fc.metal'], focus: 'fc.q1' },
+        { say: 'Work through the clues in this order. First: does it conduct as a solid? If yes, it is a metal.', show: ['step', 'fc.q1', 'fc.q1-yes', 'fc.metal'], focus: 'fc.q1' },
         { say: 'If not, ask: does it conduct when molten, or dissolved? If yes, but not as a solid, it is ionic: its ions can move only once they are free.', show: ['fc.q1-no', 'fc.q2', 'fc.q2-yes', 'fc.ionic'], focus: 'fc.q2' },
         { say: 'If it never conducts, look at the melting point. A low melting point means simple molecular. A very high one means giant covalent.', show: ['fc.q2-no', 'fc.q3', 'fc.q3-low', 'fc.molecular', 'fc.q3-high', 'fc.giant'], focus: 'fc.q3' },
       ],
@@ -55,7 +61,7 @@ const video: Explainer = {
       chapter: 'One substance',
       layout: 'split',
       leftWidth: 520,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'one substance' },
         {
           kind: 'table',
           id: 't',
@@ -70,7 +76,7 @@ const video: Explainer = {
       ],
       right: [{ kind: 'bullets', id: 'b', items: ['Not a metal: it does not conduct as a solid.', 'Not ionic: it does not conduct when molten.', 'Very high melting point: strong covalent bonds must break.', '**Giant covalent.**'] }],
       lines: [
-        { say: 'A white solid melts at one thousand six hundred and ten degrees Celsius. It does not conduct electricity as a solid or when molten, and it does not dissolve in water. What kind of structure does it have?', show: 't' },
+        { say: 'A white solid melts at one thousand six hundred and ten degrees Celsius. It does not conduct electricity as a solid or when molten, and it does not dissolve in water. What kind of structure does it have?', show: ['step', 't'] },
         { say: 'It does not conduct as a solid, so it is not a metal.', show: 'b.0', focus: 't.1' },
         { say: 'It does not conduct when molten, so it has no ions: it is not ionic.', show: 'b.1', focus: 't.2' },
         { say: 'Its melting point is very high, so strong covalent bonds must break to melt it, not weak forces between molecules. It has a giant covalent structure.', show: ['b.2', 'b.3'], focus: 't.0' },
@@ -80,7 +86,7 @@ const video: Explainer = {
       chapter: 'Four substances',
       layout: 'split',
       leftWidth: 820,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'four substances' },
         {
           kind: 'table',
           id: 't',
@@ -95,7 +101,7 @@ const video: Explainer = {
       ],
       right: [{ kind: 'bullets', id: 'b', items: ['P: metallic', 'R: ionic', 'Q: simple molecular', 'S: giant covalent'] }],
       lines: [
-        { say: 'Four substances were tested. Which is ionic, which is metallic, which is simple molecular, and which is giant covalent?', show: 't' },
+        { say: 'Four substances were tested. Which is ionic, which is metallic, which is simple molecular, and which is giant covalent?', show: ['step', 't'] },
         { say: 'P conducts as a solid, so it is the metal.', show: 'b.0', focus: 't.0' },
         { say: 'R conducts only when molten, so it is ionic. Its very high melting point does not change that.', show: 'b.1', focus: 't.2' },
         { say: 'Q and S never conduct. Q melts at minus ninety-five degrees Celsius, far below room temperature, so it is simple molecular. S has a very high melting point, so it is giant covalent.', show: ['b.2', 'b.3'], focus: ['t.1', 't.3'] },
@@ -104,7 +110,7 @@ const video: Explainer = {
     {
       chapter: 'Melting points, up close',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'melting points, up close' },
         meltTogether('mt', [
           { id: 'p', label: 'P', bond: 2.4, tone: 'opp' },
           { id: 'q', label: 'Q', bond: 0.5, tone: 'hyp' },
@@ -113,16 +119,16 @@ const video: Explainer = {
         ], 0.7, 400),
       ],
       lines: [
-        { say: 'Let’s warm all four together, up close, so they are always at the same temperature.', show: ['mt', 'mt.labels', 'mt.thermo'] },
+        { say: 'Let’s warm all four together, up close, so they are always at the same temperature.', show: ['step', 'mt', 'mt.labels', 'mt.thermo'] },
         { say: 'Q melts almost at once, because its particles are held together only weakly. But P, R and S all stay solid.', play: 'mt.warm' },
       ],
     },
     {
       chapter: 'Conductivity first',
       layout: 'center',
-      main: [{ kind: 'callout', id: 'oops', tone: 'mistake', title: 'A high melting point alone is not enough', md: 'Ionic, giant covalent and most metallic substances all have high melting points. Look at conductivity first, as a solid and then when molten. Use the melting point last.' }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'conductivity first' }, { kind: 'callout', id: 'oops', tone: 'mistake', title: 'A high melting point alone is not enough', md: 'Ionic, giant covalent and most metallic substances all have high melting points. Look at conductivity first, as a solid and then when molten. Use the melting point last.' }],
       lines: [
-        { say: 'So R and S, and even P, have high melting points. Ionic, giant covalent and most metallic substances all do, so the melting point alone cannot tell them apart.', show: 'oops' },
+        { say: 'So R and S, and even P, have high melting points. Ionic, giant covalent and most metallic substances all do, so the melting point alone cannot tell them apart.', show: ['step', 'oops'] },
         { say: 'Look at conductivity first, as a solid and then when molten. Use the melting point last, to separate simple molecular from giant covalent.' },
       ],
     },
@@ -145,26 +151,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Conducts as a solid: **metallic**.',
-            'Conducts when molten or dissolved, but not as a solid: **ionic**.',
-            'Never conducts: a low melting point means **simple molecular**, a very high one **giant covalent**.',
-            'A high melting point alone cannot tell ionic, giant covalent and metallic apart.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['conducts as solid', '→', 'metal'],
+            ['only molten or dissolved', '→', 'ionic'],
+            ['never', '→', 'low mp molecular', '·', 'high mp giant covalent'],
+            ['conductivity first', '→', { text: 'melting point last', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A substance that conducts as a solid is a metal.', show: 'sum.0' },
-        { say: 'One that conducts when molten or dissolved, but not as a solid, is ionic.', show: 'sum.1' },
-        { say: 'One that never conducts is simple molecular if its melting point is low, and giant covalent if it is very high.', show: 'sum.2' },
-        { say: 'So check conductivity first, and the melting point last. That completes this lesson on bonding and properties.', show: 'sum.3' },
+        { say: 'So, to recap. A substance that conducts as a solid is a metal.', show: ['step', 'recap.0'] },
+        { say: 'One that conducts when molten or dissolved, but not as a solid, is ionic.', show: 'recap.1' },
+        { say: 'One that never conducts is simple molecular if its melting point is low, and giant covalent if it is very high.', show: 'recap.2' },
+        { say: 'So check conductivity first, and the melting point last.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the white solid',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the white solid', md: 'Conducts only when molten.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['solid ✗', '·', 'molten ✓', '→', { text: 'ionic', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the white solid. Check conductivity first. It does not conduct as a solid, so it is not a metal.', show: ['end', 'ans.0'] },
+        { say: 'It conducts once molten, so its charged particles were there all along, just stuck in place. That makes it ionic, and in fact it is sodium chloride. That completes this lesson on bonding and properties.' },
       ],
     },
   ],

@@ -62,23 +62,29 @@ const video: Explainer = {
   id: 'c8-3-2',
   lessonId: 'c8-3-2',
   title: 'Signs of a Chemical Reaction',
+  style: 'paper',
   thumbnail: 'p',
   summary:
     'Signs of a reaction are a gas, a colour change, a precipitate, a temperature change, light or a new smell. A sign counts only if a new substance has been made, so the bubbles in boiling water do not count. Reactants are the starting substances, and products are the new substances made.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Physical and Chemical Changes', title: 'Signs of a Chemical Reaction', subtitle: 'Clues that new substances are forming' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Signs of a reaction', md: 'Water boils, and bubbles appear.', question: 'Is that a sign of a reaction?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['bubbles', '·', 'colour', '·', 'heat', '·', 'light']] },
+      ],
       lines: [
-        { say: 'You cannot see atoms rearranging, so how can you tell that a reaction has happened?', show: 'title' },
-        { say: 'Chemists look for clues. In this video, you will learn the signs of a reaction, and the names for what goes into a reaction and what comes out.' },
+        { say: 'You cannot see atoms rearranging, so chemists look for clues that a reaction has happened.', show: 'hook' },
+        { say: 'Bubbles are one of the best-known clues.', show: 'x' },
+        { say: 'But water in a kettle bubbles as it boils. Is that a sign of a reaction?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know the signs of a reaction, and the names for what goes in and what comes out.' },
       ],
     },
     {
       chapter: 'Signs of a reaction',
       layout: 'split',
       leftWidth: 620,
-      left: [signs, { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Bubbles are not always a reaction', md: 'Boiling water bubbles, but the bubbles are just steam: a physical change.' }],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'signs of a reaction' }, signs, { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Bubbles are not always a reaction', md: 'Boiling water bubbles, but the bubbles are just steam: a physical change.' }],
       right: [
         {
           kind: 'bullets',
@@ -93,7 +99,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A chemical reaction makes new substances, and these signs show that one may have happened.', show: ['signs', 'p', 'p.labels'] },
+        { say: 'A chemical reaction makes new substances, and these signs show that one may have happened.', show: ['step', 'signs', 'p', 'p.labels'] },
         { say: 'A gas may be given off, so you see fizzing or bubbles. Here, a piece of zinc sits in acid. Particles of the acid pull zinc atoms off into the solution, and are set free themselves. Two of them join as a molecule of hydrogen gas, which rises to the top as a bubble.', show: 'signs.0', focus: ['signs.0', 'p.z'], play: 'p.fizz' },
         { say: 'There may be a colour change.', show: 'signs.1', focus: 'signs.1' },
         { say: 'When two solutions are mixed, a solid may appear. Here, one solution has silver particles dissolved in it, and the other has chloride particles. Let’s mix them.', show: 'signs.2', focus: ['signs.2', 'p.s'] },
@@ -105,7 +111,7 @@ const video: Explainer = {
     {
       chapter: 'Reactants and products',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'reactants and products' },
         {
           kind: 'table',
           id: 'rp',
@@ -117,7 +123,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The reactants are the substances you start with. The products are the new substances made in the reaction.', show: 'rp' },
+        { say: 'The reactants are the substances you start with. The products are the new substances made in the reaction.', show: ['step', 'rp'] },
         { say: 'When magnesium ribbon burns in air, it gives a dazzling white light. The reactants are magnesium and oxygen from the air, and the product is a white powder, magnesium oxide.', show: 'rp.0', focus: 'rp.0' },
         { say: 'When zinc is dropped into hydrochloric acid, it fizzes. The reactants are zinc and the acid, and the products are zinc chloride and hydrogen gas, which makes the fizz.', show: 'rp.1', focus: 'rp.1' },
       ],
@@ -141,26 +147,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Signs: gas, colour change, precipitate, temperature change, light, smell.',
-            'A sign counts only if a new substance is made.',
-            '**Reactants** are the starting substances.',
-            '**Products** are the new substances made.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['gas', '·', 'colour', '·', 'precipitate', '·', 'temperature', '·', 'light', '·', 'smell'],
+            ['a sign counts', '→', { text: 'if something new is made', on: true }],
+            ['reactants', '→', 'what you start with'],
+            ['products', '→', 'what is made'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The signs of a reaction are a gas, a colour change, a precipitate, a temperature change, light, or a new smell.', show: 'sum.0' },
-        { say: 'A sign only counts if a new substance has been made.', show: 'sum.1' },
-        { say: 'The reactants are the substances you start with.', show: 'sum.2' },
-        { say: 'And the products are the new substances made. Next, you will write reactions as word equations.', show: 'sum.3' },
+        { say: 'So, to recap. The signs of a reaction are a gas, a colour change, a precipitate, a temperature change, light, or a new smell.', show: ['step', 'recap.0'] },
+        { say: 'A sign only counts if a new substance has been made.', show: 'recap.1' },
+        { say: 'The reactants are the substances you start with.', show: 'recap.2' },
+        { say: 'And the products are the new substances made.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the kettle',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the kettle', md: 'The bubbles are still water.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['steam', '=', 'water', '→', { text: 'no reaction', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the kettle. The bubbles in boiling water are steam, which is still water, so no new substance has been made.', show: ['end', 'ans.0'] },
+        { say: 'That makes boiling a change of state, not a reaction. A sign only counts when something new appears, like the bubbles of carbon dioxide when vinegar meets baking soda. Next, you will write reactions as word equations.' },
       ],
     },
   ],

@@ -22,6 +22,7 @@ const video: Explainer = {
   id: 'c10-2-4-c',
   lessonId: 'c10-2-4',
   title: 'The Periodic Table, Part 3: Metals and Non-metals',
+  style: 'paper',
   thumbnailTitle: 'Metals and Non-metals',
   thumbnail: 'pt',
   summary:
@@ -29,22 +30,27 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atoms and the Periodic Table · Part 3', title: 'Metals and Non-metals', subtitle: 'Telling them apart' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Metals and non-metals', md: 'Mercury is a liquid. Carbon as graphite conducts.', question: 'So how do we sort metals from non-metals?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['copper wire', '·', 'sulfur lump']] },
+      ],
       lines: [
-        { say: 'A copper wire carries electricity, and bends without breaking. A lump of sulfur crumbles to a yellow powder, and does not conduct at all.', show: 'title' },
-        { say: 'Copper is a metal and sulfur is a non-metal. In this part, you will learn to tell them apart, by their place in the table and by their properties.' },
+        { say: 'A copper wire carries electricity, and bends without breaking. A lump of sulfur crumbles to a yellow powder, and does not conduct at all.', show: 'hook' },
+        { say: 'Easy cases, but mercury is a metal that is liquid, and graphite is a form of carbon, a non-metal, that conducts.', show: 'x' },
+        { say: 'So no single property is enough. How do we sort metals from non-metals?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to tell them apart by their place in the table and by their properties.' },
       ],
     },
     {
       chapter: 'Where they are',
       layout: 'split',
       leftWidth: 640,
-      left: [table],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'where they are' }, table],
       right: [
         { kind: 'bullets', id: 'b', items: ['[[adj:Metals]]: the left-hand side and the middle', '[[hyp:Non-metals]]: the right-hand side, and hydrogen', 'Grey: the metalloids, between them'] },
       ],
       lines: [
-        { say: 'More than three quarters of the elements are metals. They fill the left-hand side and the middle of the periodic table, including all the transition metals.', show: ['pt.table', 'pt.metals', 'b.0'], focus: 'b.0' },
+        { say: 'More than three quarters of the elements are metals. They fill the left-hand side and the middle of the periodic table, including all the transition metals.', show: ['step', 'pt.table', 'pt.metals', 'b.0'], focus: 'b.0' },
         { say: 'The non-metals are on the right-hand side, with hydrogen as the one non-metal at the top left.', show: ['pt.nonmetals', 'b.1'], focus: 'b.1' },
         { say: 'The grey squares between them are the metalloids. You will meet them in part four.', show: 'b.2', focus: 'b.2' },
       ],
@@ -52,7 +58,7 @@ const video: Explainer = {
     {
       chapter: 'Properties',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'properties' },
         {
           kind: 'table',
           id: 't',
@@ -67,7 +73,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Metals are shiny, especially when freshly cut or polished. Non-metals are usually dull.', show: 't.0', focus: 't.0' },
+        { say: 'Metals are shiny, especially when freshly cut or polished. Non-metals are usually dull.', show: ['step', 't.0'], focus: 't.0' },
         { say: 'Metals are good conductors of electricity and heat. Non-metals are poor conductors, or insulators.', show: 't.1', focus: 't.1' },
         { say: 'Solid metals are malleable: they can be hammered into shape. And they are ductile: they can be drawn into wires. Solid non-metals are brittle, so they break or crumble.', show: 't.2', focus: 't.2' },
         { say: 'Metals are solids at room temperature, except mercury, which is a liquid. Many non-metals are gases, bromine is a liquid, and the rest are solids.', show: 't.3', focus: 't.3' },
@@ -77,9 +83,9 @@ const video: Explainer = {
     {
       chapter: 'Hammering, up close',
       layout: 'center',
-      main: [hammeredCopper('hit')],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'hammering, up close' }, hammeredCopper('hit')],
       lines: [
-        { say: 'Why can a metal be hammered into shape? Here is a bar of copper, up close. Its atoms sit in neat layers.', show: ['hit', 'hit.labels', 'hit.key'] },
+        { say: 'Why can a metal be hammered into shape? Here is a bar of copper, up close. Its atoms sit in neat layers.', show: ['step', 'hit', 'hit.labels', 'hit.key'] },
         { say: 'Now hit it, pushing the top one way and the bottom the other. The layers of atoms slide over one another, but they stay held together.', play: 'hit.hit' },
         { say: 'So the copper changes shape without breaking: it is malleable. A solid non-metal cannot do this, so it shatters instead.' },
       ],
@@ -87,7 +93,7 @@ const video: Explainer = {
     {
       chapter: 'State is not enough',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'state is not enough' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'State is not enough', md: 'Look at several properties together, or at the element’s place in the table.' },
         {
           kind: 'bullets',
@@ -96,7 +102,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Do not decide from the state alone. Mercury is a liquid at room temperature, but it is shiny and conducts electricity well, so it is a metal.', show: ['oops', 'b.0'], focus: 'b.0' },
+        { say: 'Do not decide from the state alone. Mercury is a liquid at room temperature, but it is shiny and conducts electricity well, so it is a metal.', show: ['step', 'oops', 'b.0'], focus: 'b.0' },
         { say: 'Bromine is also a liquid, but it is a dull red-brown and does not conduct, so it is a non-metal.', show: 'b.1', focus: 'b.1' },
         { say: 'And there are exceptions: carbon, as graphite, conducts electricity, yet carbon is a non-metal. Look at several properties together, or at the element’s place in the table.', show: 'b.2', focus: 'b.2' },
       ],
@@ -120,24 +126,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Metals** (left and middle): shiny, good conductors, malleable and ductile.',
-            '**Non-metals** (right, and hydrogen): usually dull, poor conductors, brittle.',
-            'Judge by several properties, not the state alone: mercury is a liquid metal.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['metals', '→', 'shiny, conduct, malleable, ductile'],
+            ['non-metals', '→', 'dull, poor conductors, brittle'],
+            ['several properties', '→', { text: 'not state alone', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Metals, on the left and in the middle of the table, are shiny, conduct electricity and heat, and are malleable and ductile.', show: 'sum.0' },
-        { say: 'Non-metals, on the right, and hydrogen, are usually dull, poor conductors, and brittle.', show: 'sum.1' },
-        { say: 'Look at several properties together, not the state alone. In part four, you will meet the metalloids, on the staircase between them. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Metals, on the left and in the middle of the table, are shiny, conduct electricity and heat, and are malleable and ductile.', show: ['step', 'recap.0'] },
+        { say: 'Non-metals, on the right, and hydrogen, are usually dull, poor conductors, and brittle.', show: 'recap.1' },
+        { say: 'Look at several properties together, not the state alone.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the odd cases',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the odd cases', md: 'Look at several properties together.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['mercury', '→', 'shiny, conducts', '→', 'metal'], ['graphite', '→', 'dull, brittle', '→', { text: 'non-metal', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the odd cases. Mercury is a liquid, but it is shiny and conducts well, so it is a metal, on the left of the table.', show: ['end', 'ans.0'] },
+        { say: 'Graphite conducts, but it is dull and brittle, and carbon sits on the right of the table, so it is a non-metal. Several properties together settle it. In part four, you will meet the metalloids, on the staircase between them. See you there!', show: 'ans.1' },
       ],
     },
   ],

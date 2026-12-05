@@ -50,33 +50,39 @@ const video: Explainer = {
   id: 'c8-1-2',
   lessonId: 'c8-1-2',
   title: 'Compounds and Molecules',
+  style: 'paper',
   thumbnail: 'r',
   summary:
     'A compound is two or more elements chemically joined, and a molecule is a group of joined atoms. Some elements, such as oxygen gas, are made of molecules. A compound has its own properties, often nothing like its elements. In a particle diagram, identical particles mean one substance, and different particles mean a mixture.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atoms, Elements and Compounds', title: 'Compounds and Molecules', subtitle: 'When atoms of different elements join' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Compounds and molecules', md: 'Sodium fizzes in water. Chlorine is a poisonous gas.', question: 'How can they make the salt on your food?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['sodium', '+', 'chlorine', '→', '?']] },
+      ],
       lines: [
-        { say: 'Sodium is a soft metal that fizzes violently in water. Chlorine is a poisonous green gas. Yet when they join, they make the salt you sprinkle on your food.', show: 'title' },
-        { say: 'In this video, you will find out what compounds and molecules are, and how to read the particle diagrams chemists draw.' },
+        { say: 'Sodium is a soft metal that fizzes violently in water.', show: 'hook' },
+        { say: 'Chlorine is a poisonous green gas.', show: 'x' },
+        { say: 'Yet when they join, they make the salt you sprinkle on your food. How can that be safe to eat?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know what compounds and molecules are, and how to read the particle diagrams chemists draw.' },
       ],
     },
     {
       chapter: 'Compounds and molecules',
       layout: 'center',
-      main: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'Compound and molecule', md: 'A **compound** is two or more elements **chemically joined** together.\n\nA **molecule** is a group of two or more atoms joined together.' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'compounds and molecules' }, { kind: 'callout', id: 'def', tone: 'definition', title: 'Compound and molecule', md: 'A **compound** is two or more elements **chemically joined** together.\n\nA **molecule** is a group of two or more atoms joined together.' }],
       lines: [
-        { say: 'A compound is a substance made of two or more elements chemically joined together. The atoms are held together by chemical bonds.', show: 'def' },
+        { say: 'A compound is a substance made of two or more elements chemically joined together. The atoms are held together by chemical bonds.', show: ['step', 'def'] },
         { say: 'A molecule is a group of two or more atoms joined together. Let’s look at some up close.' },
       ],
     },
     {
       chapter: 'Atoms and molecules up close',
       layout: 'center',
-      main: [kinds, { kind: 'callout', id: 'o2', tone: 'key', title: 'Molecules can be elements', md: 'What matters is how many **kinds** of atom are joined, not whether the atoms are joined.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'atoms and molecules up close' }, kinds, { kind: 'callout', id: 'o2', tone: 'key', title: 'Molecules can be elements', md: 'What matters is how many **kinds** of atom are joined, not whether the atoms are joined.' }],
       lines: [
-        { say: 'Here are three gases, drawn as particles. In neon, each particle is a single atom, and every atom is the same kind, so neon is an element.', show: ['m', 'm.labels'], focus: 'm.ne' },
+        { say: 'Here are three gases, drawn as particles. In neon, each particle is a single atom, and every atom is the same kind, so neon is an element.', show: ['step', 'm', 'm.labels'], focus: 'm.ne' },
         { say: 'In oxygen gas, each particle is a molecule of two oxygen atoms joined together. There is still only one kind of atom, so oxygen gas is an element too.', focus: 'm.o2' },
         { say: 'In water, each molecule is one red oxygen atom joined to two yellow hydrogen atoms. Two kinds of atom are chemically joined, so water is a compound.', focus: 'm.w' },
         { say: 'So being made of molecules does not make a substance a compound. What matters is how many kinds of atom are joined together.', show: 'o2' },
@@ -85,7 +91,7 @@ const video: Explainer = {
     {
       chapter: 'New properties',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'new properties' },
         {
           kind: 'table',
           id: 'props',
@@ -97,7 +103,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A compound has its own properties, often nothing like those of the elements it is made from.', show: 'props' },
+        { say: 'A compound has its own properties, often nothing like those of the elements it is made from.', show: ['step', 'props'] },
         { say: 'Sodium is a reactive metal and chlorine is a poisonous gas, but sodium chloride is a white solid that is safe to eat in small amounts.', show: 'props.0', focus: 'props.0' },
         { say: 'Hydrogen is a gas that burns, and oxygen helps things burn. Yet together they make water, a liquid that puts fires out.', show: 'props.1', focus: 'props.1' },
       ],
@@ -105,9 +111,9 @@ const video: Explainer = {
     {
       chapter: 'Making a compound',
       layout: 'center',
-      main: [burn],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'making a compound' }, burn],
       lines: [
-        { say: 'Let’s watch hydrogen and oxygen join. Here is a mix of hydrogen molecules, in yellow, and oxygen molecules, in red. At room temperature, nothing happens: the molecules bounce off one another.', show: ['r', 'r.labels', 'r.thermo'] },
+        { say: 'Let’s watch hydrogen and oxygen join. Here is a mix of hydrogen molecules, in yellow, and oxygen molecules, in red. At room temperature, nothing happens: the molecules bounce off one another.', show: ['step', 'r', 'r.labels', 'r.thermo'] },
         { say: 'Now a spark heats the mix. Molecules that hit hard enough break apart, and their atoms join up in a new way, as water molecules. Each time, heat is given out, which keeps the rest reacting.', play: 'r.spark', show: 'r.tally' },
         { say: 'No atoms were made or lost. They were only joined differently, and the new substance, water, is nothing like the two gases it came from.' },
       ],
@@ -115,7 +121,7 @@ const video: Explainer = {
     {
       chapter: 'Particle diagrams',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'particle diagrams' },
         diagrams,
         {
           kind: 'bullets',
@@ -127,7 +133,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'In a particle diagram, each atom is drawn as a circle, and atoms that are joined touch. You can read any diagram with two questions.', show: ['d', 'd.labels', 'qs'] },
+        { say: 'In a particle diagram, each atom is drawn as a circle, and atoms that are joined touch. You can read any diagram with two questions.', show: ['step', 'd', 'd.labels', 'qs'] },
         { say: 'First, are all the particles the same? If they are, the box holds one pure substance. If there are different kinds of particle, it is a mixture.', show: 'qs.0', focus: 'qs.0' },
         { say: 'In boxes A, B and C, every particle is the same, so each holds one substance. Box D has two different particles, neon atoms and oxygen molecules, so it is a mixture.', focus: 'd.d' },
         { say: 'Second, how many kinds of atom does each particle have? One kind means an element. Two or more kinds joined together means a compound.', show: 'qs.1', focus: 'qs.1' },
@@ -153,26 +159,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **compound** has two or more elements chemically joined.',
-            'A **molecule** is a group of joined atoms; some elements are molecules.',
-            'A compound has properties of its own.',
-            'Identical particles: one substance. Different particles: a mixture.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['compound', '→', 'elements chemically joined'],
+            ['molecule', '→', 'joined atoms', '·', 'O₂'],
+            ['compound', '→', { text: 'its own properties', on: true }],
+            ['same particles', '→', 'one substance', '·', 'different', '→', 'mixture'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A compound has two or more elements chemically joined.', show: 'sum.0' },
-        { say: 'A molecule is a group of joined atoms, and some elements, like oxygen gas, are made of molecules.', show: 'sum.1' },
-        { say: 'A compound has its own properties, often nothing like its elements.', show: 'sum.2' },
-        { say: 'And in a particle diagram, identical particles mean one substance, while different particles mean a mixture. Next, you will compare compounds and mixtures.', show: 'sum.3' },
+        { say: 'So, to recap. A compound has two or more elements chemically joined.', show: ['step', 'recap.0'] },
+        { say: 'A molecule is a group of joined atoms, and some elements, like oxygen gas, are made of molecules.', show: 'recap.1' },
+        { say: 'A compound has its own properties, often nothing like its elements.', show: 'recap.2' },
+        { say: 'And in a particle diagram, identical particles mean one substance, while different particles mean a mixture.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the salt',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the salt', md: 'A compound has its own properties.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['sodium', '+', 'chlorine', '→', { text: 'sodium chloride', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the salt. Once sodium and chlorine are chemically joined, they form a new substance, sodium chloride.', show: ['end', 'ans.0'] },
+        { say: 'A compound has its own properties, often nothing like its elements, so the salt neither fizzes in water nor poisons you like chlorine gas. Next, you will compare compounds and mixtures.' },
       ],
     },
   ],

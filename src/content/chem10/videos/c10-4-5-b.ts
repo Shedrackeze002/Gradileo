@@ -32,6 +32,7 @@ const video: Explainer = {
   id: 'c10-4-5-b',
   lessonId: 'c10-4-5',
   title: 'Rates of Reaction, Part 2: Reading Rates from Data',
+  style: 'paper',
   thumbnailTitle: 'Reading Rates from Data',
   thumbnail: 'g',
   summary:
@@ -39,20 +40,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Reactions · Part 2', title: 'Reading Rates from Data', subtitle: 'Fast at first, then slower' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'How the rate changes', md: 'A gas syringe shoots out, then creeps, then stops.', question: 'Why does the reaction slow down?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['fast', '→', 'slow', '→', 'stop']] },
+      ],
       lines: [
-        { say: 'Watch a gas syringe as marble reacts with acid. The plunger shoots out at first, then creeps, then stops.', show: 'title' },
-        { say: 'In this part, you will see how the rate changes as a reaction goes on, and find mean rates from a table of measurements.' },
+        { say: 'Watch a gas syringe as marble reacts with acid.', show: 'hook' },
+        { say: 'The plunger shoots out at first, then creeps, and then stops.', show: 'x' },
+        { say: 'Nothing has been added or taken away. So why does the reaction slow down?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how the rate changes as a reaction goes on, and find mean rates from a table.' },
       ],
     },
     {
       chapter: 'Watching a reaction slow down',
       layout: 'split',
       leftWidth: 560,
-      left: [runsOut('ro', 420)],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'watching a reaction slow down' }, runsOut('ro', 420)],
       right: [{ kind: 'callout', id: 'k', tone: 'key', title: 'Why it slows', md: 'As reactant particles are used up, fewer are left to collide, so new molecules form **more and more slowly**. It stops when a reactant **runs out**.' }],
       lines: [
-        { say: 'Here is a reaction between two gases, with a count of the new molecules made.', show: ['ro', 'ro.labels', 'ro.tally'] },
+        { say: 'Here is a reaction between two gases, with a count of the new molecules made.', show: ['step', 'ro', 'ro.labels', 'ro.tally'] },
         { say: 'At first there are plenty of reacting particles, so they collide often and the count shoots up. As they are used up, collisions get rarer, and the count climbs more and more slowly, until it all but stops.', play: 'ro.go' },
         { say: 'That is the shape of every rate graph: steep at first, then less steep, then flat.', show: 'k' },
       ],
@@ -61,7 +67,7 @@ const video: Explainer = {
       chapter: 'Fastest at the start',
       layout: 'split',
       leftWidth: 600,
-      left: [curve],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'fastest at the start' }, curve],
       right: [
         {
           kind: 'bullets',
@@ -70,7 +76,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Marble powder reacts with acid, and the total volume of carbon dioxide is plotted against time.', show: ['g.grid', 'g.axes', 'g.powder'] },
+        { say: 'Marble powder reacts with acid, and the total volume of carbon dioxide is plotted against time.', show: ['step', 'g.grid', 'g.axes', 'g.powder'] },
         { say: 'A reaction is fastest at the start, when the reactants are most concentrated. That is where the curve is steepest.', show: 'b.0' },
         { say: 'As the reactants are used up, the reaction slows down, and the curve gets less steep.', show: 'b.1' },
         { say: 'It stops when one reactant runs out. Here the marble is used up, and the curve levels off at 80 cubic centimetres.', show: ['b.2', 'g.top'], focus: 'g.top' },
@@ -80,13 +86,13 @@ const video: Explainer = {
       chapter: 'Reading a table',
       layout: 'split',
       leftWidth: 480,
-      left: [data],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'reading a table' }, data],
       right: [
         { kind: 'table', id: 'tb', head: ['Time (s)', '0', '20', '40', '60', '80'], rows: [['Volume ($\\text{cm}^3$)', '0', '34', '56', '69', '76']] },
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\good{34 \\div 20 = 1.70\\ \\text{cm}^3\\text{/s}}', '\\opp{76 - 56 = 20\\ \\text{cm}^3}', '\\opp{\\text{in } 80 - 40 = 40\\ \\text{s}}', '\\opp{20 \\div 40 = 0.50\\ \\text{cm}^3\\text{/s}}'] },
       ],
       lines: [
-        { say: 'Marble chips react with dilute hydrochloric acid, and the carbon dioxide is collected in a gas syringe. The table shows the total volume collected every 20 seconds.', show: ['tb', 'd.grid', 'd.axes', 'd.first', 'd.mid', 'd.late', ...allDots] },
+        { say: 'Marble chips react with dilute hydrochloric acid, and the carbon dioxide is collected in a gas syringe. The table shows the total volume collected every 20 seconds.', show: ['step', 'tb', 'd.grid', 'd.axes', 'd.first', 'd.mid', 'd.late', ...allDots] },
         { say: 'In the first 20 seconds, 34 cubic centimetres is made. The mean rate is 34 divided by 20, which is 1.70 cubic centimetres per second.', show: 'm.0', focus: ['m.0', 'd.first'] },
         { say: 'Now from 40 to 80 seconds. The table gives totals, so the volume made is 76 minus 56, or 20 cubic centimetres, in 80 minus 40, or 40 seconds.', show: ['m.1', 'm.2'], focus: ['m.1', 'm.2', 'd.late'] },
         { say: 'The mean rate is 20 divided by 40, which is 0.50 cubic centimetres per second.', show: 'm.3', focus: ['m.3', 'd.late'] },
@@ -112,24 +118,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A reaction is **fastest at the start** and slows as the reactants are used up.',
-            'A graph of gas volume against time is steepest at first, then **levels off**.',
-            'From a table of totals: mean rate $=$ (later total $-$ earlier total) $\\div$ time between.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['fastest at the start', '→', 'slows as reactants used'],
+            ['graph', '→', 'steep', '→', 'levels off'],
+            ['subtract totals', '→', { text: 'divide by time', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A reaction is fastest at the start, and slows down as the reactants are used up.', show: 'sum.0' },
-        { say: 'So a graph of gas volume against time is steepest at first, then levels off when a reactant runs out.', show: 'sum.1' },
-        { say: 'From a table of totals, subtract to find the amount made, then divide by the time between. In part three, you will see why rates change, with collision theory. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A reaction is fastest at the start, and slows down as the reactants are used up.', show: ['step', 'recap.0'] },
+        { say: 'So a graph of gas volume against time is steepest at first, then levels off when a reactant runs out.', show: 'recap.1' },
+        { say: 'From a table of totals, subtract to find the amount made, then divide by the time between.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the syringe',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the syringe', md: 'The reactants are being used up.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['fewer particles', '→', 'fewer collisions', '→', { text: 'slower', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the syringe. At the start there is plenty of acid, so collisions with the marble are frequent and the gas pours out.', show: ['end', 'ans.0'] },
+        { say: 'As the acid is used up, there are fewer particles to collide, so the rate falls, and when one reactant runs out the plunger stops. In part three, you will see why rates change, with collision theory. See you there!' },
       ],
     },
   ],

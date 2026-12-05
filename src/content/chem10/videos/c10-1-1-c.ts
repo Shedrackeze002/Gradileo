@@ -7,6 +7,7 @@ const video: Explainer = {
   id: 'c10-1-1-c',
   lessonId: 'c10-1-1',
   title: 'States of Matter and the Particle Model, Part 3: Changes of State',
+  style: 'paper',
   thumbnailTitle: 'Changes of State',
   thumbnail: 'p',
   summary:
@@ -14,17 +15,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter and the Particle Model · Part 3', title: 'Changes of State', subtitle: 'Six changes, and where the energy goes' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Changes of state', md: 'Frost forms on a car window on a cold night.', question: 'How can water vapour skip being a liquid?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['water vapour', '→', 'frost', '·', 'no liquid']] },
+      ],
       lines: [
-        { say: 'Dew on the grass, frost on a car window, steam from a kettle: each one is a substance changing state.', show: 'title' },
-        { say: 'In this part, you will name all six changes of state, and see which ones take in energy.' },
+        { say: 'Dew on the grass, frost on a car window, steam from a kettle: each one is a substance changing state.', show: 'hook' },
+        { say: 'On a very cold night, frost forms on a car window without any water ever running down the glass.', show: 'x' },
+        { say: 'The water vapour turned straight into ice. How can it skip being a liquid?', show: 'hook.question' },
+        { say: 'By the end of this part, you will name all six changes of state, and know which ones take in energy.' },
       ],
     },
     {
       chapter: 'Watching a change of state',
       layout: 'split',
       leftWidth: 520,
-      left: [stateCycle('p', 500)],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'watching a change of state' }, stateCycle('p', 500)],
       right: [
         {
           kind: 'bullets',
@@ -33,7 +39,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Let’s watch one substance change state. Here are its particles as a solid, vibrating in rows, with a thermometer beside them.', show: ['p', 'p.thermo'] },
+        { say: 'Let’s watch one substance change state. Here are its particles as a solid, vibrating in rows, with a thermometer beside them.', show: ['step', 'p', 'p.thermo'] },
         { say: 'Heat it. The particles vibrate harder, until they break out of their rows and slide past one another. The solid has melted.', show: 'w.0', play: 'p.melt' },
         { say: 'Keep heating. The particles move faster still, until they escape from one another altogether. The liquid has boiled into a gas.', show: 'w.1', play: 'p.boil' },
         { say: 'Now cool it. The gas particles slow down, and when they meet they stick together again. The gas condenses into a liquid.', show: 'w.2', play: 'p.condense' },
@@ -43,9 +49,9 @@ const video: Explainer = {
     {
       chapter: 'Six changes of state',
       layout: 'center',
-      main: [figure('cs', [stateChanges()], 600)],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'six changes of state' }, figure('cs', [stateChanges()], 600)],
       lines: [
-        { say: 'Heating gives the particles more energy, so they move faster. With enough energy, they overcome some of the forces between them, and the substance changes state. Cooling does the reverse.', show: ['cs.solid', 'cs.liquid', 'cs.gas'] },
+        { say: 'Heating gives the particles more energy, so they move faster. With enough energy, they overcome some of the forces between them, and the substance changes state. Cooling does the reverse.', show: ['step', 'cs.solid', 'cs.liquid', 'cs.gas'] },
         { say: 'Melting turns a solid into a liquid. Freezing, also called solidifying, turns a liquid into a solid.', show: ['cs.melt', 'cs.freeze'], focus: ['cs.melt', 'cs.freeze'] },
         { say: 'Evaporation turns a liquid into a gas from its surface, at any temperature. Boiling is the same change all through the liquid, with bubbles forming inside it, at one temperature: the boiling point.', show: 'cs.evap', focus: 'cs.evap' },
         { say: 'Condensation turns a gas into a liquid.', show: 'cs.cond', focus: 'cs.cond' },
@@ -55,7 +61,7 @@ const video: Explainer = {
     {
       chapter: 'Energy in or out',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'energy in or out' },
         {
           kind: 'table',
           id: 't',
@@ -71,7 +77,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'To move the particles apart, and let them move more freely, energy must be taken in to overcome the forces between them.' },
+        { show: 'step', say: 'To move the particles apart, and let them move more freely, energy must be taken in to overcome the forces between them.' },
         { say: 'So melting, evaporation, boiling and sublimation take in energy: the orange arrows.', show: ['t.0', 't.1', 't.2'], focus: ['t.0', 't.1', 't.2'] },
         { say: 'When the particles come back together, the same energy is given out to the surroundings. So freezing, condensation and deposition give out energy: the blue arrows.', show: ['t.3', 't.4', 't.5'], focus: ['t.3', 't.4', 't.5'] },
       ],
@@ -80,7 +86,7 @@ const video: Explainer = {
       chapter: 'Everyday changes',
       layout: 'split',
       leftWidth: 540,
-      left: [coldGlass('v', 440)],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'everyday changes' }, coldGlass('v', 440)],
       right: [
         {
           kind: 'bullets',
@@ -94,7 +100,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Now the glass of iced water. Water vapour in the air touches the cold glass, gives out energy to it, and condenses into droplets. Here the right-hand wall is the cold glass. Watch the water particles slow down as they touch it, and gather on it.', show: ['ex.0', 'v', 'v.labels'], play: 'v.cool' },
+        { say: 'Now the glass of iced water. Water vapour in the air touches the cold glass, gives out energy to it, and condenses into droplets. Here the right-hand wall is the cold glass. Watch the water particles slow down as they touch it, and gather on it.', show: ['step', 'ex.0', 'v', 'v.labels'], play: 'v.cool' },
         { say: 'And the water in the glass slowly evaporates, as the fastest particles at its surface escape into the air.', show: 'ex.1' },
         { say: 'Dry ice, solid carbon dioxide, sublimes: it turns straight into a gas without melting.', show: 'ex.2' },
         { say: 'Frost is the opposite: on a freezing night, water vapour turns straight into ice crystals on a cold surface, by deposition.', show: 'ex.3' },
@@ -103,12 +109,12 @@ const video: Explainer = {
     {
       chapter: 'Dew on the grass',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'dew on the grass' },
         { kind: 'text', id: 'q', size: 'md', md: 'On a cool morning, drops of dew form on the grass from the water vapour in the air. Name the change of state, and say whether energy is taken in or given out by the water.' },
         { kind: 'bullets', id: 'steps', items: ['The water starts as a gas (water vapour) and ends as a liquid (dew).', 'Gas → liquid is **condensation**.', 'The particles come closer together and move less freely, so energy is **given out**.'] },
       ],
       lines: [
-        { say: 'On a cool morning, dew forms on the grass from the water vapour in the air. Name the change of state, and say whether energy is taken in or given out by the water.', show: 'q' },
+        { say: 'On a cool morning, dew forms on the grass from the water vapour in the air. Name the change of state, and say whether energy is taken in or given out by the water.', show: ['step', 'q'] },
         { say: 'First, find the starting and final states: the water starts as a gas and ends as a liquid.', show: 'steps.0' },
         { say: 'Gas to liquid is condensation.', show: 'steps.1' },
         { say: 'The particles come closer together and move less freely, so energy is given out.', show: 'steps.2' },
@@ -133,26 +139,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Melting** and **freezing**; **evaporation** or **boiling** and **condensation**.',
-            '**Sublimation**: solid → gas. **Deposition**: gas → solid. Neither passes through the liquid state.',
-            'Melting, evaporation, boiling and sublimation **take in** energy.',
-            'Freezing, condensation and deposition **give out** energy.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['melt', '·', 'freeze', '·', 'evaporate', '·', 'condense'],
+            ['sublimation', '·', 'deposition', '→', 'solid ⇄ gas'],
+            ['melt, evaporate, boil, sublime', '→', 'take in'],
+            ['freeze, condense, deposit', '→', { text: 'give out', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Melting and freezing go between solid and liquid. Evaporation or boiling, and condensation, go between liquid and gas.', show: 'sum.0' },
-        { say: 'Sublimation and deposition go straight between solid and gas.', show: 'sum.1' },
-        { say: 'Melting, evaporation, boiling and sublimation take in energy.', show: 'sum.2' },
-        { say: 'Freezing, condensation and deposition give it out. In part four, melting and boiling points tell you the state of a substance at any temperature. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Melting and freezing go between solid and liquid. Evaporation or boiling, and condensation, go between liquid and gas.', show: ['step', 'recap.0'] },
+        { say: 'Sublimation and deposition go straight between solid and gas.', show: 'recap.1' },
+        { say: 'Melting, evaporation, boiling and sublimation take in energy.', show: 'recap.2' },
+        { say: 'Freezing, condensation and deposition give it out.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the frost',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the frost', md: 'Vapour can turn straight into a solid.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['gas', '→', 'solid', '=', { text: 'deposition', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the frost. When the glass is below freezing, water vapour that touches it can turn straight into ice crystals. That change is called deposition.', show: ['end', 'ans.0'] },
+        { say: 'Like freezing and condensation, deposition gives energy out, and its reverse, sublimation, is how frost can vanish on a sunny morning without melting. In part four, melting and boiling points tell you the state of a substance at any temperature. See you there!' },
       ],
     },
   ],

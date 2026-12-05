@@ -21,6 +21,7 @@ const video: Explainer = {
   id: 'c10-2-2-b',
   lessonId: 'c10-2-2',
   title: 'Isotopes and Relative Atomic Mass, Part 2: Relative Atomic Mass',
+  style: 'paper',
   thumbnailTitle: 'Relative Atomic Mass',
   thumbnail: 'bars',
   summary:
@@ -28,18 +29,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atoms and the Periodic Table · Part 2', title: 'Relative Atomic Mass', subtitle: 'A weighted mean' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Relative atomic mass', md: '75% chlorine-35 and 25% chlorine-37.', question: 'What is the average mass?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['75% ³⁵Cl', '·', '25% ³⁷Cl']] },
+      ],
       lines: [
-        { say: 'In part one, you met chlorine’s two isotopes, chlorine-35 and chlorine-37. So where does the 35.45 in the periodic table come from?', show: 'title' },
-        { say: 'In this part, you will find an element’s relative atomic mass from its isotopes.' },
+        { say: 'In part one, you met chlorine’s two isotopes, chlorine-thirty-five and chlorine-thirty-seven.', show: 'hook' },
+        { say: 'In a sample of chlorine, about seventy-five percent of the atoms are chlorine-thirty-five, and twenty-five percent are chlorine-thirty-seven.', show: 'x' },
+        { say: 'Halfway between would be thirty-six, but that ignores how common each one is. So what is the average mass?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to find an element’s relative atomic mass from its isotopes.' },
       ],
     },
     {
       chapter: 'A sample of chlorine',
       layout: 'center',
-      main: [isotopeMix('cm', { name: 'chlorine-35', n: 18 }, { name: 'chlorine-37', n: 6 }, 'a sample of chlorine atoms')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a sample of chlorine' }, isotopeMix('cm', { name: 'chlorine-35', n: 18 }, { name: 'chlorine-37', n: 6 }, 'a sample of chlorine atoms')],
       lines: [
-        { say: 'Here is a sample of chlorine atoms, moving about. They are not all the same: some are chlorine thirty-five and some are chlorine thirty-seven.', caption: 'Here is a sample of chlorine atoms, moving about. They are not all the same: some are chlorine-35 and some are chlorine-37.', show: ['cm', 'cm.labels', 'cm.key'] },
+        { say: 'Here is a sample of chlorine atoms, moving about. They are not all the same: some are chlorine thirty-five and some are chlorine thirty-seven.', caption: 'Here is a sample of chlorine atoms, moving about. They are not all the same: some are chlorine-35 and some are chlorine-37.', show: ['step', 'cm', 'cm.labels', 'cm.key'] },
         { say: 'Count them and about three in every four are chlorine thirty-five. They react in exactly the same way, so every sample of chlorine has this same mixture.', caption: 'Count them and about three in every four are chlorine-35. They react in exactly the same way, so every sample of chlorine has this same mixture.' },
         { say: 'So the average mass of a chlorine atom sits much closer to thirty-five than to thirty-seven. That average is the relative atomic mass.', caption: 'So the average mass of a chlorine atom sits much closer to 35 than to 37. That average is the relative atomic mass.' },
       ],
@@ -48,13 +54,13 @@ const video: Explainer = {
       chapter: 'Abundance',
       layout: 'split',
       leftWidth: 560,
-      left: [abundance],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'abundance' }, abundance],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Abundance', md: 'The share of each isotope in a sample, usually given as a **percentage** of the atoms.' },
         { kind: 'text', id: 'about', size: 'md', md: 'About **3** atoms of chlorine-35 for every **1** atom of chlorine-37.' },
       ],
       lines: [
-        { say: 'Every sample of chlorine holds both isotopes, in almost exactly the same proportions. The share of each isotope is called its abundance, usually given as a percentage of the atoms.', show: 'def' },
+        { say: 'Every sample of chlorine holds both isotopes, in almost exactly the same proportions. The share of each isotope is called its abundance, usually given as a percentage of the atoms.', show: ['step', 'def'] },
         { say: 'Seventy-five point eight percent of the atoms are chlorine-35, and twenty-four point two percent are chlorine-37.', show: ['bars.scale', 'bars.b0', 'bars.v0', 'bars.b1', 'bars.v1'] },
         { say: 'That is about three atoms of chlorine-35 for every atom of chlorine-37.', show: 'about' },
       ],
@@ -63,13 +69,13 @@ const video: Explainer = {
       chapter: 'A weighted mean',
       layout: 'split',
       leftWidth: 560,
-      left: [four],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'a weighted mean' }, four],
       right: [
         { kind: 'math', id: 'm', size: 'lg', align: 'left', lines: ['\\dfrac{35 + 35 + 35 + 37}{4}', '= \\dfrac{142}{4} = 35.5'] },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Relative atomic mass', md: '$A_r$ is the **weighted mean** mass of an element’s atoms, taking into account the abundance of each isotope. It has no units.' },
       ],
       lines: [
-        { say: 'The mass that matters in chemistry is the average mass of all these atoms. Picture just four of them: three of chlorine-35 and one of chlorine-37.', show: ['mb.c35', 'mb.c37', 'mb.n35', 'mb.n37'] },
+        { say: 'The mass that matters in chemistry is the average mass of all these atoms. Picture just four of them: three of chlorine-35 and one of chlorine-37.', show: ['step', 'mb.c35', 'mb.c37', 'mb.n35', 'mb.n37'] },
         { say: 'Their total mass is thirty-five plus thirty-five plus thirty-five plus thirty-seven: one hundred forty-two. Shared among four atoms, that is 35.5 each.', show: 'm', focus: 'm' },
         { say: 'Because there are more chlorine-35 atoms, they count for more. This kind of average is called a weighted mean.', focus: ['mb.c35', 'mb.n35'] },
         {
@@ -82,13 +88,13 @@ const video: Explainer = {
     {
       chapter: 'Using percentages',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'using percentages' },
         { kind: 'math', id: 'f', size: 'md', lines: ['A_r = \\dfrac{(\\text{mass}_1 \\times \\text{percentage}_1) + (\\text{mass}_2 \\times \\text{percentage}_2)}{100}'] },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Chlorine: $75\\%$ chlorine-35 and $25\\%$ chlorine-37. Taking each mass to be its mass number, find $A_r$ to the nearest tenth.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['35 \\times 75 = 2625 \\qquad 37 \\times 25 = 925', 'A_r = \\dfrac{2625 + 925}{100} = \\dfrac{3550}{100} = 35.5'] },
       ],
       lines: [
-        { say: 'With percentages, you multiply each isotope’s mass by its percentage, add the results, and divide by one hundred.', show: 'f' },
+        { say: 'With percentages, you multiply each isotope’s mass by its percentage, add the results, and divide by one hundred.', show: ['step', 'f'] },
         { say: 'A sample of chlorine is seventy-five percent chlorine-35 and twenty-five percent chlorine-37. Taking each mass to be its mass number, find the relative atomic mass to the nearest tenth.', show: 'q' },
         { say: 'Thirty-five times seventy-five is 2,625, and thirty-seven times twenty-five is 925.', show: 'm.0', focus: 'm.0' },
         { say: 'Add them and divide by one hundred: 3,550 over one hundred is 35.5.', show: 'm.1', focus: 'm.1' },
@@ -98,12 +104,12 @@ const video: Explainer = {
     {
       chapter: 'Not a simple average',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'not a simple average' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\bad{\\dfrac{35 + 37}{2} = 36} \\qquad \\good{A_r = 35.5}'] },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Do not just average the mass numbers', md: 'A simple average is right only if the isotopes are equally common. Always weight each mass by its abundance.' },
       ],
       lines: [
-        { say: 'Adding thirty-five and thirty-seven and dividing by two gives thirty-six. That would be right only if there were equal numbers of the two isotopes.', show: 'm' },
+        { say: 'Adding thirty-five and thirty-seven and dividing by two gives thirty-six. That would be right only if there were equal numbers of the two isotopes.', show: ['step', 'm'] },
         { say: 'There are three times as many chlorine-35 atoms, so the relative atomic mass is pulled towards thirty-five. Always weight each mass by its abundance.', show: 'oops' },
       ],
     },
@@ -126,24 +132,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The **abundance** of an isotope is its share of the atoms, as a percentage.',
-            '$A_r$ is the **weighted mean**: $A_r = \\dfrac{(m_1 \\times p_1) + (m_2 \\times p_2)}{100}$.',
-            '$A_r$ lies closer to the mass of the more abundant isotope.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['abundance', '→', 'share of the atoms, %'],
+            ['Σ (mass × %)', '÷', '100'],
+            ['closer to', '→', { text: 'the more common isotope', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The abundance of an isotope is its share of the atoms, as a percentage.', show: 'sum.0' },
-        { say: 'The relative atomic mass is the weighted mean: multiply each mass by its percentage, add, and divide by one hundred.', show: 'sum.1' },
-        { say: 'It lies closer to the mass of the more common isotope. In part three, you will use measured masses, and work backwards to find an abundance. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. The abundance of an isotope is its share of the atoms, as a percentage.', show: ['step', 'recap.0'] },
+        { say: 'The relative atomic mass is the weighted mean: multiply each mass by its percentage, add, and divide by one hundred.', show: 'recap.1' },
+        { say: 'It lies closer to the mass of the more common isotope.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the sample',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the sample', md: 'Weight each mass by its share.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['(35 × 75 + 37 × 25) ÷ 100', '=', { text: '35.5', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the sample. Multiply each mass by its percentage: thirty-five times seventy-five, plus thirty-seven times twenty-five, gives three thousand five hundred and fifty.', show: ['end', 'ans.0'] },
+        { say: 'Divide by one hundred, and the relative atomic mass is thirty-five point five, much closer to thirty-five, because chlorine-thirty-five is three times as common. In part three, you will use measured masses, and work backwards to find an abundance. See you there!' },
       ],
     },
   ],

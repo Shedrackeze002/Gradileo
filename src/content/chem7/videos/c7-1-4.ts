@@ -57,27 +57,33 @@ const video: Explainer = {
   id: 'c7-1-4',
   lessonId: 'c7-1-4',
   title: 'Density',
+  style: 'paper',
   thumbnail: 't',
   summary:
     'Density is mass divided by volume, in grams per cubic centimetre, and it tells how tightly matter is packed. Every piece of the same substance has the same density, whatever its size. A solid less dense than a liquid floats on it and a denser one sinks; water’s density is 1 g/cm³. Liquids that do not mix form layers, densest at the bottom.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter and Measurement', title: 'Density', subtitle: 'Why a huge ship floats and a tiny pebble sinks' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Density', md: 'A kilogram of feathers and a kilogram of iron.', question: 'Which is heavier?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['1 kg feathers', '·', '1 kg iron']] },
+      ],
       lines: [
-        { say: 'Which is heavier, a kilogram of feathers or a kilogram of iron? Neither: they have the same mass. But the feathers fill a big sack, and the iron fits in your hand.', show: 'title' },
-        { say: 'The difference is density. In this video, you will calculate density, and use it to predict what floats and what sinks.' },
+        { say: 'Here is an old riddle.', show: 'hook' },
+        { say: 'Take a kilogram of feathers and a kilogram of iron.', show: 'x' },
+        { say: 'One fills a big sack, and the other fits in your hand. So which is heavier?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to calculate density, and use it to predict what floats and what sinks.' },
       ],
     },
     {
       chapter: 'What density is',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'what density is' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Density', md: 'The mass of a substance in each unit of its volume: how tightly its matter is packed.' },
         { kind: 'math', id: 'f', size: 'lg', lines: ['\\text{density} = \\dfrac{\\text{mass}}{\\text{volume}}', '\\dfrac{54\\ \\text{g}}{20\\ \\text{cm}^3} = 2.7\\ \\text{g/cm}^3'] },
       ],
       lines: [
-        { say: 'Density is the mass of a substance in each unit of its volume. It tells us how tightly its matter is packed.', show: 'def' },
+        { say: 'Density is the mass of a substance in each unit of its volume. It tells us how tightly its matter is packed.', show: ['step', 'def'] },
         { say: 'To find it, divide the mass by the volume. With the mass in grams and the volume in cubic centimetres, the density is in grams per cubic centimetre.', show: 'f.0', focus: 'f.0' },
         { say: 'A metal block has a mass of fifty-four grams and a volume of twenty cubic centimetres. Fifty-four divided by twenty is two point seven grams per cubic centimetre.', show: 'f.1', focus: 'f.1' },
       ],
@@ -85,12 +91,12 @@ const video: Explainer = {
     {
       chapter: 'Identifying a substance',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'identifying a substance' },
         { kind: 'table', id: 't', head: ['Substance', 'Density (g/cm³)'], rows: [['cork', '0.24'], ['ice', '0.92'], ['water', '1.00'], ['aluminium', '2.7'], ['iron', '7.9'], ['gold', '19.3']] },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Size does not matter', md: 'Cut a block in half: half the mass and half the volume, so the **same** density.' },
       ],
       lines: [
-        { say: 'Every substance has its own density, so we can use it to identify a substance. Our block, at two point seven, could be aluminium.', show: 't', focus: 't.3' },
+        { say: 'Every substance has its own density, so we can use it to identify a substance. Our block, at two point seven, could be aluminium.', show: ['step', 't'], focus: 't.3' },
         { say: 'Density does not depend on the size of the piece. Cut a block in half, and each half has half the mass and half the volume, so mass divided by volume stays the same.', show: 'oops' },
         { say: 'The formula also turns round. Mass is density times volume, so ten cubic centimetres of iron has a mass of seven point nine times ten, which is seventy-nine grams.', focus: 't.4' },
       ],
@@ -98,13 +104,13 @@ const video: Explainer = {
     {
       chapter: 'Floating and sinking',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'floating and sinking' },
         { kind: 'callout', id: 'rule', tone: 'key', title: 'Floating', md: 'A solid **floats** on a liquid if it is **less dense** than the liquid, and **sinks** if it is **denser**.' },
         { kind: 'math', id: 'toy', size: 'lg', lines: ['\\dfrac{30\\ \\text{g}}{40\\ \\text{cm}^3} = 0.75\\ \\text{g/cm}^3 < 1'] },
         { kind: 'bullets', id: 'lay', items: ['Liquids that do not mix form **layers**: the densest at the bottom.'] },
       ],
       lines: [
-        { say: 'A solid floats on a liquid if it is less dense than the liquid, and sinks if it is denser. Water has a density of one gram per cubic centimetre.', show: 'rule' },
+        { say: 'A solid floats on a liquid if it is less dense than the liquid, and sinks if it is denser. Water has a density of one gram per cubic centimetre.', show: ['step', 'rule'] },
         { say: 'So a huge log floats while a small pebble sinks. Floating depends on density, not on size. Ice, at zero point nine two, floats just below the surface, which is why most of an iceberg is underwater.' },
         { say: 'A toy has a mass of thirty grams and a volume of forty cubic centimetres. Its density is zero point seven five, which is less than one, so it floats.', show: 'toy', focus: 'toy' },
         { say: 'Liquids that do not mix stack up the same way. Honey sinks below water, and vegetable oil floats on top.', show: 'lay' },
@@ -113,9 +119,9 @@ const video: Explainer = {
     {
       chapter: 'Floating, up close',
       layout: 'center',
-      main: [floatSink],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'floating, up close' }, floatSink],
       lines: [
-        { say: 'Let’s watch floating and sinking up close. Each box holds water, the blue particles, with a lump of solid held just above it.', show: ['fs', 'fs.labels'] },
+        { say: 'Let’s watch floating and sinking up close. Each box holds water, the blue particles, with a lump of solid held just above it.', show: ['step', 'fs', 'fs.labels'] },
         { say: 'The particles of the two lumps are the same size, but each orange particle has far more mass than a water particle, and each yellow one far less. So the orange lump is denser than water, and the yellow lump is less dense.' },
         { say: 'Let’s drop them in. The dense lump pushes the water aside and sinks straight to the bottom, and the water rises round it.', play: 'fs.drop', show: 'fs.level', focus: 'fs.b' },
         { say: 'The light lump cannot push its way down. Gravity pulls the water particles harder than the lump’s, so the water stays underneath, and the lump floats.', focus: 'fs.a' },
@@ -124,9 +130,9 @@ const video: Explainer = {
     {
       chapter: 'Layers, up close',
       layout: 'center',
-      main: [layers],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'layers, up close' }, layers],
       lines: [
-        { say: 'Liquids work the same way. Here are two beakers of water, with oil in the tube over one and syrup over the other.', show: ['ly', 'ly.labels', 'ly.key'] },
+        { say: 'Liquids work the same way. Here are two beakers of water, with oil in the tube over one and syrup over the other.', show: ['step', 'ly', 'ly.labels', 'ly.key'] },
         { say: 'Let’s pour them in. The oil is less dense than water, so it stays on top as a layer of its own. The syrup is denser, so it sinks through the water and gathers at the bottom.', play: 'ly.pour' },
         { say: 'Neither mixes with the water, so each ends up in a layer, with the densest liquid at the bottom and the least dense at the top.' },
       ],
@@ -150,26 +156,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Density = mass ÷ volume**, in g/cm³.',
-            'Every piece of the same substance has the same density.',
-            'Less dense than the liquid: **floats**. Denser: **sinks**.',
-            'Water’s density is 1 g/cm³.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['density', '=', 'mass ÷ volume', '·', 'g/cm³'],
+            ['same substance', '→', 'same density'],
+            ['less dense', '→', 'floats', '·', 'denser', '→', 'sinks'],
+            ['water', '=', { text: '1 g/cm³', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Density is mass divided by volume, in grams per cubic centimetre.', show: 'sum.0' },
-        { say: 'Every piece of the same substance has the same density, whatever its size.', show: 'sum.1' },
-        { say: 'A solid that is less dense than a liquid floats on it, and a denser one sinks.', show: 'sum.2' },
-        { say: 'And water’s density is one gram per cubic centimetre. Next, you will meet the particle model, which explains solids, liquids and gases.', show: 'sum.3' },
+        { say: 'So, to recap. Density is mass divided by volume, in grams per cubic centimetre.', show: ['step', 'recap.0'] },
+        { say: 'Every piece of the same substance has the same density, whatever its size.', show: 'recap.1' },
+        { say: 'A solid that is less dense than a liquid floats on it, and a denser one sinks.', show: 'recap.2' },
+        { say: 'And water’s density is one gram per cubic centimetre.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the riddle',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the riddle', md: 'Same mass, very different density.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['feathers', '→', 'big volume, low density'], ['iron', '→', { text: 'small volume, high density', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the riddle. Neither is heavier, because both have a mass of one kilogram.', show: ['end', 'ans.0'] },
+        { say: 'The feathers spread that mass through a huge volume, so their density is tiny.', show: 'ans.1' },
+        { say: 'The iron packs the same mass into a small block, so its density is high, and that is why it sinks in water while a feather floats. Next, you will meet the particle model, which explains solids, liquids and gases.' },
       ],
     },
   ],

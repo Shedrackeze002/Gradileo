@@ -41,6 +41,7 @@ const video: Explainer = {
   id: 'c8-4-4',
   lessonId: 'c8-4-4',
   title: 'Polymers, Ceramics and Composites',
+  style: 'paper',
   thumbnailTitle: 'Polymers and Ceramics',
   thumbnail: 'kinds',
   summary:
@@ -48,16 +49,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Reactions and Materials', title: 'Polymers, Ceramics and Composites', subtitle: 'Choosing the right material' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Materials', md: 'A kettle has a plastic case, and its plates are china.', question: 'Why not make the kettle case from china?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['plastic', '·', 'china', '·', 'glass', '·', 'metal']] },
+      ],
       lines: [
-        { say: 'Look around a kitchen. The kettle has a plastic case, the plates are china, and the window is glass. Metals are only one family of materials.', show: 'title' },
-        { say: 'In this video, you will meet the other three families, and learn how to choose the right material for a job.' },
+        { say: 'Look around a kitchen. The kettle has a plastic case, the plates are china, and the window is glass.', show: 'hook' },
+        { say: 'Metals are only one family of materials.', show: 'x' },
+        { say: 'China can take heat well, so why not make the kettle’s case from china instead of plastic?', show: 'hook.question' },
+        { say: 'By the end of this video, you will have met the other three families of materials, and learned how to choose the right one for a job.' },
       ],
     },
     {
       chapter: 'Three kinds of material',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'three kinds of material' },
         {
           kind: 'table',
           id: 'kinds',
@@ -71,7 +77,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Long life has a cost', md: 'Most plastics do not rot, so plastic litter stays in the environment for hundreds of years.' },
       ],
       lines: [
-        { say: 'Polymers are made of very long chain molecules. Most plastics are polymers, like polythene and nylon. They are usually light, flexible and waterproof, and good insulators.', show: ['kinds', 'kinds.0'], focus: 'kinds.0' },
+        { say: 'Polymers are made of very long chain molecules. Most plastics are polymers, like polythene and nylon. They are usually light, flexible and waterproof, and good insulators.', show: ['step', 'kinds', 'kinds.0'], focus: 'kinds.0' },
         { say: 'But most plastics do not rot. That makes them useful, but it also means plastic litter stays in the environment for hundreds of years, so reusing and recycling plastics matters.', show: 'oops' },
         { say: 'Ceramics are made by heating clay or minerals to high temperatures: pottery, china, brick and glass. They are hard and resist heat, but they are brittle, so they shatter.', show: 'kinds.1', focus: 'kinds.1' },
         { say: 'Composites combine two or more materials to get the best properties of each, like fibreglass and carbon fibre.', show: 'kinds.2', focus: 'kinds.2' },
@@ -81,9 +87,9 @@ const video: Explainer = {
     {
       chapter: 'Polymers and ceramics, up close',
       layout: 'center',
-      main: [materials],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'polymers and ceramics, up close' }, materials],
       lines: [
-        { say: 'Let’s compare a polymer and a ceramic, up close. In the polymer, the atoms are joined in long chains, which wriggle and bend. In the ceramic, every atom is held firmly to its neighbours in a rigid network.', show: ['mat', 'mat.labels'] },
+        { say: 'Let’s compare a polymer and a ceramic, up close. In the polymer, the atoms are joined in long chains, which wriggle and bend. In the ceramic, every atom is held firmly to its neighbours in a rigid network.', show: ['step', 'mat', 'mat.labels'] },
         { say: 'Now push both the same way. The polymer’s chains bend and slide past one another, so it gives without breaking: it is flexible.', play: 'mat.push', focus: 'mat.poly' },
         { say: 'The ceramic’s network only tips a little, and springs straight back into shape when the push stops, so it is hard. But it cannot bend either, so a sharp blow makes it crack. That is why china shatters when dropped.', focus: 'mat.cer' },
       ],
@@ -91,7 +97,7 @@ const video: Explainer = {
     {
       chapter: 'Choosing a material',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'choosing a material' },
         {
           kind: 'table',
           id: 'choose',
@@ -104,7 +110,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'To choose a material, decide which property matters most for the job, then pick the material that has it.', show: 'choose' },
+        { say: 'To choose a material, decide which property matters most for the job, then pick the material that has it.', show: ['step', 'choose'] },
         { say: 'A saucepan body must conduct heat to the food, so it is made of a metal. But the handle must not conduct heat to the cook’s hand, so it is a hard plastic or wood.', show: ['choose.0', 'choose.1'], focus: 'choose.0' },
         { say: 'A racing bike frame must be strong and light, so carbon fibre is a good choice.', show: 'choose.2', focus: 'choose.2' },
       ],
@@ -128,26 +134,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Polymers**: light, flexible insulators that are slow to rot.',
-            '**Ceramics**: hard and heat-resistant, but brittle.',
-            '**Composites** combine the best of two materials.',
-            'Choose by the property the job needs most.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['polymers', '→', 'light, flexible, insulate'],
+            ['ceramics', '→', 'hard, heat-resistant', '·', { text: 'brittle', on: true }],
+            ['composites', '→', 'best of each'],
+            ['the job', '→', 'the property it needs most'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Polymers, like plastics, are light, flexible insulators that are slow to rot.', show: 'sum.0' },
-        { say: 'Ceramics, like pottery and glass, are hard and heat-resistant, but brittle.', show: 'sum.1' },
-        { say: 'Composites combine materials to get the best of each.', show: 'sum.2' },
-        { say: 'And to choose a material, find the property the job needs most. That completes Chemistry 8. Well done!', show: 'sum.3' },
+        { say: 'So, to recap. Polymers, like plastics, are light, flexible insulators that are slow to rot.', show: ['step', 'recap.0'] },
+        { say: 'Ceramics, like pottery and glass, are hard and heat-resistant, but brittle.', show: 'recap.1' },
+        { say: 'Composites combine materials to get the best of each.', show: 'recap.2' },
+        { say: 'And to choose a material, find the property the job needs most.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the kettle',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the kettle', md: 'A dropped kettle must not shatter.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['plastic', '→', 'light, insulates', '·', { text: 'does not shatter', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the kettle. A case has to be light, keep the outside cool to touch, and survive being knocked or dropped.', show: ['end', 'ans.0'] },
+        { say: 'China is heavy and brittle, so one knock would shatter it. A plastic case is light, insulates well and bends instead of breaking, which is the property the job needs most. That completes Chemistry 8. Well done!' },
       ],
     },
   ],

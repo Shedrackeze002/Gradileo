@@ -7,6 +7,7 @@ const video: Explainer = {
   id: 'c10-1-3-c',
   lessonId: 'c10-1-3',
   title: 'Separating Mixtures, Part 3: Paper Chromatography',
+  style: 'paper',
   thumbnailTitle: 'Paper Chromatography',
   thumbnail: 'ch',
   summary:
@@ -14,17 +15,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter and the Particle Model · Part 3', title: 'Paper Chromatography', subtitle: 'Pulling apart the dyes in an ink' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Paper chromatography', md: 'A note is written in black ink.', question: 'How can we tell which pen wrote it?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['note', '·', 'three black pens']] },
+      ],
       lines: [
-        { say: 'A forensic scientist who wants to know which pen wrote a note needs to pull apart the dyes in its ink.', show: 'title' },
-        { say: 'In this part, you will see how paper chromatography separates the dissolved substances in a mixture, and how to read the result.' },
+        { say: 'A forensic scientist wants to know which pen wrote a note.', show: 'hook' },
+        { say: 'There are three black pens, and every ink looks exactly the same.', show: 'x' },
+        { say: 'The colour gives nothing away. So how can we tell which pen wrote the note?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how paper chromatography separates the dissolved substances in a mixture, and how to read the result.' },
       ],
     },
     {
       chapter: 'Setting up',
       layout: 'split',
       leftWidth: 600,
-      left: [figure('tk', [chromatographyTank()])],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'setting up' }, figure('tk', [chromatographyTank()])],
       right: [
         {
           kind: 'bullets',
@@ -37,7 +43,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Paper chromatography separates and identifies the dissolved substances in a mixture, such as the dyes in an ink or a food colouring.' },
+        { show: 'step', say: 'Paper chromatography separates and identifies the dissolved substances in a mixture, such as the dyes in an ink or a food colouring.' },
         { say: 'First, a line called the baseline is drawn in pencil, about one centimetre above the bottom of a strip of chromatography paper. Pencil is used because graphite does not dissolve and run.', show: ['tk.paper', 'tk.paper-l', 'tk.baseline', 'tk.baseline-l', 'steps.0'] },
         { say: 'A small spot of each sample is placed on the baseline.', show: ['tk.spots', 'steps.1'], focus: 'tk.spots' },
         { say: 'The paper is stood in a container with a little solvent in the bottom, often water. The solvent must be below the baseline, or the spots would dissolve into it. A lid stops the solvent evaporating.', show: ['tk.tank', 'tk.lid-l', 'tk.solvent', 'tk.solvent-l', 'steps.2'], focus: 'tk.solvent' },
@@ -47,13 +53,13 @@ const video: Explainer = {
       chapter: 'Running it',
       layout: 'split',
       leftWidth: 560,
-      left: [chromatography('ch', 460)],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'running it' }, chromatography('ch', 460)],
       right: [
         { kind: 'callout', id: 'why', tone: 'key', title: 'Why the spots separate', md: 'Substances that **dissolve better** in the solvent, or **stick less** to the paper, travel further.' },
         { kind: 'text', id: 'front', size: 'md', align: 'left', md: 'Take the paper out before the solvent reaches the top, and mark the **solvent front** in pencil. The pattern of spots is a **chromatogram**.' },
       ],
       lines: [
-        { say: 'Here are three strips: an ink, X, and two dyes, A and B, each spotted on its baseline.', show: ['ch', 'ch.labels'] },
+        { say: 'Here are three strips: an ink, X, and two dyes, A and B, each spotted on its baseline.', show: ['step', 'ch', 'ch.labels'] },
         { say: 'Watch the solvent soak up the paper, carrying the dissolved substances with it. Substances that dissolve better in the solvent, or stick less to the paper, travel further, so the ink spreads out into separate spots.', show: 'why', play: 'ch.run', focus: 'ch.x' },
         { say: 'Before the solvent reaches the top, the paper is taken out, and the furthest point the solvent reached, called the solvent front, is marked in pencil.', show: 'front' },
         { say: 'The pattern of spots is called a chromatogram. Ink X gave two spots; dyes A and B gave one each.', focus: ['ch.x', 'ch.a', 'ch.b'] },
@@ -63,13 +69,13 @@ const video: Explainer = {
       chapter: 'Reading a chromatogram',
       layout: 'split',
       leftWidth: 620,
-      left: [figure('cg', [chromatogram()])],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'reading a chromatogram' }, figure('cg', [chromatogram()])],
       right: [
         { kind: 'callout', id: 'rule', tone: 'key', title: 'One spot or more?', md: 'A **pure substance** gives **one** spot. A **mixture** gives a spot for **each** substance in it.' },
         { kind: 'bullets', id: 'read', items: ['Ink X gives two spots: a mixture.', 'Its lower spot is level with dye A, its upper spot with dye B.', 'So ink X contains dyes A and B.'] },
       ],
       lines: [
-        { say: 'A pure substance gives one spot. A mixture gives a spot for each substance in it.', show: ['cg.paper', 'cg.baseline', 'cg.front', 'cg.names', 'cg.x-spots', 'cg.a-spot', 'cg.b-spot', 'rule'] },
+        { say: 'A pure substance gives one spot. A mixture gives a spot for each substance in it.', show: ['step', 'cg.paper', 'cg.baseline', 'cg.front', 'cg.names', 'cg.x-spots', 'cg.a-spot', 'cg.b-spot', 'rule'] },
         { say: 'Ink X gives two spots, so it is a mixture. Dye A and dye B each give one spot.', show: 'read.0', focus: 'cg.x-spots' },
         { say: 'The lower spot of ink X is level with the spot of dye A, and its upper spot is level with the spot of dye B.', show: 'read.1', focus: ['cg.x-spots', 'cg.a-spot', 'cg.b-spot'] },
         { say: 'So ink X is a mixture of dyes A and B. In part four, you will measure the spots, to make this kind of match exact.', show: 'read.2' },
@@ -94,24 +100,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Spots go on a **pencil baseline**; the solvent starts **below** it.',
-            'The solvent carries each dissolved substance a different distance.',
-            'A pure substance gives **one** spot; a mixture gives a spot for each substance.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['pencil baseline', '·', 'solvent below it'],
+            ['solvent rises', '→', 'each dye moves a different distance'],
+            ['pure', '→', 'one spot', '·', 'mixture', '→', { text: 'one spot each', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. In paper chromatography, the spots go on a pencil baseline, and the solvent starts below it.', show: 'sum.0' },
-        { say: 'The solvent soaks up the paper, and carries each dissolved substance a different distance.', show: 'sum.1' },
-        { say: 'A pure substance gives one spot, and a mixture gives a spot for each substance in it. In part four, you will measure the spots and work out R f values. See you there!', caption: 'A pure substance gives one spot, and a mixture gives a spot for each substance in it. In part four, you will measure the spots and work out Rf values. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. In paper chromatography, the spots go on a pencil baseline, and the solvent starts below it.', show: ['step', 'recap.0'] },
+        { say: 'The solvent soaks up the paper, and carries each dissolved substance a different distance.', show: 'recap.1' },
+        { say: 'A pure substance gives one spot, and a mixture gives a spot for each substance in it.', caption: 'A pure substance gives one spot, and a mixture gives a spot for each substance in it.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the note',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the note', md: 'Each ink leaves its own pattern of spots.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['note', '=', { text: 'same pattern as one pen', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the note. We put a dot of the note’s ink and a dot from each pen on one pencil baseline, and let the solvent rise.', show: ['end', 'ans.0'] },
+        { say: 'Each black ink splits into its own pattern of coloured spots. The pen whose pattern matches the note’s spot for spot is the one that wrote it. In part four, you will measure the spots and work out R f values. See you there!' },
       ],
     },
   ],

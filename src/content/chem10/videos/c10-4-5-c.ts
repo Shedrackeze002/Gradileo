@@ -16,6 +16,7 @@ const video: Explainer = {
   id: 'c10-4-5-c',
   lessonId: 'c10-4-5',
   title: 'Rates of Reaction, Part 3: Collision Theory',
+  style: 'paper',
   thumbnailTitle: 'Collision Theory',
   thumbnail: 'c',
   summary:
@@ -23,20 +24,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Reactions · Part 3', title: 'Collision Theory', subtitle: 'Why some reactions go faster' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Collision theory', md: 'Food keeps longer in a fridge.', question: 'Why does cold slow a reaction?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['fridge', '→', 'slower', '·', 'warm', '→', 'faster']] },
+      ],
       lines: [
-        { say: 'A fridge slows down the reactions that make food go bad, and a factory heats its reactions to speed them up. But why should a reaction go faster or slower at all?', show: 'title' },
-        { say: 'In this part, you will use the particle model to explain how temperature, concentration, pressure, surface area and catalysts change the rate.' },
+        { say: 'A fridge slows down the reactions that make food go bad.', show: 'hook' },
+        { say: 'A factory does the opposite, heating its reactions to speed them up.', show: 'x' },
+        { say: 'But why should a reaction go faster or slower at all?', show: 'hook.question' },
+        { say: 'By the end of this part, you will use the particle model to explain what changes the rate of a reaction.' },
       ],
     },
     {
       chapter: 'Collisions',
       layout: 'split',
       leftWidth: 460,
-      left: [box],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'collisions' }, box],
       right: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'Collision theory', md: 'Particles react only when they **collide**, and only if the collision has at least the **activation energy**. The rate depends on how **often** particles collide and what **fraction** of the collisions succeed.' }],
       lines: [
-        { say: 'Here are the reacting particles, always moving and bumping into each other and into the walls.', show: ['p', 'p.labels', 'p.tally'] },
+        { say: 'Here are the reacting particles, always moving and bumping into each other and into the walls.', show: ['step', 'p', 'p.labels', 'p.tally'] },
         { say: 'Particles react only when they collide, and only if the collision has at least the activation energy that you met in lesson four point four.', show: 'def' },
         { say: 'Watch. Most collisions are too gentle, and the particles just bounce apart. Only now and then is a collision hard enough, and a blue and a yellow particle join as a new molecule.', play: 'p.go' },
         { say: 'So the rate depends on two things: how often the particles collide, and what fraction of the collisions have enough energy to succeed. Anything that increases either one makes the reaction faster.' },
@@ -46,7 +52,7 @@ const video: Explainer = {
       chapter: 'Concentration and pressure',
       layout: 'split',
       leftWidth: 600,
-      left: [conc],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'concentration and pressure' }, conc],
       right: [
         {
           kind: 'bullets',
@@ -55,7 +61,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is the same reaction twice, in the same volume. The concentrated one has many more reacting particles.', show: ['c', 'c.labels', 'c.tally'] },
+        { say: 'Here is the same reaction twice, in the same volume. The concentrated one has many more reacting particles.', show: ['step', 'c', 'c.labels', 'c.tally'] },
         { say: 'With more reacting particles in the same volume, they collide more often, so new molecules form faster. Watch the counts.', show: 'b.0', play: 'c.go', focus: 'c.b' },
         { say: 'Pressure does the same for gases. Squeeze a gas into a smaller space, and its particles are crowded together, so they collide more often.', show: 'b.1' },
       ],
@@ -63,9 +69,9 @@ const video: Explainer = {
     {
       chapter: 'Cold and hot',
       layout: 'center',
-      main: [hot],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'cold and hot' }, hot],
       lines: [
-        { say: 'Now the same reaction cold and hot, with the same number of particles in each.', show: ['tp', 'tp.labels', 'tp.tally', 'tp.thermo'] },
+        { say: 'Now the same reaction cold and hot, with the same number of particles in each.', show: ['step', 'tp', 'tp.labels', 'tp.tally', 'tp.thermo'] },
         { say: 'In the hot box, the particles move faster. They collide more often, and far more of the collisions are hard enough to react.', play: 'tp.go', focus: 'tp.b' },
       ],
     },
@@ -73,13 +79,13 @@ const video: Explainer = {
       chapter: 'Temperature and catalysts',
       layout: 'split',
       leftWidth: 600,
-      left: [cat],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'temperature and catalysts' }, cat],
       right: [
         { kind: 'callout', id: 'temp', tone: 'key', title: 'Higher temperature', md: 'Particles move faster: they collide **more often**, and **more of the collisions** have at least the activation energy.' },
         { kind: 'callout', id: 'cat', tone: 'definition', title: 'Catalyst', md: 'Speeds up a reaction without being used up. It **lowers the activation energy**, so more collisions succeed.' },
       ],
       lines: [
-        { say: 'At a higher temperature, the particles move faster. They collide more often, and more of the collisions have at least the activation energy.', show: 'temp' },
+        { say: 'At a higher temperature, the particles move faster. They collide more often, and more of the collisions have at least the activation energy.', show: ['step', 'temp'] },
         { say: 'Temperature is the only factor that changes the energy of the collisions as well as how often they happen. That is why even a small rise in temperature can make a reaction much faster.' },
         { say: 'A catalyst is a substance that speeds up a reaction without being used up. It lowers the activation energy, so a bigger fraction of the collisions succeed.', show: ['cat', 'e.axes', 'e.curve', 'e.cat-curve', 'e.reactants', 'e.products', 'e.no-cat', 'e.cat'], focus: 'e.cat-curve' },
         { say: 'The same catalyst can be used again and again. The enzymes in living things are catalysts.' },
@@ -88,7 +94,7 @@ const video: Explainer = {
     {
       chapter: 'Five factors',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'five factors' },
         {
           kind: 'table',
           id: 't',
@@ -103,7 +109,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here are the five factors together. A larger surface area, from smaller pieces or a powder, exposes more of a solid’s particles, so collisions with them happen more often. You will look at it closely in part four.', show: 't' },
+        { say: 'Here are the five factors together. A larger surface area, from smaller pieces or a powder, exposes more of a solid’s particles, so collisions with them happen more often. You will look at it closely in part four.', show: ['step', 't'] },
         { say: 'Notice that concentration, pressure and surface area change only how often particles collide. A catalyst changes neither: it lowers the energy barrier instead.', focus: ['t.1', 't.2', 't.3'] },
       ],
     },
@@ -126,24 +132,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Collision theory:** particles react only when they collide with at least the activation energy.',
-            'Concentration, gas pressure and surface area make collisions **more frequent**.',
-            'Temperature makes them more frequent **and** more energetic; a **catalyst** lowers the activation energy.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['react', '→', 'collide', '+', 'activation energy'],
+            ['concentration', '·', 'pressure', '·', 'surface area', '→', 'more often'],
+            ['temperature', '→', 'more often + harder', '·', 'catalyst', '→', { text: 'lower hump', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Particles react only when they collide with at least the activation energy.', show: 'sum.0' },
-        { say: 'A higher concentration, a higher gas pressure and a larger surface area make collisions more frequent.', show: 'sum.1' },
-        { say: 'A higher temperature makes them more frequent and more energetic, and a catalyst lowers the activation energy. In part four, you will compare experiments, starting with surface area. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Particles react only when they collide with at least the activation energy.', show: ['step', 'recap.0'] },
+        { say: 'A higher concentration, a higher gas pressure and a larger surface area make collisions more frequent.', show: 'recap.1' },
+        { say: 'A higher temperature makes them more frequent and more energetic, and a catalyst lowers the activation energy.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the fridge',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the fridge', md: 'Cold particles collide less, and more gently.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['cold', '→', 'slower particles', '→', { text: 'fewer successful collisions', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the fridge. In the cold, particles move more slowly, so they collide less often.', show: ['end', 'ans.0'] },
+        { say: 'Fewer of those collisions have the activation energy needed, so the reactions that spoil food happen much more slowly. In part four, you will compare experiments, starting with surface area. See you there!' },
       ],
     },
   ],
