@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { allSkills, COURSES } from './index.ts';
 import { checkSkill } from './testing.ts';
+import { gradePart } from '../grade.ts';
 
 describe('every skill generator', () => {
   for (const s of allSkills()) checkSkill(s);
@@ -27,6 +28,36 @@ describe('money answers', () => {
     }
     expect(loose.slice(0, 10)).toEqual([]);
   }, 60_000); // every skill in every course, 120 items each
+});
+
+describe('point answers', () => {
+  it('accept every usual way of typing the point, as a point answer and as the text Draft with AI writes', async () => {
+    const bad: string[] = [];
+    let seen = 0;
+    for (const s of allSkills()) {
+      await new Promise((r) => setTimeout(r, 0));
+      for (const d of [1, 2, 3] as const) {
+        for (let seed = 1; seed <= 10; seed++) {
+          for (const p of s.generate(seed, d).parts) {
+            const a = p.answer;
+            if (a.kind !== 'point') continue;
+            seen++;
+            const [x, y] = [String(a.x), String(a.y)];
+            const typed = [`(${x}, ${y})`, `${x},${y}`, `${x}, ${y}`, `( ${x} , ${y} )`, `(${x};${y})`, `${x},${y}`.replace(/-/g, '−')];
+            const asText = { kind: 'text' as const, accepted: [`(${x}, ${y})`, `${x}, ${y}`] };
+            for (const r of typed) {
+              if (!gradePart(a, r).correct) bad.push(`${s.id} seed=${seed} d=${d} point "${r}"`);
+              if (!gradePart(asText, r).correct) bad.push(`${s.id} seed=${seed} d=${d} text "${r}"`);
+            }
+            const off = `(${a.x + 1}, ${y})`;
+            if (gradePart(a, off).correct || gradePart(asText, off).correct) bad.push(`${s.id} seed=${seed} d=${d} accepted the wrong point ${off}`);
+          }
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(100);
+    expect(bad.slice(0, 10)).toEqual([]);
+  }, 60_000);
 });
 
 describe('course structure', () => {
