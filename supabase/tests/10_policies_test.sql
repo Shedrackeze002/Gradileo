@@ -1069,6 +1069,17 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 set role authenticated;
 select _assert((select not (c.content -> 'custom' -> 0 ? 'correct') from assignment_contents(array[(select id from assignments where title = 'Key quiz')]) c), 'an exam keeps its answers until the due date');
 reset role;
+-- Returned by the teacher before the due date: that student's attempt is released early.
+update submissions set status = 'returned' where assignment_id = (select id from assignments where title = 'Key quiz');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000b1","role":"authenticated"}', false);
+set role authenticated;
+select _assert((select c.content -> 'custom' -> 0 ->> 'correct' from assignment_contents(array[(select id from assignments where title = 'Key quiz')]) c) = 'a', 'a returned exam shows its answers before the due date');
+reset role;
+update submissions set reopened_at = now() where assignment_id = (select id from assignments where title = 'Key quiz');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000b1","role":"authenticated"}', false);
+set role authenticated;
+select _assert((select not (c.content -> 'custom' -> 0 ? 'correct') from assignment_contents(array[(select id from assignments where title = 'Key quiz')]) c), 'a reopened returned attempt releases nothing');
+reset role;
 delete from submissions where assignment_id = (select id from assignments where title = 'Key quiz');
 delete from assignments where title = 'Key quiz';
 

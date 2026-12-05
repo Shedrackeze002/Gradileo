@@ -34,6 +34,15 @@ export function resultsVisible(a: Assignment, now = new Date()): boolean {
   return new Date(a.dueAt!) < now;
 }
 
+/**
+ * The handed-in attempt whose results a student may see. Results held until the due date stay
+ * hidden, except for an attempt the teacher has returned: returning it releases that attempt early.
+ */
+export function shownSubmission(a: Assignment, subs: Submission[], now = new Date()): Submission | null {
+  if (resultsVisible(a, now)) return bestSubmission(subs);
+  return bestSubmission(subs.filter((s) => s.status === 'returned'));
+}
+
 export function studentWork(assignments: Assignment[], submissions: Submission[], now = new Date()): StudentWork[] {
   return assignments
     .filter((a) => a.status === 'published')
@@ -46,7 +55,7 @@ export function studentWork(assignments: Assignment[], submissions: Submission[]
       else if (a.dueAt && new Date(a.dueAt) < now) status = a.allowLate ? 'missing' : 'upcoming_closed';
       else if (open) status = 'in_progress';
       else status = 'todo';
-      return { assignment: a, status, best, open, attemptsUsed: mine.filter((s) => s.status !== 'in_progress').length, resultsVisible: resultsVisible(a, now) };
+      return { assignment: a, status, best, open, attemptsUsed: mine.filter((s) => s.status !== 'in_progress').length, resultsVisible: !!shownSubmission(a, mine, now) || resultsVisible(a, now) };
     });
 }
 
