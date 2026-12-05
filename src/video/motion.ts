@@ -8,7 +8,7 @@ import { trackOf } from './path.ts';
 import type { MotionBody, MotionEl, MotionForce, MotionPhase } from './script.ts';
 
 /** A body's length in metres when the script gives none. */
-export const BODY_WIDTH: Record<MotionBody['shape'], number> = { block: 0.9, cart: 1.1, ball: 0.6 };
+export const BODY_WIDTH: Record<MotionBody['shape'], number> = { block: 0.9, cart: 1.1, ball: 0.6, truck: 18 };
 
 export const widthOf = (b: MotionBody): number => b.width ?? BODY_WIDTH[b.shape];
 

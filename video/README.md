@@ -139,7 +139,10 @@ See `src/video/script.ts` for every element and option. In short:
   standard deviations, each a part by its id, with a percent label that `labelAt` can move).
 
 - `motion` (`src/video/motion.ts`) is for physics, and for anything that has to be seen moving:
-  blocks, carts and balls on straight tracks, moved by the forces drawn on them. A clip is a list
+  blocks, carts, balls and trucks on straight tracks, moved by the forces drawn on them (a
+  `truck` is a semi, 18 m long unless given a `width`, facing the way it starts moving; its cab
+  crumples by as much as a collision's `squeeze` presses into it, so `squeeze: 1.5` at a closing
+  speed of 30 m/s makes a crash of 0.1 s; `p30-1-3-c` is the example). A clip is a list
   of phases; in each phase the forces listed act, every body accelerates at a = F ÷ m, and the
   arrows, velocities, strobe marks, momentum bars and graph all come from that one calculation, so
   the picture cannot disagree with the physics. A line plays a clip while the narrator speaks

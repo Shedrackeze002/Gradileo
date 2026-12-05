@@ -228,10 +228,14 @@ export interface ScreenEl {
   height?: number;
 }
 
-/** A body in a motion element: a block that slides, a cart that rolls or a ball. */
+/**
+ * A body in a motion element: a block that slides, a cart that rolls, a ball, or a truck (a semi:
+ * a tractor unit pulling a box trailer). A truck faces the way it starts moving (right when it
+ * starts at rest), and its cab crumples by as much as a body it hits squeezes into it.
+ */
 export interface MotionBody {
   id: string;
-  shape: 'block' | 'cart' | 'ball';
+  shape: 'block' | 'cart' | 'ball' | 'truck';
   /** Mass in kilograms: it sets the acceleration a force gives, and the momentum. */
   mass: number;
   /** What is written on the body ("2 kg" from its mass otherwise). */
@@ -240,7 +244,7 @@ export interface MotionBody {
   x: number;
   /** Its starting velocity in metres per second (to the right is positive); at rest otherwise. */
   v?: number;
-  /** Its length in metres (0.9 for a block, 1.1 for a cart, 0.6 for a ball). */
+  /** Its length in metres (0.9 for a block, 1.1 for a cart, 0.6 for a ball, 18 for a truck). */
   width?: number;
   tone?: Tone;
   /** The track it is on, counted from the top (0 by default). */

@@ -720,3 +720,24 @@ describe('motion: a spring', () => {
     expect(coil.n).toBeCloseTo(4 * Math.PI ** 2 * 0.5 * 0.06, 2);
   });
 });
+
+describe('motion: two semis meet head on', () => {
+  const semi = (id: string, mass: number, x: number, v: number): MotionBody => ({ id, shape: 'truck', mass, x, v, width: 14 });
+
+  it('crumples 1.5 m of each cab in 0.1 s at a closing speed of 30 m/s, with equal and opposite forces', () => {
+    const [, touch] = collision(semi('a', 32000, 18, 15), semi('b', 16000, 62, -15), { type: 'stick', after: 1, squeeze: 1.5 });
+    expect(touch.dur).toBeCloseTo(0.1, 9);
+    const [onA, onB] = touch.forces!;
+    expect(onA.n).toBeCloseTo(-3200000, 3);
+    expect(onB.n).toBeCloseTo(3200000, 3);
+  });
+
+  it('leaves the loaded and the empty truck moving together at 5 m/s', () => {
+    const a = semi('a', 32000, 18, 15);
+    const b = semi('b', 16000, 62, -15);
+    const e = el({ span: [0, 80], bodies: [a, b], clips: { hit: { phases: collision(a, b, { type: 'stick', after: 1, squeeze: 1.5 }) } } });
+    const end = motionAt(e, [['hit', 2.1]]);
+    expect(end.bodies.a.v).toBeCloseTo(5, 6);
+    expect(end.bodies.b.v).toBeCloseTo(5, 6);
+  });
+});
