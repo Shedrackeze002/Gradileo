@@ -80,6 +80,7 @@ const video: Explainer = {
   id: 'p20-4-7-b',
   lessonId: 'p20-4-7',
   title: 'The Doppler Effect, Part 2: Doppler Calculations',
+  style: 'paper',
   thumbnailTitle: 'Doppler Formula',
   thumbnail: 'gap',
   summary:
@@ -87,20 +88,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Oscillations and Waves', title: 'Doppler Calculations', subtitle: 'How much does the note change?' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Doppler Calculations', md: 'A police radar gun measures a car’s speed in an instant.', question: 'How can a change in frequency give a speed?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['sent f', '→', 'returned f', '→', 'speed']] },
+      ],
       lines: [
-        { say: 'An ambulance comes towards you at 25 metres per second, with a siren of 500 hertz. You hear a higher note. But how much higher?', show: 'title' },
-        { say: 'In this lesson we work it out, and then run the calculation backwards, to find the speed of a car from the note of its horn.' },
+        { say: 'A police officer points a radar gun at a passing car, and in a moment it shows the car’s speed.', show: 'hook' },
+        { say: 'The gun sends out waves, and catches them again after they bounce off the car.', show: 'x' },
+        { say: 'How can a change in frequency tell it the speed?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to calculate how much the frequency shifts, and turn a shift back into a speed.' },
       ],
     },
     {
       chapter: 'Where the formula comes from',
       layout: 'split',
       leftWidth: 640,
-      left: [gap],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'where the formula comes from' }, gap],
       right: [{ kind: 'math', id: 'l', size: 'md', lines: ['\\lambda_{\\text{front}} = \\dfrac{v - v_s}{f}', 'f_{\\text{heard}} = \\dfrac{v}{\\lambda_{\\text{front}}}', 'f_{\\text{heard}} = \\good{f \\times \\dfrac{v}{v - v_s}}'] }],
       lines: [
-        { say: 'Here is a source that moves through its own waves. The waves travel at six metres per second. The source moves at two metres per second, and sends out two crests each second.', show: ['gap', 'gap.velocity'], play: 'gap.go' },
+        { say: 'Here is a source that moves through its own waves. The waves travel at six metres per second. The source moves at two metres per second, and sends out two crests each second.', show: ['step', 'gap', 'gap.velocity'], play: 'gap.go' },
         { say: 'Take the half second between one crest and the next. In that time the first crest travels three metres, and the source follows it for one metre. So the next crest starts only two metres behind the first.', show: 'gap.wavelength' },
         { say: 'In general, the wavelength in front is the speed of the waves minus the speed of the source, divided by the frequency of the source.', show: 'l.0' },
         { say: 'The crests still travel at the speed of the waves. So the frequency heard is that speed, divided by the shorter wavelength.', show: 'l.1' },
@@ -110,9 +116,9 @@ const video: Explainer = {
     {
       chapter: 'Approaching, or moving away',
       layout: 'center',
-      main: [both, { kind: 'math', id: 'f', size: 'md', lines: ['\\text{source approaching:}\\quad f_{\\text{heard}} = f \\times \\dfrac{v}{v - v_s}', '\\text{source moving away:}\\quad f_{\\text{heard}} = f \\times \\dfrac{v}{v + v_s}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'approaching, or moving away' }, both, { kind: 'math', id: 'f', size: 'md', lines: ['\\text{source approaching:}\\quad f_{\\text{heard}} = f \\times \\dfrac{v}{v - v_s}', '\\text{source moving away:}\\quad f_{\\text{heard}} = f \\times \\dfrac{v}{v + v_s}'] }],
       lines: [
-        { say: 'So that is the formula for a source that approaches.', show: ['both', 'both.velocity', 'f.0'], play: 'both.go' },
+        { say: 'So that is the formula for a source that approaches.', show: ['step', 'both', 'both.velocity', 'f.0'], play: 'both.go' },
         { say: 'Behind the source, the crests are stretched instead. In each half second the crest and the source move apart, so the crests are three plus one, four metres apart. For a source that moves away, the same steps give a plus sign underneath.', show: 'f.1' },
         { say: 'Check both against the picture. In front: two hertz, times six over four, is three hertz. Behind: two hertz, times six over eight, is 1.5 hertz.', show: 'both.heard', play: 'both.on' },
         { say: 'To choose the sign, decide first which way the answer must go. An approaching source must give a higher frequency. So the fraction must be larger than one, and that needs the smaller number underneath: the minus sign.' },
@@ -121,9 +127,9 @@ const video: Explainer = {
     {
       chapter: 'An approaching siren',
       layout: 'center',
-      main: [towards, { kind: 'math', id: 'a', size: 'md', lines: ['f_{\\text{heard}} = f \\times \\dfrac{v}{v - v_s} = 500 \\times \\dfrac{340}{340 - 25}', 'f_{\\text{heard}} = 500 \\times 1.0794 = \\good{539.7\\ \\text{Hz}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'an approaching siren' }, towards, { kind: 'math', id: 'a', size: 'md', lines: ['f_{\\text{heard}} = f \\times \\dfrac{v}{v - v_s} = 500 \\times \\dfrac{340}{340 - 25}', 'f_{\\text{heard}} = 500 \\times 1.0794 = \\good{539.7\\ \\text{Hz}}'] }],
       lines: [
-        { say: 'Now the real thing. The speed of sound in the air is 340 metres per second. An ambulance sounds a siren of 500 hertz, and moves at 25 metres per second directly towards a person standing by the road. What frequency does the person hear?', show: ['towards', 'towards.velocity'], play: 'towards.go', playDelay: 3 },
+        { say: 'Now the real thing. The speed of sound in the air is 340 metres per second. An ambulance sounds a siren of 500 hertz, and moves at 25 metres per second directly towards a person standing by the road. What frequency does the person hear?', show: ['step', 'towards', 'towards.velocity'], play: 'towards.go', playDelay: 3 },
         { say: 'The source is approaching, so the answer must be higher than 500 hertz, and we subtract underneath: 500, times 340, over 340 minus 25.', show: 'a.0' },
         { say: '340 over 315 is 1.0794. So the person hears 539.7 hertz.', show: ['a.1', 'towards.heard'], play: 'towards.on' },
       ],
@@ -131,9 +137,9 @@ const video: Explainer = {
     {
       chapter: 'The siren moving away',
       layout: 'center',
-      main: [away, { kind: 'math', id: 'b', size: 'md', lines: ['f_{\\text{heard}} = f \\times \\dfrac{v}{v + v_s} = 500 \\times \\dfrac{340}{340 + 25}', 'f_{\\text{heard}} = 500 \\times 0.9315 = \\good{465.8\\ \\text{Hz}} \\qquad 539.7 - 465.8 \\approx \\thc{74\\ \\text{Hz}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the siren moving away' }, away, { kind: 'math', id: 'b', size: 'md', lines: ['f_{\\text{heard}} = f \\times \\dfrac{v}{v + v_s} = 500 \\times \\dfrac{340}{340 + 25}', 'f_{\\text{heard}} = 500 \\times 0.9315 = \\good{465.8\\ \\text{Hz}} \\qquad 539.7 - 465.8 \\approx \\thc{74\\ \\text{Hz}}'] }],
       lines: [
-        { say: 'The ambulance passes the person, and moves directly away at the same speed. What frequency does the person hear now?', show: ['away', 'away.velocity'], play: 'away.go', playDelay: 1 },
+        { say: 'The ambulance passes the person, and moves directly away at the same speed. What frequency does the person hear now?', show: ['step', 'away', 'away.velocity'], play: 'away.go', playDelay: 1 },
         { say: 'The source is moving away, so the answer must be lower than 500 hertz, and we add underneath: 500, times 340, over 340 plus 25.', show: 'b.0' },
         { say: '340 over 365 is 0.9315, so the person hears 465.8 hertz. As the ambulance passes, the note drops from 539.7 to 465.8: about 74 hertz.', show: ['b.1', 'away.heard'], play: 'away.on' },
       ],
@@ -141,9 +147,9 @@ const video: Explainer = {
     {
       chapter: 'The speed of a source',
       layout: 'center',
-      main: [car, { kind: 'math', id: 'c', size: 'md', lines: ['v - v_s = \\dfrac{f\\,v}{f_{\\text{heard}}} = \\dfrac{600 \\times 340}{650} = 313.85\\ \\text{m/s}', 'v_s = 340 - 313.85 = \\good{26.2\\ \\text{m/s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the speed of a source' }, car, { kind: 'math', id: 'c', size: 'md', lines: ['v - v_s = \\dfrac{f\\,v}{f_{\\text{heard}}} = \\dfrac{600 \\times 340}{650} = 313.85\\ \\text{m/s}', 'v_s = 340 - 313.85 = \\good{26.2\\ \\text{m/s}}'] }],
       lines: [
-        { say: 'Run backwards, the formula gives the speed of the source. The speed of sound in the air is 340 metres per second. A car sounds a horn of 600 hertz as it drives directly towards a person, who hears 650 hertz. How fast is the car moving?', show: ['car', 'car.heard'], play: 'car.go', playDelay: 3 },
+        { say: 'Run backwards, the formula gives the speed of the source. The speed of sound in the air is 340 metres per second. A car sounds a horn of 600 hertz as it drives directly towards a person, who hears 650 hertz. How fast is the car moving?', show: ['step', 'car', 'car.heard'], play: 'car.go', playDelay: 3 },
         { say: 'Rearrange the formula for a source that approaches. The speed of sound minus the speed of the car is the true frequency times the speed of sound, over the frequency heard. That is 600 times 340, over 650, which is 313.85 metres per second.', show: 'c.0' },
         { say: 'So the speed of the car is 340 minus 313.85, which is 26.2 metres per second.', show: 'c.1', play: 'car.on' },
       ],
@@ -152,7 +158,7 @@ const video: Explainer = {
       chapter: 'Using the Doppler effect',
       layout: 'split',
       leftWidth: 544,
-      left: [shift],
+      left: [{ kind: 'step', id: 'step', n: 6, label: 'using the Doppler effect' }, shift],
       right: [
         {
           kind: 'bullets',
@@ -161,7 +167,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'That is how a radar speed check works. It sends waves at a car, and the shift in the frequency of the waves that come back gives the speed of the car.', show: ['shift', 'u.0'], play: 'shift.go' },
+        { say: 'That is how a radar speed check works. It sends waves at a car, and the shift in the frequency of the waves that come back gives the speed of the car.', show: ['step', 'shift', 'u.0'], play: 'shift.go' },
         { say: 'An ultrasound scan does the same with waves reflected from blood cells, to measure how fast the blood flows.', show: 'u.1' },
         { say: 'And the effect is true of light as well. Light from a galaxy that moves away from us is shifted to lower frequencies, towards the red end of the spectrum. Astronomers call this a red shift.', show: 'u.2', play: 'shift.on' },
       ],
@@ -185,26 +191,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Source approaching: $f_{\\text{heard}} = f \\times \\dfrac{v}{v - v_s}$',
-            'Source moving away: $f_{\\text{heard}} = f \\times \\dfrac{v}{v + v_s}$',
-            'Decide first: closer means **higher**, apart means **lower**',
-            'Run backwards, the shift gives the **speed** of the source',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['approaching', '→', 'f v ÷ (v − vs)'],
+            ['moving away', '→', 'f v ÷ (v + vs)'],
+            ['check first', '→', 'closer = higher'],
+            [{ text: 'run backwards', on: true }, '→', 'the shift gives the speed'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. For a source that approaches, the frequency heard is the true frequency, times the speed of the waves, over that speed minus the speed of the source.', show: 'sum.0' },
-        { say: 'For a source that moves away, it is the same, with a plus sign underneath.', show: 'sum.1' },
-        { say: 'Decide first which way the answer must go. Closer together means higher, and apart means lower.', show: 'sum.2' },
-        { say: 'And run backwards, the shift in the frequency gives the speed of the source.', show: 'sum.3' },
+        { say: 'So, to recap. For a source that approaches, the frequency heard is the true frequency, times the speed of the waves, over that speed minus the speed of the source.', show: ['step', 'recap.0'] },
+        { say: 'For a source that moves away, it is the same, with a plus sign underneath.', show: 'recap.1' },
+        { say: 'Decide first which way the answer must go. Closer together means higher, and apart means lower.', show: 'recap.2' },
+        { say: 'And run backwards, the shift in the frequency gives the speed of the source.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the radar',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the radar', md: 'The shift in frequency gives the speed.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['faster car', '→', 'bigger shift'], ['radio waves', '→', { text: 'a tiny shift', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the radar gun. It sends out radio waves of a known frequency, and the moving car reflects them back with a slightly different frequency.', show: ['end', 'ans.0'] },
+        { say: 'A car coming towards the gun returns a higher frequency, and the faster the car, the bigger the shift. Run the Doppler formula backwards, and the shift gives the speed.', show: 'ans.1' },
+        { say: 'Radio waves travel at the speed of light, so the shift is tiny: a few thousand hertz, out of about twenty-four billion. The gun’s electronics measure it in a fraction of a second.' },
       ],
     },
   ],

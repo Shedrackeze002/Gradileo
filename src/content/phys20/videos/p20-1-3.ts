@@ -54,6 +54,7 @@ const video: Explainer = {
   id: 'p20-1-3',
   lessonId: 'p20-1-3',
   title: 'Acceleration and Velocity-Time Graphs',
+  style: 'paper',
   thumbnailTitle: 'Velocity-Time Graphs',
   thumbnail: 'sim',
   summary:
@@ -61,30 +62,35 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Kinematics', title: 'Acceleration', subtitle: 'And velocity-time graphs' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Acceleration and Velocity-Time Graphs', md: 'A ball thrown straight up stops at the top.', question: 'Is it accelerating at that moment?' },
+        { kind: 'art', id: 'art', height: 180, items: [{ draw: 'ball', label: 'velocity 0 m/s' }] },
+      ],
       lines: [
-        { say: 'Press the accelerator, and a car speeds up. Press the brake, and it slows down. In physics, both of these are accelerations.', show: 'title' },
-        { say: 'An acceleration is any change in velocity. This lesson measures it, and then reads it from a graph.' },
+        { say: 'Throw a ball straight up into the air.', show: 'hook' },
+        { say: 'It slows down as it rises, and at the very top, for one instant, it stops.', show: 'art.0' },
+        { say: 'At that instant, its velocity is zero. So is it accelerating, or not?', show: 'hook.question' },
+        { say: 'An acceleration is any change in velocity, speeding up or slowing down. By the end of this video, you will be able to measure one, read it from a graph, and answer the question about the ball.' },
       ],
     },
     {
       chapter: 'Acceleration',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'acceleration' },
         speedUp,
         { kind: 'math', id: 'a', size: 'md', lines: ['a = \\dfrac{\\Delta v}{\\Delta t} = \\dfrac{10 - 2}{2} = \\good{{+4}\\ \\text{m/s}^2}'] },
       ],
       lines: [
-        { say: 'Acceleration is the rate of change of velocity. Watch the green arrow, the velocity of this cart, as it speeds up for two seconds.', show: ['sim', 'sim.velocity', 'sim.readout', 'sim.clock', 'sim.strobe'], play: 'sim.go', playDelay: 5.6 },
+        { say: 'Acceleration is the rate of change of velocity. Watch the green arrow, the velocity of this cart, as it speeds up for two seconds.', show: ['step', 'sim', 'sim.velocity', 'sim.readout', 'sim.clock', 'sim.strobe'], play: 'sim.go', playDelay: 5.6 },
         { say: 'The velocity rose from two to ten metres per second, in two seconds. Acceleration is the change in velocity divided by the time: eight over two is four metres per second squared. Each second, the cart gains four metres per second.', show: 'a', focus: 'sim.cart' },
       ],
     },
     {
       chapter: 'Turning round',
       layout: 'center',
-      main: [turn, { kind: 'text', id: 'note', size: 'md', md: 'At the turning point, the **velocity is zero**, but the **acceleration is not**.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'turning round' }, turn, { kind: 'text', id: 'note', size: 'md', md: 'At the turning point, the **velocity is zero**, but the **acceleration is not**.' }],
       lines: [
-        { say: 'This cart is pushed off to the right at five metres per second, while a steady force pulls it back to the left. Watch its velocity on the graph.', show: ['sim', 'sim.velocity', 'sim.graph', 'sim.clock'], play: 'sim.out', playDelay: 6.4 },
+        { say: 'This cart is pushed off to the right at five metres per second, while a steady force pulls it back to the left. Watch its velocity on the graph.', show: ['step', 'sim', 'sim.velocity', 'sim.graph', 'sim.clock'], play: 'sim.out', playDelay: 6.4 },
         { say: 'The cart slowed down and stopped. The line fell from five to zero in two seconds, so the acceleration is minus 2.5 metres per second squared.', focus: 'sim.cart' },
         { say: 'But the force has not gone away. Watch what happens next.', play: 'sim.back', playDelay: 2.4 },
         { say: 'The cart came back, speeding up to the left. And the line on the graph never bent. It kept the same slope, straight through zero. At the instant the cart stopped, its velocity was zero, but its acceleration was still minus 2.5.', show: 'note', focus: 'sim' },
@@ -93,12 +99,12 @@ const video: Explainer = {
     {
       chapter: 'Slope and area',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'slope and area' },
         journey('Velocity against time'),
         { kind: 'math', id: 'area', size: 'md', lines: ['\\text{area} = \\tfrac{1}{2} \\times 2 \\times 4 \\;+\\; 2 \\times 4 \\;+\\; \\tfrac{1}{2} \\times 2 \\times 4 = 4 + 8 + 4 = \\good{16\\ \\text{m}}'] },
       ],
       lines: [
-        { say: 'Now a longer journey. Watch the three parts of the line.', show: ['sim', 'sim.velocity', 'sim.graph', 'sim.clock'], play: 'sim.go', playDelay: 2.6 },
+        { say: 'Now a longer journey. Watch the three parts of the line.', show: ['step', 'sim', 'sim.velocity', 'sim.graph', 'sim.clock'], play: 'sim.go', playDelay: 2.6 },
         { say: 'On a velocity-time graph, the slope is the acceleration. The first part rose four metres per second in two seconds: plus two metres per second squared. The flat part is zero acceleration, at a steady four metres per second. The last part is minus two.', focus: 'sim' },
         { say: 'While the line sloped down, the cart was still moving forward. A downward slope means slowing down, not moving backwards.', focus: 'sim.cart' },
         { say: 'And the area between the line and the time axis is the displacement. A triangle, a rectangle and a triangle: four plus eight plus four is sixteen metres. Check the cart. It started at four metres, and it is now at twenty.', show: 'area', focus: 'sim' },
@@ -107,12 +113,12 @@ const video: Explainer = {
     {
       chapter: 'Below the time axis',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'below the time axis' },
         journey('One more second'),
         { kind: 'math', id: 'both', size: 'md', lines: ['\\brand{\\text{Displacement: } 16 - 1 = 15\\ \\text{m}} \\qquad \\text{Distance: } 16 + 1 = 17\\ \\text{m}'] },
       ],
       lines: [
-        { say: 'Here is the same journey, but this time the force at the end acts for one more second. Watch the line cross the axis.', show: ['sim', 'sim.velocity', 'sim.graph', 'sim.clock', 'sim.distance', 'sim.displacement'], play: 'sim.all', playDelay: 5.2 },
+        { say: 'Here is the same journey, but this time the force at the end acts for one more second. Watch the line cross the axis.', show: ['step', 'sim', 'sim.velocity', 'sim.graph', 'sim.clock', 'sim.distance', 'sim.displacement'], play: 'sim.all', playDelay: 5.2 },
         { say: 'Below the axis, the velocity is negative, and the cart rolled back one metre. An area below the axis counts as a negative displacement.', focus: 'sim.cart' },
         { say: 'So the displacement is sixteen minus one: fifteen metres. The distance travelled counts both areas as positive: sixteen plus one is seventeen metres.', show: 'both', focus: 'sim' },
       ],
@@ -136,26 +142,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Acceleration $a = \\dfrac{\\Delta v}{\\Delta t}$, with its **sign**',
-            'Zero velocity does **not** mean zero acceleration',
-            'On a velocity-time graph, the **slope** is the acceleration',
-            'The **area** is the displacement, and it is **negative below the axis**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'acceleration', on: true }, '=', 'change in velocity', '÷', 'time'],
+            ['velocity 0', '≠', 'acceleration 0'],
+            ['velocity-time graph', '→', 'slope', '=', 'acceleration'],
+            ['area', '=', { text: 'displacement', on: true }, '·', 'below the axis is negative'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Acceleration is the change in velocity divided by the time, with its sign.', show: 'sum.0' },
-        { say: 'An object can have zero velocity for an instant, and still be accelerating.', show: 'sum.1' },
-        { say: 'On a velocity-time graph, the slope is the acceleration.', show: 'sum.2' },
-        { say: 'And the area between the line and the time axis is the displacement. Below the axis, it counts as negative.', show: 'sum.3' },
+        { say: 'So, to recap. Acceleration is the change in velocity divided by the time, with its sign.', show: ['step', 'recap.0'] },
+        { say: 'An object can have zero velocity for an instant, and still be accelerating.', show: 'recap.1' },
+        { say: 'On a velocity-time graph, the slope is the acceleration.', show: 'recap.2' },
+        { say: 'And the area between the line and the time axis is the displacement. Below the axis, it counts as negative.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the ball',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the ball', md: 'Stopped, and still accelerating.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['velocity', '=', '0 m/s'], ['acceleration', '=', { text: '9.81 m/s² down', tone: 'opp', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the ball at the top of its flight. Its velocity there is zero, for one instant.', show: ['end', 'ans.0'] },
+        { say: 'But a moment before, it was moving up, and a moment later it is moving down. Its velocity is still changing, at 9.81 metres per second every second, downwards.', show: 'ans.1' },
+        { say: 'So yes, it is accelerating at the top. On its velocity-time graph, the line passes straight through zero without bending at all.' },
       ],
     },
   ],

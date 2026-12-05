@@ -104,24 +104,30 @@ const video: Explainer = {
   id: 'p30-3-2',
   lessonId: 'p30-3-2',
   title: 'Images in Mirrors',
+  style: 'paper',
   thumbnail: 'im',
   summary:
     'One law finds the image in any mirror. See the law of reflection, the difference between a real and a virtual image, how a concave mirror brings a beam to a focus and a convex mirror spreads it, and the three rays that find the image as an object slides towards a curved mirror.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electromagnetic Radiation', title: 'Images in Mirrors', subtitle: 'The law of reflection, and three rays that find the image' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Images in Mirrors', md: 'A curved security mirror in a shop makes everything look smaller.', question: 'Why use a mirror that shrinks the view?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['curved outwards', '→', { text: 'smaller images', on: true }]] },
+      ],
       lines: [
-        { say: 'A flat bathroom mirror shows you a copy of yourself, the right way up. The inside of a shiny spoon shows you upside down. And the back of the spoon shows a small face in a wide room.', show: 'title' },
-        { say: 'All three obey one simple law. With that law and three special rays, you can find the image in any mirror.' },
+        { say: 'Look up in the corner of a shop, and you may see a round mirror that bulges outwards.', show: 'hook' },
+        { say: 'Everything in it looks small, and slightly squashed towards the edges.', show: 'x' },
+        { say: 'A flat mirror would show things at their true size. So why use a mirror that shrinks the view?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to find the image in any curved mirror, and answer that question.' },
       ],
     },
     {
       chapter: 'The law of reflection',
       layout: 'center',
-      main: [flat, { kind: 'math', id: 'law', size: 'md', lines: ['\\theta_r = \\theta_i'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the law of reflection' }, flat, { kind: 'math', id: 'law', size: 'md', lines: ['\\theta_r = \\theta_i'] }],
       lines: [
-        { say: 'Light travels in straight lines, so we draw its path as a ray. When a ray meets a mirror, we measure its direction from the normal: the line at right angles to the surface.', show: ['r', 'r.normal'] },
+        { say: 'Light travels in straight lines, so we draw its path as a ray. When a ray meets a mirror, we measure its direction from the normal: the line at right angles to the surface.', show: ['step', 'r', 'r.normal'] },
         { say: 'The angle of reflection equals the angle of incidence. Turn the incoming ray, and the reflected ray turns to match it.', caption: 'The angle of reflection equals the angle of incidence: θr = θi. Turn the incoming ray, and the reflected ray turns to match it.', show: ['r.angles', 'law'], play: 'r.turn', playDelay: 1 },
         { say: 'Both angles are measured from the normal, not from the mirror. So a ray at thirty degrees to the surface is at sixty degrees to the normal.', caption: 'Both angles are measured from the normal, not from the mirror. So a ray at 30° to the surface is at 60° to the normal.', show: 'r.toSurface', play: 'r.skim' },
       ],
@@ -129,9 +135,9 @@ const video: Explainer = {
     {
       chapter: 'Real and virtual images',
       layout: 'center',
-      main: [behind],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'real and virtual images' }, behind],
       lines: [
-        { say: 'Light from a lamp reflects from a flat mirror and keeps spreading. To your eye, it seems to come from a point behind the mirror. No light is really there, so this is called a virtual image.', show: ['v', 'v.image'], play: 'v.move', playDelay: 2 },
+        { say: 'Light from a lamp reflects from a flat mirror and keeps spreading. To your eye, it seems to come from a point behind the mirror. No light is really there, so this is called a virtual image.', show: ['step', 'v', 'v.image'], play: 'v.move', playDelay: 2 },
         { say: 'A real image is different. It forms where rays of light actually meet, so it can be caught on a screen.' },
         { say: 'The image in a flat mirror is virtual, upright, the same size as the object, and as far behind the mirror as the object is in front.', play: 'v.again' },
       ],
@@ -139,9 +145,9 @@ const video: Explainer = {
     {
       chapter: 'Curved mirrors',
       layout: 'center',
-      main: [concave, { kind: 'math', id: 'half', size: 'md', lines: ['f = \\dfrac{R}{2}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'curved mirrors' }, concave, { kind: 'math', id: 'half', size: 'md', lines: ['f = \\dfrac{R}{2}'] }],
       lines: [
-        { say: 'Now curve the mirror. A concave mirror curves inwards, like the inside of a spoon. It brings rays that are parallel to its axis together at one point: the focus, F.', show: ['cc', 'cc.beam', 'cc.points'], play: 'cc.a' },
+        { say: 'Now curve the mirror. A concave mirror curves inwards, like the inside of a spoon. It brings rays that are parallel to its axis together at one point: the focus, F.', show: ['step', 'cc', 'cc.beam', 'cc.points'], play: 'cc.a' },
         { say: 'The mirror is part of a sphere, and C is the centre of that sphere. The distance from the mirror to the focus is the focal length, f. It is half of the radius.', caption: 'The mirror is part of a sphere, and C is the centre of that sphere. The distance from the mirror to the focus is the focal length, f. It is half of the radius: f = R ÷ 2.', show: 'half', play: 'cc.b' },
       ],
     },
@@ -156,9 +162,9 @@ const video: Explainer = {
     {
       chapter: 'Three rays that find the image',
       layout: 'center',
-      main: [three],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'three rays' }, three],
       lines: [
-        { say: 'Here is an object in front of a concave mirror. Every ray from it obeys the law of reflection, but three rays from its top are easy to draw.', show: ['im', 'im.points'], play: 'im.a' },
+        { say: 'Here is an object in front of a concave mirror. Every ray from it obeys the law of reflection, but three rays from its top are easy to draw.', show: ['step', 'im', 'im.points'], play: 'im.a' },
         { say: 'One. A ray parallel to the axis reflects through the focus.', show: 'im.parallel', play: 'im.b' },
         { say: 'Two. A ray through the focus reflects parallel to the axis.', show: 'im.focal', play: 'im.c' },
         { say: 'Three. A ray through the centre of curvature meets the mirror along a normal, so it comes straight back.', show: 'im.central', play: 'im.d' },
@@ -168,9 +174,9 @@ const video: Explainer = {
     {
       chapter: 'Moving the object',
       layout: 'center',
-      main: [slide],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'moving the object' }, slide],
       lines: [
-        { say: 'Now slide the object towards the mirror. At C, the image is the same size as the object.', show: ['mv', 'mv.points', 'mv.parallel', 'mv.focal', 'mv.image', 'mv.kind'], play: 'mv.toC', playDelay: 1.5 },
+        { say: 'Now slide the object towards the mirror. At C, the image is the same size as the object.', show: ['step', 'mv', 'mv.points', 'mv.parallel', 'mv.focal', 'mv.image', 'mv.kind'], play: 'mv.toC', playDelay: 1.5 },
         { say: 'Between C and F, the image is larger than the object. It is still real, and still upside down.', play: 'mv.mid' },
         { say: 'At the focus, the reflected rays are parallel. They never meet, so there is no image.', show: 'mv.central', play: 'mv.toF' },
         { say: 'Inside the focus, the reflected rays spread apart. Extend them back behind the mirror, with dashed lines, and they meet at a virtual image. It is upright, and larger than the object. This is how a makeup mirror works.', play: 'mv.inside' },
@@ -179,9 +185,9 @@ const video: Explainer = {
     {
       chapter: 'A convex mirror',
       layout: 'center',
-      main: [shop],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'a convex mirror' }, shop],
       lines: [
-        { say: 'A convex mirror is simpler. Its reflected rays always spread apart, so the image is always virtual, upright, and smaller than the object.', show: ['sh', 'sh.points', 'sh.parallel', 'sh.focal', 'sh.image', 'sh.kind'], play: 'sh.a' },
+        { say: 'A convex mirror is simpler. Its reflected rays always spread apart, so the image is always virtual, upright, and smaller than the object.', show: ['step', 'sh', 'sh.points', 'sh.parallel', 'sh.focal', 'sh.image', 'sh.kind'], play: 'sh.a' },
         { say: 'Move the object wherever you like. The image stays small, behind the mirror.', play: 'sh.near' },
         { say: 'A small image means a wide view. That is why convex mirrors are used in shops, at road bends, and on the side of a car.', play: 'sh.c' },
       ],
@@ -205,28 +211,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The angle of reflection equals the angle of incidence, measured from the **normal**',
-            'A **real** image is where rays meet; a **virtual** image is where they only seem to come from',
-            'A concave mirror converges light, a convex mirror diverges it, and $f = R \\div 2$',
-            'Three rays: parallel, then through $F$; through $F$, then parallel; through $C$, and back',
-            'A convex mirror always gives a virtual, upright, smaller image',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['angle in', '=', 'angle out', '(from the normal)'],
+            ['real → rays meet', '·', 'virtual → seem to'],
+            ['concave → converges', '·', 'f = R ÷ 2'],
+            ['three rays', '→', 'find the image'],
+            ['convex', '→', { text: 'virtual, upright, smaller', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. The angle of reflection equals the angle of incidence, and both are measured from the normal.', show: 'sum.0' },
-        { say: 'A real image is where rays meet. A virtual image is where they only seem to come from.', show: 'sum.1' },
-        { say: 'A concave mirror converges light, a convex mirror diverges it, and the focal length is half of the radius.', show: 'sum.2' },
-        { say: 'Three rays find the image. Parallel, then through F. Through F, then parallel. And through C, then straight back.', show: 'sum.3' },
-        { say: 'And a convex mirror always gives a virtual, upright, smaller image.', show: 'sum.4' },
+        { say: 'So, to recap. The angle of reflection equals the angle of incidence, and both are measured from the normal.', show: ['step', 'recap.0'] },
+        { say: 'A real image is where rays meet. A virtual image is where they only seem to come from.', show: 'recap.1' },
+        { say: 'A concave mirror converges light, a convex mirror diverges it, and the focal length is half of the radius.', show: 'recap.2' },
+        { say: 'Three rays find the image. Parallel, then through F. Through F, then parallel. And through C, then straight back.', show: 'recap.3' },
+        { say: 'And a convex mirror always gives a virtual, upright, smaller image.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the shop mirror',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the shop mirror', md: 'Smaller images fit a much wider view.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['convex', '→', 'smaller, upright'], ['smaller', '→', { text: 'more of the shop', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the shop mirror. It is a convex mirror, so it always gives a virtual image that is upright and smaller.', show: ['end', 'ans.0'] },
+        { say: 'Because everything is shrunk, the mirror fits a much wider view, so one person at the till can watch most of the shop at once.', show: 'ans.1' },
+        { say: 'Some car mirrors are convex for the same reason. They often carry a warning that objects in the mirror are closer than they appear.' },
       ],
     },
   ],

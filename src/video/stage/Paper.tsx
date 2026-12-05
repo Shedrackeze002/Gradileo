@@ -47,7 +47,7 @@ export function HeadlineView({ el, st }: { el: HeadlineEl; st?: ElState }) {
   );
 }
 
-const OPERATORS = new Set(['×', '=', '+', '−', '÷', '→', '≠', '>', '<']);
+const OPERATORS = new Set(['×', '=', '+', '−', '÷', '→', '≠', '>', '<', '·', '←', '≈', '↑', '↓']);
 
 function CardBox({ card, k, big }: { card: Card; k: number; big: boolean }) {
   const c = typeof card === 'string' ? { text: card } : card;
@@ -158,7 +158,7 @@ export function StepView({ el, st }: { el: StepEl; st?: ElState }) {
 type Draw = ArtEl['items'][number]['draw'];
 
 /** A drawing in a 220 × 160 box, standing on its bottom edge. */
-function drawing(draw: Draw, tone: string): ReactElement {
+function drawing(draw: Draw, tone: string, text?: string): ReactElement {
   const ink = { stroke: P.ink, strokeWidth: 4, strokeLinejoin: 'round' as const };
   switch (draw) {
     case 'truck':
@@ -206,6 +206,202 @@ function drawing(draw: Draw, tone: string): ReactElement {
           ))}
         </g>
       );
+    case 'car':
+      return (
+        <g>
+          <path d="M14 120 v-26 q0 -10 10 -12 l34 -6 l26 -30 q6 -6 16 -6 h56 q10 0 16 8 l22 28 l18 4 q10 2 10 12 v28z" fill={tone} {...ink} />
+          <path d="M92 52 h24 v28 h-46z M128 52 h22 l20 28 h-42z" fill={CARD} {...ink} strokeWidth={3} />
+          {[58, 166].map((x) => (
+            <g key={x}>
+              <circle cx={x} cy={130} r={20} fill={CARD} {...ink} />
+              <circle cx={x} cy={130} r={6} fill={P.ink} />
+            </g>
+          ))}
+        </g>
+      );
+    case 'stopwatch':
+      return (
+        <g>
+          <rect x={98} y={4} width={24} height={14} rx={3} fill={CARD} {...ink} />
+          <line x1={150} y1={30} x2={162} y2={20} stroke={P.ink} strokeWidth={5} strokeLinecap="round" />
+          <circle cx={110} cy={92} r={66} fill={CARD} {...ink} />
+          <circle cx={110} cy={92} r={56} fill="none" stroke={tone} strokeWidth={4} opacity={0.5} />
+          {text ? (
+            <text x={110} y={104} textAnchor="middle" fill={P.ink} style={{ font: `600 34px ${SERIF}` }}>
+              {text}
+            </text>
+          ) : (
+            <line x1={110} y1={92} x2={110} y2={46} stroke={P.ink} strokeWidth={4} strokeLinecap="round" />
+          )}
+        </g>
+      );
+    case 'sign':
+      return (
+        <g>
+          <line x1={110} y1={96} x2={110} y2={158} stroke={P.ink} strokeWidth={8} />
+          <rect x={22} y={10} width={176} height={92} rx={12} fill={tone} {...ink} />
+          <rect x={32} y={20} width={156} height={72} rx={8} fill="none" stroke={CARD} strokeWidth={3} />
+          <text x={110} y={72} textAnchor="middle" fill={CARD} style={{ font: `700 44px ${SANS}` }}>
+            {text ?? ''}
+          </text>
+        </g>
+      );
+    case 'track':
+      return (
+        <g>
+          <rect x={6} y={30} width={208} height={124} rx={62} fill={tone} opacity={0.9} {...ink} />
+          <rect x={36} y={58} width={148} height={68} rx={34} fill="#5BAE5B" {...ink} strokeWidth={3} />
+          <rect x={21} y={44} width={178} height={96} rx={48} fill="none" stroke={CARD} strokeWidth={2} strokeDasharray="8 7" />
+          <line x1={110} y1={126} x2={110} y2={154} stroke={CARD} strokeWidth={5} />
+        </g>
+      );
+    case 'graph':
+      return (
+        <g>
+          <rect x={16} y={4} width={196} height={152} rx={10} fill={CARD} {...ink} strokeWidth={3} />
+          <path d="M40 136 h156 M40 136 v-112" fill="none" stroke={P.ink} strokeWidth={4} strokeLinecap="round" />
+          <path d="M40 136 L92 100 L130 100 L182 34" fill="none" stroke={tone} strokeWidth={6} strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+      );
+    case 'rope':
+      return (
+        <g>
+          <path d="M4 112 q53 -10 106 0 t106 0" fill="none" stroke="#B98A4E" strokeWidth={9} strokeLinecap="round" />
+          <path d="M4 112 q53 -10 106 0 t106 0" fill="none" stroke={P.ink} strokeWidth={2} strokeDasharray="6 8" opacity={0.5} />
+          <path d="M110 112 v-46 l34 14 l-34 14" fill={tone} {...ink} strokeWidth={3} />
+          <line x1={110} y1={60} x2={110} y2={124} stroke={P.ink} strokeWidth={4} strokeLinecap="round" />
+        </g>
+      );
+    case 'book':
+      return (
+        <g>
+          <path d="M30 154 l18 -40 h150 l-18 40z" fill={CARD} {...ink} />
+          <path d="M30 154 v-14 l18 -40 v14" fill={tone} {...ink} strokeWidth={3} />
+          <path d="M48 100 h150 v14 h-150z" fill={tone} {...ink} strokeWidth={3} />
+          <path d="M62 134 h96 M70 122 h96" stroke={P.ink3} strokeWidth={3} strokeLinecap="round" />
+        </g>
+      );
+    case 'moon':
+      return (
+        <g>
+          <circle cx={110} cy={90} r={66} fill="#D9D4C7" {...ink} />
+          <circle cx={84} cy={70} r={14} fill="#C2BCAD" stroke={P.ink} strokeWidth={2.5} />
+          <circle cx={134} cy={108} r={18} fill="#C2BCAD" stroke={P.ink} strokeWidth={2.5} />
+          <circle cx={96} cy={122} r={8} fill="#C2BCAD" stroke={P.ink} strokeWidth={2.5} />
+          <circle cx={140} cy={60} r={7} fill="#C2BCAD" stroke={P.ink} strokeWidth={2.5} />
+        </g>
+      );
+    case 'earth':
+      return (
+        <g>
+          <circle cx={110} cy={90} r={66} fill="#5B8FE0" {...ink} />
+          <path d="M66 52 q20 -8 30 6 q-4 18 14 22 q6 18 -12 26 q-20 -2 -26 -20 q-14 -8 -6 -34z" fill="#5BAE5B" stroke={P.ink} strokeWidth={2.5} />
+          <path d="M128 40 q20 4 30 22 q-12 6 -22 0 q-12 -6 -8 -22z M132 104 q18 -8 30 4 q-2 22 -22 30 q-10 -14 -8 -34z" fill="#5BAE5B" stroke={P.ink} strokeWidth={2.5} />
+        </g>
+      );
+    case 'parachute':
+      return (
+        <g>
+          <path d="M30 60 q80 -90 160 0 q-20 -14 -40 0 q-20 -14 -40 0 q-20 -14 -40 0 q-20 -14 -40 0z" fill={tone} {...ink} />
+          <path d="M30 60 L104 124 M70 60 L106 124 M110 60 L110 124 M150 60 L114 124 M190 60 L116 124" stroke={P.ink} strokeWidth={2} />
+          <circle cx={110} cy={124} r={9} fill={CARD} {...ink} strokeWidth={3} />
+          <path d="M110 133 v14 M110 140 l-12 8 M110 140 l12 8 M110 147 l-8 10 M110 147 l8 10" stroke={P.ink} strokeWidth={4} strokeLinecap="round" />
+        </g>
+      );
+    case 'skateboard':
+      return (
+        <g>
+          <path d="M20 126 q0 -10 12 -10 h156 q12 0 12 10" fill={tone} {...ink} />
+          {[58, 162].map((x) => (
+            <circle key={x} cx={x} cy={142} r={13} fill={CARD} {...ink} />
+          ))}
+        </g>
+      );
+    case 'rocket':
+      return (
+        <g>
+          <path d="M110 4 q34 30 30 110 h-60 q-4 -80 30 -110z" fill={CARD} {...ink} />
+          <circle cx={110} cy={58} r={13} fill={`${tone}55`} {...ink} strokeWidth={3} />
+          <path d="M80 86 l-24 34 v12 l26 -18z M140 86 l24 34 v12 l-26 -18z" fill={tone} {...ink} strokeWidth={3} />
+          <path d="M92 114 q18 54 36 0z" fill="#F2A33A" stroke={P.ink} strokeWidth={3} />
+        </g>
+      );
+    case 'box':
+      return (
+        <g>
+          <rect x={46} y={40} width={128} height={116} rx={6} fill="#D9A866" {...ink} />
+          <path d="M46 70 h128 M46 126 h128 M76 40 v116 M144 40 v116" stroke={P.ink} strokeWidth={2.5} opacity={0.55} />
+          <path d="M46 40 l128 116 M174 40 l-128 116" stroke={P.ink} strokeWidth={2.5} opacity={0.35} />
+        </g>
+      );
+    case 'bucket':
+      return (
+        <g>
+          <path d="M62 54 q48 -60 96 0" fill="none" stroke={P.ink} strokeWidth={4} />
+          <path d="M56 58 h108 l-14 98 h-80z" fill={tone} {...ink} />
+          <ellipse cx={110} cy={58} rx={54} ry={10} fill="#7FB2F0" {...ink} strokeWidth={3} />
+        </g>
+      );
+    case 'bulb':
+      return (
+        <g>
+          <path d="M110 10 a52 52 0 0 1 30 94 q-6 6 -6 18 h-48 q0 -12 -6 -18 a52 52 0 0 1 30 -94z" fill="#FFE58A" {...ink} />
+          <path d="M96 106 l7 -40 l7 14 l7 -14 l7 40" fill="none" stroke={P.ink} strokeWidth={3} strokeLinejoin="round" />
+          <rect x={86} y={122} width={48} height={30} rx={5} fill={CARD} {...ink} />
+          <path d="M86 132 h48 M86 142 h48" stroke={P.ink} strokeWidth={2.5} />
+        </g>
+      );
+    case 'battery':
+      return (
+        <g>
+          <rect x={20} y={58} width={170} height={84} rx={12} fill={CARD} {...ink} />
+          <rect x={190} y={84} width={14} height={32} rx={3} fill={P.ink} />
+          <rect x={20} y={58} width={64} height={84} rx={12} fill={tone} {...ink} />
+          <text x={150} y={112} textAnchor="middle" fill={P.ink} style={{ font: `700 30px ${SANS}` }}>
+            {text ?? '+'}
+          </text>
+        </g>
+      );
+    case 'ripples':
+      return (
+        <g>
+          {[18, 42, 68, 96].map((r, i) => (
+            <ellipse key={r} cx={110} cy={110} rx={r} ry={r * 0.36} fill="none" stroke={tone} strokeWidth={5 - i} opacity={1 - i * 0.2} />
+          ))}
+          <circle cx={110} cy={110} r={6} fill={P.ink} />
+        </g>
+      );
+    case 'glass':
+      return (
+        <g>
+          <path d="M60 30 l12 126 h76 l12 -126z" fill={CARD} {...ink} />
+          <path d="M66 74 l6 82 h76 l6 -82z" fill="#7FB2F0" opacity={0.7} stroke="none" />
+          <line x1={64} y1={74} x2={156} y2={74} stroke={P.ink} strokeWidth={3} />
+          <path d="M150 4 L110 74" stroke={tone} strokeWidth={10} strokeLinecap="round" />
+          <path d="M118 74 L92 140" stroke={tone} strokeWidth={10} strokeLinecap="round" />
+        </g>
+      );
+    case 'lights':
+      return (
+        <g>
+          <path d="M4 40 q54 40 108 0 t104 0" fill="none" stroke={P.ink} strokeWidth={3} />
+          {[[30, 56, '#FFE58A'], [70, 66, '#FFE58A'], [112, 42, '#C9C4B8'], [150, 62, '#FFE58A'], [190, 56, '#FFE58A']].map(([x, y, c]) => (
+            <g key={x as number}>
+              <rect x={(x as number) - 6} y={(y as number) - 4} width={12} height={10} fill={P.ink} />
+              <path d={`M${x} ${(y as number) + 6} q-16 20 0 40 q16 -20 0 -40z`} fill={c as string} {...ink} strokeWidth={3} />
+            </g>
+          ))}
+        </g>
+      );
+    case 'kettle':
+      return (
+        <g>
+          <path d="M56 152 l10 -96 q44 -16 88 0 l10 96z" fill={tone} {...ink} />
+          <path d="M164 70 q34 10 22 50 q-6 10 -18 14" fill="none" stroke={P.ink} strokeWidth={6} />
+          <path d="M60 84 q-34 -6 -46 -40" fill="none" stroke={P.ink} strokeWidth={8} strokeLinecap="round" />
+          <rect x={90} y={36} width={40} height={12} rx={6} fill={CARD} {...ink} strokeWidth={3} />
+        </g>
+      );
     case 'apple':
       return (
         <g>
@@ -230,7 +426,7 @@ export function ArtView({ el, st }: { el: ArtEl; st?: ElState }) {
         return (
           <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: clamp01(t * 3), transform: `translateX(${(1 - slide) * -80}px)` }}>
             <svg width={220 * size} height={160 * size} viewBox="0 0 220 160" overflow="visible">
-              {drawing(it.draw, tone)}
+              {drawing(it.draw, tone, it.text)}
             </svg>
             {it.label && <div style={{ font: `500 28px ${SERIF}`, color: P.ink, marginTop: 10, whiteSpace: 'nowrap' }}>{it.label}</div>}
           </div>

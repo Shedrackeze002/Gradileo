@@ -82,6 +82,7 @@ const video: Explainer = {
   id: 'p30-2-3',
   lessonId: 'p30-2-3',
   title: 'Electric Field Strength',
+  style: 'paper',
   thumbnailTitle: 'Electric Fields',
   thumbnail: 'space',
   summary:
@@ -89,18 +90,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'Electric Field Strength', subtitle: 'How one charge reaches another' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Electric Field Strength', md: 'Bring a charged balloon near your arm, and the hairs lift before it touches.', question: 'How can it pull on something it is not touching?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['no contact', '→', { text: 'hairs still lift', on: true }]] },
+      ],
       lines: [
-        { say: 'Two charges push or pull on each other without touching. So how does one charge know that the other is there?', show: 'title' },
-        { say: 'Michael Faraday had an answer. A charge changes the space around it. It sets up an electric field.' },
+        { say: 'Rub a balloon on a jumper, then bring it slowly towards your arm.', show: 'hook' },
+        { say: 'The tiny hairs on your arm lift up to meet it, before the balloon touches them.', show: 'x' },
+        { say: 'How can the balloon pull on something it is not even touching?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to describe the electric field around a charge, and calculate how strong it is.' },
       ],
     },
     {
       chapter: 'A field around a charge',
       layout: 'center',
-      main: [around],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a field around a charge' }, around],
       lines: [
-        { say: 'Here is a positive charge, Q. Its electric field reaches out in every direction. These lines show which way the field points.', show: ['space', 'space.lines'] },
+        { say: 'Here is a positive charge, Q. Its electric field reaches out in every direction. These lines show which way the field points.', show: ['step', 'space', 'space.lines'] },
         { say: 'Now put a small positive test charge anywhere in the field. It feels a force. Watch the force as the test charge moves around.', show: 'space.force', play: 'space.tour', playDelay: 4.5 },
         { say: 'Near the charge the force is strong, and far away it is weak. And everywhere, it points along the field lines.' },
       ],
@@ -108,9 +114,9 @@ const video: Explainer = {
     {
       chapter: 'Measuring a field',
       layout: 'center',
-      main: [measure, { kind: 'math', id: 'm', size: 'md', lines: ['E = \\dfrac{F}{q}', 'E = \\dfrac{0.030}{2.0 \\times 10^{-6}} = \\brand{15\\,000\\ \\text{N/C}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'measuring a field' }, measure, { kind: 'math', id: 'm', size: 'md', lines: ['E = \\dfrac{F}{q}', 'E = \\dfrac{0.030}{2.0 \\times 10^{-6}} = \\brand{15\\,000\\ \\text{N/C}}'] }],
       lines: [
-        { say: 'To measure a field, put a small positive test charge in it, and measure the force on the charge.', show: ['probe', 'probe.lines', 'probe.charge', 'probe.force'] },
+        { say: 'To measure a field, put a small positive test charge in it, and measure the force on the charge.', show: ['step', 'probe', 'probe.lines', 'probe.charge', 'probe.force'] },
         { say: 'The electric field strength, E, is the force on each coulomb of charge: E equals F over q. It is measured in newtons per coulomb.', show: 'm.0' },
         { say: 'This test charge of 2.0 microcoulombs feels a force of 0.030 newtons, to the east. Divide the force by the charge, and the field is 15,000 newtons per coulomb.', show: ['m.1', 'probe.field'] },
         { say: 'The field is a vector. Its direction is the direction of the force on a positive charge, so this field points east.', focus: 'probe.t' },
@@ -119,9 +125,9 @@ const video: Explainer = {
     {
       chapter: 'The force on a charge',
       layout: 'center',
-      main: [electron, { kind: 'math', id: 'f', size: 'md', lines: ['F = qE = 1.60 \\times 10^{-19} \\times 2500 = \\opp{4.0 \\times 10^{-16}\\ \\text{N}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the force on a charge' }, electron, { kind: 'math', id: 'f', size: 'md', lines: ['F = qE = 1.60 \\times 10^{-19} \\times 2500 = \\opp{4.0 \\times 10^{-16}\\ \\text{N}}'] }],
       lines: [
-        { say: 'Once the field is known, the force on any charge in it is F equals q E. This field is 2,500 newtons per coulomb, to the north. Put an electron in it.', show: ['probe', 'probe.lines', 'probe.charge', 'probe.field'] },
+        { say: 'Once the field is known, the force on any charge in it is F equals q E. This field is 2,500 newtons per coulomb, to the north. Put an electron in it.', show: ['step', 'probe', 'probe.lines', 'probe.charge', 'probe.field'] },
         { say: 'The size of the force is the elementary charge times 2,500, which is 4.0 times ten to the negative sixteen newtons.', show: 'f.0' },
         { say: 'But an electron is negative, so the force on it is opposite to the field. It is pushed to the south.', show: 'probe.force' },
         { say: 'Swap it for a proton, and the force turns round. A positive charge is pushed along the field, and a negative charge against it.', play: 'probe.swap', playDelay: 1 },
@@ -130,7 +136,7 @@ const video: Explainer = {
     {
       chapter: 'The field of a point charge',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the field of a point charge' },
         sphere,
         {
           kind: 'math',
@@ -140,7 +146,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'What is the field of one point charge, Q? Put a test charge, q, at a distance r. Coulomb\'s law gives the force. Divide by q, and the test charge cancels.', show: ['point', 'point.charge', 'point.distance', 'e.0'] },
+        { say: 'What is the field of one point charge, Q? Put a test charge, q, at a distance r. Coulomb\'s law gives the force. Divide by q, and the test charge cancels.', show: ['step', 'point', 'point.charge', 'point.distance', 'e.0'] },
         { say: 'So the field of a point charge is k Q over r squared. It belongs to the charge that makes it, whether or not anything is there to feel it.' },
         { say: 'This sphere carries positive 4.0 microcoulombs. At the point P, 0.50 metres away, its field is 1.44 times ten to the five newtons per coulomb. It points away from the positive charge.', show: ['e.1', 'point.field'] },
         { say: 'Move P twice as far away, and the field falls to a quarter. Like the force, the field follows an inverse square law.', play: 'point.twice', playDelay: 1 },
@@ -165,26 +171,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A charge sets up an **electric field** in the space around it',
-            'Field strength is the force on each coulomb: $E = \\dfrac{F}{q}$, in N/C',
-            '$F = qE$: **along** the field for a positive charge, **against** it for a negative one',
-            'A point charge: $E = \\dfrac{kQ}{r^2}$, away from positive and towards negative',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['a charge', '→', 'a field', '→', 'a force on others'],
+            [{ text: 'E = F ÷ q', on: true }, '→', 'N/C'],
+            ['F = q E', '→', '+ along, − against'],
+            ['point charge', '→', 'E = k Q ÷ r²'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A charge sets up an electric field in the space around it, and other charges feel that field.', show: 'sum.0' },
-        { say: 'The field strength is the force on each coulomb: E equals F over q, in newtons per coulomb.', show: 'sum.1' },
-        { say: 'The force on a charge is q E. It is along the field for a positive charge, and against it for a negative one.', show: 'sum.2' },
-        { say: 'And the field of a point charge is k Q over r squared. It points away from a positive charge, and towards a negative one.', show: 'sum.3' },
+        { say: 'So, to recap. A charge sets up an electric field in the space around it, and other charges feel that field.', show: ['step', 'recap.0'] },
+        { say: 'The field strength is the force on each coulomb: E equals F over q, in newtons per coulomb.', show: 'recap.1' },
+        { say: 'The force on a charge is q E. It is along the field for a positive charge, and against it for a negative one.', show: 'recap.2' },
+        { say: 'And the field of a point charge is k Q over r squared. It points away from a positive charge, and towards a negative one.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the arm',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the arm', md: 'The balloon fills the space around it with a field.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['balloon', '→', 'an electric field'], ['field at the hair', '→', { text: 'a force', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the balloon and your arm. The charge on the balloon sets up an electric field in the space all around it.', show: ['end', 'ans.0'] },
+        { say: 'Each hair sits in that field, so it feels a force, without anything touching it. The closer the balloon comes, the stronger the field, and the more the hairs lift.', show: 'ans.1' },
+        { say: 'Michael Faraday, nearly two hundred years ago, was one of the first to picture the space around a charge filled with lines of force. We still draw fields that way today.' },
       ],
     },
   ],

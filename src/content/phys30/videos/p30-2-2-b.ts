@@ -53,6 +53,7 @@ const video: Explainer = {
   id: 'p30-2-2-b',
   lessonId: 'p30-2-2',
   title: 'The Net Electric Force',
+  style: 'paper',
   thumbnailTitle: 'Net Electric Force',
   thumbnail: 'row',
   summary:
@@ -60,16 +61,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'The Net Electric Force', subtitle: 'When more than two charges meet' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The Net Electric Force', md: 'A small charge sits near two others, and each one pushes or pulls on it.', question: 'Which way does it actually move?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['pull this way', '+', 'push that way', '→', { text: 'which way?', on: true }]] },
+      ],
       lines: [
-        { say: 'Coulomb\'s law gives the force between two charges. But what if a charge has two other charges near it?', show: 'title' },
-        { say: 'Each of the others exerts its own force on it, as if the rest were not there. The net force is the vector sum of those forces.' },
+        { say: 'A small charge sits near two other charges.', show: 'hook' },
+        { say: 'One of them pulls it one way, and the other pushes it another way.', show: 'x' },
+        { say: 'Which way does it actually move, and how hard is it pushed?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to find the net force on a charge, whether the forces lie along one line or at right angles.' },
       ],
     },
     {
       chapter: 'Three steps',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'one force at a time' },
         {
           kind: 'bullets',
           id: 'steps',
@@ -81,7 +87,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Every problem of this kind takes three steps. First, find the size of each force with Coulomb\'s law.', show: 'steps.0' },
+        { say: 'Every problem of this kind takes three steps. First, find the size of each force with Coulomb\'s law.', show: ['step', 'steps.0'] },
         { say: 'Second, decide the direction of each force. Like charges repel, and unlike charges attract.', show: 'steps.1' },
         { say: 'Third, add the forces as vectors. Along one line, give each force a sign. At right angles, use the Pythagorean theorem and the tangent.', show: 'steps.2' },
       ],
@@ -89,7 +95,7 @@ const video: Explainer = {
     {
       chapter: 'Three charges on a line',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'three charges on a line' },
         line,
         {
           kind: 'math',
@@ -99,7 +105,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here are three positive charges on a line. Charge A is 0.20 metres west of charge B, and charge C is 0.40 metres east of B. We want the net force on B.', show: ['row', 'row.charge', 'row.distance'] },
+        { say: 'Here are three positive charges on a line. Charge A is 0.20 metres west of charge B, and charge C is 0.40 metres east of B. We want the net force on B.', show: ['step', 'row', 'row.charge', 'row.distance'] },
         { say: 'Start with the force from A. Coulomb\'s law, with charges of 2.0 and 3.0 microcoulombs and a distance of 0.20 metres, gives 1.35 newtons.', show: 'm.0' },
         { say: 'Both charges are positive, so A pushes B away from it, to the east. In the same way, C pushes B to the west, with 1.01 newtons.', show: 'row.force' },
         { say: 'Take east as positive. The net force is positive 1.35 plus negative 1.01, which is positive 0.34 newtons.', show: ['m.1', 'row.net'] },
@@ -111,13 +117,13 @@ const video: Explainer = {
       chapter: 'Forces at right angles',
       layout: 'split',
       leftWidth: 520,
-      left: [corner],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'forces at right angles' }, corner],
       right: [
         { kind: 'math', id: 'm', size: 'md', lines: ['F = \\sqrt{1.00^2 + 1.50^2} = \\thc{1.80\\ \\text{N}}', '\\theta = \\tan^{-1}\\!\\left(\\dfrac{1.50}{1.00}\\right) = \\thc{56.3°}'] },
         { kind: 'callout', id: 'trap', tone: 'mistake', title: 'Forces are vectors', md: '$1.00 + 1.50 = 2.50$ N is **not** the net force.' },
       ],
       lines: [
-        { say: 'Now the charges are at the corners of a right angle. Charge B is 0.30 metres east of charge A, and charge C is 0.30 metres north of A. This time, we want the net force on A.', show: ['corner', 'corner.charge', 'corner.distance'] },
+        { say: 'Now the charges are at the corners of a right angle. Charge B is 0.30 metres east of charge A, and charge C is 0.30 metres north of A. This time, we want the net force on A.', show: ['step', 'corner', 'corner.charge', 'corner.distance'] },
         { say: 'A and B are both positive, so B pushes A away, to the west. Coulomb\'s law gives 1.00 newtons. C is negative, so it pulls A towards it, to the north, with 1.50 newtons.', show: 'corner.force' },
         { say: 'These two forces are at right angles, so they add like the two shorter sides of a right triangle. The net force is the square root of 1.00 squared plus 1.50 squared: 1.80 newtons.', show: ['m.0', 'corner.net'] },
         { say: 'For its direction, take the inverse tangent of 1.50 over 1.00. That is 56.3 degrees, north of west.', show: ['m.1', 'corner.angle'] },
@@ -143,26 +149,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Each charge exerts its **own force**, as if the others were not there',
-            'Find each **size** with Coulomb\'s law, and each **direction** from the signs',
-            'Along a line, add the forces with their **signs**',
-            'At right angles: $F = \\sqrt{F_1^2 + F_2^2}$ and $\\tan\\theta = \\dfrac{F_2}{F_1}$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['each charge', '→', 'its own force'],
+            ['size → Coulomb', '·', 'direction → signs'],
+            ['along a line', '→', 'add with signs'],
+            ['at right angles', '→', '√(F₁² + F₂²)', '·', 'tan θ'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Each charge exerts its own force, as if the others were not there.', show: 'sum.0' },
-        { say: 'Find the size of each force with Coulomb\'s law, and its direction from the signs of the charges.', show: 'sum.1' },
-        { say: 'Along one line, add the forces with their signs.', show: 'sum.2' },
-        { say: 'And at right angles, use the Pythagorean theorem for the size, and the tangent for the direction.', show: 'sum.3' },
+        { say: 'So, to recap. Each charge exerts its own force, as if the others were not there.', show: ['step', 'recap.0'] },
+        { say: 'Find the size of each force with Coulomb\'s law, and its direction from the signs of the charges.', show: 'recap.1' },
+        { say: 'Along one line, add the forces with their signs.', show: 'recap.2' },
+        { say: 'And at right angles, use the Pythagorean theorem for the size, and the tangent for the direction.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the small charge',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the small charge', md: 'Add the forces as vectors.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['one force at a time', '→', 'then add'], ['the net force', '→', { text: 'the way it moves', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the small charge. Each of the other charges pushes or pulls on it as if the other one were not there.', show: ['end', 'ans.0'] },
+        { say: 'So work out each force on its own, with Coulomb’s law for its size and the signs for its direction, and then add the forces as vectors. The net force gives the way it starts to move.', show: 'ans.1' },
+        { say: 'The same rule works for any number of charges. In a grain of salt, every ion feels forces from a huge number of neighbours, and they all add up in the same way.' },
       ],
     },
   ],

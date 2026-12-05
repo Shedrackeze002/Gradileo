@@ -51,6 +51,7 @@ const video: Explainer = {
   id: 'p10-5-2',
   lessonId: 'p10-5-2',
   title: 'Voltage, Resistance and Ohm’s Law',
+  style: 'paper',
   thumbnailTitle: 'Ohm’s Law',
   thumbnail: 'v',
   summary:
@@ -58,21 +59,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electricity', title: 'Voltage, Resistance and Ohm’s Law', subtitle: 'What sets the size of a current' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Voltage, Resistance and Ohm’s Law', md: 'A battery does not make charge.', question: 'So what does it actually do?' },
+        { kind: 'art', id: 'art', height: 200, items: [{ draw: 'battery', text: '1.5 V', tone: 'good', size: 1.05 }] },
+      ],
       lines: [
-        { say: 'A battery does not make charge. The charge is already there, in the wires.', show: 'title' },
-        { say: 'What the battery does is push the charge round the circuit, and give it energy to deliver. How hard it pushes is the voltage. How much the circuit holds the charge back is the resistance.' },
+        { say: 'Here is a battery. It is easy to think of it as a little tank of electricity that slowly empties.', show: ['hook', 'art.0'] },
+        { say: 'But a battery does not make charge. The charge is already there, in the wires. So what does a battery actually do?', show: 'hook.question' },
+        { say: 'It pushes the charge round the circuit, and gives it energy to deliver. How hard it pushes is the voltage. How much the circuit holds the charge back is the resistance.' },
+        { say: 'By the end of this video, you will know how voltage, resistance and current are linked, by one of the simplest rules in physics.' },
       ],
     },
     {
       chapter: 'Voltage',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'voltage' },
         energy,
         { kind: 'math', id: 'eq', size: 'md', lines: ['\\text{voltage} = \\dfrac{\\text{energy transferred}}{\\text{charge}} \\qquad V = \\dfrac{E}{Q} = \\dfrac{24}{4} = \\thc{6\\ \\text{V}}'] },
       ],
       lines: [
-        { say: 'Each coulomb of charge leaves the battery carrying energy, shown in bright yellow. It gives that energy to the lamp, and goes back to the battery for more.', show: ['v', 'v.charges', 'v.energy'], play: 'v.run' },
+        { say: 'Each coulomb of charge leaves the battery carrying energy, shown in bright yellow. It gives that energy to the lamp, and goes back to the battery for more.', show: ['step', 'v', 'v.charges', 'v.energy'], play: 'v.run' },
         { say: 'The voltage across a component is the energy transferred by each coulomb of charge that passes through it. It is measured in volts. One volt is one joule for each coulomb.', play: 'v.run' },
         { say: 'This battery transfers twenty-four joules of energy to four coulombs of charge. Twenty-four divided by four is six, so its voltage is six volts.', caption: 'This battery transfers 24 joules of energy to 4 coulombs of charge. V = E ÷ Q: 24 divided by 4 is 6, so its voltage is 6 volts.', show: 'eq', play: 'v.run' },
         { say: 'Voltage is measured with a voltmeter. It is connected across the component, in parallel with it, because it compares the charge on one side with the charge on the other.', show: 'v.voltage', play: 'v.run' },
@@ -81,9 +87,9 @@ const video: Explainer = {
     {
       chapter: 'Resistance',
       layout: 'center',
-      main: [resist, { kind: 'text', id: 'rule', size: 'md', md: 'For the same battery, **more resistance** means **less current**. Resistance is measured in **ohms (Ω)**.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'resistance' }, resist, { kind: 'text', id: 'rule', size: 'md', md: 'For the same battery, **more resistance** means **less current**. Resistance is measured in **ohms (Ω)**.' }],
       lines: [
-        { say: 'Resistance is a measure of how much a component opposes the flow of charge. It is measured in ohms. Here a twelve volt battery drives a current of three amperes through a resistor of four ohms.', show: ['r', 'r.charges', 'r.current'], play: 'r.run', playDelay: 6 },
+        { say: 'Resistance is a measure of how much a component opposes the flow of charge. It is measured in ohms. Here a twelve volt battery drives a current of three amperes through a resistor of four ohms.', show: ['step', 'r', 'r.charges', 'r.current'], play: 'r.run', playDelay: 6 },
         { say: 'Now watch the ammeters as the resistance goes up, first to six ohms, and then to twelve ohms. The battery has not changed, but the charge flows more and more slowly.', play: 'r.more', playDelay: 2 },
         { say: 'So for the same battery, more resistance means less current. A long wire has more resistance than a short one of the same kind, and a thin wire has more than a thick one.', show: 'rule' },
       ],
@@ -91,7 +97,7 @@ const video: Explainer = {
     {
       chapter: 'Current and voltage',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'current and voltage' },
         ohm,
         {
           kind: 'table',
@@ -105,7 +111,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Now keep one resistor, and change the voltage. Two meters are needed. The ammeter is in series, in line with the resistor. The voltmeter is in parallel, across it.', show: ['o', 'o.charges', 'o.current', 'o.voltage'], play: 'o.four' },
+        { say: 'Now keep one resistor, and change the voltage. Two meters are needed. The ammeter is in series, in line with the resistor. The voltmeter is in parallel, across it.', show: ['step', 'o', 'o.charges', 'o.current', 'o.voltage'], play: 'o.four' },
         { say: 'With four volts across the resistor, the current is one ampere.', show: ['t', 't.0'], play: 'o.four' },
         { say: 'Double the voltage to eight volts, and the current doubles to two amperes.', show: 't.1', play: 'o.eight' },
         { say: 'At twelve volts, the current is three amperes. The current is proportional to the voltage.', show: 't.2', play: 'o.twelve' },
@@ -115,7 +121,7 @@ const video: Explainer = {
     {
       chapter: 'Ohm’s law',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'V = I R' },
         { kind: 'math', id: 'law', size: 'lg', lines: ['\\thc{V = IR} \\qquad I = \\dfrac{V}{R} \\qquad R = \\dfrac{V}{I}'] },
         {
           kind: 'math',
@@ -125,7 +131,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'This is Ohm’s law. Voltage equals current times resistance. It holds for a resistor at a steady temperature.', caption: 'This is Ohm’s law. Voltage equals current times resistance: V = IR. It holds for a resistor at a steady temperature.', show: 'law' },
+        { say: 'This is Ohm’s law. Voltage equals current times resistance. It holds for a resistor at a steady temperature.', caption: 'This is Ohm’s law. Voltage equals current times resistance: V = IR. It holds for a resistor at a steady temperature.', show: ['step', 'law'] },
         { say: 'It can be turned round. Current is voltage divided by resistance. And resistance is voltage divided by current.' },
         { say: 'A current of two amperes flows through a resistor of six ohms. The voltage across it is two times six, which is twelve volts.', show: 'ex.0' },
         { say: 'Nine volts is connected across a resistor of twenty ohms. The current is nine divided by twenty, which is zero point four five amperes.', show: 'ex.1' },
@@ -152,28 +158,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'end',
-          check: true,
-          items: [
-            'Voltage is the energy transferred by each coulomb: V = E ÷ Q, in volts',
-            'Resistance opposes the flow of charge. It is measured in ohms',
-            'An ammeter goes in series. A voltmeter goes in parallel',
-            'Ohm’s law: V = IR',
-            'More voltage gives more current. More resistance gives less',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'voltage', on: true }, '=', 'energy for each coulomb', '→', 'volts'],
+            [{ text: 'resistance', on: true }, '→', 'opposes the flow', '→', 'ohms'],
+            ['ammeter', '→', 'in series', '·', 'voltmeter', '→', 'in parallel'],
+            ['V', '=', 'I', '×', 'R'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Voltage is the energy transferred by each coulomb of charge, measured in volts.', show: 'end.0' },
-        { say: 'Resistance opposes the flow of charge, and is measured in ohms.', show: 'end.1' },
-        { say: 'An ammeter goes in series. A voltmeter goes in parallel.', show: 'end.2' },
-        { say: 'Ohm’s law says that voltage equals current times resistance.', show: 'end.3' },
-        { say: 'And more voltage gives more current, while more resistance gives less.', show: 'end.4' },
+        { say: 'So, to recap. Voltage is the energy transferred by each coulomb of charge, measured in volts.', show: ['step', 'recap.0'] },
+        { say: 'Resistance opposes the flow of charge, and is measured in ohms.', show: 'recap.1' },
+        { say: 'An ammeter goes in series. A voltmeter goes in parallel.', show: 'recap.2' },
+        { say: 'Ohm’s law says that voltage equals current times resistance. More voltage gives more current, while more resistance gives less.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'A teacher called Ohm',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Georg Ohm, 1827', md: 'A rule that was dismissed at first.' },
+        { kind: 'cards', id: 'ohm', size: 'md', rows: [['1827', '→', 'dismissed', '→', '1841', '→', { text: 'a top prize', tone: 'good', on: true }]] },
+      ],
+      lines: [
+        { say: 'One last story. Georg Ohm was a German school teacher who tested wires of different lengths and thicknesses, with home-made equipment.', show: 'end' },
+        { say: 'In eighteen twenty-seven, he published the rule you have just learned. Many scientists in Germany dismissed it, and Ohm had a hard time for years.', caption: 'In 1827, he published the rule you have just learned. Many scientists in Germany dismissed it, and Ohm had a hard time for years.', show: 'ohm' },
+        { say: 'But the measurements were right. In eighteen forty-one, the Royal Society in London gave him its Copley Medal, and today the unit of resistance carries his name.', caption: 'But the measurements were right. In 1841, the Royal Society in London gave him its Copley Medal, and today the unit of resistance carries his name.' },
       ],
     },
   ],

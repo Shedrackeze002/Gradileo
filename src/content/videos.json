@@ -125553,7 +125553,7 @@
   "p10-1-1": {
     "lessonId": "p10-1-1",
     "title": "Quantities, Units and Vectors",
-    "duration": 292,
+    "duration": 353,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125562,37 +125562,41 @@
       },
       {
         "title": "A number needs a unit",
-        "t": 17.637
+        "t": 33
       },
       {
         "title": "SI units",
-        "t": 52.299
+        "t": 67.522
       },
       {
         "title": "Prefixes",
-        "t": 80.851
+        "t": 96.074
       },
       {
         "title": "Kilometres per hour",
-        "t": 132.159
+        "t": 147.382
       },
       {
         "title": "Scalars and vectors",
-        "t": 182.796
+        "t": 198.019
       },
       {
         "title": "Your turn",
-        "t": 227.551
+        "t": 242.774
       },
       {
-        "title": "Summary",
-        "t": 258.902
+        "title": "Recap",
+        "t": 274.125
+      },
+      {
+        "title": "A spacecraft and a unit",
+        "t": 310.131
       }
     ],
     "cues": [
       {
         "id": "p10-1-1:q",
-        "t": 237.338,
+        "t": 252.561,
         "prompt": "A car travels at 90 km/h. What is its speed in metres per second?",
         "choices": [
           "$324\\ \\text{m/s}$",
@@ -125608,7 +125612,7 @@
   "p10-1-2": {
     "lessonId": "p10-1-2",
     "title": "Speed, Distance and Time",
-    "duration": 280,
+    "duration": 348,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125617,37 +125621,41 @@
       },
       {
         "title": "What speed means",
-        "t": 16.748
+        "t": 40.729
       },
       {
         "title": "A faster cart",
-        "t": 45.505
+        "t": 69.486
       },
       {
         "title": "The speed formula",
-        "t": 72.554
+        "t": 96.536
       },
       {
         "title": "Finding a distance or a time",
-        "t": 100.541
+        "t": 124.523
       },
       {
         "title": "Average speed",
-        "t": 141.39
+        "t": 165.372
       },
       {
         "title": "Your turn",
-        "t": 208.422
+        "t": 232.404
       },
       {
-        "title": "Summary",
-        "t": 251.381
+        "title": "Recap",
+        "t": 275.363
+      },
+      {
+        "title": "The runner and the car",
+        "t": 302.804
       }
     ],
     "cues": [
       {
         "id": "p10-1-2:q",
-        "t": 224.312,
+        "t": 248.294,
         "prompt": "A runner covers 240 m in the first 40 s of a run, then 160 m in the next 60 s. What is the runner’s average speed for the whole run?",
         "choices": [
           "$6\\ \\text{m/s}$",
@@ -125663,7 +125671,7 @@
   "p10-1-3": {
     "lessonId": "p10-1-3",
     "title": "Displacement and Velocity",
-    "duration": 292,
+    "duration": 335,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125672,33 +125680,37 @@
       },
       {
         "title": "Distance and displacement",
-        "t": 20.113
+        "t": 34.405
       },
       {
         "title": "Positive and negative",
-        "t": 67.711
+        "t": 82.003
       },
       {
         "title": "Velocity",
-        "t": 112.965
+        "t": 127.257
       },
       {
         "title": "Average speed and average velocity",
-        "t": 163.114
+        "t": 177.406
       },
       {
         "title": "Your turn",
-        "t": 216.155
+        "t": 230.447
       },
       {
-        "title": "Summary",
-        "t": 262.394
+        "title": "Recap",
+        "t": 276.686
+      },
+      {
+        "title": "Back to the track",
+        "t": 307.499
       }
     ],
     "cues": [
       {
         "id": "p10-1-3:q",
-        "t": 234.563,
+        "t": 248.855,
         "prompt": "A swimmer swims one 50 m length of a pool in 40 s, then turns and swims 50 m back to the start in 60 s. What are the average speed and the average velocity for the whole swim?",
         "choices": [
           "speed 1 m/s, velocity 0 m/s",
@@ -125714,7 +125726,7 @@
   "p10-1-4": {
     "lessonId": "p10-1-4",
     "title": "Acceleration",
-    "duration": 294,
+    "duration": 361,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125723,37 +125735,41 @@
       },
       {
         "title": "A changing velocity",
-        "t": 20.801
+        "t": 33.952
       },
       {
         "title": "Fast or accelerating?",
-        "t": 64.414
+        "t": 77.565
       },
       {
         "title": "The acceleration formula",
-        "t": 106.486
+        "t": 119.637
       },
       {
         "title": "Slowing down",
-        "t": 145.709
+        "t": 158.86
       },
       {
         "title": "Predicting a velocity",
-        "t": 187.086
+        "t": 200.237
       },
       {
         "title": "Your turn",
-        "t": 228.079
+        "t": 241.23
       },
       {
-        "title": "Summary",
-        "t": 261.469
+        "title": "Recap",
+        "t": 274.62
+      },
+      {
+        "title": "Back to the two cars",
+        "t": 308.702
       }
     ],
     "cues": [
       {
         "id": "p10-1-4:q",
-        "t": 240.317,
+        "t": 253.468,
         "prompt": "A car speeds up from 6 m/s to 21 m/s in 5 s. What is its acceleration?",
         "choices": [
           "$5.4\\ \\text{m/s}^2$",
@@ -125769,7 +125785,7 @@
   "p10-1-5": {
     "lessonId": "p10-1-5",
     "title": "Motion Graphs",
-    "duration": 255,
+    "duration": 275,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125778,33 +125794,33 @@
       },
       {
         "title": "Distance-time graphs",
-        "t": 20.593
+        "t": 33.26
       },
       {
         "title": "A curved line",
-        "t": 74.575
+        "t": 87.242
       },
       {
         "title": "Velocity-time graphs",
-        "t": 95.472
+        "t": 108.139
       },
       {
         "title": "The area under the line",
-        "t": 151.55
+        "t": 164.217
       },
       {
         "title": "Your turn",
-        "t": 195.161
+        "t": 207.828
       },
       {
-        "title": "Summary",
-        "t": 229.817
+        "title": "Recap",
+        "t": 242.484
       }
     ],
     "cues": [
       {
         "id": "p10-1-5:q",
-        "t": 210.427,
+        "t": 223.094,
         "prompt": "On a velocity-time graph, a straight line rises from 0 m/s to 12 m/s in 4 s. How far does the object travel in those 4 s?",
         "choices": [
           "$48\\ \\text{m}$",
@@ -125820,7 +125836,7 @@
   "p10-2-1": {
     "lessonId": "p10-2-1",
     "title": "Forces and Net Force",
-    "duration": 258,
+    "duration": 309,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125829,37 +125845,41 @@
       },
       {
         "title": "What a force is",
-        "t": 18.881
+        "t": 38.888
       },
       {
         "title": "Naming the forces",
-        "t": 63.068
+        "t": 83.075
       },
       {
         "title": "Net force",
-        "t": 104.107
+        "t": 124.114
       },
       {
         "title": "Forces that add",
-        "t": 142.043
+        "t": 162.05
       },
       {
         "title": "Balanced forces",
-        "t": 170.449
+        "t": 190.456
       },
       {
         "title": "Your turn",
-        "t": 194.526
+        "t": 214.533
       },
       {
-        "title": "Summary",
-        "t": 227.439
+        "title": "Recap",
+        "t": 247.446
+      },
+      {
+        "title": "Back to the tug of war",
+        "t": 277.386
       }
     ],
     "cues": [
       {
         "id": "p10-2-1:q",
-        "t": 208.916,
+        "t": 228.923,
         "prompt": "Two people push a cart east with forces of 40 N and 30 N. Friction acts west with 50 N. What is the net force on the cart?",
         "choices": [
           "20 N east",
@@ -125875,7 +125895,7 @@
   "p10-2-2": {
     "lessonId": "p10-2-2",
     "title": "Newton’s First Law and Inertia",
-    "duration": 291,
+    "duration": 350,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125884,37 +125904,41 @@
       },
       {
         "title": "Why things stop",
-        "t": 20.2
+        "t": 33.5
       },
       {
         "title": "Newton’s first law",
-        "t": 61.394
+        "t": 74.694
       },
       {
         "title": "Balanced forces",
-        "t": 93.473
+        "t": 106.773
       },
       {
         "title": "Inertia",
-        "t": 135.872
+        "t": 149.172
       },
       {
         "title": "Inertia on a bus",
-        "t": 180.463
+        "t": 193.764
       },
       {
         "title": "Your turn",
-        "t": 225.147
+        "t": 238.448
       },
       {
-        "title": "Summary",
-        "t": 258.112
+        "title": "Recap",
+        "t": 271.413
+      },
+      {
+        "title": "Still coasting",
+        "t": 304.455
       }
     ],
     "cues": [
       {
         "id": "p10-2-2:q",
-        "t": 238.512,
+        "t": 251.813,
         "prompt": "A crate is pushed across a level floor at a steady velocity with a push of 85 N. How large is the friction on the crate?",
         "choices": [
           "0 N",
@@ -125930,7 +125954,7 @@
   "p10-2-3": {
     "lessonId": "p10-2-3",
     "title": "Newton’s Second Law",
-    "duration": 336,
+    "duration": 378,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125939,37 +125963,41 @@
       },
       {
         "title": "A force changes motion",
-        "t": 21.544
+        "t": 28.287
       },
       {
         "title": "A bigger force",
-        "t": 78.446
+        "t": 85.189
       },
       {
         "title": "A bigger mass",
-        "t": 117.537
+        "t": 124.28
       },
       {
         "title": "Newton’s second law",
-        "t": 149.114
+        "t": 155.857
       },
       {
         "title": "Friction and net force",
-        "t": 190.075
+        "t": 196.818
       },
       {
         "title": "Your turn",
-        "t": 274.668
+        "t": 281.411
       },
       {
-        "title": "Summary",
-        "t": 308.97
+        "title": "Recap",
+        "t": 315.713
+      },
+      {
+        "title": "Back to the carts",
+        "t": 339.529
       }
     ],
     "cues": [
       {
         "id": "p10-2-3:q",
-        "t": 288.408,
+        "t": 295.151,
         "prompt": "A 4 kg box is pushed across a floor with a force of 30 N. Friction on the box is 6 N. What is its acceleration?",
         "choices": [
           "$9\\ \\text{m/s}^2$",
@@ -125985,7 +126013,7 @@
   "p10-2-4": {
     "lessonId": "p10-2-4",
     "title": "Mass, Weight and Gravity",
-    "duration": 234,
+    "duration": 284,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125994,29 +126022,33 @@
       },
       {
         "title": "Mass and weight",
-        "t": 24.684
+        "t": 34.203
       },
       {
         "title": "Gravitational field strength",
-        "t": 74.715
+        "t": 84.234
       },
       {
         "title": "Other worlds",
-        "t": 120.544
+        "t": 130.063
       },
       {
         "title": "Your turn",
-        "t": 168.009
+        "t": 177.528
       },
       {
-        "title": "Summary",
-        "t": 203.727
+        "title": "Recap",
+        "t": 213.246
+      },
+      {
+        "title": "Back to the backpack",
+        "t": 242.485
       }
     ],
     "cues": [
       {
         "id": "p10-2-4:q",
-        "t": 183.288,
+        "t": 192.807,
         "prompt": "An astronaut has a mass of 80 kg. On the Moon, g = 1.6 N/kg. What are the astronaut’s mass and weight on the Moon?",
         "choices": [
           "13 kg and 128 N",
@@ -126032,7 +126064,7 @@
   "p10-2-5": {
     "lessonId": "p10-2-5",
     "title": "Friction and Air Resistance, Part 1: Friction",
-    "duration": 224,
+    "duration": 277,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126041,33 +126073,37 @@
       },
       {
         "title": "Against the sliding",
-        "t": 18.152
+        "t": 40.118
       },
       {
         "title": "More friction, less friction",
-        "t": 46.822
+        "t": 68.788
       },
       {
         "title": "Useful, or a nuisance?",
-        "t": 83.84
+        "t": 105.806
       },
       {
         "title": "Stopping by friction",
-        "t": 116.772
+        "t": 138.738
       },
       {
         "title": "Your turn",
-        "t": 156.292
+        "t": 178.258
       },
       {
-        "title": "Summary",
-        "t": 194.209
+        "title": "Recap",
+        "t": 216.175
+      },
+      {
+        "title": "Back to walking",
+        "t": 245.593
       }
     ],
     "cues": [
       {
         "id": "p10-2-5:q",
-        "t": 172.416,
+        "t": 194.382,
         "prompt": "A 4 kg sledge slides across snow at 10 m/s. The only force along the ground is friction of 8 N. How long does the sledge take to stop?",
         "choices": [
           "$5\\ \\text{s}$",
@@ -126083,7 +126119,7 @@
   "p10-2-5-b": {
     "lessonId": "p10-2-5",
     "title": "Friction and Air Resistance, Part 2: Air Resistance",
-    "duration": 256,
+    "duration": 305,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126092,29 +126128,33 @@
       },
       {
         "title": "A skydiver’s fall",
-        "t": 18.049
+        "t": 31.907
       },
       {
         "title": "The parachute",
-        "t": 100.092
+        "t": 113.95
       },
       {
         "title": "Do heavy things fall faster?",
-        "t": 140.502
+        "t": 154.36
       },
       {
         "title": "Your turn",
-        "t": 175.6
+        "t": 189.458
       },
       {
-        "title": "Summary",
-        "t": 223.286
+        "title": "Recap",
+        "t": 237.144
+      },
+      {
+        "title": "A jump from the edge of space",
+        "t": 269.226
       }
     ],
     "cues": [
       {
         "id": "p10-2-5-b:q",
-        "t": 196.074,
+        "t": 209.932,
         "prompt": "On Earth, g = 9.8 N/kg. A 60 kg skydiver is falling, and at one moment the air resistance is 288 N. What is the skydiver’s acceleration at that moment?",
         "choices": [
           "$9.8\\ \\text{m/s}^2$",
@@ -126130,7 +126170,7 @@
   "p10-2-6": {
     "lessonId": "p10-2-6",
     "title": "Newton’s Third Law",
-    "duration": 289,
+    "duration": 341,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126139,41 +126179,45 @@
       },
       {
         "title": "A push back",
-        "t": 16.761
+        "t": 28.737
       },
       {
         "title": "A third-law pair",
-        "t": 56.235
+        "t": 68.211
       },
       {
         "title": "Equal forces, different accelerations",
-        "t": 91.809
+        "t": 103.785
       },
       {
         "title": "Rockets",
-        "t": 134.513
+        "t": 146.489
       },
       {
         "title": "Balanced forces are not a pair",
-        "t": 158.134
+        "t": 170.11
       },
       {
         "title": "A collision",
-        "t": 187.837
+        "t": 199.813
       },
       {
         "title": "Your turn",
-        "t": 218.934
+        "t": 230.91
       },
       {
-        "title": "Summary",
-        "t": 259.021
+        "title": "Recap",
+        "t": 270.997
+      },
+      {
+        "title": "A newspaper and a rocket",
+        "t": 300.863
       }
     ],
     "cues": [
       {
         "id": "p10-2-6:q",
-        "t": 237.673,
+        "t": 249.649,
         "prompt": "Two skaters stand at rest on smooth ice. A 60 kg skater pushes a 30 kg skater with a force of 90 N. What is the acceleration of the 60 kg skater while they push?",
         "choices": [
           "$3\\ \\text{m/s}^2$",
@@ -126189,7 +126233,7 @@
   "p10-3-1": {
     "lessonId": "p10-3-1",
     "title": "Work",
-    "duration": 219,
+    "duration": 267,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126198,29 +126242,33 @@
       },
       {
         "title": "Work done by a force",
-        "t": 18.279
+        "t": 33.756
       },
       {
         "title": "No movement, no work",
-        "t": 70.068
+        "t": 85.545
       },
       {
         "title": "Where the energy goes",
-        "t": 114.543
+        "t": 130.02
       },
       {
         "title": "Your turn",
-        "t": 156.197
+        "t": 171.674
       },
       {
-        "title": "Summary",
-        "t": 190.399
+        "title": "Recap",
+        "t": 205.876
+      },
+      {
+        "title": "Back to the box",
+        "t": 233.782
       }
     ],
     "cues": [
       {
         "id": "p10-3-1:q",
-        "t": 169.694,
+        "t": 185.171,
         "prompt": "A force of 150 N does 900 J of work on a trolley. How far does the trolley move in the direction of the force?",
         "choices": [
           "6 m",
@@ -126236,7 +126284,7 @@
   "p10-3-2": {
     "lessonId": "p10-3-2",
     "title": "Kinetic Energy",
-    "duration": 225,
+    "duration": 279,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126245,33 +126293,37 @@
       },
       {
         "title": "The energy of motion",
-        "t": 23.532
+        "t": 43.228
       },
       {
         "title": "Twice the mass",
-        "t": 74.001
+        "t": 93.697
       },
       {
         "title": "Twice the speed",
-        "t": 100.162
+        "t": 119.858
       },
       {
         "title": "Why speed is dangerous",
-        "t": 134.668
+        "t": 154.364
       },
       {
         "title": "Your turn",
-        "t": 171.176
+        "t": 190.872
       },
       {
-        "title": "Summary",
-        "t": 199.663
+        "title": "Recap",
+        "t": 219.359
+      },
+      {
+        "title": "Back to the car",
+        "t": 244.254
       }
     ],
     "cues": [
       {
         "id": "p10-3-2:q",
-        "t": 181.533,
+        "t": 201.229,
         "prompt": "A ball of mass 2 kg moves at 6 m/s. What is its kinetic energy?",
         "choices": [
           "6 J",
@@ -126287,7 +126339,7 @@
   "p10-3-3": {
     "lessonId": "p10-3-3",
     "title": "Gravitational Potential Energy",
-    "duration": 228,
+    "duration": 273,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126296,29 +126348,33 @@
       },
       {
         "title": "Lifting stores energy",
-        "t": 23.922
+        "t": 36.564
       },
       {
         "title": "Getting the energy back",
-        "t": 84.832
+        "t": 97.475
       },
       {
         "title": "Only the height counts",
-        "t": 117.408
+        "t": 130.051
       },
       {
         "title": "Your turn",
-        "t": 162.384
+        "t": 175.027
       },
       {
-        "title": "Summary",
-        "t": 199.334
+        "title": "Recap",
+        "t": 211.977
+      },
+      {
+        "title": "A battery made of water",
+        "t": 240.631
       }
     ],
     "cues": [
       {
         "id": "p10-3-3:q",
-        "t": 180.012,
+        "t": 192.655,
         "prompt": "On Earth, g = 9.8 N/kg. A bucket of water of mass 5 kg is lifted through 10 m. How much gravitational potential energy does it gain?",
         "choices": [
           "50 J",
@@ -126334,7 +126390,7 @@
   "p10-3-4": {
     "lessonId": "p10-3-4",
     "title": "Conservation of Energy",
-    "duration": 342,
+    "duration": 389,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126343,33 +126399,37 @@
       },
       {
         "title": "A falling ball",
-        "t": 23.687
+        "t": 33.595
       },
       {
         "title": "A pendulum",
-        "t": 99.441
+        "t": 109.349
       },
       {
         "title": "A roller coaster",
-        "t": 150.535
+        "t": 160.443
       },
       {
         "title": "Where does the energy go?",
-        "t": 214.881
+        "t": 224.789
       },
       {
         "title": "Your turn",
-        "t": 267.888
+        "t": 277.796
       },
       {
-        "title": "Summary",
-        "t": 309.647
+        "title": "Recap",
+        "t": 319.555
+      },
+      {
+        "title": "Falling weights and warm water",
+        "t": 351.376
       }
     ],
     "cues": [
       {
         "id": "p10-3-4:q",
-        "t": 287.119,
+        "t": 297.027,
         "prompt": "On Earth, g = 9.8 N/kg. A 4 kg ball is dropped from rest, 10 m above the ground. Ignore air resistance. How much kinetic energy does it have just before it lands?",
         "choices": [
           "40 J",
@@ -126385,7 +126445,7 @@
   "p10-3-5": {
     "lessonId": "p10-3-5",
     "title": "Power",
-    "duration": 239,
+    "duration": 285,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126394,29 +126454,33 @@
       },
       {
         "title": "The same work, done faster",
-        "t": 18.88
+        "t": 30.419
       },
       {
         "title": "Your own power",
-        "t": 88.967
+        "t": 100.506
       },
       {
         "title": "Energy from power",
-        "t": 144.368
+        "t": 155.907
       },
       {
         "title": "Your turn",
-        "t": 181.384
+        "t": 192.923
       },
       {
-        "title": "Summary",
-        "t": 209.646
+        "title": "Recap",
+        "t": 221.185
+      },
+      {
+        "title": "Watts and horses",
+        "t": 249.864
       }
     ],
     "cues": [
       {
         "id": "p10-3-5:q",
-        "t": 191.269,
+        "t": 202.808,
         "prompt": "A motor transfers 3000 J of energy in 20 s. What is its power?",
         "choices": [
           "150 W",
@@ -126432,7 +126496,7 @@
   "p10-3-6": {
     "lessonId": "p10-3-6",
     "title": "Efficiency and Energy Transfers",
-    "duration": 275,
+    "duration": 332,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126441,33 +126505,37 @@
       },
       {
         "title": "Useful and wasted energy",
-        "t": 21.144
+        "t": 39.908
       },
       {
         "title": "Efficiency",
-        "t": 78.208
+        "t": 96.972
       },
       {
         "title": "A more efficient machine",
-        "t": 121.854
+        "t": 140.618
       },
       {
         "title": "Useful or wasted?",
-        "t": 170.621
+        "t": 189.385
       },
       {
         "title": "Your turn",
-        "t": 205.995
+        "t": 224.759
       },
       {
-        "title": "Summary",
-        "t": 243.008
+        "title": "Recap",
+        "t": 261.772
+      },
+      {
+        "title": "Back to the bulb",
+        "t": 292.918
       }
     ],
     "cues": [
       {
         "id": "p10-3-6:q",
-        "t": 219.191,
+        "t": 237.955,
         "prompt": "A petrol engine is 25% efficient. It is supplied with 2000 J of energy. How much energy is wasted?",
         "choices": [
           "500 J",
@@ -126483,7 +126551,7 @@
   "p10-4-1": {
     "lessonId": "p10-4-1",
     "title": "What a Wave Is",
-    "duration": 288,
+    "duration": 328,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126492,29 +126560,33 @@
       },
       {
         "title": "Energy travels, matter stays",
-        "t": 19.506
+        "t": 32.642
       },
       {
         "title": "Two kinds of wave",
-        "t": 70.683
+        "t": 83.819
       },
       {
         "title": "Measuring a wave",
-        "t": 129.679
+        "t": 142.816
       },
       {
         "title": "Your turn",
-        "t": 206.869
+        "t": 220.006
       },
       {
-        "title": "Summary",
-        "t": 244.415
+        "title": "Recap",
+        "t": 257.552
+      },
+      {
+        "title": "Back to the pond",
+        "t": 300.096
       }
     ],
     "cues": [
       {
         "id": "p10-4-1:q",
-        "t": 223.201,
+        "t": 236.338,
         "prompt": "On a frozen wave, one crest is at 2 m and the next crest is at 8 m. The crests are 4 cm above the rest position. What are the wavelength and the amplitude?",
         "choices": [
           "6 m and 8 cm",
@@ -126530,7 +126602,7 @@
   "p10-4-2": {
     "lessonId": "p10-4-2",
     "title": "The Wave Equation",
-    "duration": 265,
+    "duration": 305,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126539,33 +126611,37 @@
       },
       {
         "title": "Frequency and period",
-        "t": 19.844
+        "t": 29.165
       },
       {
         "title": "The wave equation",
-        "t": 62.899
+        "t": 72.22
       },
       {
         "title": "Same speed, different frequency",
-        "t": 118.699
+        "t": 128.02
       },
       {
         "title": "Using the equation",
-        "t": 158.05
+        "t": 167.371
       },
       {
         "title": "Your turn",
-        "t": 208.759
+        "t": 218.08
       },
       {
-        "title": "Summary",
-        "t": 238.199
+        "title": "Recap",
+        "t": 247.52
+      },
+      {
+        "title": "Back to the pier",
+        "t": 273.543
       }
     ],
     "cues": [
       {
         "id": "p10-4-2:q",
-        "t": 220.316,
+        "t": 229.637,
         "prompt": "A water wave has a frequency of 5 Hz and a wavelength of 0.8 m. What is its speed?",
         "choices": [
           "0.16 m/s",
@@ -126581,7 +126657,7 @@
   "p10-4-3": {
     "lessonId": "p10-4-3",
     "title": "Sound",
-    "duration": 316,
+    "duration": 360,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126590,37 +126666,41 @@
       },
       {
         "title": "How sound travels",
-        "t": 17.305
+        "t": 35.594
       },
       {
         "title": "Pitch",
-        "t": 75.818
+        "t": 94.106
       },
       {
         "title": "Loudness",
-        "t": 116.146
+        "t": 134.434
       },
       {
         "title": "The speed of sound",
-        "t": 148.327
+        "t": 166.615
       },
       {
         "title": "Echoes",
-        "t": 189.979
+        "t": 208.267
       },
       {
         "title": "Your turn",
-        "t": 233.522
+        "t": 251.81
       },
       {
-        "title": "Summary",
-        "t": 273.825
+        "title": "Recap",
+        "t": 292.113
+      },
+      {
+        "title": "Back to space",
+        "t": 331.59
       }
     ],
     "cues": [
       {
         "id": "p10-4-3:q",
-        "t": 252.572,
+        "t": 270.86,
         "prompt": "Sound travels at 1500 m/s in sea water. A ship sends a pulse of sound straight down, and the echo from the sea bed returns 0.4 s later. How deep is the sea?",
         "choices": [
           "300 m",
@@ -126636,7 +126716,7 @@
   "p10-4-4": {
     "lessonId": "p10-4-4",
     "title": "Reflection and Refraction",
-    "duration": 365,
+    "duration": 414,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126645,41 +126725,45 @@
       },
       {
         "title": "The law of reflection",
-        "t": 17.894
+        "t": 37.565
       },
       {
         "title": "Measure from the normal",
-        "t": 72.999
+        "t": 92.67
       },
       {
         "title": "The image in a mirror",
-        "t": 102.265
+        "t": 121.935
       },
       {
         "title": "Refraction",
-        "t": 136.591
+        "t": 156.261
       },
       {
         "title": "Leaving the glass",
-        "t": 197.025
+        "t": 216.695
       },
       {
         "title": "Speed and wavelength",
-        "t": 237.334
+        "t": 257.004
       },
       {
         "title": "Your turn",
-        "t": 294.232
+        "t": 313.902
       },
       {
-        "title": "Summary",
-        "t": 326.244
+        "title": "Recap",
+        "t": 345.914
+      },
+      {
+        "title": "Back to the straw",
+        "t": 383.021
       }
     ],
     "cues": [
       {
         "id": "p10-4-4:q",
-        "t": 305.846,
+        "t": 325.516,
         "prompt": "A ray of light makes an angle of 20° with the surface of a flat mirror. What is the angle of reflection?",
         "choices": [
           "20°",
@@ -126695,7 +126779,7 @@
   "p10-4-5": {
     "lessonId": "p10-4-5",
     "title": "The Electromagnetic Spectrum",
-    "duration": 365,
+    "duration": 414,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126704,33 +126788,37 @@
       },
       {
         "title": "One family of waves",
-        "t": 18.843
+        "t": 35.403
       },
       {
         "title": "The spectrum in order",
-        "t": 80.146
+        "t": 96.706
       },
       {
         "title": "Uses and dangers",
-        "t": 147.831
+        "t": 164.391
       },
       {
         "title": "Using the speed of light",
-        "t": 208.343
+        "t": 224.903
       },
       {
         "title": "Your turn",
-        "t": 279.731
+        "t": 296.291
       },
       {
-        "title": "Summary",
-        "t": 324.376
+        "title": "Recap",
+        "t": 340.936
+      },
+      {
+        "title": "A thermometer past the red",
+        "t": 380.602
       }
     ],
     "cues": [
       {
         "id": "p10-4-5:q",
-        "t": 297.323,
+        "t": 313.883,
         "prompt": "All electromagnetic waves travel at $3.0 \\times 10^{8}$ m/s in a vacuum. Light from the Sun takes 500 s to reach the Earth. How far away is the Sun?",
         "choices": [
           "$6.0 \\times 10^{5}$ m",
@@ -126746,7 +126834,7 @@
   "p10-5-1": {
     "lessonId": "p10-5-1",
     "title": "Charge and Current",
-    "duration": 326,
+    "duration": 372,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126755,37 +126843,41 @@
       },
       {
         "title": "Electric charge",
-        "t": 17.979
+        "t": 31.396
       },
       {
         "title": "Charge that can move",
-        "t": 58.25
+        "t": 71.667
       },
       {
         "title": "Electric current",
-        "t": 106.523
+        "t": 119.94
       },
       {
         "title": "Charge, current and time",
-        "t": 166.603
+        "t": 180.02
       },
       {
         "title": "Current is not used up",
-        "t": 222.703
+        "t": 236.12
       },
       {
         "title": "Your turn",
-        "t": 259.151
+        "t": 272.568
       },
       {
-        "title": "Summary",
-        "t": 285.524
+        "title": "Recap",
+        "t": 298.941
+      },
+      {
+        "title": "Back to the jumper",
+        "t": 338.015
       }
     ],
     "cues": [
       {
         "id": "p10-5-1:try",
-        "t": 270.139,
+        "t": 283.556,
         "prompt": "A current of 3 A flows through a heater for 20 s. How much charge passes through the heater?",
         "choices": [
           "23 C",
@@ -126801,7 +126893,7 @@
   "p10-5-2": {
     "lessonId": "p10-5-2",
     "title": "Voltage, Resistance and Ohm’s Law",
-    "duration": 291,
+    "duration": 344,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126810,33 +126902,37 @@
       },
       {
         "title": "Voltage",
-        "t": 20.809
+        "t": 39.348
       },
       {
         "title": "Resistance",
-        "t": 70.978
+        "t": 89.517
       },
       {
         "title": "Current and voltage",
-        "t": 113.485
+        "t": 132.024
       },
       {
         "title": "Ohm’s law",
-        "t": 157.51
+        "t": 176.049
       },
       {
         "title": "Your turn",
-        "t": 226.61
+        "t": 245.149
       },
       {
-        "title": "Summary",
-        "t": 258.52
+        "title": "Recap",
+        "t": 277.059
+      },
+      {
+        "title": "A teacher called Ohm",
+        "t": 308.305
       }
     ],
     "cues": [
       {
         "id": "p10-5-2:try",
-        "t": 240.422,
+        "t": 258.961,
         "prompt": "A voltage of 6 V across a resistor drives a current of 0.5 A through it. What is the resistance of the resistor?",
         "choices": [
           "12 Ω",
@@ -126852,7 +126948,7 @@
   "p10-5-3": {
     "lessonId": "p10-5-3",
     "title": "Series Circuits",
-    "duration": 255,
+    "duration": 299,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126861,33 +126957,37 @@
       },
       {
         "title": "One loop, one current",
-        "t": 15.52
+        "t": 29.957
       },
       {
         "title": "Sharing the voltage",
-        "t": 76.27
+        "t": 90.707
       },
       {
         "title": "More lamps in series",
-        "t": 130.876
+        "t": 145.314
       },
       {
         "title": "A break anywhere",
-        "t": 163.489
+        "t": 177.927
       },
       {
         "title": "Your turn",
-        "t": 193.094
+        "t": 207.532
       },
       {
-        "title": "Summary",
-        "t": 225.308
+        "title": "Recap",
+        "t": 239.746
+      },
+      {
+        "title": "Back to the lights",
+        "t": 268.166
       }
     ],
     "cues": [
       {
         "id": "p10-5-3:try",
-        "t": 206.452,
+        "t": 220.89,
         "prompt": "Resistors of 3 Ω and 5 Ω are connected in series to a 24 V supply. What current flows in the circuit?",
         "choices": [
           "8 A",
@@ -126903,7 +127003,7 @@
   "p10-5-4": {
     "lessonId": "p10-5-4",
     "title": "Parallel Circuits",
-    "duration": 281,
+    "duration": 325,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126912,33 +127012,37 @@
       },
       {
         "title": "Branches",
-        "t": 19.03
+        "t": 33.895
       },
       {
         "title": "Adding a branch",
-        "t": 90.453
+        "t": 105.318
       },
       {
         "title": "Total resistance in parallel",
-        "t": 127.372
+        "t": 142.237
       },
       {
         "title": "If one branch fails",
-        "t": 178.762
+        "t": 193.627
       },
       {
         "title": "Your turn",
-        "t": 213.59
+        "t": 228.455
       },
       {
-        "title": "Summary",
-        "t": 245.918
+        "title": "Recap",
+        "t": 260.783
+      },
+      {
+        "title": "Back to the house",
+        "t": 294.589
       }
     ],
     "cues": [
       {
         "id": "p10-5-4:try",
-        "t": 224.567,
+        "t": 239.432,
         "prompt": "Resistors of 12 Ω and 4 Ω are connected in parallel. What is their total resistance?",
         "choices": [
           "16 Ω",
@@ -126954,7 +127058,7 @@
   "p10-5-5": {
     "lessonId": "p10-5-5",
     "title": "Electrical Power and Energy",
-    "duration": 306,
+    "duration": 359,
     "voice": "af_heart",
     "chapters": [
       {
@@ -126963,37 +127067,41 @@
       },
       {
         "title": "Electrical power",
-        "t": 19.459
+        "t": 33.697
       },
       {
         "title": "Half the voltage",
-        "t": 63.396
+        "t": 77.634
       },
       {
         "title": "Power in a resistor",
-        "t": 95.591
+        "t": 109.829
       },
       {
         "title": "Electrical energy",
-        "t": 144.368
+        "t": 158.606
       },
       {
         "title": "Kilowatt-hours and cost",
-        "t": 179.003
+        "t": 193.241
       },
       {
         "title": "Your turn",
-        "t": 242.567
+        "t": 256.805
       },
       {
-        "title": "Summary",
-        "t": 271.619
+        "title": "Recap",
+        "t": 285.857
+      },
+      {
+        "title": "Back to the kettle and the lamp",
+        "t": 318.75
       }
     ],
     "cues": [
       {
         "id": "p10-5-5:try",
-        "t": 254.248,
+        "t": 268.486,
         "prompt": "A heater carries a current of 4 A when the voltage across it is 230 V. What is its power?",
         "choices": [
           "57.5 W",
@@ -127009,7 +127117,7 @@
   "p20-1-1": {
     "lessonId": "p20-1-1",
     "title": "Scalars, Vectors and Displacement",
-    "duration": 236,
+    "duration": 277,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127018,33 +127126,37 @@
       },
       {
         "title": "Scalars and vectors",
-        "t": 19.101
+        "t": 32.602
       },
       {
         "title": "Position and displacement",
-        "t": 47.889
+        "t": 61.39
       },
       {
         "title": "Distance and displacement",
-        "t": 97.651
+        "t": 111.152
       },
       {
         "title": "A missing displacement",
-        "t": 136.103
+        "t": 149.604
       },
       {
         "title": "Your turn",
-        "t": 171.435
+        "t": 184.936
       },
       {
-        "title": "Summary",
-        "t": 204.884
+        "title": "Recap",
+        "t": 218.385
+      },
+      {
+        "title": "Back to the walk",
+        "t": 248.781
       }
     ],
     "cues": [
       {
         "id": "p20-1-1:q",
-        "t": 181.595,
+        "t": 195.096,
         "prompt": "A dog runs 90 m east and then 60 m west. What is its displacement?",
         "choices": [
           "$30\\ \\text{m [E]}$",
@@ -127060,7 +127172,7 @@
   "p20-1-2": {
     "lessonId": "p20-1-2",
     "title": "Uniform Motion and Position-Time Graphs",
-    "duration": 250,
+    "duration": 288,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127069,29 +127181,33 @@
       },
       {
         "title": "Uniform motion",
-        "t": 20.489
+        "t": 30.699
       },
       {
         "title": "Position-time graphs",
-        "t": 70.338
+        "t": 80.548
       },
       {
         "title": "Average velocity from the graph",
-        "t": 130.823
+        "t": 141.033
       },
       {
         "title": "Your turn",
-        "t": 182.354
+        "t": 192.564
       },
       {
-        "title": "Summary",
-        "t": 219.917
+        "title": "Recap",
+        "t": 230.127
+      },
+      {
+        "title": "Back to the car",
+        "t": 259.261
       }
     ],
     "cues": [
       {
         "id": "p20-1-2:q",
-        "t": 196.164,
+        "t": 206.374,
         "prompt": "On a position-time graph, a straight line falls from 20 m at $t = 2\\ \\text{s}$ to 5 m at $t = 7\\ \\text{s}$. What is the velocity?",
         "choices": [
           "$3\\ \\text{m/s}$",
@@ -127107,7 +127223,7 @@
   "p20-1-3": {
     "lessonId": "p20-1-3",
     "title": "Acceleration and Velocity-Time Graphs",
-    "duration": 257,
+    "duration": 302,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127116,33 +127232,37 @@
       },
       {
         "title": "Acceleration",
-        "t": 19.261
+        "t": 31.882
       },
       {
         "title": "Turning round",
-        "t": 49.802
+        "t": 62.423
       },
       {
         "title": "Slope and area",
-        "t": 96.514
+        "t": 109.135
       },
       {
         "title": "Below the time axis",
-        "t": 152.308
+        "t": 164.929
       },
       {
         "title": "Your turn",
-        "t": 189.661
+        "t": 202.282
       },
       {
-        "title": "Summary",
-        "t": 226.456
+        "title": "Recap",
+        "t": 239.077
+      },
+      {
+        "title": "Back to the ball",
+        "t": 269.571
       }
     ],
     "cues": [
       {
         "id": "p20-1-3:q",
-        "t": 202.676,
+        "t": 215.297,
         "prompt": "A car's velocity changes from 20 m/s to 8 m/s in 4 s. What is its acceleration?",
         "choices": [
           "$3\\ \\text{m/s}^2$",
@@ -127158,7 +127278,7 @@
   "p20-1-4": {
     "lessonId": "p20-1-4",
     "title": "The Equations of Motion",
-    "duration": 246,
+    "duration": 292,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127167,33 +127287,37 @@
       },
       {
         "title": "The five quantities",
-        "t": 19.194
+        "t": 32.491
       },
       {
         "title": "From the velocity-time graph",
-        "t": 40.758
+        "t": 54.055
       },
       {
         "title": "The four equations",
-        "t": 87.538
+        "t": 100.835
       },
       {
         "title": "A stopping distance",
-        "t": 115.133
+        "t": 128.43
       },
       {
         "title": "Your turn",
-        "t": 176.575
+        "t": 189.873
       },
       {
-        "title": "Summary",
-        "t": 217.53
+        "title": "Recap",
+        "t": 230.828
+      },
+      {
+        "title": "Back to the runway",
+        "t": 258.4
       }
     ],
     "cues": [
       {
         "id": "p20-1-4:q",
-        "t": 188.517,
+        "t": 201.815,
         "prompt": "A train starts from rest and accelerates at $2\\ \\text{m/s}^2$ for 5 s. How far does it travel?",
         "choices": [
           "$10\\ \\text{m}$",
@@ -127209,7 +127333,7 @@
   "p20-1-5": {
     "lessonId": "p20-1-5",
     "title": "Free Fall",
-    "duration": 253,
+    "duration": 303,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127218,29 +127342,33 @@
       },
       {
         "title": "The acceleration due to gravity",
-        "t": 21.587
+        "t": 34.471
       },
       {
         "title": "Dropped from rest",
-        "t": 63.09
+        "t": 75.974
       },
       {
         "title": "Thrown straight up",
-        "t": 110.694
+        "t": 123.578
       },
       {
         "title": "Your turn",
-        "t": 177.068
+        "t": 189.952
       },
       {
-        "title": "Summary",
-        "t": 218.964
+        "title": "Recap",
+        "t": 231.848
+      },
+      {
+        "title": "A hammer and a feather on the Moon",
+        "t": 265.859
       }
     ],
     "cues": [
       {
         "id": "p20-1-5:q",
-        "t": 190.504,
+        "t": 203.388,
         "prompt": "A stone is dropped from rest. Use $g = 9.81\\ \\text{m/s}^2$. How far has it fallen after 2 s?",
         "choices": [
           "$19.6\\ \\text{m}$",
@@ -127256,7 +127384,7 @@
   "p20-1-6": {
     "lessonId": "p20-1-6",
     "title": "Vectors in Two Dimensions",
-    "duration": 267,
+    "duration": 321,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127265,33 +127393,37 @@
       },
       {
         "title": "The components of a vector",
-        "t": 21.441
+        "t": 42.178
       },
       {
         "title": "A negative component",
-        "t": 68.14
+        "t": 88.877
       },
       {
         "title": "Adding at right angles",
-        "t": 96.813
+        "t": 117.55
       },
       {
         "title": "Adding at any angle",
-        "t": 144.266
+        "t": 165.003
       },
       {
         "title": "Your turn",
-        "t": 191.051
+        "t": 211.788
       },
       {
-        "title": "Summary",
-        "t": 229.31
+        "title": "Recap",
+        "t": 250.047
+      },
+      {
+        "title": "Back to the ferry",
+        "t": 287.117
       }
     ],
     "cues": [
       {
         "id": "p20-1-6:q",
-        "t": 203.238,
+        "t": 223.975,
         "prompt": "A hiker walks 5 km east and then 12 km north. What is the size of the resultant displacement?",
         "choices": [
           "$17\\ \\text{km}$",
@@ -127307,7 +127439,7 @@
   "p20-1-7": {
     "lessonId": "p20-1-7",
     "title": "Relative Velocity, Part 1: Along One Line",
-    "duration": 269,
+    "duration": 308,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127316,29 +127448,33 @@
       },
       {
         "title": "Carried by the current",
-        "t": 23.538
+        "t": 34.84
       },
       {
         "title": "Downstream and upstream",
-        "t": 87.217
+        "t": 98.518
       },
       {
         "title": "Seen from a moving object",
-        "t": 145.129
+        "t": 156.43
       },
       {
         "title": "Your turn",
-        "t": 194.28
+        "t": 205.581
       },
       {
-        "title": "Summary",
-        "t": 233.601
+        "title": "Recap",
+        "t": 244.902
+      },
+      {
+        "title": "Back to the train",
+        "t": 280.323
       }
     ],
     "cues": [
       {
         "id": "p20-1-7:q",
-        "t": 212.053,
+        "t": 223.354,
         "prompt": "A boat moves at 6 m/s relative to the water in a river that flows at 2 m/s. How long does it take to travel 120 m upstream, measured along the bank?",
         "choices": [
           "$15\\ \\text{s}$",
@@ -127354,7 +127490,7 @@
   "p20-1-7-b": {
     "lessonId": "p20-1-7",
     "title": "Relative Velocity, Part 2: Crossing a Current",
-    "duration": 284,
+    "duration": 322,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127363,29 +127499,33 @@
       },
       {
         "title": "Pointing straight across",
-        "t": 21.979
+        "t": 31.198
       },
       {
         "title": "Landing directly opposite",
-        "t": 103.643
+        "t": 112.862
       },
       {
         "title": "Which way is faster?",
-        "t": 161.274
+        "t": 170.493
       },
       {
         "title": "Your turn",
-        "t": 209.008
+        "t": 218.227
       },
       {
-        "title": "Summary",
-        "t": 248.608
+        "title": "Recap",
+        "t": 257.827
+      },
+      {
+        "title": "Back to the river",
+        "t": 292.492
       }
     ],
     "cues": [
       {
         "id": "p20-1-7-b:q",
-        "t": 226.114,
+        "t": 235.333,
         "prompt": "A river is 60 m wide and flows at 2 m/s. A boat points straight across and moves at 4 m/s relative to the water. How far downstream does it land?",
         "choices": [
           "$15\\ \\text{m}$",
@@ -127401,7 +127541,7 @@
   "p20-1-8": {
     "lessonId": "p20-1-8",
     "title": "Projectile Motion, Part 1: Launched Horizontally",
-    "duration": 314,
+    "duration": 355,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127410,33 +127550,37 @@
       },
       {
         "title": "Dropped and thrown",
-        "t": 17.753
+        "t": 29.986
       },
       {
         "title": "Horizontal and vertical",
-        "t": 52.057
+        "t": 64.29
       },
       {
         "title": "Time of flight and range",
-        "t": 121.088
+        "t": 133.321
       },
       {
         "title": "The landing velocity",
-        "t": 192.38
+        "t": 204.613
       },
       {
         "title": "Your turn",
-        "t": 237.228
+        "t": 249.461
       },
       {
-        "title": "Summary",
-        "t": 277.306
+        "title": "Recap",
+        "t": 289.539
+      },
+      {
+        "title": "Back to the coins",
+        "t": 326.179
       }
     ],
     "cues": [
       {
         "id": "p20-1-8:q",
-        "t": 251.794,
+        "t": 264.027,
         "prompt": "A ball rolls off a table at 3 m/s and lands 0.40 s later. How far from the foot of the table does it land?",
         "choices": [
           "$0.78\\ \\text{m}$",
@@ -127452,7 +127596,7 @@
   "p20-1-8-b": {
     "lessonId": "p20-1-8",
     "title": "Projectile Motion, Part 2: Launched at an Angle",
-    "duration": 273,
+    "duration": 319,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127461,33 +127605,37 @@
       },
       {
         "title": "Splitting the launch velocity",
-        "t": 20.54
+        "t": 33.435
       },
       {
         "title": "Up, over and down",
-        "t": 64.271
+        "t": 77.166
       },
       {
         "title": "Time, height and range",
-        "t": 106.259
+        "t": 119.154
       },
       {
         "title": "Checking the answer",
-        "t": 166.52
+        "t": 179.415
       },
       {
         "title": "Your turn",
-        "t": 190.479
+        "t": 203.374
       },
       {
-        "title": "Summary",
-        "t": 235.778
+        "title": "Recap",
+        "t": 248.673
+      },
+      {
+        "title": "The best angle",
+        "t": 284.93
       }
     ],
     "cues": [
       {
         "id": "p20-1-8-b:q",
-        "t": 207.68,
+        "t": 220.575,
         "prompt": "A ball is thrown from level ground with a vertical velocity of 14.7 m/s and a horizontal velocity of 10 m/s. Use $g = 9.81\\ \\text{m/s}^2$. How long is it in the air?",
         "choices": [
           "$3.0\\ \\text{s}$",
@@ -127503,7 +127651,7 @@
   "p20-2-1": {
     "lessonId": "p20-2-1",
     "title": "Forces and Free-Body Diagrams",
-    "duration": 305,
+    "duration": 344,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127512,33 +127660,37 @@
       },
       {
         "title": "Four forces",
-        "t": 22.201
+        "t": 36.726
       },
       {
         "title": "Finding the normal force",
-        "t": 86.181
+        "t": 100.706
       },
       {
         "title": "Net force",
-        "t": 141.791
+        "t": 156.316
       },
       {
         "title": "A steady velocity",
-        "t": 184.805
+        "t": 199.33
       },
       {
         "title": "Your turn",
-        "t": 217.106
+        "t": 231.631
       },
       {
-        "title": "Summary",
-        "t": 267.887
+        "title": "Recap",
+        "t": 282.412
+      },
+      {
+        "title": "Back to the book",
+        "t": 319.107
       }
     ],
     "cues": [
       {
         "id": "p20-2-1:q",
-        "t": 236.857,
+        "t": 251.382,
         "prompt": "A 15 kg box rests on a level floor. A rope pulls straight up on it with 40 N, which is not enough to lift it. Use $g = 9.81\\ \\text{m/s}^2$. What is the normal force on the box?",
         "choices": [
           "$187.2\\ \\text{N}$",
@@ -127554,7 +127706,7 @@
   "p20-2-2": {
     "lessonId": "p20-2-2",
     "title": "Newton’s Laws of Motion",
-    "duration": 316,
+    "duration": 366,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127563,33 +127715,37 @@
       },
       {
         "title": "The first law",
-        "t": 24.229
+        "t": 32.172
       },
       {
         "title": "The second law",
-        "t": 60.557
+        "t": 68.5
       },
       {
         "title": "The third law",
-        "t": 103.245
+        "t": 111.188
       },
       {
         "title": "In a lift",
-        "t": 144.543
+        "t": 152.486
       },
       {
         "title": "Your turn",
-        "t": 227.701
+        "t": 235.644
       },
       {
-        "title": "Summary",
-        "t": 281.048
+        "title": "Recap",
+        "t": 288.991
+      },
+      {
+        "title": "Back to the lift",
+        "t": 323.677
       }
     ],
     "cues": [
       {
         "id": "p20-2-2:q",
-        "t": 245.952,
+        "t": 253.895,
         "prompt": "A cable pulls upwards with a force of 1500 N on a 130 kg load. Use $g = 9.81\\ \\text{m/s}^2$. What is the acceleration of the load?",
         "choices": [
           "$11.5\\ \\text{m/s}^2$",
@@ -127605,7 +127761,7 @@
   "p20-2-3": {
     "lessonId": "p20-2-3",
     "title": "Static and Kinetic Friction",
-    "duration": 280,
+    "duration": 318,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127614,29 +127770,33 @@
       },
       {
         "title": "Static friction",
-        "t": 18.415
+        "t": 28.066
       },
       {
         "title": "Kinetic friction",
-        "t": 90.409
+        "t": 100.06
       },
       {
         "title": "Sliding to a stop",
-        "t": 151.828
+        "t": 161.48
       },
       {
         "title": "Your turn",
-        "t": 193.262
+        "t": 203.514
       },
       {
-        "title": "Summary",
-        "t": 241.231
+        "title": "Recap",
+        "t": 251.483
+      },
+      {
+        "title": "Back to the wardrobe",
+        "t": 289.208
       }
     ],
     "cues": [
       {
         "id": "p20-2-3:q",
-        "t": 212.742,
+        "t": 222.994,
         "prompt": "A 25 kg crate rests on a level floor. The coefficient of static friction is 0.4. Use $g = 9.81\\ \\text{m/s}^2$. What is the greatest static friction on the crate?",
         "choices": [
           "$98.1\\ \\text{N}$",
@@ -127652,7 +127812,7 @@
   "p20-2-4": {
     "lessonId": "p20-2-4",
     "title": "Forces on an Inclined Plane",
-    "duration": 280,
+    "duration": 325,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127661,33 +127821,37 @@
       },
       {
         "title": "Splitting the weight",
-        "t": 17.429
+        "t": 27.279
       },
       {
         "title": "A steeper ramp",
-        "t": 84.03
+        "t": 93.881
       },
       {
         "title": "Sliding without friction",
-        "t": 130.118
+        "t": 139.969
       },
       {
         "title": "Sliding with friction",
-        "t": 161.989
+        "t": 171.84
       },
       {
         "title": "Your turn",
-        "t": 203.428
+        "t": 213.279
       },
       {
-        "title": "Summary",
-        "t": 246.665
+        "title": "Recap",
+        "t": 256.516
+      },
+      {
+        "title": "Back to the two slopes",
+        "t": 289.387
       }
     ],
     "cues": [
       {
         "id": "p20-2-4:q",
-        "t": 219.815,
+        "t": 229.666,
         "prompt": "A block slides down a frictionless ramp inclined at 20° to the horizontal. Use $g = 9.81\\ \\text{m/s}^2$. What is its acceleration?",
         "choices": [
           "$9.22\\ \\text{m/s}^2$",
@@ -127703,7 +127867,7 @@
   "p20-2-5": {
     "lessonId": "p20-2-5",
     "title": "Connected Objects and Tension",
-    "duration": 306,
+    "duration": 347,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127712,29 +127876,33 @@
       },
       {
         "title": "Two blocks and a string",
-        "t": 25.981
+        "t": 35.887
       },
       {
         "title": "Over a pulley",
-        "t": 95.677
+        "t": 105.583
       },
       {
         "title": "Two hanging masses",
-        "t": 162.038
+        "t": 171.944
       },
       {
         "title": "Your turn",
-        "t": 225.332
+        "t": 235.238
       },
       {
-        "title": "Summary",
-        "t": 273.345
+        "title": "Recap",
+        "t": 283.251
+      },
+      {
+        "title": "Back to the train",
+        "t": 315.331
       }
     ],
     "cues": [
       {
         "id": "p20-2-5:q",
-        "t": 244.356,
+        "t": 254.262,
         "prompt": "A 4 kg block on a frictionless table is joined over a pulley to a hanging 1 kg mass. Use $g = 9.81\\ \\text{m/s}^2$. What is the acceleration of the masses?",
         "choices": [
           "$9.81\\ \\text{m/s}^2$",
@@ -127750,7 +127918,7 @@
   "p20-2-6": {
     "lessonId": "p20-2-6",
     "title": "Forces in Two Dimensions",
-    "duration": 362,
+    "duration": 401,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127759,37 +127927,41 @@
       },
       {
         "title": "A force at an angle",
-        "t": 25.085
+        "t": 34.896
       },
       {
         "title": "One direction at a time",
-        "t": 58.993
+        "t": 68.805
       },
       {
         "title": "With friction",
-        "t": 111.762
+        "t": 121.574
       },
       {
         "title": "Two forces at right angles",
-        "t": 156.914
+        "t": 166.726
       },
       {
         "title": "Equilibrium",
-        "t": 209.141
+        "t": 218.953
       },
       {
         "title": "Your turn",
-        "t": 278.08
+        "t": 287.892
       },
       {
-        "title": "Summary",
-        "t": 322.85
+        "title": "Recap",
+        "t": 332.662
+      },
+      {
+        "title": "Back to the sled",
+        "t": 371.155
       }
     ],
     "cues": [
       {
         "id": "p20-2-6:q",
-        "t": 293.143,
+        "t": 302.955,
         "prompt": "Two forces act on a 5 kg puck on frictionless ice: 6 N east and 8 N north. What is the size of its acceleration?",
         "choices": [
           "$2.8\\ \\text{m/s}^2$",
@@ -127805,7 +127977,7 @@
   "p20-2-7": {
     "lessonId": "p20-2-7",
     "title": "Universal Gravitation",
-    "duration": 295,
+    "duration": 343,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127814,33 +127986,37 @@
       },
       {
         "title": "The law of gravitation",
-        "t": 22.072
+        "t": 33.049
       },
       {
         "title": "A planet and a satellite",
-        "t": 81.983
+        "t": 92.96
       },
       {
         "title": "The inverse square law",
-        "t": 145.447
+        "t": 156.424
       },
       {
         "title": "Changing a mass as well",
-        "t": 183.73
+        "t": 194.707
       },
       {
         "title": "Your turn",
-        "t": 221.275
+        "t": 232.252
       },
       {
-        "title": "Summary",
-        "t": 260.513
+        "title": "Recap",
+        "t": 271.49
+      },
+      {
+        "title": "Weighing the Earth",
+        "t": 305.138
       }
     ],
     "cues": [
       {
         "id": "p20-2-7:q",
-        "t": 236.213,
+        "t": 247.19,
         "prompt": "The gravitational force between two objects is 80 N. The distance between their centres is doubled, and the masses stay the same. What is the force now?",
         "choices": [
           "$20\\ \\text{N}$",
@@ -127856,7 +128032,7 @@
   "p20-2-8": {
     "lessonId": "p20-2-8",
     "title": "Gravitational Field Strength",
-    "duration": 328,
+    "duration": 372,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127865,29 +128041,33 @@
       },
       {
         "title": "The force on each kilogram",
-        "t": 24.432
+        "t": 32.102
       },
       {
         "title": "Where g comes from",
-        "t": 95.315
+        "t": 102.985
       },
       {
         "title": "Field strength and distance",
-        "t": 168.205
+        "t": 175.875
       },
       {
         "title": "Your turn",
-        "t": 249.452
+        "t": 257.122
       },
       {
-        "title": "Summary",
-        "t": 292.007
+        "title": "Recap",
+        "t": 299.677
+      },
+      {
+        "title": "Back to 9.81",
+        "t": 334.765
       }
     ],
     "cues": [
       {
         "id": "p20-2-8:q",
-        "t": 265.038,
+        "t": 272.708,
         "prompt": "At the surface of a planet, the gravitational field strength is 12 N/kg. What is the field strength at a height of one planet radius above the surface?",
         "choices": [
           "$6\\ \\text{N/kg}$",
@@ -127903,7 +128083,7 @@
   "p20-3-1": {
     "lessonId": "p20-3-1",
     "title": "Uniform Circular Motion",
-    "duration": 357,
+    "duration": 393,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127912,41 +128092,45 @@
       },
       {
         "title": "Period and frequency",
-        "t": 20.607
+        "t": 30.758
       },
       {
         "title": "The speed of a rider",
-        "t": 77.728
+        "t": 87.879
       },
       {
         "title": "Same period, different speeds",
-        "t": 105.942
+        "t": 116.093
       },
       {
         "title": "The velocity keeps turning",
-        "t": 136.697
+        "t": 146.847
       },
       {
         "title": "The size of the acceleration",
-        "t": 200.224
+        "t": 210.374
       },
       {
         "title": "From the period",
-        "t": 249.085
+        "t": 259.235
       },
       {
         "title": "Your turn",
-        "t": 279.365
+        "t": 289.515
       },
       {
-        "title": "Summary",
-        "t": 318.447
+        "title": "Recap",
+        "t": 328.597
+      },
+      {
+        "title": "Back to the carousel",
+        "t": 362.957
       }
     ],
     "cues": [
       {
         "id": "p20-3-1:q",
-        "t": 294.282,
+        "t": 304.432,
         "prompt": "A cyclist rides at a steady 6 m/s round a circular track of radius 12 m. What is the centripetal acceleration of the cyclist?",
         "choices": [
           "$0.5\\ \\text{m/s}^2$",
@@ -127962,7 +128146,7 @@
   "p20-3-2": {
     "lessonId": "p20-3-2",
     "title": "Centripetal Force",
-    "duration": 308,
+    "duration": 349,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127971,33 +128155,37 @@
       },
       {
         "title": "A force towards the centre",
-        "t": 21.805
+        "t": 30.652
       },
       {
         "title": "When the string breaks",
-        "t": 76.953
+        "t": 85.8
       },
       {
         "title": "A car on a bend",
-        "t": 122.374
+        "t": 131.221
       },
       {
         "title": "Which force does the job?",
-        "t": 206.788
+        "t": 215.635
       },
       {
         "title": "Your turn",
-        "t": 232.584
+        "t": 241.431
       },
       {
-        "title": "Summary",
-        "t": 274.621
+        "title": "Recap",
+        "t": 283.468
+      },
+      {
+        "title": "Back to the ball",
+        "t": 316.131
       }
     ],
     "cues": [
       {
         "id": "p20-3-2:q",
-        "t": 248.911,
+        "t": 257.758,
         "prompt": "A 2 kg puck on a string moves in a horizontal circle of radius 0.5 m on a frictionless table, at a steady 3 m/s. What is the tension in the string?",
         "choices": [
           "$12\\ \\text{N}$",
@@ -128013,7 +128201,7 @@
   "p20-3-2-b": {
     "lessonId": "p20-3-2",
     "title": "Centripetal Force, Part 2: Vertical Circles",
-    "duration": 308,
+    "duration": 352,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128022,29 +128210,33 @@
       },
       {
         "title": "A circle that stands upright",
-        "t": 25.144
+        "t": 35.528
       },
       {
         "title": "At the top and at the bottom",
-        "t": 72.094
+        "t": 82.478
       },
       {
         "title": "The slowest speed at the top",
-        "t": 163.456
+        "t": 173.84
       },
       {
         "title": "Your turn",
-        "t": 231.165
+        "t": 241.549
       },
       {
-        "title": "Summary",
-        "t": 274.48
+        "title": "Recap",
+        "t": 284.864
+      },
+      {
+        "title": "Back to the loop",
+        "t": 317.629
       }
     ],
     "cues": [
       {
         "id": "p20-3-2-b:q",
-        "t": 247.538,
+        "t": 257.922,
         "prompt": "A 2 kg ball on a string is whirled in a vertical circle of radius 0.5 m. It passes the lowest point at 4 m/s. Use $g = 9.81\\ \\text{N/kg}$. What is the tension in the string at the lowest point?",
         "choices": [
           "$83.6\\ \\text{N}$",
@@ -128060,7 +128252,7 @@
   "p20-3-3": {
     "lessonId": "p20-3-3",
     "title": "Orbits and Satellites",
-    "duration": 307,
+    "duration": 360,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128069,33 +128261,37 @@
       },
       {
         "title": "Newton’s cannon",
-        "t": 15.252
+        "t": 31.435
       },
       {
         "title": "Gravity is the centripetal force",
-        "t": 73.575
+        "t": 89.758
       },
       {
         "title": "One speed for each orbit",
-        "t": 141.491
+        "t": 157.674
       },
       {
         "title": "A height above the surface",
-        "t": 184.939
+        "t": 201.122
       },
       {
         "title": "Your turn",
-        "t": 236.825
+        "t": 253.008
       },
       {
-        "title": "Summary",
-        "t": 274.084
+        "title": "Recap",
+        "t": 290.268
+      },
+      {
+        "title": "Back to the space station",
+        "t": 322.919
       }
     ],
     "cues": [
       {
         "id": "p20-3-3:q",
-        "t": 250.436,
+        "t": 266.619,
         "prompt": "Two satellites are in the same circular orbit round a planet. Satellite A has twice the mass of satellite B. How do their speeds compare?",
         "choices": [
           "A is twice as fast as B",
@@ -128111,7 +128307,7 @@
   "p20-3-3-b": {
     "lessonId": "p20-3-3",
     "title": "Orbits and Satellites, Part 2: Kepler’s Third Law",
-    "duration": 295,
+    "duration": 344,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128120,29 +128316,33 @@
       },
       {
         "title": "The period of a satellite",
-        "t": 16.444
+        "t": 27.049
       },
       {
         "title": "Farther out, much longer",
-        "t": 69.332
+        "t": 79.937
       },
       {
         "title": "Kepler’s third law",
-        "t": 114.86
+        "t": 125.465
       },
       {
         "title": "Your turn",
-        "t": 212.64
+        "t": 223.245
       },
       {
-        "title": "Summary",
-        "t": 262.415
+        "title": "Recap",
+        "t": 273.02
+      },
+      {
+        "title": "Back to the Moon",
+        "t": 305.013
       }
     ],
     "cues": [
       {
         "id": "p20-3-3-b:q",
-        "t": 230.49,
+        "t": 241.095,
         "prompt": "Two satellites orbit the same planet. Satellite A has a period of 2 hours. The radius of satellite B’s orbit is 9 times the radius of A’s. What is the period of satellite B?",
         "choices": [
           "$18\\ \\text{h}$",
@@ -128158,7 +128358,7 @@
   "p20-3-4": {
     "lessonId": "p20-3-4",
     "title": "Work",
-    "duration": 302,
+    "duration": 348,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128167,33 +128367,37 @@
       },
       {
         "title": "Force times displacement",
-        "t": 18.507
+        "t": 29.903
       },
       {
         "title": "A force at an angle",
-        "t": 56.863
+        "t": 68.259
       },
       {
         "title": "Positive, negative and zero",
-        "t": 113.788
+        "t": 125.184
       },
       {
         "title": "A force that does no work",
-        "t": 190.947
+        "t": 202.343
       },
       {
         "title": "Your turn",
-        "t": 225.939
+        "t": 237.335
       },
       {
-        "title": "Summary",
-        "t": 268.62
+        "title": "Recap",
+        "t": 280.016
+      },
+      {
+        "title": "Back to the bag",
+        "t": 312.948
       }
     ],
     "cues": [
       {
         "id": "p20-3-4:q",
-        "t": 242.02,
+        "t": 253.416,
         "prompt": "A rope pulls a box along level ground with a force of 50 N, at $60^\\circ$ above the horizontal. How much work does the rope do as the box moves 8 m?",
         "choices": [
           "$400\\ \\text{J}$",
@@ -128209,7 +128413,7 @@
   "p20-3-4-b": {
     "lessonId": "p20-3-4",
     "title": "Work, Part 2: Force-Displacement Graphs",
-    "duration": 285,
+    "duration": 328,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128218,33 +128422,37 @@
       },
       {
         "title": "A steady force",
-        "t": 20.394
+        "t": 29.843
       },
       {
         "title": "A force that changes",
-        "t": 66.23
+        "t": 75.679
       },
       {
         "title": "Three parts, and the average force",
-        "t": 110.988
+        "t": 120.437
       },
       {
         "title": "A spring gives a triangle",
-        "t": 177.162
+        "t": 186.611
       },
       {
         "title": "Your turn",
-        "t": 210.114
+        "t": 219.563
       },
       {
-        "title": "Summary",
-        "t": 256.504
+        "title": "Recap",
+        "t": 265.953
+      },
+      {
+        "title": "Back to the bow",
+        "t": 293.439
       }
     ],
     "cues": [
       {
         "id": "p20-3-4-b:q",
-        "t": 227.259,
+        "t": 236.708,
         "prompt": "A force on a cart, in the direction of its motion, is a steady 20 N for the first 3 m. It then falls steadily to zero over the next 2 m. How much work does the force do over the whole 5 m?",
         "choices": [
           "$100\\ \\text{J}$",
@@ -128260,7 +128468,7 @@
   "p20-3-5": {
     "lessonId": "p20-3-5",
     "title": "Kinetic and Potential Energy",
-    "duration": 306,
+    "duration": 347,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128269,33 +128477,37 @@
       },
       {
         "title": "Kinetic energy",
-        "t": 21.981
+        "t": 25.065
       },
       {
         "title": "The work-energy theorem",
-        "t": 68.149
+        "t": 71.233
       },
       {
         "title": "Twice the speed, four times the energy",
-        "t": 124.491
+        "t": 127.575
       },
       {
         "title": "Gravitational potential energy",
-        "t": 180.832
+        "t": 183.916
       },
       {
         "title": "Your turn",
-        "t": 232.121
+        "t": 235.205
       },
       {
-        "title": "Summary",
-        "t": 272.919
+        "title": "Recap",
+        "t": 276.003
+      },
+      {
+        "title": "Back to the hammer",
+        "t": 308.981
       }
     ],
     "cues": [
       {
         "id": "p20-3-5:q",
-        "t": 247.525,
+        "t": 250.609,
         "prompt": "A 2 kg ball is moving at 3 m/s. A net force then does 16 J of work on it, in the direction of its motion. What is its speed afterwards?",
         "choices": [
           "$5\\ \\text{m/s}$",
@@ -128311,7 +128523,7 @@
   "p20-3-5-b": {
     "lessonId": "p20-3-5",
     "title": "Kinetic and Potential Energy, Part 2: Springs and Elastic Energy",
-    "duration": 309,
+    "duration": 355,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128320,33 +128532,37 @@
       },
       {
         "title": "Hooke’s law",
-        "t": 14.59
+        "t": 25.714
       },
       {
         "title": "The energy in a spring",
-        "t": 75.049
+        "t": 86.173
       },
       {
         "title": "A compressed spring",
-        "t": 129.385
+        "t": 140.508
       },
       {
         "title": "Measuring a spring constant",
-        "t": 176.655
+        "t": 187.778
       },
       {
         "title": "Your turn",
-        "t": 237.225
+        "t": 248.348
       },
       {
-        "title": "Summary",
-        "t": 278.583
+        "title": "Recap",
+        "t": 289.706
+      },
+      {
+        "title": "Back to the scale",
+        "t": 319.252
       }
     ],
     "cues": [
       {
         "id": "p20-3-5-b:q",
-        "t": 251.137,
+        "t": 262.26,
         "prompt": "A spring with a spring constant of 200 N/m is stretched by 10 cm. How much elastic potential energy does it store?",
         "choices": [
           "$10\\,000\\ \\text{J}$",
@@ -128362,7 +128578,7 @@
   "p20-3-6": {
     "lessonId": "p20-3-6",
     "title": "Conservation of Mechanical Energy",
-    "duration": 342,
+    "duration": 386,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128371,37 +128587,41 @@
       },
       {
         "title": "A fall from rest",
-        "t": 19.316
+        "t": 29.462
       },
       {
         "title": "A roller coaster",
-        "t": 79.444
+        "t": 89.59
       },
       {
         "title": "Coasting uphill",
-        "t": 141.426
+        "t": 151.572
       },
       {
         "title": "A spring launcher",
-        "t": 187.102
+        "t": 197.248
       },
       {
         "title": "Up a hill",
-        "t": 232.611
+        "t": 242.757
       },
       {
         "title": "Your turn",
-        "t": 264.57
+        "t": 274.715
       },
       {
-        "title": "Summary",
-        "t": 310.273
+        "title": "Recap",
+        "t": 320.418
+      },
+      {
+        "title": "Back to the slides",
+        "t": 352.129
       }
     ],
     "cues": [
       {
         "id": "p20-3-6:q",
-        "t": 277.109,
+        "t": 287.254,
         "prompt": "A ball is dropped from rest, 5 m above the ground. Ignore air resistance and use $g = 9.81\\ \\text{m/s}^2$. With what speed does it reach the ground?",
         "choices": [
           "$49.1\\ \\text{m/s}$",
@@ -128417,7 +128637,7 @@
   "p20-3-6-b": {
     "lessonId": "p20-3-6",
     "title": "Conservation of Mechanical Energy, Part 2: When Friction Takes a Share",
-    "duration": 318,
+    "duration": 354,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128426,33 +128646,37 @@
       },
       {
         "title": "Friction makes thermal energy",
-        "t": 19.027
+        "t": 25.934
       },
       {
         "title": "Energy lost on a slide",
-        "t": 66.458
+        "t": 73.365
       },
       {
         "title": "The speed at the bottom",
-        "t": 118.415
+        "t": 125.322
       },
       {
         "title": "The force of friction",
-        "t": 168.762
+        "t": 175.669
       },
       {
         "title": "Your turn",
-        "t": 239.563
+        "t": 246.47
       },
       {
-        "title": "Summary",
-        "t": 286.862
+        "title": "Recap",
+        "t": 293.769
+      },
+      {
+        "title": "Back to the slide",
+        "t": 324.098
       }
     ],
     "cues": [
       {
         "id": "p20-3-6-b:q",
-        "t": 257.938,
+        "t": 264.845,
         "prompt": "A 2 kg block slides from rest down a rough slope, dropping through a height of 5 m, and reaches the bottom at 8 m/s. Use $g = 9.81\\ \\text{m/s}^2$. How much mechanical energy is changed into thermal energy?",
         "choices": [
           "$34.1\\ \\text{J}$",
@@ -128468,7 +128692,7 @@
   "p20-3-7": {
     "lessonId": "p20-3-7",
     "title": "Power",
-    "duration": 306,
+    "duration": 338,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128477,37 +128701,41 @@
       },
       {
         "title": "The rate of doing work",
-        "t": 17.591
+        "t": 23.744
       },
       {
         "title": "Climbing stairs",
-        "t": 76.571
+        "t": 82.724
       },
       {
         "title": "Force times speed",
-        "t": 116.208
+        "t": 122.36
       },
       {
         "title": "How fast can a motor lift?",
-        "t": 163.023
+        "t": 169.175
       },
       {
         "title": "The kilowatt-hour",
-        "t": 211.018
+        "t": 217.17
       },
       {
         "title": "Your turn",
-        "t": 236.212
+        "t": 242.364
       },
       {
-        "title": "Summary",
-        "t": 281.744
+        "title": "Recap",
+        "t": 287.896
+      },
+      {
+        "title": "Back to the cranes",
+        "t": 312.048
       }
     ],
     "cues": [
       {
         "id": "p20-3-7:q",
-        "t": 250.149,
+        "t": 256.301,
         "prompt": "A motor lifts a 50 kg crate through 6 m in 4 s, at a steady speed. Use $g = 9.81\\ \\text{m/s}^2$. What power does the motor develop against gravity?",
         "choices": [
           "$2943\\ \\text{W}$",
@@ -128523,7 +128751,7 @@
   "p20-3-7-b": {
     "lessonId": "p20-3-7",
     "title": "Power, Part 2: Efficiency",
-    "duration": 345,
+    "duration": 389,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128532,33 +128760,37 @@
       },
       {
         "title": "Useful and wasted energy",
-        "t": 20.231
+        "t": 29.36
       },
       {
         "title": "A hoist",
-        "t": 83.722
+        "t": 92.851
       },
       {
         "title": "Efficiency as a decimal",
-        "t": 131.261
+        "t": 140.39
       },
       {
         "title": "The energy a fuel must supply",
-        "t": 188.477
+        "t": 197.606
       },
       {
         "title": "Your turn",
-        "t": 263.42
+        "t": 272.549
       },
       {
-        "title": "Summary",
-        "t": 310.459
+        "title": "Recap",
+        "t": 319.588
+      },
+      {
+        "title": "Back to the car",
+        "t": 353.749
       }
     ],
     "cues": [
       {
         "id": "p20-3-7-b:q",
-        "t": 277.525,
+        "t": 286.654,
         "prompt": "A motor takes in 500 J of electrical energy and lifts a 4 kg load through 10 m. Use $g = 9.81\\ \\text{m/s}^2$. What is the efficiency of the motor?",
         "choices": [
           "$127.4\\%$",
@@ -128574,7 +128806,7 @@
   "p20-4-1": {
     "lessonId": "p20-4-1",
     "title": "Simple Harmonic Motion",
-    "duration": 301,
+    "duration": 343,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128583,33 +128815,37 @@
       },
       {
         "title": "An oscillation",
-        "t": 18.236
+        "t": 28.57
       },
       {
         "title": "Period and frequency",
-        "t": 82.242
+        "t": 92.576
       },
       {
         "title": "The displacement-time graph",
-        "t": 140.787
+        "t": 151.121
       },
       {
         "title": "Four amplitudes",
-        "t": 186.85
+        "t": 197.184
       },
       {
         "title": "Your turn",
-        "t": 233.31
+        "t": 243.644
       },
       {
-        "title": "Summary",
-        "t": 270.765
+        "title": "Recap",
+        "t": 281.099
+      },
+      {
+        "title": "Back to the swing",
+        "t": 310.529
       }
     ],
     "cues": [
       {
         "id": "p20-4-1:q",
-        "t": 246.775,
+        "t": 257.109,
         "prompt": "A mass on a spring oscillates with an amplitude of 2 cm and a frequency of 5 Hz. How far does it travel in 4 s?",
         "choices": [
           "$160\\ \\text{cm}$",
@@ -128625,7 +128861,7 @@
   "p20-4-1-b": {
     "lessonId": "p20-4-1",
     "title": "Simple Harmonic Motion, Part 2: The Restoring Force",
-    "duration": 304,
+    "duration": 353,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128634,33 +128870,37 @@
       },
       {
         "title": "The restoring force",
-        "t": 14.356
+        "t": 30.845
       },
       {
         "title": "Simple harmonic motion",
-        "t": 52.882
+        "t": 69.371
       },
       {
         "title": "The size of the force",
-        "t": 120.282
+        "t": 136.771
       },
       {
         "title": "From an acceleration to a position",
-        "t": 172.625
+        "t": 189.114
       },
       {
         "title": "Your turn",
-        "t": 227.364
+        "t": 243.853
       },
       {
-        "title": "Summary",
-        "t": 272.9
+        "title": "Recap",
+        "t": 289.389
+      },
+      {
+        "title": "Back to the ruler",
+        "t": 320.388
       }
     ],
     "cues": [
       {
         "id": "p20-4-1-b:q",
-        "t": 244.992,
+        "t": 261.481,
         "prompt": "A 0.2 kg mass on a spring with a spring constant of 40 N/m is 5 cm from its equilibrium position. What is the size of its acceleration?",
         "choices": [
           "$1000\\ \\text{m/s}^2$",
@@ -128676,7 +128916,7 @@
   "p20-4-2": {
     "lessonId": "p20-4-2",
     "title": "The Mass on a Spring",
-    "duration": 301,
+    "duration": 342,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128685,37 +128925,41 @@
       },
       {
         "title": "A stiffer spring",
-        "t": 16.183
+        "t": 24.207
       },
       {
         "title": "A larger mass",
-        "t": 45.131
+        "t": 53.155
       },
       {
         "title": "The period",
-        "t": 73.578
+        "t": 81.602
       },
       {
         "title": "The amplitude does not matter",
-        "t": 130.039
+        "t": 138.063
       },
       {
         "title": "A spring constant from a timing",
-        "t": 163.148
+        "t": 171.172
       },
       {
         "title": "Your turn",
-        "t": 224.635
+        "t": 232.659
       },
       {
-        "title": "Summary",
-        "t": 271.913
+        "title": "Recap",
+        "t": 279.937
+      },
+      {
+        "title": "Back to the car",
+        "t": 308.532
       }
     ],
     "cues": [
       {
         "id": "p20-4-2:q",
-        "t": 236.916,
+        "t": 244.94,
         "prompt": "A 100 g mass oscillates on a spring with a spring constant of 40 N/m. What is its period?",
         "choices": [
           "$3.14\\ \\text{s}$",
@@ -128731,7 +128975,7 @@
   "p20-4-2-b": {
     "lessonId": "p20-4-2",
     "title": "The Mass on a Spring, Part 2: Energy in an Oscillation",
-    "duration": 309,
+    "duration": 349,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128740,37 +128984,41 @@
       },
       {
         "title": "The energy swaps",
-        "t": 17.046
+        "t": 26.305
       },
       {
         "title": "The total energy",
-        "t": 66.76
+        "t": 76.019
       },
       {
         "title": "The greatest speed",
-        "t": 109.12
+        "t": 118.379
       },
       {
         "title": "Part of the way out",
-        "t": 138.492
+        "t": 147.751
       },
       {
         "title": "Twice the amplitude",
-        "t": 193.556
+        "t": 202.815
       },
       {
         "title": "Your turn",
-        "t": 226.489
+        "t": 235.748
       },
       {
-        "title": "Summary",
-        "t": 278.248
+        "title": "Recap",
+        "t": 287.507
+      },
+      {
+        "title": "Back to the spring",
+        "t": 317.752
       }
     ],
     "cues": [
       {
         "id": "p20-4-2-b:q",
-        "t": 242.817,
+        "t": 252.076,
         "prompt": "A 0.2 kg mass oscillates on a spring with a spring constant of 80 N/m, with an amplitude of 5 cm, on a frictionless surface. What is its greatest speed?",
         "choices": [
           "$0.10\\ \\text{m/s}$",
@@ -128786,7 +129034,7 @@
   "p20-4-3": {
     "lessonId": "p20-4-3",
     "title": "The Pendulum",
-    "duration": 324,
+    "duration": 365,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128795,41 +129043,45 @@
       },
       {
         "title": "What pulls the bob back",
-        "t": 19.506
+        "t": 25.147
       },
       {
         "title": "The length",
-        "t": 66.95
+        "t": 72.591
       },
       {
         "title": "The mass of the bob",
-        "t": 99.505
+        "t": 105.146
       },
       {
         "title": "The width of the swing",
-        "t": 130.115
+        "t": 135.756
       },
       {
         "title": "The period",
-        "t": 155.669
+        "t": 161.31
       },
       {
         "title": "On the Moon",
-        "t": 214.66
+        "t": 220.301
       },
       {
         "title": "Your turn",
-        "t": 250.668
+        "t": 256.309
       },
       {
-        "title": "Summary",
-        "t": 298.195
+        "title": "Recap",
+        "t": 303.836
+      },
+      {
+        "title": "Back to the clock",
+        "t": 329.262
       }
     ],
     "cues": [
       {
         "id": "p20-4-3:q",
-        "t": 264.511,
+        "t": 270.152,
         "prompt": "A simple pendulum is 0.5 m long. Use $g = 9.81\\ \\text{m/s}^2$. What is its period?",
         "choices": [
           "$1.42\\ \\text{s}$",
@@ -128845,7 +129097,7 @@
   "p20-4-3-b": {
     "lessonId": "p20-4-3",
     "title": "The Pendulum, Part 2: Measuring g",
-    "duration": 300,
+    "duration": 352,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128854,33 +129106,37 @@
       },
       {
         "title": "A complete swing",
-        "t": 17.361
+        "t": 27.371
       },
       {
         "title": "The length for a chosen period",
-        "t": 48.332
+        "t": 58.342
       },
       {
         "title": "Gravity on another world",
-        "t": 95.495
+        "t": 105.505
       },
       {
         "title": "An experiment",
-        "t": 150.715
+        "t": 160.725
       },
       {
         "title": "Your turn",
-        "t": 225.165
+        "t": 235.175
       },
       {
-        "title": "Summary",
-        "t": 273.181
+        "title": "Recap",
+        "t": 283.191
+      },
+      {
+        "title": "Back to the pendulum",
+        "t": 309.551
       }
     ],
     "cues": [
       {
         "id": "p20-4-3-b:q",
-        "t": 240.868,
+        "t": 250.878,
         "prompt": "On a planet, a simple pendulum 0.5 m long makes 10 complete swings in 22.2 s. What is the acceleration due to gravity there?",
         "choices": [
           "$8.9\\ \\text{m/s}^2$",
@@ -128896,7 +129152,7 @@
   "p20-4-4": {
     "lessonId": "p20-4-4",
     "title": "Wave Properties",
-    "duration": 285,
+    "duration": 334,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128905,37 +129161,41 @@
       },
       {
         "title": "What a wave is",
-        "t": 16.399
+        "t": 28.084
       },
       {
         "title": "Two kinds of wave",
-        "t": 51.622
+        "t": 63.307
       },
       {
         "title": "Amplitude and wavelength",
-        "t": 100.898
+        "t": 112.583
       },
       {
         "title": "Period and frequency",
-        "t": 141.238
+        "t": 152.923
       },
       {
         "title": "A length, or a time?",
-        "t": 185.52
+        "t": 197.205
       },
       {
         "title": "Your turn",
-        "t": 219.263
+        "t": 230.948
       },
       {
-        "title": "Summary",
-        "t": 251.522
+        "title": "Recap",
+        "t": 263.207
+      },
+      {
+        "title": "Back to the stadium",
+        "t": 296.696
       }
     ],
     "cues": [
       {
         "id": "p20-4-4:q",
-        "t": 228.751,
+        "t": 240.436,
         "prompt": "20 complete waves pass a point in 8 s. What is the period of the waves?",
         "choices": [
           "$2.5\\ \\text{s}$",
@@ -128951,7 +129211,7 @@
   "p20-4-4-b": {
     "lessonId": "p20-4-4",
     "title": "Wave Properties, Part 2: The Universal Wave Equation",
-    "duration": 293,
+    "duration": 340,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128960,37 +129220,41 @@
       },
       {
         "title": "One wavelength in each period",
-        "t": 15.434
+        "t": 28.721
       },
       {
         "title": "The wavelength of a sound",
-        "t": 70.121
+        "t": 83.408
       },
       {
         "title": "Waves at a pier",
-        "t": 103.572
+        "t": 116.858
       },
       {
         "title": "Who decides what",
-        "t": 139.786
+        "t": 153.072
       },
       {
         "title": "Into a heavier rope",
-        "t": 179.713
+        "t": 192.999
       },
       {
         "title": "Your turn",
-        "t": 230.878
+        "t": 244.164
       },
       {
-        "title": "Summary",
-        "t": 265.347
+        "title": "Recap",
+        "t": 278.633
+      },
+      {
+        "title": "Back to the notes",
+        "t": 305.767
       }
     ],
     "cues": [
       {
         "id": "p20-4-4-b:q",
-        "t": 242.639,
+        "t": 255.925,
         "prompt": "A wave travels along a spring at 12 m/s with a frequency of 8 Hz. What is its wavelength?",
         "choices": [
           "$96\\ \\text{m}$",
@@ -129006,7 +129270,7 @@
   "p20-4-5": {
     "lessonId": "p20-4-5",
     "title": "Reflection and Echoes",
-    "duration": 305,
+    "duration": 357,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129015,41 +129279,45 @@
       },
       {
         "title": "A fixed end",
-        "t": 18.884
+        "t": 31.313
       },
       {
         "title": "A free end",
-        "t": 53.858
+        "t": 66.287
       },
       {
         "title": "A join",
-        "t": 89.458
+        "t": 101.887
       },
       {
         "title": "Echoes",
-        "t": 122.433
+        "t": 134.862
       },
       {
         "title": "The time for an echo",
-        "t": 164.077
+        "t": 176.506
       },
       {
         "title": "Echo sounding",
-        "t": 199.403
+        "t": 211.832
       },
       {
         "title": "Your turn",
-        "t": 239.747
+        "t": 252.176
       },
       {
-        "title": "Summary",
-        "t": 278.897
+        "title": "Recap",
+        "t": 291.326
+      },
+      {
+        "title": "Back to the bats",
+        "t": 317.292
       }
     ],
     "cues": [
       {
         "id": "p20-4-5:q",
-        "t": 255.781,
+        "t": 268.21,
         "prompt": "A student shouts towards a cliff and hears the echo 2.4 s later. The speed of sound in the air is 340 m/s. How far away is the cliff?",
         "choices": [
           "$408\\ \\text{m}$",
@@ -129065,7 +129333,7 @@
   "p20-4-5-b": {
     "lessonId": "p20-4-5",
     "title": "Reflection and Echoes, Part 2: Superposition and Interference",
-    "duration": 341,
+    "duration": 389,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129074,33 +129342,37 @@
       },
       {
         "title": "Two crests",
-        "t": 16.331
+        "t": 26.649
       },
       {
         "title": "A crest and a trough",
-        "t": 70.126
+        "t": 80.444
       },
       {
         "title": "Do waves that cancel disappear?",
-        "t": 115.151
+        "t": 125.469
       },
       {
         "title": "Two speakers",
-        "t": 153.687
+        "t": 164.005
       },
       {
         "title": "Your turn",
-        "t": 259.306
+        "t": 269.624
       },
       {
-        "title": "Summary",
-        "t": 307.9
+        "title": "Recap",
+        "t": 318.218
+      },
+      {
+        "title": "Back to the headphones",
+        "t": 352.548
       }
     ],
     "cues": [
       {
         "id": "p20-4-5-b:q",
-        "t": 277.96,
+        "t": 288.278,
         "prompt": "Two speakers vibrate in step and give out sound of wavelength 0.8 m. A listener is 5.0 m from one speaker and 6.2 m from the other. What does the listener hear?",
         "choices": [
           "A loud sound: the path difference is 1.5 wavelengths",
@@ -129116,7 +129388,7 @@
   "p20-4-6": {
     "lessonId": "p20-4-6",
     "title": "Standing Waves",
-    "duration": 300,
+    "duration": 341,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129125,37 +129397,41 @@
       },
       {
         "title": "A wave meets its reflection",
-        "t": 20.707
+        "t": 23.178
       },
       {
         "title": "What fits on a string",
-        "t": 69.424
+        "t": 71.895
       },
       {
         "title": "The spacing of the nodes",
-        "t": 118.459
+        "t": 120.929
       },
       {
         "title": "The frequency of a harmonic",
-        "t": 146.719
+        "t": 149.189
       },
       {
         "title": "The speed of the waves",
-        "t": 191.13
+        "t": 193.6
       },
       {
         "title": "Your turn",
-        "t": 230.299
+        "t": 232.769
       },
       {
-        "title": "Summary",
-        "t": 271.695
+        "title": "Recap",
+        "t": 274.165
+      },
+      {
+        "title": "Back to the guitar",
+        "t": 302.001
       }
     ],
     "cues": [
       {
         "id": "p20-4-6:q",
-        "t": 245.375,
+        "t": 247.845,
         "prompt": "A string 1.2 m long is fixed at both ends, and waves travel along it at 90 m/s. At what frequency does it vibrate with 2 loops?",
         "choices": [
           "$37.5\\ \\text{Hz}$",
@@ -129171,7 +129447,7 @@
   "p20-4-6-b": {
     "lessonId": "p20-4-6",
     "title": "Standing Waves, Part 2: Resonance and Air Columns",
-    "duration": 342,
+    "duration": 387,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129180,37 +129456,41 @@
       },
       {
         "title": "Natural frequency",
-        "t": 19.275
+        "t": 30.243
       },
       {
         "title": "Resonance",
-        "t": 44.058
+        "t": 55.026
       },
       {
         "title": "Air columns",
-        "t": 110.832
+        "t": 121.8
       },
       {
         "title": "The shortest column",
-        "t": 154.379
+        "t": 165.347
       },
       {
         "title": "Measuring the speed of sound",
-        "t": 190.682
+        "t": 201.65
       },
       {
         "title": "Your turn",
-        "t": 253.275
+        "t": 264.243
       },
       {
-        "title": "Summary",
-        "t": 304.284
+        "title": "Recap",
+        "t": 315.252
+      },
+      {
+        "title": "Back to the glass",
+        "t": 353.061
       }
     ],
     "cues": [
       {
         "id": "p20-4-6-b:q",
-        "t": 272.455,
+        "t": 283.423,
         "prompt": "A tuning fork of frequency 256 Hz is held over a tube that is closed at one end. The speed of sound in the air is 340 m/s. What is the shortest air column that resonates?",
         "choices": [
           "$133\\ \\text{cm}$",
@@ -129226,7 +129506,7 @@
   "p20-4-7": {
     "lessonId": "p20-4-7",
     "title": "The Doppler Effect",
-    "duration": 332,
+    "duration": 378,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129235,41 +129515,45 @@
       },
       {
         "title": "A source at rest",
-        "t": 20.027
+        "t": 26.48
       },
       {
         "title": "A source that moves",
-        "t": 48.22
+        "t": 54.673
       },
       {
         "title": "What a listener receives",
-        "t": 85.39
+        "t": 91.843
       },
       {
         "title": "As the source passes",
-        "t": 140.644
+        "t": 147.097
       },
       {
         "title": "A listener who moves",
-        "t": 172.595
+        "t": 179.048
       },
       {
         "title": "As fast as the waves",
-        "t": 218.698
+        "t": 225.151
       },
       {
         "title": "Your turn",
-        "t": 251.945
+        "t": 258.398
       },
       {
-        "title": "Summary",
-        "t": 293.59
+        "title": "Recap",
+        "t": 300.043
+      },
+      {
+        "title": "Back to the siren",
+        "t": 337.513
       }
     ],
     "cues": [
       {
         "id": "p20-4-7:q",
-        "t": 267.404,
+        "t": 273.857,
         "prompt": "A train sounds a horn of 400 Hz as it moves at a steady speed towards a person, passes, and moves away. What does the person hear?",
         "choices": [
           "Steady and above 400 Hz, then steady and below",
@@ -129285,7 +129569,7 @@
   "p20-4-7-b": {
     "lessonId": "p20-4-7",
     "title": "The Doppler Effect, Part 2: Doppler Calculations",
-    "duration": 404,
+    "duration": 449,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129294,41 +129578,45 @@
       },
       {
         "title": "Where the formula comes from",
-        "t": 21.293
+        "t": 27.84
       },
       {
         "title": "Approaching, or moving away",
-        "t": 81.117
+        "t": 87.664
       },
       {
         "title": "An approaching siren",
-        "t": 132.286
+        "t": 138.833
       },
       {
         "title": "The siren moving away",
-        "t": 180.233
+        "t": 186.78
       },
       {
         "title": "The speed of a source",
-        "t": 227.984
+        "t": 234.531
       },
       {
         "title": "Using the Doppler effect",
-        "t": 282.976
+        "t": 289.523
       },
       {
         "title": "Your turn",
-        "t": 319.332
+        "t": 325.879
       },
       {
-        "title": "Summary",
-        "t": 369.711
+        "title": "Recap",
+        "t": 376.258
+      },
+      {
+        "title": "Back to the radar",
+        "t": 410.436
       }
     ],
     "cues": [
       {
         "id": "p20-4-7-b:q",
-        "t": 338.275,
+        "t": 344.822,
         "prompt": "The speed of sound in the air is 340 m/s. A train sounds a whistle of frequency 800 Hz as it moves at 20 m/s directly away from a person. What frequency does the person hear?",
         "choices": [
           "$850\\ \\text{Hz}$",
@@ -129344,7 +129632,7 @@
   "p30-1-1": {
     "lessonId": "p30-1-1",
     "title": "Momentum",
-    "duration": 356,
+    "duration": 400,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129353,41 +129641,45 @@
       },
       {
         "title": "What momentum is",
-        "t": 23.603
+        "t": 40.315
       },
       {
         "title": "Mass matters",
-        "t": 58.269
+        "t": 74.981
       },
       {
         "title": "Momentum has a direction",
-        "t": 87.252
+        "t": 103.964
       },
       {
         "title": "Change in momentum",
-        "t": 142.339
+        "t": 159.051
       },
       {
         "title": "A rebound",
-        "t": 186.778
+        "t": 203.49
       },
       {
         "title": "Bounce or stick",
-        "t": 241.281
+        "t": 257.993
       },
       {
         "title": "Your turn",
-        "t": 278.514
+        "t": 295.226
       },
       {
-        "title": "Summary",
-        "t": 323.066
+        "title": "Recap",
+        "t": 339.778
+      },
+      {
+        "title": "Where the idea came from",
+        "t": 372.992
       }
     ],
     "cues": [
       {
         "id": "p30-1-1:q",
-        "t": 297.139,
+        "t": 313.851,
         "prompt": "A 0.2 kg ball moving to the right at 10 m/s hits a wall and bounces straight back at 8 m/s. Take right as positive. What is the change in its momentum?",
         "choices": [
           "$-0.4\\ \\text{kg·m/s}$",
@@ -129403,7 +129695,7 @@
   "p30-1-2": {
     "lessonId": "p30-1-2",
     "title": "Impulse",
-    "duration": 348,
+    "duration": 396,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129412,37 +129704,41 @@
       },
       {
         "title": "A force changes momentum",
-        "t": 20.599
+        "t": 31.047
       },
       {
         "title": "Force and time",
-        "t": 76.971
+        "t": 87.419
       },
       {
         "title": "Finding the force",
-        "t": 122.205
+        "t": 132.653
       },
       {
         "title": "Making a stop safer",
-        "t": 172.668
+        "t": 183.116
       },
       {
         "title": "An airbag",
-        "t": 218.561
+        "t": 229.009
       },
       {
         "title": "Your turn",
-        "t": 279.171
+        "t": 289.619
       },
       {
-        "title": "Summary",
-        "t": 320.003
+        "title": "Recap",
+        "t": 330.451
+      },
+      {
+        "title": "Back to the catch",
+        "t": 357.775
       }
     ],
     "cues": [
       {
         "id": "p30-1-2:q",
-        "t": 294.381,
+        "t": 304.829,
         "prompt": "A 1200 kg car moving at 25 m/s brakes with a steady net force of 6000 N. How long does it take to stop?",
         "choices": [
           "$0.2\\ \\text{s}$",
@@ -129458,7 +129754,7 @@
   "p30-1-2-b": {
     "lessonId": "p30-1-2",
     "title": "Force-Time Graphs",
-    "duration": 306,
+    "duration": 350,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129467,37 +129763,41 @@
       },
       {
         "title": "A steady force",
-        "t": 21.465
+        "t": 31.735
       },
       {
         "title": "A force that changes",
-        "t": 55.616
+        "t": 65.886
       },
       {
         "title": "A racket and a ball",
-        "t": 101.524
+        "t": 111.794
       },
       {
         "title": "The average force",
-        "t": 162.729
+        "t": 172.999
       },
       {
         "title": "Peak or area",
-        "t": 189.976
+        "t": 200.246
       },
       {
         "title": "Your turn",
-        "t": 233.404
+        "t": 243.674
       },
       {
-        "title": "Summary",
-        "t": 278.565
+        "title": "Recap",
+        "t": 288.835
+      },
+      {
+        "title": "Back to the racket",
+        "t": 315.824
       }
     ],
     "cues": [
       {
         "id": "p30-1-2-b:q",
-        "t": 252.486,
+        "t": 262.756,
         "prompt": "The net force on a 4 kg cart at rest rises steadily from 0 to 40 N in 0.5 s, then falls steadily back to 0 in the next 0.5 s. How fast is the cart moving at the end?",
         "choices": [
           "$5\\ \\text{m/s}$",
@@ -129513,7 +129813,7 @@
   "p30-1-3": {
     "lessonId": "p30-1-3",
     "title": "Conservation of Momentum",
-    "duration": 363,
+    "duration": 405,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129522,41 +129822,45 @@
       },
       {
         "title": "A collision",
-        "t": 20.603
+        "t": 30.874
       },
       {
         "title": "Why the total stays the same",
-        "t": 66.792
+        "t": 77.063
       },
       {
         "title": "Solving a collision",
-        "t": 118.318
+        "t": 128.589
       },
       {
         "title": "A head-on collision",
-        "t": 156.952
+        "t": 167.224
       },
       {
         "title": "A bounce",
-        "t": 227.89
+        "t": 238.162
       },
       {
         "title": "Your turn",
-        "t": 279.043
+        "t": 289.315
       },
       {
         "title": "Check it",
-        "t": 316.614
+        "t": 326.886
       },
       {
-        "title": "Summary",
-        "t": 335.617
+        "title": "Recap",
+        "t": 345.889
+      },
+      {
+        "title": "Back to the snooker ball",
+        "t": 372.63
       }
     ],
     "cues": [
       {
         "id": "p30-1-3:q",
-        "t": 293.786,
+        "t": 304.058,
         "prompt": "A 3 kg cart moving at 4 m/s hits a 1 kg cart that is at rest. The carts lock together. How fast do they move afterwards?",
         "choices": [
           "$1\\ \\text{m/s}$",
@@ -129572,7 +129876,7 @@
   "p30-1-3-b": {
     "lessonId": "p30-1-3",
     "title": "Recoil and Explosions",
-    "duration": 306,
+    "duration": 358,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129581,33 +129885,37 @@
       },
       {
         "title": "Pushing apart",
-        "t": 18.438
+        "t": 30.743
       },
       {
         "title": "The lighter one leaves faster",
-        "t": 79.392
+        "t": 91.697
       },
       {
         "title": "Recoil",
-        "t": 119.741
+        "t": 132.046
       },
       {
         "title": "An explosion in flight",
-        "t": 177.223
+        "t": 189.528
       },
       {
         "title": "Your turn",
-        "t": 235.244
+        "t": 247.549
       },
       {
-        "title": "Summary",
-        "t": 277.3
+        "title": "Recap",
+        "t": 289.605
+      },
+      {
+        "title": "Back to the skaters",
+        "t": 318.287
       }
     ],
     "cues": [
       {
         "id": "p30-1-3-b:q",
-        "t": 251.959,
+        "t": 264.264,
         "prompt": "Two skaters stand at rest on smooth ice and push each other apart. The 40 kg skater moves away at 3 m/s. How fast does the 60 kg skater move?",
         "choices": [
           "$3\\ \\text{m/s}$",
@@ -129623,7 +129931,7 @@
   "p30-1-4": {
     "lessonId": "p30-1-4",
     "title": "Kinetic Energy in Collisions",
-    "duration": 346,
+    "duration": 405,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129632,37 +129940,41 @@
       },
       {
         "title": "Sticking loses energy",
-        "t": 18.786
+        "t": 32.654
       },
       {
         "title": "Three kinds of collision",
-        "t": 74.729
+        "t": 88.597
       },
       {
         "title": "The ballistic pendulum",
-        "t": 139.444
+        "t": 153.312
       },
       {
         "title": "The swing",
-        "t": 187.1
+        "t": 200.968
       },
       {
         "title": "The speed of the bullet",
-        "t": 220.938
+        "t": 234.806
       },
       {
         "title": "Your turn",
-        "t": 272.817
+        "t": 286.685
       },
       {
-        "title": "Summary",
-        "t": 317.77
+        "title": "Recap",
+        "t": 331.638
+      },
+      {
+        "title": "Back to the block",
+        "t": 359.635
       }
     ],
     "cues": [
       {
         "id": "p30-1-4:q",
-        "t": 287.258,
+        "t": 301.126,
         "prompt": "A 1 kg cart moving at 4 m/s hits a 1 kg cart at rest, and the two stick together. How much kinetic energy is lost?",
         "choices": [
           "$0\\ \\text{J}$",
@@ -129678,7 +129990,7 @@
   "p30-1-4-b": {
     "lessonId": "p30-1-4",
     "title": "Elastic Collisions",
-    "duration": 341,
+    "duration": 391,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129687,37 +129999,41 @@
       },
       {
         "title": "Two laws at once",
-        "t": 19.938
+        "t": 34.066
       },
       {
         "title": "The two formulas",
-        "t": 76.128
+        "t": 90.256
       },
       {
         "title": "Three cases",
-        "t": 131.631
+        "t": 145.759
       },
       {
         "title": "Approach and separation",
-        "t": 177.017
+        "t": 191.145
       },
       {
         "title": "When the formulas fail",
-        "t": 228.7
+        "t": 242.828
       },
       {
         "title": "Your turn",
-        "t": 267.004
+        "t": 281.132
       },
       {
-        "title": "Summary",
-        "t": 312.591
+        "title": "Recap",
+        "t": 326.719
+      },
+      {
+        "title": "Back to the cradle",
+        "t": 354.053
       }
     ],
     "cues": [
       {
         "id": "p30-1-4-b:q",
-        "t": 284.156,
+        "t": 298.284,
         "prompt": "A 1 kg cart moving at 6 m/s makes an elastic head-on collision with a 2 kg cart at rest. What is the velocity of the 2 kg cart just afterwards?",
         "choices": [
           "$4\\ \\text{m/s}$",
@@ -129733,7 +130049,7 @@
   "p30-1-5": {
     "lessonId": "p30-1-5",
     "title": "Momentum at Right Angles",
-    "duration": 362,
+    "duration": 400,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129742,37 +130058,41 @@
       },
       {
         "title": "The components of a momentum",
-        "t": 25.437
+        "t": 29.995
       },
       {
         "title": "A crash at a crossroads",
-        "t": 84.137
+        "t": 88.695
       },
       {
         "title": "The speed of the wreck",
-        "t": 138.721
+        "t": 143.279
       },
       {
         "title": "Working back from the skid marks",
-        "t": 183.086
+        "t": 187.644
       },
       {
         "title": "Add them as vectors",
-        "t": 244.928
+        "t": 249.486
       },
       {
         "title": "Your turn",
-        "t": 284.086
+        "t": 288.644
       },
       {
-        "title": "Summary",
-        "t": 328.751
+        "title": "Recap",
+        "t": 333.309
+      },
+      {
+        "title": "Back to the crossroads",
+        "t": 366.224
       }
     ],
     "cues": [
       {
         "id": "p30-1-5:q",
-        "t": 302.214,
+        "t": 306.772,
         "prompt": "A 2 kg puck slides east at 3 m/s, and a 1 kg puck slides north at 8 m/s. They collide and stick together. What is the size of their total momentum?",
         "choices": [
           "$14\\ \\text{kg·m/s}$",
@@ -129788,7 +130108,7 @@
   "p30-1-5-b": {
     "lessonId": "p30-1-5",
     "title": "Glancing Collisions and Explosions",
-    "duration": 385,
+    "duration": 449,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129797,37 +130117,41 @@
       },
       {
         "title": "A glancing collision",
-        "t": 22.488
+        "t": 37.332
       },
       {
         "title": "The speed of ball B",
-        "t": 107.185
+        "t": 122.029
       },
       {
         "title": "Was it elastic?",
-        "t": 150.137
+        "t": 164.981
       },
       {
         "title": "An explosion into three pieces",
-        "t": 209.89
+        "t": 224.734
       },
       {
         "title": "Balance both directions",
-        "t": 266.967
+        "t": 281.811
       },
       {
         "title": "Your turn",
-        "t": 303.319
+        "t": 318.163
       },
       {
-        "title": "Summary",
-        "t": 350.871
+        "title": "Recap",
+        "t": 365.715
+      },
+      {
+        "title": "Back to the snooker table",
+        "t": 399.373
       }
     ],
     "cues": [
       {
         "id": "p30-1-5-b:q",
-        "t": 323.771,
+        "t": 338.615,
         "prompt": "An object at rest explodes into three pieces. One piece has a momentum of 3 kg·m/s east, and another has 4 kg·m/s north. The third piece has a mass of 0.5 kg. What is its speed?",
         "choices": [
           "$14\\ \\text{m/s}$",
@@ -129843,7 +130167,7 @@
   "p30-2-1": {
     "lessonId": "p30-2-1",
     "title": "Electric Charge",
-    "duration": 312,
+    "duration": 350,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129852,37 +130176,41 @@
       },
       {
         "title": "Two kinds of charge",
-        "t": 23.759
+        "t": 27.509
       },
       {
         "title": "Where charge comes from",
-        "t": 55.81
+        "t": 59.56
       },
       {
         "title": "Only electrons move",
-        "t": 95.718
+        "t": 99.468
       },
       {
         "title": "Counting charge",
-        "t": 140.612
+        "t": 144.362
       },
       {
         "title": "Conductors and insulators",
-        "t": 202.176
+        "t": 205.926
       },
       {
         "title": "Your turn",
-        "t": 236.469
+        "t": 240.219
       },
       {
-        "title": "Summary",
-        "t": 271.15
+        "title": "Recap",
+        "t": 274.9
+      },
+      {
+        "title": "Back to the jumper",
+        "t": 315.203
       }
     ],
     "cues": [
       {
         "id": "p30-2-1:q",
-        "t": 247.929,
+        "t": 251.679,
         "prompt": "A plastic comb gains $5.0 \\times 10^{10}$ electrons when it is run through dry hair. What is the charge of the comb? ($e = 1.60 \\times 10^{-19}$ C)",
         "choices": [
           "$+8.0\\ \\text{nC}$",
@@ -129898,7 +130226,7 @@
   "p30-2-1-b": {
     "lessonId": "p30-2-1",
     "title": "Charging Objects",
-    "duration": 255,
+    "duration": 300,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129907,37 +130235,41 @@
       },
       {
         "title": "Charging by friction",
-        "t": 17.611
+        "t": 27.374
       },
       {
         "title": "Charging by contact",
-        "t": 48.866
+        "t": 58.629
       },
       {
         "title": "Sharing a charge",
-        "t": 80.133
+        "t": 89.896
       },
       {
         "title": "Charging by induction",
-        "t": 112.149
+        "t": 121.912
       },
       {
         "title": "The order matters",
-        "t": 156.959
+        "t": 166.722
       },
       {
         "title": "Your turn",
-        "t": 181.96
+        "t": 191.723
       },
       {
-        "title": "Summary",
-        "t": 219.38
+        "title": "Recap",
+        "t": 229.143
+      },
+      {
+        "title": "Back to the balloon",
+        "t": 264.818
       }
     ],
     "cues": [
       {
         "id": "p30-2-1-b:q",
-        "t": 198.366,
+        "t": 208.129,
         "prompt": "Two identical metal spheres on insulating stands carry charges of −10 nC and +2 nC. They are touched together and moved apart. What is the charge of each sphere?",
         "choices": [
           "$-4\\ \\text{nC}$",
@@ -129953,7 +130285,7 @@
   "p30-2-2": {
     "lessonId": "p30-2-2",
     "title": "Coulomb's Law",
-    "duration": 320,
+    "duration": 353,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129962,37 +130294,41 @@
       },
       {
         "title": "Coulomb's law",
-        "t": 22.259
+        "t": 26
       },
       {
         "title": "A worked example",
-        "t": 63.9
+        "t": 67.641
       },
       {
         "title": "An inverse square law",
-        "t": 120.52
+        "t": 124.261
       },
       {
         "title": "Finding the distance",
-        "t": 156.293
+        "t": 160.034
       },
       {
         "title": "Inside a hydrogen atom",
-        "t": 190.44
+        "t": 194.181
       },
       {
         "title": "Your turn",
-        "t": 237.161
+        "t": 240.902
       },
       {
-        "title": "Summary",
-        "t": 282.106
+        "title": "Recap",
+        "t": 285.847
+      },
+      {
+        "title": "Back to the balloons",
+        "t": 323.605
       }
     ],
     "cues": [
       {
         "id": "p30-2-2:q",
-        "t": 255.14,
+        "t": 258.881,
         "prompt": "Two point charges of +4.0 μC and +2.0 μC are 0.20 m apart. What force does each exert on the other? ($k = 8.99 \\times 10^{9}\\ \\text{N·m}^2/\\text{C}^2$)",
         "choices": [
           "0.36 N, a repulsion",
@@ -130008,7 +130344,7 @@
   "p30-2-2-b": {
     "lessonId": "p30-2-2",
     "title": "The Net Electric Force",
-    "duration": 289,
+    "duration": 331,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130017,29 +130353,33 @@
       },
       {
         "title": "Three steps",
-        "t": 18.985
+        "t": 25.651
       },
       {
         "title": "Three charges on a line",
-        "t": 47.887
+        "t": 54.553
       },
       {
         "title": "Forces at right angles",
-        "t": 130.222
+        "t": 136.888
       },
       {
         "title": "Your turn",
-        "t": 206.69
+        "t": 213.356
       },
       {
-        "title": "Summary",
-        "t": 260.022
+        "title": "Recap",
+        "t": 266.688
+      },
+      {
+        "title": "Back to the small charge",
+        "t": 294.903
       }
     ],
     "cues": [
       {
         "id": "p30-2-2-b:q",
-        "t": 235.014,
+        "t": 241.68,
         "prompt": "Charge A (+4.0 μC) is 0.30 m west of charge B (+1.0 μC). Charge C (−4.0 μC) is 0.30 m east of B. Each of them exerts a force of 0.40 N on B. What is the net force on B?",
         "choices": [
           "0 N",
@@ -130055,7 +130395,7 @@
   "p30-2-3": {
     "lessonId": "p30-2-3",
     "title": "Electric Field Strength",
-    "duration": 276,
+    "duration": 319,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130064,33 +130404,37 @@
       },
       {
         "title": "A field around a charge",
-        "t": 17.51
+        "t": 26.018
       },
       {
         "title": "Measuring a field",
-        "t": 51.472
+        "t": 59.981
       },
       {
         "title": "The force on a charge",
-        "t": 96.392
+        "t": 104.901
       },
       {
         "title": "The field of a point charge",
-        "t": 140.478
+        "t": 148.987
       },
       {
         "title": "Your turn",
-        "t": 192.996
+        "t": 201.505
       },
       {
-        "title": "Summary",
-        "t": 238.038
+        "title": "Recap",
+        "t": 246.547
+      },
+      {
+        "title": "Back to the arm",
+        "t": 284.292
       }
     ],
     "cues": [
       {
         "id": "p30-2-3:q",
-        "t": 209.576,
+        "t": 218.085,
         "prompt": "A test charge of +3.0 μC feels a force of 0.060 N towards the north at a point in an electric field. What is the electric field at that point?",
         "choices": [
           "$1.8 \\times 10^{-7}$ N/C, north",
@@ -130106,7 +130450,7 @@
   "p30-2-3-b": {
     "lessonId": "p30-2-3",
     "title": "Field Lines and Adding Fields",
-    "duration": 291,
+    "duration": 343,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130115,37 +130459,41 @@
       },
       {
         "title": "Field lines",
-        "t": 13.783
+        "t": 29.516
       },
       {
         "title": "Two charges",
-        "t": 45.675
+        "t": 61.408
       },
       {
         "title": "A uniform field",
-        "t": 77.839
+        "t": 93.572
       },
       {
         "title": "Adding fields",
-        "t": 101.769
+        "t": 117.502
       },
       {
         "title": "Where the field is zero",
-        "t": 160.447
+        "t": 176.18
       },
       {
         "title": "Your turn",
-        "t": 207.4
+        "t": 223.133
       },
       {
-        "title": "Summary",
-        "t": 255.794
+        "title": "Recap",
+        "t": 271.527
+      },
+      {
+        "title": "Back to the two charges",
+        "t": 305.918
       }
     ],
     "cues": [
       {
         "id": "p30-2-3-b:q",
-        "t": 228.153,
+        "t": 243.886,
         "prompt": "At a point P, the field of charge A is $3.0 \\times 10^{5}$ N/C towards the east, and the field of charge B is $5.0 \\times 10^{5}$ N/C towards the west. What is the net electric field at P?",
         "choices": [
           "$2.0 \\times 10^{5}$ N/C, west",
@@ -130161,7 +130509,7 @@
   "p30-2-4": {
     "lessonId": "p30-2-4",
     "title": "Potential Difference",
-    "duration": 312,
+    "duration": 355,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130170,37 +130518,41 @@
       },
       {
         "title": "Stored energy",
-        "t": 15.027
+        "t": 26.738
       },
       {
         "title": "Potential difference",
-        "t": 52.966
+        "t": 64.677
       },
       {
         "title": "Which way charges fall",
-        "t": 106.308
+        "t": 118.019
       },
       {
         "title": "Signs",
-        "t": 140.627
+        "t": 152.338
       },
       {
         "title": "The electronvolt",
-        "t": 191.303
+        "t": 203.014
       },
       {
         "title": "Your turn",
-        "t": 243.118
+        "t": 254.829
       },
       {
-        "title": "Summary",
-        "t": 272.21
+        "title": "Recap",
+        "t": 283.921
+      },
+      {
+        "title": "Back to the batteries",
+        "t": 323.31
       }
     ],
     "cues": [
       {
         "id": "p30-2-4:q",
-        "t": 254.01,
+        "t": 265.721,
         "prompt": "How much energy does a 12 V battery give to 30 C of charge that passes through it?",
         "choices": [
           "0.40 J",
@@ -130216,7 +130568,7 @@
   "p30-2-4-b": {
     "lessonId": "p30-2-4",
     "title": "The Field Between Parallel Plates",
-    "duration": 242,
+    "duration": 299,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130225,33 +130577,37 @@
       },
       {
         "title": "A uniform field",
-        "t": 14.269
+        "t": 38.157
       },
       {
         "title": "Volts per metre",
-        "t": 52.915
+        "t": 76.803
       },
       {
         "title": "Closer plates",
-        "t": 108.234
+        "t": 132.122
       },
       {
         "title": "Equal steps",
-        "t": 135.002
+        "t": 158.89
       },
       {
         "title": "Your turn",
-        "t": 171.987
+        "t": 195.875
       },
       {
-        "title": "Summary",
-        "t": 209.823
+        "title": "Recap",
+        "t": 233.711
+      },
+      {
+        "title": "Back to the spark",
+        "t": 265.431
       }
     ],
     "cues": [
       {
         "id": "p30-2-4-b:q",
-        "t": 187.324,
+        "t": 211.212,
         "prompt": "Two parallel plates are 2.0 cm apart, with a potential difference of 500 V between them. What is the electric field between the plates?",
         "choices": [
           "10 V/m",
@@ -130267,7 +130623,7 @@
   "p30-2-5": {
     "lessonId": "p30-2-5",
     "title": "Charges Moving in a Uniform Field",
-    "duration": 306,
+    "duration": 351,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130276,37 +130632,41 @@
       },
       {
         "title": "Constant acceleration",
-        "t": 24.827
+        "t": 29.786
       },
       {
         "title": "Speed from a potential difference",
-        "t": 71.17
+        "t": 76.129
       },
       {
         "title": "The gap does not matter",
-        "t": 107.756
+        "t": 112.715
       },
       {
         "title": "Across the field",
-        "t": 141.826
+        "t": 146.785
       },
       {
         "title": "The deflection",
-        "t": 178.491
+        "t": 183.45
       },
       {
         "title": "Your turn",
-        "t": 222.226
+        "t": 227.185
       },
       {
-        "title": "Summary",
-        "t": 271.893
+        "title": "Recap",
+        "t": 276.852
+      },
+      {
+        "title": "Back to the oscilloscope",
+        "t": 310.469
       }
     ],
     "cues": [
       {
         "id": "p30-2-5:q",
-        "t": 245.182,
+        "t": 250.141,
         "prompt": "An alpha particle has a charge of $3.2 \\times 10^{-19}$ C and a mass of $6.6 \\times 10^{-27}$ kg. What is its acceleration in a uniform field of 3300 N/C?",
         "choices": [
           "$1.1 \\times 10^{-15}$ m/s²",
@@ -130322,7 +130682,7 @@
   "p30-2-5-b": {
     "lessonId": "p30-2-5",
     "title": "Millikan's Oil Drops",
-    "duration": 227,
+    "duration": 285,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130331,33 +130691,37 @@
       },
       {
         "title": "A drop between two plates",
-        "t": 13.892
+        "t": 33.498
       },
       {
         "title": "Balance",
-        "t": 49.521
+        "t": 69.127
       },
       {
         "title": "The charge of a drop",
-        "t": 82.218
+        "t": 101.824
       },
       {
         "title": "Charge comes in steps",
-        "t": 119.303
+        "t": 138.909
       },
       {
         "title": "Your turn",
-        "t": 166.109
+        "t": 185.715
       },
       {
-        "title": "Summary",
-        "t": 200.815
+        "title": "Recap",
+        "t": 220.421
+      },
+      {
+        "title": "Back to the oil drops",
+        "t": 245.922
       }
     ],
     "cues": [
       {
         "id": "p30-2-5-b:q",
-        "t": 179.156,
+        "t": 198.762,
         "prompt": "An oil drop has a charge of $6.4 \\times 10^{-19}$ C. How many excess electrons does it carry?",
         "choices": [
           "4",
@@ -130373,7 +130737,7 @@
   "p30-2-6": {
     "lessonId": "p30-2-6",
     "title": "Combined Circuits",
-    "duration": 268,
+    "duration": 313,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130382,33 +130746,37 @@
       },
       {
         "title": "A parallel pair",
-        "t": 15.382
+        "t": 31.937
       },
       {
         "title": "A circuit with both",
-        "t": 60.82
+        "t": 77.375
       },
       {
         "title": "Inside the pair",
-        "t": 99.167
+        "t": 115.722
       },
       {
         "title": "Power",
-        "t": 150.618
+        "t": 167.173
       },
       {
         "title": "Your turn",
-        "t": 186.502
+        "t": 203.057
       },
       {
-        "title": "Summary",
-        "t": 224.852
+        "title": "Recap",
+        "t": 241.407
+      },
+      {
+        "title": "Back to the lamps",
+        "t": 284.227
       }
     ],
     "cues": [
       {
         "id": "p30-2-6:q",
-        "t": 201.502,
+        "t": 218.057,
         "prompt": "A 9 V battery is connected to a 1 Ω resistor in series with a parallel pair of 6 Ω and 3 Ω. What is the current from the battery?",
         "choices": [
           "0.90 A",
@@ -130424,7 +130792,7 @@
   "p30-2-6-b": {
     "lessonId": "p30-2-6",
     "title": "Emf and Internal Resistance",
-    "duration": 315,
+    "duration": 365,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130433,37 +130801,41 @@
       },
       {
         "title": "Lost volts",
-        "t": 18.718
+        "t": 30.942
       },
       {
         "title": "Terminal potential difference",
-        "t": 66.816
+        "t": 79.04
       },
       {
         "title": "A larger current",
-        "t": 110.856
+        "t": 123.08
       },
       {
         "title": "Finding the internal resistance",
-        "t": 158.295
+        "t": 170.519
       },
       {
         "title": "Wasted power",
-        "t": 203.046
+        "t": 215.27
       },
       {
         "title": "Your turn",
-        "t": 235.046
+        "t": 247.27
       },
       {
-        "title": "Summary",
-        "t": 281.446
+        "title": "Recap",
+        "t": 293.671
+      },
+      {
+        "title": "Back to the headlights",
+        "t": 326.554
       }
     ],
     "cues": [
       {
         "id": "p30-2-6-b:q",
-        "t": 253.998,
+        "t": 266.222,
         "prompt": "A battery has an emf of 6.0 V and an internal resistance of 1.0 Ω. It is connected to a 2.0 Ω resistor. What is the potential difference across its terminals?",
         "choices": [
           "2.0 V",
@@ -130479,7 +130851,7 @@
   "p30-2-7": {
     "lessonId": "p30-2-7",
     "title": "Magnets and Magnetic Fields",
-    "duration": 268,
+    "duration": 308,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130488,37 +130860,41 @@
       },
       {
         "title": "Two poles",
-        "t": 25.135
+        "t": 32.106
       },
       {
         "title": "Poles come in pairs",
-        "t": 52.175
+        "t": 59.146
       },
       {
         "title": "The magnetic field",
-        "t": 78.891
+        "t": 85.862
       },
       {
         "title": "Why iron is magnetic",
-        "t": 131.3
+        "t": 138.271
       },
       {
         "title": "The Earth",
-        "t": 172.134
+        "t": 179.105
       },
       {
         "title": "Your turn",
-        "t": 199.945
+        "t": 206.916
       },
       {
-        "title": "Summary",
-        "t": 234.254
+        "title": "Recap",
+        "t": 241.225
+      },
+      {
+        "title": "Back to the compass",
+        "t": 274.301
       }
     ],
     "cues": [
       {
         "id": "p30-2-7:q",
-        "t": 213.964,
+        "t": 220.935,
         "prompt": "A small compass is placed just beyond the north pole of a bar magnet, on the line through both poles. Which way does the north end of its needle point?",
         "choices": [
           "Towards the north pole of the magnet",
@@ -130534,7 +130910,7 @@
   "p30-2-7-b": {
     "lessonId": "p30-2-7",
     "title": "The Magnetic Field of a Current",
-    "duration": 307,
+    "duration": 351,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130543,37 +130919,41 @@
       },
       {
         "title": "A wire and a compass",
-        "t": 20.803
+        "t": 33.256
       },
       {
         "title": "The right-hand rule",
-        "t": 57.332
+        "t": 69.785
       },
       {
         "title": "How strong is the field?",
-        "t": 98.63
+        "t": 111.083
       },
       {
         "title": "The solenoid",
-        "t": 140.004
+        "t": 152.457
       },
       {
         "title": "The electromagnet",
-        "t": 200.396
+        "t": 212.849
       },
       {
         "title": "Your turn",
-        "t": 230.745
+        "t": 243.198
       },
       {
-        "title": "Summary",
-        "t": 272.658
+        "title": "Recap",
+        "t": 285.111
+      },
+      {
+        "title": "Back to the compass",
+        "t": 319.008
       }
     ],
     "cues": [
       {
         "id": "p30-2-7-b:q",
-        "t": 245.257,
+        "t": 257.71,
         "prompt": "A long straight wire carries a current of 6.0 A. What is the magnetic field strength 3.0 cm from the wire? ($\\mu_0 = 4\\pi \\times 10^{-7}$ T·m/A)",
         "choices": [
           "$4.0 \\times 10^{-5}$ T",
@@ -130589,7 +130969,7 @@
   "p30-2-8": {
     "lessonId": "p30-2-8",
     "title": "The Force on a Moving Charge",
-    "duration": 321,
+    "duration": 367,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130598,29 +130978,33 @@
       },
       {
         "title": "Only a moving charge",
-        "t": 24.715
+        "t": 34.736
       },
       {
         "title": "Which way?",
-        "t": 115.419
+        "t": 125.44
       },
       {
         "title": "The velocity selector",
-        "t": 166.495
+        "t": 176.516
       },
       {
         "title": "Your turn",
-        "t": 231.319
+        "t": 241.34
       },
       {
-        "title": "Summary",
-        "t": 278.782
+        "title": "Recap",
+        "t": 288.803
+      },
+      {
+        "title": "Back to the aurora",
+        "t": 330.519
       }
     ],
     "cues": [
       {
         "id": "p30-2-8:q",
-        "t": 249.78,
+        "t": 259.801,
         "prompt": "An electron (charge $1.60 \\times 10^{-19}$ C) moves at $5.0 \\times 10^{6}$ m/s at right angles to a magnetic field of 0.20 T. What is the size of the magnetic force on it?",
         "choices": [
           "$6.4 \\times 10^{-27}$ N",
@@ -130636,7 +131020,7 @@
   "p30-2-8-b": {
     "lessonId": "p30-2-8",
     "title": "Charges Moving in Circles",
-    "duration": 301,
+    "duration": 357,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130645,33 +131029,37 @@
       },
       {
         "title": "A circle",
-        "t": 15.594
+        "t": 32.259
       },
       {
         "title": "What sets the radius?",
-        "t": 70.569
+        "t": 87.234
       },
       {
         "title": "The time for one circle",
-        "t": 112.813
+        "t": 129.478
       },
       {
         "title": "The mass spectrometer",
-        "t": 156.048
+        "t": 172.713
       },
       {
         "title": "Your turn",
-        "t": 214.476
+        "t": 231.141
       },
       {
-        "title": "Summary",
-        "t": 263.861
+        "title": "Recap",
+        "t": 280.526
+      },
+      {
+        "title": "Back to the carbon atoms",
+        "t": 317.122
       }
     ],
     "cues": [
       {
         "id": "p30-2-8-b:q",
-        "t": 231.689,
+        "t": 248.354,
         "prompt": "A proton ($m = 1.67 \\times 10^{-27}$ kg, $q = 1.60 \\times 10^{-19}$ C) moves at $2.0 \\times 10^{6}$ m/s at right angles to a magnetic field of 0.25 T. What is the radius of its path?",
         "choices": [
           "1.2 cm",
@@ -130687,7 +131075,7 @@
   "p30-2-9": {
     "lessonId": "p30-2-9",
     "title": "The Force on a Wire",
-    "duration": 370,
+    "duration": 406,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130696,37 +131084,41 @@
       },
       {
         "title": "The motor effect",
-        "t": 23.847
+        "t": 29.906
       },
       {
         "title": "Which way?",
-        "t": 60.726
+        "t": 66.785
       },
       {
         "title": "How large?",
-        "t": 107.521
+        "t": 113.58
       },
       {
         "title": "A wire that floats",
-        "t": 171.088
+        "t": 177.147
       },
       {
         "title": "Measuring a field",
-        "t": 222.912
+        "t": 228.971
       },
       {
         "title": "Your turn",
-        "t": 288.937
+        "t": 294.996
       },
       {
-        "title": "Summary",
-        "t": 330.419
+        "title": "Recap",
+        "t": 336.478
+      },
+      {
+        "title": "Back to the loudspeaker",
+        "t": 375.411
       }
     ],
     "cues": [
       {
         "id": "p30-2-9:q",
-        "t": 307.797,
+        "t": 313.856,
         "prompt": "A straight wire 0.25 m long carries a current of 3.0 A at right angles to a magnetic field of 0.20 T. What is the size of the force on it?",
         "choices": [
           "0.017 N",
@@ -130742,7 +131134,7 @@
   "p30-2-9-b": {
     "lessonId": "p30-2-9",
     "title": "The Electric Motor",
-    "duration": 305,
+    "duration": 352,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130751,29 +131143,33 @@
       },
       {
         "title": "A coil in a field",
-        "t": 19.8
+        "t": 33.489
       },
       {
         "title": "The commutator",
-        "t": 95.366
+        "t": 109.055
       },
       {
         "title": "The force on one side",
-        "t": 178.291
+        "t": 191.98
       },
       {
         "title": "Your turn",
-        "t": 226.655
+        "t": 240.344
       },
       {
-        "title": "Summary",
-        "t": 274.735
+        "title": "Recap",
+        "t": 288.424
+      },
+      {
+        "title": "Back to the toy car",
+        "t": 318.166
       }
     ],
     "cues": [
       {
         "id": "p30-2-9-b:q",
-        "t": 249.335,
+        "t": 263.024,
         "prompt": "The coil of a motor has 50 turns. One side of it, 0.060 m long, lies at right angles to a magnetic field of 0.30 T. What is the force on that side when the current in the coil is 2.0 A?",
         "choices": [
           "1.8 N",
@@ -130789,7 +131185,7 @@
   "p30-2-10": {
     "lessonId": "p30-2-10",
     "title": "Electromagnetic Induction",
-    "duration": 310,
+    "duration": 346,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130798,29 +131194,33 @@
       },
       {
         "title": "A magnet and a coil",
-        "t": 24.422
+        "t": 30.939
       },
       {
         "title": "Magnetic flux",
-        "t": 82.27
+        "t": 88.787
       },
       {
         "title": "Faraday's law",
-        "t": 147.824
+        "t": 154.341
       },
       {
         "title": "Your turn",
-        "t": 225.181
+        "t": 231.698
       },
       {
-        "title": "Summary",
-        "t": 274.227
+        "title": "Recap",
+        "t": 280.744
+      },
+      {
+        "title": "Back to the coil",
+        "t": 315.961
       }
     ],
     "cues": [
       {
         "id": "p30-2-10:q",
-        "t": 244.921,
+        "t": 251.438,
         "prompt": "The magnetic flux through each turn of a 500-turn coil falls steadily from 8.0 mWb to 2.0 mWb in 0.60 s. What is the size of the induced emf?",
         "choices": [
           "0.010 V",
@@ -130836,7 +131236,7 @@
   "p30-2-10-b": {
     "lessonId": "p30-2-10",
     "title": "Moving Conductors and Lenz's Law",
-    "duration": 293,
+    "duration": 335,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130845,29 +131245,33 @@
       },
       {
         "title": "A rod on rails",
-        "t": 25.566
+        "t": 30.111
       },
       {
         "title": "Lenz's law",
-        "t": 107.051
+        "t": 111.596
       },
       {
         "title": "The force on the rod",
-        "t": 152.966
+        "t": 157.511
       },
       {
         "title": "Your turn",
-        "t": 211.868
+        "t": 216.413
       },
       {
-        "title": "Summary",
-        "t": 260.193
+        "title": "Recap",
+        "t": 264.738
+      },
+      {
+        "title": "Back to the copper pipe",
+        "t": 297.238
       }
     ],
     "cues": [
       {
         "id": "p30-2-10-b:q",
-        "t": 233.554,
+        "t": 238.099,
         "prompt": "An aircraft with a wingspan of 40 m flies level at 250 m/s where the vertical part of the Earth's magnetic field is $5.0 \\times 10^{-5}$ T. What emf is induced between its wingtips?",
         "choices": [
           "0.0020 V",
@@ -130883,7 +131287,7 @@
   "p30-2-10-c": {
     "lessonId": "p30-2-10",
     "title": "The Generator",
-    "duration": 319,
+    "duration": 362,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130892,33 +131296,37 @@
       },
       {
         "title": "A coil that is turned",
-        "t": 20.034
+        "t": 29.029
       },
       {
         "title": "Slip rings",
-        "t": 89.394
+        "t": 98.389
       },
       {
         "title": "Direct current",
-        "t": 159.994
+        "t": 168.989
       },
       {
         "title": "Where the energy comes from",
-        "t": 193.094
+        "t": 202.089
       },
       {
         "title": "Your turn",
-        "t": 236.594
+        "t": 245.589
       },
       {
-        "title": "Summary",
-        "t": 281.367
+        "title": "Recap",
+        "t": 290.362
+      },
+      {
+        "title": "Back to the bicycle",
+        "t": 327.944
       }
     ],
     "cues": [
       {
         "id": "p30-2-10-c:q",
-        "t": 254.94,
+        "t": 263.935,
         "prompt": "The generator on a bicycle gives a greatest emf of 6.0 V, at a frequency of 30 Hz. The wheel then turns its coil three times as fast. What are the greatest emf and the frequency now?",
         "choices": [
           "2.0 V and 10 Hz",
@@ -130934,7 +131342,7 @@
   "p30-2-10-d": {
     "lessonId": "p30-2-10",
     "title": "Transformers",
-    "duration": 363,
+    "duration": 411,
     "voice": "af_heart",
     "chapters": [
       {
@@ -130943,41 +131351,45 @@
       },
       {
         "title": "Two coils on one core",
-        "t": 18.626
+        "t": 32.831
       },
       {
         "title": "The turns rule",
-        "t": 65.109
+        "t": 79.314
       },
       {
         "title": "A worked example",
-        "t": 109.809
+        "t": 124.014
       },
       {
         "title": "Power in, power out",
-        "t": 139.577
+        "t": 153.782
       },
       {
         "title": "Why not a battery?",
-        "t": 190.04
+        "t": 204.245
       },
       {
         "title": "Sending power a long way",
-        "t": 225.775
+        "t": 239.98
       },
       {
         "title": "Your turn",
-        "t": 289.226
+        "t": 303.431
       },
       {
-        "title": "Summary",
-        "t": 328.214
+        "title": "Recap",
+        "t": 342.419
+      },
+      {
+        "title": "Back to the power lines",
+        "t": 377.212
       }
     ],
     "cues": [
       {
         "id": "p30-2-10-d:q",
-        "t": 307.48,
+        "t": 321.685,
         "prompt": "A transformer has 200 turns on its primary coil and 4000 turns on its secondary coil. Its primary is joined to a 12 V alternating supply. What is the secondary voltage?",
         "choices": [
           "240 V",
@@ -130993,7 +131405,7 @@
   "p30-3-1": {
     "lessonId": "p30-3-1",
     "title": "Electromagnetic Waves",
-    "duration": 381,
+    "duration": 429,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131002,37 +131414,41 @@
       },
       {
         "title": "A charge that is shaken",
-        "t": 18.36
+        "t": 31.98
       },
       {
         "title": "A transverse wave",
-        "t": 78.592
+        "t": 92.212
       },
       {
         "title": "Light is one of them",
-        "t": 130.992
+        "t": 144.612
       },
       {
         "title": "The electromagnetic spectrum",
-        "t": 171.492
+        "t": 185.112
       },
       {
         "title": "Polarization",
-        "t": 264.532
+        "t": 278.152
       },
       {
         "title": "Your turn",
-        "t": 306.532
+        "t": 320.152
       },
       {
-        "title": "Summary",
-        "t": 337.789
+        "title": "Recap",
+        "t": 351.409
+      },
+      {
+        "title": "Back to the three waves",
+        "t": 394.392
       }
     ],
     "cues": [
       {
         "id": "p30-3-1:q",
-        "t": 316.404,
+        "t": 330.024,
         "prompt": "X-rays and radio waves both cross a vacuum. Which statement about them is correct?",
         "choices": [
           "X-rays travel faster, because they carry more energy",
@@ -131048,7 +131464,7 @@
   "p30-3-1-b": {
     "lessonId": "p30-3-1",
     "title": "The Speed of Light",
-    "duration": 319,
+    "duration": 371,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131057,37 +131473,41 @@
       },
       {
         "title": "The wave equation for light",
-        "t": 19.817
+        "t": 29.442
       },
       {
         "title": "Green light",
-        "t": 70.855
+        "t": 80.48
       },
       {
         "title": "Light takes time",
-        "t": 106.635
+        "t": 116.26
       },
       {
         "title": "Radar",
-        "t": 143.214
+        "t": 152.839
       },
       {
         "title": "Measuring the speed of light",
-        "t": 176.283
+        "t": 185.908
       },
       {
         "title": "Your turn",
-        "t": 249.983
+        "t": 259.608
       },
       {
-        "title": "Summary",
-        "t": 287.893
+        "title": "Recap",
+        "t": 297.518
+      },
+      {
+        "title": "Back to the Sun",
+        "t": 328.211
       }
     ],
     "cues": [
       {
         "id": "p30-3-1-b:q",
-        "t": 263.549,
+        "t": 273.174,
         "prompt": "A laser pulse is sent from the Earth to a mirror on the Moon. It returns 2.56 s later. How far away is the Moon? Use $c = 3.00 \\times 10^{8}$ m/s.",
         "choices": [
           "$1.17 \\times 10^{8}$ m",
@@ -131103,7 +131523,7 @@
   "p30-3-2": {
     "lessonId": "p30-3-2",
     "title": "Images in Mirrors",
-    "duration": 351,
+    "duration": 384,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131112,41 +131532,45 @@
       },
       {
         "title": "The law of reflection",
-        "t": 23.93
+        "t": 27.853
       },
       {
         "title": "Real and virtual images",
-        "t": 59.293
+        "t": 63.216
       },
       {
         "title": "Curved mirrors",
-        "t": 92.103
+        "t": 96.026
       },
       {
         "title": "Three rays that find the image",
-        "t": 145.303
+        "t": 149.226
       },
       {
         "title": "Moving the object",
-        "t": 194.864
+        "t": 198.787
       },
       {
         "title": "A convex mirror",
-        "t": 243.264
+        "t": 247.187
       },
       {
         "title": "Your turn",
-        "t": 278.071
+        "t": 281.994
       },
       {
-        "title": "Summary",
-        "t": 308.398
+        "title": "Recap",
+        "t": 312.321
+      },
+      {
+        "title": "Back to the shop mirror",
+        "t": 354.147
       }
     ],
     "cues": [
       {
         "id": "p30-3-2:q",
-        "t": 287.915,
+        "t": 291.838,
         "prompt": "An object stands between $C$ and $F$ of a concave mirror. What is its image like?",
         "choices": [
           "Virtual, upright and larger",
@@ -131162,7 +131586,7 @@
   "p30-3-2-b": {
     "lessonId": "p30-3-2",
     "title": "The Mirror Equation",
-    "duration": 347,
+    "duration": 393,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131171,41 +131595,45 @@
       },
       {
         "title": "The mirror equation",
-        "t": 17.809
+        "t": 25.719
       },
       {
         "title": "What the signs mean",
-        "t": 59.809
+        "t": 67.719
       },
       {
         "title": "A real image",
-        "t": 90.788
+        "t": 98.698
       },
       {
         "title": "A magnifying mirror",
-        "t": 149.334
+        "t": 157.244
       },
       {
         "title": "A convex mirror",
-        "t": 200.7
+        "t": 208.61
       },
       {
         "title": "Two traps",
-        "t": 238.538
+        "t": 246.448
       },
       {
         "title": "Your turn",
-        "t": 264.586
+        "t": 272.496
       },
       {
-        "title": "Summary",
-        "t": 307.727
+        "title": "Recap",
+        "t": 315.637
+      },
+      {
+        "title": "Back to the make-up mirror",
+        "t": 354.157
       }
     ],
     "cues": [
       {
         "id": "p30-3-2-b:q",
-        "t": 278.925,
+        "t": 286.835,
         "prompt": "An object is 36 cm from a concave mirror of focal length 12 cm. Where is its image, and what is the magnification?",
         "choices": [
           "18 cm in front of the mirror, $m = -0.50$",
@@ -131221,7 +131649,7 @@
   "p30-3-3": {
     "lessonId": "p30-3-3",
     "title": "Refraction and Snell's Law",
-    "duration": 388,
+    "duration": 428,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131230,41 +131658,45 @@
       },
       {
         "title": "The refractive index",
-        "t": 19.21
+        "t": 28.746
       },
       {
         "title": "Why light bends",
-        "t": 74.428
+        "t": 83.964
       },
       {
         "title": "Snell's law",
-        "t": 137.028
+        "t": 146.564
       },
       {
         "title": "Finding an index",
-        "t": 188.098
+        "t": 197.634
       },
       {
         "title": "What changes, and what does not",
-        "t": 231.018
+        "t": 240.554
       },
       {
         "title": "One trap",
-        "t": 287.477
+        "t": 297.013
       },
       {
         "title": "Your turn",
-        "t": 310.077
+        "t": 319.613
       },
       {
-        "title": "Summary",
-        "t": 354.817
+        "title": "Recap",
+        "t": 364.353
+      },
+      {
+        "title": "Back to the straw",
+        "t": 397.377
       }
     ],
     "cues": [
       {
         "id": "p30-3-3:q",
-        "t": 325.594,
+        "t": 335.13,
         "prompt": "A ray of light in air strikes water, of refractive index 1.33, at 60.0° to the normal. What is the angle of refraction?",
         "choices": [
           "45.1°",
@@ -131280,7 +131712,7 @@
   "p30-3-3-b": {
     "lessonId": "p30-3-3",
     "title": "Total Internal Reflection",
-    "duration": 382,
+    "duration": 434,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131289,41 +131721,45 @@
       },
       {
         "title": "From glass into air",
-        "t": 16.66
+        "t": 31.922
       },
       {
         "title": "The critical angle",
-        "t": 76.36
+        "t": 91.622
       },
       {
         "title": "Glass under water",
-        "t": 132.775
+        "t": 148.037
       },
       {
         "title": "Does the ray escape?",
-        "t": 162.141
+        "t": 177.403
       },
       {
         "title": "Optical fibres",
-        "t": 206.795
+        "t": 222.057
       },
       {
         "title": "Dispersion",
-        "t": 262.395
+        "t": 277.657
       },
       {
         "title": "Your turn",
-        "t": 297.395
+        "t": 312.657
       },
       {
-        "title": "Summary",
-        "t": 341.833
+        "title": "Recap",
+        "t": 357.095
+      },
+      {
+        "title": "Back to the glass fibre",
+        "t": 396.812
       }
     ],
     "cues": [
       {
         "id": "p30-3-3-b:q",
-        "t": 310.309,
+        "t": 325.571,
         "prompt": "Light travels in diamond, of refractive index 2.42, towards a boundary with air. What is the critical angle?",
         "choices": [
           "65.6°",
@@ -131339,7 +131775,7 @@
   "p30-3-4": {
     "lessonId": "p30-3-4",
     "title": "Images in Lenses",
-    "duration": 311,
+    "duration": 352,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131348,33 +131784,37 @@
       },
       {
         "title": "Two kinds of lens",
-        "t": 20.163
+        "t": 28.916
       },
       {
         "title": "Three rays that find the image",
-        "t": 73.163
+        "t": 81.916
       },
       {
         "title": "Moving the object",
-        "t": 128.663
+        "t": 137.416
       },
       {
         "title": "A diverging lens",
-        "t": 199.463
+        "t": 208.216
       },
       {
         "title": "Your turn",
-        "t": 232.126
+        "t": 240.879
       },
       {
-        "title": "Summary",
-        "t": 265.934
+        "title": "Recap",
+        "t": 274.687
+      },
+      {
+        "title": "Back to the magnifying glass",
+        "t": 319.611
       }
     ],
     "cues": [
       {
         "id": "p30-3-4:q",
-        "t": 243.049,
+        "t": 251.802,
         "prompt": "A converging lens is held closer to a stamp than its focal length. What is the image of the stamp like?",
         "choices": [
           "Real, upside down and larger",
@@ -131390,7 +131830,7 @@
   "p30-3-4-b": {
     "lessonId": "p30-3-4",
     "title": "The Thin Lens Equation",
-    "duration": 364,
+    "duration": 417,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131399,41 +131839,45 @@
       },
       {
         "title": "The thin lens equation",
-        "t": 16.617
+        "t": 28.84
       },
       {
         "title": "What the signs mean",
-        "t": 61.095
+        "t": 73.318
       },
       {
         "title": "A magnifying glass",
-        "t": 93.409
+        "t": 105.632
       },
       {
         "title": "A diverging lens",
-        "t": 149.407
+        "t": 161.63
       },
       {
         "title": "A projector",
-        "t": 187.352
+        "t": 199.575
       },
       {
         "title": "Two traps",
-        "t": 243.433
+        "t": 255.656
       },
       {
         "title": "Your turn",
-        "t": 275.459
+        "t": 287.682
       },
       {
-        "title": "Summary",
-        "t": 322.554
+        "title": "Recap",
+        "t": 334.777
+      },
+      {
+        "title": "Back to the projector",
+        "t": 375.758
       }
     ],
     "cues": [
       {
         "id": "p30-3-4-b:q",
-        "t": 289.546,
+        "t": 301.769,
         "prompt": "An object is 20 cm from a diverging lens of focal length 20 cm. Where is its image, and what is the magnification?",
         "choices": [
           "10 cm from the lens, on the object's side; $m = +0.50$",
@@ -131449,7 +131893,7 @@
   "p30-3-5": {
     "lessonId": "p30-3-5",
     "title": "Young's Double-Slit Experiment",
-    "duration": 434,
+    "duration": 475,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131458,37 +131902,41 @@
       },
       {
         "title": "Diffraction",
-        "t": 25.721
+        "t": 34.31
       },
       {
         "title": "Two slits",
-        "t": 81.921
+        "t": 90.51
       },
       {
         "title": "Bright or dark?",
-        "t": 137.221
+        "t": 145.81
       },
       {
         "title": "The fringe spacing",
-        "t": 234.721
+        "t": 243.31
       },
       {
         "title": "Measuring a wavelength",
-        "t": 291.322
+        "t": 299.911
       },
       {
         "title": "Your turn",
-        "t": 344.034
+        "t": 352.623
       },
       {
-        "title": "Summary",
-        "t": 391.967
+        "title": "Recap",
+        "t": 400.556
+      },
+      {
+        "title": "Back to the two slits",
+        "t": 442.181
       }
     ],
     "cues": [
       {
         "id": "p30-3-5:q",
-        "t": 361.935,
+        "t": 370.524,
         "prompt": "Light of wavelength 480 nm passes through two slits that are 0.40 mm apart. The screen is 3.0 m away. How far apart are the bright fringes?",
         "choices": [
           "1.8 mm",
@@ -131504,7 +131952,7 @@
   "p30-3-5-b": {
     "lessonId": "p30-3-5",
     "title": "Diffraction Gratings",
-    "duration": 374,
+    "duration": 421,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131513,37 +131961,41 @@
       },
       {
         "title": "From two slits to many",
-        "t": 20.569
+        "t": 29.483
       },
       {
         "title": "The grating equation",
-        "t": 66.569
+        "t": 75.483
       },
       {
         "title": "Finding the angles",
-        "t": 117.769
+        "t": 126.683
       },
       {
         "title": "How many lines?",
-        "t": 189.272
+        "t": 198.186
       },
       {
         "title": "Gratings and colour",
-        "t": 216.272
+        "t": 225.186
       },
       {
         "title": "Your turn",
-        "t": 287.472
+        "t": 296.386
       },
       {
-        "title": "Summary",
-        "t": 331.632
+        "title": "Recap",
+        "t": 340.546
+      },
+      {
+        "title": "Back to the CD",
+        "t": 382.6
       }
     ],
     "cues": [
       {
         "id": "p30-3-5-b:q",
-        "t": 302.638,
+        "t": 311.552,
         "prompt": "A grating has 400 lines in each millimetre. Light of wavelength 500 nm passes through it. At what angle is the first-order bright line?",
         "choices": [
           "5.7°",
@@ -131559,7 +132011,7 @@
   "p30-3-6": {
     "lessonId": "p30-3-6",
     "title": "Photons",
-    "duration": 345,
+    "duration": 393,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131568,37 +132020,41 @@
       },
       {
         "title": "Packets of light",
-        "t": 21.456
+        "t": 32.973
       },
       {
         "title": "The energy of a photon",
-        "t": 67.856
+        "t": 79.373
       },
       {
         "title": "Brighter light",
-        "t": 120.99
+        "t": 132.507
       },
       {
         "title": "Joules and electronvolts",
-        "t": 149.69
+        "t": 161.207
       },
       {
         "title": "Counting photons",
-        "t": 215.937
+        "t": 227.454
       },
       {
         "title": "Your turn",
-        "t": 266.403
+        "t": 277.92
       },
       {
-        "title": "Summary",
-        "t": 305.631
+        "title": "Recap",
+        "t": 317.148
+      },
+      {
+        "title": "Back to the sunburn",
+        "t": 356.672
       }
     ],
     "cues": [
       {
         "id": "p30-3-6:q",
-        "t": 278.644,
+        "t": 290.161,
         "prompt": "What is the energy of one photon of violet light with a wavelength of 400 nm, in electronvolts?",
         "choices": [
           "0.32 eV",
@@ -131614,7 +132070,7 @@
   "p30-3-6-b": {
     "lessonId": "p30-3-6",
     "title": "The Photoelectric Effect",
-    "duration": 537,
+    "duration": 583,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131623,45 +132079,49 @@
       },
       {
         "title": "What the experiments showed",
-        "t": 20.719
+        "t": 32.857
       },
       {
         "title": "Why waves fail",
-        "t": 70.615
+        "t": 82.753
       },
       {
         "title": "Einstein's explanation",
-        "t": 102.067
+        "t": 114.205
       },
       {
         "title": "The threshold",
-        "t": 150.268
+        "t": 162.406
       },
       {
         "title": "The kinetic energy",
-        "t": 238.577
+        "t": 250.715
       },
       {
         "title": "The stopping voltage",
-        "t": 295.012
+        "t": 307.15
       },
       {
         "title": "The graph",
-        "t": 398.474
+        "t": 410.612
       },
       {
         "title": "Your turn",
-        "t": 447.474
+        "t": 459.612
       },
       {
-        "title": "Summary",
-        "t": 497.223
+        "title": "Recap",
+        "t": 509.361
+      },
+      {
+        "title": "Back to the zinc plate",
+        "t": 548.605
       }
     ],
     "cues": [
       {
         "id": "p30-3-6-b:q",
-        "t": 467.826,
+        "t": 479.964,
         "prompt": "Light whose photons each have an energy of 5.00 eV shines on zinc, which has a work function of 4.33 eV. What stopping voltage just stops the fastest electrons?",
         "choices": [
           "0.67 V",
@@ -131677,7 +132137,7 @@
   "p30-3-7": {
     "lessonId": "p30-3-7",
     "title": "The Momentum of a Photon",
-    "duration": 357,
+    "duration": 404,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131686,41 +132146,45 @@
       },
       {
         "title": "The momentum of a photon",
-        "t": 24.496
+        "t": 32.242
       },
       {
         "title": "A photon of green light",
-        "t": 77.311
+        "t": 85.057
       },
       {
         "title": "An X-ray photon",
-        "t": 114.209
+        "t": 121.955
       },
       {
         "title": "The push of light",
-        "t": 149.622
+        "t": 157.368
       },
       {
         "title": "The force of a beam",
-        "t": 197.21
+        "t": 204.956
       },
       {
         "title": "Solar sails",
-        "t": 255.429
+        "t": 263.175
       },
       {
         "title": "Your turn",
-        "t": 281.029
+        "t": 288.775
       },
       {
-        "title": "Summary",
-        "t": 319.308
+        "title": "Recap",
+        "t": 327.054
+      },
+      {
+        "title": "Back to the sail",
+        "t": 363.791
       }
     ],
     "cues": [
       {
         "id": "p30-3-7:q",
-        "t": 293.573,
+        "t": 301.319,
         "prompt": "A laser beam with a power of 60 W is reflected straight back by a mirror. What force does the light put on the mirror?",
         "choices": [
           "$2.0 \\times 10^{-7}$ N",
@@ -131736,7 +132200,7 @@
   "p30-3-7-b": {
     "lessonId": "p30-3-7",
     "title": "The Compton Effect",
-    "duration": 355,
+    "duration": 411,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131745,37 +132209,41 @@
       },
       {
         "title": "What Compton saw",
-        "t": 18.598
+        "t": 38.44
       },
       {
         "title": "A collision of particles",
-        "t": 57.598
+        "t": 77.44
       },
       {
         "title": "The Compton equation",
-        "t": 110.264
+        "t": 130.106
       },
       {
         "title": "The wavelength afterwards",
-        "t": 186.718
+        "t": 206.56
       },
       {
         "title": "Finding the angle",
-        "t": 225.101
+        "t": 244.943
       },
       {
         "title": "Your turn",
-        "t": 263.646
+        "t": 283.488
       },
       {
-        "title": "Summary",
-        "t": 303.265
+        "title": "Recap",
+        "t": 323.107
+      },
+      {
+        "title": "Back to the X-rays",
+        "t": 374.825
       }
     ],
     "cues": [
       {
         "id": "p30-3-7-b:q",
-        "t": 276.125,
+        "t": 295.967,
         "prompt": "An X-ray photon is scattered through 60° by an electron that was at rest. What is the change in its wavelength? Use $\\dfrac{h}{mc} = 2.43$ pm.",
         "choices": [
           "0.50 pm",
@@ -131791,7 +132259,7 @@
   "p30-3-8": {
     "lessonId": "p30-3-8",
     "title": "Matter Waves",
-    "duration": 342,
+    "duration": 381,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131800,37 +132268,41 @@
       },
       {
         "title": "De Broglie's idea",
-        "t": 29.813
+        "t": 32.31
       },
       {
         "title": "The wavelength of an electron",
-        "t": 76.052
+        "t": 78.549
       },
       {
         "title": "The wavelength of a baseball",
-        "t": 122.16
+        "t": 124.657
       },
       {
         "title": "Electrons that are accelerated",
-        "t": 160.286
+        "t": 162.783
       },
       {
         "title": "From kinetic energy",
-        "t": 207.327
+        "t": 209.824
       },
       {
         "title": "Your turn",
-        "t": 249.852
+        "t": 252.349
       },
       {
-        "title": "Summary",
-        "t": 293.99
+        "title": "Recap",
+        "t": 296.487
+      },
+      {
+        "title": "Back to the thesis",
+        "t": 344.286
       }
     ],
     "cues": [
       {
         "id": "p30-3-8:q",
-        "t": 260.973,
+        "t": 263.47,
         "prompt": "At what speed does an electron have a de Broglie wavelength of 0.50 nm? The mass of an electron is $9.11 \\times 10^{-31}$ kg.",
         "choices": [
           "$3.64 \\times 10^{5}$ m/s",
@@ -131846,7 +132318,7 @@
   "p30-3-8-b": {
     "lessonId": "p30-3-8",
     "title": "Wave-Particle Duality",
-    "duration": 333,
+    "duration": 393,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131855,33 +132327,37 @@
       },
       {
         "title": "Electrons diffract",
-        "t": 15.787
+        "t": 37.225
       },
       {
         "title": "Rings from a foil",
-        "t": 68.23
+        "t": 89.668
       },
       {
         "title": "Two sets of evidence",
-        "t": 119.43
+        "t": 140.868
       },
       {
         "title": "One at a time",
-        "t": 162.783
+        "t": 184.221
       },
       {
         "title": "Your turn",
-        "t": 244.583
+        "t": 266.021
       },
       {
-        "title": "Summary",
-        "t": 284.618
+        "title": "Recap",
+        "t": 306.056
+      },
+      {
+        "title": "Back to the dots",
+        "t": 354.019
       }
     ],
     "cues": [
       {
         "id": "p30-3-8-b:q",
-        "t": 255.267,
+        "t": 276.705,
         "prompt": "A photon and an electron have the same wavelength. Which other quantity must they also share?",
         "choices": [
           "Momentum",
@@ -131897,7 +132373,7 @@
   "p30-4-1": {
     "lessonId": "p30-4-1",
     "title": "Cathode Rays",
-    "duration": 316,
+    "duration": 370,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131906,49 +132382,53 @@
       },
       {
         "title": "A glow in a tube",
-        "t": 17.408
+        "t": 37.516
       },
       {
         "title": "Straight lines",
-        "t": 59.408
+        "t": 79.516
       },
       {
         "title": "Mass and momentum",
-        "t": 81.008
+        "t": 101.116
       },
       {
         "title": "Negative charge",
-        "t": 103.508
+        "t": 123.616
       },
       {
         "title": "In a magnetic field",
-        "t": 132.908
+        "t": 153.016
       },
       {
         "title": "Always the same",
-        "t": 159.408
+        "t": 179.516
       },
       {
         "title": "The electron",
-        "t": 193.308
+        "t": 213.416
       },
       {
         "title": "Thomson's atom",
-        "t": 219.791
+        "t": 239.899
       },
       {
         "title": "Your turn",
-        "t": 250.891
+        "t": 270.999
       },
       {
-        "title": "Summary",
-        "t": 279.561
+        "title": "Recap",
+        "t": 299.669
+      },
+      {
+        "title": "Back to the tube",
+        "t": 335.611
       }
     ],
     "cues": [
       {
         "id": "p30-4-1:q",
-        "t": 261.556,
+        "t": 281.664,
         "prompt": "Cathode rays pass between two charged plates. Which way do they bend, and what does that show?",
         "choices": [
           "Towards the negative plate, so they are positive",
@@ -131964,7 +132444,7 @@
   "p30-4-1-b": {
     "lessonId": "p30-4-1",
     "title": "The Charge-to-Mass Ratio",
-    "duration": 344,
+    "duration": 393,
     "voice": "af_heart",
     "chapters": [
       {
@@ -131973,37 +132453,41 @@
       },
       {
         "title": "Step 1: the speed",
-        "t": 17.019
+        "t": 30.808
       },
       {
         "title": "Step 2: the circle",
-        "t": 74.525
+        "t": 88.314
       },
       {
         "title": "Thomson's result",
-        "t": 110.192
+        "t": 123.981
       },
       {
         "title": "Which particle is it?",
-        "t": 171.425
+        "t": 185.214
       },
       {
         "title": "Starting from rest",
-        "t": 223.956
+        "t": 237.745
       },
       {
         "title": "Your turn",
-        "t": 264.294
+        "t": 278.083
       },
       {
-        "title": "Summary",
-        "t": 300.165
+        "title": "Recap",
+        "t": 313.954
+      },
+      {
+        "title": "Back to the Thomson",
+        "t": 357.181
       }
     ],
     "cues": [
       {
         "id": "p30-4-1-b:q",
-        "t": 280.575,
+        "t": 294.364,
         "prompt": "A beam goes straight through crossed electric and magnetic fields. The magnetic field is made twice as strong. What must happen to the electric field to keep the same beam straight?",
         "choices": [
           "It must be halved",
@@ -132019,7 +132503,7 @@
   "p30-4-2": {
     "lessonId": "p30-4-2",
     "title": "The Gold Foil Experiment",
-    "duration": 360,
+    "duration": 407,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132028,41 +132512,45 @@
       },
       {
         "title": "Thomson's prediction",
-        "t": 20.257
+        "t": 32.26
       },
       {
         "title": "The experiment",
-        "t": 71.557
+        "t": 83.56
       },
       {
         "title": "A tiny nucleus",
-        "t": 132.457
+        "t": 144.46
       },
       {
         "title": "Rutherford's atom",
-        "t": 183.557
+        "t": 195.56
       },
       {
         "title": "What each result shows",
-        "t": 217.857
+        "t": 229.86
       },
       {
         "title": "A fault in the model",
-        "t": 247.693
+        "t": 259.696
       },
       {
         "title": "Your turn",
-        "t": 291.946
+        "t": 303.949
       },
       {
-        "title": "Summary",
-        "t": 320.799
+        "title": "Recap",
+        "t": 332.802
+      },
+      {
+        "title": "Back to the gold foil",
+        "t": 372.103
       }
     ],
     "cues": [
       {
         "id": "p30-4-2:q",
-        "t": 300.989,
+        "t": 312.992,
         "prompt": "Most alpha particles passed straight through the gold foil. What does this show?",
         "choices": [
           "Alpha particles have no charge",
@@ -132078,7 +132566,7 @@
   "p30-4-2-b": {
     "lessonId": "p30-4-2",
     "title": "The Closest Approach",
-    "duration": 416,
+    "duration": 470,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132087,41 +132575,45 @@
       },
       {
         "title": "Head-on",
-        "t": 14.206
+        "t": 29.586
       },
       {
         "title": "Energy is conserved",
-        "t": 64.783
+        "t": 80.163
       },
       {
         "title": "A gold nucleus",
-        "t": 112.083
+        "t": 127.463
       },
       {
         "title": "More energy, closer",
-        "t": 187.622
+        "t": 203.002
       },
       {
         "title": "How much energy?",
-        "t": 246.299
+        "t": 261.679
       },
       {
         "title": "The force",
-        "t": 301.161
+        "t": 316.541
       },
       {
         "title": "Your turn",
-        "t": 346.771
+        "t": 362.151
       },
       {
-        "title": "Summary",
-        "t": 379.169
+        "title": "Recap",
+        "t": 394.549
+      },
+      {
+        "title": "Back to the alpha particle",
+        "t": 431.014
       }
     ],
     "cues": [
       {
         "id": "p30-4-2-b:q",
-        "t": 359.083,
+        "t": 374.463,
         "prompt": "The kinetic energy of an alpha particle is doubled. What happens to its distance of closest approach to a nucleus?",
         "choices": [
           "It is halved",
@@ -132137,7 +132629,7 @@
   "p30-4-3": {
     "lessonId": "p30-4-3",
     "title": "The Bohr Model",
-    "duration": 463,
+    "duration": 510,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132146,41 +132638,45 @@
       },
       {
         "title": "Bohr's atom",
-        "t": 21.371
+        "t": 28.681
       },
       {
         "title": "The levels of hydrogen",
-        "t": 83.271
+        "t": 90.581
       },
       {
         "title": "The photon of a jump",
-        "t": 164.182
+        "t": 171.492
       },
       {
         "title": "The red line of hydrogen",
-        "t": 197.582
+        "t": 204.892
       },
       {
         "title": "Jumping up",
-        "t": 266.51
+        "t": 273.82
       },
       {
         "title": "How many lines?",
-        "t": 309.017
+        "t": 316.327
       },
       {
         "title": "Your turn",
-        "t": 369.517
+        "t": 376.827
       },
       {
-        "title": "Summary",
-        "t": 411.105
+        "title": "Recap",
+        "t": 418.415
+      },
+      {
+        "title": "Back to the hydrogen lamp",
+        "t": 469.533
       }
     ],
     "cues": [
       {
         "id": "p30-4-3:q",
-        "t": 388.728,
+        "t": 396.038,
         "prompt": "The electron of a hydrogen atom drops from $n = 3$ ($-1.51$ eV) to $n = 1$ ($-13.6$ eV). What is the energy of the photon?",
         "choices": [
           "15.11 eV",
@@ -132196,7 +132692,7 @@
   "p30-4-3-b": {
     "lessonId": "p30-4-3",
     "title": "Spectra",
-    "duration": 441,
+    "duration": 492,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132205,49 +132701,53 @@
       },
       {
         "title": "Three kinds of spectrum",
-        "t": 18.216
+        "t": 29.382
       },
       {
         "title": "The bright lines",
-        "t": 78.416
+        "t": 89.582
       },
       {
         "title": "The series of hydrogen",
-        "t": 125.831
+        "t": 136.997
       },
       {
         "title": "The dark lines",
-        "t": 157.404
+        "t": 168.57
       },
       {
         "title": "Fingerprints",
-        "t": 217.904
+        "t": 229.07
       },
       {
         "title": "Freeing the electron",
-        "t": 242.604
+        "t": 253.77
       },
       {
         "title": "Why the orbits are allowed",
-        "t": 272.796
+        "t": 283.962
       },
       {
         "title": "Where the model falls short",
-        "t": 318.196
+        "t": 329.362
       },
       {
         "title": "Your turn",
-        "t": 352.428
+        "t": 363.594
       },
       {
-        "title": "Summary",
-        "t": 396.803
+        "title": "Recap",
+        "t": 407.969
+      },
+      {
+        "title": "Back to the Sun",
+        "t": 452.293
       }
     ],
     "cues": [
       {
         "id": "p30-4-3-b:q",
-        "t": 371.842,
+        "t": 383.008,
         "prompt": "A hydrogen atom in its ground state can jump up by 10.2 eV or by 12.09 eV. A photon of 11.0 eV arrives. What happens?",
         "choices": [
           "The electron rises to $n = 2$",
@@ -132263,7 +132763,7 @@
   "p30-4-4": {
     "lessonId": "p30-4-4",
     "title": "Inside the Nucleus",
-    "duration": 312,
+    "duration": 363,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132272,37 +132772,41 @@
       },
       {
         "title": "Protons and neutrons",
-        "t": 16.626
+        "t": 31.738
       },
       {
         "title": "Two numbers",
-        "t": 57.225
+        "t": 72.337
       },
       {
         "title": "Atoms and ions",
-        "t": 111.067
+        "t": 126.179
       },
       {
         "title": "Isotopes",
-        "t": 145.068
+        "t": 160.18
       },
       {
         "title": "The average mass",
-        "t": 184.717
+        "t": 199.829
       },
       {
         "title": "Your turn",
-        "t": 236.177
+        "t": 251.289
       },
       {
-        "title": "Summary",
-        "t": 271.983
+        "title": "Recap",
+        "t": 287.095
+      },
+      {
+        "title": "Back to the ice cube",
+        "t": 326.372
       }
     ],
     "cues": [
       {
         "id": "p30-4-4:q",
-        "t": 248.252,
+        "t": 263.364,
         "prompt": "A nucleus contains 26 protons and 30 neutrons. What are its atomic number $Z$ and its mass number $A$?",
         "choices": [
           "$Z = 30$ and $A = 26$",
@@ -132318,7 +132822,7 @@
   "p30-4-4-b": {
     "lessonId": "p30-4-4",
     "title": "The Strong Nuclear Force",
-    "duration": 345,
+    "duration": 407,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132327,33 +132831,37 @@
       },
       {
         "title": "The repulsion",
-        "t": 13.196
+        "t": 30.345
       },
       {
         "title": "The strong nuclear force",
-        "t": 61.04
+        "t": 78.189
       },
       {
         "title": "Why neutrons are needed",
-        "t": 115.84
+        "t": 132.989
       },
       {
         "title": "The size of a nucleus",
-        "t": 184.605
+        "t": 201.754
       },
       {
         "title": "Your turn",
-        "t": 265.606
+        "t": 282.755
       },
       {
-        "title": "Summary",
-        "t": 295.831
+        "title": "Recap",
+        "t": 312.98
+      },
+      {
+        "title": "Back to the nucleus",
+        "t": 361.494
       }
     ],
     "cues": [
       {
         "id": "p30-4-4-b:q",
-        "t": 273.23,
+        "t": 290.379,
         "prompt": "Which particles does the strong nuclear force act between?",
         "choices": [
           "Any two nucleons that are almost touching",
@@ -132369,7 +132877,7 @@
   "p30-4-5": {
     "lessonId": "p30-4-5",
     "title": "Radioactive Decay",
-    "duration": 336,
+    "duration": 388,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132378,37 +132886,41 @@
       },
       {
         "title": "Alpha decay",
-        "t": 21.91
+        "t": 31.821
       },
       {
         "title": "Beta-minus decay",
-        "t": 80.655
+        "t": 90.566
       },
       {
         "title": "Beta-plus and gamma decay",
-        "t": 130.458
+        "t": 140.369
       },
       {
         "title": "The four decays",
-        "t": 175.399
+        "t": 185.31
       },
       {
         "title": "A decay series",
-        "t": 201.351
+        "t": 211.262
       },
       {
         "title": "Your turn",
-        "t": 248.161
+        "t": 258.072
       },
       {
-        "title": "Summary",
-        "t": 286.241
+        "title": "Recap",
+        "t": 296.152
+      },
+      {
+        "title": "Back to the rocks",
+        "t": 345.052
       }
     ],
     "cues": [
       {
         "id": "p30-4-5:q",
-        "t": 265.545,
+        "t": 275.456,
         "prompt": "A nucleus of polonium-218, ${}^{218}_{84}\\text{Po}$, decays and becomes lead-214, ${}^{214}_{82}\\text{Pb}$. Which kind of decay is this?",
         "choices": [
           "Beta-minus decay",
@@ -132424,7 +132936,7 @@
   "p30-4-5-b": {
     "lessonId": "p30-4-5",
     "title": "Alpha, Beta and Gamma",
-    "duration": 317,
+    "duration": 368,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132433,37 +132945,41 @@
       },
       {
         "title": "Three radiations",
-        "t": 14.758
+        "t": 28.562
       },
       {
         "title": "What stops them",
-        "t": 74.358
+        "t": 88.162
       },
       {
         "title": "In a field",
-        "t": 111.008
+        "t": 124.812
       },
       {
         "title": "Detecting radiation",
-        "t": 150.308
+        "t": 164.112
       },
       {
         "title": "Uses and safety",
-        "t": 200.008
+        "t": 213.812
       },
       {
         "title": "Your turn",
-        "t": 248.63
+        "t": 262.434
       },
       {
-        "title": "Summary",
-        "t": 275.754
+        "title": "Recap",
+        "t": 289.558
+      },
+      {
+        "title": "Back to the smoke alarm",
+        "t": 330.559
       }
     ],
     "cues": [
       {
         "id": "p30-4-5-b:q",
-        "t": 257.324,
+        "t": 271.128,
         "prompt": "Which radiation is the most ionizing, and what is enough to stop it?",
         "choices": [
           "Gamma rays, stopped by a sheet of paper",
@@ -132479,7 +132995,7 @@
   "p30-4-6": {
     "lessonId": "p30-4-6",
     "title": "Half-Life",
-    "duration": 296,
+    "duration": 353,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132488,33 +133004,37 @@
       },
       {
         "title": "Random, but regular",
-        "t": 17.903
+        "t": 36.846
       },
       {
         "title": "The decay equation",
-        "t": 99.659
+        "t": 118.602
       },
       {
         "title": "Between half-lives",
-        "t": 141.067
+        "t": 160.01
       },
       {
         "title": "Working backwards",
-        "t": 185.45
+        "t": 204.393
       },
       {
         "title": "Your turn",
-        "t": 219.639
+        "t": 238.582
       },
       {
-        "title": "Summary",
-        "t": 258.094
+        "title": "Recap",
+        "t": 277.037
+      },
+      {
+        "title": "Back to the sample",
+        "t": 314.237
       }
     ],
     "cues": [
       {
         "id": "p30-4-6:q",
-        "t": 236.316,
+        "t": 255.259,
         "prompt": "Caesium-137 has a half-life of 30 years. What percentage of the caesium-137 in a sample is still there after 150 years?",
         "choices": [
           "20%",
@@ -132530,7 +133050,7 @@
   "p30-4-6-b": {
     "lessonId": "p30-4-6",
     "title": "Activity and Carbon Dating",
-    "duration": 303,
+    "duration": 363,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132539,33 +133059,37 @@
       },
       {
         "title": "Activity",
-        "t": 13.196
+        "t": 28.933
       },
       {
         "title": "Allowing for the background",
-        "t": 69.311
+        "t": 85.048
       },
       {
         "title": "Carbon dating",
-        "t": 119.163
+        "t": 134.9
       },
       {
         "title": "With logarithms",
-        "t": 177.541
+        "t": 193.278
       },
       {
         "title": "Your turn",
-        "t": 231.908
+        "t": 247.645
       },
       {
-        "title": "Summary",
-        "t": 266.169
+        "title": "Recap",
+        "t": 281.906
+      },
+      {
+        "title": "Back to the bowl",
+        "t": 318.635
       }
     ],
     "cues": [
       {
         "id": "p30-4-6-b:q",
-        "t": 245.576,
+        "t": 261.313,
         "prompt": "The activity of a sample falls from 800 Bq to 100 Bq in 24 hours. What is the half-life of the isotope?",
         "choices": [
           "8 hours",
@@ -132581,7 +133105,7 @@
   "p30-4-7": {
     "lessonId": "p30-4-7",
     "title": "Mass Defect and Binding Energy",
-    "duration": 376,
+    "duration": 422,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132590,41 +133114,45 @@
       },
       {
         "title": "The missing mass",
-        "t": 18.249
+        "t": 29.55
       },
       {
         "title": "Mass and energy",
-        "t": 64.737
+        "t": 76.038
       },
       {
         "title": "Binding energy",
-        "t": 114.1
+        "t": 125.401
       },
       {
         "title": "For each nucleon",
-        "t": 157.099
+        "t": 168.4
       },
       {
         "title": "The graph",
-        "t": 209.062
+        "t": 220.363
       },
       {
         "title": "Mass that becomes power",
-        "t": 259.462
+        "t": 270.763
       },
       {
         "title": "Your turn",
-        "t": 288.468
+        "t": 299.769
       },
       {
-        "title": "Summary",
-        "t": 336.825
+        "title": "Recap",
+        "t": 348.126
+      },
+      {
+        "title": "Back to the helium nucleus",
+        "t": 387.028
       }
     ],
     "cues": [
       {
         "id": "p30-4-7:q",
-        "t": 304.942,
+        "t": 316.243,
         "prompt": "A nucleus of lithium-7 has 3 protons and 4 neutrons, and a mass of 7.0144 u. A proton has a mass of 1.0073 u and a neutron 1.0087 u. What is the mass defect of the nucleus?",
         "choices": [
           "0.0144 u",
@@ -132640,7 +133168,7 @@
   "p30-4-7-b": {
     "lessonId": "p30-4-7",
     "title": "Fission and Fusion",
-    "duration": 396,
+    "duration": 440,
     "voice": "af_heart",
     "chapters": [
       {
@@ -132649,41 +133177,45 @@
       },
       {
         "title": "Fission",
-        "t": 19.29
+        "t": 27.687
       },
       {
         "title": "The chain reaction",
-        "t": 88.696
+        "t": 97.092
       },
       {
         "title": "A reactor",
-        "t": 124.296
+        "t": 132.692
       },
       {
         "title": "Fusion",
-        "t": 180.424
+        "t": 188.82
       },
       {
         "title": "The same reason",
-        "t": 248.504
+        "t": 256.9
       },
       {
         "title": "Which gives more?",
-        "t": 287.004
+        "t": 295.4
       },
       {
         "title": "Your turn",
-        "t": 311.583
+        "t": 319.979
       },
       {
-        "title": "Summary",
-        "t": 356.221
+        "title": "Recap",
+        "t": 364.617
+      },
+      {
+        "title": "Back to the Sun",
+        "t": 403.461
       }
     ],
     "cues": [
       {
         "id": "p30-4-7-b:q",
-        "t": 330.844,
+        "t": 339.24,
         "prompt": "A nucleus of uranium-235 absorbs a neutron and splits into tellurium-134, a second nucleus, and 3 free neutrons. What is the mass number of the second nucleus?",
         "choices": [
           "102",

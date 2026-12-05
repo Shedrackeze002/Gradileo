@@ -81,24 +81,30 @@ const video: Explainer = {
   id: 'p30-2-10-d',
   lessonId: 'p30-2-10',
   title: 'Transformers',
+  style: 'paper',
   thumbnail: 'rule',
   summary:
     'A transformer changes the voltage of an alternating supply with two coils on one iron core. See the changing flux carry energy from one coil to the other, use the turns rule Vs ÷ Vp = Ns ÷ Np and the power rule VpIp = VsIs, find out why a battery will not do, and see why power is sent across the country at a high voltage.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'Transformers', subtitle: 'How a voltage is stepped up or down' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Transformers', md: 'Power lines carry electricity at hundreds of thousands of volts.', question: 'Why send it at such a dangerous voltage?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['power station', '→', 'very high V', '→', 'your sockets']] },
+      ],
       lines: [
-        { say: 'A wall socket gives far too large a voltage for a phone. Something in the charger has to bring the voltage down.', show: 'title' },
-        { say: 'That something is a transformer. It has no moving parts at all, and it works by electromagnetic induction.' },
+        { say: 'Tall power lines carry electricity across the country at hundreds of thousands of volts.', show: 'hook' },
+        { say: 'By the time it reaches the sockets in a home, the voltage is far lower.', show: 'x' },
+        { say: 'Such high voltages are dangerous, and need tall towers to keep them away from people. So why send it at such a high voltage at all?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know how a transformer changes a voltage, and you will be able to answer that question.' },
       ],
     },
     {
       chapter: 'Two coils on one core',
       layout: 'center',
-      main: [two],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'two coils on one core' }, two],
       lines: [
-        { say: 'A transformer is two coils of wire, wound on the same iron core. The primary coil is joined to an alternating supply. The secondary coil is joined to a lamp. No wire joins the two coils.', show: ['two', 'two.turns'] },
+        { say: 'A transformer is two coils of wire, wound on the same iron core. The primary coil is joined to an alternating supply. The secondary coil is joined to a lamp. No wire joins the two coils.', show: ['step', 'two', 'two.turns'] },
         { say: 'The alternating current in the primary coil makes a magnetic flux in the core. And because the current keeps changing, the flux keeps changing too.', show: 'two.flux', play: 'two.a' },
         { say: 'The iron core carries that changing flux through the secondary coil. By Faraday\'s law, a changing flux induces an emf. So the lamp lights, and the energy has crossed from one coil to the other.', play: 'two.b' },
       ],
@@ -106,9 +112,9 @@ const video: Explainer = {
     {
       chapter: 'The turns rule',
       layout: 'center',
-      main: [rule, { kind: 'math', id: 'm', size: 'md', lines: ['\\dfrac{V_s}{V_p} = \\dfrac{N_s}{N_p}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the turns rule' }, rule, { kind: 'math', id: 'm', size: 'md', lines: ['\\dfrac{V_s}{V_p} = \\dfrac{N_s}{N_p}'] }],
       lines: [
-        { say: 'The same flux passes through every turn of both coils, so every turn has the same emf. The voltage of each coil is in proportion to its number of turns.', show: ['rule', 'rule.flux', 'rule.turns', 'rule.voltage', 'm.0'], play: 'rule.a' },
+        { say: 'The same flux passes through every turn of both coils, so every turn has the same emf. The voltage of each coil is in proportion to its number of turns.', show: ['step', 'rule', 'rule.flux', 'rule.turns', 'rule.voltage', 'm.0'], play: 'rule.a' },
         { say: 'Here the primary has 100 turns, and the secondary has 50. Half the turns give half the voltage: 12 volts in, and 6.0 volts out. This is a step-down transformer.', play: 'rule.b' },
         { say: 'Now wind more turns on the secondary. With 200 turns, it has twice the turns of the primary, and twice the voltage: 24 volts. This is a step-up transformer.', play: 'rule.up' },
       ],
@@ -116,18 +122,18 @@ const video: Explainer = {
     {
       chapter: 'A worked example',
       layout: 'center',
-      main: [mains, { kind: 'math', id: 'e', size: 'md', lines: ['V_s = V_p \\times \\dfrac{N_s}{N_p} = 240 \\times \\dfrac{50}{1000} = \\thc{12\\ \\text{V}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a worked example' }, mains, { kind: 'math', id: 'e', size: 'md', lines: ['V_s = V_p \\times \\dfrac{N_s}{N_p} = 240 \\times \\dfrac{50}{1000} = \\thc{12\\ \\text{V}}'] }],
       lines: [
-        { say: 'This transformer has 1,000 turns on its primary coil, and 50 turns on its secondary. Its primary is joined to a 240 volt alternating supply. What is the secondary voltage?', show: ['mains', 'mains.turns', 'mains.flux'], play: 'mains.a' },
+        { say: 'This transformer has 1,000 turns on its primary coil, and 50 turns on its secondary. Its primary is joined to a 240 volt alternating supply. What is the secondary voltage?', show: ['step', 'mains', 'mains.turns', 'mains.flux'], play: 'mains.a' },
         { say: 'The secondary has one twentieth of the turns, so it has one twentieth of the voltage. 240, times 50, divided by 1,000, is 12 volts.', show: ['mains.voltage', 'e.0'], play: 'mains.b' },
       ],
     },
     {
       chapter: 'Power in, power out',
       layout: 'center',
-      main: [power, { kind: 'math', id: 'p', size: 'md', lines: ['V_pI_p = V_sI_s', 'I_p = \\dfrac{V_sI_s}{V_p} = \\dfrac{12 \\times 3.0}{240} = \\thc{0.15\\ \\text{A}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'power in, power out' }, power, { kind: 'math', id: 'p', size: 'md', lines: ['V_pI_p = V_sI_s', 'I_p = \\dfrac{V_sI_s}{V_p} = \\dfrac{12 \\times 3.0}{240} = \\thc{0.15\\ \\text{A}}'] }],
       lines: [
-        { say: 'A transformer cannot create energy, and an ideal transformer wastes none. So the power that goes into the primary equals the power that comes out of the secondary.', show: ['power', 'power.turns', 'power.flux', 'power.voltage', 'p.0'], play: 'power.a' },
+        { say: 'A transformer cannot create energy, and an ideal transformer wastes none. So the power that goes into the primary equals the power that comes out of the secondary.', show: ['step', 'power', 'power.turns', 'power.flux', 'power.voltage', 'p.0'], play: 'power.a' },
         { say: 'The 12 volt secondary gives the lamp 3.0 amperes. That is 12 times 3.0, which is 36 watts. So the primary takes 36 watts too. And 36, divided by 240, is 0.15 amperes.', show: ['power.current', 'power.power', 'p.1'], play: 'power.b' },
         { say: 'Notice the trade. The voltage went down twenty times, so the current went up twenty times. A step-up transformer does the reverse. It gives more voltage, less current, and never more power.', play: 'power.c' },
       ],
@@ -135,9 +141,9 @@ const video: Explainer = {
     {
       chapter: 'Why not a battery?',
       layout: 'center',
-      main: [battery],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'why not a battery?' }, battery],
       lines: [
-        { say: 'A transformer needs a supply that keeps changing. To see why, join the primary to a battery instead, and close the switch.', show: ['battery', 'battery.turns', 'battery.flux', 'battery.voltage'], play: 'battery.on', playDelay: 6.5 },
+        { say: 'A transformer needs a supply that keeps changing. To see why, join the primary to a battery instead, and close the switch.', show: ['step', 'battery', 'battery.turns', 'battery.flux', 'battery.voltage'], play: 'battery.on', playDelay: 6.5 },
         { say: 'For a moment the flux was growing, and the secondary gave one short kick. Now the current is steady, so the flux is steady, and the secondary gives nothing at all. The lamp is dark.', play: 'battery.hold' },
         { say: 'Open the switch, and there is one more kick, the other way. A steady field induces nothing, however strong it is.', play: 'battery.off', playDelay: 0.5 },
       ],
@@ -145,9 +151,9 @@ const video: Explainer = {
     {
       chapter: 'Sending power a long way',
       layout: 'center',
-      main: [grid, { kind: 'math', id: 'w', size: 'md', lines: ['\\text{at } 4000\\ \\text{V:}\\quad I^2R = 50^2 \\times 5.0 = \\opp{12\\,500\\ \\text{W}}', '\\text{at } 40\\,000\\ \\text{V:}\\quad I^2R = 5.0^2 \\times 5.0 = \\good{125\\ \\text{W}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'sending power a long way' }, grid, { kind: 'math', id: 'w', size: 'md', lines: ['\\text{at } 4000\\ \\text{V:}\\quad I^2R = 50^2 \\times 5.0 = \\opp{12\\,500\\ \\text{W}}', '\\text{at } 40\\,000\\ \\text{V:}\\quad I^2R = 5.0^2 \\times 5.0 = \\good{125\\ \\text{W}}'] }],
       lines: [
-        { say: 'Transformers are the reason that mains electricity alternates. A power station sends its power a long way, through cables that have resistance. The current heats the cables, and that power is wasted. Its size is I squared R.', caption: 'Transformers are the reason that mains electricity alternates. A power station sends its power a long way, through cables that have resistance. The current heats the cables, and that power is wasted. Its size is I²R.', show: ['grid', 'grid.voltage', 'grid.current'], play: 'grid.a' },
+        { say: 'Transformers are the reason that mains electricity alternates. A power station sends its power a long way, through cables that have resistance. The current heats the cables, and that power is wasted. Its size is I squared R.', caption: 'Transformers are the reason that mains electricity alternates. A power station sends its power a long way, through cables that have resistance. The current heats the cables, and that power is wasted. Its size is I²R.', show: ['step', 'grid', 'grid.voltage', 'grid.current'], play: 'grid.a' },
         { say: 'This station sends 200 kilowatts along a line of 5.0 ohms. At 4,000 volts, the current is 50 amperes. So the line wastes 50 squared, times 5.0, which is 12,500 watts.', show: ['grid.loss', 'w.0'], play: 'grid.b' },
         { say: 'Now step the voltage up ten times, to 40,000 volts. The same power needs only 5.0 amperes. And the waste falls a hundred times, to 125 watts.', show: 'w.1', play: 'grid.up' },
         { say: 'So a step-up transformer at the station raises the voltage for the journey, and step-down transformers near your home bring it down again.', play: 'grid.c' },
@@ -172,28 +178,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **transformer** is two coils on one iron core, and it needs an **alternating** supply',
-            'The turns rule: $\\dfrac{V_s}{V_p} = \\dfrac{N_s}{N_p}$',
-            'More turns on the secondary step the voltage up; fewer step it down',
-            'An ideal transformer passes on all of the power: $V_pI_p = V_sI_s$',
-            'Power is sent at a high voltage, so that the current, and the heat $I^2R$, are small',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['two coils', '+', 'one core', '→', 'needs AC'],
+            [{ text: 'Vs ÷ Vp = Ns ÷ Np', on: true }],
+            ['more turns on the secondary', '→', 'step up'],
+            ['ideal', '→', 'power in = power out'],
+            ['high V', '→', 'low I', '→', 'little heat'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A transformer is two coils on one iron core, and it needs an alternating supply.', show: 'sum.0' },
-        { say: 'The voltages of the two coils are in the same ratio as their turns.', show: 'sum.1' },
-        { say: 'More turns on the secondary step the voltage up, and fewer step it down.', show: 'sum.2' },
-        { say: 'An ideal transformer passes on all of the power.', show: 'sum.3' },
-        { say: 'And power is sent at a high voltage, so that the current, and the heat wasted in the cables, are small.', show: 'sum.4' },
+        { say: 'So, to recap. A transformer is two coils on one iron core, and it needs an alternating supply.', show: ['step', 'recap.0'] },
+        { say: 'The voltages of the two coils are in the same ratio as their turns.', show: 'recap.1' },
+        { say: 'More turns on the secondary step the voltage up, and fewer step it down.', show: 'recap.2' },
+        { say: 'An ideal transformer passes on all of the power.', show: 'recap.3' },
+        { say: 'And power is sent at a high voltage, so that the current, and the heat wasted in the cables, are small.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the power lines',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the power lines', md: 'A high voltage means a small current.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['same power', '+', '10 × V', '→', '⅒ × I'], ['heat I² R', '→', { text: '1/100 of the loss', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the power lines. For the same power, a higher voltage means a smaller current, because power is the voltage times the current.', show: ['end', 'ans.0'] },
+        { say: 'The cables waste power as heat, I squared R. Ten times the voltage gives a tenth of the current, and so only a hundredth of the heat.', show: 'ans.1' },
+        { say: 'So transformers step the voltage up at the power station, to save energy on the long journey, and step it down again near our homes, to make it safe to use.' },
       ],
     },
   ],

@@ -41,7 +41,7 @@ function shot(o: { id: string; restitution: number; from: number; after: number;
   };
 }
 
-const glance = shot({ id: 'sim', restitution: 0.50345, from: 3, after: 0.7, view: [-3.9, 5.2, -2.6, 2.8], height: 440, bars: true });
+const glance = shot({ id: 'sim', restitution: 0.50345, from: 3, after: 0.7, view: [-3.9, 5.2, -2.6, 2.8], height: 390, bars: true });
 
 // For the energy check, side by side: the same collision, which loses 0.7 J, and the same shot
 // with an elastic collision. Equal masses, one at rest, so the elastic paths are at 90° (43.1° north
@@ -83,6 +83,7 @@ const video: Explainer = {
   id: 'p30-1-5-b',
   lessonId: 'p30-1-5',
   title: 'Glancing Collisions and Explosions',
+  style: 'paper',
   thumbnailTitle: 'Glancing Collisions',
   thumbnail: 'sim',
   summary:
@@ -90,16 +91,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Momentum and Impulse', title: 'Glancing Collisions and Explosions', subtitle: 'Balance the momentum in two directions' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Glancing Collisions and Explosions', md: 'In snooker, a ball struck off-centre sends both balls apart at an angle.', question: 'Why do they leave at nearly a right angle?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['off-centre hit', '→', 'angle between them', '≈', '90°']] },
+      ],
       lines: [
-        { say: 'A billiard ball clips the edge of another. It is turned to one side, and the ball it hit goes off to the other side.', show: 'title' },
-        { say: 'Most collisions are like this one: not head-on, but glancing. We balance the momentum in two directions, first for a glancing collision and then for an explosion.' },
+        { say: 'In snooker, the white ball often strikes a resting ball slightly off-centre.', show: 'hook' },
+        { say: 'When the white ball slides in without spin, the two balls fly off on either side of its path, nearly at a right angle to each other. Players call it the ninety-degree rule.', show: 'x' },
+        { say: 'Why should the angle come out at nearly ninety degrees, almost every time?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to balance momentum in two directions for glancing collisions and explosions, and you will be able to answer that question.' },
       ],
     },
     {
       chapter: 'A glancing collision',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a glancing collision' },
         glance,
         {
           kind: 'math',
@@ -112,7 +118,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here are two balls seen from above, each with a mass of half a kilogram. Ball A moves east at four metres per second, so it carries two kilogram metres per second of east momentum. Ball B is at rest, and ball A is aimed a little off centre.', show: ['sim', 'sim.velocity', 'sim.bars', 'sim.total'] },
+        { say: 'Here are two balls seen from above, each with a mass of half a kilogram. Ball A moves east at four metres per second, so it carries two kilogram metres per second of east momentum. Ball B is at rest, and ball A is aimed a little off centre.', show: ['step', 'sim', 'sim.velocity', 'sim.bars', 'sim.total'] },
         { say: 'Watch what happens when they touch.', show: 'sim.trail', play: 'sim.hit', playDelay: 0.3, wait: 3.6 },
         { say: 'Ball A is turned to the north, and ball B goes off to the south. Look at the north bars. There was no north momentum before the collision, so there is none after it: what ball A has to the north, ball B has to the south.' },
         { say: 'In a problem we are told how ball A leaves: at three metres per second, thirty degrees north of east. So its east momentum is 0.5 times three times the cosine of thirty degrees, which is 1.299. Its north momentum uses the sine, and is 0.75.', show: 'parts.0' },
@@ -122,7 +128,7 @@ const video: Explainer = {
     {
       chapter: 'The speed of ball B',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the speed of ball B' },
         glance,
         {
           kind: 'math',
@@ -132,7 +138,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Watch the collision again. Ball B leaves with two components of momentum: 0.701 east, and 0.75 south.', show: ['sim', 'sim.velocity', 'sim.trail', 'sim.bars', 'sim.total'], play: 'sim.hit', playDelay: 0.3, wait: 0.5 },
+        { say: 'Watch the collision again. Ball B leaves with two components of momentum: 0.701 east, and 0.75 south.', show: ['step', 'sim', 'sim.velocity', 'sim.trail', 'sim.bars', 'sim.total'], play: 'sim.hit', playDelay: 0.3, wait: 0.5 },
         { say: 'They are at right angles, so the Pythagorean theorem gives the size: the square root of 0.701 squared plus 0.75 squared, which is 1.027. Divide by the mass, half a kilogram, and ball B moves at 2.05 metres per second.', show: ['solve.0', 'sim.speed'] },
         { say: 'And the tangent gives its direction: 46.9 degrees south of east.', show: ['solve.1', 'sim.angle'] },
       ],
@@ -142,7 +148,7 @@ const video: Explainer = {
       layout: 'split',
       leftWidth: 556,
       centreRight: true,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'was it elastic?' },
         { kind: 'text', id: 'ours', size: 'md', md: 'The collision we solved' },
         lossy,
         { kind: 'math', id: 'energy', size: 'md', lines: ['E_k:\\ 4.0\\ \\text{J} \\to \\bad{3.30\\ \\text{J}}'] },
@@ -153,7 +159,7 @@ const video: Explainer = {
         { kind: 'math', id: 'right', size: 'md', lines: ['43.1° + 46.9° = \\good{90°}'] },
       ],
       lines: [
-        { say: 'Was that collision elastic? Kinetic energy has no direction, so we just add it up. Here is the collision once more.', show: ['ours', 'lossy', 'lossy.velocity', 'lossy.trail'], play: 'lossy.hit', playDelay: 4.5, wait: 0.4 },
+        { say: 'Was that collision elastic? Kinetic energy has no direction, so we just add it up. Here is the collision once more.', show: ['step', 'ours', 'lossy', 'lossy.velocity', 'lossy.trail'], play: 'lossy.hit', playDelay: 4.5, wait: 0.4 },
         { say: 'Before it, ball A had half times 0.5 times four squared: 4.0 joules. After it, ball A has 2.25 joules and ball B has 1.05, which makes 3.30. So 0.7 joules were lost, and the collision was inelastic.', show: ['lossy.speed', 'energy'] },
         { say: 'On the right is the same shot when the collision is perfectly elastic.', show: ['ideal', 'pure', 'pure.velocity', 'pure.trail'], play: 'pure.hit', playDelay: 1, wait: 1.2 },
         { say: 'Now the two paths make a right angle: 43.1 degrees on one side of the original path and 46.9 on the other. This is always true when two equal masses collide elastically, with one of them at rest, and not head-on.', show: ['pure.angle', 'right'] },
@@ -162,7 +168,7 @@ const video: Explainer = {
     {
       chapter: 'An explosion into three pieces',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'three pieces' },
         shell,
         {
           kind: 'math',
@@ -172,7 +178,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Explosions follow the same rule. This shell is at rest, so its total momentum is zero, in each direction.', show: ['boom', 'boom.bars', 'boom.total'] },
+        { say: 'Explosions follow the same rule. This shell is at rest, so its total momentum is zero, in each direction.', show: ['step', 'boom', 'boom.bars', 'boom.total'] },
         { say: 'It bursts into three pieces.', show: ['boom.velocity', 'boom.trail'], play: 'boom.burst', playDelay: 0.2, wait: 2.6 },
         { say: 'A two kilogram piece flies east at six metres per second, with twelve kilogram metres per second of momentum. A three kilogram piece flies north at three, with nine. Look at the bars: both totals must stay zero, so the third piece carries twelve to the west and nine to the south.' },
         { say: 'Its momentum is the square root of twelve squared plus nine squared, which is fifteen. Its mass is 1.5 kilograms, so its speed is ten metres per second.', show: ['third.0', 'boom.speed'] },
@@ -182,12 +188,12 @@ const video: Explainer = {
     {
       chapter: 'Balance both directions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'balance both directions' },
         { kind: 'math', id: 'wrong', size: 'md', lines: ['\\bad{v_B = 0.701 \\div 0.5 = 1.40\\ \\text{m/s}}', '\\good{v_B = \\sqrt{0.701^2 + 0.750^2} \\div 0.5 = 2.05\\ \\text{m/s}}'] },
         { kind: 'callout', id: 'trap', tone: 'mistake', title: 'Conserving only the momentum along the first direction', md: 'Both directions must balance. With **no north momentum before** the collision, the two objects leave on **opposite sides** of the original path.' },
       ],
       lines: [
-        { say: 'Here is the mistake to avoid. In the glancing collision, it is easy to balance the east momentum, find 0.701 for ball B, and stop there. That gives a speed of 1.4 metres per second, but it is only one component of the velocity.', show: 'wrong.0' },
+        { say: 'Here is the mistake to avoid. In the glancing collision, it is easy to balance the east momentum, find 0.701 for ball B, and stop there. That gives a speed of 1.4 metres per second, but it is only one component of the velocity.', show: ['step', 'wrong.0'] },
         { say: 'Both directions must balance. There was no north momentum before the collision, so the two objects must leave on opposite sides of the original path, and the north component is part of the answer.', show: ['wrong.1', 'trap'] },
       ],
     },
@@ -210,26 +216,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Balance the **east** momentum and the **north** momentum, one at a time',
-            'A target at rest: the two objects leave on **opposite sides** of the original path',
-            'The pieces of an explosion from rest have momenta that **add to zero**',
-            'Kinetic energy has no direction: add it up to see if a collision was elastic',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['balance east', '·', 'balance north'],
+            ['target at rest', '→', 'opposite sides of the path'],
+            ['explosion from rest', '→', 'momenta add to 0'],
+            [{ text: 'Ek before vs after', on: true }, '→', 'elastic or not'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. In a glancing collision, balance the east momentum and the north momentum, one at a time.', show: 'sum.0' },
-        { say: 'When the target is at rest, the two objects leave on opposite sides of the original path.', show: 'sum.1' },
-        { say: 'The pieces of an explosion from rest have momenta that add to zero, in each direction.', show: 'sum.2' },
-        { say: 'And kinetic energy has no direction. Add it up before and after to see whether a collision was elastic.', show: 'sum.3' },
+        { say: 'So, to recap. In a glancing collision, balance the east momentum and the north momentum, one at a time.', show: ['step', 'recap.0'] },
+        { say: 'When the target is at rest, the two objects leave on opposite sides of the original path.', show: 'recap.1' },
+        { say: 'The pieces of an explosion from rest have momenta that add to zero, in each direction.', show: 'recap.2' },
+        { say: 'And kinetic energy has no direction. Add it up before and after to see whether a collision was elastic.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the snooker table',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the snooker table', md: 'Momentum and energy fit only at a right angle.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['momentum', '→', 'a triangle of p₁, p₂ and p'], ['equal masses', '+', 'elastic', '→', { text: '90°', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the snooker table. The momenta of the two balls afterwards add up, as vectors, to the momentum of the white ball before. So the three arrows make a triangle.', show: ['end', 'ans.0'] },
+        { say: 'The balls have equal masses, and the hit is very nearly elastic, so the kinetic energy is kept as well. That means the square of the long side must equal the sum of the squares of the other two, which is the Pythagorean theorem.', show: 'ans.1' },
+        { say: 'And the Pythagorean theorem holds only in a right-angled triangle. So the two balls leave at ninety degrees, or a little less, because real balls lose a little energy to sound and friction, and spin can bend the white ball’s path afterwards.' },
       ],
     },
   ],

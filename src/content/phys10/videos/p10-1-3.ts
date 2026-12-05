@@ -59,28 +59,35 @@ const video: Explainer = {
   id: 'p10-1-3',
   lessonId: 'p10-1-3',
   title: 'Displacement and Velocity',
+  style: 'paper',
   thumbnail: 'sim',
   summary:
     'How far you travelled and how far you ended from your start are two different things. Watch a cart turn back, see its path and its displacement drawn under the track, and find out why a velocity can be negative and why a round trip has an average velocity of zero.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Describing Motion', title: 'Displacement and Velocity', subtitle: 'How far you went, and where you ended up' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Displacement and Velocity', md: 'One lap of a 400 m track.', question: 'How far are you from where you started?' },
+        { kind: 'art', id: 'art', height: 250, items: [{ draw: 'track', label: 'start and finish', tone: 'opp', size: 1.3 }] },
+      ],
       lines: [
-        { say: 'Walk fifty metres to a shop, and fifty metres back home. You have walked one hundred metres, yet you are exactly where you started.', show: 'title' },
-        { say: 'Physics needs two different words for these two ideas. In this lesson, you will meet them both, and see what they do to speed.' },
+        { say: 'A runner sets off on one lap of a running track. One lap is four hundred metres.', show: ['hook', 'art.0'] },
+        { say: 'She runs hard, all the way round, and crosses the line where she began.' },
+        { say: 'So how far is she from where she started?', show: 'hook.question' },
+        { say: 'She has run four hundred metres, and yet she is standing right back at the start. Both of those are true at once.' },
+        { say: 'Physics has two different words for these two ideas. By the end of this video, you will know them both, and see what they do to speed.' },
       ],
     },
     {
       chapter: 'Distance and displacement',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'distance and displacement' },
         thereAndBack,
         { kind: 'text', id: 'dist', size: 'md', md: '**Distance**: all the ground covered. 8 + 3 = **11 m**' },
         { kind: 'text', id: 'disp', size: 'md', md: '**Displacement**: the change in position. **5 m to the right**' },
       ],
       lines: [
-        { say: 'Watch this cart. The grey arrow under the track draws the path it takes.', show: ['sim', 'sim.distance'], play: 'sim.out', playDelay: 2.4 },
+        { say: 'Watch this cart. The grey arrow under the track draws the path it takes.', show: ['step', 'sim', 'sim.distance'], play: 'sim.out', playDelay: 2.4 },
         { say: 'So far, it has travelled eight metres. Now it turns round, and rolls part of the way back.', play: 'sim.back', playDelay: 3.2 },
         { say: 'The cart came back three metres. Every metre counts, whichever way it went. So the distance travelled is eight plus three, which is eleven metres.', show: 'dist', focus: 'sim.cart' },
         { say: 'But where did the cart end up? The violet arrow goes straight from where it started to where it is now. The cart is five metres to the right of its start.', show: 'sim.displacement' },
@@ -90,9 +97,9 @@ const video: Explainer = {
     {
       chapter: 'Positive and negative',
       layout: 'center',
-      main: [home, { kind: 'callout', id: 'sign', tone: 'tip', title: 'On a straight line', md: 'Choose one direction as **positive**. The opposite direction is **negative**. Add the parts of the journey **with their signs**.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'plus and minus' }, home, { kind: 'callout', id: 'sign', tone: 'tip', title: 'On a straight line', md: 'Choose one direction as **positive**. The opposite direction is **negative**. Add the parts of the journey **with their signs**.' }],
       lines: [
-        { say: 'On a straight line, we show the direction with a sign. Here, right is positive and left is negative. Watch this cart go out and come all the way home.', show: ['sim', 'sim.distance', 'sim.displacement'], play: 'sim.trip', playDelay: 5.5 },
+        { say: 'On a straight line, we show the direction with a sign. Here, right is positive and left is negative. Watch this cart go out and come all the way home.', show: ['step', 'sim', 'sim.distance', 'sim.displacement'], play: 'sim.trip', playDelay: 5.5 },
         { say: 'The cart travelled ten metres, five out and five back. But it is back where it began, so its displacement is zero.', focus: 'sim.cart' },
         { say: 'Now the cart carries on to the left.', play: 'sim.past', playDelay: 0.6 },
         { say: 'The cart is four metres to the left of its start, so its displacement is minus four metres. The minus sign tells you the direction.', focus: 'sim.cart' },
@@ -102,13 +109,13 @@ const video: Explainer = {
     {
       chapter: 'Velocity',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'velocity' },
         leftward,
         { kind: 'text', id: 'def', size: 'md', md: '**Velocity** is the **displacement each second**: speed in a stated direction.' },
         { kind: 'math', id: 'vel', size: 'md', lines: ['v = \\dfrac{s}{t} = \\dfrac{-8\\ \\text{m}}{4\\ \\text{s}} = \\good{-2\\ \\text{m/s}}'] },
       ],
       lines: [
-        { say: 'Speed tells you how fast. Velocity tells you how fast, and which way. Velocity is the displacement each second.', show: ['sim', 'def'] },
+        { say: 'Speed tells you how fast. Velocity tells you how fast, and which way. Velocity is the displacement each second.', show: ['step', 'sim', 'def'] },
         { say: 'Watch this cart for four seconds. Keep an eye on its displacement.', show: ['sim.clock', 'sim.displacement', 'sim.velocity'], play: 'sim.go', playDelay: 2.2 },
         { say: 'In four seconds, the cart moved eight metres to the left. So its displacement is minus eight metres.', focus: 'sim.cart' },
         { say: 'Velocity equals displacement divided by time. We write v equals s over t, where s stands for displacement. Minus eight divided by four is minus two metres per second.', show: 'vel', focus: 'sim' },
@@ -118,7 +125,7 @@ const video: Explainer = {
     {
       chapter: 'Average speed and average velocity',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'average speed and velocity' },
         journey,
         {
           kind: 'math',
@@ -131,7 +138,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Because distance and displacement can differ, average speed and average velocity can differ as well. Watch one more journey.', show: ['sim', 'sim.clock', 'sim.distance', 'sim.displacement'], play: 'sim.go', playDelay: 6.5 },
+        { say: 'Because distance and displacement can differ, average speed and average velocity can differ as well. Watch one more journey.', show: ['step', 'sim', 'sim.clock', 'sim.distance', 'sim.displacement'], play: 'sim.go', playDelay: 6.5 },
         { say: 'In four seconds, this cart travelled twelve metres, but it ended only six metres from its start.', focus: 'sim.cart' },
         { say: 'Average speed uses the total distance. Twelve metres divided by four seconds is three metres per second.', show: 'avg.0', focus: 'sim' },
         { say: 'Average velocity uses the displacement. Plus six metres divided by four seconds is plus one point five metres per second.', show: 'avg.1' },
@@ -157,27 +164,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Distance** is all the ground covered: a scalar',
-            '**Displacement** is the change in position, with its direction: a vector',
-            'On a straight line, a sign gives the direction',
-            '**Velocity** = displacement ÷ time',
-            'Average speed uses the distance; average velocity uses the displacement',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['distance', '=', 'all the ground covered'],
+            [{ text: 'displacement', on: true }, '=', 'change in position', '+', 'direction'],
+            [{ text: 'velocity', on: true }, '=', 'displacement', '÷', 'time'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Distance is all the ground covered. Displacement is the change in position, with its direction.', show: ['sum.0', 'sum.1'] },
-        { say: 'On a straight line, a plus or minus sign gives the direction.', show: 'sum.2' },
-        { say: 'Velocity equals displacement divided by time.', show: 'sum.3' },
-        { say: 'And average speed uses the total distance, while average velocity uses the displacement.', show: 'sum.4' },
+        { say: 'So, to recap. Distance is all the ground covered, and it is a scalar.', show: ['step', 'recap.0'] },
+        { say: 'Displacement is the change in position, with its direction, so it is a vector. On a straight line, a plus or minus sign gives the direction.', show: 'recap.1' },
+        { say: 'Velocity equals displacement divided by time. Average speed uses the total distance, while average velocity uses the displacement.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the track',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the track', md: '400 m run, 0 m from the start.' },
+        { kind: 'cards', id: 'lap', size: 'md', rows: [['distance', '=', { text: '400 m', on: true }], ['displacement', '=', { text: '0 m', tone: 'opp', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the runner on the track.', show: 'end' },
+        { say: 'She covered four hundred metres of ground, so the distance she ran is four hundred metres.', show: 'lap.0' },
+        { say: 'But she finished exactly where she started, so her displacement is zero.', show: 'lap.1' },
+        { say: 'That means her average velocity for the lap is zero too, however fast she ran. Her average speed is what tells you how fast she was.' },
       ],
     },
   ],

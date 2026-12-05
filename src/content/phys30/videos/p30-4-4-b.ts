@@ -55,6 +55,7 @@ const video: Explainer = {
   id: 'p30-4-4-b',
   lessonId: 'p30-4-4',
   title: 'The Strong Nuclear Force',
+  style: 'paper',
   thumbnailTitle: 'The Strong Force',
   thumbnail: 'sf',
   summary:
@@ -62,18 +63,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atomic and Nuclear Physics', title: 'The Strong Nuclear Force', subtitle: 'What holds a nucleus together' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The Strong Nuclear Force', md: 'The protons in a nucleus are packed tightly together, and all of them are positive.', question: 'Why doesn’t the nucleus fly apart?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['+ next to +', '→', 'repel', '→', { text: 'why so stable?', on: true }]] },
+      ],
       lines: [
-        { say: 'A nucleus is full of protons. They all repel one another, and they are packed extremely close together.', show: 'title' },
-        { say: 'So what stops a nucleus from flying apart?' },
+        { say: 'Inside a nucleus, protons are packed together far more tightly than anything else we know.', show: 'hook' },
+        { say: 'They are all positive, and like charges repel. At that distance, the push between two protons is enormous.', show: 'x' },
+        { say: 'So why doesn’t every nucleus fly apart?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know the force that holds a nucleus together, and why heavy nuclei need extra neutrons.' },
       ],
     },
     {
       chapter: 'The repulsion',
       layout: 'center',
-      main: [repel, { kind: 'math', id: 'f', size: 'md', lines: ['F = \\dfrac{kq_1q_2}{r^2} = \\dfrac{8.99 \\times 10^{9} \\times (1.60 \\times 10^{-19})^2}{(2.0 \\times 10^{-15})^2} = \\opp{57.5\\ \\text{N}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the repulsion' }, repel, { kind: 'math', id: 'f', size: 'md', lines: ['F = \\dfrac{kq_1q_2}{r^2} = \\dfrac{8.99 \\times 10^{9} \\times (1.60 \\times 10^{-19})^2}{(2.0 \\times 10^{-15})^2} = \\opp{57.5\\ \\text{N}}'] }],
       lines: [
-        { say: 'Here are two protons, 4 femtometres apart. A femtometre is ten to the negative 15 metres. Each one pushes the other away with an electric force.', caption: 'Here are two protons, 4 femtometres apart. A femtometre is 10⁻¹⁵ m. Each one pushes the other away with an electric force.', show: ['rp', 'rp.names', 'rp.distance', 'rp.electric'], play: 'rp.a' },
+        { say: 'Here are two protons, 4 femtometres apart. A femtometre is ten to the negative 15 metres. Each one pushes the other away with an electric force.', caption: 'Here are two protons, 4 femtometres apart. A femtometre is 10⁻¹⁵ m. Each one pushes the other away with an electric force.', show: ['step', 'rp', 'rp.names', 'rp.distance', 'rp.electric'], play: 'rp.a' },
         { say: "Now push them closer, to 2 femtometres. Coulomb's law says that half the distance gives four times the force. Watch it grow.", play: 'rp.b' },
         { say: 'At 2.0 femtometres, k q 1 q 2 over r squared comes to 57.5 newtons. That is about the weight of a 6 kilogram mass, acting on a single proton.', caption: 'At 2.0 fm, kq₁q₂ ÷ r² comes to 57.5 N. That is about the weight of a 6 kg mass, acting on a single proton.', show: 'f', play: 'rp.c' },
         { say: 'Gravity between the two protons is far too weak to hold them. Something much stronger must pull them together.' },
@@ -82,9 +88,9 @@ const video: Explainer = {
     {
       chapter: 'The strong nuclear force',
       layout: 'center',
-      main: [strong],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the strong nuclear force' }, strong],
       lines: [
-        { say: 'That something is the strong nuclear force. It is an attraction between nucleons. Bring the two protons to 1 femtometre, where they almost touch, and the strong attraction is far larger than the electric repulsion.', show: ['sf', 'sf.names', 'sf.distance', 'sf.electric', 'sf.strong'], play: 'sf.a' },
+        { say: 'That something is the strong nuclear force. It is an attraction between nucleons. Bring the two protons to 1 femtometre, where they almost touch, and the strong attraction is far larger than the electric repulsion.', show: ['step', 'sf', 'sf.names', 'sf.distance', 'sf.electric', 'sf.strong'], play: 'sf.a' },
         { say: 'But the strong force has a very short range. Pull the protons apart, and it fades away quickly. By 3 femtometres it is gone, and only the repulsion is left.', play: 'sf.b' },
         { say: 'This is why we never notice the strong force outside the nucleus. Across the width of an atom, it has no effect at all.', play: 'sf.c' },
         { say: 'The strong force does not depend on charge. It acts between any two nucleons: two protons, a proton and a neutron, or two neutrons.', play: 'sf.d' },
@@ -93,9 +99,9 @@ const video: Explainer = {
     {
       chapter: 'Why neutrons are needed',
       layout: 'center',
-      main: [glue],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'why neutrons are needed' }, glue],
       lines: [
-        { say: 'Look at one proton in this nucleus of calcium-40. The strong force ties it to its nearest neighbours only, because its range is so short.', show: ['gl', 'gl.symbol', 'gl.counts', 'gl.glue'], play: 'gl.a' },
+        { say: 'Look at one proton in this nucleus of calcium-40. The strong force ties it to its nearest neighbours only, because its range is so short.', show: ['step', 'gl', 'gl.symbol', 'gl.counts', 'gl.glue'], play: 'gl.a' },
         { say: 'But the electric repulsion acts across the whole nucleus. Every other proton pushes on this one, however far away it is.', show: 'gl.repel', play: 'gl.b' },
         { say: 'A neutron feels the strong force, and it has no charge. So each neutron adds attraction without adding repulsion. Neutrons act as a kind of glue.', play: 'gl.c' },
         { say: 'A light nucleus holds together with equal numbers of protons and neutrons. A heavy one needs more neutrons than protons. Lead-208 has 82 protons, and 126 neutrons.', play: 'gl.d' },
@@ -105,9 +111,9 @@ const video: Explainer = {
     {
       chapter: 'The size of a nucleus',
       layout: 'center',
-      main: [size, { kind: 'math', id: 'r', size: 'md', lines: ['r = 1.2 \\times 10^{-15} \\times \\sqrt[3]{A}\\ \\text{m}', '\\sqrt[3]{238 \\div 4} = \\sqrt[3]{59.5} = \\thc{3.90}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the size of a nucleus' }, size, { kind: 'math', id: 'r', size: 'md', lines: ['r = 1.2 \\times 10^{-15} \\times \\sqrt[3]{A}\\ \\text{m}', '\\sqrt[3]{238 \\div 4} = \\sqrt[3]{59.5} = \\thc{3.90}'] }],
       lines: [
-        { say: 'Scattering experiments show that nucleons are packed equally closely in every nucleus, like marbles in a bag. So the volume of a nucleus is proportional to its number of nucleons.', show: ['sz', 'sz.names', 'sz.symbol', 'sz.counts'], play: 'sz.a' },
+        { say: 'Scattering experiments show that nucleons are packed equally closely in every nucleus, like marbles in a bag. So the volume of a nucleus is proportional to its number of nucleons.', show: ['step', 'sz', 'sz.names', 'sz.symbol', 'sz.counts'], play: 'sz.a' },
         { say: 'That makes the radius proportional to the cube root of the mass number. The radius is 1.2 times ten to the negative 15 metres, times the cube root of "A".', caption: 'That makes the radius proportional to the cube root of the mass number. The radius is 1.2 × 10⁻¹⁵ m × ∛A.', show: ['r.0', 'sz.radius'], play: 'sz.b' },
         { say: 'Take gold-197. The cube root of 197 is 5.819, so the radius is 6.98 femtometres. The alpha particles of the gold foil experiment never came this close.', caption: 'Take gold-197. ∛197 = 5.819, so the radius is 6.98 fm. The alpha particles of the gold foil experiment never came this close.', play: 'sz.c' },
         { say: 'Now compare helium-4 with uranium-238. Uranium has almost 60 times as many nucleons. But its radius is only the cube root of 59.5 times as large. That is 3.90 times.', caption: 'Now compare helium-4 with uranium-238. Uranium has almost 60 times as many nucleons. But its radius is only ∛59.5 times as large. That is 3.90 times.', show: 'r.1', play: 'sz.d' },
@@ -133,30 +139,44 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The protons in a nucleus **repel** one another: 57.5 N for two that are 2.0 fm apart',
-            'The **strong nuclear force** attracts any two nucleons, with or without charge',
-            'It has a very **short range**, about $10^{-15}$ m',
-            'Heavy nuclei need **more neutrons** than protons, and very large nuclei are unstable',
-            'The radius of a nucleus is $r = 1.2 \\times 10^{-15} \\times \\sqrt[3]{A}$ m',
-            'Every nucleus has about the same **density**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['two protons, 2.0 fm', '→', '57.5 N apart'],
+            ['strong force', '→', 'any two nucleons'],
+            ['range', '≈', '10⁻¹⁵ m'],
+            ['heavy nuclei', '→', 'more neutrons'],
+            [{ text: 'r = 1.2 × 10⁻¹⁵ m × ∛A', on: true }],
+            ['every nucleus', '→', 'about the same density'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. The protons in a nucleus repel one another, with 57.5 newtons for two that are 2.0 femtometres apart.', caption: 'Here is what to remember. The protons in a nucleus repel one another, with 57.5 N for two that are 2.0 fm apart.', show: 'sum.0' },
-        { say: 'The strong nuclear force attracts any two nucleons, with or without charge.', show: 'sum.1' },
-        { say: 'It has a very short range, about ten to the negative 15 metres.', caption: 'It has a very short range, about 10⁻¹⁵ m.', show: 'sum.2' },
-        { say: 'Heavy nuclei need more neutrons than protons, and very large nuclei are unstable.', show: 'sum.3' },
-        { say: 'The radius of a nucleus is 1.2 times ten to the negative 15 metres, times the cube root of its mass number.', caption: 'The radius of a nucleus is 1.2 × 10⁻¹⁵ m × ∛A.', show: 'sum.4' },
-        { say: 'And every nucleus has about the same density.', show: 'sum.5' },
+        { say: 'So, to recap. The protons in a nucleus repel one another, with 57.5 newtons for two that are 2.0 femtometres apart.', caption: 'So, to recap. The protons in a nucleus repel one another, with 57.5 N for two that are 2.0 fm apart.', show: ['step', 'recap.0'] },
+        { say: 'The strong nuclear force attracts any two nucleons, with or without charge.', show: 'recap.1' },
+        { say: 'It has a very short range, about ten to the negative 15 metres.', caption: 'It has a very short range, about 10⁻¹⁵ m.', show: 'recap.2' },
+        { say: 'Heavy nuclei need more neutrons than protons, and very large nuclei are unstable.', show: 'recap.3' },
+        { say: 'The radius of a nucleus is 1.2 times ten to the negative 15 metres, times the cube root of its mass number.', caption: 'The radius of a nucleus is 1.2 × 10⁻¹⁵ m × ∛A.', show: 'recap.4' },
+        { say: 'And every nucleus has about the same density.', show: 'recap.5' },
+      ],
+    },
+    {
+      chapter: 'Back to the nucleus',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the nucleus', md: 'A stronger force holds it together.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['57.5 N', '→', 'the weight of about 6 kg'], ['strong force', '>', { text: 'the repulsion, up close', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the nucleus. Two protons two femtometres apart push each other away with about fifty-seven newtons. That is roughly the weight of a six kilogram bag, acting on a particle that is almost nothing.', show: ['end', 'ans.0'] },
+        { say: 'The strong nuclear force is stronger still, at that distance. It pulls every nucleon towards its neighbours, protons and neutrons alike, and holds the nucleus together.', show: 'ans.1' },
+        { say: 'But it only reaches about one femtometre, while the electric repulsion reaches across the whole nucleus. That is why very large nuclei need extra neutrons, and why the largest of all are unstable.' },
       ],
     },
   ],

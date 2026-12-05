@@ -68,26 +68,32 @@ const video: Explainer = {
   id: 'p20-3-2',
   lessonId: 'p20-3-2',
   title: 'Centripetal Force',
+  style: 'paper',
   thumbnail: 'whirl',
   summary:
     'An object that moves in a circle is accelerating towards the centre, so a real force must be pulling it there. See the tension that turns a ball on a string, watch what happens when the string breaks, and find the greatest speed at which friction can take a car round a bend.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Circular Motion', title: 'Centripetal Force', subtitle: 'What keeps it turning?' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Centripetal Force', md: 'Whirl a ball on a string, then let go.', question: 'Which way does it fly?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['spiral out?', '·', 'straight out?', '·', 'along the tangent?']] },
+      ],
       lines: [
-        { say: 'An object that moves round a circle is accelerating towards the centre, all the time. And Newton’s second law says that an acceleration needs a net force.', show: 'title' },
-        { say: 'So something must be pushing or pulling the object towards the centre. This lesson is about finding that something.' },
+        { say: 'Whirl a ball round your head on a string, faster and faster.', show: 'hook' },
+        { say: 'Then let go. Some people expect it to spiral outwards, others expect it to fly straight out from your hand.', show: 'x' },
+        { say: 'Which way does it really fly?', show: 'hook.question' },
+        { say: 'To answer that, we need the force that keeps an object turning in the first place. By the end of this video, you will be able to find that force, and say which real force provides it.' },
       ],
     },
     {
       chapter: 'A force towards the centre',
       layout: 'split',
       leftWidth: 540,
-      left: [whirl],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'a force towards the centre' }, whirl],
       right: [{ kind: 'math', id: 'f', size: 'md', lines: ['F_{\\text{net}} = ma \\qquad a_c = \\dfrac{v^2}{r}', '\\thc{F_c = \\dfrac{mv^2}{r}}', 'F_c = \\dfrac{0.5 \\times 4^2}{0.8} = \\thc{10\\ \\text{N}}'] }],
       lines: [
-        { say: 'Here is a ball of half a kilogram on a string, seen from above. It moves round a circle on a smooth table, at a steady four metres per second.', show: ['whirl', 'whirl.velocity', 'whirl.radius'], play: 'whirl.turn', playDelay: 4 },
+        { say: 'Here is a ball of half a kilogram on a string, seen from above. It moves round a circle on a smooth table, at a steady four metres per second.', show: ['step', 'whirl', 'whirl.velocity', 'whirl.radius'], play: 'whirl.turn', playDelay: 4 },
         { say: 'The ball has a centripetal acceleration of v squared over r, towards the centre. The net force on it is its mass times that acceleration.', show: ['whirl.accel', 'f.0'] },
         { say: 'So the net force points to the centre too, and its size is m v squared, over r. This net force is called the centripetal force.', hide: ['whirl.accel', 'whirl.radius'], show: ['whirl.net', 'f.1'] },
         { say: 'For this ball: 0.5, times four squared, over 0.8. That is ten newtons.', show: 'f.2' },
@@ -97,9 +103,9 @@ const video: Explainer = {
     {
       chapter: 'When the string breaks',
       layout: 'center',
-      main: [snap, { kind: 'math', id: 'max', size: 'md', lines: ['v = \\sqrt{\\dfrac{F_c\\, r}{m}} = \\sqrt{\\dfrac{40 \\times 0.8}{0.5}} = \\sqrt{64} = \\good{8\\ \\text{m/s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'when the string breaks' }, snap, { kind: 'math', id: 'max', size: 'md', lines: ['v = \\sqrt{\\dfrac{F_c\\, r}{m}} = \\sqrt{\\dfrac{40 \\times 0.8}{0.5}} = \\sqrt{64} = \\good{8\\ \\text{m/s}}'] }],
       lines: [
-        { say: 'This string breaks if its tension goes above forty newtons. Whirl the ball faster, and watch the tension grow.', show: ['snap', 'snap.velocity', 'snap.force', 'snap.meter'], play: 'snap.faster', playDelay: 4 },
+        { say: 'This string breaks if its tension goes above forty newtons. Whirl the ball faster, and watch the tension grow.', show: ['step', 'snap', 'snap.velocity', 'snap.force', 'snap.meter'], play: 'snap.faster', playDelay: 4 },
         { say: 'At eight metres per second, the tension has reached forty newtons. Twice the speed needs four times the force. Rearranging the formula gives that greatest speed directly.', show: 'max' },
         { say: 'Any faster, and the string breaks. Now nothing pulls the ball towards the centre, so nothing can turn it.', show: 'snap.trail', play: 'snap.breaks', playDelay: 3 },
         { say: 'By Newton’s first law, it carries on with the velocity it had at that instant: in a straight line, along the tangent to the circle. It does not fly straight outwards.' },
@@ -109,7 +115,7 @@ const video: Explainer = {
       chapter: 'A car on a bend',
       layout: 'split',
       leftWidth: 540,
-      left: [bend],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'a car on a bend' }, bend],
       right: [
         {
           kind: 'math',
@@ -119,7 +125,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'On a level road, there is no string. Only friction between the tyres and the road can push a car sideways. This car of twelve hundred kilograms takes a bend of radius fifty metres at fifteen metres per second.', show: ['bend', 'bend.velocity', 'bend.force'], play: 'bend.drive', playDelay: 6 },
+        { say: 'On a level road, there is no string. Only friction between the tyres and the road can push a car sideways. This car of twelve hundred kilograms takes a bend of radius fifty metres at fifteen metres per second.', show: ['step', 'bend', 'bend.velocity', 'bend.force'], play: 'bend.drive', playDelay: 6 },
         { say: 'The friction needed is m v squared over r: 5,400 newtons, towards the centre of the bend.', show: 'c.0' },
         { say: 'But static friction has a greatest value: the coefficient of friction, times the normal force. On a level road the normal force is the weight of the car, 11,772 newtons. With a coefficient of 0.6, the greatest friction is about 7,063 newtons.', show: ['c.1', 'bend.meter'] },
         { say: 'Now the car speeds up. The friction needed grows with the square of the speed. At 17.2 metres per second, it has reached the most that the road can give. The mass cancels, so this speed is the same for every car.', show: 'c.2', play: 'bend.limit', playDelay: 2 },
@@ -130,7 +136,7 @@ const video: Explainer = {
     {
       chapter: 'Which force does the job?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'which force does the job?' },
         {
           kind: 'table',
           id: 'jobs',
@@ -144,7 +150,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'So for every object that moves in a circle, ask which real force points to the centre. For the ball it was tension, and for the car it was friction.', show: ['jobs', 'jobs.0', 'jobs.1'] },
+        { say: 'So for every object that moves in a circle, ask which real force points to the centre. For the ball it was tension, and for the car it was friction.', show: ['step', 'jobs', 'jobs.0', 'jobs.1'] },
         { say: 'For the Moon it is gravity, and for clothes in a spinning drum it is the normal force of the drum. Never draw an extra force that pushes outwards. No such force acts.', show: ['jobs.2', 'jobs.3'] },
       ],
     },
@@ -167,26 +173,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Centripetal force is the **net force towards the centre**: $F_c = \\dfrac{mv^2}{r}$',
-            'A **real force** provides it: tension, friction, gravity or a normal force',
-            'If that force stops, the object moves off along the **tangent**',
-            'On a level bend, friction turns the car, and the greatest speed is $v = \\sqrt{\\mu_s g r}$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'F = m v² ÷ r', on: true }, '→', 'towards the centre'],
+            ['a real force', '→', 'tension, friction, gravity'],
+            ['force stops', '→', 'straight line, along the tangent'],
+            ['level bend', '→', 'v max = √(μ g r)'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. The centripetal force is the net force towards the centre: m v squared over r.', show: 'sum.0' },
-        { say: 'It is always provided by a real force: tension, friction, gravity or a normal force.', show: 'sum.1' },
-        { say: 'If that force stops, the object moves off in a straight line, along the tangent.', show: 'sum.2' },
-        { say: 'And on a level bend, friction turns the car. The greatest speed is the square root of mu g r.', show: 'sum.3' },
+        { say: 'So, to recap. The centripetal force is the net force towards the centre: m v squared over r.', show: ['step', 'recap.0'] },
+        { say: 'It is always provided by a real force, such as tension, friction, gravity or a normal force.', show: 'recap.1' },
+        { say: 'If that force stops, the object moves off in a straight line, along the tangent.', show: 'recap.2' },
+        { say: 'And on a level bend, friction turns the car. The greatest speed is the square root of mu g r.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the ball',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the ball', md: 'It flies off along the tangent.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['no string', '→', 'no force to the centre'], ['no net force', '→', { text: 'a straight line', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the ball. The string was the only force pulling it towards the centre.', show: ['end', 'ans.0'] },
+        { say: 'Once you let go, nothing pulls it sideways any more, so by Newton’s first law it keeps the velocity it had at that moment, and moves in a straight line.', show: 'ans.1' },
+        { say: 'That velocity points along the tangent. So the ball does not spiral outwards, and it does not fly straight out from your hand. It flies off along the tangent, from the point where you let go.' },
       ],
     },
   ],

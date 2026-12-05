@@ -165,8 +165,10 @@ function ElView({ el, st, area, crowded, leftWidth }: { el: El; st: ElState | un
 
 function Column({ els, state, area, className, leftWidth = LEFT }: { els: El[] | undefined; state: FrameState; area: Area; className: string; leftWidth?: number }) {
   const list = els ?? [];
+  // A step badge sits above the column, so the column keeps clear of it.
+  const stepped = list.some((e) => e.kind === 'step');
   return (
-    <div className={className}>
+    <div className={className} style={stepped ? { paddingTop: 30, boxSizing: 'border-box' } : undefined}>
       {list.map((el) => (
         <ElView key={el.id} el={el} st={state.els[el.id]} area={area} crowded={list.filter((e) => e.kind !== 'step').length > 1} leftWidth={leftWidth} />
       ))}

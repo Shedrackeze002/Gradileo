@@ -96,24 +96,30 @@ const video: Explainer = {
   id: 'p30-1-2',
   lessonId: 'p30-1-2',
   title: 'Impulse',
+  style: 'paper',
   thumbnail: 'sim',
   summary:
     'A force changes momentum, and how much depends on how long it acts. Watch a push fill a momentum bar, see a large force for a short time match a small force for a long time, find the force of a kick, and learn why an airbag, which makes a stop last longer, makes the force smaller.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Momentum and Impulse', title: 'Impulse', subtitle: 'How a force changes momentum' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Impulse', md: 'To catch a hard ball, you pull your hands back.', question: 'Why does pulling back make it sting less?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['stiff hands', '→', 'sting', '·', 'hands pulled back', '→', 'soft']] },
+      ],
       lines: [
-        { say: 'A cricketer who catches a fast ball draws the hands back as the ball arrives. A car has a front that is built to crumple. Both do the same thing. They make a change in momentum take longer.', show: 'title' },
-        { say: 'To see why that helps, we need one idea: impulse.' },
+        { say: 'Catch a hard ball with stiff hands, and it stings.', show: 'hook' },
+        { say: 'Catch the same ball while pulling your hands back with it, and it hardly hurts at all.', show: 'x' },
+        { say: 'The ball arrives just as fast either way, and it ends up stopped either way. So why does pulling back make it sting less?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to work out the force of a catch, a kick or a crash, and see why a slower stop is a gentler one.' },
       ],
     },
     {
       chapter: 'A force changes momentum',
       layout: 'center',
-      main: [pushed, { kind: 'math', id: 'imp', size: 'md', lines: ['\\text{impulse} = F\\Delta t = \\opp{4 \\times 2} = \\opp{8\\ \\text{N·s}}', '\\thc{F\\Delta t = \\Delta p = m(v - u)}'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'force × time' }, pushed, { kind: 'math', id: 'imp', size: 'md', lines: ['\\text{impulse} = F\\Delta t = \\opp{4 \\times 2} = \\opp{8\\ \\text{N·s}}', '\\thc{F\\Delta t = \\Delta p = m(v - u)}'] }],
       lines: [
-        { say: 'This cart of two kilograms is at rest, so it has no momentum. Now a steady push of four newtons acts on it for two seconds. Watch the momentum bar.', show: ['sim', 'sim.velocity', 'sim.bars', 'sim.clock'], play: 'sim.push', playDelay: 8.5 },
+        { say: 'This cart of two kilograms is at rest, so it has no momentum. Now a steady push of four newtons acts on it for two seconds. Watch the momentum bar.', show: ['step', 'sim', 'sim.velocity', 'sim.bars', 'sim.clock'], play: 'sim.push', playDelay: 8.5 },
         { say: 'While the push acted, the momentum grew steadily. After two seconds it was eight kilogram metres per second. Then the push stopped, and the momentum stayed the same.', focus: 'sim.cart' },
         { say: 'The force multiplied by the time for which it acts is called the impulse. Four newtons for two seconds is an impulse of eight newton seconds.', show: 'imp.0' },
         { say: 'And that is exactly the change in momentum. The impulse of the net force on an object equals the change in its momentum. This is Newton’s second law, written another way.', show: 'imp.1' },
@@ -123,9 +129,9 @@ const video: Explainer = {
     {
       chapter: 'Force and time',
       layout: 'center',
-      main: [twoWays, { kind: 'math', id: 'same', size: 'md', lines: ['\\adj{6 \\times 1 = 6\\ \\text{N·s}} \\qquad \\opp{2 \\times 3 = 6\\ \\text{N·s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a little for long, or a lot for short' }, twoWays, { kind: 'math', id: 'same', size: 'md', lines: ['\\adj{6 \\times 1 = 6\\ \\text{N·s}} \\qquad \\opp{2 \\times 3 = 6\\ \\text{N·s}}'] }],
       lines: [
-        { say: 'The impulse depends on two things: how large the force is, and how long it acts. Here are two carts of two kilograms each. Cart A gets a push of six newtons for one second. Cart B gets only two newtons, but for three seconds.', show: ['sim', 'sim.velocity', 'sim.bars'] },
+        { say: 'The impulse depends on two things: how large the force is, and how long it acts. Here are two carts of two kilograms each. Cart A gets a push of six newtons for one second. Cart B gets only two newtons, but for three seconds.', show: ['step', 'sim', 'sim.velocity', 'sim.bars'] },
         { say: 'Watch the two momentum bars.', play: 'sim.go', playDelay: 0.3, wait: 1.6 },
         { say: 'Six times one is six newton seconds. Two times three is six newton seconds. The impulses are equal, so both carts end with the same momentum, and the same velocity.', show: 'same' },
         { say: 'A small force for a long time can do the same as a large force for a short time.' },
@@ -134,9 +140,9 @@ const video: Explainer = {
     {
       chapter: 'Finding the force',
       layout: 'center',
-      main: [kick, { kind: 'math', id: 'f', size: 'md', lines: ['F = \\dfrac{\\Delta p}{\\Delta t} = \\dfrac{0.5 \\times (20 - 0)}{0.01} = \\opp{1000\\ \\text{N}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the average force' }, kick, { kind: 'math', id: 'f', size: 'md', lines: ['F = \\dfrac{\\Delta p}{\\Delta t} = \\dfrac{0.5 \\times (20 - 0)}{0.01} = \\opp{1000\\ \\text{N}}'] }],
       lines: [
-        { say: 'Turn the equation round, and it gives the force. A ball of half a kilogram is at rest. A boot kicks it, and the ball leaves at twenty metres per second. The boot touches the ball for only one hundredth of a second.', show: ['sim', 'sim.velocity', 'sim.bars'] },
+        { say: 'Turn the equation round, and it gives the force. A ball of half a kilogram is at rest. A boot kicks it, and the ball leaves at twenty metres per second. The boot touches the ball for only one hundredth of a second.', show: ['step', 'sim', 'sim.velocity', 'sim.bars'] },
         { say: 'Here is the kick, slowed down.', play: 'sim.kick', playDelay: 0.4, wait: 2.6 },
         { say: 'The change in momentum is 0.5 times twenty, which is ten kilogram metres per second. Divide by the time, 0.01 seconds, and the average force is one thousand newtons.', show: 'f' },
         { say: 'That is about the weight of a person of one hundred kilograms, from a single kick. A short time means a large force.' },
@@ -145,9 +151,9 @@ const video: Explainer = {
     {
       chapter: 'Making a stop safer',
       layout: 'center',
-      main: [stops, { kind: 'text', id: 'rule', size: 'md', md: 'The same $\\Delta p$ over a **longer time** needs a **smaller force**' }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'a longer stop' }, stops, { kind: 'text', id: 'rule', size: 'md', md: 'The same $\\Delta p$ over a **longer time** needs a **smaller force**' }],
       lines: [
-        { say: 'Now use the idea the other way. In a crash, a passenger must lose all of the momentum that the passenger had. Nothing can change that. What a designer can change is the time.', show: ['sim', 'sim.velocity', 'sim.bars'] },
+        { say: 'Now use the idea the other way. In a crash, a passenger must lose all of the momentum that the passenger had. Nothing can change that. What a designer can change is the time.', show: ['step', 'sim', 'sim.velocity', 'sim.bars'] },
         { say: 'These two carts have the same mass, two kilograms, and the same velocity, so they have the same momentum to lose. Cart A is stopped in half a second. Cart B is stopped in two seconds. Watch the red arrows.', play: 'sim.go', playDelay: 11.5 },
         { say: 'Both carts lost eight kilogram metres per second, so the impulse was the same. But the stop that took four times as long needed only a quarter of the force: four newtons, not sixteen.', show: 'rule' },
       ],
@@ -155,12 +161,12 @@ const video: Explainer = {
     {
       chapter: 'An airbag',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'an airbag' },
         { kind: 'math', id: 'bag', size: 'md', lines: ['\\Delta p = 70 \\times 15 = 1050\\ \\text{kg·m/s}', '\\text{dashboard:}\\quad F = \\dfrac{1050}{0.01} = \\bad{105\\,000\\ \\text{N}}', '\\text{airbag:}\\quad F = \\dfrac{1050}{0.25} = \\good{4200\\ \\text{N}}'] },
         { kind: 'callout', id: 'trap', tone: 'mistake', title: 'A common mistake', md: 'The airbag does **not** reduce the impulse. It spreads the same impulse over a longer time.' },
       ],
       lines: [
-        { say: 'Here it is with the numbers of a real crash. A passenger of seventy kilograms moves at fifteen metres per second, and is brought to rest. The momentum to lose is seventy times fifteen, which is 1,050.', show: 'bag.0' },
+        { say: 'Here it is with the numbers of a real crash. A passenger of seventy kilograms moves at fifteen metres per second, and is brought to rest. The momentum to lose is seventy times fifteen, which is 1,050.', show: ['step', 'bag.0'] },
         { say: 'Without an airbag, the passenger hits the dashboard and stops in one hundredth of a second. The average force is one hundred and five thousand newtons.', show: 'bag.1' },
         { say: 'An airbag makes the stop last a quarter of a second. Now the force is 4,200 newtons. The stop takes twenty-five times as long, so the force is twenty-five times smaller.', show: 'bag.2' },
         { say: 'Take care with the words. The airbag does not reduce the impulse, because the change in momentum is the same. It spreads the same impulse over a longer time. Seat belts, crumple zones and helmets all work this way.', show: 'trap' },
@@ -185,26 +191,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Impulse** = force × time: $F\\Delta t$, in N·s',
-            'Impulse = **change in momentum**: $F\\Delta t = m(v - u)$',
-            'Average force: $F = \\Delta p \\div \\Delta t$',
-            'A **longer** stop needs a **smaller** force: airbags, crumple zones, helmets',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'J = F Δt', on: true }, '→', 'N·s'],
+            ['impulse of the net force', '=', 'Δp'],
+            ['average force', '=', 'Δp ÷ Δt'],
+            ['longer stop', '→', 'smaller force'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Impulse is force multiplied by time, in newton seconds.', show: 'sum.0' },
-        { say: 'The impulse of the net force equals the change in momentum.', show: 'sum.1' },
-        { say: 'So the average force is the change in momentum, divided by the time.', show: 'sum.2' },
-        { say: 'And when a stop is made to last longer, the same change in momentum needs a smaller force.', show: 'sum.3' },
+        { say: 'So, to recap. Impulse is force multiplied by time, in newton seconds.', show: ['step', 'recap.0'] },
+        { say: 'The impulse of the net force equals the change in momentum.', show: 'recap.1' },
+        { say: 'So the average force is the change in momentum, divided by the time.', show: 'recap.2' },
+        { say: 'And when a stop is made to last longer, the same change in momentum needs a smaller force.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the catch',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the catch', md: 'A longer stop needs a smaller force.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['same ball', '→', 'same Δp'], ['twice the time', '→', { text: 'half the force', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the catch. Whether your hands are stiff or soft, the ball goes from its full speed to a stop, so its change in momentum is the same.', show: ['end', 'ans.0'] },
+        { say: 'That change equals the force times the time. Pulling your hands back makes the stop last longer, so the force on your hands is smaller. Twice the time means half the force.', show: 'ans.1' },
+        { say: 'The same idea is in a goalkeeper’s gloves, a bicycle helmet and the crumple zone of a car. Each one makes a stop last a little longer, so the force is a little smaller.' },
       ],
     },
   ],

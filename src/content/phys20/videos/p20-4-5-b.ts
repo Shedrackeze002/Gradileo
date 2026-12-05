@@ -80,6 +80,7 @@ const video: Explainer = {
   id: 'p20-4-5-b',
   lessonId: 'p20-4-5',
   title: 'Reflection and Echoes, Part 2: Superposition and Interference',
+  style: 'paper',
   thumbnailTitle: 'Interference',
   thumbnail: 'room',
   summary:
@@ -87,18 +88,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Oscillations and Waves', title: 'Superposition and Interference', subtitle: 'When two waves meet' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Superposition', md: 'Noise-cancelling headphones make a noisy train go quiet.', question: 'How can adding more sound make things quieter?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['noise', '+', 'more sound', '→', 'quiet?']] },
+      ],
       lines: [
-        { say: 'Two balls that meet head on bounce apart. Two waves that meet head on do something no solid object can do.', show: 'title' },
-        { say: 'They pass straight through each other. This lesson is about what happens while they overlap.' },
+        { say: 'Put on a pair of noise-cancelling headphones on a noisy train, and the rumble of the engine almost disappears.', show: 'hook' },
+        { say: 'But the headphones do not block the noise. They make sound of their own.', show: 'x' },
+        { say: 'How can adding more sound make things quieter?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know what happens when two waves meet, and you will be able to answer that.' },
       ],
     },
     {
       chapter: 'Two crests',
       layout: 'center',
-      main: [crests, { kind: 'math', id: 'm', size: 'md', lines: ['5 + 3 = \\good{8\\ \\text{cm}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'two crests' }, crests, { kind: 'math', id: 'm', size: 'md', lines: ['5 + 3 = \\good{8\\ \\text{cm}}'] }],
       lines: [
-        { say: 'Send two pulses along a rope from opposite ends, towards each other.', show: 'crests', play: 'crests.in' },
+        { say: 'Send two pulses along a rope from opposite ends, towards each other.', show: ['step', 'crests'], play: 'crests.in' },
         { say: 'One is a crest five centimetres high, and the other is a crest three centimetres high. What does the rope do where they meet?', show: 'crests.heights' },
         { say: 'Watch the rope where they overlap. The dashed outlines show each pulse on its own.', hide: 'crests.heights', show: ['crests.pulses', 'crests.sum'], play: 'crests.meet' },
         { say: 'At the instant they overlap exactly, the rope is eight centimetres above its rest position: five plus three.', show: 'm.0' },
@@ -109,9 +115,9 @@ const video: Explainer = {
     {
       chapter: 'A crest and a trough',
       layout: 'center',
-      main: [mixed, { kind: 'math', id: 'n', size: 'md', lines: ['5 + ({-3}) = \\thc{2\\ \\text{cm}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a crest and a trough' }, mixed, { kind: 'math', id: 'n', size: 'md', lines: ['5 + ({-3}) = \\thc{2\\ \\text{cm}}'] }],
       lines: [
-        { say: 'Now turn the second pulse over. The crest of five centimetres meets a trough three centimetres deep.', show: 'mixed', play: 'mixed.in' },
+        { say: 'Now turn the second pulse over. The crest of five centimetres meets a trough three centimetres deep.', show: ['step', 'mixed'], play: 'mixed.in' },
         { say: 'Count a displacement above the rest position as positive, and one below it as negative. So these two are plus five, and minus three.', show: 'mixed.heights' },
         { say: 'Let them meet.', hide: 'mixed.heights', show: ['mixed.pulses', 'mixed.sum'], play: 'mixed.meet' },
         { say: 'Five plus negative three is two. The rope is only two centimetres above its rest position, which is less than the crest alone. This is destructive interference.', show: 'n.0' },
@@ -121,9 +127,9 @@ const video: Explainer = {
     {
       chapter: 'Do waves that cancel disappear?',
       layout: 'center',
-      main: [equal],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'do waves that cancel disappear?' }, equal],
       lines: [
-        { say: 'What if the crest and the trough are the same size? Watch closely.', show: ['equal', 'equal.pulses'], play: ['equal.in'] },
+        { say: 'What if the crest and the trough are the same size? Watch closely.', show: ['step', 'equal', 'equal.pulses'], play: ['equal.in'] },
         { say: 'Here they come.', play: 'equal.meet' },
         { say: 'For an instant, the rope is completely flat. The two pulses have cancelled.' },
         { say: 'But look at how the rope is moving at that instant. It is moving faster than at any other time. The energy of the two pulses has not vanished: it is all in the motion of the rope.', show: 'equal.motion' },
@@ -133,9 +139,9 @@ const video: Explainer = {
     {
       chapter: 'Two speakers',
       layout: 'center',
-      main: [room],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'two speakers' }, room],
       lines: [
-        { say: 'Interference explains a strange effect. Two loudspeakers play the same note, in step, and the sound spreads out from each in circles. Each circle here is a crest.', show: 'room', play: 'room.play', playDelay: 2 },
+        { say: 'Interference explains a strange effect. Two loudspeakers play the same note, in step, and the sound spreads out from each in circles. Each circle here is a crest.', show: ['step', 'room'], play: 'room.play', playDelay: 2 },
         { say: 'Walk across the room, and the sound is loud in some places and quiet in others. What matters at each place is how far the sound has come from each speaker.', show: 'room.paths' },
         { say: 'This listener is three metres from speaker A, and 4.25 metres from speaker B. The path difference is 1.25 metres. The wavelength of this sound is 0.5 metres, so that is two and a half wavelengths.', show: 'room.difference' },
         { say: 'The extra half wavelength means that a crest from one speaker arrives with a trough from the other. Here are the two waves as they reach the listener, and their sum.', show: 'room.traces', play: 'room.on', playDelay: 4 },
@@ -165,26 +171,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Superposition**: where waves overlap, add their displacements',
-            '**Constructive**: crest on crest. **Destructive**: crest on trough',
-            'Waves that cancel carry on **unchanged** afterwards',
-            'Path difference: whole $\\lambda$ is loud; an odd number of half $\\lambda$ is quiet',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['overlap', '→', 'add the displacements'],
+            ['crest on crest', '→', 'constructive'],
+            ['crest on trough', '→', 'destructive'],
+            ['waves that cancel', '→', 'carry on unchanged'],
+            [{ text: 'path difference', on: true }, '→', 'whole λ loud', '·', 'odd ½ λ quiet'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. The principle of superposition: where waves overlap, add their displacements.', show: 'sum.0' },
-        { say: 'Crest on crest is constructive interference, and crest on trough is destructive.', show: 'sum.1' },
-        { say: 'Waves that cancel are not destroyed. They carry on unchanged afterwards.', show: 'sum.2' },
-        { say: 'And for two sources in step, a path difference of a whole number of wavelengths is loud, and an odd number of half wavelengths is quiet.', show: 'sum.3' },
+        { say: 'So, to recap. The principle of superposition: where waves overlap, add their displacements.', show: ['step', 'recap.0'] },
+        { say: 'Crest on crest is constructive interference.', show: 'recap.1' },
+        { say: 'Crest on trough is destructive interference.', show: 'recap.2' },
+        { say: 'Waves that cancel are not destroyed. They carry on unchanged afterwards.', show: 'recap.3' },
+        { say: 'And for two sources in step, a path difference of a whole number of wavelengths is loud, and an odd number of half wavelengths is quiet.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the headphones',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the headphones', md: 'They add the noise upside down.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['noise crest', '+', 'added trough', '→', '0'], ['your music', '→', { text: 'not cancelled', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the headphones. A tiny microphone picks up the noise outside, and the headphones play the same sound, turned upside down.', show: ['end', 'ans.0'] },
+        { say: 'Where a crest of the noise meets a trough of the new sound, the displacements add to almost zero. That is destructive interference, happening right at your ear.', show: 'ans.1' },
+        { say: 'The music you are listening to is not cancelled, because the headphones copy only the outside noise. It works best on steady low sounds, like the rumble of an engine.' },
       ],
     },
   ],

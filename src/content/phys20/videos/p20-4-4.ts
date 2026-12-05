@@ -75,24 +75,30 @@ const video: Explainer = {
   id: 'p20-4-4',
   lessonId: 'p20-4-4',
   title: 'Wave Properties',
+  style: 'paper',
   thumbnail: 'flick',
   summary:
     'A wave carries energy from place to place while the medium only vibrates. Watch a pulse run along a rope, compare a transverse wave with a longitudinal one, freeze a wave to read its amplitude and its wavelength, and count waves past a pier to find the frequency and the period.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Oscillations and Waves', title: 'Wave Properties', subtitle: 'Describing a wave' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Wave Properties', md: 'A stadium wave races round the stands.', question: 'Does anyone actually travel round the stadium?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['the wave', '→', 'goes round'], ['each fan', '→', '?']] },
+      ],
       lines: [
-        { say: 'A sound crosses a room. A ripple crosses a pond. In each case something travels, but it is not the air, and it is not the water.', show: 'title' },
-        { say: 'This lesson is about what does travel, and how to measure it.' },
+        { say: 'At a big match, the crowd starts a stadium wave. It races round the stands, section after section.', show: 'hook' },
+        { say: 'Thousands of people are involved, and the wave goes all the way round in well under a minute.', show: 'x' },
+        { say: 'But does anyone actually travel round the stadium?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to answer that, and describe any wave with a few measurements.' },
       ],
     },
     {
       chapter: 'What a wave is',
       layout: 'center',
-      main: [flick],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'what a wave is' }, flick],
       lines: [
-        { say: 'Flick one end of a long rope, and a hump runs along it to the other end. Watch the marked piece of the rope as the hump goes by.', show: ['flick', 'flick.particle'], play: 'flick.go', playDelay: 3 },
+        { say: 'Flick one end of a long rope, and a hump runs along it to the other end. Watch the marked piece of the rope as the hump goes by.', show: ['step', 'flick', 'flick.particle'], play: 'flick.go', playDelay: 3 },
         { say: 'The piece of rope moved up, and came back down. It went nowhere along the rope. What travelled was the disturbance, and the energy that goes with it.' },
         { say: 'That is a wave: a disturbance that carries energy from one place to another, without carrying matter. A mechanical wave needs a medium to travel through, such as a rope, water, or air.' },
       ],
@@ -100,9 +106,9 @@ const video: Explainer = {
     {
       chapter: 'Two kinds of wave',
       layout: 'center',
-      main: [kinds],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'two kinds of wave' }, kinds],
       lines: [
-        { say: 'Shake the end of the rope steadily, and it sends out a steady train of waves. Do the same to the air in a tube, with a plate that pushes and pulls.', show: 'kinds', play: 'kinds.start' },
+        { say: 'Shake the end of the rope steadily, and it sends out a steady train of waves. Do the same to the air in a tube, with a plate that pushes and pulls.', show: ['step', 'kinds'], play: 'kinds.start' },
         { say: 'Waves are sorted by the way the medium vibrates. On the rope, each piece moves up and down, at right angles to the direction of travel. This is a transverse wave.', show: 'kinds.particle', focus: 'kinds.rope', play: 'kinds.on' },
         { say: 'In the tube, each particle of air moves back and forth, along the direction of travel. This is a longitudinal wave. Sound is a wave like this.', focus: 'kinds.air', play: 'kinds.slow' },
         { say: 'A transverse wave has crests and troughs. A longitudinal wave has compressions, where the medium is squeezed together, and rarefactions, where it is spread out.', show: 'kinds.labels' },
@@ -111,9 +117,9 @@ const video: Explainer = {
     {
       chapter: 'Amplitude and wavelength',
       layout: 'center',
-      main: [snapshot, { kind: 'math', id: 'r', size: 'md', lines: ['A = \\thc{3\\ \\text{cm}} \\qquad \\lambda = 2.5 - 0.5 = \\brand{2\\ \\text{m}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'amplitude and wavelength' }, snapshot, { kind: 'math', id: 'r', size: 'md', lines: ['A = \\thc{3\\ \\text{cm}} \\qquad \\lambda = 2.5 - 0.5 = \\brand{2\\ \\text{m}}'] }],
       lines: [
-        { say: 'Here is a wave on a rope. To measure it, freeze it. A picture of a wave at one instant is called a snapshot.', show: 'snap', play: 'snap.run' },
+        { say: 'Here is a wave on a rope. To measure it, freeze it. A picture of a wave at one instant is called a snapshot.', show: ['step', 'snap'], play: 'snap.run' },
         { say: 'The amplitude, capital A, is the greatest displacement of the medium from its rest position: the height of a crest. Here it is three centimetres.', show: 'snap.amplitude' },
         { say: 'The wavelength is the length of one complete wave: from one crest to the next. Its symbol is the Greek letter lambda.', show: 'snap.wavelength' },
         { say: 'On this rope the crests are at 0.5 metres, and at 2.5 metres. So the wavelength is two metres.', show: 'r.0' },
@@ -122,9 +128,9 @@ const video: Explainer = {
     {
       chapter: 'Period and frequency',
       layout: 'center',
-      main: [pier, { kind: 'math', id: 'f', size: 'md', lines: ['f = \\dfrac{10}{25} = \\good{0.4\\ \\text{Hz}} \\qquad T = \\dfrac{25}{10} = \\thc{2.5\\ \\text{s}} \\qquad \\brand{f = \\dfrac{1}{T}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'period and frequency' }, pier, { kind: 'math', id: 'f', size: 'md', lines: ['f = \\dfrac{10}{25} = \\good{0.4\\ \\text{Hz}} \\qquad T = \\dfrac{25}{10} = \\thc{2.5\\ \\text{s}} \\qquad \\brand{f = \\dfrac{1}{T}}'] }],
       lines: [
-        { say: 'The other two measurements are about time. Stand at the end of a pier, and count the waves that pass in 25 seconds.', show: ['pier', 'pier.count', 'pier.clock'], play: 'pier.count', playDelay: 5 },
+        { say: 'The other two measurements are about time. Stand at the end of a pier, and count the waves that pass in 25 seconds.', show: ['step', 'pier', 'pier.count', 'pier.clock'], play: 'pier.count', playDelay: 5 },
         { say: 'Ten complete waves passed in 25 seconds. The frequency is the number of waves that pass a point each second: ten over 25, which is 0.4 hertz.', show: 'f.0' },
         { say: 'The period is the time for one complete wave to pass: 25 over ten, which is 2.5 seconds. As for any oscillation, the frequency is one over the period.' },
       ],
@@ -132,9 +138,9 @@ const video: Explainer = {
     {
       chapter: 'A length, or a time?',
       layout: 'center',
-      main: [pier],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'a length, or a time?' }, pier],
       lines: [
-        { say: 'Be careful not to mix up the wavelength and the period. The wavelength is a length. It is measured along the wave, at one instant.', show: ['pier', 'pier.wavelength'] },
+        { say: 'Be careful not to mix up the wavelength and the period. The wavelength is a length. It is measured along the wave, at one instant.', show: ['step', 'pier', 'pier.wavelength'] },
         { say: 'The period is a time. It is measured at one place, by watching one point of the medium go up, down, and back up again.', show: 'pier.particle', play: 'pier.watch' },
         { say: 'So check the label on the horizontal axis of a graph of a wave. If it is a distance, one cycle is a wavelength. If it is a time, one cycle is a period.' },
       ],
@@ -158,26 +164,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **wave** carries energy through a medium whose particles only vibrate',
-            '**Transverse**: across the direction of travel; **longitudinal**: along it',
-            '**Amplitude**: height of a crest; **wavelength** $\\lambda$: length of one wave',
-            '**Period** $T$: time for one wave to pass; $f = \\dfrac{1}{T}$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['a wave', '→', 'carries energy', '·', 'particles only vibrate'],
+            ['transverse', '→', 'across', '·', 'longitudinal', '→', 'along'],
+            ['amplitude', '=', 'crest height', '·', 'wavelength', '=', 'one wave'],
+            [{ text: 'f = 1 ÷ T', on: true }, '→', 'T = time for one wave'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A wave carries energy through a medium whose particles only vibrate.', show: 'sum.0' },
-        { say: 'In a transverse wave the medium vibrates across the direction of travel, and in a longitudinal wave, along it.', show: 'sum.1' },
-        { say: 'The amplitude is the height of a crest, and the wavelength is the length of one complete wave.', show: 'sum.2' },
-        { say: 'And the period is the time for one wave to pass, with the frequency equal to one over the period.', show: 'sum.3' },
+        { say: 'So, to recap. A wave carries energy through a medium whose particles only vibrate.', show: ['step', 'recap.0'] },
+        { say: 'In a transverse wave the medium vibrates across the direction of travel, and in a longitudinal wave, along it.', show: 'recap.1' },
+        { say: 'The amplitude is the height of a crest, and the wavelength is the length of one complete wave.', show: 'recap.2' },
+        { say: 'And the period is the time for one wave to pass, with the frequency equal to one over the period.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the stadium',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the stadium', md: 'The wave travels, and the people stay put.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['the pattern', '→', 'goes round'], ['each fan', '→', { text: 'stands and sits', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the stadium. Each fan only stands up and sits down again, in the same seat.', show: ['end', 'ans.0'] },
+        { say: 'The pattern travels round the stands, but nobody travels with it. That is exactly how a wave works: it carries energy along, while each part of the medium only vibrates about its place.', show: 'ans.1' },
+        { say: 'It is a transverse wave, since people move up and down while the wave moves sideways. Scientists who studied videos of crowds found that it usually rolls at about twenty seats a second.' },
       ],
     },
   ],

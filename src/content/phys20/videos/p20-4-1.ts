@@ -81,24 +81,30 @@ const video: Explainer = {
   id: 'p20-4-1',
   lessonId: 'p20-4-1',
   title: 'Simple Harmonic Motion',
+  style: 'paper',
   thumbnail: 'trace',
   summary:
     'A mass on a spring moves back and forth through a middle position, over and over. Watch an oscillation, name its equilibrium position, displacement and amplitude, time its period and frequency, and see the moving mass trace its own displacement-time graph.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Oscillations and Waves', title: 'Simple Harmonic Motion', subtitle: 'Describing an oscillation' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Simple Harmonic Motion', md: 'A child on a swing goes back and forth, again and again.', question: 'How do we describe a motion that keeps repeating?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['there', '→', 'back', '→', 'there again']] },
+      ],
       lines: [
-        { say: 'A child on a swing, a guitar string, and a mass on a spring all do the same thing. They move back and forth through a middle position, over and over.', show: 'title' },
-        { say: 'This lesson gives you the words and the measurements for a motion like that.' },
+        { say: 'A child on a swing goes forwards, then back, then forwards again, over and over.', show: 'hook' },
+        { say: 'The same kind of motion turns up everywhere, from a guitar string to a car bouncing on its springs.', show: 'x' },
+        { say: 'How do we describe a motion that keeps repeating itself?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to describe any oscillation with a few numbers, and read them from a graph.' },
       ],
     },
     {
       chapter: 'An oscillation',
       layout: 'center',
-      main: [bob],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'an oscillation' }, bob],
       lines: [
-        { say: 'Here is a block on a spring. Pull it eight centimetres to the right of where it rests, and hold it there.', show: 'bob', play: 'bob.ready' },
+        { say: 'Here is a block on a spring. Pull it eight centimetres to the right of where it rests, and hold it there.', show: ['step', 'bob'], play: 'bob.ready' },
         { say: 'Now let go. The block moves back through the middle, out to the other side, and back again, over and over. A motion like this is called an oscillation.', play: 'bob.go', playDelay: 1 },
         { say: 'The place where the block rests when it is not oscillating is the equilibrium position. The net force on it there is zero.', show: 'bob.amplitude' },
         { say: 'The displacement, x, is how far the block is from equilibrium at some instant. Watch it change: positive on the right, negative on the left.', show: 'bob.displacement', play: 'bob.again', playDelay: 4 },
@@ -110,10 +116,10 @@ const video: Explainer = {
       chapter: 'Period and frequency',
       layout: 'split',
       leftWidth: 560,
-      left: [timer],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'period and frequency' }, timer],
       right: [{ kind: 'math', id: 'p', size: 'md', lines: ['T = \\dfrac{8}{20} = \\thc{0.4\\ \\text{s}}', 'f = \\dfrac{20}{8} = \\good{2.5\\ \\text{Hz}}', '\\brand{f = \\dfrac{1}{T} \\qquad T = \\dfrac{1}{f}}'] }],
       lines: [
-        { say: 'This mass hangs on a spring, and it starts at the top. One complete oscillation takes it down to the bottom, and back up to the top. Here is one, slowed down.', show: ['timer', 'timer.amplitude'], play: 'timer.one', playDelay: 9 },
+        { say: 'This mass hangs on a spring, and it starts at the top. One complete oscillation takes it down to the bottom, and back up to the top. Here is one, slowed down.', show: ['step', 'timer', 'timer.amplitude'], play: 'timer.one', playDelay: 9 },
         { say: 'The time for one complete oscillation is the period, capital T, in seconds. To measure it well, time many oscillations. Count twenty of them.', show: ['timer.count', 'timer.clock'], play: 'timer.twenty', playDelay: 8 },
         { say: 'Twenty oscillations took eight seconds. So the period is eight over twenty: 0.4 seconds for each one.', show: 'p.0' },
         { say: 'The frequency, f, is the number of complete oscillations each second, in hertz. Twenty over eight is 2.5 hertz.', show: 'p.1' },
@@ -123,9 +129,9 @@ const video: Explainer = {
     {
       chapter: 'The displacement-time graph',
       layout: 'center',
-      main: [trace, { kind: 'math', id: 'g', size: 'md', lines: ['A = \\brand{4\\ \\text{cm}} \\qquad T = 2.5 - 0.5 = \\thc{2\\ \\text{s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the displacement-time graph' }, trace, { kind: 'math', id: 'g', size: 'md', lines: ['A = \\brand{4\\ \\text{cm}} \\qquad T = 2.5 - 0.5 = \\thc{2\\ \\text{s}}'] }],
       lines: [
-        { say: 'A graph of displacement against time shows the whole motion at a glance. Let this mass draw its own. It starts at equilibrium, moving up.', show: ['trace', 'trace.graph'], play: 'trace.go', playDelay: 7 },
+        { say: 'A graph of displacement against time shows the whole motion at a glance. Let this mass draw its own. It starts at equilibrium, moving up.', show: ['step', 'trace', 'trace.graph'], play: 'trace.go', playDelay: 7 },
         { say: 'The graph is a smooth wave shape. It rises as the mass rises, and it falls as the mass falls.' },
         { say: 'Read the amplitude from the height of the graph. It reaches four centimetres above zero, and four below. So the amplitude is four centimetres.', show: 'trace.amplitude' },
         { say: 'Read the period from one peak to the next. The first peak is at 0.5 seconds, and the next is at 2.5 seconds. One complete cycle takes two seconds.', show: 'g.0' },
@@ -134,9 +140,9 @@ const video: Explainer = {
     {
       chapter: 'Four amplitudes',
       layout: 'center',
-      main: [four, { kind: 'math', id: 'd', size: 'md', lines: ['4 \\times 5 = 20\\ \\text{cm each} \\qquad 2 \\times 6 = 12\\ \\text{oscillations} \\qquad 12 \\times 20 = \\good{240\\ \\text{cm}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'four amplitudes' }, four, { kind: 'math', id: 'd', size: 'md', lines: ['4 \\times 5 = 20\\ \\text{cm each} \\qquad 2 \\times 6 = 12\\ \\text{oscillations} \\qquad 12 \\times 20 = \\good{240\\ \\text{cm}}'] }],
       lines: [
-        { say: 'How far does an oscillating mass travel? Follow one oscillation of this block. Its amplitude is five centimetres.', show: ['four', 'four.amplitude'] },
+        { say: 'How far does an oscillating mass travel? Follow one oscillation of this block. Its amplitude is five centimetres.', show: ['step', 'four', 'four.amplitude'] },
         { say: 'From one extreme, in to the middle. Out to the other extreme. Back to the middle. And out to where it started. That is four amplitudes of distance.', play: 'four.one' },
         { say: 'So each oscillation covers four times five: twenty centimetres. This block has a frequency of two hertz. How far does it travel in six seconds?', show: ['four.count', 'four.clock'], play: 'four.six', playDelay: 8 },
         { say: 'Two oscillations each second, for six seconds, is twelve oscillations. And twelve times twenty is 240 centimetres.', show: 'd.0' },
@@ -161,26 +167,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'An **oscillation** is a motion back and forth through an equilibrium position',
-            'The **amplitude** is the greatest displacement, measured from equilibrium',
-            'Period and frequency: $f = \\dfrac{1}{T}$',
-            'One complete oscillation covers **four amplitudes**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['oscillation', '→', 'back and forth through equilibrium'],
+            ['amplitude', '=', 'greatest displacement'],
+            ['period T', '·', { text: 'f = 1 ÷ T', on: true }],
+            ['one oscillation', '=', '4 amplitudes'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. An oscillation is a motion back and forth through an equilibrium position.', show: 'sum.0' },
-        { say: 'The amplitude is the greatest displacement, measured from equilibrium to one extreme.', show: 'sum.1' },
-        { say: 'The period is the time for one oscillation, and the frequency is one over the period.', show: 'sum.2' },
-        { say: 'And one complete oscillation covers four amplitudes of distance.', show: 'sum.3' },
+        { say: 'So, to recap. An oscillation is a motion back and forth through an equilibrium position.', show: ['step', 'recap.0'] },
+        { say: 'The amplitude is the greatest displacement, measured from equilibrium to one extreme.', show: 'recap.1' },
+        { say: 'The period is the time for one oscillation, and the frequency is one over the period.', show: 'recap.2' },
+        { say: 'And one complete oscillation covers four amplitudes of distance.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the swing',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the swing', md: 'Amplitude, period and frequency describe it.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['how far', '→', 'amplitude', '·', 'how long', '→', 'period'], ['quartz watch crystal', '→', { text: '32 768 Hz', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the swing. The amplitude tells how far it goes from the lowest point, the period tells how long one swing there and back takes, and the frequency tells how many swings happen each second.', show: ['end', 'ans.0'] },
+        { say: 'The same numbers describe much faster oscillations too. The tiny quartz crystal in a watch oscillates thirty-two thousand seven hundred and sixty-eight times a second, and the watch counts those oscillations to keep time.', show: 'ans.1' },
       ],
     },
   ],

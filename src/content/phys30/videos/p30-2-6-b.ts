@@ -65,6 +65,7 @@ const video: Explainer = {
   id: 'p30-2-6-b',
   lessonId: 'p30-2-6',
   title: 'Emf and Internal Resistance',
+  style: 'paper',
   thumbnailTitle: 'Internal Resistance',
   thumbnail: 'cell',
   summary:
@@ -72,18 +73,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'Emf and Internal Resistance', subtitle: 'The volts a battery loses' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Emf and Internal Resistance', md: 'Start a car with the headlights on, and they dim for a moment.', question: 'Why should the starter motor dim the lights?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['starter motor on', '→', { text: 'lights dim', on: true }]] },
+      ],
       lines: [
-        { say: 'Connect a voltmeter across a new 1.5 volt cell, and it reads 1.5 volts. Now make the cell light a lamp, and the reading drops a little.', show: 'title' },
-        { say: 'Nothing is wrong with the cell. The cell has a resistance of its own.' },
+        { say: 'Sit in a car at night with the headlights on, and turn the key to start the engine.', show: 'hook' },
+        { say: 'For a second or two, while the starter motor turns, the headlights go dim. Then they brighten again.', show: 'x' },
+        { say: 'The battery has not changed. So why should the starter motor dim the lights?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to explain it with the battery’s own resistance, and work out how much voltage is lost inside it.' },
       ],
     },
     {
       chapter: 'Lost volts',
       layout: 'center',
-      main: [cell(true), { kind: 'text', id: 'emf', md: 'The **emf**, $\\varepsilon$, is the energy the battery gives to each coulomb of charge.' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'lost volts' }, cell(true), { kind: 'text', id: 'emf', md: 'The **emf**, $\\varepsilon$, is the energy the battery gives to each coulomb of charge.' }],
       lines: [
-        { say: 'Here is a battery, drawn with what is inside it. Its emf is 12 volts. That is the energy it gives to each coulomb of charge.', show: ['cell', 'emf'] },
+        { say: 'Here is a battery, drawn with what is inside it. Its emf is 12 volts. That is the energy it gives to each coulomb of charge.', show: ['step', 'cell', 'emf'] },
         { say: 'The materials inside the battery resist the current too. This is the internal resistance, and here it is 0.5 ohms.' },
         { say: 'With the switch open, there is no current. A voltmeter across the terminals reads the full emf: 12 volts.', show: 'cell.terminal' },
         { say: 'Now close the switch. The charge has to pass through the battery as well as the resistor, and the voltmeter reading drops to 11 volts.', show: ['cell.charges', 'cell.current'], play: 'cell.on', playDelay: 1 },
@@ -93,7 +99,7 @@ const video: Explainer = {
     {
       chapter: 'Terminal potential difference',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'terminal potential difference' },
         cell(false),
         {
           kind: 'math',
@@ -103,7 +109,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The internal resistance acts like a small resistor in series with the rest of the circuit. So the emf drives the current through both resistances. And the potential difference across the terminals is the emf, minus the lost volts.', show: ['cell', 'cell.charges', 'cell.current', 'cell.terminal', 'cell.lost', 'm.0'], play: 'cell.run' },
+        { say: 'The internal resistance acts like a small resistor in series with the rest of the circuit. So the emf drives the current through both resistances. And the potential difference across the terminals is the emf, minus the lost volts.', show: ['step', 'cell', 'cell.charges', 'cell.current', 'cell.terminal', 'cell.lost', 'm.0'], play: 'cell.run' },
         { say: 'Here the emf is 12 volts, and the total resistance is 5.5 plus 0.5, which is 6 ohms. So the current is 2 amperes.', show: 'm.1', play: 'cell.brief' },
         { say: 'The lost volts are 2 amperes times 0.5 ohms: 1 volt. That leaves 11 volts at the terminals, which is also the potential difference across the resistor.', play: 'cell.run' },
       ],
@@ -111,9 +117,9 @@ const video: Explainer = {
     {
       chapter: 'A larger current',
       layout: 'center',
-      main: [car, { kind: 'text', id: 'same', md: 'The emf stays at 12 V. The **terminal** potential difference falls.' }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a larger current' }, car, { kind: 'text', id: 'same', md: 'The emf stays at 12 V. The **terminal** potential difference falls.' }],
       lines: [
-        { say: 'A larger current means more lost volts. Here the same battery lights the headlights of a car. The current is 2 amperes, and the terminals are at 11 volts.', show: ['car', 'car.charges', 'car.current', 'car.terminal', 'car.lost'], play: 'car.run' },
+        { say: 'A larger current means more lost volts. Here the same battery lights the headlights of a car. The current is 2 amperes, and the terminals are at 11 volts.', show: ['step', 'car', 'car.charges', 'car.current', 'car.terminal', 'car.lost'], play: 'car.run' },
         { say: 'Now switch on the starter motor, on a second branch. It draws a very large current from the same battery. Watch the voltmeter, and the headlights.', play: 'car.start' },
         { say: 'The battery now supplies 10.8 amperes, so 5.4 volts are lost inside it. Only 6.6 volts are left at the terminals, and the headlights dim.', play: 'car.on' },
         { say: 'The emf has not changed. It is still 12 volts. What falls is the terminal potential difference.', show: 'same', play: 'car.brief' },
@@ -122,9 +128,9 @@ const video: Explainer = {
     {
       chapter: 'Finding the internal resistance',
       layout: 'center',
-      main: [find, { kind: 'math', id: 'f', size: 'md', lines: ['I = 8.4 \\div 7 = \\thc{1.2\\ \\text{A}}', 'r = \\dfrac{9.0 - 8.4}{1.2} = \\thc{0.5\\ \\Omega}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'finding the internal resistance' }, find, { kind: 'math', id: 'f', size: 'md', lines: ['I = 8.4 \\div 7 = \\thc{1.2\\ \\text{A}}', 'r = \\dfrac{9.0 - 8.4}{1.2} = \\thc{0.5\\ \\Omega}'] }],
       lines: [
-        { say: 'Two voltmeter readings are enough to find the internal resistance of a battery. With no current, the voltmeter reads the emf: 9.0 volts.', show: ['find', 'find.terminal'] },
+        { say: 'Two voltmeter readings are enough to find the internal resistance of a battery. With no current, the voltmeter reads the emf: 9.0 volts.', show: ['step', 'find', 'find.terminal'] },
         { say: 'Now connect a 7 ohm resistor. The reading falls to 8.4 volts.', show: 'find.charges', play: 'find.on', playDelay: 1 },
         { say: 'Those 8.4 volts are across the resistor. So the current is 8.4 divided by 7, which is 1.2 amperes.', show: ['f.0', 'find.current'], play: 'find.run' },
         { say: 'The lost volts are 9.0 minus 8.4: 0.6 volts. Divide them by the current, and the internal resistance is 0.5 ohms.', show: 'f.1', play: 'find.run' },
@@ -133,12 +139,12 @@ const video: Explainer = {
     {
       chapter: 'Wasted power',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'wasted power' },
         cell(false),
         { kind: 'math', id: 'w', size: 'md', lines: ['P_R = I^2R = 2^2 \\times 5.5 = \\opp{22\\ \\text{W}}', 'P_r = I^2r = 2^2 \\times 0.5 = \\opp{2\\ \\text{W}}'] },
       ],
       lines: [
-        { say: 'The internal resistance also wastes energy, and it heats the battery. In the first circuit, the power of the resistor is the current squared times its resistance: 2 squared times 5.5, which is 22 watts.', show: ['cell', 'cell.charges', 'cell.energy', 'cell.current', 'cell.power', 'w.0'], play: 'cell.run' },
+        { say: 'The internal resistance also wastes energy, and it heats the battery. In the first circuit, the power of the resistor is the current squared times its resistance: 2 squared times 5.5, which is 22 watts.', show: ['step', 'cell', 'cell.charges', 'cell.energy', 'cell.current', 'cell.power', 'w.0'], play: 'cell.run' },
         { say: 'Inside the battery, 2 squared times 0.5 is 2 watts, and it is wasted as heat. Together they make 24 watts, which is the emf times the current.', show: 'w.1', play: 'cell.run' },
       ],
     },
@@ -161,28 +167,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The **emf**, $\\varepsilon$, is the energy a battery gives to each coulomb',
-            'A battery has an **internal resistance**, $r$, in series with the circuit: $\\varepsilon = I(R + r)$',
-            'The terminal potential difference is $V = \\varepsilon - Ir$',
-            'It equals the emf only when there is **no current**',
-            'The power wasted inside the battery is $I^2r$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['emf', '→', 'energy for each coulomb'],
+            ['internal resistance r', '→', 'in series'],
+            [{ text: 'V = ε − I r', on: true }],
+            ['no current', '→', 'V = ε'],
+            ['wasted', '=', 'I² r'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. The emf is the energy a battery gives to each coulomb of charge.', show: 'sum.0' },
-        { say: 'A battery has an internal resistance, in series with the rest of the circuit.', show: 'sum.1' },
-        { say: 'The terminal potential difference is the emf, minus the lost volts.', show: 'sum.2' },
-        { say: 'It equals the emf only when there is no current.', show: 'sum.3' },
-        { say: 'And the power wasted inside the battery is the current squared, times the internal resistance.', show: 'sum.4' },
+        { say: 'So, to recap. The emf is the energy a battery gives to each coulomb of charge.', show: ['step', 'recap.0'] },
+        { say: 'A battery has an internal resistance, in series with the rest of the circuit.', show: 'recap.1' },
+        { say: 'The terminal potential difference is the emf, minus the lost volts.', show: 'recap.2' },
+        { say: 'It equals the emf only when there is no current.', show: 'recap.3' },
+        { say: 'And the power wasted inside the battery is the current squared, times the internal resistance.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the headlights',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the headlights', md: 'A huge current means huge lost volts.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['starter', '→', 'a very large I'], ['lost volts I r', '→', { text: 'less V for the lights', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the car. The starter motor draws a very large current, often well over a hundred amperes.', show: ['end', 'ans.0'] },
+        { say: 'Even a small internal resistance then takes a big share of the voltage. With two hundredths of an ohm and a hundred and fifty amperes, the lost volts are three volts, so the terminal voltage drops from about twelve to about nine.', show: 'ans.1' },
+        { say: 'The headlights are connected across those same terminals, so they get less voltage and dim. Once the engine starts, the current falls, and the lights brighten again.' },
       ],
     },
   ],

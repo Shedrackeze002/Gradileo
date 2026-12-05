@@ -99,6 +99,7 @@ const video: Explainer = {
   id: 'p20-3-7-b',
   lessonId: 'p20-3-7',
   title: 'Power, Part 2: Efficiency',
+  style: 'paper',
   thumbnailTitle: 'Efficiency',
   thumbnail: 'motor',
   summary:
@@ -106,21 +107,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Work and Energy', title: 'Efficiency', subtitle: 'How much of the energy does the job' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Efficiency', md: 'A car engine burns fuel to move the car.', question: 'How much of the fuel’s energy actually moves it?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['fuel energy in', '→', 'motion', '+', 'heat']] },
+      ],
       lines: [
-        { say: 'No machine turns all the energy it takes in into useful work.', show: 'title' },
-        { say: 'Friction, air resistance and electrical resistance change part of it into thermal energy, and some becomes sound. Efficiency tells you how much is left to do the job.' },
+        { say: 'Every litre of petrol holds a large amount of chemical energy. A car engine burns it to move the car along.', show: 'hook' },
+        { say: 'But the engine also gets very hot, and so do the exhaust and the radiator.', show: 'x' },
+        { say: 'So how much of the fuel’s energy actually moves the car?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to measure how well any machine turns its input into useful work.' },
       ],
     },
     {
       chapter: 'Useful and wasted energy',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'useful and wasted energy' },
         motor,
         { kind: 'math', id: 'e', size: 'md', lines: ['\\thc{\\text{efficiency} = \\dfrac{\\text{useful energy out}}{\\text{total energy in}} \\times 100\\%} \\qquad \\dfrac{800}{1000} \\times 100\\% = \\good{80\\%}'] },
       ],
       lines: [
-        { say: 'A motor pulls a load up a shaft. The load weighs 160 newtons, and the rails of the shaft rub on it with forty newtons of friction. So the motor must pull with 200 newtons.', show: 'motor', play: 'motor.ready', playDelay: 6 },
+        { say: 'A motor pulls a load up a shaft. The load weighs 160 newtons, and the rails of the shaft rub on it with forty newtons of friction. So the motor must pull with 200 newtons.', show: ['step', 'motor'], play: 'motor.ready', playDelay: 6 },
         { say: 'Watch where the energy goes as the load rises through five metres.', show: 'motor.energy', play: 'motor.up', playDelay: 2 },
         { say: 'The motor supplied 1,000 joules. But only 800 joules are stored in the height of the load. That is the useful energy, because lifting the load is the job of the machine.' },
         { say: 'The other 200 joules were wasted: friction changed them into thermal energy. The useful energy and the wasted energy always add up to the energy supplied.' },
@@ -131,10 +137,10 @@ const video: Explainer = {
       chapter: 'A hoist',
       layout: 'split',
       leftWidth: 620,
-      left: [hoist],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'a hoist' }, hoist],
       right: [{ kind: 'math', id: 'h', size: 'md', lines: ['E_{\\text{out}} = mgh = \\hyp{490.5\\ \\text{J}}', 'E_{\\text{in}} = \\opp{650\\ \\text{J}}', '\\dfrac{490.5}{650} \\times 100\\% = \\good{75.5\\%}'] }],
       lines: [
-        { say: 'An electric hoist uses 650 joules of electrical energy to lift a load of ten kilograms through five metres. What is its efficiency?', show: ['hoist', 'hoist.energy'], play: 'hoist.ready', playDelay: 5 },
+        { say: 'An electric hoist uses 650 joules of electrical energy to lift a load of ten kilograms through five metres. What is its efficiency?', show: ['step', 'hoist', 'hoist.energy'], play: 'hoist.ready', playDelay: 5 },
         { say: 'The useful energy out is the potential energy that the load gains: ten, times 9.81, times five, which is 490.5 joules.', show: 'h.0', play: 'hoist.up' },
         { say: 'The total energy in is 650 joules. So the efficiency is 490.5 over 650, times 100 percent: 75.5 percent.', show: ['h.1', 'h.2'] },
         { say: 'The same ratio works with powers: the useful power out, over the total power in.' },
@@ -144,10 +150,10 @@ const video: Explainer = {
       chapter: 'Efficiency as a decimal',
       layout: 'split',
       leftWidth: 620,
-      left: [lifter],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'efficiency as a decimal' }, lifter],
       right: [{ kind: 'math', id: 't', size: 'md', lines: ['P_{\\text{out}} = 0.75 \\times 800 = \\good{600\\ \\text{W}}', 'W = mgh = \\hyp{11\\,772\\ \\text{J}}', 't = \\dfrac{11\\,772}{600} = \\thc{19.6\\ \\text{s}}'] }],
       lines: [
-        { say: 'When you know the efficiency, use it as a decimal. A motor takes in electrical energy at 800 watts, and it is 75 percent efficient. How long does it take to lift a load of 150 kilograms through eight metres?', show: ['lifter', 'lifter.energy', 'lifter.clock'], play: 'lifter.ready', playDelay: 9 },
+        { say: 'When you know the efficiency, use it as a decimal. A motor takes in electrical energy at 800 watts, and it is 75 percent efficient. How long does it take to lift a load of 150 kilograms through eight metres?', show: ['step', 'lifter', 'lifter.energy', 'lifter.clock'], play: 'lifter.ready', playDelay: 9 },
         { say: 'Multiply the input by the efficiency to find the useful output. 0.75 times 800 is 600 watts of useful power.', show: 't.0' },
         { say: 'The useful work is m g h: 150, times 9.81, times eight, which is 11,772 joules.', show: 't.1' },
         { say: 'The time is the work over the power: 11,772 over 600, which is 19.6 seconds. Watch the lift, and the clock.', show: 't.2', play: 'lifter.up', playDelay: 7 },
@@ -157,10 +163,10 @@ const video: Explainer = {
       chapter: 'The energy a fuel must supply',
       layout: 'split',
       leftWidth: 620,
-      left: [hill],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'the energy a fuel must supply' }, hill],
       right: [{ kind: 'math', id: 'f', size: 'md', lines: ['E_{\\text{out}} = mgh = \\opp{588\\,600\\ \\text{J}}', 'E_{\\text{in}} = \\dfrac{588\\,600}{0.25}', 'E_{\\text{in}} = \\thc{2\\,354\\,400\\ \\text{J}}'] }],
       lines: [
-        { say: 'To find an input, go the other way. The engine of a car of twelve hundred kilograms is 25 percent efficient. The car climbs a hill fifty metres high, at a steady speed.', show: ['hill', 'hill.energy', 'hill.velocity', 'hill.height'], play: 'hill.climb', playDelay: 4 },
+        { say: 'To find an input, go the other way. The engine of a car of twelve hundred kilograms is 25 percent efficient. The car climbs a hill fifty metres high, at a steady speed.', show: ['step', 'hill', 'hill.energy', 'hill.velocity', 'hill.height'], play: 'hill.climb', playDelay: 4 },
         { say: 'Counting only the work done against gravity, the useful energy out is m g h: 1,200, times 9.81, times fifty, which is 588,600 joules.', show: 'f.0' },
         { say: 'That is only a quarter of the energy that the fuel supplies. To find the input, divide the useful output by the efficiency: 588,600 over 0.25.', show: 'f.1' },
         { say: 'The fuel must supply 2,354,400 joules, which is about 2,354 kilojoules. Three quarters of it leaves the engine as thermal energy.', show: 'f.2' },
@@ -186,26 +192,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Efficiency $= \\dfrac{\\text{useful energy out}}{\\text{total energy in}} \\times 100\\%$, and the same with powers',
-            'Useful output $=$ efficiency $\\times$ input, with the efficiency as a decimal',
-            'Input $=$ useful output $\\div$ efficiency',
-            'An efficiency is always **less than 100%**: the rest becomes thermal energy',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'efficiency', on: true }, '=', 'useful out ÷ total in', '×', '100%'],
+            ['useful out', '=', 'input × efficiency'],
+            ['input', '=', 'useful out ÷ efficiency'],
+            ['always', '<', '100%', '→', 'the rest is heat'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Efficiency is the useful energy out, over the total energy in, times 100 percent. The same ratio works with powers.', show: 'sum.0' },
-        { say: 'To find the useful output, multiply the input by the efficiency, as a decimal.', show: 'sum.1' },
-        { say: 'To find the input, divide the useful output by the efficiency.', show: 'sum.2' },
-        { say: 'And an efficiency is always less than 100 percent. The rest becomes thermal energy.', show: 'sum.3' },
+        { say: 'So, to recap. Efficiency is the useful energy out, over the total energy in, times one hundred percent. The same ratio works with powers.', show: ['step', 'recap.0'] },
+        { say: 'To find the useful output, multiply the input by the efficiency, as a decimal.', show: 'recap.1' },
+        { say: 'To find the input, divide the useful output by the efficiency.', show: 'recap.2' },
+        { say: 'And an efficiency is always less than one hundred percent. The rest becomes thermal energy.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the car',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the car', md: 'Only about a quarter to a third.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['petrol engine', '→', 'a quarter to a third'], ['electric motor', '→', { text: 'about 90%', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the car. A typical petrol engine turns only about a quarter to a third of the fuel’s energy into useful work.', show: ['end', 'ans.0'] },
+        { say: 'The rest leaves as heat, through the exhaust and the radiator. An electric motor, by comparison, often turns around ninety percent of its electrical energy into work.', show: 'ans.1' },
+        { say: 'That is why engineers fight for every percent of efficiency: a small gain, over millions of cars, saves an enormous amount of fuel.' },
       ],
     },
   ],

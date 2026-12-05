@@ -94,24 +94,30 @@ const video: Explainer = {
   id: 'p20-2-2',
   lessonId: 'p20-2-2',
   title: 'Newton’s Laws of Motion',
+  style: 'paper',
   thumbnail: 'sim',
   summary:
     'Three laws link every force to the motion it causes. See an object with no net force keep its velocity, find an acceleration from a net force, watch two carts push each other with equal forces, and find out why you feel heavier in a lift that is speeding up.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Dynamics', title: 'Newton’s Laws of Motion', subtitle: 'Three laws that link force and motion' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Newton’s Laws of Motion', md: 'A lift starts upwards, and you feel heavier.', question: 'Has your weight really changed?' },
+        { kind: 'cards', id: 'lift', size: 'md', rows: [['lift speeds up going up', '→', 'you feel heavier']] },
+      ],
       lines: [
-        { say: 'For two thousand years, people believed that a moving object needs a force to keep it moving. After all, everything they pushed soon stopped.', show: 'title' },
-        { say: 'Isaac Newton saw that the stopping was itself the work of a force. He wrote three laws that still predict the motion of everything from tennis balls to spacecraft.' },
+        { say: 'Step into a lift and press the button for the top floor.', show: 'hook' },
+        { say: 'As it starts to move up, you feel yourself pressed into the floor, a little heavier than before.', show: 'lift' },
+        { say: 'Has your weight really changed?', show: 'hook.question' },
+        { say: 'For two thousand years, people believed a moving object needs a force to keep it moving. Isaac Newton wrote three laws that replaced that idea. By the end of this video, you will know all three, and they will explain the lift.' },
       ],
     },
     {
       chapter: 'The first law',
       layout: 'center',
-      main: [coast, { kind: 'text', id: 'first', size: 'md', md: '**First law:** with no net force, an object keeps its velocity.' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the first law' }, coast, { kind: 'text', id: 'first', size: 'md', md: '**First law:** with no net force, an object keeps its velocity.' }],
       lines: [
-        { say: 'Two pucks are sent off at four metres per second. One slides on smooth ice, with no net force on it. The other slides on a rough floor.', show: ['sim', 'sim.velocity', 'sim.strobe'], play: 'sim.go', playDelay: 7 },
+        { say: 'Two pucks are sent off at four metres per second. One slides on smooth ice, with no net force on it. The other slides on a rough floor.', show: ['step', 'sim', 'sim.velocity', 'sim.strobe'], play: 'sim.go', playDelay: 7 },
         { say: 'The puck on the floor stopped, because friction acted on it. The puck on the ice kept its velocity. That is the first law: an object stays at rest, or keeps moving at a constant velocity, unless a net force acts on it.', show: 'first', focus: 'sim.ice' },
         { say: 'This tendency to keep the same velocity is called inertia, and mass is the measure of it.' },
       ],
@@ -119,9 +125,9 @@ const video: Explainer = {
     {
       chapter: 'The second law',
       layout: 'center',
-      main: [parcel, { kind: 'math', id: 'second', size: 'md', lines: ['F_{\\text{net}} = ma \\qquad\\Rightarrow\\qquad a = \\dfrac{F_{\\text{net}}}{m} = \\dfrac{60 - 40}{40} = \\good{0.5\\ \\text{m/s}^2}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the second law' }, parcel, { kind: 'math', id: 'second', size: 'md', lines: ['F_{\\text{net}} = ma \\qquad\\Rightarrow\\qquad a = \\dfrac{F_{\\text{net}}}{m} = \\dfrac{60 - 40}{40} = \\good{0.5\\ \\text{m/s}^2}'] }],
       lines: [
-        { say: 'The second law says what a net force does. The acceleration is the net force divided by the mass, and it points the way the net force points. This parcel of forty kilograms is pushed with sixty newtons, against forty newtons of friction.', show: ['sim', 'sim.net', 'sim.velocity', 'sim.readout'], play: 'sim.go', playDelay: 11 },
+        { say: 'The second law says what a net force does. The acceleration is the net force divided by the mass, and it points the way the net force points. This parcel of forty kilograms is pushed with sixty newtons, against forty newtons of friction.', show: ['step', 'sim', 'sim.net', 'sim.velocity', 'sim.readout'], play: 'sim.go', playDelay: 11 },
         { say: 'Find the net force first: sixty minus forty is twenty newtons. Then divide by the mass. Twenty over forty is 0.5 metres per second squared.', show: 'second', focus: 'sim.parcel' },
         { say: 'A common mistake is to use the push alone. But friction takes away forty of its sixty newtons, and only the twenty that are left speed the parcel up.' },
       ],
@@ -129,9 +135,9 @@ const video: Explainer = {
     {
       chapter: 'The third law',
       layout: 'center',
-      main: [crash, { kind: 'text', id: 'third', size: 'md', md: '**Third law:** forces come in pairs, **equal** in size, **opposite** in direction, on **different** objects.' }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the third law' }, crash, { kind: 'text', id: 'third', size: 'md', md: '**Third law:** forces come in pairs, **equal** in size, **opposite** in direction, on **different** objects.' }],
       lines: [
-        { say: 'The third law is about pairs of forces. Watch a heavy cart hit a light one, in slow motion.', show: ['sim', 'sim.velocity'], play: 'sim.hit', playDelay: 2.6 },
+        { say: 'The third law is about pairs of forces. Watch a heavy cart hit a light one, in slow motion.', show: ['step', 'sim', 'sim.velocity'], play: 'sim.hit', playDelay: 2.6 },
         { say: 'While they touched, the heavy cart pushed the light one forwards, and the light cart pushed the heavy one back, with a force of exactly the same size. When A pushes on B, B pushes on A, equally hard, the opposite way.', show: 'third', focus: 'sim' },
         { say: 'The light cart came off worse, but not because the force on it was larger. The same force acted on a smaller mass, and gave it a larger acceleration. And the two forces never cancel, because they act on different objects.', focus: 'sim.light' },
       ],
@@ -140,14 +146,14 @@ const video: Explainer = {
       chapter: 'In a lift',
       layout: 'split',
       leftWidth: 520,
-      left: [lift],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'in a lift' }, lift],
       right: [
         { kind: 'math', id: 'law', size: 'md', lines: ['F_N - mg = ma', 'F_N = m(g + a)'] },
         { kind: 'math', id: 'up', size: 'md', lines: ['\\adj{60 \\times (9.81 + 2) = 708.6\\ \\text{N}}'] },
         { kind: 'math', id: 'down', size: 'md', lines: ['\\adj{60 \\times (9.81 - 2) = 468.6\\ \\text{N}}'] },
       ],
       lines: [
-        { say: 'A person of sixty kilograms stands on a scale in a lift. Two forces act on them: their weight, 588.6 newtons, downwards, and the normal force of the scale, upwards. At rest, the two are equal.', show: 'sim', play: 'sim.rest', playDelay: 3 },
+        { say: 'A person of sixty kilograms stands on a scale in a lift. Two forces act on them: their weight, 588.6 newtons, downwards, and the normal force of the scale, upwards. At rest, the two are equal.', show: ['step', 'sim'], play: 'sim.rest', playDelay: 3 },
         { say: 'Now the lift speeds up, at two metres per second squared. For an upward acceleration, the net force must point up, so the normal force must be greater than the weight.', show: ['sim.velocity', 'sim.readout', 'sim.net'], play: 'sim.up', playDelay: 5 },
         { say: 'Take up as positive. The normal force minus m g equals m "a". So the normal force is m, times g plus "a": sixty times 11.81, which is 708.6 newtons. That is what the scale reads, and the person feels heavier.', show: ['law', 'up'] },
         { say: 'Next, the lift rises at a steady velocity. There is no acceleration, so the scale reads the true weight again, although the lift is still moving.', play: 'sim.steady', playDelay: 2 },
@@ -174,26 +180,41 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**First law:** with no net force, an object keeps its velocity',
-            '**Second law:** $F_{\\text{net}} = ma$, so find the net force first',
-            '**Third law:** forces come in equal and opposite pairs, on **different** objects',
-            'Vertical motion, with up as positive: $F_{\\text{up}} - mg = ma$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['first law', '→', 'no net force, no change in velocity'],
+            ['second law', '→', { text: 'F net = m a', on: true }],
+            ['third law', '→', 'equal and opposite pairs, on different objects'],
+            ['vertical', '→', 'upward force − mg = ma'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. The first law: with no net force, an object keeps its velocity.', show: 'sum.0' },
-        { say: 'The second law: the net force equals the mass times the acceleration. Always find the net force first.', show: 'sum.1' },
-        { say: 'The third law: forces come in pairs that are equal in size and opposite in direction, and they act on different objects.', show: 'sum.2' },
-        { say: 'And for vertical motion, with up as positive, the upward force minus m g equals m "a".', show: 'sum.3' },
+        { say: 'So, to recap. The first law: with no net force, an object keeps its velocity.', show: ['step', 'recap.0'] },
+        { say: 'The second law: the net force equals the mass times the acceleration. Always find the net force first.', show: 'recap.1' },
+        { say: 'The third law: forces come in pairs that are equal in size and opposite in direction, and they act on different objects.', show: 'recap.2' },
+        { say: 'And for vertical motion, with up as positive, the upward force minus m g equals m "a".', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the lift',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the lift', md: 'The floor pushes harder.' },
+        { kind: 'bars', id: 'bars', items: [{ label: 'Your weight, 60 kg', value: 589, tone: 'adj', note: '60 × 9.81 = 589 N' }, { label: 'Push of the floor', value: 679, tone: 'opp', note: '60 × (9.81 + 1.5) = 679 N' }] },
+      ],
+      lines: [
+        { say: 'Now back to the lift. Say your mass is sixty kilograms, and the lift speeds up at one and a half metres per second squared.', show: 'end' },
+        { say: 'Your weight is sixty times 9.81, which is 589 newtons, and that has not changed.', show: 'bars.0' },
+        { say: 'But to give you that upward acceleration, the floor must push up with more than your weight: N minus m g equals m a, so N is 679 newtons.', show: 'bars.1' },
+        { say: 'You feel that extra push from the floor, and a bathroom scale in the lift would read it. Your weight is the same. What changed is the normal force.' },
       ],
     },
   ],

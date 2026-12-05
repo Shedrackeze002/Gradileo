@@ -41,24 +41,30 @@ const video: Explainer = {
   id: 'p10-2-4',
   lessonId: 'p10-2-4',
   title: 'Mass, Weight and Gravity',
+  style: 'paper',
   thumbnail: 'sim',
   summary:
     'Mass and weight are not the same thing. Watch the same kilogram dropped on Earth and on the Moon, see why one kilogram and three kilograms fall together, and use weight = mass × g to find the weight of an object on another world.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Newton’s Laws', title: 'Mass, Weight and Gravity', subtitle: 'Why you would weigh less on the Moon' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Mass, Weight and Gravity', md: 'The same backpack, on Earth and on the Moon.', question: 'Is it lighter on the Moon?' },
+        { kind: 'art', id: 'art', height: 220, items: [{ draw: 'earth', label: 'Earth', size: 1.05 }, { draw: 'moon', label: 'Moon', size: 0.8 }] },
+      ],
       lines: [
-        { say: 'On the Moon, an astronaut can leap several metres, wearing a heavy backpack that would be a struggle to lift on Earth. The backpack has not lost any of its contents.', show: 'title' },
-        { say: 'What has changed is how hard gravity pulls on it. To make sense of this, we need two ideas that everyday speech mixes up: mass, and weight.' },
+        { say: 'An astronaut packs a heavy backpack on Earth. It is a real struggle to lift.', show: ['hook', 'art.0'] },
+        { say: 'On the Moon, wearing that same backpack, the astronaut can bound along in great leaps.', show: 'art.1' },
+        { say: 'Nothing has been taken out of the backpack. So is it lighter on the Moon, or not?', show: 'hook.question' },
+        { say: 'The answer depends on what you mean by lighter. By the end of this video, you will be able to answer it exactly, using two ideas that everyday speech mixes up: mass, and weight.' },
       ],
     },
     {
       chapter: 'Mass and weight',
       layout: 'center',
-      main: [worlds, { kind: 'text', id: 'mw', size: 'md', md: '**Mass**: the amount of matter, in **kg**. **Weight**: the pull of gravity, in **N**.' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'mass and weight' }, worlds, { kind: 'text', id: 'mw', size: 'md', md: '**Mass**: the amount of matter, in **kg**. **Weight**: the pull of gravity, in **N**.' }],
       lines: [
-        { say: 'Here is the same ball in two places, on Earth and on the Moon. Its mass is one kilogram. Mass is the amount of matter in an object, and it is the same wherever the object is.', show: 'sim' },
+        { say: 'Here is the same ball in two places, on Earth and on the Moon. Its mass is one kilogram. Mass is the amount of matter in an object, and it is the same wherever the object is.', show: ['step', 'sim'] },
         { say: 'Weight is different. Weight is the force of gravity on the object. On Earth, gravity pulls this ball down with nine point eight newtons. On the Moon, the pull is only one point six newtons.', play: 'sim.weigh', playDelay: 6.5 },
         { say: 'Now let go of both, and watch them for one second.', show: ['sim.velocity', 'sim.clock', 'sim.strobe'], play: 'sim.drop', playDelay: 1.6 },
         { say: 'On Earth, the larger weight pulled the ball down far more quickly. The mass is the same in both places, but the weight is not.', focus: 'sim.left' },
@@ -68,9 +74,9 @@ const video: Explainer = {
     {
       chapter: 'Gravitational field strength',
       layout: 'center',
-      main: [together, { kind: 'math', id: 'wmg', size: 'md', lines: ['\\text{weight} = \\text{mass} \\times g \\qquad W = mg = 3 \\times 9.8 = \\good{29.4\\ \\text{N}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'g, the field strength' }, together, { kind: 'math', id: 'wmg', size: 'md', lines: ['\\text{weight} = \\text{mass} \\times g \\qquad W = mg = 3 \\times 9.8 = \\good{29.4\\ \\text{N}}'] }],
       lines: [
-        { say: 'How strong is the pull? On Earth, gravity pulls on every kilogram with nine point eight newtons. This number is called the gravitational field strength, and its symbol is g.', show: 'sim', play: 'sim.weigh', playDelay: 4 },
+        { say: 'How strong is the pull? On Earth, gravity pulls on every kilogram with nine point eight newtons. This number is called the gravitational field strength, and its symbol is g.', show: ['step', 'sim'], play: 'sim.weigh', playDelay: 4 },
         { say: 'So a mass of one kilogram has a weight of nine point eight newtons, and three kilograms has three times as much. Weight equals mass times g. Three times nine point eight is twenty-nine point four newtons.', show: 'wmg' },
         { say: 'Does the heavier ball fall faster? Watch.', show: ['sim.velocity', 'sim.readout', 'sim.clock', 'sim.strobe'], play: 'sim.drop', playDelay: 1.6 },
         { say: 'They fall together. The heavier ball has three times the weight, but it also has three times the mass to move. So both speed up at the same rate.', focus: ['sim.left', 'sim.right'] },
@@ -79,7 +85,7 @@ const video: Explainer = {
     {
       chapter: 'Other worlds',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'other worlds' },
         rover,
         {
           kind: 'math',
@@ -89,7 +95,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Other worlds pull differently. On the Moon, g is one point six newtons per kilogram. On Mars, it is three point seven.', show: 'sim' },
+        { say: 'Other worlds pull differently. On the Moon, g is one point six newtons per kilogram. On Mars, it is three point seven.', show: ['step', 'sim'] },
         { say: 'A rover has a weight of four hundred and ninety newtons on Earth, where g is nine point eight. What will it weigh on Mars? Find its mass first. Four hundred and ninety divided by nine point eight is fifty kilograms.', show: 'mars' },
         { say: 'The mass is the same on Mars. So the weight there is fifty times three point seven, which is one hundred and eighty-five newtons.', play: 'sim.weigh', playDelay: 3.5 },
         { say: 'The same rover, the same fifty kilograms, but much less weight. To compare two worlds, find the mass first, then use the new value of g.', focus: 'sim.right' },
@@ -114,26 +120,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'end',
-          check: true,
-          items: [
-            '**Mass** is the amount of matter, in kg: the same everywhere',
-            '**Weight** is the pull of gravity, in N: it depends on where you are',
-            'W = mg, and on Earth g = 9.8 N/kg',
-            'To compare two worlds, find the mass first',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'mass', on: true }, '=', 'amount of matter', '→', 'kg, the same everywhere'],
+            [{ text: 'weight', tone: 'opp', on: true }, '=', 'pull of gravity', '→', 'N, depends on where'],
+            ['W', '=', 'm', '×', 'g'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Mass is the amount of matter, in kilograms, and it is the same everywhere.', show: 'end.0' },
-        { say: 'Weight is the pull of gravity, in newtons, and it depends on where the object is.', show: 'end.1' },
-        { say: 'Weight equals mass times g. On Earth, g is nine point eight newtons per kilogram.', show: 'end.2' },
-        { say: 'And to compare two worlds, find the mass first, then use the new value of g.', show: 'end.3' },
+        { say: 'So, to recap. Mass is the amount of matter, in kilograms, and it is the same everywhere.', show: ['step', 'recap.0'] },
+        { say: 'Weight is the pull of gravity, in newtons, and it depends on where the object is.', show: 'recap.1' },
+        { say: 'Weight equals mass times g. On Earth, g is nine point eight newtons per kilogram. To compare two worlds, find the mass first, then use the new value of g.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the backpack',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the backpack', md: 'A 20 kg backpack.' },
+        { kind: 'bars', id: 'bars', items: [{ label: 'Weight on Earth', value: 196, tone: 'adj', note: '20 kg × 9.8 N/kg = 196 N' }, { label: 'Weight on the Moon', value: 32, tone: 'brand', note: '20 kg × 1.6 N/kg = 32 N' }] },
+      ],
+      lines: [
+        { say: 'Now back to the backpack. Say its mass is twenty kilograms. That is twenty kilograms on Earth, and twenty kilograms on the Moon, because nothing was taken out.', show: 'end' },
+        { say: 'On Earth, its weight is twenty times nine point eight, which is one hundred and ninety-six newtons.', show: 'bars.0' },
+        { say: 'On the Moon, g is only one point six newtons per kilogram, so the weight is twenty times one point six, which is thirty-two newtons.', show: 'bars.1' },
+        { say: 'So the backpack has the same mass, but about one sixth of the weight. That is why it feels so much lighter to carry on the Moon.' },
       ],
     },
   ],

@@ -89,20 +89,22 @@ const video: Explainer = {
   id: 'p30-2-2',
   lessonId: 'p30-2-2',
   title: "Coulomb's Law",
+  style: 'paper',
   thumbnail: 'pair',
   summary:
     "Coulomb's law gives the electric force between two charges: F = kq₁q₂ ÷ r². Work through an example, watch the force fall to a quarter when the distance doubles, find a distance from a force, and see how strong the force is inside a hydrogen atom.",
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: "Coulomb's Law", subtitle: 'The force between two charges' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Coulomb’s Law', md: 'Two charged balloons push each other apart.', question: 'Move them twice as far apart. Does the push halve?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['2 × the distance', '→', '½ × the force?']] },
+      ],
       lines: [
-        {
-          say: 'In seventeen eighty-five, Charles Coulomb hung a small charged ball on a fine thread. He brought a second charged ball near it, and measured how far the thread twisted.',
-          caption: 'In 1785, Charles Coulomb hung a small charged ball on a fine thread. He brought a second charged ball near it, and measured how far the thread twisted.',
-          show: 'title',
-        },
-        { say: 'From that twist, he found how the force between two charges depends on their sizes, and on the distance between them.' },
+        { say: 'Hang two charged balloons on threads side by side, and they push each other apart.', show: 'hook' },
+        { say: 'Now move them twice as far apart.', show: 'x' },
+        { say: 'Does the push between them fall to a half, or does it fall by more?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to calculate the force between any two charges, and say how it changes with the distance.' },
       ],
     },
     {
@@ -119,12 +121,12 @@ const video: Explainer = {
     {
       chapter: 'A worked example',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a worked example' },
         example,
         { kind: 'math', id: 'w', size: 'md', lines: ['F = \\dfrac{kq_1q_2}{r^2} = \\dfrac{8.99 \\times 10^{9} \\times 3.0 \\times 10^{-6} \\times 5.0 \\times 10^{-6}}{0.30^2}', 'F = \\dfrac{0.13485}{0.09} = \\opp{1.50\\ \\text{N}}'] },
       ],
       lines: [
-        { say: 'Two small spheres carry charges of positive 3.0 microcoulombs and negative 5.0 microcoulombs. Their centres are 0.30 metres apart. What force does each exert on the other?', show: ['pair', 'pair.charge', 'pair.distance'] },
+        { say: 'Two small spheres carry charges of positive 3.0 microcoulombs and negative 5.0 microcoulombs. Their centres are 0.30 metres apart. What force does each exert on the other?', show: ['step', 'pair', 'pair.charge', 'pair.distance'] },
         { say: 'Use the sizes of the charges, without their signs, and change them to coulombs. A microcoulomb is ten to the negative six coulombs.', show: 'w.0' },
         { say: 'Watch the distance. It must be in metres, and it must be squared. 0.30 squared is 0.09. So the force is 1.50 newtons.', show: 'w.1' },
         { say: 'Now use the signs for the direction. The charges are unlike, so the force is an attraction. Each sphere pulls the other with 1.50 newtons.', show: 'pair.force' },
@@ -133,7 +135,7 @@ const video: Explainer = {
     {
       chapter: 'An inverse square law',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'an inverse square law' },
         square,
         {
           kind: 'table',
@@ -147,7 +149,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Because the distance is squared, the force changes quickly with distance. These two charges are 0.20 metres apart, and each pushes the other with 0.899 newtons.', show: ['pair', 'pair.charge', 'pair.distance', 'pair.force'] },
+        { say: 'Because the distance is squared, the force changes quickly with distance. These two charges are 0.20 metres apart, and each pushes the other with 0.899 newtons.', show: ['step', 'pair', 'pair.charge', 'pair.distance', 'pair.force'] },
         { say: 'Move one to twice the distance. The force falls to a quarter of what it was.', play: 'pair.twice', show: 't.0' },
         { say: 'At three times the distance, it is only one ninth.', play: 'pair.thrice', show: 't.1' },
         { say: 'Bring the charge back, and then double it. The force doubles too, because the force is proportional to each charge.', play: 'pair.back', show: 't.2' },
@@ -156,9 +158,9 @@ const video: Explainer = {
     {
       chapter: 'Finding the distance',
       layout: 'center',
-      main: [find, { kind: 'math', id: 'r', size: 'md', lines: ['r = \\sqrt{\\dfrac{kq_1q_2}{F}} = \\sqrt{\\dfrac{8.99 \\times 10^{9} \\times 2.0 \\times 10^{-6} \\times 4.0 \\times 10^{-6}}{0.90}}', 'r = \\sqrt{0.0799} = \\thc{0.283\\ \\text{m}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'finding the distance' }, find, { kind: 'math', id: 'r', size: 'md', lines: ['r = \\sqrt{\\dfrac{kq_1q_2}{F}} = \\sqrt{\\dfrac{8.99 \\times 10^{9} \\times 2.0 \\times 10^{-6} \\times 4.0 \\times 10^{-6}}{0.90}}', 'r = \\sqrt{0.0799} = \\thc{0.283\\ \\text{m}}'] }],
       lines: [
-        { say: 'The law can be turned round. Two point charges of 2.0 and 4.0 microcoulombs repel each other with a force of 0.90 newtons. How far apart are they?', show: ['pair', 'pair.charge', 'pair.force'] },
+        { say: 'The law can be turned round. Two point charges of 2.0 and 4.0 microcoulombs repel each other with a force of 0.90 newtons. How far apart are they?', show: ['step', 'pair', 'pair.charge', 'pair.force'] },
         { say: 'Rearrange the law for r. Multiply k by the two charges, divide by the force, and take the square root.', show: 'r.0' },
         { say: 'That gives the square root of 0.0799, which is 0.283 metres.', show: ['r.1', 'pair.distance'] },
       ],
@@ -166,9 +168,9 @@ const video: Explainer = {
     {
       chapter: 'Inside a hydrogen atom',
       layout: 'center',
-      main: [hydrogen, { kind: 'text', id: 'g', md: 'Gravity only attracts. The electric force can attract or repel, and here it is about $10^{39}$ times stronger.' }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'inside a hydrogen atom' }, hydrogen, { kind: 'text', id: 'g', md: 'Gravity only attracts. The electric force can attract or repel, and here it is about $10^{39}$ times stronger.' }],
       lines: [
-        { say: 'In a hydrogen atom, the electron is about 5.29 times ten to the negative eleven metres from the proton. Each has a charge of size e.', show: ['atom', 'atom.charge', 'atom.distance'] },
+        { say: 'In a hydrogen atom, the electron is about 5.29 times ten to the negative eleven metres from the proton. Each has a charge of size e.', show: ['step', 'atom', 'atom.charge', 'atom.distance'] },
         { say: 'Coulomb\'s law gives a force of 8.22 times ten to the negative eight newtons. That is tiny, but the mass of the electron is tinier still, so it gives the electron a huge acceleration.', show: 'atom.force' },
         { say: 'The law has the same form as Newton\'s law of gravitation. But gravity only attracts, and it is far weaker. In this atom, the electric force is about ten to the thirty-nine times the gravitational force.', show: 'g' },
       ],
@@ -192,28 +194,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            "**Coulomb's law**: $F = \\dfrac{kq_1q_2}{r^2}$, with $k = 8.99 \\times 10^{9}\\ \\text{N·m}^2/\\text{C}^2$",
-            'Charges in **coulombs**, distance in **metres**, and the distance is **squared**',
-            'Sizes give the size of the force; **signs** give its direction',
-            'Twice the distance gives a **quarter** of the force',
-            'Each charge feels a force of the **same size**, in opposite directions',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'F = k q₁ q₂ ÷ r²', on: true }],
+            ['C and m', '→', 'square the r'],
+            ['sizes → the size', '·', 'signs → the direction'],
+            ['2 × r', '→', '¼ × F'],
+            ['equal and opposite', '→', 'on each charge'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Coulomb\'s law: the force is k times the two charges, divided by the distance squared.', show: 'sum.0' },
-        { say: 'Put the charges in coulombs and the distance in metres, and remember to square the distance.', show: 'sum.1' },
-        { say: 'Use the sizes of the charges for the size of the force, and their signs for its direction.', show: 'sum.2' },
-        { say: 'It is an inverse square law. Twice the distance gives a quarter of the force.', show: 'sum.3' },
-        { say: 'And each of the two charges feels a force of the same size, in opposite directions.', show: 'sum.4' },
+        { say: 'So, to recap. Coulomb\'s law: the force is k times the two charges, divided by the distance squared.', show: ['step', 'recap.0'] },
+        { say: 'Put the charges in coulombs and the distance in metres, and remember to square the distance.', show: 'recap.1' },
+        { say: 'Use the sizes of the charges for the size of the force, and their signs for its direction.', show: 'recap.2' },
+        { say: 'It is an inverse square law. Twice the distance gives a quarter of the force.', show: 'recap.3' },
+        { say: 'And each of the two charges feels a force of the same size, in opposite directions.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the balloons',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the balloons', md: 'Twice as far gives a quarter of the push.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['F', '∝', '1 ÷ r²'], ['2 × r', '→', { text: '¼ × F', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the balloons. The force depends on one over the distance squared.', show: ['end', 'ans.0'] },
+        { say: 'So twice the distance gives one over two squared, which is a quarter of the force. Three times the distance would give a ninth.', show: 'ans.1' },
+        { say: 'Charles-Augustin de Coulomb measured this in seventeen eighty-five, with a twisting thread so fine that it could feel forces far smaller than the weight of a grain of sand.', caption: 'Charles-Augustin de Coulomb measured this in 1785, with a twisting thread so fine that it could feel forces far smaller than the weight of a grain of sand.' },
       ],
     },
   ],
