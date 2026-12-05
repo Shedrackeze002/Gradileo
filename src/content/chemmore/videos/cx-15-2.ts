@@ -5,33 +5,39 @@ const video: Explainer = {
   id: 'cx-15-2',
   lessonId: 'cx-15-2',
   title: 'Types of Salts and Salt Hydrolysis',
+  style: 'paper',
   thumbnail: 'hy',
   summary:
     'Salts are normal, acid, basic, double or complex. To find the water of crystallisation, compare the moles of water lost with the moles of anhydrous salt. A salt of a strong acid and a strong base gives a neutral solution, a strong acid and a weak base an acidic one, and a weak acid and a strong base an alkaline one. Deliquescent substances dissolve in the water they absorb, efflorescent ones lose water, and hygroscopic ones absorb it but stay solid.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Solutions, Salts and Solubility', title: 'Types of Salts and Salt Hydrolysis', subtitle: 'Not every salt solution is neutral' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Salts and hydrolysis', md: 'Three salts, three litmus results.', question: 'Why?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['NH₄Cl', '→', 'red', '·', 'Na₂CO₃', '→', 'blue', '·', 'NaCl', '→', 'neither']] },
+      ],
       lines: [
-        { say: 'Ammonium chloride solution turns blue litmus red. Sodium carbonate solution turns red litmus blue. And common salt does neither.', show: 'title' },
-        { say: 'In this lesson, you will sort salts into types, find water of crystallisation, and predict whether a salt solution is acidic, neutral or alkaline.' },
+        { say: 'Ammonium chloride solution turns blue litmus red.', show: 'hook' },
+        { say: 'Sodium carbonate solution turns red litmus blue, and common salt does neither.', show: 'x' },
+        { say: 'Why do salts behave so differently?', show: 'hook.question' },
+        { say: 'By the end of this lesson, you will sort salts, find water of crystallisation, and predict their p H.' },
       ],
     },
     {
       chapter: 'An ammonium salt forms',
       layout: 'center',
-      main: [hclAndAmmonia('pt', { conjugates: false })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'an ammonium salt forms' }, hclAndAmmonia('pt', { conjugates: false })],
       lines: [
-        { say: 'Here is hydrogen chloride meeting ammonia. Watch the hydrogen chloride pass its hydrogen ion to the nitrogen.', show: 'pt', play: 'pt.go' },
+        { say: 'Here is hydrogen chloride meeting ammonia. Watch the hydrogen chloride pass its hydrogen ion to the nitrogen.', show: ['step', 'pt'], play: 'pt.go' },
         { say: 'That makes an ammonium ion and a chloride ion: ammonium chloride, a salt of a strong acid and a weak base.' },
       ],
     },
     {
       chapter: 'The salt meets water',
       layout: 'center',
-      main: [ammoniumAndWater('hy', { conjugates: false })],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the salt meets water' }, ammoniumAndWater('hy', { conjugates: false })],
       lines: [
-        { say: 'Now dissolve the salt. Here is an ammonium ion beside a water molecule.', show: 'hy' },
+        { say: 'Now dissolve the salt. Here is an ammonium ion beside a water molecule.', show: ['step', 'hy'] },
         { say: 'Ammonia is a weak base, so it holds its extra hydrogen ion only loosely. Watch the ammonium ion hand it on to the water.', play: 'hy.go' },
         { say: 'That makes hydronium ions, so the solution is acidic. This reaction of a salt’s ions with water is salt hydrolysis.' },
       ],
@@ -39,7 +45,7 @@ const video: Explainer = {
     {
       chapter: 'Predicting the pH',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'predicting the pH' },
         {
           kind: 'table',
           id: 't',
@@ -49,7 +55,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['\\ce{CO3^2- + H2O <=> HCO3- + OH-}'] },
       ],
       lines: [
-        { say: 'A salt of a strong acid and a strong base, like sodium chloride, gives a neutral solution: neither ion reacts with water.', show: 't.0' },
+        { say: 'A salt of a strong acid and a strong base, like sodium chloride, gives a neutral solution: neither ion reacts with water.', show: ['step', 't.0'] },
         { say: 'A salt of a strong acid and a weak base, like ammonium chloride, gives an acidic solution, as you just saw.', show: 't.1' },
         { say: 'And a salt of a weak acid and a strong base gives an alkaline solution. The carbonate ion takes a hydrogen ion from water, leaving hydroxide ions behind.', show: ['t.2', 'm'], focus: ['t.2', 'm'] },
       ],
@@ -57,7 +63,7 @@ const video: Explainer = {
     {
       chapter: 'Types of salts',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'types of salts' },
         {
           kind: 'table',
           id: 't',
@@ -72,19 +78,19 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A salt forms when the hydrogen of an acid is replaced by a metal ion or the ammonium ion. In a normal salt, all of it is replaced. In an acid salt, some is left, so only an acid with more than one replaceable hydrogen can make one.', show: ['t.0', 't.1'] },
+        { say: 'A salt forms when the hydrogen of an acid is replaced by a metal ion or the ammonium ion. In a normal salt, all of it is replaced. In an acid salt, some is left, so only an acid with more than one replaceable hydrogen can make one.', show: ['step', 't.0', 't.1'] },
         { say: 'A basic salt contains hydroxide ions too. A double salt has two cations and ionises fully. And a complex salt holds a complex ion that stays together in solution.', show: ['t.2', 't.3', 't.4'] },
       ],
     },
     {
       chapter: 'Water of crystallisation',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'water of crystallisation' },
         { kind: 'text', id: 'q', size: 'md', md: '$2.86\\ \\text{g}$ of $\\ce{Na2CO3}\\cdot x\\,\\ce{H2O}$ is heated, leaving $1.06\\ \\text{g}$ of $\\ce{Na2CO3}$ ($M = 106$).' },
         { kind: 'math', id: 'm', size: 'md', lines: ['\\ce{H2O}: (2.86 - 1.06) \\div 18 = 0.100\\ \\text{mol}', '\\ce{Na2CO3}: 1.06 \\div 106 = 0.0100\\ \\text{mol}', 'x = 0.100 \\div 0.0100 = 10'] },
       ],
       lines: [
-        { say: 'Two point eight six grams of washing soda is heated until all its water is driven off, leaving one point zero six grams of anhydrous sodium carbonate. Find x, the water of crystallisation.', caption: '2.86 g of washing soda is heated until all its water is driven off, leaving 1.06 g of anhydrous sodium carbonate. Find x, the water of crystallisation.', show: 'q' },
+        { say: 'Two point eight six grams of washing soda is heated until all its water is driven off, leaving one point zero six grams of anhydrous sodium carbonate. Find x, the water of crystallisation.', caption: '2.86 g of washing soda is heated until all its water is driven off, leaving 1.06 g of anhydrous sodium carbonate. Find x, the water of crystallisation.', show: ['step', 'q'] },
         { say: 'The water lost is one point eight zero grams, which is zero point one zero zero moles. The sodium carbonate is zero point zero one zero zero moles.', caption: 'The water lost is 1.80 g, which is 0.100 mol. The sodium carbonate is 0.0100 mol.', show: ['m.0', 'm.1'] },
         { say: 'So there are ten moles of water for every mole of the salt: x is ten.', show: 'm.2', focus: 'm.2' },
       ],
@@ -92,7 +98,7 @@ const video: Explainer = {
     {
       chapter: 'Salts and water from the air',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'salts and water from the air' },
         {
           kind: 'table',
           id: 't',
@@ -101,7 +107,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Some substances trade water with the air. A deliquescent one, like calcium chloride, absorbs water until it dissolves. An efflorescent one, like washing soda, loses its water of crystallisation. And a hygroscopic one, like quicklime, absorbs water but stays solid, which makes it a good drying agent.', show: 't' },
+        { say: 'Some substances trade water with the air. A deliquescent one, like calcium chloride, absorbs water until it dissolves. An efflorescent one, like washing soda, loses its water of crystallisation. And a hygroscopic one, like quicklime, absorbs water but stays solid, which makes it a good drying agent.', show: ['step', 't'] },
       ],
     },
     {
@@ -123,26 +129,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Salts are normal, acid, basic, double or complex.',
-            'Water of crystallisation: moles of water lost ÷ moles of anhydrous salt.',
-            'Strong + strong: neutral. Strong acid + weak base: acidic. Weak acid + strong base: alkaline.',
-            'Deliquescent dissolves; efflorescent loses water; hygroscopic stays solid.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['normal · acid · basic · double · complex'],
+            ['water of cryst.', '=', 'mol H₂O ÷ mol salt'],
+            ['strong acid + weak base', '→', 'acidic', '·', 'reverse', '→', 'alkaline'],
+            ['deliquescent', '·', 'efflorescent', '·', { text: 'hygroscopic', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Salts are normal, acid, basic, double or complex.', show: 'sum.0' },
-        { say: 'To find water of crystallisation, divide the moles of water lost by the moles of anhydrous salt.', show: 'sum.1' },
-        { say: 'Hydrolysis makes the salt of a strong acid and a weak base acidic, and the salt of a weak acid and a strong base alkaline.', show: 'sum.2' },
-        { say: 'And deliquescent substances dissolve in the water they absorb, efflorescent ones lose water, and hygroscopic ones stay solid.', show: 'sum.3' },
+        { say: 'So, to recap. Salts are normal, acid, basic, double or complex.', show: ['step', 'recap.0'] },
+        { say: 'To find water of crystallisation, divide the moles of water lost by the moles of anhydrous salt.', show: 'recap.1' },
+        { say: 'Hydrolysis makes the salt of a strong acid and a weak base acidic, and the salt of a weak acid and a strong base alkaline.', show: 'recap.2' },
+        { say: 'And deliquescent substances dissolve in the water they absorb, efflorescent ones lose water, and hygroscopic ones stay solid.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the three salts',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the three salts', md: 'Their parents decide.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['weak parent', '→', 'hydrolysis', '→', { text: 'not neutral', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the three salts. Ammonium chloride comes from a weak base, so its ion reacts with water to make it acidic.', show: ['end', 'ans.0'] },
+        { say: 'Sodium carbonate comes from a weak acid, so it is alkaline, and salt comes from two strong parents, so it is neutral.' },
       ],
     },
   ],
