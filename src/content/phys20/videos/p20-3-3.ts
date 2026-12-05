@@ -97,6 +97,7 @@ const video: Explainer = {
   id: 'p20-3-3',
   lessonId: 'p20-3-3',
   title: 'Orbits and Satellites',
+  style: 'paper',
   thumbnailTitle: 'Orbits',
   thumbnail: 'cannon',
   summary:
@@ -104,18 +105,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Circular Motion', title: 'Orbits and Satellites', subtitle: 'Falling all the way round' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Orbits and Satellites', md: 'A space station is falling towards the Earth all the time.', question: 'So why does it never hit the ground?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['gravity', '→', 'always pulling it down']] },
+      ],
       lines: [
-        { say: 'What holds a satellite up? Nothing does. A satellite in orbit is falling, the whole time.', show: 'title' },
-        { say: 'To see how something can fall for ever and never land, start with an idea of Newton’s.' },
+        { say: 'Astronauts on the International Space Station float about as if there were no gravity.', show: 'hook' },
+        { say: 'But up there, gravity is still almost nine tenths as strong as on the ground, and it pulls the station towards the Earth all the time.', show: 'x' },
+        { say: 'So why does the station never come crashing down?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know the answer, and you will be able to work out how fast any satellite must move to stay in orbit.' },
       ],
     },
     {
       chapter: 'Newton’s cannon',
       layout: 'center',
-      main: [cannon],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'Newton’s cannon' }, cannon],
       lines: [
-        { say: 'Newton imagined a cannon on a very high mountain, firing a ball horizontally. Fire it slowly, and the ball curves down and lands near the foot of the mountain.', show: ['cannon', 'cannon.trail'], play: 'cannon.slow', playDelay: 7 },
+        { say: 'Newton imagined a cannon on a very high mountain, firing a ball horizontally. Fire it slowly, and the ball curves down and lands near the foot of the mountain.', show: ['step', 'cannon', 'cannon.trail'], play: 'cannon.slow', playDelay: 7 },
         { say: 'Fire it faster, and it lands farther away.', play: 'cannon.faster', playDelay: 1 },
         { say: 'Faster still, and something new happens. The ground curves away beneath the ball as it falls, so it travels a long way round the Earth before it comes down.', play: 'cannon.far', playDelay: 3 },
         { say: 'Now fire it at just the right speed. The ground curves away beneath the ball exactly as fast as the ball falls. It never gets any closer to the ground, and it never lands.', show: 'cannon.velocity', play: 'cannon.orbit', playDelay: 2 },
@@ -126,7 +132,7 @@ const video: Explainer = {
       chapter: 'Gravity is the centripetal force',
       layout: 'split',
       leftWidth: 500,
-      left: [sat],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'gravity is the centripetal force' }, sat],
       right: [
         {
           kind: 'math',
@@ -136,7 +142,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A satellite in a circular orbit is in uniform circular motion, and only one force acts on it: gravity. So gravity is the centripetal force.', show: ['sat', 'sat.orbit', 'sat.force', 'sat.velocity'], play: 'sat.round', playDelay: 2 },
+        { say: 'A satellite in a circular orbit is in uniform circular motion, and only one force acts on it: gravity. So gravity is the centripetal force.', show: ['step', 'sat', 'sat.orbit', 'sat.force', 'sat.velocity'], play: 'sat.round', playDelay: 2 },
         { say: 'Set the force of gravity equal to m v squared over r. Big M is the mass of the planet, and little m is the mass of the satellite.', show: 'os.0' },
         { say: 'The mass of the satellite cancels. Solve for the speed, and v is the square root of G M over r. As always with gravity, r is measured from the centre of the planet.', show: ['os.1', 'sat.distance'] },
         { say: 'This satellite is seven times ten to the six metres from the centre of a planet of six times ten to the twenty-four kilograms.', show: 'os.2' },
@@ -147,9 +153,9 @@ const video: Explainer = {
     {
       chapter: 'One speed for each orbit',
       layout: 'center',
-      main: [pair],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'one speed for each orbit' }, pair],
       lines: [
-        { say: 'Each orbit has exactly one speed. Here are two satellites of the same planet. The outer one is twice as far from the centre.', show: ['pair', 'pair.orbit', 'pair.velocity'] },
+        { say: 'Each orbit has exactly one speed. Here are two satellites of the same planet. The outer one is twice as far from the centre.', show: ['step', 'pair', 'pair.orbit', 'pair.velocity'] },
         { say: 'Watch them go. G M over r is smaller for the larger orbit, so the outer satellite is slower. It also has farther to travel, so it takes much longer to go round.', show: 'pair.turns', play: 'pair.go' },
         { say: 'Astronauts inside an orbiting spacecraft float for the same reason that a bolt beside it does. They and the spacecraft are falling round the planet together, so nothing presses them against the floor.' },
       ],
@@ -158,7 +164,7 @@ const video: Explainer = {
       chapter: 'A height above the surface',
       layout: 'split',
       leftWidth: 500,
-      left: [high],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'a height above the surface' }, high],
       right: [
         {
           kind: 'math',
@@ -168,7 +174,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Often you are given the height of a satellite above the surface, and not the radius of its orbit. This satellite is six times ten to the five metres above a planet whose radius is 3.4 times ten to the six metres.', show: ['high', 'high.radius', 'high.height'] },
+        { say: 'Often you are given the height of a satellite above the surface, and not the radius of its orbit. This satellite is six times ten to the five metres above a planet whose radius is 3.4 times ten to the six metres.', show: ['step', 'high', 'high.radius', 'high.height'] },
         { say: 'The height is not r. Add the radius of the planet first. Six times ten to the five is 0.6 times ten to the six, so r is four times ten to the six metres.', show: ['high.distance', 'h.0'] },
         { say: 'Now use the formula, with the mass of this planet: 6.4 times ten to the twenty-three kilograms.', show: 'h.1' },
         { say: 'The speed is 3.27 times ten to the three metres per second.', hide: ['high.radius', 'high.height', 'high.distance'], show: ['h.2', 'high.velocity', 'high.orbit'], play: 'high.round' },
@@ -193,26 +199,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A satellite in orbit is **falling** all the way round its planet',
-            'Gravity is the centripetal force: $\\dfrac{GMm}{r^2} = \\dfrac{mv^2}{r}$',
-            'Orbital speed: $v = \\sqrt{\\dfrac{GM}{r}}$, whatever the mass of the satellite',
-            '$r$ is measured from the **centre**: add the radius of the planet to the height',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['in orbit', '→', 'falling all the way round'],
+            ['gravity', '=', 'the centripetal force'],
+            [{ text: 'v = √(G M ÷ r)', on: true }, '→', 'any satellite mass'],
+            ['r', '→', 'from the centre of the planet'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A satellite in orbit is falling all the way round its planet.', show: 'sum.0' },
-        { say: 'Gravity is the centripetal force of the orbit.', show: 'sum.1' },
-        { say: 'So the orbital speed is the square root of G M over r, whatever the mass of the satellite. A larger orbit needs a smaller speed.', show: 'sum.2' },
-        { say: 'And r is measured from the centre of the planet. For a height above the surface, add the radius of the planet first.', show: 'sum.3' },
+        { say: 'So, to recap. A satellite in orbit is falling all the way round its planet.', show: ['step', 'recap.0'] },
+        { say: 'Gravity is the centripetal force of the orbit.', show: 'recap.1' },
+        { say: 'So the orbital speed is the square root of G M over r, whatever the mass of the satellite. A larger orbit needs a smaller speed.', show: 'recap.2' },
+        { say: 'And r is measured from the centre of the planet. For a height above the surface, add the radius of the planet first.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the space station',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the space station', md: 'It falls, but it moves sideways fast enough to miss.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['about 7.7 km/s', '→', 'sideways'], ['one orbit', '→', 'about 92 minutes']] },
+      ],
+      lines: [
+        { say: 'Now back to the space station. Gravity pulls it towards the Earth, so it really is falling, all the time.', show: ['end', 'ans.0'] },
+        { say: 'But it also moves sideways at about seven point seven kilometres per second. As it falls a little, the curved surface of the Earth drops away beneath it by just as much, so it keeps falling and keeps missing.', show: 'ans.1' },
+        { say: 'It goes all the way round the Earth in about ninety-two minutes, so the crew see about sixteen sunrises every day. The astronauts float because they are falling together with the station.' },
       ],
     },
   ],

@@ -61,28 +61,34 @@ const video: Explainer = {
   id: 'p20-2-7',
   lessonId: 'p20-2-7',
   title: 'Universal Gravitation',
+  style: 'paper',
   thumbnail: 'orbit',
   summary:
     'One rule describes the pull between any two objects in the universe. See the force between two spheres in a laboratory and between a planet and its satellite, find out why the distance is measured between the centres, and watch the force fall as the square of the distance grows.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Dynamics', title: 'Universal Gravitation', subtitle: 'One rule for an apple and for the Moon' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Universal Gravitation', md: 'An apple falls. The Moon circles the Earth.', question: 'Could one force do both?' },
+        { kind: 'art', id: 'art', height: 190, items: [{ draw: 'apple' }, { draw: 'earth', size: 0.9 }, { draw: 'moon', size: 0.55 }] },
+      ],
       lines: [
-        { say: 'An apple falls to the ground. The Moon circles the Earth. They look like very different things. Newton’s boldest idea was that one force is behind both of them.', show: 'title' },
-        { say: 'And not only there. He claimed that the same rule holds between any two objects, anywhere in the universe.' },
+        { say: 'An apple falls from a tree to the ground.', show: ['hook', 'art.0'] },
+        { say: 'Far above, the Moon circles the Earth, month after month, without ever falling down.', show: ['art.1', 'art.2'] },
+        { say: 'They look like completely different things. Could one force be behind both of them?', show: 'hook.question' },
+        { say: 'That was Newton’s boldest idea, and he claimed the same rule holds between any two objects in the universe. By the end of this video, you will be able to use that rule, and you will hear how it was first measured.' },
       ],
     },
     {
       chapter: 'The law of gravitation',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the law of gravitation' },
         lab,
         { kind: 'math', id: 'law', size: 'md', lines: ['F_g = \\dfrac{G m_1 m_2}{r^2} \\qquad G = 6.67 \\times 10^{-11}\\ \\text{N·m}^2/\\text{kg}^2'] },
         { kind: 'math', id: 'calc', size: 'md', lines: ['F_g = \\dfrac{6.67 \\times 10^{-11} \\times 50 \\times 150}{0.5^2} = \\hyp{2.00 \\times 10^{-6}\\ \\text{N}}'] },
       ],
       lines: [
-        { say: 'Every object attracts every other object. Here are two spheres in a laboratory, of fifty kilograms and a hundred and fifty kilograms, with their centres half a metre apart.', show: ['lab', 'lab.distance'] },
+        { say: 'Every object attracts every other object. Here are two spheres in a laboratory, of fifty kilograms and a hundred and fifty kilograms, with their centres half a metre apart.', show: ['step', 'lab', 'lab.distance'] },
         { say: 'The force between them is G, times the two masses, divided by the square of the distance between their centres. G is the universal gravitational constant: 6.67 times ten to the minus eleven. It is a very small number.', show: 'law' },
         { say: 'Put in the numbers, and the force is two times ten to the minus six newtons. That is about the weight of a grain of sand, which is why you never feel the pull of the things around you.', show: ['calc', 'lab.force'] },
         { say: 'Look at the two arrows. They are the same length. The small sphere pulls on the large one exactly as hard as the large one pulls on it, just as Newton’s third law requires.', focus: ['lab.small', 'lab.large'] },
@@ -91,9 +97,9 @@ const video: Explainer = {
     {
       chapter: 'A planet and a satellite',
       layout: 'center',
-      main: [orbit, { kind: 'math', id: 'calc', size: 'md', lines: ['F_g = \\dfrac{6.67 \\times 10^{-11} \\times 6.0 \\times 10^{24} \\times 800}{(7.0 \\times 10^{6})^2} = \\hyp{6.53 \\times 10^{3}\\ \\text{N}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a planet and a satellite' }, orbit, { kind: 'math', id: 'calc', size: 'md', lines: ['F_g = \\dfrac{6.67 \\times 10^{-11} \\times 6.0 \\times 10^{24} \\times 800}{(7.0 \\times 10^{6})^2} = \\hyp{6.53 \\times 10^{3}\\ \\text{N}}'] }],
       lines: [
-        { say: 'Gravity becomes noticeable when at least one of the masses is enormous. This planet has a mass of six times ten to the twenty-four kilograms, and a satellite of eight hundred kilograms orbits it.', show: 'orbit' },
+        { say: 'Gravity becomes noticeable when at least one of the masses is enormous. This planet has a mass of six times ten to the twenty-four kilograms, and a satellite of eight hundred kilograms orbits it.', show: ['step', 'orbit'] },
         { say: 'The satellite is six hundred kilometres above the ground. But that height is not the distance r. Gravity acts as if all the mass of the planet were at its centre, so r is measured from there.', show: ['orbit.radius', 'orbit.height'], focus: 'orbit.planet' },
         { say: 'Add the height to the radius of the planet. 6.4 times ten to the six, plus 0.6 times ten to the six, gives seven times ten to the six metres.', show: 'orbit.distance' },
         { say: 'Now use the law. Remember to square the whole of the distance. The force on the satellite is 6.53 times ten to the three newtons: about six and a half thousand newtons.', show: ['calc', 'orbit.force'] },
@@ -103,7 +109,7 @@ const video: Explainer = {
     {
       chapter: 'The inverse square law',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the inverse square law' },
         pair,
         {
           kind: 'math',
@@ -113,7 +119,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Often you do not need the constant at all. The law also tells you how the force changes. These two objects attract each other with a hundred and forty-four newtons.', show: ['pair', 'pair.force', 'pair.distance'] },
+        { say: 'Often you do not need the constant at all. The law also tells you how the force changes. These two objects attract each other with a hundred and forty-four newtons.', show: ['step', 'pair', 'pair.force', 'pair.distance'] },
         { say: 'Watch the force as B moves away, to twice the distance. It does not fall to a half. The distance is squared, so the force falls to a quarter: thirty-six newtons.', show: ['inv.0', 'inv.1'], play: 'pair.double', playDelay: 2.4 },
         { say: 'At three times the distance, the force is divided by three squared, which is nine. Only sixteen newtons are left. This is called an inverse square law.', show: 'inv.2', play: 'pair.triple', playDelay: 0.6 },
       ],
@@ -121,9 +127,9 @@ const video: Explainer = {
     {
       chapter: 'Changing a mass as well',
       layout: 'center',
-      main: [{ ...pair, poster: undefined }, { kind: 'math', id: 'both', size: 'md', lines: ['F_g = 144 \\times \\dfrac{3}{2^2} = \\hyp{108\\ \\text{N}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'changing a mass as well' }, { ...pair, poster: undefined }, { kind: 'math', id: 'both', size: 'md', lines: ['F_g = 144 \\times \\dfrac{3}{2^2} = \\hyp{108\\ \\text{N}}'] }],
       lines: [
-        { say: 'The force is proportional to each mass, too. Start again from a hundred and forty-four newtons. First double the distance: the force is divided by four, to thirty-six newtons.', show: ['pair', 'pair.force', 'pair.distance'], play: 'pair.again', playDelay: 5 },
+        { say: 'The force is proportional to each mass, too. Start again from a hundred and forty-four newtons. First double the distance: the force is divided by four, to thirty-six newtons.', show: ['step', 'pair', 'pair.force', 'pair.distance'], play: 'pair.again', playDelay: 5 },
         { say: 'Now make B three times as massive. The force becomes three times as large: a hundred and eight newtons.', play: 'pair.heavy', playDelay: 0.6 },
         { say: 'So multiply by the factor for each mass, and divide by the square of the factor for the distance. A hundred and forty-four, times three, over two squared, is a hundred and eight newtons.', show: 'both' },
       ],
@@ -147,26 +153,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Every two masses attract each other: $F_g = \\dfrac{G m_1 m_2}{r^2}$',
-            'The two objects pull on each other with forces of **equal size**',
-            '$r$ is measured between the **centres**: for a satellite, the radius plus the height',
-            'Twice the distance gives **one quarter** of the force',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'F', on: true }, '=', 'G m₁ m₂', '÷', 'r²'],
+            ['the two pulls', '→', 'equal in size'],
+            ['r', '→', 'centre to centre', '·', 'satellite: radius + height'],
+            ['2 × distance', '→', '¼ of the force'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Every two masses attract each other, with a force of G, times the two masses, over the square of the distance.', show: 'sum.0' },
-        { say: 'The two objects pull on each other with forces of equal size.', show: 'sum.1' },
-        { say: 'The distance is measured between the centres. For a satellite, add its height to the radius of the planet.', show: 'sum.2' },
-        { say: 'And gravity follows an inverse square law. At twice the distance, the force is one quarter as large.', show: 'sum.3' },
+        { say: 'So, to recap. Every two masses attract each other, with a force of G, times the two masses, over the square of the distance.', show: ['step', 'recap.0'] },
+        { say: 'The two objects pull on each other with forces of equal size.', show: 'recap.1' },
+        { say: 'The distance is measured between the centres. For a satellite, add its height to the radius of the planet.', show: 'recap.2' },
+        { say: 'And gravity follows an inverse square law. At twice the distance, the force is one quarter as large.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Weighing the Earth',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Henry Cavendish, 1798', md: 'Weighing the world with lead balls.' },
+        { kind: 'cards', id: 'cav', size: 'md', rows: [['tiny twist', '→', 'measure G', '→', { text: 'the mass of the Earth', on: true }]] },
+      ],
+      lines: [
+        { say: 'One last story. Newton’s law needs the number G, but the pull between everyday objects is so tiny that nobody could measure it for over a hundred years.', show: 'end' },
+        { say: 'In seventeen ninety-eight, Henry Cavendish hung two small lead balls from a thin wire, and brought two large lead balls close to them. The pull made the wire twist, very slightly.', caption: 'In 1798, Henry Cavendish hung two small lead balls from a thin wire, and brought two large lead balls close to them. The pull made the wire twist, very slightly.', show: 'cav' },
+        { say: 'From that tiny twist, he worked out the density of the Earth, which gives G and the Earth’s mass. His experiment is often called weighing the world.' },
       ],
     },
   ],

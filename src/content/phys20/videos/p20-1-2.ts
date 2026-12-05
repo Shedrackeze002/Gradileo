@@ -46,6 +46,7 @@ const video: Explainer = {
   id: 'p20-1-2',
   lessonId: 'p20-1-2',
   title: 'Uniform Motion and Position-Time Graphs',
+  style: 'paper',
   thumbnailTitle: 'Position-Time Graphs',
   thumbnail: 'sim',
   summary:
@@ -53,21 +54,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Kinematics', title: 'Uniform Motion', subtitle: 'And position-time graphs' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Uniform Motion', md: 'A car on cruise control at 90 km/h.', question: 'Where will it be in 20 minutes?' },
+        { kind: 'art', id: 'art', height: 200, items: [{ draw: 'car', tone: 'adj', label: '90 km/h, steady' }] },
+      ],
       lines: [
-        { say: 'A car on a straight road, with its cruise control set, covers the same distance every second, in the same direction. That is the simplest motion there is, and it is called uniform motion.', show: 'title' },
-        { say: 'In this lesson, you will measure it, and then read it from a graph.' },
+        { say: 'A car drives along a straight, empty road with its cruise control set at ninety kilometres per hour.', show: ['hook', 'art.0'] },
+        { say: 'It covers the same distance every second, in the same direction. That is the simplest motion there is, and it is called uniform motion.' },
+        { say: 'So where will the car be in twenty minutes?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to answer that, and to read a whole journey like this one from a graph.' },
       ],
     },
     {
       chapter: 'Uniform motion',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'uniform motion' },
         steady,
         { kind: 'math', id: 'va', size: 'md', lines: ['\\adj{v = \\dfrac{\\Delta d}{\\Delta t} = \\dfrac{14 - 2}{4} = {+3}\\ \\text{m/s}} \\qquad\\qquad \\opp{v = \\dfrac{2 - 12}{5} = {-2}\\ \\text{m/s}}'] },
       ],
       lines: [
-        { say: 'Cart A moves with a constant velocity. Watch the marks it leaves, one every second.', show: ['pair', 'pair.strobe', 'pair.velocity'], play: 'pair.right', playDelay: 3.4 },
+        { say: 'Cart A moves with a constant velocity. Watch the marks it leaves, one every second.', show: ['step', 'pair', 'pair.strobe', 'pair.velocity'], play: 'pair.right', playDelay: 3.4 },
         { say: 'The marks are equally spaced: equal displacements in equal times. The cart went from the position two metres to fourteen metres, in four seconds. Velocity is displacement divided by time: twelve over four is plus three metres per second.', show: 'va', focus: 'pair.a' },
         { say: 'Cart B moves the other way.', play: 'pair.left', playDelay: 0.6 },
         { say: 'It went from twelve metres to two metres, in five seconds. Its displacement is two minus twelve: minus ten metres. So its velocity is minus two metres per second. The sign says that it moves to the left.', focus: 'pair.b' },
@@ -76,9 +82,9 @@ const video: Explainer = {
     {
       chapter: 'Position-time graphs',
       layout: 'center',
-      main: [trip('Position against time', 570), { kind: 'text', id: 'rule', size: 'md', md: 'On a position-time graph, the **slope** is the **velocity**.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'position-time graphs' }, trip('Position against time', 570), { kind: 'text', id: 'rule', size: 'md', md: 'On a position-time graph, the **slope** is the **velocity**.' }],
       lines: [
-        { say: 'A position-time graph has time along the bottom, and position up the side. Watch this cart, and watch the graph draw itself.', show: ['sim', 'sim.clock', 'sim.graph', 'sim.velocity'], play: 'sim.out', playDelay: 5.4 },
+        { say: 'A position-time graph has time along the bottom, and position up the side. Watch this cart, and watch the graph draw itself.', show: ['step', 'sim', 'sim.clock', 'sim.graph', 'sim.velocity'], play: 'sim.out', playDelay: 5.4 },
         { say: 'A straight line means a constant velocity. The position rose eight metres in four seconds, so the slope is plus two metres per second. The slope of a position-time graph is the velocity.', show: 'rule', focus: 'sim.cart' },
         { say: 'Now the cart waits, for two seconds.', play: 'sim.wait', playDelay: 0.8 },
         { say: 'The line is flat. Its slope is zero, and so is the velocity.' },
@@ -89,12 +95,12 @@ const video: Explainer = {
     {
       chapter: 'Average velocity from the graph',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'velocity from the graph' },
         trip('The same trip again', 520),
         { kind: 'math', id: 'avg', size: 'md', lines: ['\\text{Distance: } 8 + 12 = 20\\ \\text{m} \\qquad \\brand{v_{\\text{av}} = \\dfrac{\\Delta d}{\\Delta t} = \\dfrac{{-4} - 0}{10} = {-0.4}\\ \\text{m/s}}'] },
       ],
       lines: [
-        { say: 'Here is the whole trip again. This time, watch the distance and the displacement under the track.', show: ['sim', 'sim.clock', 'sim.graph', 'sim.distance', 'sim.displacement'], play: 'sim.all', playDelay: 4.4 },
+        { say: 'Here is the whole trip again. This time, watch the distance and the displacement under the track.', show: ['step', 'sim', 'sim.clock', 'sim.graph', 'sim.distance', 'sim.displacement'], play: 'sim.all', playDelay: 4.4 },
         { say: 'The cart travelled eight metres out and twelve metres back: twenty metres. But its displacement is only minus four metres.', focus: 'sim.cart' },
         { say: 'The average velocity is the total displacement divided by the total time. Minus four over ten is minus 0.4 metres per second. On the graph, that is the slope of a straight line from the first point to the last.', show: 'avg', focus: 'sim' },
         { say: 'One warning. The height of this graph is the position, not the velocity. For the velocity, always look at the slope.' },
@@ -119,26 +125,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Uniform motion: **equal displacements in equal times**',
-            'Velocity $v = \\dfrac{\\Delta d}{\\Delta t}$, and its **sign** is its direction',
-            'On a position-time graph, the **slope** is the velocity',
-            'A flat line means **at rest**; a line that slopes down means **moving back**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['uniform motion', '→', 'equal displacements in equal times'],
+            [{ text: 'velocity', on: true }, '=', 'displacement', '÷', 'time'],
+            ['position-time graph', '→', 'slope', '=', { text: 'velocity', on: true }],
+            ['flat', '→', 'at rest', '·', 'sloping down', '→', 'moving back'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. In uniform motion, an object makes equal displacements in equal times.', show: 'sum.0' },
-        { say: 'Velocity is displacement divided by time, and its sign is its direction.', show: 'sum.1' },
-        { say: 'On a position-time graph, the slope is the velocity.', show: 'sum.2' },
-        { say: 'A flat line means the object is at rest, and a line that slopes down means it is moving back.', show: 'sum.3' },
+        { say: 'So, to recap. In uniform motion, an object makes equal displacements in equal times.', show: ['step', 'recap.0'] },
+        { say: 'Velocity is displacement divided by time, and its sign is its direction.', show: 'recap.1' },
+        { say: 'On a position-time graph, the slope is the velocity.', show: 'recap.2' },
+        { say: 'A flat line means the object is at rest, and a line that slopes down means it is moving back.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the car',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the car', md: '90 km/h for a third of an hour.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['90 km/h', '×', '⅓ h', '=', { text: '30 km', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the car. Twenty minutes is one third of an hour.', show: 'end' },
+        { say: 'Displacement is velocity times time, so ninety times one third gives thirty kilometres along the road.', show: 'ans' },
+        { say: 'On a position-time graph, the car draws a straight line, rising thirty kilometres in twenty minutes. Its slope, ninety kilometres per hour, is the setting on the cruise control.' },
       ],
     },
   ],

@@ -71,22 +71,29 @@ const video: Explainer = {
   id: 'p10-3-5',
   lessonId: 'p10-3-5',
   title: 'Power',
+  style: 'paper',
   thumbnail: 'sim',
   summary:
     'Power is how quickly energy is transferred: power = energy ÷ time, in watts. Watch two motors do the same work in different times, compare running and walking up the same stairs, and use power and time to find the energy an appliance transfers.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Work, Energy and Power', title: 'Power', subtitle: 'How quickly energy is transferred' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Power', md: 'One person walks up the stairs. One runs.', question: 'Who does more work?' },
+        { kind: 'art', id: 'art', height: 200, items: [{ draw: 'box', label: 'walks', size: 0.9 }, { draw: 'box', label: 'runs', size: 0.9 }] },
+      ],
       lines: [
-        { say: 'Two people carry identical boxes up the same staircase. One walks, and one runs. They do exactly the same work, because the force and the height are the same.', show: 'title' },
-        { say: 'What differs is how quickly they do it. That is what power measures.' },
+        { say: 'Two people carry identical boxes up the same staircase.', show: ['hook', 'art.0', 'art.1'] },
+        { say: 'One walks up slowly. The other runs.' },
+        { say: 'Who does more work?', show: 'hook.question' },
+        { say: 'Neither. They do exactly the same work, because the force and the height are the same. What differs is how quickly they do it, and that is what power measures.' },
+        { say: 'By the end of this video, you will know how to work out power, and where the unit of power got its name.' },
       ],
     },
     {
       chapter: 'The same work, done faster',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the same work, done faster' },
         motors,
         {
           kind: 'math',
@@ -96,7 +103,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Two motors each lift a fifty kilogram load through ten metres. On Earth, g is nine point eight newtons per kilogram, so each load weighs four hundred and ninety newtons.', show: 'sim', play: 'sim.ready', playDelay: 6 },
+        { say: 'Two motors each lift a fifty kilogram load through ten metres. On Earth, g is nine point eight newtons per kilogram, so each load weighs four hundred and ninety newtons.', show: ['step', 'sim'], play: 'sim.ready', playDelay: 6 },
         { say: 'Lifting it through ten metres takes four hundred and ninety, times ten, which is four thousand nine hundred joules of work. That is the same for both motors. But watch the clock.', show: ['sim.energy', 'sim.clock'], play: 'sim.lift', playDelay: 9 },
         { say: 'Motor B finished in ten seconds. Motor A took twenty. They did exactly the same work, but motor B did it twice as quickly.', focus: 'sim.b' },
         { say: 'How quickly work is done is called power. Power equals the energy transferred, divided by the time taken.', show: 'p.0' },
@@ -107,9 +114,9 @@ const video: Explainer = {
     {
       chapter: 'Your own power',
       layout: 'center',
-      main: [stairs, { kind: 'math', id: 'run', size: 'md', lines: ['\\text{running: } P = \\dfrac{2940}{4} = \\thc{735\\ \\text{W}} \\qquad \\text{walking: } P = \\dfrac{2940}{12} = \\thc{245\\ \\text{W}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'your own power' }, stairs, { kind: 'math', id: 'run', size: 'md', lines: ['\\text{running: } P = \\dfrac{2940}{4} = \\thc{735\\ \\text{W}} \\qquad \\text{walking: } P = \\dfrac{2940}{12} = \\thc{245\\ \\text{W}}'] }],
       lines: [
-        { say: 'You can measure your own power on a staircase. This student has a mass of sixty kilograms, and the stairs are five metres high. Climbing them takes m g h of work: sixty, times nine point eight, times five, which is two thousand nine hundred and forty joules.', show: ['sim', 'sim.height', 'sim.energy', 'sim.clock'] },
+        { say: 'You can measure your own power on a staircase. This student has a mass of sixty kilograms, and the stairs are five metres high. Climbing them takes m g h of work: sixty, times nine point eight, times five, which is two thousand nine hundred and forty joules.', show: ['step', 'sim', 'sim.height', 'sim.energy', 'sim.clock'] },
         { say: 'First, the student runs up, in four seconds.', play: 'sim.run', playDelay: 0.5 },
         { say: 'Two thousand nine hundred and forty joules in four seconds is a power of seven hundred and thirty-five watts.', show: 'run.0' },
         { say: 'Now the same student walks up, and takes twelve seconds. The work is the same as before, because the mass and the height are the same. But it is spread over three times as long.', play: 'sim.walk', playDelay: 0.5 },
@@ -119,11 +126,11 @@ const video: Explainer = {
     {
       chapter: 'Energy from power',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'energy from power' },
         { kind: 'math', id: 'e', size: 'lg', lines: ['E = P \\times t', '2\\ \\text{kW} = 2000\\ \\text{W} \\qquad 5\\ \\text{min} = 300\\ \\text{s}', 'E = 2000 \\times 300 = 600\\,000\\ \\text{J} = \\thc{600\\ \\text{kJ}}'] },
       ],
       lines: [
-        { say: 'Turn the formula round, and power tells you how much energy an appliance transfers. Energy equals power times time.', show: 'e.0' },
+        { say: 'Turn the formula round, and power tells you how much energy an appliance transfers. Energy equals power times time.', show: ['step', 'e.0'] },
         { say: 'A kettle has a power of two kilowatts, and it is switched on for five minutes. First change the units. Two kilowatts is two thousand watts. And a watt is a joule every second, so the time must be in seconds: five minutes is three hundred seconds.', show: 'e.1' },
         { say: 'Two thousand, times three hundred, is six hundred thousand joules, or six hundred kilojoules.', show: 'e.2' },
       ],
@@ -147,26 +154,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'end',
-          check: true,
-          items: [
-            'Power is the energy transferred each second: $P = \\dfrac{E}{t}$, in watts',
-            '1 W = 1 J/s, and 1 kW = 1000 W',
-            'The same work in less time means more power',
-            'Energy = power × time, with the time in seconds',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'power', on: true }, '=', 'energy', '÷', 'time'],
+            ['1 watt', '=', '1 joule each second'],
+            ['same work', '+', 'less time', '→', 'more power'],
+            ['energy', '=', 'power', '×', 'time in seconds'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Power is the energy transferred each second. It equals energy divided by time, and it is measured in watts.', show: 'end.0' },
-        { say: 'One watt is one joule per second, and one kilowatt is one thousand watts.', show: 'end.1' },
-        { say: 'The same work done in less time means more power.', show: 'end.2' },
-        { say: 'And energy equals power times time, with the time in seconds.', show: 'end.3' },
+        { say: 'So, to recap. Power is the energy transferred each second. It equals energy divided by time, and it is measured in watts.', show: ['step', 'recap.0'] },
+        { say: 'One watt is one joule per second, and one kilowatt is one thousand watts.', show: 'recap.1' },
+        { say: 'The same work done in less time means more power.', show: 'recap.2' },
+        { say: 'And energy equals power times time, with the time in seconds.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Watts and horses',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'James Watt', md: 'Steam engines, measured in horses.' },
+        { kind: 'cards', id: 'horse', size: 'md', rows: [['1 horsepower', '≈', { text: '746 watts', on: true }]] },
+      ],
+      lines: [
+        { say: 'One last story. The watt is named after James Watt, a Scottish engineer who made steam engines far more efficient in the seventeen-hundreds.', show: 'end' },
+        { say: 'His customers were used to horses, which pulled their pumps and mills. So Watt described his engines by how many horses they could replace, and he called his unit the horsepower.', show: 'horse' },
+        { say: 'One horsepower is about seven hundred and forty-six watts. Car engines are still often described in horsepower today.' },
       ],
     },
   ],

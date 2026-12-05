@@ -66,22 +66,28 @@ const video: Explainer = {
   id: 'p20-2-5',
   lessonId: 'p20-2-5',
   title: 'Connected Objects and Tension',
+  style: 'paper',
   thumbnail: 'sim',
   summary:
     'When objects are joined by a string, they speed up together. Treat them as one system to find the acceleration, then look at one object alone to find the tension, for two blocks on a surface, a block pulled by a hanging mass, and two masses over a pulley.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Dynamics', title: 'Connected Objects', subtitle: 'Tension, strings and pulleys' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Connected Objects and Tension', md: 'A locomotive pulls a long train of wagons.', question: 'Which coupling is stretched the hardest?' },
+        { kind: 'cards', id: 'train', size: 'md', rows: [[{ text: 'engine', on: true }, '←', 'wagon 1', '←', 'wagon 2', '←', 'wagon 3']] },
+      ],
       lines: [
-        { say: 'A locomotive does not pull each wagon separately. It pulls the first, the first pulls the second, and so on down the train, through the couplings between them.', show: 'title' },
-        { say: 'To find how fast the train speeds up, and how hard each coupling is stretched, we use one idea twice. First look at everything together. Then look at one piece alone.' },
+        { say: 'A locomotive pulls a long train of wagons out of a station.', show: ['hook', 'train'] },
+        { say: 'It does not pull each wagon separately. It pulls the first, the first pulls the second, and so on down the train, through the couplings between them.' },
+        { say: 'Which coupling is stretched the hardest?', show: 'hook.question' },
+        { say: 'To answer that, we use one idea twice: first look at everything together, then look at one piece alone. By the end of this video, you will be able to find the acceleration and the tension in any string or coupling.' },
       ],
     },
     {
       chapter: 'Two blocks and a string',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'two blocks and a string' },
         train,
         {
           kind: 'math',
@@ -91,7 +97,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Two blocks, of five kilograms and three kilograms, are joined by a light string on a frictionless surface. A force of twenty-four newtons pulls the front block.', show: 'sim', play: 'sim.name', playDelay: 6.4 },
+        { say: 'Two blocks, of five kilograms and three kilograms, are joined by a light string on a frictionless surface. A force of twenty-four newtons pulls the front block.', show: ['step', 'sim'], play: 'sim.name', playDelay: 6.4 },
         { say: 'Step one. Treat both blocks as one system. The string pulls on both of them, but those pulls are inside the system, and they cancel. The only outside force along the surface is the pull. Twenty-four newtons, on eight kilograms, gives three metres per second squared.', show: ['steps.0', 'sim.velocity', 'sim.readout'], play: 'sim.go', playDelay: 11 },
         { say: 'Step two. Look at the rear block alone. Now the string is an outside force, and it is the only force along the surface on this block. So the tension is the mass times the acceleration: five times three is fifteen newtons.', show: ['steps.1', 'sim.tension'], focus: 'sim.rear' },
         { say: 'The tension is less than the pull. The pull has to speed up both blocks, but the string only has to speed up the one behind it. Check the front block: twenty-four minus fifteen leaves nine newtons, and three kilograms times three is nine.', show: 'sim.net', focus: 'sim.front' },
@@ -100,12 +106,12 @@ const video: Explainer = {
     {
       chapter: 'Over a pulley',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'over a pulley' },
         table,
         { kind: 'math', id: 'pull', size: 'md', lines: ['a = \\dfrac{m_{\\text{hang}}\\,g}{m_{\\text{total}}} = \\dfrac{2 \\times 9.81}{2 + 6} = \\good{2.45\\ \\text{m/s}^2} \\qquad \\brand{F_T = 6 \\times 2.45 = 14.7\\ \\text{N}}'] },
       ],
       lines: [
-        { say: 'A pulley changes the direction of a string, without changing its tension. Here a block of six kilograms, on a frictionless table, is joined to a mass of two kilograms that hangs over the edge.', show: ['sim', 'sim.weight'] },
+        { say: 'A pulley changes the direction of a string, without changing its tension. Here a block of six kilograms, on a frictionless table, is joined to a mass of two kilograms that hangs over the edge.', show: ['step', 'sim', 'sim.weight'] },
         { say: 'Treat them as one system again. Along the string, the only outside force is the weight of the hanging mass: 19.6 newtons. But it has to speed up both masses, all eight kilograms. Watch.', show: ['sim.velocity', 'sim.readout'], play: 'sim.go', playDelay: 9.6 },
         { say: 'The acceleration is 19.6 over eight: 2.45 metres per second squared. The hanging mass does not fall freely, because it has to drag the block with it.', show: 'pull', focus: 'sim.hang' },
         { say: 'For the tension, look at the block on the table alone. The string is the only force along the table on it: six times 2.45 is 14.7 newtons. That is less than the weight of the hanging mass. If the two were equal, the hanging mass would not speed up at all.', show: 'sim.tension', focus: 'sim.block' },
@@ -115,13 +121,13 @@ const video: Explainer = {
       chapter: 'Two hanging masses',
       layout: 'split',
       leftWidth: 500,
-      left: [atwood],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'two hanging masses' }, atwood],
       right: [
         { kind: 'math', id: 'acc', size: 'md', lines: ['a = \\dfrac{(5 - 3) \\times 9.81}{5 + 3}', '\\good{a = 2.45\\ \\text{m/s}^2}'] },
         { kind: 'math', id: 'ten', size: 'md', lines: ['F_T - mg = ma', '\\brand{F_T = 3 \\times (9.81 + 2.45) = 36.8\\ \\text{N}}'] },
       ],
       lines: [
-        { say: 'Hang a mass on each side of a pulley, and you have an Atwood machine. Here there are three kilograms on the left, and five on the right. The heavier one falls, and the lighter one rises.', show: ['sim', 'sim.weight', 'sim.velocity'], play: 'sim.go', playDelay: 9.4 },
+        { say: 'Hang a mass on each side of a pulley, and you have an Atwood machine. Here there are three kilograms on the left, and five on the right. The heavier one falls, and the lighter one rises.', show: ['step', 'sim', 'sim.weight', 'sim.velocity'], play: 'sim.go', playDelay: 9.4 },
         { say: 'The two weights pull in opposite senses round the pulley, so the driving force is their difference: two kilograms times g, which is 19.6 newtons. It speeds up all eight kilograms, at 2.45 metres per second squared.', show: 'acc' },
         { say: 'For the tension, take the lighter mass alone. It speeds up upwards, so the tension is greater than its weight: three times 9.81 plus 2.45, which is 36.8 newtons.', show: ['ten', 'sim.tension'], focus: 'sim.light' },
         { say: 'Notice where the tension lies: between the two weights, 29.4 and 49.1 newtons. It is more than the weight of the mass that rises, and less than the weight of the mass that falls.', focus: 'sim' },
@@ -146,26 +152,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Objects joined by a light string have the **same size of acceleration**',
-            'Step 1: the whole system gives the acceleration, $a = \\dfrac{F_{\\text{net}}}{m_{\\text{total}}}$',
-            'Step 2: **one object alone** gives the tension',
-            'A pulley changes the **direction** of the tension, not its size',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['joined by a string', '→', 'the same acceleration'],
+            ['step 1', '→', 'whole system', '→', 'a = net force ÷ total mass'],
+            ['step 2', '→', 'one object alone', '→', { text: 'tension', on: true }],
+            ['pulley', '→', 'turns the tension, same size'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Objects joined by a light string speed up together, with the same size of acceleration.', show: 'sum.0' },
-        { say: 'Step one: treat them as one system, and divide the net outside force by the total mass. That gives the acceleration.', show: 'sum.1' },
-        { say: 'Step two: look at one object alone. That gives the tension.', show: 'sum.2' },
-        { say: 'And a frictionless pulley changes the direction of the tension, not its size.', show: 'sum.3' },
+        { say: 'So, to recap. Objects joined by a light string speed up together, with the same size of acceleration.', show: ['step', 'recap.0'] },
+        { say: 'Step one: treat them as one system, and divide the net outside force by the total mass. That gives the acceleration.', show: 'recap.1' },
+        { say: 'Step two: look at one object alone. That gives the tension.', show: 'recap.2' },
+        { say: 'And a frictionless pulley changes the direction of the tension, not its size.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the train',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the train', md: 'The first coupling pulls the whole train.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['tension', '=', 'mass behind it', '×', 'a'], ['first coupling', '→', { text: 'the most mass behind it', tone: 'opp', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the train. Every wagon has the same acceleration, so look at the wagons behind any one coupling, as a system of their own.', show: 'end' },
+        { say: 'The only thing pulling them forward is that coupling. So its tension is the mass behind it, times the acceleration.', show: 'ans.0' },
+        { say: 'The first coupling, next to the engine, has every wagon behind it, so it is stretched the hardest. The last coupling pulls only one wagon.', show: 'ans.1' },
       ],
     },
   ],
