@@ -93,7 +93,7 @@ const video: Explainer = {
           id: 'recap',
           size: 'md',
           rows: [
-            ['fermentation', '→', 'renewable, slow', '·', 'hydration', '→', 'fast, crude oil'],
+            ['yeast', '→', 'renewable, slow', '·', 'ethene', '→', 'fast'],
             ['primary', '→', 'aldehyde', '→', 'acid'],
             ['secondary', '→', 'ketone', '·', 'tertiary', '→', 'no reaction'],
             ['acid catalyst', '→', { text: 'alkene', on: true }],
