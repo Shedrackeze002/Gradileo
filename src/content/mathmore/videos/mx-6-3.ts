@@ -11,27 +11,33 @@ const video: Explainer = {
   id: 'mx-6-3',
   lessonId: 'mx-6-3',
   title: 'Conic Sections, Part 1: Recognizing the Conics',
+  style: 'paper',
   thumbnailTitle: 'Recognizing Conic Sections',
   thumbnail: 'gr',
   summary: 'Slicing a double cone gives a circle, an ellipse, a parabola or a hyperbola. Same squares added is a circle, different squares added an ellipse, one square subtracted a hyperbola, and only one variable squared a parabola. x − h and y − k move the centre to (h, k): (x − 2)²/9 − (y + 1)²/16 = 1 is a hyperbola with centre (2, −1).',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Polar Form, Conics and Parametric Equations · Part 1', title: 'Recognizing the Conics', subtitle: 'Four curves from one cone' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Conic sections', md: 'Planets, satellite dishes and comets.', question: 'What do their curves have in common?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['ellipse', '·', 'parabola', '·', 'hyperbola']] },
+      ],
       lines: [
-        { say: 'Planets move in ellipses, satellite dishes are shaped like parabolas, and some comets pass the sun on a hyperbola.', show: 'title' },
-        { say: 'All of these curves come from slicing a cone. In this video, you will learn to recognize the four conic sections from their equations, and find their centres.' },
+        { say: 'Planets move round the Sun in ellipses.', show: 'hook' },
+        { say: 'Satellite dishes are shaped like parabolas, and some comets swing past the Sun on a hyperbola and never return.', show: 'x' },
+        { say: 'These curves look very different. So what do they have in common?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to recognise the four conic sections from their equations, and find their centres.' },
       ],
     },
     {
       chapter: 'Slicing a cone',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'slicing a cone' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Conic sections', md: 'Slice a **double cone**, two cones joined tip to tip, with a flat plane. Depending on the angle of the cut, the edge of the slice is a **circle**, an **ellipse**, a **parabola** or a **hyperbola**.' },
         { kind: 'table', id: 't', head: ['The cut', 'The curve'], rows: [['Straight across', 'Circle'], ['Tilted a little', 'Ellipse'], ['Parallel to the side of the cone', 'Parabola'], ['Steep, through both cones', 'Hyperbola']] },
       ],
       lines: [
-        { say: 'Picture two cones joined tip to tip, and slice them with a flat plane. The edge of the slice is called a conic section.', show: 'def' },
+        { say: 'Picture two cones joined tip to tip, and slice them with a flat plane. The edge of the slice is called a conic section.', show: ['step', 'def'] },
         { say: 'A cut straight across gives a circle. Tilt the cut a little and it stretches into an ellipse.', show: ['t.0', 't.1'] },
         { say: 'A cut parallel to the side of the cone never closes up, and gives a parabola. And a steep cut through both cones gives a hyperbola, with two separate branches.', show: ['t.2', 't.3'] },
       ],
@@ -39,11 +45,11 @@ const video: Explainer = {
     {
       chapter: 'The four equations',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the four equations' },
         { kind: 'table', id: 't', head: ['Conic', 'Equation', 'The clue'], rows: [['Circle', '$x^2 + y^2 = r^2$', 'Same squares, added'], ['Ellipse', '$\\dfrac{x^2}{a^2} + \\dfrac{y^2}{b^2} = 1$', 'Different squares, added'], ['Hyperbola', '$\\dfrac{x^2}{a^2} - \\dfrac{y^2}{b^2} = 1$', 'One square subtracted'], ['Parabola', '$y = ax^2$', 'Only one variable squared']] },
       ],
       lines: [
-        { say: 'Each conic has its own kind of equation, and you can tell them apart by looking at the squares.', show: 't.0', focus: 't.0' },
+        { say: 'Each conic has its own kind of equation, and you can tell them apart by looking at the squares.', show: ['step', 't.0'], focus: 't.0' },
         { say: 'A circle has x squared plus y squared, with the same coefficient on each. An ellipse also adds the two squares, but over different denominators, so it is stretched one way.', show: 't.1', focus: 't.1' },
         { say: 'A hyperbola has both squares, but one is subtracted from the other.', show: 't.2', focus: 't.2' },
         { say: 'And a parabola has only one variable squared, like y equals "a" x squared.', show: 't.3', focus: 't.3' },
@@ -53,7 +59,7 @@ const video: Explainer = {
       chapter: 'Moving the centre',
       layout: 'split',
       leftWidth: 560,
-      left: [figure('gr', [g,
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'moving the centre' }, figure('gr', [g,
         curve(g, { id: 'br1', at: (u) => [2 + 3 * ch(u), -1 + 4 * sh(u)], t0: -1.15, t1: 1.15, tone: 'hyp' }),
         curve(g, { id: 'br2', at: (u) => [2 - 3 * ch(u), -1 + 4 * sh(u)], t0: -1.15, t1: 1.15, tone: 'hyp' }),
         polyline(g, { id: 'as1', points: [[-2.5, -7], [6.5, 5]], tone: 'muted', dashed: true }),
@@ -65,7 +71,7 @@ const video: Explainer = {
         { kind: 'text', id: 't', md: 'Centre $(2, -1)$', align: 'center' },
       ],
       lines: [
-        { say: 'Replacing x by x minus h, and y by y minus k, moves the centre of the conic to h, k, without changing its shape.', show: ['gr.grid', 'gr.axes'] },
+        { say: 'Replacing x by x minus h, and y by y minus k, moves the centre of the conic to h, k, without changing its shape.', show: ['step', 'gr.grid', 'gr.axes'] },
         { say: 'Name this conic and give its centre: x minus two, squared, over nine, minus y plus one, squared, over sixteen, equals one.', show: 'm.0', focus: 'm.0' },
         { say: 'Both x and y are squared, and one square is subtracted, so it is a hyperbola.', show: ['m.1', 'gr.br1', 'gr.br2'], focus: 'm.1' },
         { say: 'x minus two gives h equals two. And y plus one is y minus negative one, so k is negative one.', show: 'm.2', focus: 'm.2' },
@@ -75,11 +81,11 @@ const video: Explainer = {
     {
       chapter: 'Watch out',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'watch out' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Getting the sign of the centre wrong', md: '$(x - 2)^2$ means $h = 2$, and $(y + 1)^2$ means $k = -1$. The centre has the **opposite** signs to the numbers in the brackets.' },
       ],
       lines: [
-        { say: 'Be careful with the signs. x minus two means the centre is at x equals positive two, and y plus one means it is at y equals negative one.', show: 'oops' },
+        { say: 'Be careful with the signs. x minus two means the centre is at x equals positive two, and y plus one means it is at y equals negative one.', show: ['step', 'oops'] },
         { say: 'The centre always has the opposite signs to the numbers inside the brackets.' },
       ],
     },
@@ -102,21 +108,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['Slicing a double cone gives a circle, an ellipse, a parabola or a hyperbola.', 'Same squares added: circle. Different squares added: ellipse.', 'One square subtracted: hyperbola. One variable squared: parabola.', '$x - h$ and $y - k$ move the centre to $(h, k)$.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['slice a double cone', '→', 'four curves'],
+            ['same coefficients', '→', 'circle', '·', 'different', '→', 'ellipse'],
+            ['minus', '→', 'hyperbola', '·', 'one square', '→', 'parabola'],
+            ['x − h, y − k', '→', { text: 'centre (h, k)', on: true }],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Slicing a double cone gives a circle, an ellipse, a parabola or a hyperbola.', show: 'sum.0' },
-        { say: 'If the squares are added with the same coefficient, it is a circle; with different denominators, an ellipse.', show: 'sum.1' },
-        { say: 'If one square is subtracted, it is a hyperbola, and if only one variable is squared, a parabola.', show: 'sum.2' },
-        { say: 'And x minus h and y minus k move the centre to h, k. In the next part, we find the focus and directrix of a parabola, and the foci of an ellipse. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Slicing a double cone gives a circle, an ellipse, a parabola or a hyperbola.', show: ['step', 'recap.0'] },
+        { say: 'If the squares are added with the same coefficient, it is a circle; with different denominators, an ellipse.', show: 'recap.1' },
+        { say: 'If one square is subtracted, it is a hyperbola, and if only one variable is squared, a parabola.', show: 'recap.2' },
+        { say: 'And x minus h and y minus k move the centre to h, k.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the curves',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the curves', md: 'They are all slices of one cone.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['flat', '→', 'circle', '·', 'tilted', '→', 'ellipse'], ['steeper', '→', { text: 'parabola, hyperbola', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the curves. Every one of them is a slice through a double cone.', show: ['end', 'ans.0'] },
+        { say: 'A flat cut gives a circle, a tilted cut gives an ellipse, a cut parallel to the side gives a parabola, and a steep cut through both halves gives a hyperbola.', show: 'ans.1' },
+        { say: 'So the orbit of a planet and the shape of a satellite dish are close relatives, and their equations show which slice each one is. In the next part, we find the focus and directrix of a parabola, and the foci of an ellipse. See you there!' },
       ],
     },
   ],
