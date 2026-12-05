@@ -163,6 +163,11 @@ items ship or decisions change.
   questions, suggested marks, report cards and class analyses then go to that service, billed to
   them, with up to 500 questions a draft and no hourly limits. The key is tested before it is
   saved, stored encrypted in `teacher_ai_keys` and never shown again (only its last characters).
+- Filtering marked work (5 December 2026, the owner's request): the list of questions on a marked
+  attempt, on the teacher's marking page and in the student's own review, has All, Incorrect and
+  Correct tabs with counts (and Needs grading while written answers wait for a mark), so the wrong
+  answers can be reviewed on their own. Partly correct answers count as incorrect, and the question
+  numbers stay as they were.
 
 ## Next, in order
 
