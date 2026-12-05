@@ -11,6 +11,7 @@ import {
   evaluate,
   parseEquation,
   parseExpr,
+  normalizeInput,
   splitPoint,
   unparen,
   variablesOf,
@@ -84,7 +85,10 @@ export function gradePart(spec: AnswerSpec, raw: string): PartResult {
           const t = s.trim().replace(/\s+/g, ' ').replace(/[‘’ʼ`]/g, "'").replace(/[“”]/g, '"');
           return spec.caseSensitive ? t : t.toLowerCase();
         };
-        return spec.accepted.some((a) => norm(a) === norm(response)) ? ok() : no();
+        if (spec.accepted.some((a) => norm(a) === norm(response))) return ok();
+        // A number or a point kept as text, as Draft with AI and teachers write them ("(2, 2)"),
+        // is compared as maths: "2,2", "( 2 , 2 )", "(4/2, 2.0)" and "(−8, 6)" all match.
+        return gradeMathText(spec.accepted, response);
       }
       case 'numeric':
         return gradeNumeric(spec, response);
@@ -703,6 +707,54 @@ function gradePoint(spec: Extract<AnswerSpec, { kind: 'point' }>, response: stri
   if (okX) return no('The x-coordinate is right; check the y-coordinate.');
   if (okY) return no('The y-coordinate is right; check the x-coordinate.');
   return no();
+}
+
+/**
+ * A text answer read as maths, for an answer key kept as text: `point` when it reads as two
+ * coordinates ("(2, -3)", "2,-3", "2; -3", never an interval such as "[0, 10]"), `number` when it reads as one value ("0.5", "1/2",
+ * "1,000"). Either is null when it does not read that way. With `strict`, letters other than sqrt
+ * and pi are refused, so an answer key such as "5 km" or "x = 2" is still matched only as written.
+ */
+export function mathTextValues(raw: string, strict: boolean): { point: [number, number] | null; number: number | null } {
+  const none = { point: null, number: null };
+  const s = normalizeInput(plainLatex(raw.replace(/\$/g, ''))).trim();
+  if (!s) return none;
+  if (strict && /[a-z]/i.test(s.replace(/sqrt|pi/gi, ''))) return none;
+  const read = (x: string) => {
+    try {
+      return parseNumber(x, true)?.value ?? null;
+    } catch {
+      return null;
+    }
+  };
+  // Square brackets make an interval such as [0, 10], which is not a point.
+  const parts = /[[\]]/.test(raw) ? null : splitPoint(s);
+  const x = parts ? read(parts[0]) : null;
+  const y = parts ? read(parts[1]) : null;
+  const point: [number, number] | null = x !== null && y !== null ? [x, y] : null;
+  // "1,000" is a number in an answer key, though a student's "2,200" may be the point (2, 200).
+  return { point: strict && GROUPED.test(s) ? null : point, number: read(s) };
+}
+
+/** Simple LaTeX an answer key may hold: \\frac{1}{2}, \\sqrt{3}, \\pi, \\left( \\right). */
+function plainLatex(s: string): string {
+  let t = s.replace(/\\left|\\right|\\,|\\!|\\ /g, '').replace(/\\pi\b/g, 'pi').replace(/\\cdot|\\times/g, '*');
+  for (let i = 0; i < 4; i++) t = t.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '(($1)/($2))').replace(/\\sqrt\{([^{}]*)\}/g, 'sqrt($1)');
+  return t;
+}
+
+function gradeMathText(accepted: string[], response: string): PartResult {
+  const got = mathTextValues(response, false);
+  const near = (a: number, b: number) => approxEqual(a, b, 1e-9, 1e-9);
+  let swapped = false;
+  for (const a of accepted) {
+    const want = mathTextValues(a, true);
+    if (want.point && got.point) {
+      if (near(want.point[0], got.point[0]) && near(want.point[1], got.point[1])) return ok();
+      if (near(want.point[0], got.point[1]) && near(want.point[1], got.point[0])) swapped = true;
+    } else if (want.number !== null && got.number !== null && near(want.number, got.number)) return ok();
+  }
+  return no(swapped ? 'Check the order: (x, y).' : undefined);
 }
 
 export function parseGraphResponse(response: string): Array<[number, number]> | null {

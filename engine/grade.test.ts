@@ -249,6 +249,40 @@ describe('typed words', () => {
   });
 });
 
+describe('points and numbers kept as text', () => {
+  // Draft with AI saves a coordinate answer as text, such as ["(2, 2)", "2, 2"].
+  const right = (accepted: string[], r: string) => gradePart({ kind: 'text', accepted }, r).correct;
+
+  it('accept a point with or without brackets, spaces or a typed minus sign', () => {
+    for (const r of ['2,2', '(2,2)', '( 2 , 2 )', '2 , 2', '(2; 2)', '(2.0, 4/2)']) expect(right(['(2, 2)', '2, 2'], r), r).toBe(true);
+    for (const r of ['-8,6', '(-8,6)', '(−8, 6)', '( -8 ,6 )', '$(-8, 6)$']) expect(right(['(-8, 6)', '-8, 6'], r), r).toBe(true);
+    expect(right(['$\\left(-\\frac{1}{2}, 3\\right)$'], '(-0.5, 3)')).toBe(true);
+    expect(right(['$(2\\sqrt{3}, \\pi)$'], '(2sqrt3, pi)')).toBe(true);
+    expect(right(['(-1/2, 3)'], '(-0.5,3)')).toBe(true);
+  });
+
+  it('still mark a wrong or reversed point wrong', () => {
+    expect(right(['(2, 2)'], '2,3')).toBe(false);
+    expect(right(['(2, 2)'], '2')).toBe(false);
+    expect(right(['(2, 2)'], '2,2,2')).toBe(false);
+    expect(right(['(-8, 6)'], '8,6')).toBe(false);
+    // An interval is not a point: "0,10" is not the interval notation [0, 10].
+    expect(right(['[0, 10]'], '0,10')).toBe(false);
+    expect(right(['(2, 2)'], '[2, 2]')).toBe(false);
+    expect(gradePart({ kind: 'text', accepted: ['(-8, 6)'] }, '(6, -8)').message).toMatch(/order/);
+  });
+
+  it('compare a single number as a number, and leave words and units alone', () => {
+    expect(right(['0.5'], '1/2')).toBe(true);
+    expect(right(['1,000'], '1000')).toBe(true);
+    expect(right(['1,000'], '1, 0')).toBe(false);
+    expect(right(['5 km'], '5')).toBe(false);
+    expect(right(['x = 2'], '2')).toBe(false);
+    expect(right(['hypotenuse'], 'hypotenuse ')).toBe(true);
+    expect(right(['hypotenuse'], '2')).toBe(false);
+  });
+});
+
 describe('mastery', () => {
   it('needs several sessions for mastery', () => {
     let s = emptySkillState('k');
