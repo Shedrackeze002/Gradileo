@@ -1,7 +1,7 @@
 /** Right triangles for the video stage, drawn on, with sides and angles coloured as they are named. */
 import type { SimilarEl, TriangleEl, TriPart } from '../script.ts';
 import { partShown, type ElState } from '../timeline.ts';
-import { P as PAL, tex, TONES } from './tex.ts';
+import { P as PAL, PAPER, tex, TONES } from './tex.ts';
 
 type P = [number, number];
 
@@ -29,7 +29,7 @@ export function Label({ at, n, html, color, opacity, scale = 1, size = 30 }: { a
   const [dx, dy] = n ? [side(n[0]), side(n[1])] : [-50, -50];
   return (
     <div
-      style={{ position: 'absolute', left: at[0], top: at[1], transform: `translate(${dx}%, ${dy}%) scale(${scale})`, color, opacity, fontSize: size, whiteSpace: 'nowrap', fontWeight: 600, textShadow: '0 2px 12px rgb(13 12 36 / 0.9)' }}
+      style={{ position: 'absolute', left: at[0], top: at[1], transform: `translate(${dx}%, ${dy}%) scale(${scale})`, color, opacity, fontSize: size, whiteSpace: 'nowrap', fontWeight: 600, textShadow: PAPER ? `0 0 8px ${PAL.halo}, 0 0 3px ${PAL.halo}` : '0 2px 12px rgb(13 12 36 / 0.9)' }}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

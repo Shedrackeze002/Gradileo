@@ -6,7 +6,7 @@
 import type { AtomsEl, Tone } from '../script.ts';
 import { atomsAt, SHELL_R, type AtomsPlay } from '../atoms.ts';
 import { ownPart, type ElState } from '../timeline.ts';
-import { TONES } from './tex.ts';
+import { P, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 const FONT = "'Lexend Variable', 'Inter Variable', system-ui, sans-serif";
@@ -73,17 +73,17 @@ export function AtomsView({ el, st, w, h, age, played }: { el: AtomsEl; st: ElSt
         return (
           <g key={a.id}>
             {shown.map((line, k) => (
-              <text key={k} x={X(cx)} y={below ? Y(cy + outer) + 26 + k * 32 : Y(cy - outer) - 26 - (shown.length - 1 - k) * 32} fill={line.color} opacity={line.o} fontSize={line.size} fontWeight={k === 0 && labels > 0 && a.name ? 600 : 700} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.85)', strokeWidth: 4 }}>
+              <text key={k} x={X(cx)} y={below ? Y(cy + outer) + 26 + k * 32 : Y(cy - outer) - 26 - (shown.length - 1 - k) * 32} fill={line.color} opacity={line.o} fontSize={line.size} fontWeight={k === 0 && labels > 0 && a.name ? 600 : 700} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: P.halo, strokeWidth: 4 }}>
                 {line.t}
               </text>
             ))}
             {charges > 0 && q !== 0 && (
-              <text x={X(cx + outer * 0.72) + 6} y={Y(cy - outer * 0.72) - 6} fill={q > 0 ? TONES.adj : TONES.bad} opacity={charges} fontSize={34} fontWeight={800} textAnchor="start" dominantBaseline="central" style={{ fontFamily: FONT, paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.85)', strokeWidth: 5 }}>
+              <text x={X(cx + outer * 0.72) + 6} y={Y(cy - outer * 0.72) - 6} fill={q > 0 ? TONES.adj : TONES.bad} opacity={charges} fontSize={34} fontWeight={800} textAnchor="start" dominantBaseline="central" style={{ fontFamily: FONT, paintOrder: 'stroke', stroke: P.halo, strokeWidth: 5 }}>
                 {`${a.symbol}${[...chargeText(q)].map((c) => SUPER[c] ?? c).join('').replace('⁻', '⁻')}`}
               </text>
             )}
             {charges > 0 && q === 0 && f.partials[i] !== 0 && (
-              <text x={X(cx)} y={below ? Y(cy - outer) - 34 : Y(cy + outer) + 34} fill={f.partials[i] > 0 ? TONES.adj : TONES.bad} opacity={charges} fontSize={30} fontWeight={800} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.85)', strokeWidth: 5 }}>
+              <text x={X(cx)} y={below ? Y(cy - outer) - 34 : Y(cy + outer) + 34} fill={f.partials[i] > 0 ? TONES.adj : TONES.bad} opacity={charges} fontSize={30} fontWeight={800} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, paintOrder: 'stroke', stroke: P.halo, strokeWidth: 5 }}>
                 {f.partials[i] > 0 ? 'δ+' : 'δ−'}
               </text>
             )}

@@ -7,19 +7,19 @@
 import type { ParticleBox, ParticlesEl, Tone } from '../script.ts';
 import { boxSize, FLASH, PAPER_START, particlesAt, pressureOf, shearLine, singular, tempOf, TEMPS, type BoxFrame, type PlayAt } from '../particles.ts';
 import { ownPart, type ElState } from '../timeline.ts';
-import { TONES } from './tex.ts';
+import { P, PAPER, TONES } from './tex.ts';
 import { INK, INK3 } from './Triangle.tsx';
 
 /** An electrode's colour, unless it is given a tone: a grey metal. */
-const METAL = 'rgb(176 182 198)';
+const METAL = PAPER ? 'rgb(140 134 160)' : 'rgb(176 182 198)';
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const FONT = "'Lexend Variable', 'Inter Variable', system-ui, sans-serif";
-const GLASS = 'rgb(176 196 255)';
+const GLASS = PAPER ? 'rgb(84 110 190)' : 'rgb(176 196 255)';
 const HOT = TONES.bad;
 const KIND_TONES: Tone[] = ['adj', 'opp', 'good', 'hyp'];
 /** Chromatography paper, and the solvent soaking up it. */
-const PAPER = 'rgb(236 232 222)';
+const PAPER_SHEET = PAPER ? 'rgb(255 253 248)' : 'rgb(236 232 222)';
 const WET = 'rgb(150 185 235)';
 /** The hottest temperature a thermometer shows (a gas is about 4). */
 const THERMO_MAX = 5;
@@ -37,7 +37,7 @@ function mix(a: string, b: string, k: number) {
 
 function Text({ x, y, children, color = INK, size = 22, anchor = 'middle', weight = 600, opacity = 1 }: { x: number; y: number; children: string; color?: string; size?: number; anchor?: 'start' | 'middle' | 'end'; weight?: number; opacity?: number }) {
   return (
-    <text x={x} y={y} fill={color} fontSize={size} fontWeight={weight} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.85)', strokeWidth: 4, strokeLinejoin: 'round' }}>
+    <text x={x} y={y} fill={color} fontSize={size} fontWeight={weight} textAnchor={anchor} dominantBaseline="central" opacity={opacity} style={{ fontFamily: FONT, fontVariantNumeric: 'tabular-nums', paintOrder: 'stroke', stroke: P.halo, strokeWidth: 4, strokeLinejoin: 'round' }}>
       {children}
     </text>
   );
@@ -51,8 +51,8 @@ function Thermometer({ x, top, bottom, level, opacity, marks = [] }: { x: number
   const fill = (y0 - top - 6) * clamp01(level);
   return (
     <g opacity={opacity}>
-      <rect x={x - tube - 3} y={top - 3} width={2 * tube + 6} height={y0 - top + 6} rx={tube + 3} fill="#15123a" stroke={INK3} strokeWidth={2.5} />
-      <circle cx={x} cy={y0 + 4} r={bulb + 3} fill="#15123a" stroke={INK3} strokeWidth={2.5} />
+      <rect x={x - tube - 3} y={top - 3} width={2 * tube + 6} height={y0 - top + 6} rx={tube + 3} fill={P.deep} stroke={INK3} strokeWidth={2.5} />
+      <circle cx={x} cy={y0 + 4} r={bulb + 3} fill={P.deep} stroke={INK3} strokeWidth={2.5} />
       <rect x={x - tube + 3} y={y0 - fill} width={2 * tube - 6} height={fill + 6} rx={tube - 3} fill={HOT} />
       <circle cx={x} cy={y0 + 4} r={bulb - 2} fill={HOT} style={{ filter: `drop-shadow(0 0 ${4 + 10 * level}px ${HOT})` }} />
       {(marks.length ? [] : [0.25, 0.5, 0.75]).map((k) => (
@@ -81,7 +81,7 @@ function Gauge({ cx, cy, r, value, max, unit, opacity, glow, decimals = 0 }: { c
   const [nx, ny] = at(k, r - 14);
   return (
     <g opacity={opacity}>
-      <circle cx={cx} cy={cy} r={r} fill="#15123a" stroke={TONES.theta} strokeWidth={3 + 2 * glow} style={{ filter: glow ? `drop-shadow(0 0 ${10 * glow}px ${TONES.theta})` : undefined }} />
+      <circle cx={cx} cy={cy} r={r} fill={P.deep} stroke={TONES.theta} strokeWidth={3 + 2 * glow} style={{ filter: glow ? `drop-shadow(0 0 ${10 * glow}px ${TONES.theta})` : undefined }} />
       {Array.from({ length: 9 }, (_, i) => {
         const [x1, y1] = at(i / 8, r - 4);
         const [x2, y2] = at(i / 8, r - (i % 2 ? 10 : 16));
@@ -165,7 +165,7 @@ export function ParticlesView({ el, st, w, h, age, played }: { el: ParticlesEl; 
         <radialGradient id={`pg-${el.id}-shine`} cx="35%" cy="32%" r="70%">
           <stop offset="0%" stopColor="#ffffff" stopOpacity={0.9} />
           <stop offset="30%" stopColor="#ffffff" stopOpacity={0} />
-          <stop offset="100%" stopColor="#000000" stopOpacity={0.2} />
+          <stop offset="100%" stopColor="#000000" stopOpacity={PAPER ? 0.12 : 0.2} />
         </radialGradient>
       </defs>
       {flow > 0 && el.flow && (() => {
@@ -228,7 +228,7 @@ export function ParticlesView({ el, st, w, h, age, played }: { el: ParticlesEl; 
             {/* A paper strip: wet as far as the solvent has soaked, with a pencil start line under the dot. */}
             {b.paper && (
               <g style={{ filter: glow ? `drop-shadow(0 0 ${14 * glow}px ${TONES.theta})` : undefined }}>
-                <rect x={X(0)} y={wallTop} width={bw * S} height={floor - wallTop} fill={PAPER} rx={4} />
+                <rect x={X(0)} y={wallTop} width={bw * S} height={floor - wallTop} fill={PAPER_SHEET} rx={4} />
                 <rect x={X(0)} y={Y(f.front)} width={bw * S} height={floor - Y(f.front)} fill={WET} opacity={0.45} />
                 <line x1={X(0)} x2={X(bw)} y1={Y(f.front)} y2={Y(f.front)} stroke={TONES.adj} strokeWidth={3} opacity={0.8} />
                 <rect x={X(0)} y={Y(0.6)} width={bw * S} height={floor - Y(0.6)} fill={TONES.adj} opacity={0.55} />
@@ -285,7 +285,7 @@ export function ParticlesView({ el, st, w, h, age, played }: { el: ParticlesEl; 
               })}
             {/* Bonds joining atoms into molecules, under the atoms. */}
             {f.bonds.map(([i, j]) => (
-              <line key={`b${i}-${j}`} x1={X(f.x[i])} y1={Y(f.y[i])} x2={X(f.x[j])} y2={Y(f.y[j])} stroke="rgb(230 232 255)" strokeWidth={0.32 * r} strokeLinecap="round" />
+              <line key={`b${i}-${j}`} x1={X(f.x[i])} y1={Y(f.y[i])} x2={X(f.x[j])} y2={Y(f.y[j])} stroke={PAPER ? P.ink3 : "rgb(230 232 255)"} strokeWidth={0.32 * r} strokeLinecap="round" />
             ))}
             {f.x.map((x, i) => {
               const followed = b.follow === i;

@@ -6,7 +6,7 @@
 import type { ReactElement } from 'react';
 import type { DiagramEl, DiagramItem, DiagramTone, Place } from '../script.ts';
 import { partShown, type ElState } from '../timeline.ts';
-import { tex, TONES } from './tex.ts';
+import { P, PAPER, tex, TONES } from './tex.ts';
 import { INK, INK3, Label } from './Triangle.tsx';
 
 type P = [number, number];
@@ -36,8 +36,8 @@ const PLACE: Record<Place, P> = {
 };
 
 /** Dark fills for scenery, so lines and labels in front of it stay readable. */
-const ROCK = '#2a2552';
-const WALL = '#262247';
+const ROCK = PAPER ? '#CFC8DE' : '#2a2552';
+const WALL = PAPER ? '#E4DFEE' : '#262247';
 const SEA = 'rgb(77 163 255 / 0.55)';
 
 /**
@@ -221,7 +221,7 @@ export function DiagramView({ el, st, w, h }: { el: DiagramEl; st: ElState | und
         const c = toneColour(item.tone, INK);
         const n = item.place ? PLACE[item.place] : unit(sub(q, G));
         // An open dot is hollow: an endpoint that is not included.
-        if (item.dot) svg.push(<circle key={item.id} cx={q[0]} cy={q[1]} r={6 + 2 * f} fill={item.open ? '#0d0c24' : c} stroke={c} strokeWidth={item.open ? 3 : 0} opacity={k} />);
+        if (item.dot) svg.push(<circle key={item.id} cx={q[0]} cy={q[1]} r={6 + 2 * f} fill={item.open ? P.page : c} stroke={c} strokeWidth={item.open ? 3 : 0} opacity={k} />);
         labels.push(<Label key={item.id} at={add(q, mul(n, item.dot ? 16 : 10))} n={n} html={tex(item.tex)} color={c} opacity={clamp01(k * 1.5)} scale={1 + 0.14 * f} size={item.tone === 'muted' ? 24 : 28} />);
         break;
       }
@@ -253,7 +253,7 @@ function Thing({ item, k, at, S, left, right }: { item: Extract<DiagramItem, { k
     case 'ground':
       return g(
         <>
-          <rect x={left} y={base[1]} width={right - left} height={22} fill="rgb(255 255 255 / 0.04)" />
+          <rect x={left} y={base[1]} width={right - left} height={22} fill={PAPER ? 'rgb(28 26 36 / 0.05)' : 'rgb(255 255 255 / 0.04)'} />
           <line x1={left} x2={right} y1={base[1]} y2={base[1]} stroke={INK3} strokeWidth={3} strokeLinecap="round" />
         </>,
       );
@@ -308,7 +308,7 @@ function Thing({ item, k, at, S, left, right }: { item: Extract<DiagramItem, { k
       const cols = Math.max(1, Math.floor((wpx - 20) / 34));
       const wins: ReactElement[] = [];
       for (let r = 0; r < rows; r++)
-        for (let c = 0; c < cols; c++) wins.push(<rect key={`${r}-${c}`} x={x + 14 + c * 34} y={top[1] + 16 + r * 40} width={20} height={18} rx={2} fill="rgb(255 209 102 / 0.16)" />);
+        for (let c = 0; c < cols; c++) wins.push(<rect key={`${r}-${c}`} x={x + 14 + c * 34} y={top[1] + 16 + r * 40} width={20} height={18} rx={2} fill={PAPER ? 'rgb(194 124 14 / 0.22)' : 'rgb(255 209 102 / 0.16)'} />);
       return g(
         <>
           <rect x={x} y={top[1]} width={wpx} height={base[1] - top[1]} fill={WALL} stroke={INK3} strokeWidth={1.5} />
