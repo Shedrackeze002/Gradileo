@@ -35126,7 +35126,7 @@
   "ex-1-1": {
     "lessonId": "ex-1-1",
     "title": "Evaluating a Statement: How Far Do You Agree?",
-    "duration": 247,
+    "duration": 275,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35135,37 +35135,41 @@
       },
       {
         "title": "What evaluating means",
-        "t": 25.355
+        "t": 29.845
       },
       {
         "title": "Evidence for the statement",
-        "t": 56.407
+        "t": 60.897
       },
       {
         "title": "Evidence against the statement",
-        "t": 94.687
+        "t": 99.177
       },
       {
         "title": "Methods and their effect",
-        "t": 129.054
+        "t": 133.544
       },
       {
         "title": "A common mistake",
-        "t": 159.365
+        "t": 163.855
       },
       {
         "title": "Your turn",
-        "t": 182.146
+        "t": 186.636
       },
       {
-        "title": "Summary",
-        "t": 213.09
+        "title": "Recap",
+        "t": 217.58
+      },
+      {
+        "title": "Back to the film",
+        "t": 251.599
       }
     ],
     "cues": [
       {
         "id": "ex-1-1:q",
-        "t": 190.682,
+        "t": 195.172,
         "prompt": "Which is the best opening sentence for an evaluation of the statement?",
         "choices": [
           "In this extract a girl called Asha walks down a long school corridor.",
@@ -35181,7 +35185,7 @@
   "ex-1-2": {
     "lessonId": "ex-1-2",
     "title": "Summarising the Differences between Two Texts",
-    "duration": 233,
+    "duration": 275,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35190,33 +35194,37 @@
       },
       {
         "title": "What the question asks for",
-        "t": 24.629
+        "t": 30.32
       },
       {
         "title": "Stating a difference",
-        "t": 59.296
+        "t": 64.987
       },
       {
         "title": "Evidence and inference",
-        "t": 98.809
+        "t": 104.5
       },
       {
         "title": "Two common mistakes",
-        "t": 148.958
+        "t": 155.249
       },
       {
         "title": "Your turn",
-        "t": 173.717
+        "t": 180.008
       },
       {
-        "title": "Summary",
-        "t": 203.118
+        "title": "Recap",
+        "t": 209.409
+      },
+      {
+        "title": "Back to the concert",
+        "t": 239.987
       }
     ],
     "cues": [
       {
         "id": "ex-1-2:q",
-        "t": 180.864,
+        "t": 187.155,
         "prompt": "Which is a fair inference about the writer of Source A?",
         "choices": [
           "He dislikes listening to music.",
@@ -35232,7 +35240,7 @@
   "ex-1-3": {
     "lessonId": "ex-1-3",
     "title": "Comparing Writers’ Viewpoints and Methods",
-    "duration": 239,
+    "duration": 275,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35241,33 +35249,37 @@
       },
       {
         "title": "Viewpoint",
-        "t": 22.321
+        "t": 28.384
       },
       {
         "title": "Tone",
-        "t": 68.4
+        "t": 74.463
       },
       {
         "title": "Methods",
-        "t": 96.782
+        "t": 102.845
       },
       {
         "title": "Comparing the methods",
-        "t": 139.325
+        "t": 145.388
       },
       {
         "title": "Your turn",
-        "t": 179.805
+        "t": 185.868
       },
       {
-        "title": "Summary",
-        "t": 206.158
+        "title": "Recap",
+        "t": 212.221
+      },
+      {
+        "title": "Back to the rain",
+        "t": 245.326
       }
     ],
     "cues": [
       {
         "id": "ex-1-3:q",
-        "t": 187.387,
+        "t": 193.45,
         "prompt": "Which method is used in “the very air rings like a bell”?",
         "choices": [
           "Metaphor",
@@ -35283,7 +35295,7 @@
   "ex-2-1": {
     "lessonId": "ex-2-1",
     "title": "Writing an Article, a Letter and a Speech",
-    "duration": 250,
+    "duration": 290,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35292,37 +35304,41 @@
       },
       {
         "title": "Form, audience and purpose",
-        "t": 27.73
+        "t": 35.167
       },
       {
         "title": "The article",
-        "t": 53.819
+        "t": 61.256
       },
       {
         "title": "The formal letter",
-        "t": 86.171
+        "t": 93.608
       },
       {
         "title": "The speech",
-        "t": 123.982
+        "t": 131.419
       },
       {
         "title": "Register",
-        "t": 153.534
+        "t": 160.971
       },
       {
         "title": "Your turn",
-        "t": 185.99
+        "t": 193.427
       },
       {
-        "title": "Summary",
-        "t": 214.622
+        "title": "Recap",
+        "t": 222.059
+      },
+      {
+        "title": "Back to the openings",
+        "t": 258.038
       }
     ],
     "cues": [
       {
         "id": "ex-2-1:q",
-        "t": 194.315,
+        "t": 201.752,
         "prompt": "A formal letter begins “Dear Sir or Madam,”. How should it end?",
         "choices": [
           "Yours faithfully,",
@@ -35338,7 +35354,7 @@
   "ex-3-1": {
     "lessonId": "ex-3-1",
     "title": "Reading Nineteenth-Century Non-fiction",
-    "duration": 214,
+    "duration": 249,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35347,37 +35363,41 @@
       },
       {
         "title": "Words in context",
-        "t": 28.255
+        "t": 34.216
       },
       {
         "title": "Long sentences",
-        "t": 60.934
+        "t": 66.895
       },
       {
         "title": "Attitude and irony",
-        "t": 92.974
+        "t": 98.935
       },
       {
         "title": "A common mistake",
-        "t": 117.023
+        "t": 122.984
       },
       {
         "title": "Evidence about its time",
-        "t": 130.412
+        "t": 136.373
       },
       {
         "title": "Your turn",
-        "t": 154.603
+        "t": 160.564
       },
       {
-        "title": "Summary",
-        "t": 189.152
+        "title": "Recap",
+        "t": 195.113
+      },
+      {
+        "title": "Back to the letter",
+        "t": 220.085
       }
     ],
     "cues": [
       {
         "id": "ex-3-1:q",
-        "t": 169.22,
+        "t": 175.181,
         "prompt": "The overseer says the girls are “perfectly contented”, *yet* the visitor notes that “not one of them raised her eyes from her work while he stood near”. What is the visitor’s attitude?",
         "choices": [
           "Impressed by how efficiently the mill is run",
@@ -35393,7 +35413,7 @@
   "ex-3-2": {
     "lessonId": "ex-3-2",
     "title": "Descriptive Writing from a Picture",
-    "duration": 162,
+    "duration": 204,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35402,33 +35422,37 @@
       },
       {
         "title": "Starting from the picture",
-        "t": 22.936
+        "t": 34.088
       },
       {
         "title": "Precise and sensory detail",
-        "t": 48.912
+        "t": 60.063
       },
       {
         "title": "Show, not tell",
-        "t": 68.419
+        "t": 79.57
       },
       {
         "title": "Shaping a description",
-        "t": 86.71
+        "t": 97.861
       },
       {
         "title": "Your turn",
-        "t": 114.313
+        "t": 125.464
       },
       {
-        "title": "Summary",
-        "t": 139.427
+        "title": "Recap",
+        "t": 150.578
+      },
+      {
+        "title": "Back to the beach",
+        "t": 173.609
       }
     ],
     "cues": [
       {
         "id": "ex-3-2:q",
-        "t": 122.127,
+        "t": 133.278,
         "prompt": "Which sentence **shows**, rather than tells, that the man was cold?",
         "choices": [
           "He stamped his feet and blew into his cupped, reddened hands.",
@@ -35444,7 +35468,7 @@
   "ex-4-1": {
     "lessonId": "ex-4-1",
     "title": "Spelling",
-    "duration": 177,
+    "duration": 216,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35453,29 +35477,33 @@
       },
       {
         "title": "Homophones",
-        "t": 22.596
+        "t": 32.418
       },
       {
         "title": "Noun or verb?",
-        "t": 62.878
+        "t": 72.7
       },
       {
         "title": "Tricky words and suffix rules",
-        "t": 86.936
+        "t": 96.758
       },
       {
         "title": "Your turn",
-        "t": 125.435
+        "t": 135.257
       },
       {
-        "title": "Summary",
-        "t": 151.777
+        "title": "Recap",
+        "t": 161.599
+      },
+      {
+        "title": "Back to the application",
+        "t": 187.507
       }
     ],
     "cues": [
       {
         "id": "ex-4-1:q",
-        "t": 132.723,
+        "t": 142.545,
         "prompt": "Which word fills the gap? *“The dog wagged ___ tail.”*",
         "choices": [
           "it’s",
@@ -35491,7 +35519,7 @@
   "ex-4-2": {
     "lessonId": "ex-4-2",
     "title": "Spoken Language: Presenting and Answering Questions",
-    "duration": 170,
+    "duration": 218,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35500,33 +35528,37 @@
       },
       {
         "title": "Planning it",
-        "t": 20.081
+        "t": 37.014
       },
       {
         "title": "Delivering it",
-        "t": 59.586
+        "t": 76.519
       },
       {
         "title": "Standard English",
-        "t": 81.069
+        "t": 98.002
       },
       {
         "title": "Answering questions",
-        "t": 102.895
+        "t": 119.828
       },
       {
         "title": "Your turn",
-        "t": 123.037
+        "t": 139.97
       },
       {
-        "title": "Summary",
-        "t": 146.539
+        "title": "Recap",
+        "t": 163.472
+      },
+      {
+        "title": "Back to the room",
+        "t": 187.636
       }
     ],
     "cues": [
       {
         "id": "ex-4-2:q",
-        "t": 129.348,
+        "t": 146.281,
         "prompt": "Which sentence is in **standard English**?",
         "choices": [
           "We was surprised by the results.",
@@ -35542,7 +35574,7 @@
   "ex-5-1": {
     "lessonId": "ex-5-1",
     "title": "A Christmas Carol",
-    "duration": 220,
+    "duration": 260,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35551,37 +35583,41 @@
       },
       {
         "title": "Five staves",
-        "t": 23.445
+        "t": 33.099
       },
       {
         "title": "Greed and isolation",
-        "t": 71.294
+        "t": 80.948
       },
       {
         "title": "Poverty and responsibility",
-        "t": 91.024
+        "t": 100.678
       },
       {
         "title": "Context",
-        "t": 117.763
+        "t": 127.417
       },
       {
         "title": "A common mistake",
-        "t": 143.697
+        "t": 153.351
       },
       {
         "title": "Your turn",
-        "t": 159.916
+        "t": 169.57
       },
       {
-        "title": "Summary",
-        "t": 188.87
+        "title": "Recap",
+        "t": 198.524
+      },
+      {
+        "title": "Back to Scrooge",
+        "t": 230.438
       }
     ],
     "cues": [
       {
         "id": "ex-5-1:q",
-        "t": 168.486,
+        "t": 178.14,
         "prompt": "Marley’s ghost says: *“Mankind was my business.”* What does he mean?",
         "choices": [
           "He was very successful in trade, and wants Scrooge to carry on the firm",
@@ -35597,7 +35633,7 @@
   "ex-5-2": {
     "lessonId": "ex-5-2",
     "title": "Dr Jekyll and Mr Hyde",
-    "duration": 208,
+    "duration": 246,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35606,37 +35642,41 @@
       },
       {
         "title": "A mystery",
-        "t": 24.545
+        "t": 35.159
       },
       {
         "title": "Less than human",
-        "t": 63.393
+        "t": 74.007
       },
       {
         "title": "Duality",
-        "t": 83.876
+        "t": 94.49
       },
       {
         "title": "Context",
-        "t": 108.913
+        "t": 119.527
       },
       {
         "title": "A common mistake",
-        "t": 134.178
+        "t": 144.792
       },
       {
         "title": "Your turn",
-        "t": 150.368
+        "t": 160.982
       },
       {
-        "title": "Summary",
-        "t": 179.5
+        "title": "Recap",
+        "t": 190.114
+      },
+      {
+        "title": "Back to Jekyll",
+        "t": 219.28
       }
     ],
     "cues": [
       {
         "id": "ex-5-2:q",
-        "t": 161.251,
+        "t": 171.865,
         "prompt": "Jekyll tells Utterson: *“the moment I choose, I can be rid of Mr. Hyde.”* Why is this line important?",
         "choices": [
           "Jekyll plans to have Hyde arrested",
@@ -35652,7 +35692,7 @@
   "ex-5-3": {
     "lessonId": "ex-5-3",
     "title": "Great Expectations",
-    "duration": 189,
+    "duration": 230,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35661,37 +35701,41 @@
       },
       {
         "title": "Three stages",
-        "t": 25.374
+        "t": 38.06
       },
       {
         "title": "Shame and ambition",
-        "t": 57.567
+        "t": 70.253
       },
       {
         "title": "Who paid",
-        "t": 78.372
+        "t": 91.058
       },
       {
         "title": "Revenge",
-        "t": 100.026
+        "t": 112.712
       },
       {
         "title": "A common mistake",
-        "t": 118.576
+        "t": 131.262
       },
       {
         "title": "Your turn",
-        "t": 133.223
+        "t": 145.909
       },
       {
-        "title": "Summary",
-        "t": 163.395
+        "title": "Recap",
+        "t": 176.081
+      },
+      {
+        "title": "Back to Pip",
+        "t": 201.716
       }
     ],
     "cues": [
       {
         "id": "ex-5-3:q",
-        "t": 146.162,
+        "t": 158.848,
         "prompt": "Leaving London, Joe says: *“Pip, dear old chap, life is made of ever so many partings welded together”*. What does this show?",
         "choices": [
           "Joe accepts with dignity that he and Pip now live apart",
@@ -35707,7 +35751,7 @@
   "ex-6-1": {
     "lessonId": "ex-6-1",
     "title": "Frankenstein",
-    "duration": 189,
+    "duration": 233,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35716,37 +35760,41 @@
       },
       {
         "title": "A story within a story",
-        "t": 24.81
+        "t": 38.672
       },
       {
         "title": "Dangerous knowledge",
-        "t": 53.269
+        "t": 67.131
       },
       {
         "title": "Rejection and revenge",
-        "t": 75.345
+        "t": 89.207
       },
       {
         "title": "Context",
-        "t": 93.37
+        "t": 107.232
       },
       {
         "title": "A common mistake",
-        "t": 114.312
+        "t": 128.174
       },
       {
         "title": "Your turn",
-        "t": 129.516
+        "t": 143.378
       },
       {
-        "title": "Summary",
-        "t": 161.881
+        "title": "Recap",
+        "t": 175.743
+      },
+      {
+        "title": "Back to the question",
+        "t": 203.658
       }
     ],
     "cues": [
       {
         "id": "ex-6-1:q",
-        "t": 140.092,
+        "t": 153.954,
         "prompt": "The creature says: *“I ought to be thy Adam, but I am rather the fallen angel”*. What does he mean?",
         "choices": [
           "He is more powerful than any man",
@@ -35762,7 +35810,7 @@
   "ex-6-2": {
     "lessonId": "ex-6-2",
     "title": "Jane Eyre",
-    "duration": 198,
+    "duration": 241,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35771,37 +35819,41 @@
       },
       {
         "title": "Five homes",
-        "t": 24.654
+        "t": 36.532
       },
       {
         "title": "Equality",
-        "t": 60.21
+        "t": 72.088
       },
       {
         "title": "Independence",
-        "t": 81.458
+        "t": 93.336
       },
       {
         "title": "Context",
-        "t": 100.345
+        "t": 112.223
       },
       {
         "title": "A common mistake",
-        "t": 123.113
+        "t": 134.991
       },
       {
         "title": "Your turn",
-        "t": 138.689
+        "t": 150.567
       },
       {
-        "title": "Summary",
-        "t": 170.356
+        "title": "Recap",
+        "t": 182.234
+      },
+      {
+        "title": "Back to Jane",
+        "t": 209.75
       }
     ],
     "cues": [
       {
         "id": "ex-6-2:q",
-        "t": 151.808,
+        "t": 163.686,
         "prompt": "Rochester tells Jane to be still, like a frantic bird. She replies: *“I am no bird; and no net ensnares me”*. What does this show?",
         "choices": [
           "She thinks birds are ugly and foolish",
@@ -35817,7 +35869,7 @@
   "ex-6-3": {
     "lessonId": "ex-6-3",
     "title": "Pride and Prejudice",
-    "duration": 201,
+    "duration": 244,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35826,37 +35878,41 @@
       },
       {
         "title": "The story",
-        "t": 26.413
+        "t": 38.545
       },
       {
         "title": "Irony",
-        "t": 60.38
+        "t": 72.512
       },
       {
         "title": "Pride and prejudice",
-        "t": 80.031
+        "t": 92.163
       },
       {
         "title": "Context",
-        "t": 101.698
+        "t": 113.83
       },
       {
         "title": "A common mistake",
-        "t": 123.845
+        "t": 135.977
       },
       {
         "title": "Your turn",
-        "t": 138.944
+        "t": 151.076
       },
       {
-        "title": "Summary",
-        "t": 172.502
+        "title": "Recap",
+        "t": 184.634
+      },
+      {
+        "title": "Back to the first impression",
+        "t": 213.949
       }
     ],
     "cues": [
       {
         "id": "ex-6-3:q",
-        "t": 154.163,
+        "t": 166.295,
         "prompt": "Lady Catherine says Elizabeth is not Darcy’s equal. Elizabeth replies: *“He is a gentleman; I am a gentleman’s daughter; so far we are equal.”* What does this show?",
         "choices": [
           "She agrees that she is below Darcy in rank",
@@ -35872,7 +35928,7 @@
   "ex-6-4": {
     "lessonId": "ex-6-4",
     "title": "The Sign of Four",
-    "duration": 196,
+    "duration": 239,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35881,37 +35937,41 @@
       },
       {
         "title": "The case",
-        "t": 25.224
+        "t": 36.21
       },
       {
         "title": "Reason",
-        "t": 55.364
+        "t": 66.35
       },
       {
         "title": "Treasure and love",
-        "t": 74.523
+        "t": 85.509
       },
       {
         "title": "Context",
-        "t": 97.562
+        "t": 108.548
       },
       {
         "title": "A common mistake",
-        "t": 123.088
+        "t": 134.074
       },
       {
         "title": "Your turn",
-        "t": 137.948
+        "t": 148.934
       },
       {
-        "title": "Summary",
-        "t": 169.737
+        "title": "Recap",
+        "t": 180.723
+      },
+      {
+        "title": "Back to the pearls",
+        "t": 207.076
       }
     ],
     "cues": [
       {
         "id": "ex-6-4:q",
-        "t": 151.26,
+        "t": 162.246,
         "prompt": "Holmes says: *“when you have eliminated the impossible whatever remains, however improbable, must be the truth”*. How does he reason?",
         "choices": [
           "He rules out what cannot be, and accepts what is left",
@@ -35927,7 +35987,7 @@
   "ex-7-1": {
     "lessonId": "ex-7-1",
     "title": "Much Ado About Nothing",
-    "duration": 178,
+    "duration": 223,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35936,37 +35996,41 @@
       },
       {
         "title": "Two love stories",
-        "t": 24.077
+        "t": 38.132
       },
       {
         "title": "Wit",
-        "t": 46.136
+        "t": 60.191
       },
       {
         "title": "Honour",
-        "t": 66.225
+        "t": 80.28
       },
       {
         "title": "Context",
-        "t": 85.73
+        "t": 99.785
       },
       {
         "title": "A common mistake",
-        "t": 106.919
+        "t": 120.975
       },
       {
         "title": "Your turn",
-        "t": 121.948
+        "t": 136.004
       },
       {
-        "title": "Summary",
-        "t": 151.5
+        "title": "Recap",
+        "t": 165.556
+      },
+      {
+        "title": "Back to Beatrice and Benedick",
+        "t": 191.988
       }
     ],
     "cues": [
       {
         "id": "ex-7-1:q",
-        "t": 133.648,
+        "t": 147.704,
         "prompt": "Benedick has just overheard that Beatrice loves him. He says: *“No; the world must be peopled.”* What is the effect?",
         "choices": [
           "He gives a serious speech about the falling population",
@@ -35982,7 +36046,7 @@
   "ex-7-2": {
     "lessonId": "ex-7-2",
     "title": "The Merchant of Venice",
-    "duration": 201,
+    "duration": 250,
     "voice": "af_heart",
     "chapters": [
       {
@@ -35991,37 +36055,41 @@
       },
       {
         "title": "Two plots",
-        "t": 25.142
+        "t": 41.63
       },
       {
         "title": "Prejudice",
-        "t": 55.89
+        "t": 72.378
       },
       {
         "title": "Mercy and justice",
-        "t": 78.968
+        "t": 95.456
       },
       {
         "title": "Context",
-        "t": 101.958
+        "t": 118.446
       },
       {
         "title": "A common mistake",
-        "t": 127.012
+        "t": 143.5
       },
       {
         "title": "Your turn",
-        "t": 143.391
+        "t": 159.879
       },
       {
-        "title": "Summary",
-        "t": 173.488
+        "title": "Recap",
+        "t": 189.976
+      },
+      {
+        "title": "Back to the court",
+        "t": 218.432
       }
     ],
     "cues": [
       {
         "id": "ex-7-2:q",
-        "t": 155.483,
+        "t": 171.971,
         "prompt": "The Prince of Morocco chooses the gold casket and reads: *“All that glisters is not gold”*. What does the scroll warn?",
         "choices": [
           "That Portia is poorer than he thinks",
@@ -36037,7 +36105,7 @@
   "ex-7-3": {
     "lessonId": "ex-7-3",
     "title": "Julius Caesar",
-    "duration": 191,
+    "duration": 230,
     "voice": "af_heart",
     "chapters": [
       {
@@ -36046,37 +36114,41 @@
       },
       {
         "title": "The plot",
-        "t": 23.555
+        "t": 32.686
       },
       {
         "title": "Persuading Brutus",
-        "t": 52.905
+        "t": 62.036
       },
       {
         "title": "The funeral",
-        "t": 75.048
+        "t": 84.179
       },
       {
         "title": "Context",
-        "t": 96.265
+        "t": 105.396
       },
       {
         "title": "A common mistake",
-        "t": 116.082
+        "t": 125.213
       },
       {
         "title": "Your turn",
-        "t": 131.625
+        "t": 140.756
       },
       {
-        "title": "Summary",
-        "t": 162.873
+        "title": "Recap",
+        "t": 172.004
+      },
+      {
+        "title": "Back to Brutus",
+        "t": 200.256
       }
     ],
     "cues": [
       {
         "id": "ex-7-3:q",
-        "t": 143.712,
+        "t": 152.843,
         "prompt": "Showing the crowd Brutus’s wound in Caesar’s body, Antony says: *“This was the most unkindest cut of all”*. What does he stress?",
         "choices": [
           "That Brutus’s blow was the least serious",
@@ -36092,7 +36164,7 @@
   "ex-8-1": {
     "lessonId": "ex-8-1",
     "title": "Power and Conflict: Ozymandias, London and The Prelude",
-    "duration": 171,
+    "duration": 217,
     "voice": "af_heart",
     "chapters": [
       {
@@ -36101,33 +36173,37 @@
       },
       {
         "title": "Ozymandias",
-        "t": 21.584
+        "t": 38.733
       },
       {
         "title": "London",
-        "t": 53.588
+        "t": 71.337
       },
       {
         "title": "The Prelude",
-        "t": 82.283
+        "t": 100.032
       },
       {
         "title": "Context",
-        "t": 108.62
+        "t": 126.369
       },
       {
         "title": "Your turn",
-        "t": 121.118
+        "t": 138.867
       },
       {
-        "title": "Summary",
-        "t": 149.579
+        "title": "Recap",
+        "t": 167.328
+      },
+      {
+        "title": "Back to the statue",
+        "t": 188.819
       }
     ],
     "cues": [
       {
         "id": "ex-8-1:q",
-        "t": 130.654,
+        "t": 148.403,
         "prompt": "The last line of “Ozymandias” is: *“The lone and level sands stretch far away.”* What does it suggest?",
         "choices": [
           "That the king’s empire still stretches far away",
@@ -36143,7 +36219,7 @@
   "ex-8-2": {
     "lessonId": "ex-8-2",
     "title": "Power and Conflict: My Last Duchess, The Charge of the Light Brigade and Exposure",
-    "duration": 180,
+    "duration": 228,
     "voice": "af_heart",
     "chapters": [
       {
@@ -36152,33 +36228,37 @@
       },
       {
         "title": "My Last Duchess",
-        "t": 19.927
+        "t": 34.042
       },
       {
         "title": "The Charge of the Light Brigade",
-        "t": 55.804
+        "t": 70.519
       },
       {
         "title": "Exposure",
-        "t": 85.995
+        "t": 101.31
       },
       {
         "title": "A common mistake",
-        "t": 112.265
+        "t": 127.579
       },
       {
         "title": "Your turn",
-        "t": 129.043
+        "t": 144.357
       },
       {
-        "title": "Summary",
-        "t": 159.992
+        "title": "Recap",
+        "t": 175.306
+      },
+      {
+        "title": "Back to the painting",
+        "t": 195.671
       }
     ],
     "cues": [
       {
         "id": "ex-8-2:q",
-        "t": 140.878,
+        "t": 156.192,
         "prompt": "The duke’s first words are: *“That’s my last Duchess painted on the wall, / Looking as if she were alive.”* What do they suggest?",
         "choices": [
           "That the duke has just painted the portrait himself",
@@ -36194,7 +36274,7 @@
   "ex-8-3": {
     "lessonId": "ex-8-3",
     "title": "Power and Conflict: the Modern Poems",
-    "duration": 160,
+    "duration": 205,
     "voice": "af_heart",
     "chapters": [
       {
@@ -36203,29 +36283,33 @@
       },
       {
         "title": "Nature and war",
-        "t": 19.1
+        "t": 36.461
       },
       {
         "title": "After the fighting",
-        "t": 48.02
+        "t": 65.381
       },
       {
         "title": "Power, identity and history",
-        "t": 79.727
+        "t": 97.088
       },
       {
         "title": "Your turn",
-        "t": 113.024
+        "t": 130.385
       },
       {
-        "title": "Summary",
-        "t": 140.613
+        "title": "Recap",
+        "t": 157.974
+      },
+      {
+        "title": "Back to the question",
+        "t": 177.92
       }
     ],
     "cues": [
       {
         "id": "ex-8-3:q",
-        "t": 121.4,
+        "t": 138.761,
         "prompt": "Which two poems show conflict following someone home as memory?",
         "choices": [
           "Remains and War Photographer",
@@ -36241,7 +36325,7 @@
   "ex-9-1": {
     "lessonId": "ex-9-1",
     "title": "Love and Relationships: When We Two Parted, Love’s Philosophy and Porphyria’s Lover",
-    "duration": 139,
+    "duration": 191,
     "voice": "af_heart",
     "chapters": [
       {
@@ -36250,29 +36334,33 @@
       },
       {
         "title": "When We Two Parted",
-        "t": 18.843
+        "t": 38.036
       },
       {
         "title": "Love’s Philosophy",
-        "t": 43.173
+        "t": 62.365
       },
       {
         "title": "Porphyria’s Lover",
-        "t": 63.608
+        "t": 82.8
       },
       {
         "title": "Your turn",
-        "t": 90.458
+        "t": 109.65
       },
       {
-        "title": "Summary",
-        "t": 119.924
+        "title": "Recap",
+        "t": 139.116
+      },
+      {
+        "title": "Back to Porphyria",
+        "t": 158.388
       }
     ],
     "cues": [
       {
         "id": "ex-9-1:q",
-        "t": 101.574,
+        "t": 120.766,
         "prompt": "“Porphyria’s Lover” opens: *“The rain set early in to-night, / The sullen wind was soon awake”*. What does the weather do?",
         "choices": [
           "It shows that Porphyria will not visit",
@@ -36288,7 +36376,7 @@
   "ex-9-2": {
     "lessonId": "ex-9-2",
     "title": "Love and Relationships: Sonnet 29, Neutral Tones and The Farmer’s Bride",
-    "duration": 134,
+    "duration": 183,
     "voice": "af_heart",
     "chapters": [
       {
@@ -36297,29 +36385,33 @@
       },
       {
         "title": "Sonnet 29",
-        "t": 19.78
+        "t": 38.822
       },
       {
         "title": "Neutral Tones",
-        "t": 41.829
+        "t": 60.871
       },
       {
         "title": "The Farmer’s Bride",
-        "t": 67.542
+        "t": 86.584
       },
       {
         "title": "Your turn",
-        "t": 88.19
+        "t": 107.232
       },
       {
-        "title": "Summary",
-        "t": 113.882
+        "title": "Recap",
+        "t": 132.924
+      },
+      {
+        "title": "Back to the sonnet",
+        "t": 153.061
       }
     ],
     "cues": [
       {
         "id": "ex-9-2:q",
-        "t": 96.377,
+        "t": 115.419,
         "prompt": "Why does “Neutral Tones” end with the same images it began with?",
         "choices": [
           "Because Hardy ran out of new images",
@@ -36335,7 +36427,7 @@
   "ex-9-3": {
     "lessonId": "ex-9-3",
     "title": "Love and Relationships: the Modern Poems",
-    "duration": 146,
+    "duration": 193,
     "voice": "af_heart",
     "chapters": [
       {
@@ -36344,29 +36436,33 @@
       },
       {
         "title": "Parents and children",
-        "t": 19.288
+        "t": 37.784
       },
       {
         "title": "Grandparents and memory",
-        "t": 57.012
+        "t": 75.508
       },
       {
         "title": "Romantic love",
-        "t": 76.961
+        "t": 95.457
       },
       {
         "title": "Your turn",
-        "t": 101.205
+        "t": 119.701
       },
       {
-        "title": "Summary",
-        "t": 127.668
+        "title": "Recap",
+        "t": 146.164
+      },
+      {
+        "title": "Back to the question",
+        "t": 164.823
       }
     ],
     "cues": [
       {
         "id": "ex-9-3:q",
-        "t": 108.235,
+        "t": 126.731,
         "prompt": "Which two poems show a parent letting a child go?",
         "choices": [
           "Winter Swans and Singh Song!",
@@ -36382,7 +36478,7 @@
   "ex-10-1": {
     "lessonId": "ex-10-1",
     "title": "An Inspector Calls",
-    "duration": 149,
+    "duration": 195,
     "voice": "af_heart",
     "chapters": [
       {
@@ -36391,29 +36487,33 @@
       },
       {
         "title": "The plot",
-        "t": 21.326
+        "t": 40.941
       },
       {
         "title": "Dramatic irony",
-        "t": 62.214
+        "t": 81.829
       },
       {
         "title": "Context",
-        "t": 80.86
+        "t": 100.475
       },
       {
         "title": "Your turn",
-        "t": 103.56
+        "t": 123.175
       },
       {
-        "title": "Summary",
-        "t": 131.54
+        "title": "Recap",
+        "t": 151.155
+      },
+      {
+        "title": "Back to the question",
+        "t": 169.095
       }
     ],
     "cues": [
       {
         "id": "ex-10-1:q",
-        "t": 115.177,
+        "t": 134.792,
         "prompt": "When the Inspector seems to be a hoax, Mr and Mrs Birling celebrate, but Sheila and Eric stay ashamed. What does this suggest?",
         "choices": [
           "The young can change, but the old refuse to",
@@ -36429,7 +36529,7 @@
   "ex-10-2": {
     "lessonId": "ex-10-2",
     "title": "Blood Brothers",
-    "duration": 132,
+    "duration": 181,
     "voice": "af_heart",
     "chapters": [
       {
@@ -36438,29 +36538,33 @@
       },
       {
         "title": "The plot",
-        "t": 21.608
+        "t": 41.49
       },
       {
         "title": "The Narrator",
-        "t": 56.053
+        "t": 75.935
       },
       {
         "title": "Context",
-        "t": 72.332
+        "t": 92.214
       },
       {
         "title": "Your turn",
-        "t": 84.762
+        "t": 104.644
       },
       {
-        "title": "Summary",
-        "t": 112.494
+        "title": "Recap",
+        "t": 132.376
+      },
+      {
+        "title": "Back to the question",
+        "t": 151.979
       }
     ],
     "cues": [
       {
         "id": "ex-10-2:q",
-        "t": 94.496,
+        "t": 114.378,
         "prompt": "Twins with the same nature end up with very different lives. What does Russell suggest?",
         "choices": [
           "That Eddie was born cleverer than Mickey",
@@ -36476,7 +36580,7 @@
   "ex-10-3": {
     "lessonId": "ex-10-3",
     "title": "Lord of the Flies",
-    "duration": 138,
+    "duration": 184,
     "voice": "af_heart",
     "chapters": [
       {
@@ -36485,29 +36589,33 @@
       },
       {
         "title": "The plot",
-        "t": 22.181
+        "t": 38.263
       },
       {
         "title": "Symbols",
-        "t": 61.242
+        "t": 77.324
       },
       {
         "title": "Context",
-        "t": 79.561
+        "t": 95.643
       },
       {
         "title": "Your turn",
-        "t": 92.264
+        "t": 108.346
       },
       {
-        "title": "Summary",
-        "t": 118.461
+        "title": "Recap",
+        "t": 134.543
+      },
+      {
+        "title": "Back to the island",
+        "t": 154.56
       }
     ],
     "cues": [
       {
         "id": "ex-10-3:q",
-        "t": 101.752,
+        "t": 117.834,
         "prompt": "The naval officer is shocked to find the children at war. What is ironic about him?",
         "choices": [
           "He is too young to be an officer",
@@ -36523,7 +36631,7 @@
   "ex-10-4": {
     "lessonId": "ex-10-4",
     "title": "Animal Farm",
-    "duration": 146,
+    "duration": 195,
     "voice": "af_heart",
     "chapters": [
       {
@@ -36532,29 +36640,33 @@
       },
       {
         "title": "The plot",
-        "t": 22.25
+        "t": 40.903
       },
       {
         "title": "Propaganda",
-        "t": 61.972
+        "t": 80.625
       },
       {
         "title": "Context",
-        "t": 82.737
+        "t": 101.39
       },
       {
         "title": "Your turn",
-        "t": 100.998
+        "t": 119.651
       },
       {
-        "title": "Summary",
-        "t": 126.379
+        "title": "Recap",
+        "t": 145.032
+      },
+      {
+        "title": "Back to the farm",
+        "t": 164.905
       }
     ],
     "cues": [
       {
         "id": "ex-10-4:q",
-        "t": 110.122,
+        "t": 128.775,
         "prompt": "At the end, the animals cannot tell the pigs from the farmers. What does this show?",
         "choices": [
           "That the pigs have made peace with the humans for good",
@@ -121611,7 +121723,7 @@
   "mx-10-1": {
     "lessonId": "mx-10-1",
     "title": "Bearings",
-    "duration": 282,
+    "duration": 324,
     "voice": "af_heart",
     "chapters": [
       {
@@ -121620,33 +121732,37 @@
       },
       {
         "title": "Three-figure bearings",
-        "t": 23.621
+        "t": 34.182
       },
       {
         "title": "The bearing back",
-        "t": 76.972
+        "t": 87.533
       },
       {
         "title": "How far east?",
-        "t": 112.768
+        "t": 123.329
       },
       {
         "title": "Finding a bearing",
-        "t": 161.845
+        "t": 172.406
       },
       {
         "title": "Your turn",
-        "t": 216.015
+        "t": 226.576
       },
       {
-        "title": "Summary",
-        "t": 252.709
+        "title": "Recap",
+        "t": 263.27
+      },
+      {
+        "title": "Back to the sailors",
+        "t": 289.145
       }
     ],
     "cues": [
       {
         "id": "mx-10-1:q",
-        "t": 226.483,
+        "t": 237.044,
         "prompt": "The bearing of $Q$ from $P$ is $125^\\circ$. What is the bearing of $P$ from $Q$?",
         "choices": [
           "$305^\\circ$",
@@ -121662,7 +121778,7 @@
   "mx-10-2": {
     "lessonId": "mx-10-2",
     "title": "Loci",
-    "duration": 289,
+    "duration": 325,
     "voice": "af_heart",
     "chapters": [
       {
@@ -121671,37 +121787,41 @@
       },
       {
         "title": "What a locus is",
-        "t": 19.99
+        "t": 28.866
       },
       {
         "title": "A distance from a point",
-        "t": 66.916
+        "t": 75.792
       },
       {
         "title": "Equidistant from two points",
-        "t": 100.554
+        "t": 109.43
       },
       {
         "title": "A distance from a line",
-        "t": 145.987
+        "t": 154.863
       },
       {
         "title": "Forgetting the ends",
-        "t": 196.314
+        "t": 205.19
       },
       {
         "title": "Your turn",
-        "t": 212.833
+        "t": 221.709
       },
       {
-        "title": "Summary",
-        "t": 252.053
+        "title": "Recap",
+        "t": 260.929
+      },
+      {
+        "title": "Back to the goat",
+        "t": 292.994
       }
     ],
     "cues": [
       {
         "id": "mx-10-2:q",
-        "t": 224.889,
+        "t": 233.765,
         "prompt": "A dog is tied to a post by a lead $4$ m long. What area of ground can it reach, to $1$ decimal place?",
         "choices": [
           "$25.1$ m²",
@@ -121717,7 +121837,7 @@
   "mx-10-3": {
     "lessonId": "mx-10-3",
     "title": "Arcs and Sectors",
-    "duration": 255,
+    "duration": 296,
     "voice": "af_heart",
     "chapters": [
       {
@@ -121726,33 +121846,37 @@
       },
       {
         "title": "Arcs and sectors",
-        "t": 21.318
+        "t": 31.083
       },
       {
         "title": "Arc length",
-        "t": 55.106
+        "t": 64.871
       },
       {
         "title": "Sector area",
-        "t": 104.021
+        "t": 113.786
       },
       {
         "title": "Segments",
-        "t": 137.529
+        "t": 147.294
       },
       {
         "title": "Your turn",
-        "t": 182.062
+        "t": 191.827
       },
       {
-        "title": "Summary",
-        "t": 221.904
+        "title": "Recap",
+        "t": 231.669
+      },
+      {
+        "title": "Back to the pizza",
+        "t": 258.685
       }
     ],
     "cues": [
       {
         "id": "mx-10-3:q",
-        "t": 194.694,
+        "t": 204.459,
         "prompt": "A sector has radius $10$ cm and angle $72^\\circ$. What is its area, to $1$ decimal place?",
         "choices": [
           "$12.6$ cm²",
@@ -121768,7 +121892,7 @@
   "mx-10-4": {
     "lessonId": "mx-10-4",
     "title": "Pythagoras and Trigonometry in 3D",
-    "duration": 281,
+    "duration": 323,
     "voice": "af_heart",
     "chapters": [
       {
@@ -121777,29 +121901,33 @@
       },
       {
         "title": "The space diagonal",
-        "t": 21.51
+        "t": 34.394
       },
       {
         "title": "A pyramid",
-        "t": 90.741
+        "t": 103.625
       },
       {
         "title": "A line and a plane",
-        "t": 151.128
+        "t": 164.012
       },
       {
         "title": "Your turn",
-        "t": 205.215
+        "t": 218.099
       },
       {
-        "title": "Summary",
-        "t": 243.623
+        "title": "Recap",
+        "t": 256.507
+      },
+      {
+        "title": "Back to the box",
+        "t": 289.138
       }
     ],
     "cues": [
       {
         "id": "mx-10-4:q",
-        "t": 217.507,
+        "t": 230.391,
         "prompt": "A cuboid is $12$ cm long, $4$ cm wide and $3$ cm high. How long is its space diagonal?",
         "choices": [
           "$19$ cm",
@@ -121815,7 +121943,7 @@
   "mx-11-1": {
     "lessonId": "mx-11-1",
     "title": "Frequency Trees",
-    "duration": 242,
+    "duration": 279,
     "voice": "af_heart",
     "chapters": [
       {
@@ -121824,37 +121952,41 @@
       },
       {
         "title": "What a frequency tree is",
-        "t": 17.509
+        "t": 28.828
       },
       {
         "title": "Completing a tree",
-        "t": 33.057
+        "t": 44.376
       },
       {
         "title": "Fractions and percentages",
-        "t": 71.322
+        "t": 82.642
       },
       {
         "title": "Probabilities",
-        "t": 102.686
+        "t": 114.006
       },
       {
         "title": "The right total",
-        "t": 149.47
+        "t": 160.79
       },
       {
         "title": "Your turn",
-        "t": 165.024
+        "t": 176.344
       },
       {
-        "title": "Summary",
-        "t": 210.394
+        "title": "Recap",
+        "t": 221.714
+      },
+      {
+        "title": "Back to the museum",
+        "t": 247.981
       }
     ],
     "cues": [
       {
         "id": "mx-11-1:q",
-        "t": 182.189,
+        "t": 193.509,
         "prompt": "$80$ people visited a museum, and $30$ of them were children. $18$ of the children bought a ticket. One of the children is chosen at random. What is the probability that they did **not** buy a ticket?",
         "choices": [
           "$\\dfrac{2}{5}$",
@@ -121870,7 +122002,7 @@
   "mx-11-2": {
     "lessonId": "mx-11-2",
     "title": "Histograms",
-    "duration": 232,
+    "duration": 269,
     "voice": "af_heart",
     "chapters": [
       {
@@ -121879,37 +122011,41 @@
       },
       {
         "title": "Frequency density",
-        "t": 21.134
+        "t": 33.517
       },
       {
         "title": "Working out the densities",
-        "t": 43.785
+        "t": 56.168
       },
       {
         "title": "Drawing the histogram",
-        "t": 86.538
+        "t": 99.521
       },
       {
         "title": "Plotting the frequency",
-        "t": 106.911
+        "t": 119.894
       },
       {
         "title": "Reading a histogram",
-        "t": 124.829
+        "t": 137.812
       },
       {
         "title": "Your turn",
-        "t": 163.289
+        "t": 176.272
       },
       {
-        "title": "Summary",
-        "t": 200.768
+        "title": "Recap",
+        "t": 213.751
+      },
+      {
+        "title": "Back to the classes",
+        "t": 240.513
       }
     ],
     "cues": [
       {
         "id": "mx-11-2:q",
-        "t": 175.45,
+        "t": 188.433,
         "prompt": "In a histogram, the class $10 < h \\le 25$ has a frequency density of $1.6$. What is its frequency?",
         "choices": [
           "$9.4$",
@@ -121925,7 +122061,7 @@
   "mx-11-3": {
     "lessonId": "mx-11-3",
     "title": "Cumulative Frequency",
-    "duration": 244,
+    "duration": 282,
     "voice": "af_heart",
     "chapters": [
       {
@@ -121934,33 +122070,37 @@
       },
       {
         "title": "Running totals",
-        "t": 20.257
+        "t": 30.236
       },
       {
         "title": "Drawing the graph",
-        "t": 65.525
+        "t": 75.504
       },
       {
         "title": "The median and quartiles",
-        "t": 100.381
+        "t": 110.36
       },
       {
         "title": "Reading the graph",
-        "t": 132.669
+        "t": 142.648
       },
       {
         "title": "Your turn",
-        "t": 175.438
+        "t": 185.417
       },
       {
-        "title": "Summary",
-        "t": 210.518
+        "title": "Recap",
+        "t": 220.497
+      },
+      {
+        "title": "Back to the middle value",
+        "t": 250.124
       }
     ],
     "cues": [
       {
         "id": "mx-11-3:q",
-        "t": 188.86,
+        "t": 198.839,
         "prompt": "A cumulative frequency graph shows the heights of $80$ plants. At what cumulative frequency do you read across to find the **upper quartile**?",
         "choices": [
           "$40$",
@@ -121976,7 +122116,7 @@
   "mx-12-1": {
     "lessonId": "mx-12-1",
     "title": "Quantities, Units and Modelling in Mechanics",
-    "duration": 312,
+    "duration": 346,
     "voice": "af_heart",
     "chapters": [
       {
@@ -121985,33 +122125,37 @@
       },
       {
         "title": "SI units",
-        "t": 28.581
+        "t": 36.779
       },
       {
         "title": "Changing units",
-        "t": 82.901
+        "t": 91.099
       },
       {
         "title": "Mass and weight",
-        "t": 129.002
+        "t": 137.2
       },
       {
         "title": "Modelling assumptions",
-        "t": 185.391
+        "t": 193.589
       },
       {
         "title": "Your turn",
-        "t": 245.391
+        "t": 253.589
       },
       {
-        "title": "Summary",
-        "t": 277.637
+        "title": "Recap",
+        "t": 285.835
+      },
+      {
+        "title": "Back to the car",
+        "t": 315.272
       }
     ],
     "cues": [
       {
         "id": "mx-12-1:q",
-        "t": 255.603,
+        "t": 263.801,
         "prompt": "A train travels at $54$ km/h. What is its speed in metres per second?",
         "choices": [
           "$194.4$ m/s",
