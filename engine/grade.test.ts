@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { gradePart } from './grade.ts';
+import { gradeItem, gradePart } from './grade.ts';
 import { answerMarkdown, canonicalResponse } from './answers.ts';
 import { parseExpr, toLatex, evaluate } from './math/expr.ts';
 import { applyObservation, emptySkillState } from './mastery.ts';
@@ -280,6 +280,50 @@ describe('points and numbers kept as text', () => {
     expect(right(['x = 2'], '2')).toBe(false);
     expect(right(['hypotenuse'], 'hypotenuse ')).toBe(true);
     expect(right(['hypotenuse'], '2')).toBe(false);
+  });
+});
+
+describe('partial marks', () => {
+  const score = (answer: Parameters<typeof gradePart>[0], r: string) => gradeItem({ id: 'q', skillId: 's', difficulty: 2, prompt: '', parts: [{ answer }], hints: [], solution: [] }, [r]).score;
+
+  it('give half marks for one coordinate of a point', () => {
+    expect(score({ kind: 'point', x: 5, y: 7 }, '(5, 5)')).toBe(0.5);
+    expect(score({ kind: 'point', x: 5, y: 7 }, '(3, 7)')).toBe(0.5);
+    expect(score({ kind: 'point', x: 5, y: 7 }, '(7, 5)')).toBe(0); // reversed
+    expect(score({ kind: 'point', x: 5, y: 7 }, '(1, 1)')).toBe(0);
+    expect(score({ kind: 'text', accepted: ['(5, 7)', '5, 7'] }, '5,5')).toBe(0.5);
+    expect(score({ kind: 'text', accepted: ['(-8, 6)'] }, '-8,-6')).toBe(0.5);
+    expect(score({ kind: 'text', accepted: ['(5, 7)'] }, '7,5')).toBe(0);
+    expect(gradePart({ kind: 'text', accepted: ['(5, 7)'] }, '5,5')).toMatchObject({ correct: false, credit: 0.5, message: expect.stringMatching(/x-coordinate is right/) });
+  });
+
+  it('give each right value of a list its share, less one share for each wrong one', () => {
+    const roots = { kind: 'numbers' as const, values: [2, -3] };
+    expect(score(roots, '2')).toBe(0.5);
+    expect(score(roots, '2, 5')).toBe(0);
+    expect(score(roots, '2, -3')).toBe(1);
+    const three = { kind: 'numbers' as const, values: [1, 2, 3] };
+    expect(score(three, '1, 2')).toBeCloseTo(2 / 3);
+    expect(score(three, '1, 2, 4')).toBeCloseTo(1 / 3);
+  });
+
+  it('do the same for select-all choices and plotted points, so choosing everything earns nothing', () => {
+    const choices = ['a', 'b', 'c', 'd'].map((id) => ({ id, md: id }));
+    const multi = { kind: 'multi' as const, choices, correct: ['a', 'b'] };
+    expect(score(multi, 'a')).toBe(0.5);
+    expect(score(multi, 'a,c')).toBe(0);
+    expect(score(multi, 'a,b,c,d')).toBe(0);
+    expect(score(multi, 'a,b')).toBe(1);
+    const grid = { xMin: -5, xMax: 5, yMin: -5, yMax: 5 };
+    const plot = { kind: 'graph-points' as const, points: [[1, 1], [2, 2]] as Array<[number, number]>, grid };
+    expect(score(plot, '[[1,1]]')).toBe(0.5);
+    expect(score(plot, '[[1,1],[3,3]]')).toBe(0);
+  });
+
+  it('leave a one-part answer with nothing right at zero and a right answer at full marks', () => {
+    expect(score({ kind: 'numeric', value: 4 }, '5')).toBe(0);
+    expect(score({ kind: 'text', accepted: ['hypotenuse'] }, 'opposite')).toBe(0);
+    expect(score({ kind: 'point', x: 5, y: 7 }, '5,7')).toBe(1);
   });
 });
 

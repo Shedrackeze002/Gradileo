@@ -36,23 +36,33 @@ export interface PartResult {
   message?: string;
   /** True when the answer was unreadable; UI should let the student fix it without penalty. */
   invalid?: boolean;
+  /**
+   * The share of the marks a wrong answer still earns, 0..1: one coordinate of a point right, or some
+   * of the values of a list. A correct answer always earns 1 and an answer without it earns 0.
+   */
+  credit?: number;
 }
 
 export interface ItemResult {
   correct: boolean;
-  /** Fraction of parts correct, 0..1. */
+  /** The share of the marks earned, 0..1: each part counts equally, and a part can be partly right. */
   score: number;
   parts: PartResult[];
 }
 
 const ok = (message?: string): PartResult => ({ correct: true, message });
 const no = (message?: string): PartResult => ({ correct: false, message });
+/** A wrong answer that is partly right; `credit` is the share of the marks it earns. */
+const some = (credit: number, message?: string): PartResult => (credit > 0 ? { correct: false, message, credit: Math.min(1, credit) } : no(message));
+/** Credit for a list of answers: each right one earns its share, and each wrong one takes a share back, so listing everything earns nothing. */
+const listCredit = (right: number, wrong: number, wanted: number) => (wanted > 0 ? Math.max(0, right - wrong) / wanted : 0);
 const invalid = (message: string): PartResult => ({ correct: false, invalid: true, message });
 
 export function gradeItem(item: Item, responses: string[]): ItemResult {
   const parts = item.parts.map((p, i) => gradePart(p.answer, responses[i] ?? ''));
   const nCorrect = parts.filter((p) => p.correct).length;
-  return { correct: nCorrect === parts.length, score: parts.length ? nCorrect / parts.length : 0, parts };
+  const earned = parts.reduce((sum, p) => sum + (p.correct ? 1 : Math.max(0, Math.min(1, p.credit ?? 0))), 0);
+  return { correct: nCorrect === parts.length, score: parts.length ? earned / parts.length : 0, parts };
 }
 
 export function gradePart(spec: AnswerSpec, raw: string): PartResult {
@@ -70,9 +80,10 @@ export function gradePart(spec: AnswerSpec, raw: string): PartResult {
         if (same) return ok();
         const missing = [...want].filter((c) => !picked.has(c)).length;
         const extra = [...picked].filter((c) => !want.has(c)).length;
-        if (missing && !extra) return no('Close — at least one correct choice is missing.');
-        if (extra && !missing) return no('Close — you selected a choice that does not belong.');
-        return no();
+        const credit = listCredit(want.size - missing, extra, want.size);
+        if (missing && !extra) return some(credit, 'Close — at least one correct choice is missing.');
+        if (extra && !missing) return some(credit, 'Close — you selected a choice that does not belong.');
+        return some(credit);
       }
       case 'order': {
         const got = response.split(',');
@@ -276,9 +287,10 @@ function gradeNumbers(spec: Extract<AnswerSpec, { kind: 'numbers' }>, response: 
     }
   }
   if (!wrong && !unmatched.length) return ok();
-  if (!wrong) return no(unmatched.length === 1 ? 'Close — there is one more answer.' : `Close — there are ${unmatched.length} more answers.`);
-  if (!unmatched.length) return no('One of your answers does not work. Check each one.');
-  return no();
+  const credit = listCredit(spec.values.length - unmatched.length, wrong, spec.values.length);
+  if (!wrong) return some(credit, unmatched.length === 1 ? 'Close — there is one more answer.' : `Close — there are ${unmatched.length} more answers.`);
+  if (!unmatched.length) return some(credit, 'One of your answers does not work. Check each one.');
+  return some(credit);
 }
 
 // ---------------------------------------------------------------------------
@@ -704,8 +716,8 @@ function gradePoint(spec: Extract<AnswerSpec, { kind: 'point' }>, response: stri
   const okY = Math.abs(y.value - spec.y) <= tol;
   if (okX && okY) return ok();
   if (Math.abs(x.value - spec.y) <= tol && Math.abs(y.value - spec.x) <= tol) return no('Check the order: (x, y).');
-  if (okX) return no('The x-coordinate is right; check the y-coordinate.');
-  if (okY) return no('The y-coordinate is right; check the x-coordinate.');
+  if (okX) return some(0.5, 'The x-coordinate is right; check the y-coordinate.');
+  if (okY) return some(0.5, 'The y-coordinate is right; check the x-coordinate.');
   return no();
 }
 
@@ -747,14 +759,19 @@ function gradeMathText(accepted: string[], response: string): PartResult {
   const got = mathTextValues(response, false);
   const near = (a: number, b: number) => approxEqual(a, b, 1e-9, 1e-9);
   let swapped = false;
+  let half: PartResult | null = null;
   for (const a of accepted) {
     const want = mathTextValues(a, true);
     if (want.point && got.point) {
-      if (near(want.point[0], got.point[0]) && near(want.point[1], got.point[1])) return ok();
+      const okX = near(want.point[0], got.point[0]);
+      const okY = near(want.point[1], got.point[1]);
+      if (okX && okY) return ok();
       if (near(want.point[0], got.point[1]) && near(want.point[1], got.point[0])) swapped = true;
+      else if (okX) half ??= some(0.5, 'The x-coordinate is right; check the y-coordinate.');
+      else if (okY) half ??= some(0.5, 'The y-coordinate is right; check the x-coordinate.');
     } else if (want.number !== null && got.number !== null && near(want.number, got.number)) return ok();
   }
-  return no(swapped ? 'Check the order: (x, y).' : undefined);
+  return swapped ? no('Check the order: (x, y).') : (half ?? no());
 }
 
 export function parseGraphResponse(response: string): Array<[number, number]> | null {
@@ -793,7 +810,8 @@ function gradeGraphPoints(points: Array<[number, number]>, response: string): Pa
   const want = new Set(points.map(key));
   const got = new Set(pts.map(key));
   if (want.size === got.size && [...want].every((k) => got.has(k))) return ok();
-  return no(got.size !== want.size ? `Plot exactly ${want.size} point${want.size === 1 ? '' : 's'}.` : undefined);
+  const right = [...got].filter((k) => want.has(k)).length;
+  return some(listCredit(right, got.size - right, want.size), got.size !== want.size ? `Plot exactly ${want.size} point${want.size === 1 ? '' : 's'}.` : undefined);
 }
 
 // ---------------------------------------------------------------------------
