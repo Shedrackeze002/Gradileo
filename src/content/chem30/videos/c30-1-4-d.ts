@@ -17,6 +17,7 @@ const video: Explainer = {
   id: 'c30-1-4-d',
   lessonId: 'c30-1-4',
   title: 'Communicating Enthalpy Changes, Part 4: Diagrams, Masses and All Four Ways',
+  style: 'paper',
   thumbnailTitle: 'All Four Ways',
   thumbnail: 'ph',
   summary:
@@ -24,18 +25,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 4', title: 'Diagrams, Masses and All Four Ways', subtitle: 'One energy change, every way' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'One reaction, four ways', md: 'Plants store sunlight in glucose.', question: 'How would you write it?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['6CO₂', '+', '6H₂O', '+', 'light', '→', 'glucose']] },
+      ],
       lines: [
-        { say: 'Plants store the energy of sunlight in glucose. How would you write that energy change, every way you know?', show: 'title' },
-        { say: 'In this part, you will use an enthalpy diagram with a mass, write photosynthesis all four ways, and tell an enthalpy diagram from a potential energy diagram.' },
+        { say: 'Plants store the energy of sunlight in glucose.', show: 'hook' },
+        { say: 'Carbon dioxide and water go in, and glucose and oxygen come out.', show: 'x' },
+        { say: 'How would you write that energy change, every way you know?', show: 'hook.question' },
+        { say: 'By the end of this part, you will write photosynthesis all four ways, and use a diagram with a mass.' },
       ],
     },
     {
       chapter: 'Warmer and cooler',
       layout: 'center',
-      main: [hotAndCold('hc', 420)],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'warmer and cooler' }, hotAndCold('hc', 420)],
       lines: [
-        { say: 'Here are two reactions in solution, each pair of solutions kept apart until the divider lifts.', show: ['hc', 'hc.labels', 'hc.thermo'] },
+        { say: 'Here are two reactions in solution, each pair of solutions kept apart until the divider lifts.', show: ['step', 'hc', 'hc.labels', 'hc.thermo'] },
         { say: 'Watch them mix. The left one warms its water, and the right one cools it.', play: 'hc.mix' },
         { say: 'Left: products lower in energy, an arrow down on the enthalpy diagram. Right: products higher, an arrow up.' },
       ],
@@ -44,7 +50,7 @@ const video: Explainer = {
       chapter: 'A diagram and a mass',
       layout: 'split',
       leftWidth: 520,
-      left: [water],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'a diagram and a mass' }, water],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'Using the diagram, find $\\Delta H$ when $9.00\\ \\text{g}$ of water decomposes. $M(\\ce{H2O}) = 18.02\\ \\text{g/mol}$.' },
         {
@@ -61,7 +67,7 @@ const video: Explainer = {
           caption: 'A diagram, like an equation, gives ΔH for the amounts written on it. Here, +571.6 kJ is for two moles of water.',
           show: ['wat.axis', 'wat.r', 'wat.p', 'wat.dh'],
         },
-        { say: 'What is the enthalpy change when nine point zero zero grams of water decomposes? Find the molar enthalpy first.', show: 'q' },
+        { say: 'What is the enthalpy change when nine point zero zero grams of water decomposes? Find the molar enthalpy first.', show: ['step', 'q'] },
         {
           say: 'Divide by the coefficient, two: positive two hundred eighty-five point eight kilojoules per mole of water.',
           caption: 'Divide by the coefficient, 2: +285.8 kJ per mole of water.',
@@ -80,7 +86,7 @@ const video: Explainer = {
     {
       chapter: 'Photosynthesis, every way',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'photosynthesis, every way' },
         { kind: 'math', id: 'eq', size: 'md', lines: ['\\ce{6CO2(g) + 6H2O(l) -> C6H12O6(s) + 6O2(g)}', '\\Delta_r H = +2802.5\\ \\text{kJ}'] },
         {
           kind: 'math',
@@ -105,7 +111,7 @@ const video: Explainer = {
           show: 'm.0',
           focus: 'm.0',
         },
-        { say: 'As molar enthalpies: one mole of glucose forms, so per mole of glucose, it is positive two thousand eight hundred two point five kilojoules per mole.', caption: 'As molar enthalpies: one mole of glucose forms, so per mole of glucose, it is +2802.5 kJ/mol.', show: 'm.1', focus: 'm.1' },
+        { say: 'As molar enthalpies: one mole of glucose forms, so per mole of glucose, it is positive two thousand eight hundred two point five kilojoules per mole.', caption: 'As molar enthalpies: one mole of glucose forms, so per mole of glucose, it is +2802.5 kJ/mol.', show: ['step', 'm.1'], focus: 'm.1' },
         {
           say: 'Six moles of carbon dioxide are used, so per mole of carbon dioxide, divide by six: positive four hundred sixty-seven point one kilojoules per mole.',
           caption: 'Six moles of carbon dioxide are used, so per mole of carbon dioxide, divide by 6: +467.1 kJ/mol.',
@@ -118,10 +124,10 @@ const video: Explainer = {
       chapter: 'And as a diagram',
       layout: 'split',
       leftWidth: 620,
-      left: [photo],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'and as a diagram' }, photo],
       right: [{ kind: 'text', id: 't', size: 'md', md: 'The reactants, $\\ce{6CO2(g) + 6H2O(l)}$, on the **lower** line; glucose and oxygen on the **upper** line; the arrow points **up**.' }],
       lines: [
-        { say: 'And as an enthalpy diagram: carbon dioxide and water go on the lower line, and glucose and oxygen on the upper line.', show: ['ph.axis', 'ph.r', 'ph.p', 't'] },
+        { say: 'And as an enthalpy diagram: carbon dioxide and water go on the lower line, and glucose and oxygen on the upper line.', show: ['step', 'ph.axis', 'ph.r', 'ph.p', 't'] },
         {
           say: 'The arrow points up, from the reactants to the products, labelled delta H equals positive two thousand eight hundred two point five kilojoules.',
           caption: 'The arrow points up, from the reactants to the products, labelled ΔH = +2802.5 kJ.',
@@ -134,7 +140,7 @@ const video: Explainer = {
       chapter: 'An enthalpy diagram has no hump',
       layout: 'split',
       leftWidth: 620,
-      left: [hump],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'an enthalpy diagram has no hump' }, hump],
       right: [
         {
           kind: 'callout',
@@ -145,7 +151,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'One last warning. An enthalpy diagram shows only the starting and finishing enthalpies.', show: 'mis' },
+        { say: 'One last warning. An enthalpy diagram shows only the starting and finishing enthalpies.', show: ['step', 'mis'] },
         { say: 'A diagram with a hump between the reactants and the products, plotted against the progress of the reaction, is a potential energy diagram.', show: ['pe.axes', 'pe.curve', 'pe.reactants', 'pe.products'] },
         { say: 'It also shows the activation energy, the barrier the reaction must climb. You will use it later in this unit.', show: 'pe.ea', focus: 'pe.ea' },
       ],
@@ -178,26 +184,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A diagram gives $\\Delta H$ for the amounts on it: divide by the coefficient for the molar enthalpy.',
-            'Water: $\\dfrac{+571.6}{2} = +285.8\\ \\text{kJ/mol}$, so $9.00\\ \\text{g}$ takes $+143\\ \\text{kJ}$.',
-            'Photosynthesis: energy term with the reactants, $+467.1\\ \\text{kJ/mol}$ of $\\ce{CO2}$, arrow up.',
-            'A diagram with a hump is a potential energy diagram.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['diagram ΔH', '÷', 'coefficient', '→', 'molar'],
+            ['9.00 g H₂O', '→', 'moles', '→', 'ΔH'],
+            ['photosynthesis', '→', 'four ways'],
+            ['a hump', '→', { text: 'potential energy diagram', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A diagram gives delta H for the amounts on it, so divide by the coefficient for a molar enthalpy.', caption: 'Let’s sum up. A diagram gives ΔH for the amounts on it, so divide by the coefficient for a molar enthalpy.', show: 'sum.0' },
-        { say: 'Then use the amount in moles, as for nine point zero zero grams of water.', show: 'sum.1' },
-        { say: 'One reaction, like photosynthesis, can be written all four ways.', show: 'sum.2' },
-        { say: 'And a diagram with a hump is a potential energy diagram. That completes this lesson: you can now read and write an energy change in all four ways.', show: 'sum.3' },
+        { say: 'So, to recap. A diagram gives delta H for the amounts on it, so divide by the coefficient for a molar enthalpy.', caption: 'So, to recap. A diagram gives ΔH for the amounts on it, so divide by the coefficient for a molar enthalpy.', show: ['step', 'recap.0'] },
+        { say: 'Then use the amount in moles, as for nine point zero zero grams of water.', show: 'recap.1' },
+        { say: 'One reaction, like photosynthesis, can be written all four ways.', show: 'recap.2' },
+        { say: 'And a diagram with a hump is a potential energy diagram.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the leaf',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the leaf', md: 'Energy goes into the glucose.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['photosynthesis', '→', { text: 'endothermic', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the leaf. Photosynthesis absorbs energy, so its term goes with the reactants, its delta H is positive, and its diagram arrow points up.', show: ['end', 'ans.0'] },
+        { say: 'All four ways say the same thing: sunlight is stored in glucose. That completes this lesson: you can now read and write an energy change in all four ways.' },
       ],
     },
   ],

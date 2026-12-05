@@ -21,6 +21,7 @@ const video: Explainer = {
   id: 'c30-1-3-b',
   lessonId: 'c30-1-3',
   title: 'Molar Enthalpy, Part 2: Neutralisation and the Sign of ΔH',
+  style: 'paper',
   thumbnailTitle: 'Neutralisation and the Sign of ΔH',
   thumbnail: 'mix',
   summary:
@@ -28,18 +29,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 2', title: 'Neutralisation and the Sign of ΔH', subtitle: 'Read the thermometer before you divide' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Enthalpy of neutralisation', md: 'Acid meets base, and the mixture warms.', question: 'How much per mole?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['HCl', '+', 'NaOH', '→', 'warm']] },
+      ],
       lines: [
-        { say: 'Mix hydrochloric acid with sodium hydroxide solution, and the mixture warms up. How much energy does each mole of acid release?', show: 'title' },
-        { say: 'In this part, you will find that molar enthalpy of neutralisation from calorimetry data, and give it the right sign.' },
+        { say: 'Mix hydrochloric acid with sodium hydroxide solution, and the mixture warms up.', show: 'hook' },
+        { say: 'The water in the cup takes in the energy the reaction gives out.', show: 'x' },
+        { say: 'How much energy does each mole of acid release?', show: 'hook.question' },
+        { say: 'By the end of this part, you will find a molar enthalpy of neutralisation, and give it the right sign.' },
       ],
     },
     {
       chapter: 'Neutralisation, up close',
       layout: 'center',
-      main: [strongNeutralizing('nn', { name: 'chloride ion', tone: 'good', size: 1.1 }, { name: 'sodium ion', tone: 'hyp' }, 'hydrochloric acid + sodium hydroxide')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'neutralisation, up close' }, strongNeutralizing('nn', { name: 'chloride ion', tone: 'good', size: 1.1 }, { name: 'sodium ion', tone: 'hyp' }, 'hydrochloric acid + sodium hydroxide')],
       lines: [
-        { say: 'Here are hydrochloric acid and sodium hydroxide solution, just mixed.', show: ['nn', 'nn.labels', 'nn.key', 'nn.thermo'], play: 'nn.go' },
+        { say: 'Here are hydrochloric acid and sodium hydroxide solution, just mixed.', show: ['step', 'nn', 'nn.labels', 'nn.key', 'nn.thermo'], play: 'nn.go' },
         { say: 'Each hydrogen ion that meets a hydroxide ion joins it as water, and the mixture warms up.', show: 'nn.tally' },
         { say: 'Energy flows out of the reaction into the water, so the reaction is exothermic and its enthalpy change is negative, even though the thermometer goes up.' },
       ],
@@ -47,13 +53,13 @@ const video: Explainer = {
     {
       chapter: 'Two solutions, one mass',
       layout: 'split',
-      left: [mixing],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'two solutions, one mass' }, mixing],
       right: [
         { kind: 'text', id: 't', size: 'md', md: 'A dilute solution is assumed to have the density ($1.00\\ \\text{g/mL}$) and the specific heat capacity of water.' },
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['V = 50.0 + 50.0 = 100.0\\ \\text{mL}', 'm = 100.0\\ \\text{mL} \\times 1.00\\ \\text{g/mL}', 'm = 100.0\\ \\text{g}'] },
       ],
       lines: [
-        { say: 'For a reaction between two solutions, the mass of water is the total volume of the mixture, times its density.', show: ['mix.acid', 'mix.base'] },
+        { say: 'For a reaction between two solutions, the mass of water is the total volume of the mixture, times its density.', show: ['step', 'mix.acid', 'mix.base'] },
         { say: 'A dilute solution is assumed to have the density, one point zero zero grams per millilitre, and the specific heat capacity of water.', show: 't' },
         {
           say: 'So fifty point zero millilitres of acid and fifty point zero millilitres of base make one hundred point zero grams of solution.',
@@ -65,7 +71,7 @@ const video: Explainer = {
     {
       chapter: 'Neutralisation',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'neutralisation' },
         {
           kind: 'text',
           id: 'q',
@@ -90,7 +96,7 @@ const video: Explainer = {
           say: 'Fifty point zero millilitres of one point zero zero moles per litre hydrochloric acid, and fifty point zero millilitres of one point zero zero moles per litre sodium hydroxide, both at twenty-one point zero degrees Celsius, are mixed.',
           show: ['q', 'm.0'],
         },
-        { say: 'The highest temperature reached is twenty-seven point seven degrees. Find the molar enthalpy of neutralisation of the acid.' },
+        { show: 'step', say: 'The highest temperature reached is twenty-seven point seven degrees. Find the molar enthalpy of neutralisation of the acid.' },
         {
           say: 'The mass is one hundred point zero grams, and the temperature rises by six point seven degrees. So Q is two thousand eight hundred seven joules, or two point eight zero seven kilojoules.',
           caption: 'The mass is 100.0 g, and the temperature rises by 6.7 °C. So Q = 2807 J, or 2.807 kJ.',
@@ -113,7 +119,7 @@ const video: Explainer = {
     {
       chapter: 'The sign comes from the water',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the sign comes from the water' },
         {
           kind: 'callout',
           id: 'mis',
@@ -129,7 +135,7 @@ const video: Explainer = {
           caption: 'Here is the trap. Q, from mcΔt, is a positive number. The sign of ΔH comes from what the water did: a rise in temperature means energy was released, so ΔH is negative.',
           show: 'mis',
         },
-        { say: 'Reporting positive fifty-six point one kilojoules per mole would claim that this neutralisation absorbs energy, while the thermometer showed the opposite.', show: 'm' },
+        { say: 'Reporting positive fifty-six point one kilojoules per mole would claim that this neutralisation absorbs energy, while the thermometer showed the opposite.', show: ['step', 'm'] },
         { say: 'So before you divide, ask one question: did the water warm up, or cool down?' },
       ],
     },
@@ -159,28 +165,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Two solutions: the mass of water is the total volume × $1.00\\ \\text{g/mL}$.',
-            'Neutralisation of $\\ce{HCl}$: $Q = 2.807\\ \\text{kJ}$, $n = 0.0500\\ \\text{mol}$, $\\Delta_r H_m = -56.1\\ \\text{kJ/mol}$.',
-            '$Q$ is positive; the sign of $\\Delta H$ comes from the water: warmed means negative.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['mass', '=', 'total volume', '×', '1.00 g/mL'],
+            ['HCl', '→', '56.1 kJ/mol released'],
+            ['water warmed', '→', { text: 'ΔH < 0', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. For two solutions, the mass of water is the total volume, times one point zero zero grams per millilitre.', show: 'sum.0' },
-        { say: 'The neutralisation of hydrochloric acid released fifty-six point one kilojoules per mole.', show: 'sum.1' },
-        {
-          say: 'And the sign of delta H comes from the water: if it warmed, delta H is negative. In part three, you will burn fuels in a bomb calorimeter. See you there!',
-          caption: 'And the sign of ΔH comes from the water: if it warmed, ΔH is negative. In part three, you will burn fuels in a bomb calorimeter. See you there!',
-          show: 'sum.2',
-        },
+        { say: 'So, to recap. For two solutions, the mass of water is the total volume, times one point zero zero grams per millilitre.', show: ['step', 'recap.0'] },
+        { say: 'The neutralisation of hydrochloric acid released fifty-six point one kilojoules per mole.', show: 'recap.1' },
+        { say: 'And the sign of delta H comes from the water: if it warmed, delta H is negative.', caption: 'And the sign of ΔH comes from the water: if it warmed, ΔH is negative.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the warm cup',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the warm cup', md: 'The warmth came from the acid.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['ΔH(HCl)', '=', { text: '−56.1 kJ/mol', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the warm cup. The water gained the heat, so the reaction lost it.', show: ['end', 'ans.0'] },
+        { say: 'For hydrochloric acid, the molar enthalpy of neutralisation is negative fifty-six point one kilojoules per mole. In part three, you will burn fuels in a bomb calorimeter. See you there!' },
       ],
     },
   ],

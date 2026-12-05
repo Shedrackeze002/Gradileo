@@ -41,6 +41,7 @@ const video: Explainer = {
   id: 'c30-4-1',
   lessonId: 'c30-4-1',
   title: 'Dynamic Equilibrium, Part 1: Reversible Reactions',
+  style: 'paper',
   thumbnailTitle: 'Reversible Reactions',
   thumbnail: 'r',
   summary:
@@ -48,23 +49,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Equilibrium Focusing on Acid–Base Systems · Part 1', title: 'Reversible Reactions', subtitle: 'Change that never stops' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Dynamic equilibrium', md: 'A sealed bottle of sparkling water.', question: 'Why does it stay fizzy?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['CO₂(aq)', '⇌', 'CO₂(g)']] },
+      ],
       lines: [
-        { say: 'A sealed bottle of sparkling water stays fizzy for months, even though carbon dye-oxide leaves the liquid all the time. Inside, gas dissolves back exactly as fast as it escapes. This balance is called dynamic equilibrium.', caption: 'A sealed bottle of sparkling water stays fizzy for months, even though carbon dioxide leaves the liquid all the time. Inside, gas dissolves back exactly as fast as it escapes. This balance is called dynamic equilibrium.', show: 'title' },
-        { say: 'This first part shows reversible reactions and how a system reaches dynamic equilibrium. Later parts cover its features, and graphs of concentration and of rate.' },
+        { say: 'A sealed bottle of sparkling water stays fizzy for months.', show: 'hook' },
+        { say: 'Carbon dye-oxide leaves the liquid all the time, yet the fizz never runs out.', show: 'x' },
+        { say: 'How can gas keep escaping, and the bottle stay just as fizzy?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see reversible reactions, and how a system reaches dynamic equilibrium.' },
       ],
     },
     {
       chapter: 'Reversible reactions',
       layout: 'split',
       leftWidth: 600,
-      left: [tubes],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'reversible reactions' }, tubes],
       right: [
         { kind: 'math', id: 'eq', size: 'md', lines: ['\\ce{N2O4(g) <=> 2NO2(g)}'] },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Reversible reaction', md: 'Goes both ways: the reactants form products (the **forward reaction**) and the products re-form the reactants (the **reverse reaction**). The double arrow, $\\rightleftharpoons$, shows both.' },
       ],
       lines: [
-        { say: 'Most reactions you have met go one way, until a reactant runs out. Many can also run backwards. Dye-nitrogen tetroxide, a colourless gas, splits into brown nitrogen dioxide, and nitrogen dioxide pairs up again.', caption: 'Most reactions you have met go one way, until a reactant runs out. Many can also run backwards. Dinitrogen tetroxide, a colourless gas, splits into brown nitrogen dioxide, and nitrogen dioxide pairs up again.', show: 'eq', focus: 'eq' },
+        { say: 'Most reactions you have met go one way, until a reactant runs out. Many can also run backwards. Dye-nitrogen tetroxide, a colourless gas, splits into brown nitrogen dioxide, and nitrogen dioxide pairs up again.', caption: 'Most reactions you have met go one way, until a reactant runs out. Many can also run backwards. Dinitrogen tetroxide, a colourless gas, splits into brown nitrogen dioxide, and nitrogen dioxide pairs up again.', show: ['step', 'eq'], focus: 'eq' },
         { say: 'This is a reversible reaction. The forward reaction makes the products, the reverse reaction re-forms the reactants, and the double arrow shows both.', show: 'def' },
         { say: 'Seal colourless dye-nitrogen tetroxide in a glass tube at constant temperature. A brown colour slowly appears as nitrogen dioxide forms.', caption: 'Seal colourless dinitrogen tetroxide in a glass tube at constant temperature. A brown colour slowly appears as nitrogen dioxide forms.', show: ['t.a-box', 't.a-n2o4', 't.la', 't.arr', 't.b-box', 't.b-n2o4', 't.b-no2', 't.lb'], focus: 't.b-no2' },
         { say: 'After a while, the colour stops changing. The tube never turns completely brown: some dye-nitrogen tetroxide is always left.', caption: 'After a while, the colour stops changing. The tube never turns completely brown: some dinitrogen tetroxide is always left.', focus: 't.b-n2o4' },
@@ -73,12 +79,12 @@ const video: Explainer = {
     {
       chapter: 'Dynamic equilibrium',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'dynamic equilibrium' },
         rates,
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Dynamic equilibrium', md: 'The forward and reverse reactions happen at **equal rates**, so the amounts of reactants and products stay constant. *Dynamic*: both reactions keep going. *Equilibrium*: nothing changes overall.' },
       ],
       lines: [
-        { say: 'Why does the colour stop changing? At the start, only dye-nitrogen tetroxide is present, so only the forward reaction happens, and quickly.', caption: 'Why does the colour stop changing? At the start, only dinitrogen tetroxide is present, so only the forward reaction happens, and quickly.', show: 'r.stage-0' },
+        { say: 'Why does the colour stop changing? At the start, only dye-nitrogen tetroxide is present, so only the forward reaction happens, and quickly.', caption: 'Why does the colour stop changing? At the start, only dinitrogen tetroxide is present, so only the forward reaction happens, and quickly.', show: ['step', 'r.stage-0'] },
         { say: 'As dye-nitrogen tetroxide is used up, the forward reaction slows down. Meanwhile nitrogen dioxide builds up, so the reverse reaction speeds up.', caption: 'As dinitrogen tetroxide is used up, the forward reaction slows down. Meanwhile nitrogen dioxide builds up, so the reverse reaction speeds up.', show: 'r.stage-1' },
         { say: 'Eventually the two rates are equal. Nitrogen dioxide is made exactly as fast as it is used up, and so is dye-nitrogen tetroxide.', caption: 'Eventually the two rates are equal. Nitrogen dioxide is made exactly as fast as it is used up, and so is dinitrogen tetroxide.', show: 'r.stage-2', focus: 'r.stage-2' },
         { say: 'This is dynamic equilibrium: equal forward and reverse rates, so the amounts stay constant. Dynamic, because both reactions keep going. Equilibrium, because nothing changes overall.', show: 'def', focus: 'r' },
@@ -87,9 +93,9 @@ const video: Explainer = {
     {
       chapter: 'Inside the tube',
       layout: 'center',
-      main: [n2o4('eq', { seed: 6 })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'inside the tube' }, n2o4('eq', { seed: 6 })],
       lines: [
-        { say: 'Here is the tube up close. Each blue pair is a dye-nitrogen tetroxide molecule, colourless in real life, and each orange particle is a nitrogen dioxide molecule. At first there are only pairs, so molecules can only split, and the orange count climbs quickly. As it climbs, orange molecules start to meet and pair up again.', caption: 'Here is the tube up close. Each blue pair is a dinitrogen tetroxide molecule, colourless in real life, and each orange particle is a nitrogen dioxide molecule. At first there are only pairs, so molecules can only split, and the orange count climbs quickly. As it climbs, orange molecules start to meet and pair up again.', show: ['eq', 'eq.labels', 'eq.key', 'eq.tally'], play: 'eq.go' },
+        { say: 'Here is the tube up close. Each blue pair is a dye-nitrogen tetroxide molecule, colourless in real life, and each orange particle is a nitrogen dioxide molecule. At first there are only pairs, so molecules can only split, and the orange count climbs quickly. As it climbs, orange molecules start to meet and pair up again.', caption: 'Here is the tube up close. Each blue pair is a dinitrogen tetroxide molecule, colourless in real life, and each orange particle is a nitrogen dioxide molecule. At first there are only pairs, so molecules can only split, and the orange count climbs quickly. As it climbs, orange molecules start to meet and pair up again.', show: ['step', 'eq', 'eq.labels', 'eq.key', 'eq.tally'], play: 'eq.go' },
         { say: 'Now the count flickers up and down by a few, as single molecules split and pair, but it stays around the same value. Pairs split as fast as new pairs form: this is dynamic equilibrium.', focus: 'eq.tally' },
       ],
     },
@@ -97,13 +103,13 @@ const video: Explainer = {
       chapter: 'Three conditions',
       layout: 'split',
       leftWidth: 560,
-      left: [glasses],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'three conditions' }, glasses],
       right: [
         { kind: 'bullets', id: 'b', items: ['The reaction is **reversible**.', 'The system is **closed**: no matter enters or leaves.', 'The **temperature** stays constant.'] },
         { kind: 'callout', id: 'closed', tone: 'definition', title: 'Closed system', md: 'Can exchange energy with its surroundings, but not matter. A sealed flask is closed; an open beaker is not.' },
       ],
       lines: [
-        { say: 'Three conditions are needed for dynamic equilibrium. First, the reaction must be reversible. Second, the system must be closed: no matter can enter or leave.', show: ['b.0', 'b.1'] },
+        { say: 'Three conditions are needed for dynamic equilibrium. First, the reaction must be reversible. Second, the system must be closed: no matter can enter or leave.', show: ['step', 'b.0', 'b.1'] },
         { say: 'In an open glass, carbon dye-oxide escapes into the air, so gas dissolving back can never catch up. The water goes flat.', caption: 'In an open glass, carbon dioxide escapes into the air, so gas dissolving back can never catch up. The water goes flat.', show: ['g.o-box', 'g.o-liquid', 'g.o-gas', 'g.o-arrows', 'g.o-label'], focus: 'g.o-arrows' },
         { say: 'In a sealed bottle, the gas cannot escape. It dissolves back as fast as it leaves, so the system can reach equilibrium.', show: ['g.c-box', 'g.c-liquid', 'g.c-gas', 'g.c-arrows', 'g.c-label'], focus: 'g.c-arrows' },
         { say: 'A closed system can exchange energy with its surroundings, but not matter. And third, the temperature must stay constant.', show: ['closed', 'b.2'], focus: 'g' },
@@ -128,24 +134,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **reversible reaction** goes both ways: $\\ce{N2O4 <=> 2NO2}$.',
-            'At **dynamic equilibrium** the forward and reverse rates are equal: amounts stay constant, but both reactions continue.',
-            'It needs a reversible reaction, a **closed system** and a constant temperature.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['⇌', '→', 'forward and reverse'],
+            ['rates equal', '·', 'amounts constant', '·', 'both continue'],
+            ['reversible', '·', 'closed', '·', { text: 'constant T', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A reversible reaction goes both ways, and the double arrow shows the forward and reverse reactions.', show: 'sum.0' },
-        { say: 'At dynamic equilibrium, the forward and reverse rates are equal. The amounts stay constant, but both reactions continue.', show: 'sum.1' },
-        { say: 'It needs a reversible reaction, a closed system and a constant temperature. In part two, you will see what stays constant at equilibrium, and what does not. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A reversible reaction goes both ways, and the double arrow shows the forward and reverse reactions.', show: ['step', 'recap.0'] },
+        { say: 'At dynamic equilibrium, the forward and reverse rates are equal. The amounts stay constant, but both reactions continue.', show: 'recap.1' },
+        { say: 'It needs a reversible reaction, a closed system and a constant temperature.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the bottle',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the bottle', md: 'Gas returns as fast as it leaves.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['escaping', '=', { text: 'dissolving', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the sealed bottle. Gas dissolves back into the water exactly as fast as it escapes.', show: ['end', 'ans.0'] },
+        { say: 'Both changes go on all the time, so the amount of dissolved gas stays constant, and that is dynamic equilibrium. In part two, you will see what stays constant at equilibrium, and what does not. See you there!' },
       ],
     },
   ],

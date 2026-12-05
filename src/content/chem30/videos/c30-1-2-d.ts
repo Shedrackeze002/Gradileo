@@ -42,6 +42,7 @@ const video: Explainer = {
   id: 'c30-1-2-d',
   lessonId: 'c30-1-2',
   title: 'Calorimetry, Part 4: Heat Lost, Heat Gained and the Calorimeter',
+  style: 'paper',
   thumbnailTitle: 'Heat Lost, Heat Gained',
   thumbnail: 'cal',
   summary:
@@ -49,28 +50,33 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 4', title: 'Heat Lost, Heat Gained and the Calorimeter', subtitle: 'What one loses, the other gains' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'A simple calorimeter', md: 'Hot copper drops into cold water.', question: 'Where do they meet?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['hot copper', '+', 'cold water', '→', 'same t']] },
+      ],
       lines: [
-        { say: 'Drop a hot piece of copper into cold water. The copper cools and the water warms, until both are at the same temperature.', show: 'title' },
-        { say: 'In this part, you will use that to find a final temperature, and see what a simple calorimeter assumes.' },
+        { say: 'Drop a hot piece of copper into a cup of cold water.', show: 'hook' },
+        { say: 'The copper cools and the water warms, until both are at the same temperature.', show: 'x' },
+        { say: 'What is that final temperature, and why does the water hardly warm?', show: 'hook.question' },
+        { say: 'By the end of this part, you will find a final temperature, and see what a simple calorimeter assumes.' },
       ],
     },
     {
       chapter: 'Heat lost equals heat gained',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'heat lost equals heat gained' },
         { kind: 'callout', id: 'key', tone: 'key', title: 'If no heat escapes', md: 'heat lost by the hot object $=$ heat gained by the cold water' },
         { kind: 'text', id: 't', size: 'md', align: 'center', md: 'Each side is a $Q = mc\\Delta t$, with each $\\Delta t$ measured to the shared final temperature, $t_f$.' },
       ],
       lines: [
-        { say: 'In an insulated container, heat flows from the hot object to the cold water until both reach the same temperature. If no heat escapes, the heat lost by the hot object equals the heat gained by the water.', show: 'key' },
+        { say: 'In an insulated container, heat flows from the hot object to the cold water until both reach the same temperature. If no heat escapes, the heat lost by the hot object equals the heat gained by the water.', show: ['step', 'key'] },
         { say: 'Each side is a Q equals m c delta t, and each delta t is measured to the shared final temperature, t f.', caption: 'Each side is a Q = mcΔt, and each Δt is measured to the shared final temperature, t_f.', show: 't' },
       ],
     },
     {
       chapter: 'A hot metal in cold water',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a hot metal in cold water' },
         {
           kind: 'text',
           id: 'q',
@@ -102,7 +108,7 @@ const video: Explainer = {
           show: 'm.0',
           focus: 'm.0',
         },
-        { say: 'Multiply the masses by the heat capacities: thirty-eight point five on the left, and six hundred twenty-eight point five on the right.', show: 'm.1', focus: 'm.1' },
+        { say: 'Multiply the masses by the heat capacities: thirty-eight point five on the left, and six hundred twenty-eight point five on the right.', show: ['step', 'm.1'], focus: 'm.1' },
         {
           say: 'Expand, and collect the t f terms on one side: six hundred sixty-seven point zero t f equals sixteen thousand three hundred forty-three.',
           caption: 'Expand, and collect the t_f terms on one side: 667.0 t_f = 16 343.',
@@ -115,9 +121,9 @@ const video: Explainer = {
     {
       chapter: 'Heat lost, heat gained, up close',
       layout: 'center',
-      main: [hotMetal('hm', { seed: 3, label: 'hot copper in cold water' })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'heat lost, heat gained, up close' }, hotMetal('hm', { seed: 3, label: 'hot copper in cold water' })],
       lines: [
-        { say: 'Here is the same exchange up close. The hot copper lump, the larger particles packed at the bottom, sits in cold water in an insulated cup, so no heat comes in or leaves. Particles are coloured by speed: red is hot, blue is cold. The thermometer reads the water. Watch the lump cool as it passes its energy to the water particles that bump into it, and watch the thermometer.', show: ['hm', 'hm.labels', 'hm.thermo'], play: 'hm.go' },
+        { say: 'Here is the same exchange up close. The hot copper lump, the larger particles packed at the bottom, sits in cold water in an insulated cup, so no heat comes in or leaves. Particles are coloured by speed: red is hot, blue is cold. The thermometer reads the water. Watch the lump cool as it passes its energy to the water particles that bump into it, and watch the thermometer.', show: ['step', 'hm', 'hm.labels', 'hm.thermo'], play: 'hm.go' },
         { say: 'Every bit of energy the copper loses goes into the water, because nothing escapes the cup. Heat lost by the copper equals heat gained by the water. They stop exchanging heat once both reach the same final temperature.', focus: 'hm.thermo' },
       ],
     },
@@ -125,13 +131,13 @@ const video: Explainer = {
       chapter: 'Why the water hardly warms',
       layout: 'split',
       leftWidth: 560,
-      left: [changes],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'why the water hardly warms' }, changes],
       right: [
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\text{copper: } 38.5 \\times 73.5 \\approx 2830\\ \\text{J}', '\\text{water: } 628.5 \\times 4.5 \\approx 2830\\ \\text{J}'] },
         { kind: 'text', id: 't', size: 'md', md: 'The same heat, but water’s specific heat capacity is far larger.' },
       ],
       lines: [
-        { say: 'Look at the two changes. The copper cools by seventy-three point five degrees, but the water warms by only four point five.', show: ['dt.axis', 'dt.r0', 'dt.r1'] },
+        { say: 'Look at the two changes. The copper cools by seventy-three point five degrees, but the water warms by only four point five.', show: ['step', 'dt.axis', 'dt.r0', 'dt.r1'] },
         {
           say: 'Yet they exchanged the same heat, about two thousand eight hundred thirty joules. Water’s specific heat capacity is simply far larger.',
           show: ['m', 't'],
@@ -142,10 +148,10 @@ const video: Explainer = {
       chapter: 'The simple calorimeter',
       layout: 'split',
       leftWidth: 600,
-      left: [calorimeter],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'the simple calorimeter' }, calorimeter],
       right: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'Calorimeter', md: 'A container in which an energy change is measured through the temperature change of the water around it.' }],
       lines: [
-        { say: 'A calorimeter is a container in which an energy change is measured, through the temperature change of the water around it.', show: 'def' },
+        { say: 'A calorimeter is a container in which an energy change is measured, through the temperature change of the water around it.', show: ['step', 'def'] },
         {
           say: 'A simple one, for reactions in solution, is two nested polystyrene cups with a lid, a thermometer through the lid, and a stirrer.',
           show: ['cal.cups', 'cal.cups-tag', 'cal.liquid', 'cal.liquid-tag', 'cal.lid', 'cal.lid-tag', 'cal.thermometer', 'cal.thermometer-tag', 'cal.stirrer', 'cal.stirrer-tag'],
@@ -156,7 +162,7 @@ const video: Explainer = {
     {
       chapter: 'Four assumptions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'four assumptions' },
         {
           kind: 'bullets',
           id: 'b',
@@ -170,7 +176,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'mis', tone: 'mistake', title: 'Whose mass?', md: 'In $Q = mc\\Delta t$, use the mass and $c$ of the **water** (or solution), not of the solid that dissolves or reacts.' },
       ],
       lines: [
-        { say: 'The calculation rests on four assumptions. First, no heat is lost to, or gained from, the outside: polystyrene insulates well, and the lid cuts heat loss.', show: 'b.0' },
+        { say: 'The calculation rests on four assumptions. First, no heat is lost to, or gained from, the outside: polystyrene insulates well, and the lid cuts heat loss.', show: ['step', 'b.0'] },
         { say: 'Second, the cup, the thermometer and the stirrer absorb a negligible amount of heat.', show: 'b.1' },
         { say: 'Third, a dilute solution behaves like water, with its density and its specific heat capacity.', show: 'b.2' },
         { say: 'Fourth, all the energy of the reaction shows up in the water, spread evenly by stirring.', show: 'b.3' },
@@ -203,25 +209,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'With no heat lost: heat lost by the hot object = heat gained by the cold water.',
-            'Each $\\Delta t$ is measured to the shared final temperature, $t_f$.',
-            'A simple calorimeter: two polystyrene cups, a lid, a thermometer and a stirrer.',
-            'It assumes no heat exchange with the outside, a cup that absorbs almost none, and a solution that behaves like water.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['heat lost', '=', 'heat gained', '·', 'same final t'],
+            ['2 cups', '·', 'lid', '·', 'thermometer', '·', 'stirrer'],
+            ['no heat escapes', '·', { text: 'acts like water', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. With no heat lost, the heat lost by the hot object equals the heat gained by the cold water, both ending at the same temperature.', show: ['sum.0', 'sum.1'] },
-        { say: 'A simple calorimeter is two polystyrene cups, a lid, a thermometer and a stirrer.', show: 'sum.2' },
-        { say: 'It assumes no heat is exchanged with the outside, and a solution that behaves like water. That completes this lesson. Next, you will turn calorimetry into molar enthalpy.', show: 'sum.3' },
+        { say: 'So, to recap. With no heat lost, the heat lost by the hot object equals the heat gained by the cold water, both ending at the same temperature.', show: ['step', 'recap.0'] },
+        { say: 'A simple calorimeter is two polystyrene cups, a lid, a thermometer and a stirrer.', show: 'recap.2' },
+        { say: 'It assumes no heat is exchanged with the outside, and a solution that behaves like water.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the copper',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the copper', md: 'The water wins the tug of war.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['copper', '→', 'cools a lot'], ['water', '→', { text: 'warms a little', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the copper. The heat it loses is exactly the heat the water gains.', show: ['end', 'ans.0'] },
+        { say: 'Water has the larger mass and the larger specific heat capacity, so the copper cools a lot while the water warms only a little. That completes this lesson. Next, you will turn calorimetry into molar enthalpy.', show: 'ans.1' },
       ],
     },
   ],

@@ -173,7 +173,7 @@ const video: Explainer = {
           id: 'recap',
           size: 'md',
           rows: [
-            ['London forces', '→', 'brief dipoles', '·', 'all molecules', '·', 'more e⁻ stronger'],
+            ['London', '→', 'brief dipoles', '·', 'all', '·', 'more e⁻, stronger'],
             ['dipole–dipole', '→', { text: 'polar molecules', on: true }],
           ],
         },

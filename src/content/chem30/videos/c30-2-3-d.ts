@@ -24,6 +24,7 @@ const video: Explainer = {
   id: 'c30-2-3-d',
   lessonId: 'c30-2-3',
   title: 'Predicting Redox Reactions, Part 4: Predicting Reactions in Mixtures',
+  style: 'paper',
   thumbnailTitle: 'Predicting Reactions in Mixtures',
   thumbnail: false,
   summary:
@@ -31,16 +32,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 4', title: 'Predicting Reactions in Mixtures', subtitle: 'Which pair reacts, in four steps' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Reactions in a mixture', md: 'A beaker of many species.', question: 'Which pair reacts?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['metal', '·', 'ions', '·', 'water', '→', '?']] },
+      ],
       lines: [
-        { say: 'A beaker often holds more than two species: a metal strip, several kinds of ions, and the water itself. Which pair reacts?', show: 'title' },
-        { say: 'In this part, you will predict the reaction in a mixture, in four steps.' },
+        { say: 'A beaker often holds more than two species.', show: 'hook' },
+        { say: 'There may be a metal strip, several kinds of ions, and the water itself.', show: 'x' },
+        { say: 'Which pair of them reacts?', show: 'hook.question' },
+        { say: 'By the end of this part, you will predict the reaction in a mixture, in four steps.' },
       ],
     },
     {
       chapter: 'Four steps',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'four steps' },
         {
           kind: 'bullets',
           id: 'steps',
@@ -53,7 +59,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Step one: list every species present: atoms, molecules, and the separate ions of ionic compounds. In an aqueous solution, include water.', show: 'steps.0' },
+        { say: 'Step one: list every species present: atoms, molecules, and the separate ions of ionic compounds. In an aqueous solution, include water.', show: ['step', 'steps.0'] },
         { say: 'Step two: label each one as an oxidising agent, on the left of the table, a reducing agent, on the right, or both.', show: 'steps.1' },
         { say: 'Step three: find the strongest oxidising agent, the highest on the left, and the strongest reducing agent, the lowest on the right.', show: 'steps.2' },
         { say: 'Step four: if that oxidising agent is above that reducing agent, they react. Combine their half-reactions.', show: 'steps.3' },
@@ -62,67 +68,38 @@ const video: Explainer = {
     {
       chapter: 'A strip of nickel',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a strip of nickel' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Nickel in a solution of $\\ce{Cu^2+}$ and $\\ce{Zn^2+}$: $\\ce{Ni(s)}$, $\\ce{Cu^2+(aq)}$, $\\ce{Zn^2+(aq)}$, $\\ce{H2O(l)}$' },
         nickel,
         { kind: 'math', id: 'ans', size: 'md', lines: ['\\ce{Ni(s) + Cu^2+(aq) -> Ni^2+(aq) + Cu(s)}'] },
       ],
       lines: [
-        {
-          say: 'A strip of nickel is placed in a solution of copper two ions and zinc ions; the nitrate ions with them do not react. The species are nickel, copper two ions, zinc ions, and water.',
-          caption: 'A strip of nickel is placed in a solution of copper(II) ions and zinc ions; the nitrate ions with them do not react. The species are Ni(s), Cu²⁺(aq), Zn²⁺(aq) and H₂O(l).',
-          show: ['q', 't.head', 't.o2', 't.cu', 't.ni', 't.zn', 't.w'],
-        },
-        {
-          say: 'Label them. Copper two ions, zinc ions and water are on the left: oxidising agents. Nickel is on the right, a reducing agent, and so is water, in the oxygen half-reaction.',
-          caption: 'Label them. Cu²⁺, Zn²⁺ and H₂O are on the left: oxidising agents. Ni is on the right, a reducing agent, and so is H₂O, in the oxygen half-reaction.',
-          show: ['t.cu-oa-box', 't.zn-oa-box', 't.w-oa-box', 't.ni-ra-box', 't.o2-ra-box'],
-        },
-        {
-          say: 'The strongest oxidising agent is the highest on the left: copper two ions. The strongest reducing agent is the lowest on the right: nickel. Water, as a reducing agent, is far higher.',
-          caption: 'The strongest oxidising agent is the highest on the left: Cu²⁺. The strongest reducing agent is the lowest on the right: Ni. Water, as a reducing agent, is far higher.',
-          focus: ['t.cu-oa-box', 't.ni-ra-box'],
-        },
-        {
-          say: 'Copper two ions are above nickel, so they react: nickel plus copper two ions gives nickel two ions plus copper. The zinc ions stay in solution, unchanged.',
-          caption: 'Cu²⁺ is above Ni, so they react: Ni(s) + Cu²⁺(aq) → Ni²⁺(aq) + Cu(s). The zinc ions stay in solution, unchanged.',
-          show: 'ans',
-          focus: 'ans',
-        },
+        { say: 'A strip of nickel is placed in a solution of copper two ions and zinc ions; the nitrate ions with them do not react. The species are nickel, copper two ions, zinc ions, and water.', caption: 'A strip of nickel is placed in a solution of copper(II) ions and zinc ions; the nitrate ions with them do not react. The species are Ni(s), Cu²⁺(aq), Zn²⁺(aq) and H₂O(l).', show: ['step', 'q', 't.head', 't.o2', 't.cu', 't.ni', 't.zn', 't.w'] },
+        { say: 'Label them. Copper two ions, zinc ions and water are on the left: oxidising agents. Nickel is on the right, a reducing agent, and so is water, in the oxygen half-reaction.', caption: 'Label them. Cu²⁺, Zn²⁺ and H₂O are on the left: oxidising agents. Ni is on the right, a reducing agent, and so is H₂O, in the oxygen half-reaction.', show: ['t.cu-oa-box', 't.zn-oa-box', 't.w-oa-box', 't.ni-ra-box', 't.o2-ra-box'] },
+        { say: 'The strongest oxidising agent is the highest on the left: copper two ions. The strongest reducing agent is the lowest on the right: nickel. Water, as a reducing agent, is far higher.', caption: 'The strongest oxidising agent is the highest on the left: Cu²⁺. The strongest reducing agent is the lowest on the right: Ni. Water, as a reducing agent, is far higher.', focus: ['t.cu-oa-box', 't.ni-ra-box'] },
+        { say: 'Copper two ions are above nickel, so they react: nickel plus copper two ions gives nickel two ions plus copper. The zinc ions stay in solution, unchanged.', caption: 'Cu²⁺ is above Ni, so they react: Ni(s) + Cu²⁺(aq) → Ni²⁺(aq) + Cu(s). The zinc ions stay in solution, unchanged.', show: 'ans', focus: 'ans' },
       ],
     },
     {
       chapter: 'A metal in a solution of ions, up close',
       layout: 'center',
-      main: [displacement('dp', { seed: 3 })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a metal in a solution of ions, up close' }, displacement('dp', { seed: 3 })],
       lines: [
-        { say: 'Here is a reaction of the same kind, up close: an iron nail in copper two sulfate solution, beside copper in iron two sulfate solution.', caption: 'Here is a reaction of the same kind, up close: an iron nail in copper(II) sulfate solution, beside copper in iron(II) sulfate solution.', show: ['dp', 'dp.labels', 'dp.key', 'dp.tally'], play: 'dp.go' },
+        { say: 'Here is a reaction of the same kind, up close: an iron nail in copper two sulfate solution, beside copper in iron two sulfate solution.', caption: 'Here is a reaction of the same kind, up close: an iron nail in copper(II) sulfate solution, beside copper in iron(II) sulfate solution.', show: ['step', 'dp', 'dp.labels', 'dp.key', 'dp.tally'], play: 'dp.go' },
         { say: 'The copper two ions are above iron in the table, so each one that hits the nail takes two electrons from an iron atom, and copper builds up. Iron two ions are below copper, so nothing happens on the right.', caption: 'The Cu²⁺ ions are above iron in the table, so each one that hits the nail takes two electrons from an iron atom, and copper builds up. Fe²⁺ ions are below copper, so nothing happens on the right.' },
       ],
     },
     {
       chapter: 'Both sides of the table',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'both sides of the table' },
         both,
         { kind: 'callout', id: 'note', tone: 'tip', title: 'Water in the table', md: 'Only reducing agents below the water reduction, such as sodium and lithium, release hydrogen from water. Only strong oxidising agents, such as $\\ce{F2}$, take electrons from water.' },
       ],
       lines: [
-        {
-          say: 'Some species appear on both sides of the table. Water is on the left of the water reduction, as an oxidising agent, and on the right of the oxygen half-reaction, as a reducing agent.',
-          show: ['t.head', 't.o2', 't.fe3', 't.fe2', 't.w', 't.w-oa-box', 't.o2-ra-box'],
-          focus: ['t.w-oa-box', 't.o2-ra-box'],
-        },
-        {
-          say: 'Iron two ions are on the left of the iron two row, and on the right of the iron three row. Check both places before deciding.',
-          caption: 'Iron(II) ions are on the left of the Fe²⁺ row, and on the right of the Fe³⁺ row. Check both places before deciding.',
-          show: ['t.fe2-oa-box', 't.fe3-ra-box'],
-          focus: ['t.fe2-oa-box', 't.fe3-ra-box'],
-        },
-        {
-          say: 'The water reduction is low, so only reducing agents below it, such as sodium and lithium, react with water to release hydrogen. Magnesium and aluminium are below it too, but a thin oxide layer makes them react only very slowly.',
-          show: 'note',
-        },
+        { say: 'Some species appear on both sides of the table. Water is on the left of the water reduction, as an oxidising agent, and on the right of the oxygen half-reaction, as a reducing agent.', show: ['step', 't.head', 't.o2', 't.fe3', 't.fe2', 't.w', 't.w-oa-box', 't.o2-ra-box'], focus: ['t.w-oa-box', 't.o2-ra-box'] },
+        { say: 'Iron two ions are on the left of the iron two row, and on the right of the iron three row. Check both places before deciding.', caption: 'Iron(II) ions are on the left of the Fe²⁺ row, and on the right of the Fe³⁺ row. Check both places before deciding.', show: ['t.fe2-oa-box', 't.fe3-ra-box'], focus: ['t.fe2-oa-box', 't.fe3-ra-box'] },
+        { say: 'The water reduction is low, so only reducing agents below it, such as sodium and lithium, react with water to release hydrogen. Magnesium and aluminium are below it too, but a thin oxide layer makes them react only very slowly.', show: 'note' },
         { say: 'The oxidation of water is high in the table, so only strong oxidising agents, such as fluorine, can take electrons from it.' },
       ],
     },
@@ -141,38 +118,42 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'Your turn. A beaker contains magnesium ions, zinc, copper two ions and silver. Which reaction occurs spontaneously? Pause the video and try it.',
-          caption: 'Your turn. A beaker contains Mg²⁺(aq), Zn(s), Cu²⁺(aq) and Ag(s). Which reaction occurs spontaneously? Pause the video and try it.',
-          show: 'q',
-          wait: 6,
-        },
-        {
-          say: 'The answer is C. The strongest oxidising agent is the copper two ion, and the strongest reducing agent is zinc, which is below it, so they react. Choice A pairs copper two ions with silver, which is above them: no reaction.',
-          caption: 'The answer is C. The strongest oxidising agent is Cu²⁺, and the strongest reducing agent is Zn, which is below it, so they react. Choice A pairs Cu²⁺ with silver, which is above it: no reaction.',
-          show: 'q.answer',
-        },
+        { say: 'Your turn. A beaker contains magnesium ions, zinc, copper two ions and silver. Which reaction occurs spontaneously? Pause the video and try it.', caption: 'Your turn. A beaker contains Mg²⁺(aq), Zn(s), Cu²⁺(aq) and Ag(s). Which reaction occurs spontaneously? Pause the video and try it.', show: 'q', wait: 6 },
+        { say: 'The answer is C. The strongest oxidising agent is the copper two ion, and the strongest reducing agent is zinc, which is below it, so they react. Choice A pairs copper two ions with silver, which is above them: no reaction.', caption: 'The answer is C. The strongest oxidising agent is Cu²⁺, and the strongest reducing agent is Zn, which is below it, so they react. Choice A pairs Cu²⁺ with silver, which is above it: no reaction.', show: 'q.answer' },
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'List every species, including water, and label each oxidising agent and reducing agent.',
-            'The strongest oxidising agent reacts with the strongest reducing agent if it is **above** it.',
-            'Water, iron(II) ions and tin(II) ions can act as oxidising agents **and** as reducing agents.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['list every species', '→', 'label OA and RA'],
+            ['strongest OA', '+', 'strongest RA', '→', 'if above'],
+            ['H₂O · Fe²⁺ · Sn²⁺', '→', { text: 'both sides', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. List every species, including water, and label the oxidising and reducing agents.', show: 'sum.0' },
-        { say: 'The strongest oxidising agent reacts with the strongest reducing agent if it is above it in the table.', show: 'sum.1' },
-        { say: 'Some species, such as water, iron two ions and tin two ions, appear on both sides. Next, you will balance redox equations with half-reactions. See you there!', caption: 'Some species, such as water, iron(II) ions and tin(II) ions, appear on both sides. Next, you will balance redox equations with half-reactions. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. List every species, including water, and label the oxidising and reducing agents.', show: ['step', 'recap.0'] },
+        { say: 'The strongest oxidising agent reacts with the strongest reducing agent if it is above it in the table.', show: 'recap.1' },
+        { say: 'Some species, such as water, iron two ions and tin two ions, appear on both sides.', caption: 'Some species, such as water, iron(II) ions and tin(II) ions, appear on both sides.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the beaker',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the beaker', md: 'Find the strongest of each.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['strongest OA', '+', 'strongest RA', '→', { text: 'the reaction', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the beaker. We list every species, water included, and label each one.', show: ['end', 'ans.0'] },
+        { say: 'The strongest oxidising agent and the strongest reducing agent are the pair that reacts, if the first sits above the second. Next, you will balance redox equations with half-reactions. See you there!' },
       ],
     },
   ],

@@ -16,6 +16,7 @@ const video: Explainer = {
   id: 'c30-1-4-c',
   lessonId: 'c30-1-4',
   title: 'Communicating Enthalpy Changes, Part 3: Enthalpy Diagrams',
+  style: 'paper',
   thumbnailTitle: 'Enthalpy Diagrams',
   thumbnail: 'exo',
   summary:
@@ -23,18 +24,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 3', title: 'Enthalpy Diagrams', subtitle: 'Down for exothermic, up for endothermic' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Enthalpy diagrams', md: 'Two lines and an arrow.', question: 'Up or down?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['reactants', '→', 'products', '·', 'up or down?']] },
+      ],
       lines: [
-        { say: 'A picture can say what an equation says. An enthalpy diagram shows at a glance whether a reaction releases energy or absorbs it, and how much.', show: 'title' },
-        { say: 'In this part, you will draw enthalpy diagrams for exothermic and endothermic reactions, and read one back into an equation.' },
+        { say: 'A picture can say what an equation says.', show: 'hook' },
+        { say: 'An enthalpy diagram uses two lines and one arrow.', show: 'x' },
+        { say: 'Which way does the arrow point, and what does it tell you?', show: 'hook.question' },
+        { say: 'By the end of this part, you will draw enthalpy diagrams for exothermic and endothermic reactions, and read one back into an equation.' },
       ],
     },
     {
       chapter: 'Energy taken in',
       layout: 'center',
-      main: [endothermic('en', { seed: 3 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'energy taken in' }, endothermic('en', { seed: 3 })],
       lines: [
-        { say: 'Here is dinitrogen tetroxide in a tube, with a thermometer.', caption: 'Here is N₂O₄ in a tube, with a thermometer.', show: ['en', 'en.labels', 'en.key', 'en.tally', 'en.thermo'] },
+        { say: 'Here is dinitrogen tetroxide in a tube, with a thermometer.', caption: 'Here is N₂O₄ in a tube, with a thermometer.', show: ['step', 'en', 'en.labels', 'en.key', 'en.tally', 'en.thermo'] },
         { say: 'Each molecule that splits takes energy from the motion of the particles around it, so the thermometer falls.', play: 'en.go', focus: 'en.tally' },
         { say: 'The products hold more energy than the reactant, so on an enthalpy diagram the arrow points up: endothermic.' },
       ],
@@ -43,13 +49,13 @@ const video: Explainer = {
       chapter: 'Exothermic: the arrow points down',
       layout: 'split',
       leftWidth: 600,
-      left: [methane],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'exothermic: the arrow points down' }, methane],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Enthalpy diagram', md: 'The enthalpy of the reactants and of the products as two horizontal lines on a vertical enthalpy axis, with an arrow from the reactants to the products labelled with $\\Delta H$.' },
         { kind: 'text', id: 't', size: 'md', md: 'Enthalpy itself cannot be measured, so only the **difference** between the lines matters.' },
       ],
       lines: [
-        { say: 'An enthalpy diagram shows the enthalpy of the reactants and of the products as two horizontal lines, on a vertical enthalpy axis.', show: ['def', 'exo.axis', 'exo.r', 'exo.p'] },
+        { say: 'An enthalpy diagram shows the enthalpy of the reactants and of the products as two horizontal lines, on a vertical enthalpy axis.', show: ['step', 'def', 'exo.axis', 'exo.r', 'exo.p'] },
         { say: 'An arrow goes from the reactants to the products, labelled with delta H.', caption: 'An arrow goes from the reactants to the products, labelled with ΔH.', show: 'exo.dh', focus: 'exo.dh' },
         {
           say: 'In an exothermic reaction, the products are lower than the reactants, and the arrow points down. When methane burns, the products sit eight hundred two point five kilojoules below the reactants.',
@@ -63,7 +69,7 @@ const video: Explainer = {
       chapter: 'Endothermic: the arrow points up',
       layout: 'split',
       leftWidth: 600,
-      left: [limestone],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'endothermic: the arrow points up' }, limestone],
       right: [
         {
           kind: 'bullets',
@@ -78,14 +84,14 @@ const video: Explainer = {
           show: ['endo.axis', 'endo.r', 'endo.p', 'endo.dh'],
           focus: 'endo.dh',
         },
-        { say: 'To draw one, write the reactants on one line and the products on the other, and put the side with less enthalpy lower.', show: ['b.0', 'b.1'], focus: 'endo' },
+        { say: 'To draw one, write the reactants on one line and the products on the other, and put the side with less enthalpy lower.', show: ['step', 'b.0', 'b.1'], focus: 'endo' },
         { say: 'Then draw the arrow from the reactants to the products, and label it with delta H and its sign.', caption: 'Then draw the arrow from the reactants to the products, and label it with ΔH and its sign.', show: ['b.2', 'b.3'] },
       ],
     },
     {
       chapter: 'Reading a diagram',
       layout: 'split',
-      left: [water],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'reading a diagram' }, water],
       right: [
         { kind: 'bullets', id: 's', items: ['The arrow starts at the **reactants**: $\\ce{2H2O(l)}$.', 'The products are **higher**: the system gains $571.6\\ \\text{kJ}$.', 'The reaction is **endothermic**.'] },
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{2H2O(l) -> 2H2(g) + O2(g)}', '\\Delta_r H = +571.6\\ \\text{kJ}'] },
@@ -96,7 +102,7 @@ const video: Explainer = {
           caption: 'Now read one. Liquid water is on the lower line, hydrogen and oxygen gas are on the upper line, and the arrow goes up, labelled 571.6 kJ.',
           show: ['wat.axis', 'wat.r', 'wat.p', 'wat.dh'],
         },
-        { say: 'The arrow starts at the reactants: two moles of liquid water. It ends at the products: two moles of hydrogen, and one of oxygen.', show: 's.0', focus: ['wat.r', 'wat.p'] },
+        { say: 'The arrow starts at the reactants: two moles of liquid water. It ends at the products: two moles of hydrogen, and one of oxygen.', show: ['step', 's.0'], focus: ['wat.r', 'wat.p'] },
         {
           say: 'The products are higher, so the system gains five hundred seventy-one point six kilojoules, and delta r H is positive.',
           caption: 'The products are higher, so the system gains 571.6 kJ, and ΔrH is positive.',
@@ -139,26 +145,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'An enthalpy diagram: two lines on an enthalpy axis, and an arrow from the reactants to the products labelled $\\Delta H$.',
-            'Exothermic: the products are lower, the arrow points down, and $\\Delta H$ is negative.',
-            'Endothermic: the products are higher, the arrow points up, and $\\Delta H$ is positive.',
-            'Only the difference between the lines matters.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['two lines', '·', 'H axis', '·', 'one arrow'],
+            ['exothermic', '→', 'down', '·', 'ΔH < 0'],
+            ['endothermic', '→', 'up', '·', 'ΔH > 0'],
+            ['the gap', '→', { text: 'all that matters', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. An enthalpy diagram has two lines on an enthalpy axis, and an arrow from the reactants to the products.', show: 'sum.0' },
-        { say: 'In an exothermic reaction the products are lower, the arrow points down, and delta H is negative.', caption: 'In an exothermic reaction the products are lower, the arrow points down, and ΔH is negative.', show: 'sum.1' },
-        { say: 'In an endothermic reaction the products are higher, the arrow points up, and delta H is positive.', caption: 'In an endothermic reaction the products are higher, the arrow points up, and ΔH is positive.', show: 'sum.2' },
-        { say: 'And only the difference between the lines matters. In part four, you will use a diagram with a mass, and write one reaction all four ways. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. An enthalpy diagram has two lines on an enthalpy axis, and an arrow from the reactants to the products.', show: ['step', 'recap.0'] },
+        { say: 'In an exothermic reaction the products are lower, the arrow points down, and delta H is negative.', caption: 'In an exothermic reaction the products are lower, the arrow points down, and ΔH is negative.', show: 'recap.1' },
+        { say: 'In an endothermic reaction the products are higher, the arrow points up, and delta H is positive.', caption: 'In an endothermic reaction the products are higher, the arrow points up, and ΔH is positive.', show: 'recap.2' },
+        { say: 'And only the difference between the lines matters.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the arrow',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the arrow', md: 'Its direction is the sign.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['arrow down', '→', 'released'], ['arrow up', '→', { text: 'absorbed', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the arrow. When it points down, the products are lower and energy was released.', show: ['end', 'ans.0'] },
+        { say: 'When it points up, energy was absorbed, and the length of the arrow is the size of delta H. In part four, you will use a diagram with a mass, and write one reaction all four ways. See you there!', show: 'ans.1' },
       ],
     },
   ],

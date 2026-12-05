@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c30-2-5-c',
   lessonId: 'c30-2-5',
   title: 'Redox Titrations, Part 3: Several Trials and a Solid Sample',
+  style: 'paper',
   thumbnailTitle: 'Several Trials and a Solid Sample',
   thumbnail: false,
   summary:
@@ -12,18 +13,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 3', title: 'Several Trials and a Solid Sample', subtitle: 'Averages, ores and dilutions' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Trials, solids and dilutions', md: 'One titration can hide a mistake.', question: 'How do you trust the result?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['trial 1', '·', 'trial 2', '·', 'trial 3', '→', '?']] },
+      ],
       lines: [
-        { say: 'One titration can hide a mistake, such as an extra drop. And many samples are solids, like an iron ore, or too concentrated to titrate as they are.', show: 'title' },
-        { say: 'In this part, you will average several trials, find the percent of iron in an ore, and handle a diluted sample.' },
+        { say: 'One titration can hide a mistake, such as an extra drop.', show: 'hook' },
+        { say: 'And many samples are solids, like an iron ore, or too concentrated to titrate as they are.', show: 'x' },
+        { say: 'How do you get a result you can trust?', show: 'hook.question' },
+        { say: 'By the end of this part, you will average trials, find the percent of iron in an ore, and handle a diluted sample.' },
       ],
     },
     {
       chapter: 'One trial, up close',
       layout: 'center',
-      main: [titrating('tm')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'one trial, up close' }, titrating('tm')],
       lines: [
-        { say: 'Here is one trial of a titration.', show: ['tm', 'tm.labels', 'tm.key', 'tm.tally'] },
+        { say: 'Here is one trial of a titration.', show: ['step', 'tm', 'tm.labels', 'tm.key', 'tm.tally'] },
         { say: 'Watch it reach its end point.', play: 'tm.titrate' },
         { say: 'A real result comes from several trials that agree closely. We average those volumes before we calculate.' },
       ],
@@ -31,7 +37,7 @@ const video: Explainer = {
     {
       chapter: 'Several trials',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'several trials' },
         {
           kind: 'text',
           id: 'q',
@@ -57,7 +63,7 @@ const video: Explainer = {
           caption: 'Here is a full analysis. A 0.500 g sample of iron ore is dissolved in acid, and all of its iron is turned into iron(II) ions. The solution is titrated with 0.0200 mol/L permanganate.',
           show: ['q', 't.0', 't.1'],
         },
-        { say: 'The volume used in each trial is the final burette reading minus the initial reading.', show: 't.2', focus: 't.2' },
+        { say: 'The volume used in each trial is the final burette reading minus the initial reading.', show: ['step', 't.2'], focus: 't.2' },
         {
           say: 'The first trial is a quick, rough one, so leave it out. Careful trials are repeated until three agree within zero point two zero millilitres. Trials two to four agree, and their average is twenty-two point seven zero millilitres.',
           show: 'm',
@@ -68,7 +74,7 @@ const video: Explainer = {
     {
       chapter: 'Percent of iron',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'percent of iron' },
         { kind: 'text', id: 'given', size: 'md', align: 'center', md: 'Average volume $22.70\\ \\text{mL}$ of $0.0200\\ \\text{mol/L}$ $\\ce{KMnO4}$; ore $0.500\\ \\text{g}$; Fe $55.85\\ \\text{g/mol}$' },
         {
           kind: 'math',
@@ -83,7 +89,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Now the same path as before. The permanganate used is four point five four zero times ten to the negative four moles.', show: ['given', 'm.0'], focus: 'm.0' },
+        { say: 'Now the same path as before. The permanganate used is four point five four zero times ten to the negative four moles.', show: ['step', 'given', 'm.0'], focus: 'm.0' },
         {
           say: 'Each permanganate ion reacts with five iron two ions, so there are two point two seven zero times ten to the negative three moles of iron.',
           caption: 'Each permanganate ion reacts with five iron(II) ions, so there are 2.270 × 10⁻³ moles of iron.',
@@ -97,7 +103,7 @@ const video: Explainer = {
     {
       chapter: 'Diluted samples',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'diluted samples' },
         {
           kind: 'callout',
           id: 'tip',
@@ -108,7 +114,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['\\dfrac{250.0\\ \\text{mL}}{10.00\\ \\text{mL}} = 25', 'c(\\text{disinfectant}) = 0.0865\\ \\text{mol/L} \\times 25 = \\good{2.16\\ \\text{mol/L}}'] },
       ],
       lines: [
-        { say: 'A concentrated sample, such as a disinfectant, is often diluted before it is titrated. Find the concentration of the diluted solution first, then multiply by the dilution factor.', show: 'tip' },
+        { say: 'A concentrated sample, such as a disinfectant, is often diluted before it is titrated. Find the concentration of the diluted solution first, then multiply by the dilution factor.', show: ['step', 'tip'] },
         { say: 'Say ten point zero zero millilitres of hydrogen peroxide disinfectant is diluted to two hundred fifty point zero millilitres. That makes it twenty-five times weaker.', show: 'm.0', focus: 'm.0' },
         {
           say: 'If the diluted solution titrates at zero point zero eight six five moles per litre, the disinfectant was twenty-five times more concentrated: two point one six moles per litre.',
@@ -146,24 +152,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Leave out the rough trial, and average the trials that agree within $0.20\\ \\text{mL}$.',
-            'For a solid: amount $\\to$ mass $\\to$ percent by mass.',
-            'For a diluted sample, multiply by the **dilution factor**.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['skip the rough', '·', 'average', '→', 'within 0.20 mL'],
+            ['solid', '→', 'mass', '→', '% by mass'],
+            ['diluted', '→', { text: '× dilution factor', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Leave out the rough trial, and average the trials that agree within zero point two zero millilitres.', show: 'sum.0' },
-        { say: 'For a solid sample, change the amount to a mass, and then to a percent by mass.', show: 'sum.1' },
-        { say: 'And for a diluted sample, multiply by the dilution factor. That completes this lesson on redox titrations. Next, you will see how a redox reaction can drive an electric current. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Leave out the rough trial, and average the trials that agree within zero point two zero millilitres.', show: ['step', 'recap.0'] },
+        { say: 'For a solid sample, change the amount to a mass, and then to a percent by mass.', show: 'recap.1' },
+        { say: 'And for a diluted sample, multiply by the dilution factor.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the iron ore',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the iron ore', md: 'Average, then a percent.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['n(Fe)', '→', 'mass', '→', { text: '% Fe', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the iron ore. We average the trials that agree, find the moles of iron, and change them to a mass.', show: ['end', 'ans.0'] },
+        { say: 'Dividing by the mass of ore gives the percent of iron the mine can sell. That completes this lesson on redox titrations. Next, you will see how a redox reaction can drive an electric current. See you there!' },
       ],
     },
   ],

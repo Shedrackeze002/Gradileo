@@ -14,6 +14,7 @@ const video: Explainer = {
   id: 'c30-2-1-d',
   lessonId: 'c30-2-1',
   title: 'Oxidation and Reduction, Part 4: Balancing the Electrons',
+  style: 'paper',
   thumbnailTitle: 'Balancing the Electrons',
   thumbnail: 'g',
   summary:
@@ -21,20 +22,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 4', title: 'Balancing the Electrons', subtitle: 'Electrons lost equal electrons gained' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Balancing the electrons', md: 'Aluminium foil in copper chloride.', question: 'Three electrons out, two in?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Al', '→', '3e⁻', '·', 'Cu²⁺', '←', '2e⁻']] },
+      ],
       lines: [
-        {
-          say: 'Aluminium foil placed in copper two chloride solution dissolves, while copper metal forms.',
-          caption: 'Aluminium foil placed in copper(II) chloride solution dissolves, while copper metal forms.',
-          show: 'title',
-        },
-        { say: 'But each aluminium atom gives up three electrons, and each copper two ion takes only two. In this part, you will match the electrons lost with the electrons gained.', caption: 'But each aluminium atom gives up three electrons, and each copper(II) ion takes only two. In this part, you will match the electrons lost with the electrons gained.' },
+        { say: 'Aluminium foil placed in copper two chloride solution dissolves, while copper metal forms.', show: 'hook' },
+        { say: 'Each aluminium atom gives up three electrons, but each copper two ion takes only two.', show: 'x' },
+        { say: 'How can three out and two in ever balance?', show: 'hook.question' },
+        { say: 'By the end of this part, you will match the electrons lost with the electrons gained.' },
       ],
     },
     {
       chapter: 'Making them match',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'making them match' },
         { kind: 'callout', id: 'key', tone: 'key', title: 'Electrons lost = electrons gained', md: 'When the half-reactions transfer different numbers of electrons, multiply each one until they match.' },
         {
           kind: 'table',
@@ -47,7 +49,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Electrons cannot be left over. In a redox reaction, the electrons lost must equal the electrons gained.', show: 'key' },
+        { say: 'Electrons cannot be left over. In a redox reaction, the electrons lost must equal the electrons gained.', show: ['step', 'key'] },
         { say: 'The oxidation: aluminium gives aluminium ions plus three electrons.', caption: 'The oxidation: Al → Al³⁺ + 3e⁻.', show: 't.0' },
         { say: 'The reduction: copper two ions plus two electrons give copper.', caption: 'The reduction: Cu²⁺ + 2e⁻ → Cu.', show: 't.1' },
         { say: 'Three and two do not match. The smallest number both go into is six. So multiply the oxidation by two, and the reduction by three: six electrons each.', focus: 't' },
@@ -56,7 +58,7 @@ const video: Explainer = {
     {
       chapter: 'Matching, up close',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'matching, up close' },
         redox('mc', [
           { id: 'c1', symbol: 'Cl', protons: 17, name: 'chlorine', at: [3.4, 3.6], tone: 'good' },
           { id: 'mg', symbol: 'Mg', protons: 12, name: 'magnesium', at: [11, 3.6], tone: 'brand' },
@@ -64,7 +66,7 @@ const video: Explainer = {
         ], [{ from: 'mg', to: 'c1', n: 1 }, { from: 'mg', to: 'c2', n: 1 }], [22, 7.2]),
       ],
       lines: [
-        { say: 'Here is why the numbers must match, up close. A magnesium atom loses two electrons, but a chlorine atom can take only one. Watch where the magnesium atom’s two outer electrons go.', show: ['mc', 'mc.labels', 'mc.arrangement'], play: 'mc.give' },
+        { say: 'Here is why the numbers must match, up close. A magnesium atom loses two electrons, but a chlorine atom can take only one. Watch where the magnesium atom’s two outer electrons go.', show: ['step', 'mc', 'mc.labels', 'mc.arrangement'], play: 'mc.give' },
         { say: 'One goes to each chlorine atom. Two electrons lost, two electrons gained, so it takes two chlorine atoms for every magnesium atom. That is what multiplying a half-reaction does: it makes the electrons lost equal the electrons gained.', show: 'mc.charges' },
       ],
     },
@@ -72,7 +74,7 @@ const video: Explainer = {
       chapter: 'Add and cancel',
       layout: 'split',
       leftWidth: 500,
-      left: [six],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'add and cancel' }, six],
       right: [
         {
           kind: 'math',
@@ -88,7 +90,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Times two, the oxidation becomes two aluminium atoms giving two aluminium ions plus six electrons.', caption: 'Times two, the oxidation becomes 2Al → 2Al³⁺ + 6e⁻.', show: ['m.0', 'g.givers', 'g.lost'], focus: ['m.0', 'g.lost'] },
+        { say: 'Times two, the oxidation becomes two aluminium atoms giving two aluminium ions plus six electrons.', caption: 'Times two, the oxidation becomes 2Al → 2Al³⁺ + 6e⁻.', show: ['step', 'm.0', 'g.givers', 'g.lost'], focus: ['m.0', 'g.lost'] },
         { say: 'Times three, the reduction becomes three copper two ions plus six electrons giving three copper atoms.', caption: 'Times three, the reduction becomes 3Cu²⁺ + 6e⁻ → 3Cu.', show: ['m.1', 'g.takers', 'g.gained'], focus: ['m.1', 'g.gained'] },
         {
           say: 'Add them, and the six electrons cancel: two aluminium plus three copper two ions give two aluminium ions plus three copper. Six electrons are transferred.',
@@ -102,7 +104,7 @@ const video: Explainer = {
     {
       chapter: 'Silver from copper',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'silver from copper' },
         {
           kind: 'math',
           id: 'm',
@@ -121,7 +123,7 @@ const video: Explainer = {
           caption: 'A copper wire is placed in silver nitrate solution. Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s). How many electrons are transferred?',
           show: 'm.0',
         },
-        { say: 'Oxidation: copper gives copper two ions plus two electrons.', caption: 'Oxidation: Cu(s) → Cu²⁺(aq) + 2e⁻.', show: 'm.1', focus: 'm.1' },
+        { say: 'Oxidation: copper gives copper two ions plus two electrons.', caption: 'Oxidation: Cu(s) → Cu²⁺(aq) + 2e⁻.', show: ['step', 'm.1'], focus: 'm.1' },
         {
           say: 'Reduction: a silver ion plus one electron gives silver. Each silver ion gains only one electron, so the reduction is used twice. That is why the equation has two silver ions.',
           caption: 'Reduction: Ag⁺(aq) + e⁻ → Ag(s). Each silver ion gains only one electron, so the reduction is used twice. That is why the equation has two silver ions.',
@@ -158,27 +160,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The electrons lost **equal** the electrons gained.',
-            'Multiply the half-reactions until their electrons match, then add them so the electrons cancel.',
-            'Check the charge: $\\ce{2Al + 3Cu^2+ -> 2Al^3+ + 3Cu}$ has $+6$ on each side.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['e⁻ lost', '=', 'e⁻ gained'],
+            ['multiply halves', '→', 'add', '→', 'e⁻ cancel'],
+            ['check', '→', { text: 'the charge', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. In a redox reaction, the electrons lost equal the electrons gained.', show: 'sum.0' },
-        { say: 'Multiply the half-reactions until their electrons match, then add them so the electrons cancel.', show: 'sum.1' },
-        {
-          say: 'Check the charge at the end. That completes oxidation and reduction. In the next lesson, oxidation numbers follow electrons through molecules too. See you there!',
-          show: 'sum.2',
-        },
+        { say: 'So, to recap. In a redox reaction, the electrons lost equal the electrons gained.', show: ['step', 'recap.0'] },
+        { say: 'Multiply the half-reactions until their electrons match, then add them so the electrons cancel.', show: 'recap.1' },
+        { say: 'Check the charge at the end.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the foil',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the foil', md: 'Six electrons each way.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['2Al + 3Cu²⁺', '→', { text: '2Al³⁺ + 3Cu', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the aluminium foil. Two aluminium atoms lose six electrons, and three copper two ions gain six.', show: ['end', 'ans.0'] },
+        { say: 'So two aluminium plus three copper two ions gives two aluminium three ions plus three copper, and the charge is six on each side. That completes oxidation and reduction. In the next lesson, oxidation numbers follow electrons through molecules too. See you there!' },
       ],
     },
   ],

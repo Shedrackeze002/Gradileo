@@ -10,6 +10,7 @@ const video: Explainer = {
   id: 'c30-1-2-b',
   lessonId: 'c30-1-2',
   title: 'Calorimetry, Part 2: Heat Lost, Units and Containers',
+  style: 'paper',
   thumbnailTitle: 'Heat Lost, Units and Containers',
   thumbnail: 'pan',
   summary:
@@ -17,16 +18,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 2', title: 'Heat Lost, Units and Containers', subtitle: 'Using Q = mcΔt with care' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Heat lost and heat shared', md: 'A hot iron block cools on a bench.', question: 'How much heat did it lose?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['iron block', '→', 'cools'], ['saucepan', '→', 'warms']] },
+      ],
       lines: [
-        { say: 'A hot iron block cools on a bench. A saucepan of water heats on a stove. The same equation tells you how much heat moved in each.', show: 'title' },
-        { say: 'In this part, you will find heat that is lost, change units first, and add the heat taken in by a container and its water.' },
+        { say: 'A hot iron block cools on a bench, while a saucepan of water heats on a stove.', show: 'hook' },
+        { say: 'In both, heat moves because of a difference in temperature.', show: 'x' },
+        { say: 'How much heat moved in each?', show: 'hook.question' },
+        { say: 'By the end of this part, you will find heat lost, change units first, and add the heat taken in by a container.' },
       ],
     },
     {
       chapter: 'A block that cools',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a block that cools' },
         {
           kind: 'text',
           id: 'q',
@@ -51,7 +57,7 @@ const video: Explainer = {
           say: 'A one point five zero kilogram iron block cools from eighty-five point zero to twenty-two point zero degrees Celsius. How much heat does it lose?',
           show: 'q',
         },
-        { say: 'The specific heat capacity is per gram, so change the mass to one thousand five hundred grams.', show: 'm.0', focus: 'm.0' },
+        { say: 'The specific heat capacity is per gram, so change the mass to one thousand five hundred grams.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'The temperature changes by negative sixty-three point zero degrees: the block cooled, so it lost heat.', show: 'm.1', focus: 'm.1' },
         {
           say: 'Use the size of the change. One thousand five hundred, times zero point four four nine, times sixty-three point zero, is forty-two thousand, four hundred thirty point five joules.',
@@ -65,21 +71,21 @@ const video: Explainer = {
     {
       chapter: 'A bigger block, up close',
       layout: 'center',
-      main: [twoCups('bb', [{ metal: 6, water: 34, label: 'small hot block' }, { metal: 24, water: 34, label: 'big hot block' }], { seed: 2 })],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a bigger block, up close' }, twoCups('bb', [{ metal: 6, water: 34, label: 'small hot block' }, { metal: 24, water: 34, label: 'big hot block' }], { seed: 2 })],
       lines: [
-        { say: 'Why does the mass matter? Here are two insulated cups with the same cold water. On the left a small hot block, on the right a big one, both at the same temperature: the blocks are the larger particles at the bottom. Particles are coloured by speed, red hot and blue cold, and each thermometer reads the water. Watch the two thermometers as each block cools to the water around it.', show: ['bb', 'bb.labels', 'bb.thermo'], play: 'bb.go' },
+        { say: 'Why does the mass matter? Here are two insulated cups with the same cold water. On the left a small hot block, on the right a big one, both at the same temperature: the blocks are the larger particles at the bottom. Particles are coloured by speed, red hot and blue cold, and each thermometer reads the water. Watch the two thermometers as each block cools to the water around it.', show: ['step', 'bb', 'bb.labels', 'bb.thermo'], play: 'bb.go' },
         { say: 'The big block has four times as many particles, so it had far more energy to give, and its water warmed much more. The heat a block gives out depends on its mass, as well as on how far it cools.', focus: 'bb.thermo' },
       ],
     },
     {
       chapter: 'Grams, not kilograms',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'grams, not kilograms' },
         { kind: 'callout', id: 'mis', tone: 'mistake', title: 'Grams, not kilograms', md: '$c$ is per **gram**. Putting $1.50$ for the iron block gives $42.4\\ \\text{J}$: a thousand times too small.' },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'A volume of water', md: 'A volume of water or of a dilute solution becomes a mass through its density, $1.00\\ \\text{g/mL}$: $250.0\\ \\text{mL}$ of water has a mass of $250.0\\ \\text{g}$.' },
       ],
       lines: [
-        { say: 'Here is a common mistake: putting in the mass in kilograms gives forty-two point four joules, a thousand times too small.', show: 'mis' },
+        { say: 'Here is a common mistake: putting in the mass in kilograms gives forty-two point four joules, a thousand times too small.', show: ['step', 'mis'] },
         { say: 'If you are given a volume of water, or of a dilute solution, change it to a mass with its density: one point zero zero grams per millilitre.', show: 'tip' },
         { say: 'So two hundred fifty point zero millilitres has a mass of two hundred fifty point zero grams.' },
       ],
@@ -88,7 +94,7 @@ const video: Explainer = {
       chapter: 'A saucepan of water',
       layout: 'split',
       leftWidth: 440,
-      left: [saucepan],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'a saucepan of water' }, saucepan],
       right: [
         {
           kind: 'text',
@@ -110,7 +116,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'When a container warms with the water inside it, each absorbs its own share of heat: find Q for each, and add them.', show: 'pan.pan' },
+        { say: 'When a container warms with the water inside it, each absorbs its own share of heat: find Q for each, and add them.', show: ['step', 'pan.pan'] },
         {
           say: 'A zero point five zero zero kilogram aluminium saucepan holds one point two zero litres of water at eighteen point zero degrees Celsius. How much heat brings both to one hundred point zero degrees?',
           show: ['q', 'pan.water', 'pan.flame'],
@@ -151,24 +157,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Change kilograms to grams, and a volume of water to a mass with $1.00\\ \\text{g/mL}$.',
-            'Use the size of $\\Delta t$ in $Q = mc\\Delta t$; its sign says whether heat was gained or lost.',
-            'A container and the water in it each absorb heat: find $Q$ for each, and add.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['kg', '→', 'g', '·', 'mL water', '→', 'g'],
+            ['size of Δt', '·', 'sign', '→', 'gained or lost'],
+            ['container + water', '→', { text: 'add each Q', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Change kilograms to grams, and a volume of water to a mass.', show: 'sum.0' },
-        { say: 'Use the size of delta t in the equation. Its sign tells you whether heat was gained or lost.', caption: 'Use the size of Δt in the equation. Its sign tells you whether heat was gained or lost.', show: 'sum.1' },
-        { say: 'And when a container warms with the water in it, find Q for each, and add. In part three, you will turn the equation around. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Change kilograms to grams, and a volume of water to a mass.', show: ['step', 'recap.0'] },
+        { say: 'Use the size of delta t in the equation. Its sign tells you whether heat was gained or lost.', caption: 'Use the size of Δt in the equation. Its sign tells you whether heat was gained or lost.', show: 'recap.1' },
+        { say: 'And when a container warms with the water in it, find Q for each, and add.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the saucepan',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the saucepan', md: 'The pan takes heat too.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Q(total)', '=', 'Q(pan) + Q(water)']] },
+      ],
+      lines: [
+        { say: 'Now back to the saucepan. The stove warms the metal pan as well as the water in it.', show: ['end', 'ans.0'] },
+        { say: 'So we find Q for the pan and for the water, each with its own mass and specific heat capacity, and add them. In part three, you will turn the equation around. See you there!' },
       ],
     },
   ],

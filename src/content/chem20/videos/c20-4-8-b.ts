@@ -86,7 +86,7 @@ const video: Explainer = {
           size: 'md',
           lines: ['n(\\ce{NaOH}) = 0.150 \\times 0.02480 = 0.003720\\ \\text{mol}', 'n(\\ce{H2SO4}) = 0.003720 \\times \\dfrac{1}{2} = 0.001860\\ \\text{mol}', 'c = \\dfrac{0.001860}{0.02000} = \\good{0.0930\\ \\text{mol/L}}'],
         },
-        { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Leaving out the mole ratio', md: 'Skipping the ratio gives $0.186\\ \\text{mol/L}$, twice the right answer. The shortcut $c_1V_1 = c_2V_2$ works only when the two coefficients are equal.' },
+        { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Leaving out the mole ratio', md: 'Skipping it gives $0.186\\ \\text{mol/L}$, twice the answer. $c_1V_1 = c_2V_2$ needs equal coefficients.' },
       ],
       lines: [
         { say: 'When the coefficients are not equal, the mole ratio matters. Sulfuric acid gives up two hydrogen ions, so each H two S O four needs two sodium hydroxide.', caption: 'When the coefficients are not equal, the mole ratio matters. Sulfuric acid gives up two hydrogen ions, so each H₂SO₄ needs two NaOH.', show: ['step', 'q'] },

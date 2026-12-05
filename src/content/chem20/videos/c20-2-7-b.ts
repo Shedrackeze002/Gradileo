@@ -47,7 +47,7 @@ const video: Explainer = {
       left: [{ kind: 'step', id: 'step', n: 1, label: 'finding the volume' }, cylinder],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: `What volume does $0.45\\ \\text{mol}$ of gas occupy at $120\\ \\text{kPa}$ and $35^\\circ\\text{C}$, to the nearest hundredth? ${RULE}` },
-        { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['T = 35 + 273.15 = 308.15\\ \\text{K}', 'V = \\dfrac{nRT}{P} = \\dfrac{0.45 \\times 8.314 \\times 308.15}{120}', 'V = 9.607\\ldots = \\good{9.61\\ \\text{L}}'] },
+        { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['T = 35 + 273.15 = 308.15\\ \\text{K}', 'V = \\dfrac{0.45 \\times 8.314 \\times 308.15}{120}', 'V = 9.607\\ldots = \\good{9.61\\ \\text{L}}'] },
       ],
       lines: [
         { say: 'What volume does zero point four five moles of gas occupy at one hundred twenty kilopascals and thirty-five degrees Celsius?', caption: 'What volume does 0.45 mol of gas occupy at 120 kPa and 35°C?', show: ['step', 'q', 'cy', 'cy.labels', 'cy.gauge', 'cy.thermo'] },

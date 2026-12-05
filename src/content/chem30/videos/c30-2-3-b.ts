@@ -46,6 +46,7 @@ const video: Explainer = {
   id: 'c30-2-3-b',
   lessonId: 'c30-2-3',
   title: 'Predicting Redox Reactions, Part 2: The Redox Table',
+  style: 'paper',
   thumbnailTitle: 'The Redox Table',
   thumbnail: false,
   summary:
@@ -53,18 +54,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 2', title: 'The Redox Table', subtitle: 'Oxidising agents ranked from the strongest' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The redox table', md: 'Every pair, one table.', question: 'Where is the strongest?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['table', '→', 'strongest oxidising agent?']] },
+      ],
       lines: [
-        { say: 'Testing every pair of metals and ions would take a long time. Instead, the results are collected in one table.', show: 'title' },
-        { say: 'In this part, you will read a redox table, and find the strongest oxidising agent and the strongest reducing agent.' },
+        { say: 'Testing every pair of metals and ions would take a long time.', show: 'hook' },
+        { say: 'Instead, the results are collected in one table of half-reactions.', show: 'x' },
+        { say: 'Where in that table are the strongest oxidising and reducing agents?', show: 'hook.question' },
+        { say: 'By the end of this part, you will read a redox table, and find both.' },
       ],
     },
     {
       chapter: 'Reading the table',
       layout: 'center',
-      main: [table],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'reading the table' }, table],
       lines: [
-        { say: 'A redox table lists reduction half-reactions in order of the strength of their oxidising agents. Here are nine of them.', show: ['t.head', ...ALL.map((id) => `t.${id}`)] },
+        { say: 'A redox table lists reduction half-reactions in order of the strength of their oxidising agents. Here are nine of them.', show: ['step', 't.head', ...ALL.map((id) => `t.${id}`)] },
         { say: 'Each has a standard reduction potential, in volts. The higher the value, the stronger the oxidising agent. A later lesson explains where the values come from; for now, only the order matters.', focus: ['t.f-E', 't.li-E'] },
         { say: 'Oxidising agents are on the left: they take electrons. Read backwards, each half-reaction is an oxidation, so the species on the right give electrons: they are reducing agents.', focus: 't' },
         { say: 'The strongest oxidising agent is the highest one on the left: here, fluorine.', show: ['t.f-oa-box', 't.oa-arrow'], focus: 't.f-oa-box' },
@@ -74,12 +80,12 @@ const video: Explainer = {
     {
       chapter: 'Opposite directions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'opposite directions' },
         ends,
         { kind: 'callout', id: 'key', tone: 'key', title: 'Opposite directions', md: 'The strongest oxidising agent, $\\ce{F2}$, sits beside the **weakest** reducing agent, $\\ce{F-}$.' },
       ],
       lines: [
-        { say: 'Strength runs in opposite directions on the two sides.', show: ['t.head', 't.f', 't.ag', 't.zn', 't.li', 't.oa-arrow', 't.ra-arrow'] },
+        { say: 'Strength runs in opposite directions on the two sides.', show: ['step', 't.head', 't.f', 't.ag', 't.zn', 't.li', 't.oa-arrow', 't.ra-arrow'] },
         { say: 'Fluorine is the strongest oxidising agent, and fluoride ions, beside it, are the weakest reducing agent. They hold their electrons so tightly that almost nothing can take them.', show: ['t.f-oa-box', 't.f-ra-box', 'key'], focus: ['t.f-oa-box', 't.f-ra-box'] },
         { say: 'At the bottom, lithium gives up electrons most easily, and lithium ions, beside it, are the weakest oxidising agent.', show: ['t.li-ra-box', 't.li-oa-box'], focus: ['t.li-ra-box', 't.li-oa-box'] },
       ],
@@ -87,9 +93,9 @@ const video: Explainer = {
     {
       chapter: 'Both directions, up close',
       layout: 'center',
-      main: [mgBothWays],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'both directions, up close' }, mgBothWays],
       lines: [
-        { say: 'Here is one row of the table, up close, read both ways. On the left, a magnesium ion. On the right, a magnesium atom.', show: ['mg', 'mg.labels', 'mg.charges'] },
+        { say: 'Here is one row of the table, up close, read both ways. On the left, a magnesium ion. On the right, a magnesium atom.', show: ['step', 'mg', 'mg.labels', 'mg.charges'] },
         { say: 'Read forwards, the magnesium ion gains two electrons and becomes a magnesium atom: a reduction.', play: 'mg.gain' },
         { say: 'Read backwards, the magnesium atom loses two electrons and becomes a magnesium ion: an oxidation.', play: 'mg.lose' },
       ],
@@ -97,7 +103,7 @@ const video: Explainer = {
     {
       chapter: 'The strongest oxidising agent',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the strongest oxidising agent' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Which is the strongest oxidising agent: $\\ce{Zn^2+}$, $\\ce{Ag+}$, $\\ce{Cu^2+}$ or $\\ce{Ni^2+}$?' },
         four,
       ],
@@ -107,7 +113,7 @@ const video: Explainer = {
           caption: 'Which is the strongest oxidising agent: Zn²⁺, Ag⁺, Cu²⁺ or Ni²⁺?',
           show: 'q',
         },
-        { say: 'All four are on the left of the table, so all four are oxidising agents.', show: ['t.head', 't.ag', 't.cu', 't.ni', 't.zn'] },
+        { say: 'All four are on the left of the table, so all four are oxidising agents.', show: ['step', 't.head', 't.ag', 't.cu', 't.ni', 't.zn'] },
         {
           say: 'In order from the top: silver ions at plus zero point eight zero volts, copper two ions at plus zero point three four, nickel two ions at minus zero point two six, and zinc ions at minus zero point seven six.',
           caption: 'In order from the top: Ag⁺ at +0.80 V, Cu²⁺ at +0.34 V, Ni²⁺ at −0.26 V, and Zn²⁺ at −0.76 V.',
@@ -136,24 +142,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **redox table** lists reduction half-reactions, strongest oxidising agent first.',
-            'Oxidising agents are on the **left**: the strongest is the **highest**.',
-            'Reducing agents are on the **right**: the strongest is the **lowest**.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['reduction half-reactions', '→', 'strongest OA first'],
+            ['OA', '→', 'left', '·', 'highest'],
+            ['RA', '→', 'right', '·', { text: 'lowest', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A redox table lists reduction half-reactions, with the strongest oxidising agent first.', show: 'sum.0' },
-        { say: 'Oxidising agents are on the left, and the strongest is the highest.', show: 'sum.1' },
-        { say: 'Reducing agents are on the right, and the strongest is the lowest. In part three, you will use the table to predict whether a reaction is spontaneous. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A redox table lists reduction half-reactions, with the strongest oxidising agent first.', show: ['step', 'recap.0'] },
+        { say: 'Oxidising agents are on the left, and the strongest is the highest.', show: 'recap.1' },
+        { say: 'Reducing agents are on the right, and the strongest is the lowest.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the table',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the table', md: 'Top left and bottom right.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['top left', '→', 'strongest OA'], ['bottom right', '→', { text: 'strongest RA', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the table. The strongest oxidising agent sits at the top on the left, such as fluorine.', show: ['end', 'ans.0'] },
+        { say: 'The strongest reducing agent sits at the bottom on the right, such as lithium metal. In part three, you will use the table to predict whether a reaction is spontaneous. See you there!', show: 'ans.1' },
       ],
     },
   ],

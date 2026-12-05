@@ -79,7 +79,7 @@ const video: Explainer = {
             '\\text{after: } \\tfrac{1}{2}(1)(1^2) + \\tfrac{1}{2}(1)(3^2) = 0.5 + 4.5 = 5\\ \\text{J}',
           ],
         },
-        { kind: 'callout', id: 'def', tone: 'definition', title: 'Elastic collision', md: 'No kinetic energy is lost overall: one particle may speed up and the other slow down, but their **total** stays the same.' },
+        { kind: 'callout', id: 'def', tone: 'definition', title: 'Elastic collision', md: 'No kinetic energy is lost: the **total** stays the same.' },
       ],
       lines: [
         { say: 'In an elastic collision, no kinetic energy is lost overall.', show: ['step', 'def'] },

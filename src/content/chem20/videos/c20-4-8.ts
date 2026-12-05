@@ -38,8 +38,8 @@ const video: Explainer = {
       leftWidth: 460,
       left: [{ kind: 'step', id: 'step', n: 1, label: 'titration' }, setup('r')],
       right: [
-        { kind: 'callout', id: 'def', tone: 'definition', title: 'Titration', md: 'The gradual addition of one solution from a burette to a measured volume of another, until the reaction between them is complete. The solution added is the **titrant**, usually a **standard solution** of precisely known concentration.' },
-        { kind: 'callout', id: 'bur', tone: 'definition', title: 'Burette', md: 'A long glass tube marked in millilitres, with a tap at the bottom. Its scale reads **downward**, from 0 at the top.' },
+        { kind: 'callout', id: 'def', tone: 'definition', title: 'Titration', md: 'Adding one solution from a burette to a measured volume of another until the reaction is complete. The solution added is the **titrant**, a **standard solution**.' },
+        { kind: 'callout', id: 'bur', tone: 'definition', title: 'Burette', md: 'A glass tube with a tap, read **downward** from 0.' },
       ],
       lines: [
         { say: 'A titration is the gradual addition of one solution from a burette to a measured volume of another, until the reaction between them is complete.', show: ['step', 'def', 'r.flask', 'r.sample', 'r.burette'] },

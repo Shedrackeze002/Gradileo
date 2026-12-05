@@ -20,6 +20,7 @@ const video: Explainer = {
   id: 'c30-2-6',
   lessonId: 'c30-2-6',
   title: 'Voltaic Cells, Part 1: The Parts of a Voltaic Cell',
+  style: 'paper',
   thumbnailTitle: 'The Parts of a Voltaic Cell',
   thumbnail: 'c',
   summary:
@@ -27,17 +28,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 1', title: 'The Parts of a Voltaic Cell', subtitle: 'Sending the electrons through a wire' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Voltaic cells', md: 'Phones, torches, cars.', question: 'How does redox become a current?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['redox', '→', { text: 'current', on: true }]] },
+      ],
       lines: [
-        { say: 'Batteries power phones, torches, hearing aids and cars, and every one of them runs on a spontaneous redox reaction.', show: 'title' },
-        { say: 'In this lesson, you will see how a voltaic cell turns that reaction into an electric current. This part names its parts; later parts follow what moves, and write a whole cell on one line.' },
+        { say: 'Batteries power phones, torches, hearing aids and cars.', show: 'hook' },
+        { say: 'Every one of them runs on a spontaneous redox reaction.', show: 'x' },
+        { say: 'How does that reaction become an electric current?', show: 'hook.question' },
+        { say: 'By the end of this part, you will name the parts of a voltaic cell.' },
       ],
     },
     {
       chapter: 'Through a wire',
       layout: 'split',
       leftWidth: 440,
-      left: [strip],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'through a wire' }, strip],
       right: [
         { kind: 'math', id: 'm', size: 'lg', align: 'left', lines: ['\\ce{Zn + Cu^2+ -> Zn^2+ + Cu}'] },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Voltaic cell', md: 'A **voltaic cell** (or galvanic cell) changes the chemical energy of a spontaneous redox reaction into electrical energy, by making the electrons travel through an external circuit.' },
@@ -48,7 +54,7 @@ const video: Explainer = {
           caption: 'When a strip of zinc stands in copper(II) sulfate solution, electrons pass straight from zinc atoms to copper(II) ions, and the energy of the reaction only warms the solution.',
           show: ['h.beaker', 'h.electrode', 'h.ion', 'm'],
         },
-        { say: 'Keep the two half-reactions in separate containers, and the electrons must travel through a wire to get from one to the other. A flow of electrons through a wire is an electric current.' },
+        { show: 'step', say: 'Keep the two half-reactions in separate containers, and the electrons must travel through a wire to get from one to the other. A flow of electrons through a wire is an electric current.' },
         { say: 'That is a voltaic cell, or galvanic cell: it changes the chemical energy of a spontaneous redox reaction into electrical energy.', show: 'def' },
       ],
     },
@@ -56,7 +62,7 @@ const video: Explainer = {
       chapter: 'Two half-cells',
       layout: 'split',
       leftWidth: 640,
-      left: [zinc],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'two half-cells' }, zinc],
       right: [
         {
           kind: 'bullets',
@@ -75,7 +81,7 @@ const video: Explainer = {
           caption: 'A voltaic cell has two half-cells, each an electrode standing in an electrolyte. Here, zinc stands in zinc nitrate solution, and copper in copper(II) nitrate solution.',
           show: ['c.l-beaker', 'c.l-electrode', 'c.r-beaker', 'c.r-electrode'],
         },
-        { say: 'An electrode is a solid conductor, often a strip of metal, where electrons enter or leave the cell.', show: 'b.0', focus: ['c.l-electrode', 'c.r-electrode'] },
+        { say: 'An electrode is a solid conductor, often a strip of metal, where electrons enter or leave the cell.', show: ['step', 'b.0'], focus: ['c.l-electrode', 'c.r-electrode'] },
         { say: 'An electrolyte is a solution of ions that conducts electricity.', show: 'b.1', focus: ['c.l-beaker', 'c.r-beaker'] },
         { say: 'A wire joins the electrodes, here through a voltmeter.', show: 'c.wire', focus: 'c.wire' },
         { say: 'A salt bridge joins the solutions. It is a tube of an electrolyte whose ions do not react, such as potassium nitrate, and its ions keep each solution neutral, which completes the circuit.', show: ['b.2', 'c.bridge'], focus: 'c.bridge' },
@@ -85,22 +91,22 @@ const video: Explainer = {
     {
       chapter: 'Inside the cell, up close',
       layout: 'center',
-      main: [voltaic('vc', { seed: 1 })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'inside the cell, up close' }, voltaic('vc', { seed: 1 })],
       lines: [
-        { say: 'Here is the zinc and copper cell up close, its two half-cells side by side. On the left, the zinc electrode stands in zinc nitrate solution. On the right, the copper electrode stands in copper two nitrate solution. A wire joins the two electrodes. Watch the zinc electrode, and watch the copper two ions near the copper electrode.', caption: 'Here is the zinc and copper cell up close, its two half-cells side by side. On the left, the zinc electrode stands in zinc nitrate solution. On the right, the copper electrode stands in copper(II) nitrate solution. A wire joins the two electrodes. Watch the zinc electrode, and watch the copper(II) ions near the copper electrode.', show: ['vc', 'vc.labels', 'vc.key', 'vc.tally'], play: 'vc.run' },
+        { say: 'Here is the zinc and copper cell up close, its two half-cells side by side. On the left, the zinc electrode stands in zinc nitrate solution. On the right, the copper electrode stands in copper two nitrate solution. A wire joins the two electrodes. Watch the zinc electrode, and watch the copper two ions near the copper electrode.', caption: 'Here is the zinc and copper cell up close, its two half-cells side by side. On the left, the zinc electrode stands in zinc nitrate solution. On the right, the copper electrode stands in copper(II) nitrate solution. A wire joins the two electrodes. Watch the zinc electrode, and watch the copper(II) ions near the copper electrode.', show: ['step', 'vc', 'vc.labels', 'vc.key', 'vc.tally'], play: 'vc.run' },
         { say: 'Zinc atoms leave the zinc electrode as zinc ions, and their electrons travel through the wire. At the copper electrode, copper two ions take those electrons and become copper atoms on its surface. So the zinc electrode wears away, and the copper electrode grows.', caption: 'Zinc atoms leave the zinc electrode as zinc ions, and their electrons travel through the wire. At the copper electrode, copper(II) ions take those electrons and become copper atoms on its surface. So the zinc electrode wears away, and the copper electrode grows.' },
       ],
     },
     {
       chapter: 'Anode and cathode',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'anode and cathode' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Anode and cathode', md: 'The **anode** is the electrode where **oxidation** happens. The **cathode** is the electrode where **reduction** happens.' },
         { kind: 'text', id: 'mn', size: 'xl', align: 'center', md: '[[opp:**An Ox**]], [[adj:**Red Cat**]]' },
         { kind: 'text', id: 'key', size: 'md', align: 'center', md: '[[opp:anode]]: oxidation $\\qquad$ reduction: [[adj:cathode]]' },
       ],
       lines: [
-        { say: 'Each electrode has a name. The anode is the electrode where oxidation happens. The cathode is the electrode where reduction happens.', show: 'def' },
+        { say: 'Each electrode has a name. The anode is the electrode where oxidation happens. The cathode is the electrode where reduction happens.', show: ['step', 'def'] },
         { say: 'To remember them, say: An Ox, Red Cat.', show: 'mn' },
         { say: 'Anode goes with oxidation, and reduction goes with cathode.', show: 'key' },
       ],
@@ -109,7 +115,7 @@ const video: Explainer = {
       chapter: 'Which electrode is which?',
       layout: 'split',
       leftWidth: 560,
-      left: [small],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'which electrode is which?' }, small],
       right: [
         {
           kind: 'table',
@@ -128,7 +134,7 @@ const video: Explainer = {
           caption: 'Which electrode is the anode? In the redox table, copper(II) ions are above zinc, so the reaction between them is spontaneous.',
           show: [...whole, 't'],
         },
-        { say: 'Zinc is the stronger reducing agent, so it is oxidised. The zinc electrode is the anode.', show: ['m.0', 'c.l-role'], focus: ['c.l-electrode', 'c.l-role', 'm.0'] },
+        { say: 'Zinc is the stronger reducing agent, so it is oxidised. The zinc electrode is the anode.', show: ['step', 'm.0', 'c.l-role'], focus: ['c.l-electrode', 'c.l-role', 'm.0'] },
         {
           say: 'Copper two ions are the stronger oxidising agent, so they are reduced, on the copper electrode. The copper electrode is the cathode.',
           caption: 'Copper(II) ions are the stronger oxidising agent, so they are reduced, on the copper electrode. The copper electrode is the cathode.',
@@ -170,26 +176,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **voltaic cell** turns the energy of a spontaneous redox reaction into electrical energy.',
-            'Two half-cells are joined by a wire and by a **salt bridge** or a **porous cup**.',
-            'Oxidation at the **anode**, reduction at the **cathode**: "An Ox, Red Cat".',
-            'The anode is the reducing agent lower in the redox table.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['voltaic cell', '→', 'redox energy', '→', 'electrical'],
+            ['two half-cells', '+', 'wire', '+', 'salt bridge'],
+            ['anode', '→', 'oxidation', '·', 'cathode', '→', 'reduction'],
+            ['anode', '=', { text: 'lower RA', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A voltaic cell turns the energy of a spontaneous redox reaction into electrical energy.', show: 'sum.0' },
-        { say: 'Its two half-cells are joined by a wire, and by a salt bridge or a porous cup.', show: 'sum.1' },
-        { say: 'Oxidation happens at the anode, and reduction at the cathode.', show: 'sum.2' },
-        { say: 'And the anode is the reducing agent lower in the table. In part two, you will follow the electrons and the ions as the cell runs. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. A voltaic cell turns the energy of a spontaneous redox reaction into electrical energy.', show: ['step', 'recap.0'] },
+        { say: 'Its two half-cells are joined by a wire, and by a salt bridge or a porous cup.', show: 'recap.1' },
+        { say: 'Oxidation happens at the anode, and reduction at the cathode.', show: 'recap.2' },
+        { say: 'And the anode is the reducing agent lower in the table.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the battery',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the battery', md: 'The electrons take the wire.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['split the halves', '→', 'e⁻ through a wire']] },
+      ],
+      lines: [
+        { say: 'Now back to the battery. Its two half-reactions happen in separate places, so the electrons must travel through the wire to get from one to the other.', show: ['end', 'ans.0'] },
+        { say: 'That flow of electrons is the current that runs your phone. In part two, you will follow the electrons and the ions as the cell runs. See you there!' },
       ],
     },
   ],

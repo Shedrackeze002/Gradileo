@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c30-4-7-b',
   lessonId: 'c30-4-7',
   title: 'pH of Weak Acids and Bases, Part 2: Weak Bases and Salts',
+  style: 'paper',
   thumbnailTitle: 'Weak Bases and Salts',
   thumbnail: false,
   summary:
@@ -12,21 +13,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Equilibrium Focusing on Acid–Base Systems · Part 2', title: 'Weak Bases and Salts', subtitle: 'Hydroxide first, then the pH' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Weak bases and salts', md: 'Household ammonia.', question: 'How basic is it?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['NH₃', '·', 'CH₃COONa', '→', 'basic']] },
+      ],
       lines: [
-        { say: 'Household ammonia is a weak base, and a solution of sodium acetate is basic as well.', show: 'title' },
-        {
-          say: 'This part finds the p H of weak bases, and of salts whose ions are weak acids or bases.',
-          caption: 'This part finds the pH of weak bases, and of salts whose ions are weak acids or bases.',
-        },
+        { say: 'Household ammonia is a weak base.', show: 'hook' },
+        { say: 'A solution of sodium acetate is basic as well, though it contains no hydroxide.', show: 'x' },
+        { say: 'How do you find the p H of each?', show: 'hook.question' },
+        { say: 'By the end of this part, you will find the p H of weak bases and of salts.' },
       ],
     },
     {
       chapter: 'A weak base, up close',
       layout: 'center',
-      main: [ammoniaAndWater('pt')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a weak base, up close' }, ammoniaAndWater('pt')],
       lines: [
-        { say: 'Here is ammonia and water.', show: 'pt' },
+        { say: 'Here is ammonia and water.', show: ['step', 'pt'] },
         { say: 'Watch ammonia take a proton from water, leaving a hydroxide ion.', play: 'pt.go' },
         { say: 'A weak base makes hydroxide ions this way, a few at a time, so we use K b to find the hydroxide concentration, then the p H.', caption: 'A weak base makes hydroxide ions this way, a few at a time, so we use Kb to find the hydroxide concentration, then the pH.' },
       ],
@@ -34,7 +37,7 @@ const video: Explainer = {
     {
       chapter: 'Weak bases',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'weak bases' },
         {
           kind: 'math',
           id: 'm',
@@ -43,24 +46,14 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'A weak base works the same way, except that it makes hydroxide ions. With x for the hydroxide concentration, the approximation makes the hydroxide concentration the square root of K B times c.',
-          caption: 'A weak base works the same way, except that it makes hydroxide ions. With x for [OH⁻], the approximation makes [OH⁻] the square root of Kb times c.',
-          show: 'm.0',
-          focus: 'm.0',
-        },
-        {
-          say: 'That gives the p O H. At twenty-five degrees Celsius, the p H is fourteen point zero zero minus the p O H.',
-          caption: 'That gives the pOH. At 25 °C, the pH is 14.00 minus the pOH.',
-          show: ['m.1', 'm.2'],
-          focus: 'm.2',
-        },
+        { say: 'A weak base works the same way, except that it makes hydroxide ions. With x for the hydroxide concentration, the approximation makes the hydroxide concentration the square root of K B times c.', caption: 'A weak base works the same way, except that it makes hydroxide ions. With x for [OH⁻], the approximation makes [OH⁻] the square root of Kb times c.', show: ['step', 'm.0'], focus: 'm.0' },
+        { say: 'That gives the p O H. At twenty-five degrees Celsius, the p H is fourteen point zero zero minus the p O H.', caption: 'That gives the pOH. At 25 °C, the pH is 14.00 minus the pOH.', show: ['m.1', 'm.2'], focus: 'm.2' },
       ],
     },
     {
       chapter: 'Ammonia',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'ammonia' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'What is the pH of a $0.200\\ \\text{mol/L}$ solution of ammonia, to two decimal places? At $25^\\circ\\text{C}$, $K_b = 1.8 \\times 10^{-5}$. Use the approximation.' },
         {
           kind: 'math',
@@ -75,34 +68,16 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'Try zero point two zero zero moles per litre ammonia, with a K B of one point eight times ten to the minus five.',
-          caption: 'Try 0.200 mol/L ammonia, with a Kb of 1.8 × 10⁻⁵.',
-          show: ['q', 'm.0'],
-        },
-        {
-          say: 'The hydroxide concentration is the square root of K B times c: one point nine zero times ten to the minus three moles per litre.',
-          caption: '[OH⁻] is the square root of Kb times c: 1.90 × 10⁻³ mol/L.',
-          show: 'm.1',
-          focus: 'm.1',
-        },
-        {
-          say: 'Its negative log is the p O H, two point seven two. So the p H is fourteen point zero zero minus two point seven two: eleven point two eight.',
-          caption: 'Its negative log is the pOH, 2.72. So the pH is 14.00 − 2.72 = 11.28.',
-          show: ['m.2', 'm.3'],
-          focus: 'm.3',
-        },
-        {
-          say: 'Do not stop at the p O H: two point seven two cannot be the p H of a basic solution.',
-          caption: 'Do not stop at the pOH: 2.72 cannot be the pH of a basic solution.',
-          focus: 'm.2',
-        },
+        { say: 'Try zero point two zero zero moles per litre ammonia, with a K B of one point eight times ten to the minus five.', caption: 'Try 0.200 mol/L ammonia, with a Kb of 1.8 × 10⁻⁵.', show: ['step', 'q', 'm.0'] },
+        { say: 'The hydroxide concentration is the square root of K B times c: one point nine zero times ten to the minus three moles per litre.', caption: '[OH⁻] is the square root of Kb times c: 1.90 × 10⁻³ mol/L.', show: 'm.1', focus: 'm.1' },
+        { say: 'Its negative log is the p O H, two point seven two. So the p H is fourteen point zero zero minus two point seven two: eleven point two eight.', caption: 'Its negative log is the pOH, 2.72. So the pH is 14.00 − 2.72 = 11.28.', show: ['m.2', 'm.3'], focus: 'm.3' },
+        { say: 'Do not stop at the p O H: two point seven two cannot be the p H of a basic solution.', caption: 'Do not stop at the pOH: 2.72 cannot be the pH of a basic solution.', focus: 'm.2' },
       ],
     },
     {
       chapter: 'Salts',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'salts' },
         {
           kind: 'bullets',
           id: 'b',
@@ -113,22 +88,14 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'The salt of a weak acid, such as sodium acetate, is basic: the acetate ion is a weak base, with K B equal to K W over K A.',
-          caption: 'The salt of a weak acid, such as sodium acetate, is basic: the acetate ion is a weak base, with Kb = Kw / Ka.',
-          show: 'b.0',
-        },
-        {
-          say: 'The salt of a weak base, such as ammonium chloride, is acidic: the ammonium ion is a weak acid, with K A equal to K W over K B.',
-          caption: 'The salt of a weak base, such as ammonium chloride, is acidic: the ammonium ion is a weak acid, with Ka = Kw / Kb.',
-          show: 'b.1',
-        },
+        { say: 'The salt of a weak acid, such as sodium acetate, is basic: the acetate ion is a weak base, with K B equal to K W over K A.', caption: 'The salt of a weak acid, such as sodium acetate, is basic: the acetate ion is a weak base, with Kb = Kw / Ka.', show: ['step', 'b.0'] },
+        { say: 'The salt of a weak base, such as ammonium chloride, is acidic: the ammonium ion is a weak acid, with K A equal to K W over K B.', caption: 'The salt of a weak base, such as ammonium chloride, is acidic: the ammonium ion is a weak acid, with Ka = Kw / Kb.', show: 'b.1' },
       ],
     },
     {
       chapter: 'Sodium acetate',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'sodium acetate' },
         {
           kind: 'text',
           id: 'q',
@@ -149,23 +116,9 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'Now sodium acetate, at zero point one zero zero moles per litre. The sodium ion is a spectator; the acetate ion is the base.',
-          caption: 'Now sodium acetate, at 0.100 mol/L. The sodium ion is a spectator; the acetate ion is the base.',
-          show: ['q', 'm.0'],
-        },
-        {
-          say: 'Its K B is K W over K A: five point five six times ten to the minus ten.',
-          caption: 'Its Kb is Kw over Ka: 5.56 × 10⁻¹⁰.',
-          show: 'm.1',
-          focus: 'm.1',
-        },
-        {
-          say: 'So the hydroxide concentration is seven point four five times ten to the minus six, and the p O H five point one three.',
-          caption: 'So [OH⁻] is 7.45 × 10⁻⁶ mol/L, and the pOH 5.13.',
-          show: ['m.2', 'm.3'],
-          focus: 'm.2',
-        },
+        { say: 'Now sodium acetate, at zero point one zero zero moles per litre. The sodium ion is a spectator; the acetate ion is the base.', caption: 'Now sodium acetate, at 0.100 mol/L. The sodium ion is a spectator; the acetate ion is the base.', show: ['step', 'q', 'm.0'] },
+        { say: 'Its K B is K W over K A: five point five six times ten to the minus ten.', caption: 'Its Kb is Kw over Ka: 5.56 × 10⁻¹⁰.', show: 'm.1', focus: 'm.1' },
+        { say: 'So the hydroxide concentration is seven point four five times ten to the minus six, and the p O H five point one three.', caption: 'So [OH⁻] is 7.45 × 10⁻⁶ mol/L, and the pOH 5.13.', show: ['m.2', 'm.3'], focus: 'm.2' },
         { say: 'The p H is eight point eight seven: slightly basic.', caption: 'The pH is 8.87: slightly basic.', focus: 'm.3' },
       ],
     },
@@ -184,46 +137,40 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'Your turn. What is the p H of zero point two five zero moles per litre ammonium chloride? Pause the video and try it.',
-          caption: 'Your turn. What is the pH of 0.250 mol/L ammonium chloride? Pause the video and try it.',
-          show: 'q',
-          wait: 6,
-        },
-        {
-          say: 'The answer is A, four point nine three. The ammonium ion is a weak acid, with K A equal to K W over K B. Choice C uses the K B of ammonia as if it were K A.',
-          caption: 'The answer is A, 4.93. The ammonium ion is a weak acid, with Ka = Kw / Kb. Choice C uses the Kb of ammonia as if it were Ka.',
-          show: 'q.answer',
-        },
+        { say: 'Your turn. What is the p H of zero point two five zero moles per litre ammonium chloride? Pause the video and try it.', caption: 'Your turn. What is the pH of 0.250 mol/L ammonium chloride? Pause the video and try it.', show: 'q', wait: 6 },
+        { say: 'The answer is A, four point nine three. The ammonium ion is a weak acid, with K A equal to K W over K B. Choice C uses the K B of ammonia as if it were K A.', caption: 'The answer is A, 4.93. The ammonium ion is a weak acid, with Ka = Kw / Kb. Choice C uses the Kb of ammonia as if it were Ka.', show: 'q.answer' },
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'For a weak base: $[\\ce{OH-}] = \\sqrt{K_bc}$, then the pOH, then $\\text{pH} = 14.00 - \\text{pOH}$.',
-            'The anion of a weak acid is a weak base: $K_b = K_w/K_a$.',
-            'The cation of a weak base is a weak acid: $K_a = K_w/K_b$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['[OH⁻]', '=', '√(Kb·c)', '→', 'pOH', '→', 'pH'],
+            ['weak acid anion', '→', 'weak base', '·', { text: 'use Kw', on: true }],
           ],
         },
       ],
       lines: [
-        {
-          say: 'Let’s sum up. For a weak base, the hydroxide concentration is the square root of K B times c. Then find the p O H, and finish with the p H.',
-          caption: 'Let’s sum up. For a weak base, [OH⁻] is the square root of Kb times c. Then find the pOH, and finish with the pH.',
-          show: 'sum.0',
-        },
-        {
-          say: 'The anion of a weak acid is a weak base, and the cation of a weak base is a weak acid. K W gives the constant you need.',
-          caption: 'The anion of a weak acid is a weak base, and the cation of a weak base is a weak acid. Kw gives the constant you need.',
-          show: ['sum.1', 'sum.2'],
-        },
-        { say: 'In part three, you will see what to do when too much ionises for the approximation. See you there!' },
+        { say: 'So, to recap. For a weak base, the hydroxide concentration is the square root of K B times c. Then find the p O H, and finish with the p H.', caption: 'So, to recap. For a weak base, [OH⁻] is the square root of Kb times c. Then find the pOH, and finish with the pH.', show: ['step', 'recap.0'] },
+        { say: 'The anion of a weak acid is a weak base, and the cation of a weak base is a weak acid. K W gives the constant you need.', caption: 'The anion of a weak acid is a weak base, and the cation of a weak base is a weak acid. Kw gives the constant you need.', show: 'recap.1' },
+      ],
+    },
+    {
+      chapter: 'Back to sodium acetate',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to sodium acetate', md: 'Acetate is a weak base.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Kb(CH₃COO⁻)', '=', 'Kw ÷ Ka', '→', { text: 'pH > 7', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to sodium acetate. The acetate ion is the conjugate base of acetic acid, so its K B is K W over K A.', show: ['end', 'ans.0'] },
+        { say: 'From there it is the same as for ammonia: hydroxide, then p O H, then p H. In part three, you will see what to do when too much ionises for the approximation. See you there!' },
       ],
     },
   ],

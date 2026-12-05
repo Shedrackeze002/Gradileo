@@ -12,6 +12,7 @@ const video: Explainer = {
   id: 'c30-2-5',
   lessonId: 'c30-2-5',
   title: 'Redox Titrations, Part 1: Titrating with Permanganate',
+  style: 'paper',
   thumbnailTitle: 'Titrating with Permanganate',
   thumbnail: 'r',
   summary:
@@ -19,18 +20,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 1', title: 'Titrating with Permanganate', subtitle: 'A titrant that is its own indicator' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Redox titrations', md: 'An iron tablet and a peroxide bottle.', question: 'How much is inside?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['iron tablet', '·', 'H₂O₂ bottle', '→', 'how much?']] },
+      ],
       lines: [
-        { say: 'How much iron is in an iron supplement tablet? How strong is a bottle of hydrogen peroxide disinfectant? A quality-control lab can answer both with one deep purple solution: potassium permanganate.', show: 'title' },
-        { say: 'In this lesson, you will use redox titrations to find amounts and concentrations. This part shows how a permanganate titration works, and why it needs no indicator. Later parts turn titration data into concentrations, and analyse solid and diluted samples.' },
+        { say: 'How much iron is in an iron supplement tablet?', show: 'hook' },
+        { say: 'How strong is a bottle of hydrogen peroxide disinfectant?', show: 'x' },
+        { say: 'A quality-control lab answers both with one deep purple solution. How?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how a permanganate titration works, and why it needs no indicator.' },
       ],
     },
     {
       chapter: 'A titration, up close',
       layout: 'center',
-      main: [titrating('tm', { seed: 29 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a titration, up close' }, titrating('tm', { seed: 29 })],
       lines: [
-        { say: 'Here is a titration up close: a solution added drop by drop from a burette.', show: ['tm', 'tm.labels', 'tm.key', 'tm.tally'] },
+        { say: 'Here is a titration up close: a solution added drop by drop from a burette.', show: ['step', 'tm', 'tm.labels', 'tm.key', 'tm.tally'] },
         { say: 'Each drop reacts until the flask has none of the first reactant left, and the colour changes.', play: 'tm.titrate' },
         { say: 'This one is an acid and a base. A redox titration works the same way, except electrons change hands, and permanganate is its own indicator.' },
       ],
@@ -39,13 +45,13 @@ const video: Explainer = {
       chapter: 'Redox titrations',
       layout: 'split',
       leftWidth: 460,
-      left: [setup],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'redox titrations' }, setup],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Redox titration', md: 'Finds the amount of an oxidising or reducing agent in a sample, by reacting it with a solution of a reducing or oxidising agent of known concentration.' },
         { kind: 'callout', id: 'tit', tone: 'definition', title: 'Titrant', md: 'The solution added from the burette: a **standard solution**, whose concentration is known precisely, such as $\\ce{KMnO4}$ or $\\ce{K2Cr2O7}$.' },
       ],
       lines: [
-        { say: 'A redox titration works like an acid-base titration, with the same burette, pipette and conical flask. Only the reaction is different: electrons are transferred, instead of hydrogen ions.', show: ['r.flask', 'r.sample', 'r.burette', 'r.scale', 'r.tap'] },
+        { say: 'A redox titration works like an acid-base titration, with the same burette, pipette and conical flask. Only the reaction is different: electrons are transferred, instead of hydrogen ions.', show: ['step', 'r.flask', 'r.sample', 'r.burette', 'r.scale', 'r.tap'] },
         { say: 'A redox titration finds the amount of an oxidising or reducing agent in a sample, by reacting it with a solution of a reducing or oxidising agent of known concentration.', show: 'def' },
         { say: 'The titrant is the solution added from the burette. It is a standard solution, whose concentration is known precisely.', show: ['tit', 'r.titrant'], focus: 'r.titrant' },
         { say: 'Two common oxidising titrants are potassium permanganate and potassium dichromate.', caption: 'Two common oxidising titrants are potassium permanganate, KMnO₄, and potassium dichromate, K₂Cr₂O₇.', focus: 'r' },
@@ -54,7 +60,7 @@ const video: Explainer = {
     {
       chapter: 'Acidified permanganate',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'acidified permanganate' },
         { kind: 'math', id: 'm', size: 'md', lines: ['\\ce{MnO4^-(aq) + 8H+(aq) + 5e- -> Mn^2+(aq) + 4H2O(l)}'] },
         {
           kind: 'callout',
@@ -70,7 +76,7 @@ const video: Explainer = {
           caption: 'Permanganate is a strong oxidising agent only in acidic solution. There, each permanganate ion, MnO₄⁻, takes five electrons, and is reduced to a manganese(II) ion, Mn²⁺.',
           show: 'm',
         },
-        { say: 'So the sample is acidified first, usually with dilute sulfuric acid.', show: 'tip' },
+        { say: 'So the sample is acidified first, usually with dilute sulfuric acid.', show: ['step', 'tip'] },
         { say: 'Hydrochloric acid is avoided. Permanganate would oxidise its chloride ions to chlorine, and use up extra titrant.' },
       ],
     },
@@ -78,7 +84,7 @@ const video: Explainer = {
       chapter: 'Its own indicator',
       layout: 'split',
       leftWidth: 460,
-      left: [setup],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'its own indicator' }, setup],
       right: [
         {
           kind: 'callout',
@@ -98,7 +104,7 @@ const video: Explainer = {
           say: 'The endpoint is the moment a colour change shows that the reaction is complete. In a good titration, it is at the equivalence point, when the titrant has reacted exactly with the sample, in the ratio of the balanced equation.',
           show: [...apparatus, 'end'],
         },
-        { say: 'Permanganate ions are a deep purple, while the manganese two ions they become are almost colourless.', caption: 'Permanganate ions are a deep purple, while the manganese(II) ions they become are almost colourless.', show: 'b.0', focus: 'r.titrant' },
+        { say: 'Permanganate ions are a deep purple, while the manganese two ions they become are almost colourless.', caption: 'Permanganate ions are a deep purple, while the manganese(II) ions they become are almost colourless.', show: ['step', 'b.0'], focus: 'r.titrant' },
         { say: 'As the titrant runs into the flask, each drop meets reducing agent, reacts, and loses its colour at once.', show: 'r.drop', focus: ['r.drop', 'r.sample'] },
         { say: 'When the last of the reducing agent has reacted, the next drop has nothing to react with. Its purple stays, and the whole solution turns a pale pink that lasts after swirling.', show: ['r.pink', 'b.1'], focus: 'r.pink' },
         { say: 'That first lasting pink is the endpoint. Permanganate is its own indicator.', focus: 'r' },
@@ -107,7 +113,7 @@ const video: Explainer = {
     {
       chapter: 'Dichromate needs help',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'dichromate needs help' },
         {
           kind: 'table',
           id: 't',
@@ -119,7 +125,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Compare the two titrants. Permanganate changes from deep purple to almost colourless, so it needs no indicator.', show: 't.0', focus: 't.0' },
+        { say: 'Compare the two titrants. Permanganate changes from deep purple to almost colourless, so it needs no indicator.', show: ['step', 't.0'], focus: 't.0' },
         {
           say: 'Dichromate ions are orange, and chromium three ions are green, but the change from orange to green is gradual and hard to see.',
           caption: 'Dichromate ions are orange, and chromium(III) ions are green, but the change from orange to green is gradual and hard to see.',
@@ -148,24 +154,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **redox titration** finds an amount of an oxidising or reducing agent with a standard solution, the **titrant**.',
-            'Acidify permanganate with **sulfuric acid**, not hydrochloric acid.',
-            'Purple $\\ce{MnO4^-}$ becomes almost colourless $\\ce{Mn^2+}$: the **endpoint** is the first lasting pale pink.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['titrant', '→', 'finds an amount'],
+            ['MnO₄⁻', '+', 'H₂SO₄', '·', 'not HCl'],
+            ['end point', '→', { text: 'first lasting pink', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A redox titration finds an amount of an oxidising or reducing agent, with a standard solution called the titrant.', show: 'sum.0' },
-        { say: 'Permanganate is acidified with sulfuric acid, not hydrochloric acid.', show: 'sum.1' },
-        { say: 'And since purple permanganate becomes almost colourless, the endpoint is the first lasting pale pink, with no indicator. In part two, you will turn titration data into a concentration. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A redox titration finds an amount of an oxidising or reducing agent, with a standard solution called the titrant.', show: ['step', 'recap.0'] },
+        { say: 'Permanganate is acidified with sulfuric acid, not hydrochloric acid.', show: 'recap.1' },
+        { say: 'And since purple permanganate becomes almost colourless, the endpoint is the first lasting pale pink, with no indicator.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the iron tablet',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the iron tablet', md: 'Purple until the iron runs out.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['purple fades', '→', 'pale pink stays', '→', { text: 'stop', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the iron tablet. Each drop of permanganate loses its purple as it reacts with the iron two ions.', show: ['end', 'ans.0'] },
+        { say: 'The first drop that stays pale pink means the iron is used up, so permanganate is its own indicator. In part two, you will turn titration data into a concentration. See you there!' },
       ],
     },
   ],

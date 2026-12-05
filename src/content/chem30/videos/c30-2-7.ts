@@ -37,6 +37,7 @@ const video: Explainer = {
   id: 'c30-2-7',
   lessonId: 'c30-2-7',
   title: 'Standard Cell Potentials, Part 1: The Standard Hydrogen Electrode',
+  style: 'paper',
   thumbnailTitle: 'The Standard Hydrogen Electrode',
   thumbnail: 'c',
   summary:
@@ -44,19 +45,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 1', title: 'The Standard Hydrogen Electrode', subtitle: 'Where reduction potentials come from' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Standard reduction potentials', md: '1.1 V, 2 V, more than 3 V.', question: 'What sets a cell’s voltage?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Zn–Cu', '1.1 V', '·', 'car', '2 V', '·', 'lithium', '3 V+']] },
+      ],
       lines: [
-        { say: 'A zinc-copper cell makes about one point one volts, a cell in a car battery about two volts, and a lithium cell more than three volts.', show: 'title' },
-        { say: 'The voltage of a cell measures how strongly the cathode pulls electrons compared with the anode, and it can be predicted from a table before the cell is ever built.' },
-        { say: 'In this lesson, you will calculate standard cell potentials, and use them to decide whether a reaction is spontaneous. This part shows where the numbers in the table come from.' },
+        { say: 'A zinc-copper cell makes about one point one volts, and a cell in a car battery about two volts.', show: 'hook' },
+        { say: 'A lithium cell makes more than three volts.', show: 'x' },
+        { say: 'What sets the voltage of a cell, and can you predict it?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how reduction potentials are measured against a reference.' },
       ],
     },
     {
       chapter: 'A cell, up close',
       layout: 'center',
-      main: [voltaic('ve', { seed: 2 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a cell, up close' }, voltaic('ve', { seed: 2 })],
       lines: [
-        { say: 'Here is a zinc–copper cell up close.', show: ['ve', 've.labels', 've.key', 've.tally'] },
+        { say: 'Here is a zinc–copper cell up close.', show: ['step', 've', 've.labels', 've.key', 've.tally'] },
         { say: 'Zinc gives up electrons and dissolves, and copper ions take them and plate out.', play: 've.run' },
         { say: 'How strongly each half pulls on electrons can be measured against one reference half-cell, the standard hydrogen electrode.' },
       ],
@@ -65,7 +70,7 @@ const video: Explainer = {
       chapter: 'A reference half-cell',
       layout: 'split',
       leftWidth: 640,
-      left: [she],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'a reference half-cell' }, she],
       right: [
         {
           kind: 'callout',
@@ -77,7 +82,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{2H+(aq) + 2e- -> H2(g)}', 'E^\\circ = 0.00\\ \\text{V}'] },
       ],
       lines: [
-        { say: 'A voltmeter can only measure the difference between two half-cells, never one half-cell on its own. So chemists choose one half-cell as a reference, and give it a potential of exactly zero.' },
+        { show: 'step', say: 'A voltmeter can only measure the difference between two half-cells, never one half-cell on its own. So chemists choose one half-cell as a reference, and give it a potential of exactly zero.' },
         {
           say: 'That reference is the standard hydrogen electrode: a platinum electrode in one point zero moles per litre hydrogen ions, with hydrogen gas at one hundred kilopascals bubbling over it, at twenty-five degrees Celsius.',
           show: ['c.r-beaker', 'c.r-electrode', 'c.gas', 'def'],
@@ -88,7 +93,7 @@ const video: Explainer = {
     {
       chapter: 'Standard reduction potentials',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'standard reduction potentials' },
         {
           kind: 'callout',
           id: 'def',
@@ -103,7 +108,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The standard reduction potential of a half-cell, E naught, is the voltage it produces with a standard hydrogen electrode, under standard conditions.', show: 'def' },
+        { say: 'The standard reduction potential of a half-cell, E naught, is the voltage it produces with a standard hydrogen electrode, under standard conditions.', show: ['step', 'def'] },
         { say: 'Standard conditions mean one point zero moles per litre solutions, gases at one hundred kilopascals, and twenty-five degrees Celsius.' },
         { say: 'The potential is positive when the half-cell’s oxidising agent is stronger than hydrogen ions, and negative when it is weaker.', show: 'b' },
       ],
@@ -112,7 +117,7 @@ const video: Explainer = {
       chapter: 'Measuring zinc',
       layout: 'split',
       leftWidth: 640,
-      left: [she],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'measuring zinc' }, she],
       right: [
         {
           kind: 'bullets',
@@ -121,7 +126,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Now join a standard zinc half-cell to the hydrogen electrode.', show: ['c.r-beaker', 'c.r-electrode', 'c.gas', 'c.l-beaker', 'c.l-electrode', 'c.wire', 'c.bridge'] },
+        { say: 'Now join a standard zinc half-cell to the hydrogen electrode.', show: ['step', 'c.r-beaker', 'c.r-electrode', 'c.gas', 'c.l-beaker', 'c.l-electrode', 'c.wire', 'c.bridge'] },
         { say: 'Zinc is oxidised, and hydrogen ions are reduced, so electrons flow through the wire from the zinc to the platinum.', show: ['c.electrons', 'c.l-role', 'c.r-role', 'b.0'], focus: 'c.electrons' },
         { say: 'The voltmeter reads zero point seven six volts.', show: ['c.reading', 'b.1'], focus: 'c.reading' },
         {
@@ -135,7 +140,7 @@ const video: Explainer = {
       chapter: 'Building the table',
       layout: 'split',
       leftWidth: 500,
-      left: [scale],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'building the table' }, scale],
       right: [
         {
           kind: 'bullets',
@@ -148,7 +153,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Place the results on a scale. The hydrogen electrode sits at zero, and zinc sits zero point seven six volts below it.', show: ['s.axis', 's.h', 's.zn'] },
+        { say: 'Place the results on a scale. The hydrogen electrode sits at zero, and zinc sits zero point seven six volts below it.', show: ['step', 's.axis', 's.h', 's.zn'] },
         {
           say: 'A copper half-cell measured the same way gives zero point three four volts, but this time copper two ions are reduced, and hydrogen is oxidised. Copper two ions are stronger oxidising agents than hydrogen ions, so their potential is plus zero point three four volts.',
           caption: 'A copper half-cell measured the same way gives 0.34 volts, but this time copper(II) ions are reduced, and hydrogen is oxidised. Copper(II) ions are stronger oxidising agents than hydrogen ions, so their potential is +0.34 volts.',
@@ -185,24 +190,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The **standard hydrogen electrode** is the reference: $E^\\circ = 0.00\\ \\text{V}$.',
-            'Standard conditions: $1.0\\ \\text{mol/L}$, $100\\ \\text{kPa}$ and $25^\\circ\\text{C}$.',
-            '$E^\\circ$ is positive for an oxidising agent stronger than $\\ce{H+}$, and negative for a weaker one.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['SHE', '=', '0.00 V'],
+            ['1.0 mol/L', '·', '100 kPa', '·', '25 °C'],
+            ['stronger than H⁺', '→', '+', '·', { text: 'weaker → −', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Reduction potentials are measured against the standard hydrogen electrode, defined as zero point zero zero volts.', show: 'sum.0' },
-        { say: 'Standard conditions are one point zero moles per litre, one hundred kilopascals, and twenty-five degrees Celsius.', show: 'sum.1' },
-        { say: 'A potential is positive for an oxidising agent stronger than hydrogen ions, and negative for a weaker one. In part two, you will use these potentials to work out the voltage of any cell. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Reduction potentials are measured against the standard hydrogen electrode, defined as zero point zero zero volts.', show: ['step', 'recap.0'] },
+        { say: 'Standard conditions are one point zero moles per litre, one hundred kilopascals, and twenty-five degrees Celsius.', show: 'recap.1' },
+        { say: 'A potential is positive for an oxidising agent stronger than hydrogen ions, and negative for a weaker one.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the lithium cell',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the lithium cell', md: 'Lithium pushes hardest.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Li⁺/Li', '→', { text: 'very negative E°', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the lithium cell. Lithium has a very negative reduction potential, so it gives up its electrons more readily than almost anything.', show: ['end', 'ans.0'] },
+        { say: 'Paired with a strong cathode, that gap is more than three volts. In part two, you will use these potentials to work out the voltage of any cell. See you there!' },
       ],
     },
   ],

@@ -48,6 +48,7 @@ const video: Explainer = {
   id: 'c30-3-5',
   lessonId: 'c30-3-5',
   title: 'Addition, Substitution and Elimination, Part 1: Addition Reactions',
+  style: 'paper',
   thumbnailTitle: 'Addition Reactions',
   thumbnail: 'f',
   summary:
@@ -55,22 +56,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 1', title: 'Addition Reactions', subtitle: 'Opening a double bond' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Addition reactions', md: 'Liquid oil becomes margarine.', question: 'What does hydrogen do?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['oil', '+', 'H₂', '→', { text: 'soft solid', on: true }]] },
+      ],
       lines: [
-        { say: 'Vegetable oils are liquid at room temperature because their long molecules contain carbon–carbon double bonds. Bubble hydrogen through a warm oil with a nickel catalyst, and hydrogen adds across some of those double bonds: the oil becomes a soft solid, used in some margarines.', show: 'title' },
-        { say: 'Chemists turn one organic compound into another in a handful of ways. The three most common are addition, substitution and elimination.' },
-        { say: 'In this part, you will see how addition works. Later parts show where the atoms go, then substitution and elimination, and how to tell the three apart.' },
+        { say: 'Vegetable oils are liquid at room temperature because their long molecules contain carbon–carbon double bonds.', show: 'hook' },
+        { say: 'Bubble hydrogen through warm oil with a nickel catalyst, and the oil becomes a soft solid.', show: 'x' },
+        { say: 'What does the hydrogen do to the molecules?', show: 'hook.question' },
+        { say: 'By the end of this part, you will meet addition reactions, and the bromine water test.' },
       ],
     },
     {
       chapter: 'What addition is',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'what addition is' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Addition reaction', md: 'A small molecule adds across a double or triple bond: the multiple bond opens, and one part of the small molecule joins each of its two carbons. **Two reactants make one product.**' },
         { kind: 'callout', id: 'only', tone: 'key', title: 'Only unsaturated compounds', md: 'Only compounds with a double or triple bond, such as **alkenes** and **alkynes**, undergo addition. An alkane has no multiple bond to open.' },
       ],
       lines: [
-        { say: 'In an addition reaction, a small molecule adds across a double or triple bond.', show: 'def' },
+        { say: 'In an addition reaction, a small molecule adds across a double or triple bond.', show: ['step', 'def'] },
         { say: 'The multiple bond opens, and one part of the small molecule joins each of its two carbons. So two reactants make just one product.' },
         { say: 'So only unsaturated compounds, such as alkenes and alkynes, undergo addition. An alkane has no multiple bond to open.', show: 'only' },
       ],
@@ -78,12 +83,12 @@ const video: Explainer = {
     {
       chapter: 'Ethene and bromine',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'ethene and bromine' },
         addition,
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{CH2=CH2 + Br2 -> CH2Br-CH2Br}', '\\text{1,2-dibromoethane}'] },
       ],
       lines: [
-        { say: 'Let’s watch one happen. In ethene, the two carbons share a double bond, and each has two hydrogen atoms.', show: 'f.e' },
+        { say: 'Let’s watch one happen. In ethene, the two carbons share a double bond, and each has two hydrogen atoms.', show: ['step', 'f.e'] },
         { say: 'Ethene reacts with bromine, a molecule of two bromine atoms.', show: ['f.plus', 'f.b'] },
         { say: 'One of the two bonds between the carbons opens. That frees one bond on each carbon.', focus: ['f.e-C1-C2', 'f.e-C1-C2-2'] },
         { say: 'The bromine molecule splits, and one bromine atom joins each carbon. The carbons are now held by a single bond.', show: ['f.arrow', 'f.p'], focus: ['f.p-Br1', 'f.p-Br2', 'f.p-C1-C2'] },
@@ -94,16 +99,16 @@ const video: Explainer = {
     {
       chapter: 'Addition, up close',
       layout: 'center',
-      main: [bromineAdds('ba')],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'addition, up close' }, bromineAdds('ba')],
       lines: [
-        { say: 'Here is the same reaction up close, with ethene on the left and a bromine molecule on the right. Watch the bonds as the molecules meet: a bond that breaks turns red and fades, and a new bond comes in green.', show: 'ba', play: 'ba.go' },
+        { say: 'Here is the same reaction up close, with ethene on the left and a bromine molecule on the right. Watch the bonds as the molecules meet: a bond that breaks turns red and fades, and a new bond comes in green.', show: ['step', 'ba'], play: 'ba.go' },
         { say: 'One of the two bonds between the carbons breaks, and so does the bond between the two bromine atoms. Two new bonds form, one from each carbon to a bromine atom. So two molecules have become one.', focus: ['ba.Br1', 'ba.Br2'] },
       ],
     },
     {
       chapter: 'Four small molecules',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'four small molecules' },
         {
           kind: 'table',
           id: 'r',
@@ -118,7 +123,7 @@ const video: Explainer = {
         { kind: 'text', id: 'cat', size: 'md', md: 'Hydrogen needs a Pt or Ni catalyst. Water adds as steam, with an acid catalyst.' },
       ],
       lines: [
-        { say: 'The small molecule decides the product. Hydrogen, with a platinum or nickel catalyst, turns an alkene into an alkane: propene becomes propane. This is hydrogenation.', show: ['r.0', 'cat'], focus: 'r.0' },
+        { say: 'The small molecule decides the product. Hydrogen, with a platinum or nickel catalyst, turns an alkene into an alkane: propene becomes propane. This is hydrogenation.', show: ['step', 'r.0', 'cat'], focus: 'r.0' },
         { say: 'Chlorine or bromine adds one halogen atom to each carbon of the double bond. This is halogenation, as you just saw.', show: 'r.1', focus: 'r.1' },
         { say: 'Hydrogen chloride or hydrogen bromide adds a hydrogen atom to one carbon and a halogen atom to the other. Bute-two-ene and hydrogen chloride give two-chloro-butane.', caption: 'Hydrogen chloride or hydrogen bromide adds a hydrogen atom to one carbon and a halogen atom to the other. But-2-ene and hydrogen chloride give 2-chlorobutane.', show: 'r.2', focus: 'r.2' },
         { say: 'And water, as steam with an acid catalyst, adds a hydrogen atom and an O H group, making an alcohol: ethene gives ethanol.', caption: 'And water, as steam with an acid catalyst, adds a hydrogen atom and an OH group, making an alcohol: ethene gives ethanol.', show: 'r.3', focus: 'r.3' },
@@ -127,12 +132,12 @@ const video: Explainer = {
     {
       chapter: 'The bromine water test',
       layout: 'split',
-      left: [test],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'the bromine water test' }, test],
       right: [
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Testing for a double bond', md: 'Shake orange **bromine water** with the compound. An **alkene** turns it colourless at once, as bromine adds across the double bond. An **alkane** leaves it orange.' },
       ],
       lines: [
-        { say: 'Adding bromine is also the laboratory test for a carbon–carbon double bond. Bromine water is orange.', show: ['t.a', 't.b'] },
+        { say: 'Adding bromine is also the laboratory test for a carbon–carbon double bond. Bromine water is orange.', show: ['step', 't.a', 't.b'] },
         { say: 'Shake it with an alkene, and it turns colourless at once, as the bromine adds across the double bond.', hide: 't.a', show: ['t.a2', 't.a-label', 't.a-res', 'tip'], focus: 't.a-res' },
         { say: 'With an alkane, it stays orange: there is no double bond for the bromine to add to.', show: 't.b-res', focus: 't.b-res' },
       ],
@@ -156,26 +161,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Addition**: a small molecule adds across a double or triple bond; two reactants make one product.',
-            'Only unsaturated compounds, such as alkenes and alkynes, undergo addition.',
-            '$\\ce{H2}$ (hydrogenation), $\\ce{Cl2}$ or $\\ce{Br2}$ (halogenation), $\\ce{HCl}$ or $\\ce{HBr}$, and $\\ce{H2O}$ all add.',
-            'An alkene turns orange bromine water colourless; an alkane leaves it orange.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['addition', '→', 'across C=C', '·', '2 → 1'],
+            ['only', '→', 'unsaturated'],
+            ['H₂ · Cl₂ · Br₂ · HCl · HBr · H₂O'],
+            ['bromine water', '→', { text: 'colourless', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. In an addition reaction, a small molecule adds across a double or triple bond, and two reactants make one product.', show: 'sum.0' },
-        { say: 'Only unsaturated compounds, such as alkenes and alkynes, undergo addition.', show: 'sum.1' },
-        { say: 'Hydrogen, chlorine, bromine, hydrogen chloride, hydrogen bromide and water can all add to an alkene.', show: 'sum.2' },
-        { say: 'And an alkene turns orange bromine water colourless. In part two, you will see where the atoms go when the two carbons are not alike. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. In an addition reaction, a small molecule adds across a double or triple bond, and two reactants make one product.', show: ['step', 'recap.0'] },
+        { say: 'Only unsaturated compounds, such as alkenes and alkynes, undergo addition.', show: 'recap.1' },
+        { say: 'Hydrogen, chlorine, bromine, hydrogen chloride, hydrogen bromide and water can all add to an alkene.', show: 'recap.2' },
+        { say: 'And an alkene turns orange bromine water colourless.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the margarine',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the margarine', md: 'Hydrogen adds across the double bonds.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['C=C', '+', 'H₂', '→', { text: 'C–C', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the margarine. Hydrogen adds across some of the double bonds, so the molecules become straighter and pack together.', show: ['end', 'ans.0'] },
+        { say: 'That is an addition reaction, and it turns a liquid oil into a soft solid. In part two, you will see where the atoms go when the two carbons are not alike. See you there!' },
       ],
     },
   ],

@@ -116,7 +116,7 @@ const video: Explainer = {
           id: 'recap',
           size: 'md',
           rows: [
-            ['intramolecular', '→', 'inside', '·', 'intermolecular', '→', 'between, weaker'],
+            ['bonds', '→', 'inside', '·', 'forces', '→', 'between, weaker'],
             ['boiling', '→', 'only between', '·', 'molecules stay whole'],
             ['stronger forces', '→', { text: 'higher boiling point', on: true }],
           ],

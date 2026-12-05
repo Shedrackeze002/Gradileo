@@ -40,6 +40,7 @@ const video: Explainer = {
   id: 'c30-3-3-c',
   lessonId: 'c30-3-3',
   title: 'Isomers, Part 3: The Isomers of Hexane',
+  style: 'paper',
   thumbnailTitle: 'The Isomers of Hexane',
   thumbnail: 'k',
   summary:
@@ -47,18 +48,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 3', title: 'The Isomers of Hexane', subtitle: 'Five compounds, one formula' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The isomers of hexane', md: 'A common lab solvent.', question: 'How many compounds share C₆H₁₄?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['C₆H₁₄', '→', '?', 'isomers']] },
+      ],
       lines: [
-        { say: 'Hexane, C six H fourteen, is a common laboratory solvent. How many different compounds share its formula?', caption: 'Hexane, C₆H₁₄, is a common laboratory solvent. How many different compounds share its formula?', show: 'title' },
-        { say: 'In this part, you will use the system from part two to find every one of them, and catch the drawings that only look new.' },
+        { say: 'Hexane, C six H fourteen, is a common laboratory solvent.', show: 'hook' },
+        { say: 'Other compounds share its formula.', show: 'x' },
+        { say: 'How many are there, and how do you spot drawings that only look new?', show: 'hook.question' },
+        { say: 'By the end of this part, you will find every isomer of hexane.' },
       ],
     },
     {
       chapter: 'Five or six carbons in the chain',
       layout: 'center',
-      main: [longer],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'five or six carbons in the chain' }, longer],
       lines: [
-        { say: 'Start with six carbons in a chain: hexane.', show: 'h.a-all' },
+        { say: 'Start with six carbons in a chain: hexane.', show: ['step', 'h.a-all'] },
         { say: 'Next, five in the chain and a methyl group, on each inner carbon in turn. On carbon two, it is two-methylpentane.', caption: 'Next, five in the chain and a methyl group, on each inner carbon in turn. On carbon 2, it is 2-methylpentane.', show: 'h.b-all' },
         { say: 'On carbon three, the middle carbon, it is three-methylpentane.', caption: 'On carbon 3, the middle carbon, it is 3-methylpentane.', show: 'h.c-all' },
         { say: 'On carbon four, it would be two-methylpentane again, numbered from the other end. So that is not new.', caption: 'On carbon 4, it would be 2-methylpentane again, numbered from the other end. So that is not new.', focus: 'h.b-all' },
@@ -67,9 +73,9 @@ const video: Explainer = {
     {
       chapter: 'Four carbons in the chain',
       layout: 'center',
-      main: [shorter],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'four carbons in the chain' }, shorter],
       lines: [
-        { say: 'Now four carbons in the chain, with two methyl groups. Both on carbon two gives two, two-dye-methylbutane.', caption: 'Now four carbons in the chain, with two methyl groups. Both on carbon 2 gives 2,2-dimethylbutane.', show: 'k.d-all' },
+        { say: 'Now four carbons in the chain, with two methyl groups. Both on carbon two gives two, two-dye-methylbutane.', caption: 'Now four carbons in the chain, with two methyl groups. Both on carbon 2 gives 2,2-dimethylbutane.', show: ['step', 'k.d-all'] },
         { say: 'One on carbon two and one on carbon three gives two, three-dye-methylbutane.', caption: 'One on carbon 2 and one on carbon 3 gives 2,3-dimethylbutane.', show: 'k.e-all' },
         { say: 'Could the two carbons go on as one ethyl group? Only on carbon two, and then the longest chain runs into the ethyl group: five carbons. It is three-methylpentane again.', caption: 'Could the two carbons go on as one ethyl group? Only on carbon 2, and then the longest chain runs into the ethyl group: five carbons. It is 3-methylpentane again.', show: 'k.f-all', focus: 'k.f-all' },
         { say: 'Finally, a chain of three carbons cannot hold three branches without one of them lengthening the chain. So we are done.' },
@@ -78,9 +84,9 @@ const video: Explainer = {
     {
       chapter: 'Shortening the chain, up close',
       layout: 'center',
-      main: [hexaneIsomers('hi')],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'shortening the chain, up close' }, hexaneIsomers('hi')],
       lines: [
-        { say: 'Here are the six carbon atoms of hexane, up close.', show: 'hi' },
+        { say: 'Here are the six carbon atoms of hexane, up close.', show: ['step', 'hi'] },
         { say: 'Move one end carbon to the second carbon: the longest chain is now five, two methyl pentane.', caption: 'Move one end carbon to the second carbon: the longest chain is now five, 2-methylpentane.', play: 'hi.one' },
         { say: 'Move another to the third carbon: the longest chain is four, two three dimethyl butane.', caption: 'Move another to the third carbon: the longest chain is four, 2,3-dimethylbutane.', play: 'hi.two' },
       ],
@@ -88,7 +94,7 @@ const video: Explainer = {
     {
       chapter: 'Five isomers',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'five isomers' },
         {
           kind: 'table',
           id: 't',
@@ -103,7 +109,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'So C six H fourteen has five structural isomers.', caption: 'So C₆H₁₄ has five structural isomers.', show: ['t.0', 't.1', 't.2', 't.3', 't.4'] },
+        { say: 'So C six H fourteen has five structural isomers.', caption: 'So C₆H₁₄ has five structural isomers.', show: ['step', 't.0', 't.1', 't.2', 't.3', 't.4'] },
         { say: 'Each has six carbons and fourteen hydrogens, and each has a different name. Different names mean different compounds.' },
         { say: 'Naming each structure as you go is what catches the repeats, like the methyl group on carbon four, or the ethyl group on carbon two.', focus: ['t.1', 't.2'] },
       ],
@@ -127,24 +133,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '$\\ce{C6H14}$ has 5 isomers: hexane, 2-methylpentane, 3-methylpentane, 2,2-dimethylbutane and 2,3-dimethylbutane.',
-            'A methyl group on carbon 4 of pentane is 2-methylpentane again.',
-            'An ethyl group on carbon 2 lengthens the chain.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['C₆H₁₄', '→', '5 isomers'],
+            ['methyl on C4', '=', '2-methylpentane'],
+            ['ethyl on C2', '→', { text: 'longer chain', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. C six H fourteen has five isomers: hexane, two with a five-carbon chain, and two with a four-carbon chain.', caption: 'Let’s sum up. C₆H₁₄ has five isomers: hexane, two with a five-carbon chain, and two with a four-carbon chain.', show: 'sum.0' },
-        { say: 'A methyl group on carbon four of pentane is just two-methylpentane again.', caption: 'A methyl group on carbon 4 of pentane is just 2-methylpentane again.', show: 'sum.1' },
-        { say: 'And an ethyl group on carbon two lengthens the chain. In part four, you will tell isomers from one compound drawn two ways. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. C six H fourteen has five isomers: hexane, two with a five-carbon chain, and two with a four-carbon chain.', caption: 'So, to recap. C₆H₁₄ has five isomers: hexane, two with a five-carbon chain, and two with a four-carbon chain.', show: ['step', 'recap.0'] },
+        { say: 'A methyl group on carbon four of pentane is just two-methylpentane again.', caption: 'A methyl group on carbon 4 of pentane is just 2-methylpentane again.', show: 'recap.1' },
+        { say: 'And an ethyl group on carbon two lengthens the chain.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to hexane',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to hexane', md: 'Five, and no more.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['6', '·', '5 + 5', '·', '4 + 4', '→', { text: '5 isomers', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to hexane. One straight chain, two with a five-carbon chain, and two with a four-carbon chain.', show: ['end', 'ans.0'] },
+        { say: 'Every other drawing turns out to be one of these five once it is named. In part four, you will tell isomers from one compound drawn two ways. See you there!' },
       ],
     },
   ],

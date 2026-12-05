@@ -127,7 +127,7 @@ const video: Explainer = {
           id: 'recap',
           size: 'md',
           rows: [
-            ['concentration', '→', 'how much dissolved', '·', 'strength', '→', 'how much ionises'],
+            ['concentration', '→', 'amount', '·', 'strength', '→', '% ionised'],
             ['strong', '→', 'can be dilute', '·', 'weak', '→', 'can be concentrated'],
             ['same c', '→', 'strong', '→', { text: 'lower pH', on: true }],
           ],

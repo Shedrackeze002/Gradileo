@@ -260,11 +260,11 @@ const video: Explainer = {
       layout: 'center',
       main: [
         { kind: 'headline', id: 'end', kicker: 'Back to the three molecules', md: 'Each spreads its groups evenly.' },
-        { kind: 'cards', id: 'ans', size: 'md', rows: [['CO₂', '→', 'linear', '·', 'BF₃', '→', 'flat triangle', '·', 'CH₄', '→', { text: 'tetrahedron', on: true }]] },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['CO₂', '→', 'linear', '·', 'BF₃', '→', 'flat triangle'], ['CH₄', '→', { text: 'tetrahedron', on: true }]] },
       ],
       lines: [
         { say: 'Now back to our three molecules. Carbon dioxide’s two groups sit on opposite sides, so it is linear, at a hundred and eighty degrees.', show: ['end', 'ans.0'] },
-        { say: 'Boron trifluoride is a flat triangle at a hundred and twenty degrees, and methane points its four bonds to the corners of a tetrahedron, at a hundred and nine point five. In part three, you will see how lone pairs change the shape. See you there!' },
+        { say: 'Boron trifluoride is a flat triangle at a hundred and twenty degrees, and methane points its four bonds to the corners of a tetrahedron, at a hundred and nine point five. In part three, you will see how lone pairs change the shape. See you there!', show: 'ans.1' },
       ],
     },
   ],

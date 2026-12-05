@@ -30,6 +30,7 @@ const video: Explainer = {
   id: 'c30-3-7',
   lessonId: 'c30-3-7',
   title: 'Fossil Fuels and Combustion, Part 1: Fractional Distillation',
+  style: 'paper',
   thumbnailTitle: 'Fractional Distillation',
   thumbnail: 'c',
   summary:
@@ -37,16 +38,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 1', title: 'Fractional Distillation', subtitle: 'Sorting crude oil by boiling point' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Fossil fuels', md: 'Coal, oil and gas.', question: 'How is crude oil separated?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['crude oil', '→', '?', '→', 'petrol · diesel · gas']] },
+      ],
       lines: [
-        { say: 'Most of the energy used worldwide, to run vehicles, heat homes and make electricity, still comes from burning coal, oil and natural gas.', show: 'title' },
-        { say: 'In this part, you will see what these fuels are, and how crude oil is separated. Later parts cover cracking, combustion, and its effects.' },
+        { say: 'Most of the energy used worldwide still comes from burning coal, oil and natural gas.', show: 'hook' },
+        { say: 'Crude oil from the ground is a thick, dark mixture.', show: 'x' },
+        { say: 'How is it turned into petrol, diesel and gas?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see what fossil fuels are, and how crude oil is separated.' },
       ],
     },
     {
       chapter: 'Fossil fuels',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'fossil fuels' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Fossil fuel', md: 'A fuel formed over millions of years from the remains of ancient organisms, buried and changed by heat and pressure: **coal**, **crude oil** (petroleum) and **natural gas**. Fossil fuels are **non-renewable**: they form far more slowly than they are used.' },
         {
           kind: 'bullets',
@@ -55,7 +61,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A fossil fuel formed over millions of years from the remains of ancient organisms, buried and changed by heat and pressure. Coal, crude oil and natural gas are fossil fuels.', show: 'def' },
+        { say: 'A fossil fuel formed over millions of years from the remains of ancient organisms, buried and changed by heat and pressure. Coal, crude oil and natural gas are fossil fuels.', show: ['step', 'def'] },
         { say: 'They are non-renewable, because they form far more slowly than they are used.' },
         { say: 'Natural gas is mostly methane. Crude oil is a thick mixture of hundreds of hydrocarbons, from small molecules with one to four carbon atoms to large ones with more than forty.', show: ['b.0', 'b.1'] },
         { say: 'As it comes out of the ground, crude oil must first be separated.' },
@@ -65,7 +71,7 @@ const video: Explainer = {
       chapter: 'The fractionating column',
       layout: 'split',
       leftWidth: 660,
-      left: [tower],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'the fractionating column' }, tower],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Fractional distillation', md: 'Separates a mixture of liquids into **fractions**, each with a range of boiling points.' },
         {
@@ -75,7 +81,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Fractional distillation separates a mixture of liquids into parts, called fractions, with different ranges of boiling points.', show: 'def' },
+        { say: 'Fractional distillation separates a mixture of liquids into parts, called fractions, with different ranges of boiling points.', show: ['step', 'def'] },
         { say: 'In a refinery, crude oil is heated to about four hundred degrees Celsius, so that most of it vaporises. The vapour enters the bottom of a tall fractionating column.', show: ['c.col', 'c.feed'] },
         { say: 'The column is hottest at the bottom, and coolest at the top.', show: 'c.temp', focus: 'c.temp' },
         { say: 'As the vapour rises, it cools. Each hydrocarbon condenses at the level where the temperature falls below its boiling point, and trays at different heights collect the liquids.', show: ['c.f1', 'c.f2', 'c.f3', 'c.f4'], focus: ['c.f1', 'c.f2', 'c.f3', 'c.f4'] },
@@ -86,7 +92,7 @@ const video: Explainer = {
     {
       chapter: 'Small molecules boil first',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'small molecules boil first' },
         boilingRace('fr', [
           { id: 'g', label: 'refinery gas', bond: 0.45, tone: 'theta' },
           { id: 'p', label: 'petrol', bond: 0.8, tone: 'opp' },
@@ -94,7 +100,7 @@ const video: Explainer = {
         ], 400),
       ],
       lines: [
-        { say: 'Here is why the fractions separate. Three fractions are warmed side by side by the same heater. Each ball stands for a molecule.', show: ['fr', 'fr.labels', 'fr.thermo'] },
+        { say: 'Here is why the fractions separate. Three fractions are warmed side by side by the same heater. Each ball stands for a molecule.', show: ['step', 'fr', 'fr.labels', 'fr.thermo'] },
         { say: 'The small molecules of refinery gas attract one another weakly, so they escape first. Petrol molecules are bigger, and hold on longer. Diesel molecules are bigger still, so diesel boils last.', play: 'fr.heat' },
         { say: 'In the column, the same thing sorts them by height: the bigger the molecules, the lower down they condense.' },
       ],
@@ -102,7 +108,7 @@ const video: Explainer = {
     {
       chapter: 'The fractions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the fractions' },
         {
           kind: 'table',
           id: 't',
@@ -118,7 +124,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here are the fractions, from the top down. Refinery gases, with one to four carbons, boil below twenty-five degrees Celsius, and are used as fuel gas.', show: 't.0', focus: 't.0' },
+        { say: 'Here are the fractions, from the top down. Refinery gases, with one to four carbons, boil below twenty-five degrees Celsius, and are used as fuel gas.', show: ['step', 't.0'], focus: 't.0' },
         { say: 'Petrol, kerosene and diesel oil are fuels for cars, aircraft and diesel engines. Each has bigger molecules and a higher boiling range than the one above it.', show: ['t.1', 't.2', 't.3'], focus: ['t.1', 't.2', 't.3'] },
         { say: 'Fuel oil, with twenty to forty carbons, fuels ships, and the residue, bitumen, surfaces roads and roofs.', show: ['t.4', 't.5'], focus: ['t.4', 't.5'] },
       ],
@@ -126,7 +132,7 @@ const video: Explainer = {
     {
       chapter: 'Where does it collect?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'where does it collect?' },
         { kind: 'text', id: 'q', size: 'md', md: 'Octane, $\\ce{C8H18}$, boils at about $126^\\circ\\text{C}$, and hexadecane, $\\ce{C16H34}$, at about $287^\\circ\\text{C}$. Which collects higher in the column?' },
         {
           kind: 'bullets',
@@ -139,7 +145,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Octane boils at about one hundred twenty-six degrees Celsius, and hexadecane at about two hundred eighty-seven. Which collects higher in the column?', show: 'q' },
+        { say: 'Octane boils at about one hundred twenty-six degrees Celsius, and hexadecane at about two hundred eighty-seven. Which collects higher in the column?', show: ['step', 'q'] },
         { say: 'Octane has smaller molecules, with weaker dispersion forces between them, so it boils at a lower temperature.', show: 'b.0' },
         { say: 'It stays a gas until it reaches the cooler upper part of the column.', show: 'b.1' },
         { say: 'So octane collects higher, in the petrol fraction. Hexadecane condenses lower down, in the diesel fraction.', show: 'b.2' },
@@ -164,26 +170,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Fossil fuels** (coal, crude oil, natural gas) formed over millions of years and are non-renewable.',
-            'Crude oil is a mixture of hundreds of hydrocarbons.',
-            '**Fractional distillation** separates it by boiling point in a column, hot at the bottom and cool at the top.',
-            'Small molecules rise to the top; large ones condense near the bottom.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['fossil fuels', '→', 'non-renewable'],
+            ['crude oil', '=', 'hundreds of hydrocarbons'],
+            ['column', '→', 'hot bottom', '·', 'cool top'],
+            ['small', '→', 'top', '·', 'large', '→', { text: 'bottom', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Fossil fuels formed over millions of years, and they are non-renewable.', show: 'sum.0' },
-        { say: 'Crude oil is a mixture of hundreds of hydrocarbons.', show: 'sum.1' },
-        { say: 'Fractional distillation separates it by boiling point, in a column that is hot at the bottom and cool at the top.', show: 'sum.2' },
-        { say: 'Small molecules rise to the top, and large ones condense near the bottom. In part two, you will see how cracking breaks large molecules into smaller ones. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Fossil fuels formed over millions of years, and they are non-renewable.', show: ['step', 'recap.0'] },
+        { say: 'Crude oil is a mixture of hundreds of hydrocarbons.', show: 'recap.1' },
+        { say: 'Fractional distillation separates it by boiling point, in a column that is hot at the bottom and cool at the top.', show: 'recap.2' },
+        { say: 'Small molecules rise to the top, and large ones condense near the bottom.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the crude oil',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the crude oil', md: 'Boiling point sorts it.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['small molecules', '→', 'rise', '·', 'large', '→', { text: 'condense low', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the crude oil. Heated and fed into a tall column, its small molecules rise to the cool top before condensing.', show: ['end', 'ans.0'] },
+        { say: 'Large molecules condense near the hot bottom, so each fraction collects at its own height. In part two, you will see how cracking breaks large molecules into smaller ones. See you there!' },
       ],
     },
   ],

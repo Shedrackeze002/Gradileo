@@ -33,6 +33,7 @@ const video: Explainer = {
   id: 'c30-2-6-b',
   lessonId: 'c30-2-6',
   title: 'Voltaic Cells, Part 2: What Moves Where',
+  style: 'paper',
   thumbnailTitle: 'What Moves Where',
   thumbnail: 'c',
   summary:
@@ -40,17 +41,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 2', title: 'What Moves Where', subtitle: 'Electrons in the wire, ions in the bridge' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Inside a working cell', md: 'Three things move at once.', question: 'What moves where?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['e⁻ in wire', '·', 'ions in solution', '·', 'ions in bridge']] },
+      ],
       lines: [
-        { say: 'Inside a working cell, three things move at once: electrons in the wire, ions in the solutions, and ions in the salt bridge.', show: 'title' },
-        { say: 'In this part, you will follow each of them through the zinc-copper cell, and then describe a new cell from the redox table.' },
+        { say: 'Inside a working cell, three things move at once.', show: 'hook' },
+        { say: 'Electrons travel in the wire, and ions travel in the solutions and in the salt bridge.', show: 'x' },
+        { say: 'Which way does each one go?', show: 'hook.question' },
+        { say: 'By the end of this part, you will follow each of them through the zinc-copper cell.' },
       ],
     },
     {
       chapter: 'Electrons in the wire',
       layout: 'split',
       leftWidth: 640,
-      left: [zinc],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'electrons in the wire' }, zinc],
       right: [
         {
           kind: 'bullets',
@@ -59,7 +65,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Zinc, the anode, is oxidised. Each zinc atom gives up two electrons, and they enter the wire.', show: [...base, 'c.l-role', 'c.r-role'], focus: ['c.l-electrode', 'c.l-role'] },
+        { say: 'Zinc, the anode, is oxidised. Each zinc atom gives up two electrons, and they enter the wire.', show: ['step', ...base, 'c.l-role', 'c.r-role'], focus: ['c.l-electrode', 'c.l-role'] },
         { say: 'The electrons flow through the wire, from the anode to the cathode, where copper two ions take them.', caption: 'The electrons flow through the wire, from the anode to the cathode, where copper(II) ions take them.', show: ['c.electrons', 'b.0'], focus: 'c.electrons' },
         { say: 'They never travel through the solutions or the salt bridge. Only the wire and the electrodes carry electrons.', show: 'b.1', focus: 'c' },
       ],
@@ -68,7 +74,7 @@ const video: Explainer = {
       chapter: 'The electrodes change',
       layout: 'split',
       leftWidth: 640,
-      left: [zinc],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'the electrodes change' }, zinc],
       right: [
         {
           kind: 'bullets',
@@ -77,7 +83,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'At the anode, zinc atoms become zinc ions and move into the solution. The zinc electrode loses mass, and the concentration of zinc ions rises.', show: [...base, 'c.l-role', 'c.r-role', 'c.electrons', 'c.l-ion', 'b.0'], focus: ['c.l-electrode', 'c.l-ion'] },
+        { say: 'At the anode, zinc atoms become zinc ions and move into the solution. The zinc electrode loses mass, and the concentration of zinc ions rises.', show: ['step', ...base, 'c.l-role', 'c.r-role', 'c.electrons', 'c.l-ion', 'b.0'], focus: ['c.l-electrode', 'c.l-ion'] },
         { say: 'At the cathode, copper two ions take electrons and become copper atoms on the electrode. The copper electrode gains mass.', caption: 'At the cathode, copper(II) ions take electrons and become copper atoms on the electrode. The copper electrode gains mass.', show: ['c.r-ion', 'b.1'], focus: ['c.r-electrode', 'c.r-ion'] },
         { say: 'The concentration of copper two ions falls, so the blue colour of the solution fades.', caption: 'The concentration of copper(II) ions falls, so the blue colour of the solution fades.', focus: 'c.r-beaker' },
       ],
@@ -85,9 +91,9 @@ const video: Explainer = {
     {
       chapter: 'The electrodes change, up close',
       layout: 'center',
-      main: [voltaic('ve', { seed: 2 })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the electrodes change, up close' }, voltaic('ve', { seed: 2 })],
       lines: [
-        { say: 'Here are the electrodes changing, up close. Below each half-cell is a count: the zinc atoms left in the zinc electrode, and the copper atoms in the copper electrode. Watch the zinc atoms leave as ions, and the copper two ions arrive and stay. Notice too that the nitrate ions drift towards the zinc side.', caption: 'Here are the electrodes changing, up close. Below each half-cell is a count: the zinc atoms left in the zinc electrode, and the copper atoms in the copper electrode. Watch the zinc atoms leave as ions, and the copper(II) ions arrive and stay. Notice too that the nitrate ions drift towards the zinc side.', show: ['ve', 've.labels', 've.key', 've.tally'], play: 've.run' },
+        { say: 'Here are the electrodes changing, up close. Below each half-cell is a count: the zinc atoms left in the zinc electrode, and the copper atoms in the copper electrode. Watch the zinc atoms leave as ions, and the copper two ions arrive and stay. Notice too that the nitrate ions drift towards the zinc side.', caption: 'Here are the electrodes changing, up close. Below each half-cell is a count: the zinc atoms left in the zinc electrode, and the copper atoms in the copper electrode. Watch the zinc atoms leave as ions, and the copper(II) ions arrive and stay. Notice too that the nitrate ions drift towards the zinc side.', show: ['step', 've', 've.labels', 've.key', 've.tally'], play: 've.run' },
         { say: 'The zinc count falls and the copper count rises: the anode loses mass, and the cathode gains it. As copper two ions are used up, fewer remain in the solution, which is why the blue colour fades. And the drifting nitrate ions are the start of the next idea: the ions that balance the charge.', caption: 'The zinc count falls and the copper count rises: the anode loses mass, and the cathode gains it. As copper(II) ions are used up, fewer remain in the solution, which is why the blue colour fades. And the drifting nitrate ions are the start of the next idea: the ions that balance the charge.' },
       ],
     },
@@ -95,7 +101,7 @@ const video: Explainer = {
       chapter: 'Ions in the salt bridge',
       layout: 'split',
       leftWidth: 640,
-      left: [zinc],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'ions in the salt bridge' }, zinc],
       right: [
         {
           kind: 'bullets',
@@ -110,14 +116,14 @@ const video: Explainer = {
           show: [...base, 'c.l-role', 'c.r-role', 'c.electrons', 'c.l-ion', 'c.r-ion'],
           focus: ['c.l-ion', 'c.r-ion'],
         },
-        { say: 'The salt bridge fixes both. Its anions, here nitrate ions, move toward the anode, to balance the new zinc ions.', show: ['c.anions', 'b.0'], focus: 'c.anions' },
+        { say: 'The salt bridge fixes both. Its anions, here nitrate ions, move toward the anode, to balance the new zinc ions.', show: ['step', 'c.anions', 'b.0'], focus: 'c.anions' },
         { say: 'Its cations, here potassium ions, move toward the cathode, to replace the copper two ions removed.', caption: 'Its cations, here potassium ions, move toward the cathode, to replace the copper(II) ions removed.', show: ['c.cations', 'b.1'], focus: 'c.cations' },
       ],
     },
     {
       chapter: 'No electrons in the bridge',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'no electrons in the bridge' },
         {
           kind: 'callout',
           id: 'oops',
@@ -127,7 +133,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A common mistake is to send electrons through the salt bridge. Electrons cannot travel through a solution. The salt bridge carries charge by moving ions.', show: 'oops' },
+        { say: 'A common mistake is to send electrons through the salt bridge. Electrons cannot travel through a solution. The salt bridge carries charge by moving ions.', show: ['step', 'oops'] },
         { say: 'Without it, positive charge would build up around the anode, negative charge would build up around the cathode, and the current would stop almost at once.' },
       ],
     },
@@ -135,7 +141,7 @@ const video: Explainer = {
       chapter: 'A nickel–silver cell',
       layout: 'split',
       leftWidth: 560,
-      left: [nickel],
+      left: [{ kind: 'step', id: 'step', n: 6, label: 'a nickel–silver cell' }, nickel],
       right: [
         {
           kind: 'table',
@@ -154,7 +160,7 @@ const video: Explainer = {
           caption: 'Now a new cell: nickel in nickel(II) nitrate, and silver in silver nitrate, with a potassium nitrate salt bridge. Silver ions are above nickel in the table.',
           show: [...base, 't'],
         },
-        { say: 'Nickel is the stronger reducing agent, so the nickel electrode is the anode.', show: ['m.0', 'c.l-role'], focus: ['c.l-electrode', 'm.0'] },
+        { say: 'Nickel is the stronger reducing agent, so the nickel electrode is the anode.', show: ['step', 'm.0', 'c.l-role'], focus: ['c.l-electrode', 'm.0'] },
         { say: 'Silver ions are reduced at the silver electrode, the cathode.', show: ['m.1', 'c.r-role'], focus: ['c.r-electrode', 'm.1'] },
         { say: 'Electrons flow through the wire from nickel to silver. Nitrate ions move toward the nickel half-cell, and potassium ions toward the silver half-cell.', show: ['c.electrons', 'c.anions', 'c.cations'], focus: ['c.electrons', 'c.anions', 'c.cations'] },
         { say: 'Each nickel atom gives two electrons, and each silver ion takes one. So nickel and two silver ions produce nickel ions and two silver atoms. The silver electrode gains mass, and the nickel electrode loses mass.', show: 'm.2', focus: 'm.2' },
@@ -183,24 +189,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Electrons flow through the wire from the **anode** to the **cathode**, never through a solution.',
-            'The anode loses mass; the cathode gains mass, and the ions reduced there fall in concentration.',
-            'In the salt bridge, **anions** move toward the anode and **cations** toward the cathode.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['e⁻', '→', 'anode to cathode', '·', 'only in wire'],
+            ['anode', '→', 'loses mass', '·', 'cathode', '→', 'gains'],
+            ['anions', '→', 'anode', '·', { text: 'cations → cathode', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Electrons flow through the wire from the anode to the cathode, and never through a solution.', show: 'sum.0' },
-        { say: 'The anode loses mass. The cathode gains mass, and the ions reduced there fall in concentration.', show: 'sum.1' },
-        { say: 'In the salt bridge, anions move toward the anode and cations toward the cathode. In part three, you will meet inert electrodes, and write a cell in shorthand. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Electrons flow through the wire from the anode to the cathode, and never through a solution.', show: ['step', 'recap.0'] },
+        { say: 'The anode loses mass. The cathode gains mass, and the ions reduced there fall in concentration.', show: 'recap.1' },
+        { say: 'In the salt bridge, anions move toward the anode and cations toward the cathode.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the zinc-copper cell',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the zinc-copper cell', md: 'Zinc shrinks, copper grows.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Zn', '→', 'thinner'], ['Cu', '→', { text: 'thicker', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the zinc-copper cell. The zinc anode dissolves, and copper plates onto the cathode.', show: ['end', 'ans.0'] },
+        { say: 'Meanwhile the salt bridge sends ions each way, so neither beaker builds up a charge and the current keeps flowing. In part three, you will meet inert electrodes, and write a cell in shorthand. See you there!', show: 'ans.1' },
       ],
     },
   ],

@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c30-3-7-d',
   lessonId: 'c30-3-7',
   title: 'Fossil Fuels and Combustion, Part 4: Burning Fossil Fuels and the Environment',
+  style: 'paper',
   thumbnailTitle: 'Fossil Fuels and the Environment',
   thumbnail: false,
   summary:
@@ -12,16 +13,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 4', title: 'Fossil Fuels and the Environment', subtitle: 'What comes out when fuels burn' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Effects of burning fuels', md: 'Energy, and more.', question: 'What else comes out?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['fuel', '+', 'O₂', '→', 'energy', '+', '?']] },
+      ],
       lines: [
-        { say: 'Burning a fossil fuel releases the energy stored in its bonds, along with carbon dioxide, water and some less welcome products.', show: 'title' },
-        { say: 'In this part, you will see what each product does, how some can be reduced, and how to work out the mass of carbon dioxide that a fuel makes.' },
+        { say: 'Burning a fossil fuel releases the energy stored in its bonds.', show: 'hook' },
+        { say: 'It also releases carbon dioxide, water and some less welcome products.', show: 'x' },
+        { say: 'What does each of them do to the air?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see each product’s effect, and find the mass of carbon dioxide a fuel makes.' },
       ],
     },
     {
       chapter: 'What burning releases',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'what burning releases' },
         {
           kind: 'table',
           id: 't',
@@ -36,7 +42,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Every fossil fuel makes carbon dioxide when it burns completely. Carbon dioxide absorbs infrared radiation and traps heat in the atmosphere: the enhanced greenhouse effect, and climate change.', show: 't.0', focus: 't.0' },
+        { say: 'Every fossil fuel makes carbon dioxide when it burns completely. Carbon dioxide absorbs infrared radiation and traps heat in the atmosphere: the enhanced greenhouse effect, and climate change.', show: ['step', 't.0'], focus: 't.0' },
         { say: 'Incomplete combustion makes carbon monoxide, which is poisonous: it binds to haemoglobin in the blood more strongly than oxygen does. It also makes soot, which blackens buildings and damages the lungs.', show: ['t.1', 't.2'], focus: ['t.1', 't.2'] },
         { say: 'Sulfur impurities in coal and oil burn to sulfur dioxide. It dissolves in water in the air to form acids: acid deposition, or acid rain.', show: 't.3', focus: 't.3' },
         { say: 'And at the high temperature of an engine, nitrogen and oxygen from the air react to form nitrogen oxides, which cause acid deposition and smog.', show: 't.4', focus: 't.4' },
@@ -45,9 +51,9 @@ const video: Explainer = {
     {
       chapter: 'From sulfur to acid rain',
       layout: 'center',
-      main: [sulfurToAcid('sa')],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'from sulfur to acid rain' }, sulfurToAcid('sa')],
       lines: [
-        { say: 'Here is how sulfur becomes acid rain. A sulfur atom from an impurity in the fuel meets oxygen in the flame.', show: 'sa' },
+        { say: 'Here is how sulfur becomes acid rain. A sulfur atom from an impurity in the fuel meets oxygen in the flame.', show: ['step', 'sa'] },
         { say: 'It burns to sulfur dioxide, a gas that leaves with the exhaust.', play: 'sa.burn' },
         { say: 'In the air, sulfur dioxide reacts with water to form sulfurous acid, H two S O three. That falls as acid rain.', caption: 'In the air, sulfur dioxide reacts with water to form sulfurous acid, H₂SO₃. That falls as acid rain.', play: 'sa.rain' },
       ],
@@ -55,7 +61,7 @@ const video: Explainer = {
     {
       chapter: 'Reducing the damage',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'reducing the damage' },
         {
           kind: 'bullets',
           id: 'b',
@@ -68,7 +74,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Some of these effects can be reduced. Sulfur is removed from fuels before they are sold.', show: 'b.0' },
+        { say: 'Some of these effects can be reduced. Sulfur is removed from fuels before they are sold.', show: ['step', 'b.0'] },
         { say: 'And a catalytic converter in a car’s exhaust turns carbon monoxide and nitrogen oxides into carbon dioxide and nitrogen.', show: 'b.1' },
         { say: 'But carbon dioxide cannot be removed this way, because every carbon atom in the fuel ends up in it.', show: 'b.2' },
         { say: 'Burning less fuel, or using energy sources that release no carbon dioxide, is the only way to make less.', show: 'b.3' },
@@ -77,7 +83,7 @@ const video: Explainer = {
     {
       chapter: 'Carbon dioxide from a fuel',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'carbon dioxide from a fuel' },
         { kind: 'text', id: 'q', size: 'md', md: 'What mass of $\\ce{CO2}$ forms when $1.00\\ \\text{kg}$ of octane burns completely? $\\ce{2C8H18 + 25O2 -> 16CO2 + 18H2O}$, $M(\\ce{C8H18}) = 114.26\\ \\text{g/mol}$, $M(\\ce{CO2}) = 44.01\\ \\text{g/mol}$' },
         {
           kind: 'math',
@@ -91,7 +97,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'How much carbon dioxide does a fuel make? Take one kilogram of octane, burning completely. The molar masses are on the screen: 114.26 grams per mole for octane, and 44.01 for carbon dioxide.', caption: 'How much carbon dioxide does a fuel make? Take 1.00 kg of octane, burning completely. The molar masses are on the screen: 114.26 grams per mole for octane, and 44.01 for carbon dioxide.', show: 'q' },
+        { say: 'How much carbon dioxide does a fuel make? Take one kilogram of octane, burning completely. The molar masses are on the screen: 114.26 grams per mole for octane, and 44.01 for carbon dioxide.', caption: 'How much carbon dioxide does a fuel make? Take 1.00 kg of octane, burning completely. The molar masses are on the screen: 114.26 grams per mole for octane, and 44.01 for carbon dioxide.', show: ['step', 'q'] },
         { say: 'First, moles of octane: one thousand grams divided by 114.26 grams per mole is 8.752 moles.', show: 'm.0', focus: 'm.0' },
         { say: 'The equation says two moles of octane give sixteen moles of carbon dioxide. So multiply by sixteen over two: 70.02 moles of carbon dioxide.', show: 'm.1', focus: 'm.1' },
         { say: 'Then the mass: 70.02 moles times 44.01 grams per mole is about 3,081 grams, or 3.08 kilograms.', show: 'm.2', focus: 'm.2' },
@@ -117,26 +123,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Carbon dioxide traps heat: the enhanced greenhouse effect and climate change.',
-            'Carbon monoxide is poisonous; soot damages the lungs.',
-            'Sulfur dioxide and nitrogen oxides cause acid deposition; nitrogen oxides also cause smog.',
-            'Mass of $\\ce{CO2}$: moles of fuel, mole ratio from the equation, then mass.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['CO₂', '→', 'greenhouse effect'],
+            ['CO', '→', 'poisonous', '·', 'soot', '→', 'lungs'],
+            ['SO₂ · NOₓ', '→', 'acid rain', '·', 'smog'],
+            ['mol fuel', '→', 'ratio', '→', { text: 'mass CO₂', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Carbon dioxide traps heat in the atmosphere, causing the enhanced greenhouse effect and climate change.', show: 'sum.0' },
-        { say: 'Carbon monoxide is poisonous, and soot damages the lungs.', show: 'sum.1' },
-        { say: 'Sulfur dioxide and nitrogen oxides cause acid deposition, and nitrogen oxides also cause smog.', show: 'sum.2' },
-        { say: 'And the mass of carbon dioxide comes from moles of fuel, the mole ratio, and the mass. Now you can explain where fuels come from, and what burning them does. Well done!', show: 'sum.3' },
+        { say: 'So, to recap. Carbon dioxide traps heat in the atmosphere, causing the enhanced greenhouse effect and climate change.', show: ['step', 'recap.0'] },
+        { say: 'Carbon monoxide is poisonous, and soot damages the lungs.', show: 'recap.1' },
+        { say: 'Sulfur dioxide and nitrogen oxides cause acid deposition, and nitrogen oxides also cause smog.', show: 'recap.2' },
+        { say: 'And the mass of carbon dioxide comes from moles of fuel, the mole ratio, and the mass.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the exhaust',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the exhaust', md: 'Every product has a cost.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['1 kg octane', '→', { text: 'about 3 kg CO₂', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the exhaust. Each carbon atom in a fuel can end up in a carbon dioxide molecule, which is heavier because of its two oxygens.', show: ['end', 'ans.0'] },
+        { say: 'That is why one kilogram of octane makes about three kilograms of carbon dioxide. Now you can explain where fuels come from, and what burning them does. Well done!' },
       ],
     },
   ],

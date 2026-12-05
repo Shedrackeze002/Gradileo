@@ -221,16 +221,16 @@ const video: Explainer = {
         {
           kind: 'table',
           id: 't',
-          head: ['Shape', 'Lone pairs on the central atom', 'With identical outer atoms', 'Examples'],
+          head: ['Shape', 'Lone pairs', 'Polarity', 'Examples'],
           rows: [
             ['linear', '0', 'non-polar', '$\\ce{CO2}$, $\\ce{CS2}$'],
             ['trigonal planar', '0', 'non-polar', '$\\ce{BF3}$'],
             ['tetrahedral', '0', 'non-polar', '$\\ce{CH4}$, $\\ce{CCl4}$'],
-            ['V-shaped (bent)', '2', 'polar', '$\\ce{H2O}$, $\\ce{OF2}$'],
+            ['V-shaped', '2', 'polar', '$\\ce{H2O}$, $\\ce{OF2}$'],
             ['trigonal pyramidal', '1', 'polar', '$\\ce{NH3}$, $\\ce{PCl3}$'],
           ],
         },
-        { kind: 'callout', id: 'def', tone: 'definition', title: 'Symmetry', md: 'A molecule is **symmetrical** when identical outer atoms are spaced evenly around the central atom. Its pulls cancel.' },
+        { kind: 'callout', id: 'def', tone: 'definition', title: 'Symmetry', md: '**Symmetrical**: identical outer atoms spaced evenly, so the pulls cancel.' },
       ],
       lines: [
         { say: 'Linear, trigonal planar and tetrahedral molecules, with identical outer atoms, are non-polar. The outer atoms are spread evenly, so the pulls balance.', show: ['step', 't.0', 't.1', 't.2'], focus: ['t.0', 't.1', 't.2'] },

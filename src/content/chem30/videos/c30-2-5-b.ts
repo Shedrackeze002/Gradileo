@@ -32,6 +32,7 @@ const video: Explainer = {
   id: 'c30-2-5-b',
   lessonId: 'c30-2-5',
   title: 'Redox Titrations, Part 2: From Titration Data to a Concentration',
+  style: 'paper',
   thumbnailTitle: 'From Data to a Concentration',
   thumbnail: 'f',
   summary:
@@ -39,18 +40,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 2', title: 'From Titration Data to a Concentration', subtitle: 'Solution stoichiometry with electrons' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Titration calculations', md: 'A volume of titrant.', question: 'What is the concentration?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['volume', '→', 'n', '→', 'ratio', '→', 'c']] },
+      ],
       lines: [
-        { say: 'A titration gives you a volume of titrant. Solution stoichiometry turns that volume into the concentration of the sample.', show: 'title' },
-        { say: 'In this part, you will find the concentrations of iron two ions and of hydrogen peroxide from permanganate titrations, and avoid a common mistake with the mole ratio.', caption: 'In this part, you will find the concentrations of iron(II) ions and of hydrogen peroxide from permanganate titrations, and avoid a common mistake with the mole ratio.' },
+        { say: 'A titration gives you a volume of titrant.', show: 'hook' },
+        { say: 'What you want is the concentration of the sample.', show: 'x' },
+        { say: 'How do you get from one to the other?', show: 'hook.question' },
+        { say: 'By the end of this part, you will find the concentrations of iron two ions and of hydrogen peroxide.' },
       ],
     },
     {
       chapter: 'Counting to the end point',
       layout: 'center',
-      main: [titrating('tm', { seed: 29 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'counting to the end point' }, titrating('tm', { seed: 29 })],
       lines: [
-        { say: 'Here is a titration up close.', show: ['tm', 'tm.labels', 'tm.key', 'tm.tally'] },
+        { say: 'Here is a titration up close.', show: ['step', 'tm', 'tm.labels', 'tm.key', 'tm.tally'] },
         { say: 'Count the drops as they react. The colour changes only once the flask has nothing left to react with them.', play: 'tm.titrate' },
         { say: 'The volume used gives the moles added, the balanced equation gives the mole ratio, and from that we find the unknown concentration.' },
       ],
@@ -58,9 +64,9 @@ const video: Explainer = {
     {
       chapter: 'Three steps',
       layout: 'center',
-      main: [path, { kind: 'text', id: 'note', size: 'md', align: 'center', md: 'The mole ratio comes from the **balanced redox equation**: balance it first, with half-reactions if necessary.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'three steps' }, path, { kind: 'text', id: 'note', size: 'md', align: 'center', md: 'The mole ratio comes from the **balanced redox equation**: balance it first, with half-reactions if necessary.' }],
       lines: [
-        { say: 'The calculation is solution stoichiometry, just as for acid-base titrations. First, n equals c V gives the amount of titrant, with the volume in litres.', show: ['f.v', 'f.v-value', 'f.a1', 'f.nt', 'f.nt-value'], focus: 'f.a1' },
+        { say: 'The calculation is solution stoichiometry, just as for acid-base titrations. First, n equals c V gives the amount of titrant, with the volume in litres.', show: ['step', 'f.v', 'f.v-value', 'f.a1', 'f.nt', 'f.nt-value'], focus: 'f.a1' },
         { say: 'Second, the mole ratio gives the amount of the sample.', show: ['f.a2', 'f.ns', 'f.ns-value'], focus: 'f.a2' },
         { say: 'Third, c equals n over V gives the concentration of the sample.', show: ['f.a3', 'f.cs', 'f.cs-value'], focus: 'f.a3' },
         { say: 'The mole ratio comes from the balanced redox equation, so balance it first, with half-reactions if you need to.', show: 'note', focus: 'f' },
@@ -69,7 +75,7 @@ const video: Explainer = {
     {
       chapter: 'Iron(II) ions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'iron(II) ions' },
         {
           kind: 'text',
           id: 'q',
@@ -94,7 +100,7 @@ const video: Explainer = {
           caption: 'A 25.00 mL sample of iron(II) sulfate is titrated with 0.0200 mol/L permanganate, and the endpoint comes after 18.40 mL. What is the concentration of the iron(II) ions?',
           show: 'q',
         },
-        { say: 'First, the permanganate. Zero point zero two zero zero, times zero point zero one eight four zero litres, is three point six eight zero times ten to the negative four moles.', show: 'm.0', focus: 'm.0' },
+        { say: 'First, the permanganate. Zero point zero two zero zero, times zero point zero one eight four zero litres, is three point six eight zero times ten to the negative four moles.', show: ['step', 'm.0'], focus: 'm.0' },
         {
           say: 'One permanganate ion reacts with five iron two ions, so multiply by five over one. That gives one point eight four zero times ten to the negative three moles of iron two ions.',
           caption: 'One permanganate ion reacts with five iron(II) ions, so multiply by five over one. That gives 1.840 × 10⁻³ moles of iron(II) ions.',
@@ -107,7 +113,7 @@ const video: Explainer = {
     {
       chapter: 'The ratio upside down',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the ratio upside down' },
         {
           kind: 'callout',
           id: 'oops',
@@ -123,14 +129,14 @@ const video: Explainer = {
           caption: 'A common mistake is to turn the mole ratio upside down. Each permanganate ion reacts with five iron(II) ions, so there must be more moles of iron(II) than of permanganate.',
           show: 'oops',
         },
-        { say: 'Dividing by five gives seven point three six times ten to the negative five moles, and a concentration twenty-five times too small.', show: 'm.0', focus: 'm.0' },
+        { say: 'Dividing by five gives seven point three six times ten to the negative five moles, and a concentration twenty-five times too small.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'To get it right every time, write the ratio as the wanted coefficient over the given coefficient: here, five over one.', show: 'm.1', focus: 'm.1' },
       ],
     },
     {
       chapter: 'Hydrogen peroxide',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'hydrogen peroxide' },
         {
           kind: 'text',
           id: 'q',
@@ -150,7 +156,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Now hydrogen peroxide. A ten point zero zero millilitre sample needs seventeen point three zero millilitres of the same permanganate solution.', show: 'q' },
+        { say: 'Now hydrogen peroxide. A ten point zero zero millilitre sample needs seventeen point three zero millilitres of the same permanganate solution.', show: ['step', 'q'] },
         { say: 'The permanganate used is three point four six zero times ten to the negative four moles.', show: 'm.0', focus: 'm.0' },
         { say: 'This time, two permanganate ions react with five hydrogen peroxide molecules. Wanted over given is five over two, which gives eight point six five zero times ten to the negative four moles.', show: 'm.1', focus: 'm.1' },
         { say: 'In zero point zero one zero zero zero litres, that is zero point zero eight six five moles per litre.', show: 'm.2', focus: 'm.2' },
@@ -184,24 +190,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '$n = cV$ for the titrant, the **mole ratio** from the balanced redox equation, then $c = \\dfrac{n}{V}$ for the sample.',
-            'Write the ratio as $\\dfrac{\\text{wanted}}{\\text{given}}$: from $\\ce{MnO4^-}$ to $\\ce{Fe^2+}$ it is $\\dfrac{5}{1}$.',
-            'Use volumes in litres: $18.40\\ \\text{mL} = 0.01840\\ \\text{L}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['n = cV', '→', 'mole ratio', '→', 'c = n/V'],
+            ['wanted ÷ given', '→', 'Fe²⁺ : MnO₄⁻ = 5/1'],
+            ['volumes', '→', { text: 'litres', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Use n equals c V for the titrant, the mole ratio from the balanced redox equation, then c equals n over V for the sample.', show: 'sum.0' },
-        { say: 'Write the ratio as wanted over given. From permanganate to iron two ions, it is five over one.', caption: 'Write the ratio as wanted over given. From permanganate to iron(II) ions, it is five over one.', show: 'sum.1' },
-        { say: 'And use volumes in litres. In part three, you will average several trials, and find the iron in an ore. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Use n equals c V for the titrant, the mole ratio from the balanced redox equation, then c equals n over V for the sample.', show: ['step', 'recap.0'] },
+        { say: 'Write the ratio as wanted over given. From permanganate to iron two ions, it is five over one.', caption: 'Write the ratio as wanted over given. From permanganate to iron(II) ions, it is five over one.', show: 'recap.1' },
+        { say: 'And use volumes in litres.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the iron sample',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the iron sample', md: 'Five irons for each permanganate.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['n(Fe²⁺)', '=', '5', '×', { text: 'n(MnO₄⁻)', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the iron sample. The moles of permanganate, times five, give the moles of iron two ions.', show: ['end', 'ans.0'] },
+        { say: 'Divide by the sample volume in litres, and you have its concentration. In part three, you will average several trials, and find the iron in an ore. See you there!' },
       ],
     },
   ],

@@ -51,6 +51,7 @@ const video: Explainer = {
   id: 'c30-3-2-c',
   lessonId: 'c30-3-2',
   title: 'Naming Hydrocarbons, Part 3: Repeated Branches and Drawing From a Name',
+  style: 'paper',
   thumbnailTitle: 'Repeated Branches and Drawing From a Name',
   thumbnail: 'b',
   summary:
@@ -58,18 +59,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 3', title: 'Repeated Branches and Drawing From a Name', subtitle: 'Lowest numbers, longest chains' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Repeated branches', md: 'Three methyls on five carbons.', question: 'How does the name hold them all?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['C5 chain', '+', '3 × CH₃', '→', '?']] },
+      ],
       lines: [
-        { say: 'Petrol is tested against a compound with three methyl branches on a five-carbon chain. Its name says exactly where each branch goes.', show: 'title' },
-        { say: 'In this part, you will name repeated branches, avoid two common traps, and draw a structure from its name.' },
+        { say: 'Petrol is tested against a compound with three methyl branches on a five-carbon chain.', show: 'hook' },
+        { say: 'Its name says exactly where each branch goes.', show: 'x' },
+        { say: 'How does one name hold three branches?', show: 'hook.question' },
+        { say: 'By the end of this part, you will name repeated branches, avoid two traps, and draw from a name.' },
       ],
     },
     {
       chapter: 'Two branches, up close',
       layout: 'center',
-      main: [pentaneIsomers('pi')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'two branches, up close' }, pentaneIsomers('pi')],
       lines: [
-        { say: 'Here is pentane, five carbons in a row.', show: 'pi' },
+        { say: 'Here is pentane, five carbons in a row.', show: ['step', 'pi'] },
         { say: 'Move one carbon to a branch.', play: 'pi.one' },
         { say: 'Then another. With two methyl groups on the middle carbon, the name gets the prefix di and a number for each: two, two dimethylpropane.', caption: '…then another. With two methyl groups on the middle carbon, the name gets the prefix di and a number for each: 2,2-dimethylpropane.', play: 'pi.two' },
       ],
@@ -78,7 +84,7 @@ const video: Explainer = {
       chapter: 'Repeated branches',
       layout: 'split',
       leftWidth: 380,
-      left: [tri],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'repeated branches' }, tri],
       right: [
         {
           kind: 'math',
@@ -94,7 +100,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'This compound has three branches. The longest chain has five carbons, so the parent is pentane.', show: ['t.chain', 't.branch', 'm.0'], focus: 't.chain' },
+        { say: 'This compound has three branches. The longest chain has five carbons, so the parent is pentane.', show: ['step', 't.chain', 't.branch', 'm.0'], focus: 't.chain' },
         { say: 'Numbered from the left, the branches are on carbons two, two and four. From the right, they would be on two, four and four.', show: ['m.1', 'm.2'], focus: 't.branch' },
         { say: 'Compare the two lists at the first point of difference. The second number is two from the left, but four from the right. Two is lower, so number from the left.', focus: ['m.1', 'm.2'] },
         { say: 'Three methyl groups make trimethyl, with a number for each. The name is two, two, four-trimethylpentane, the compound used as a standard for testing petrol.', caption: 'Three methyl groups make trimethyl, with a number for each. The name is 2,2,4-trimethylpentane, the compound used as a standard for testing petrol.', show: 'm.3', focus: 'm.3' },
@@ -104,13 +110,13 @@ const video: Explainer = {
       chapter: 'Two traps',
       layout: 'split',
       leftWidth: 520,
-      left: [bend],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'two traps' }, bend],
       right: [
         { kind: 'callout', id: 'bent', tone: 'mistake', title: 'A chain that bends', md: 'An ethyl group on carbon 2, or a methyl group on carbon 1, means the chain is **longer** than it looks.' },
         { kind: 'callout', id: 'end', tone: 'mistake', title: 'Numbering from the wrong end', md: '"4-methylpentane" is **2-methylpentane**, numbered from the nearer end.' },
       ],
       lines: [
-        { say: 'Here is the first trap. This compound looks like propane with an ethyl group on carbon two: two-ethylpropane.', caption: 'Here is the first trap. This compound looks like propane with an ethyl group on carbon 2: “2-ethylpropane”.', show: ['b.r-long', 'b.r-end', 'b.r-name'] },
+        { say: 'Here is the first trap. This compound looks like propane with an ethyl group on carbon two: two-ethylpropane.', caption: 'Here is the first trap. This compound looks like propane with an ethyl group on carbon 2: “2-ethylpropane”.', show: ['step', 'b.r-long', 'b.r-end', 'b.r-name'] },
         { say: 'But the longest chain runs from one end, through the middle carbon, and on into the ethyl group: four carbons.', focus: 'b.r-long' },
         { say: 'The other end carbon is a methyl branch on carbon two. So the compound is two-methylbutane, the same as this drawing.', caption: 'The other end carbon is a methyl branch on carbon 2. So the compound is 2-methylbutane, the same as this drawing.', show: ['b.l-chain', 'b.l-name'], focus: ['b.r-end', 'b.l-s2-m'] },
         { say: 'An ethyl group on carbon two, or a methyl group on carbon one, always means the chain is longer than it looks.', show: 'bent', focus: 'b' },
@@ -121,7 +127,7 @@ const video: Explainer = {
       chapter: 'Drawing from a name',
       layout: 'split',
       leftWidth: 360,
-      left: [draw],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'drawing from a name' }, draw],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'Draw **2,3-dimethylpentane**.' },
         {
@@ -133,7 +139,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'To draw a structure from its name, work from the end of the name back to the start. Let’s draw two, three-dye-methylpentane.', caption: 'To draw a structure from its name, work from the end of the name back to the start. Let’s draw 2,3-dimethylpentane.', show: 'q' },
+        { say: 'To draw a structure from its name, work from the end of the name back to the start. Let’s draw two, three-dye-methylpentane.', caption: 'To draw a structure from its name, work from the end of the name back to the start. Let’s draw 2,3-dimethylpentane.', show: ['step', 'q'] },
         { say: 'Pentane: draw a chain of five carbons, and number them.', show: ['d.chain', 'd.n', 'm.0'], focus: 'm.0' },
         { say: 'Two, three-dye-methyl: a methyl group on carbon two, and another on carbon three.', caption: '2,3-dimethyl: a methyl group on carbon 2, and another on carbon 3.', show: ['d.branch', 'm.1'], focus: ['d.branch', 'm.1'] },
         { say: 'Then add hydrogens, so that every carbon has four bonds. That gives the condensed formula.', show: 'm.2', focus: 'm.2' },
@@ -159,26 +165,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Repeated branches: di-, tri-, tetra-, with a number for each: 2,2,4-trimethylpentane.',
-            'Choose the numbering with the lower number at the first point of difference.',
-            'The longest chain may bend through a branch: "2-ethylpropane" is 2-methylbutane.',
-            'To draw from a name: the parent chain, then the branches, then the hydrogens.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['di · tri · tetra', '+', 'a number each'],
+            ['lower number', '→', 'first difference'],
+            ['longest chain', '→', 'may bend'],
+            ['draw', '→', 'chain · branches · H'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Repeated branches take dye, tri or tetra, with a number for each.', caption: 'Let’s sum up. Repeated branches take di-, tri- or tetra-, with a number for each.', show: 'sum.0' },
-        { say: 'Choose the numbering that gives the lower number at the first point of difference.', show: 'sum.1' },
-        { say: 'The longest chain may bend through a branch, so check before you name.', show: 'sum.2' },
-        { say: 'And to draw from a name, draw the parent chain, then the branches, then the hydrogens. In part four, you will name alkenes and alkynes. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Repeated branches take dye, tri or tetra, with a number for each.', caption: 'So, to recap. Repeated branches take di-, tri- or tetra-, with a number for each.', show: ['step', 'recap.0'] },
+        { say: 'Choose the numbering that gives the lower number at the first point of difference.', show: 'recap.1' },
+        { say: 'The longest chain may bend through a branch, so check before you name.', show: 'recap.2' },
+        { say: 'And to draw from a name, draw the parent chain, then the branches, then the hydrogens.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the petrol test',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the petrol test', md: 'Each branch gets its number.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['2,2,4-trimethylpentane', '→', { text: 'the standard', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the petrol test. The compound is two, two, four-trimethylpentane: three methyls, two on carbon two and one on carbon four.', show: ['end', 'ans.0'] },
+        { say: 'Every methyl has its own number, so anyone can draw it from the name alone. In part four, you will name alkenes and alkynes. See you there!' },
       ],
     },
   ],
