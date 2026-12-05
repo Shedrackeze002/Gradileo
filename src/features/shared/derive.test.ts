@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { getCourse } from '@engine/curriculum/index.ts';
 import { emptySkillState, type SkillState } from '@engine/mastery.ts';
-import { heldUntilDue, resultsVisible, selfPacedLessons } from './derive.ts';
+import { heldUntilDue, resultsVisible, selfPacedLessons, shownSubmission } from './derive.ts';
+import type { Submission } from '@/data/types.ts';
 
 const proficient = (skillId: string): SkillState => ({ ...emptySkillState(skillId), level: 'proficient', pKnown: 0.9, attempts: 6 });
 
@@ -41,6 +42,15 @@ describe('results held until the due date', () => {
     expect(heldUntilDue(a)).toBe(true);
     expect(resultsVisible(a, new Date('2026-11-12T18:00:00Z'))).toBe(false);
     expect(resultsVisible(a, new Date('2026-11-12T19:00:01Z'))).toBe(true);
+  });
+
+  it('releases a returned attempt before the due date, and only that attempt', () => {
+    const a = exam('2026-12-06T19:00:00Z');
+    const before = new Date('2026-12-05T20:00:00Z');
+    const sub = (id: string, status: string, percent: number) => ({ id, status, percent }) as unknown as Submission;
+    expect(shownSubmission(a, [sub('s1', 'graded', 90)], before)).toBeNull();
+    expect(shownSubmission(a, [sub('s1', 'graded', 90), sub('s2', 'returned', 60)], before)?.id).toBe('s2');
+    expect(shownSubmission(a, [sub('s1', 'graded', 90), sub('s2', 'returned', 60)], new Date('2026-12-06T19:00:01Z'))?.id).toBe('s1');
   });
 
   it('shows results after submission when there is no due date to wait for', () => {
