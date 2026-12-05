@@ -64,24 +64,30 @@ const video: Explainer = {
   id: 'p20-2-3',
   lessonId: 'p20-2-3',
   title: 'Static and Kinetic Friction',
+  style: 'paper',
   thumbnail: 'floor',
   summary:
     'Friction comes in two kinds. Watch static friction grow to match a push until it reaches its limit, see it drop to kinetic friction the moment the object slides, and find out why a heavy sled and a light sled stop in the same distance.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Dynamics', title: 'Static and Kinetic Friction', subtitle: 'Why starting is harder than sliding' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Static and Kinetic Friction', md: 'A heavy wardrobe will not budge. Then it lurches.', question: 'Why is it easier to keep it sliding?' },
+        { kind: 'art', id: 'art', height: 190, items: [{ draw: 'box', size: 1.05 }] },
+      ],
       lines: [
-        { say: 'Lean on a heavy wardrobe, and at first nothing happens. Push harder, and it suddenly lurches forward. Then it is oddly easier to keep it sliding than it was to start it.', show: 'title' },
-        { say: 'Those two stages are two different kinds of friction.' },
+        { say: 'Lean on a heavy wardrobe to slide it across the room.', show: ['hook', 'art.0'] },
+        { say: 'At first, nothing happens. You push harder, and harder, and suddenly it lurches forward.' },
+        { say: 'And once it is moving, it is oddly easier to keep it sliding than it was to start it. Why?', show: 'hook.question' },
+        { say: 'Those two stages are two different kinds of friction. By the end of this video, you will be able to calculate both.' },
       ],
     },
     {
       chapter: 'Static friction',
       layout: 'center',
-      main: [suitcase, { kind: 'math', id: 'max', size: 'md', lines: ['F_{f,\\,\\text{max}} = \\mu_s F_N = 0.5 \\times 157 = \\bad{78.5\\ \\text{N}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'static friction' }, suitcase, { kind: 'math', id: 'max', size: 'md', lines: ['F_{f,\\,\\text{max}} = \\mu_s F_N = 0.5 \\times 157 = \\bad{78.5\\ \\text{N}}'] }],
       lines: [
-        { say: 'Here is a suitcase of sixteen kilograms on a level floor. Its weight is 157 newtons, so the normal force of the floor is 157 newtons as well.', show: ['floor', 'floor.weight', 'floor.normal'] },
+        { say: 'Here is a suitcase of sixteen kilograms on a level floor. Its weight is 157 newtons, so the normal force of the floor is 157 newtons as well.', show: ['step', 'floor', 'floor.weight', 'floor.normal'] },
         { say: 'Push it gently, with thirty newtons. Nothing moves, so the forces must balance. Friction pushes back with exactly thirty newtons. This is static friction.', hide: ['floor.weight', 'floor.normal'], show: 'floor.friction', play: 'floor.p30', playDelay: 0.6 },
         { say: 'Push harder, with sixty newtons. Static friction grows to sixty. It takes whatever size it needs to stop the suitcase from sliding.', play: 'floor.p60', playDelay: 0.6 },
         { say: 'But there is a limit. The greatest static friction is the coefficient of static friction, times the normal force. Here that is 0.5 times 157: 78.5 newtons.', show: 'max' },
@@ -92,7 +98,7 @@ const video: Explainer = {
     {
       chapter: 'Kinetic friction',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'kinetic friction' },
         box,
         {
           kind: 'math',
@@ -102,7 +108,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Kinetic friction acts between surfaces that are sliding. Its size is the coefficient of kinetic friction, times the normal force. This box of twelve kilograms is pushed with fifty newtons, and the coefficient is 0.2.', show: ['floor', 'floor.friction', 'floor.velocity', 'floor.readout'], play: 'floor.go', playDelay: 9.6 },
+        { say: 'Kinetic friction acts between surfaces that are sliding. Its size is the coefficient of kinetic friction, times the normal force. This box of twelve kilograms is pushed with fifty newtons, and the coefficient is 0.2.', show: ['step', 'floor', 'floor.friction', 'floor.velocity', 'floor.readout'], play: 'floor.go', playDelay: 9.6 },
         { say: 'The normal force equals the weight: 117.7 newtons. So the friction is 0.2 times 117.7, which is 23.5 newtons, against the motion.', show: 'kin.0' },
         { say: 'The net force is fifty minus 23.5: 26.5 newtons. Divide by the mass, and the acceleration is 2.2 metres per second squared.', show: ['kin.1', 'floor.net'], focus: 'floor.box' },
         { say: 'In this model, kinetic friction does not depend on the speed, or on the area in contact. It depends only on the two surfaces, and on how hard they are pressed together.' },
@@ -111,7 +117,7 @@ const video: Explainer = {
     {
       chapter: 'Sliding to a stop',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'sliding to a stop' },
         sled('light', 5, 'A light sled'),
         sled('heavy', 20, 'A heavy sled'),
         { kind: 'math', id: 'stop', size: 'md', lines: ['ma = \\mu_k mg \\quad\\Rightarrow\\quad a = \\mu_k g = 0.2 \\times 9.81 = \\good{1.96\\ \\text{m/s}^2}'] },
@@ -123,7 +129,7 @@ const video: Explainer = {
           play: ['light.go', 'heavy.go'],
           playDelay: 8.4,
         },
-        { say: 'They stop together. The heavy sled has four times the friction, but also four times the mass to slow down.', focus: ['light.sled', 'heavy.sled'] },
+        { show: 'step', say: 'They stop together. The heavy sled has four times the friction, but also four times the mass to slow down.', focus: ['light.sled', 'heavy.sled'] },
         { say: 'When friction is the only horizontal force, m "a" equals the coefficient times m g. The mass cancels, and "a" is the coefficient times g: 1.96 metres per second squared, for both sleds.', show: 'stop' },
       ],
     },
@@ -146,26 +152,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Static friction **matches the push**, up to a limit of $\\mu_s F_N$',
-            'An object starts to move only when the push **passes that limit**',
-            'Kinetic friction, on a sliding object, is $F_f = \\mu_k F_N$, and it is **smaller**',
-            'With friction as the only horizontal force, $a = \\mu_k g$ **for any mass**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['static friction', '→', 'matches the push', '→', 'up to μs N'],
+            ['push > μs N', '→', 'it starts to move'],
+            ['kinetic friction', '=', 'μk N', '→', 'usually smaller'],
+            ['friction alone', '→', 'a', '=', 'μ g'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Static friction matches the push, up to a limit: the coefficient of static friction times the normal force.', show: 'sum.0' },
-        { say: 'An object starts to move only when the push passes that limit.', show: 'sum.1' },
-        { say: 'Kinetic friction acts on a sliding object. It is the coefficient of kinetic friction times the normal force, and it is usually smaller.', show: 'sum.2' },
-        { say: 'And when friction is the only horizontal force, the acceleration is the coefficient times g, whatever the mass.', show: 'sum.3' },
+        { say: 'So, to recap. Static friction matches the push, up to a limit: the coefficient of static friction times the normal force.', show: ['step', 'recap.0'] },
+        { say: 'An object starts to move only when the push passes that limit.', show: 'recap.1' },
+        { say: 'Kinetic friction acts on a sliding object. It is the coefficient of kinetic friction times the normal force, and it is usually smaller.', show: 'recap.2' },
+        { say: 'And when friction is the only horizontal force, the acceleration is the coefficient times g, whatever the mass.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the wardrobe',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the wardrobe', md: 'Starting needs more than sliding.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['to start', '→', 'beat μs N'], ['to keep sliding', '→', 'match μk N'], ['μk', '<', 'μs']] },
+      ],
+      lines: [
+        { say: 'Now back to the wardrobe. To get it moving, your push must beat the largest static friction, mu s times N.', show: ['end', 'ans.0'] },
+        { say: 'Once it slides, the friction drops to kinetic friction, mu k times N.', show: 'ans.1' },
+        { say: 'For most surfaces, mu k is smaller than mu s. That is why the wardrobe lurches when it breaks free, and why it is easier to keep it going than to start it.', show: 'ans.2' },
       ],
     },
   ],

@@ -74,6 +74,7 @@ const video: Explainer = {
   id: 'p20-1-7',
   lessonId: 'p20-1-7',
   title: 'Relative Velocity, Part 1: Along One Line',
+  style: 'paper',
   thumbnailTitle: 'Relative Velocity',
   thumbnail: 'sim',
   summary:
@@ -81,21 +82,27 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Kinematics', title: 'Relative Velocity', subtitle: 'Part 1: along one line' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Relative Velocity, Part 1', md: 'On a train at 100 km/h, your neighbour sits still.', question: 'So how fast are they moving?' },
+        { kind: 'cards', id: 'two', size: 'md', rows: [['to you', '→', '0 km/h'], ['to the platform', '→', '100 km/h']] },
+      ],
       lines: [
-        { say: 'You are sitting on a train. To you, the person in the next seat is not moving at all. To someone on the platform, you are both rushing past at a hundred kilometres per hour.', show: 'title' },
-        { say: 'Neither view is wrong. A velocity is always measured relative to something, and that something is called a frame of reference.' },
+        { say: 'You are sitting on a train, rushing along at one hundred kilometres per hour.', show: 'hook' },
+        { say: 'To you, the person in the next seat is not moving at all.', show: 'two.0' },
+        { say: 'To someone standing on the platform, you are both flashing past at one hundred kilometres per hour.', show: 'two.1' },
+        { say: 'So how fast is your neighbour really moving?', show: 'hook.question' },
+        { say: 'Neither view is wrong. By the end of this video, you will see why every velocity has to be measured relative to something, and how to switch from one view to another.' },
       ],
     },
     {
       chapter: 'Carried by the current',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'carried by the current' },
         drift,
         { kind: 'math', id: 'rule', size: 'md', lines: ['\\good{\\vec{v}_{\\text{boat, bank}}} = \\adj{\\vec{v}_{\\text{boat, water}}} + \\hyp{\\vec{v}_{\\text{water, bank}}}'] },
       ],
       lines: [
-        { say: 'Here is a river that flows to the right at five metres per second. A log floats on it, and a boat is about to set off beside the log.', show: 'sim' },
+        { say: 'Here is a river that flows to the right at five metres per second. A log floats on it, and a boat is about to set off beside the log.', show: ['step', 'sim'] },
         { say: "The boat's engine drives it at nine metres per second through the water. That is the blue arrow: its velocity relative to the water. The pink arrows are the current, which carries the boat and the log alike.", show: ['sim.own', 'sim.readout'], play: 'sim.name' },
         { say: "Add the two, and you get the green arrow: the boat's velocity relative to the bank. Nine plus five is fourteen metres per second.", show: ['sim.velocity', 'rule'] },
         { say: 'Watch them both, with a mark every ten seconds.', show: ['sim.strobe', 'sim.clock'], play: 'sim.go', playDelay: 2.6 },
@@ -105,13 +112,13 @@ const video: Explainer = {
     {
       chapter: 'Downstream and upstream',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'downstream and upstream' },
         race,
         { kind: 'math', id: 'speeds', size: 'md', lines: ['\\text{Downstream: } \\adj{9} + \\hyp{5} = \\good{14\\ \\text{m/s}} \\qquad \\text{Upstream: } \\adj{9} - \\hyp{5} = \\good{4\\ \\text{m/s}}'] },
         { kind: 'math', id: 'times', size: 'md', lines: ['t = \\dfrac{840}{14} = 60\\ \\text{s} \\qquad\\qquad t = \\dfrac{840}{4} = 210\\ \\text{s}'] },
       ],
       lines: [
-        { say: 'Now two of these boats each travel 840 metres along the bank. One heads downstream, and the other heads upstream. Both engines give nine metres per second through the water.', show: ['sim', 'sim.own', 'sim.velocity'], play: 'sim.name' },
+        { say: 'Now two of these boats each travel 840 metres along the bank. One heads downstream, and the other heads upstream. Both engines give nine metres per second through the water.', show: ['step', 'sim', 'sim.own', 'sim.velocity'], play: 'sim.name' },
         { say: 'Downstream, the current adds: nine plus five is fourteen metres per second. Upstream, the current takes away: nine minus five leaves only four.', show: 'speeds' },
         { say: 'Watch the two of them.', show: ['sim.strobe', 'sim.clock'], play: 'sim.go', playDelay: 1.2 },
         { say: 'The boat heading downstream needed sixty seconds. The boat heading upstream needed two hundred and ten. A distance along the bank needs the velocity relative to the bank, never the speed through the water.', show: 'times' },
@@ -120,12 +127,12 @@ const video: Explainer = {
     {
       chapter: 'Seen from a moving object',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'seen from a moving object' },
         road,
         { kind: 'math', id: 'rel', size: 'md', lines: ['v_{\\text{car, truck}} = 28 - 23 = 5\\ \\text{m/s} \\qquad t = \\dfrac{75}{5} = \\good{15\\ \\text{s}}'] },
       ],
       lines: [
-        { say: 'The same idea works for two moving objects. A car travels east at twenty-eight metres per second. Seventy-five metres ahead of it, a truck travels east at twenty-three.', show: ['sim', 'sim.velocity'] },
+        { say: 'The same idea works for two moving objects. A car travels east at twenty-eight metres per second. Seventy-five metres ahead of it, a truck travels east at twenty-three.', show: ['step', 'sim', 'sim.velocity'] },
         { say: 'Seen from the truck, the car approaches at the difference: twenty-eight minus twenty-three, which is five metres per second. So the gap of seventy-five metres closes in fifteen seconds.', show: 'rel' },
         { say: 'Watch the gap close.', show: ['sim.strobe', 'sim.clock'], play: 'sim.go', playDelay: 1.2 },
         { say: 'After fifteen seconds, the car is level with the truck. Each of them drove hundreds of metres along the road, but only the difference between their velocities closed the gap.', focus: ['sim.car', 'sim.truck'] },
@@ -150,26 +157,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A velocity is measured **relative to** a frame of reference',
-            'Relative to the ground $=$ relative to the carrier $+$ the carrier\'s velocity',
-            'Downstream the current **adds**, and upstream it **takes away**',
-            'Seen from another moving object: the **difference** of the velocities',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['every velocity', '→', 'relative to a frame of reference'],
+            ['relative to the ground', '=', 'relative to the carrier', '+', 'the carrier'],
+            ['downstream', '→', 'adds', '·', 'upstream', '→', 'takes away'],
+            ['seen from a moving object', '→', 'the difference'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Every velocity is measured relative to a frame of reference.', show: 'sum.0' },
-        { say: 'The velocity relative to the ground is the velocity relative to the carrier, plus the velocity of the carrier. The carrier can be a train, the water or the air.', show: 'sum.1' },
-        { say: 'Downstream the current adds, and upstream it takes away.', show: 'sum.2' },
-        { say: 'And seen from another moving object, use the difference of the two velocities. In part two, the boat turns to cross the river.', show: 'sum.3' },
+        { say: 'So, to recap. Every velocity is measured relative to a frame of reference.', show: ['step', 'recap.0'] },
+        { say: 'The velocity relative to the ground is the velocity relative to the carrier, plus the velocity of the carrier. The carrier can be a train, the water or the air.', show: 'recap.1' },
+        { say: 'Downstream the current adds, and upstream it takes away.', show: 'recap.2' },
+        { say: 'And seen from another moving object, use the difference of the two velocities. In part two, the boat turns to cross the river.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the train',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the train', md: 'Both answers are right.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['0 km/h', '+', '100 km/h', '=', { text: '100 km/h', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the train. Relative to the train, your neighbour moves at zero kilometres per hour.', show: 'end' },
+        { say: 'Add the velocity of the carrier, the train, and relative to the ground they move at one hundred kilometres per hour.', show: 'ans' },
+        { say: 'Both answers are right, in their own frame of reference. A velocity on its own means little until you say what it is measured against.' },
       ],
     },
   ],

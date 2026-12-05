@@ -52,6 +52,7 @@ const video: Explainer = {
   id: 'p20-3-2-b',
   lessonId: 'p20-3-2',
   title: 'Centripetal Force, Part 2: Vertical Circles',
+  style: 'paper',
   thumbnailTitle: 'Vertical Circles',
   thumbnail: 'swing',
   summary:
@@ -59,18 +60,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Circular Motion', title: 'Vertical Circles', subtitle: 'Why the string pulls hardest at the bottom' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Vertical Circles', md: 'On a loop, you feel heavy at the bottom and light at the top.', question: 'Why does the loop change how heavy you feel?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['bottom', '→', 'heavy', '·', 'top', '→', 'light']] },
+      ],
       lines: [
-        { say: 'Whirl a ball in a vertical circle, and you can feel the string pull hardest at the bottom. On a roller coaster loop, you feel heavy at the bottom and almost weightless at the top.', show: 'title' },
-        { say: 'The rule is the same as before: the net force towards the centre is m v squared over r. What changes is the part that the weight plays.' },
+        { say: 'Ride a roller coaster through a loop, and something strange happens.', show: 'hook' },
+        { say: 'You are pressed hard into your seat at the bottom, and you feel almost weightless at the top.', show: 'x' },
+        { say: 'Your mass has not changed. So why does the loop change how heavy you feel?', show: 'hook.question' },
+        { say: 'The rule is the same one we used for flat circles: the net force towards the centre is m v squared over r. What changes is the part that the weight plays. By the end of this video, you will be able to answer the question.' },
       ],
     },
     {
       chapter: 'A circle that stands upright',
       layout: 'center',
-      main: [ball('swing')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a circle that stands upright' }, ball('swing')],
       lines: [
-        { say: 'Here is a ball of half a kilogram on a string one metre long, whirled in a vertical circle. Two forces act on it: the tension in the string, and its weight.', show: ['swing', 'swing.force'] },
+        { say: 'Here is a ball of half a kilogram on a string one metre long, whirled in a vertical circle. Two forces act on it: the tension in the string, and its weight.', show: ['step', 'swing', 'swing.force'] },
         { say: 'Watch them as the ball goes round, in slow motion. The weight always points straight down, and never changes. The tension always points to the centre, and it changes a great deal.', play: 'swing.round' },
         { say: 'The speed changes too. The ball slows down as it climbs and speeds up as it falls, so it is slowest at the top and fastest at the bottom.', show: 'swing.velocity', play: 'swing.round' },
         { say: 'To find the tension at any point, add up the forces towards the centre, and set the total equal to m v squared over r.' },
@@ -80,7 +86,7 @@ const video: Explainer = {
       chapter: 'At the top and at the bottom',
       layout: 'split',
       leftWidth: 540,
-      left: [ball('ball')],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'at the top and at the bottom' }, ball('ball')],
       right: [
         {
           kind: 'math',
@@ -90,7 +96,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Start at the highest point, where this ball is moving at five metres per second. Here the centre is below the ball. So the tension and the weight both point towards the centre, and they add.', show: ['ball', 'ball.force', 'ball.velocity', 'tb.0'] },
+        { say: 'Start at the highest point, where this ball is moving at five metres per second. Here the centre is below the ball. So the tension and the weight both point towards the centre, and they add.', show: ['step', 'ball', 'ball.force', 'ball.velocity', 'tb.0'] },
         { say: 'The weight is 0.5 times 9.81, which is 4.905 newtons. The two forces must add up to m v squared over r, which is 0.5 times five squared, over one: 12.5 newtons. So the tension is only 7.6 newtons. At the top, the weight helps to turn the ball.', show: 'tb.1' },
         { say: 'Now let the ball swing down to the lowest point. It has fallen through the height of the circle, so it is faster: just over eight metres per second.', play: 'ball.down' },
         { say: 'Here the centre is above the ball. The tension points towards the centre, but the weight points away from it. So the net force towards the centre is the tension minus the weight.', show: 'tb.2' },
@@ -102,10 +108,10 @@ const video: Explainer = {
       chapter: 'The slowest speed at the top',
       layout: 'split',
       leftWidth: 540,
-      left: [coaster],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'the slowest speed at the top' }, coaster],
       right: [{ kind: 'math', id: 'min', size: 'md', lines: ['\\hyp{mg} = \\dfrac{mv^2}{r}', '\\thc{v = \\sqrt{gr}}', 'v = \\sqrt{9.81 \\times 10} = \\good{9.90\\ \\text{m/s}}'] }],
       lines: [
-        { say: 'A roller coaster car goes round a vertical loop of radius ten metres. Nothing holds it against the track. So why does it not fall at the top?', show: ['loop', 'loop.velocity'] },
+        { say: 'A roller coaster car goes round a vertical loop of radius ten metres. Nothing holds it against the track. So why does it not fall at the top?', show: ['step', 'loop', 'loop.velocity'] },
         { say: 'At the top, the weight and the push of the track both point down, towards the centre. Together they must equal m v squared over r. The slower the car goes, the less the track has to push.', show: 'loop.force' },
         { say: 'At the slowest possible speed, the track does not push at all. Gravity alone is the centripetal force: m g equals m v squared over r.', show: 'min.0' },
         { say: 'The mass cancels, and the speed is the square root of g r. For this loop, that is 9.90 metres per second, whatever the mass of the car.', show: ['min.1', 'min.2'] },
@@ -132,26 +138,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'In a vertical circle, add the forces **towards the centre** and set them equal to $\\dfrac{mv^2}{r}$',
-            'At the **top** the weight helps: $F_T + mg = \\dfrac{mv^2}{r}$',
-            'At the **bottom** the weight opposes: $F_T - mg = \\dfrac{mv^2}{r}$',
-            'The slowest speed at the top is $v = \\sqrt{gr}$, when gravity alone turns the object',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['net force to centre', '=', 'm v² ÷ r'],
+            ['top', '→', 'T + m g'],
+            ['bottom', '→', 'T − m g'],
+            [{ text: 'slowest at the top', on: true }, '=', '√(g r)'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. In a vertical circle, add up the forces towards the centre, and set the total equal to m v squared over r.', show: 'sum.0' },
-        { say: 'At the top, the weight points to the centre, so it helps: tension plus weight.', show: 'sum.1' },
-        { say: 'At the bottom, the weight points away from the centre, so it opposes: tension minus weight.', show: 'sum.2' },
-        { say: 'And the slowest speed at the top is the square root of g r, when gravity alone does the turning.', show: 'sum.3' },
+        { say: 'So, to recap. In a vertical circle, add up the forces towards the centre, and set the total equal to m v squared over r.', show: ['step', 'recap.0'] },
+        { say: 'At the top, the weight points to the centre, so it helps: tension plus weight.', show: 'recap.1' },
+        { say: 'At the bottom, the weight points away from the centre, so it opposes: tension minus weight.', show: 'recap.2' },
+        { say: 'And the slowest speed at the top is the square root of g r, when gravity alone does the turning.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the loop',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the loop', md: 'The seat pushes harder at the bottom.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['bottom', '→', 'seat pushes', '=', 'm g + m v² ÷ r'], ['top', '→', 'seat pushes', '=', 'm v² ÷ r − m g']] },
+      ],
+      lines: [
+        { say: 'Now back to the loop. What you feel as your weight is really the push of the seat on you.', show: ['end', 'ans.0'] },
+        { say: 'At the bottom, the centre of the loop is above you. The seat must hold you up and also supply the force towards the centre, so it pushes harder than your weight, and you feel heavy.', show: 'ans.1' },
+        { say: 'At the top, the centre is below you, and your own weight already does part of the turning, so the seat pushes less, and you feel light. At exactly the square root of g r, the seat would not push at all.' },
       ],
     },
   ],

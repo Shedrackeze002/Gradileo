@@ -15,7 +15,7 @@ const rest: RampEl = {
   friction: [0.6, 0.4],
   bodies: [{ id: 'block', mass: 8, x: 5.4 }],
   label: 'At rest on a ramp',
-  height: 470,
+  height: 420,
   pad: [150, 40],
   clips: {},
 };
@@ -29,7 +29,7 @@ const tip: RampEl = {
   friction: [0.5, 0.4],
   bodies: [{ id: 'block', mass: 8, x: 7.6 }],
   label: 'A ramp that tilts',
-  height: 500,
+  height: 440,
   pad: [150, 40],
   poster: 'tip',
   clips: { tip: { phases: [{ dur: 8, tilt: 32 }, { dur: 0.8 }] } },
@@ -44,7 +44,7 @@ const slide = (label: string, dur: number, friction?: [number, number]): RampEl 
   friction,
   bodies: [{ id: 'block', mass: 4, x: 8.8 }],
   label,
-  height: 500,
+  height: 440,
   pad: [150, 40],
   forceScale: 2.4,
   velocityScale: 14,
@@ -55,6 +55,7 @@ const video: Explainer = {
   id: 'p20-2-4',
   lessonId: 'p20-2-4',
   title: 'Forces on an Inclined Plane',
+  style: 'paper',
   thumbnailTitle: 'Forces on a Ramp',
   thumbnail: 'ramp',
   summary:
@@ -62,16 +63,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Dynamics', title: 'Forces on an Inclined Plane', subtitle: 'Splitting the weight on a ramp' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Forces on an Inclined Plane', md: 'The same ball, a gentle slope and a steep one.', question: 'Why does it race down the steep one?' },
+        { kind: 'art', id: 'art', height: 170, items: [{ draw: 'ball' }] },
+      ],
       lines: [
-        { say: 'A ball on a gentle slope rolls away slowly. On a steep one, it races off. Gravity is the same on both.', show: 'title' },
-        { say: 'What changes is how much of the weight points along the slope. This lesson shows how to find it.' },
+        { say: 'Put a ball on a gentle slope, and it rolls away slowly.', show: ['hook', 'art.0'] },
+        { say: 'Put the same ball on a steep slope, and it races off.' },
+        { say: 'Gravity pulls on it just as hard in both places. So why does it race down the steep one?', show: 'hook.question' },
+        { say: 'What changes is how much of the weight points along the slope. By the end of this video, you will be able to find that part, for any angle.' },
       ],
     },
     {
       chapter: 'Splitting the weight',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'splitting the weight' },
         rest,
         {
           kind: 'math',
@@ -81,7 +87,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is a block of eight kilograms, at rest on a ramp tilted at twenty-five degrees. Its weight, m g, is 78.5 newtons, and it points straight down.', show: ['ramp', 'ramp.weight'] },
+        { say: 'Here is a block of eight kilograms, at rest on a ramp tilted at twenty-five degrees. Its weight, m g, is 78.5 newtons, and it points straight down.', show: ['step', 'ramp', 'ramp.weight'] },
         { say: 'The block can only move along the surface. So we turn the axes: one along the ramp, and one at right angles to it. Then the weight splits into two parts.', show: 'ramp.components' },
         { say: 'The part along the ramp is m g sine theta: 33.2 newtons. This is the part that tries to slide the block down. The part into the ramp is m g cos theta: 71.1 newtons.', show: 'parts' },
         { say: 'The block does not sink into the ramp, so the normal force balances the part into it. The normal force is 71.1 newtons, which is less than the weight.', show: 'ramp.normal' },
@@ -91,7 +97,7 @@ const video: Explainer = {
     {
       chapter: 'A steeper ramp',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a steeper ramp' },
         tip,
         { kind: 'math', id: 'slip', size: 'md', lines: ['mg\\sin\\theta = \\mu_s\\,mg\\cos\\theta \\quad\\Rightarrow\\quad \\tan\\theta = \\mu_s = 0.5 \\quad\\Rightarrow\\quad \\thc{\\theta = 26.6^\\circ}'] },
       ],
@@ -102,31 +108,31 @@ const video: Explainer = {
           play: 'ramp.tip',
           playDelay: 3,
         },
-        { say: 'Static friction has a limit: the coefficient of static friction times the normal force. Here the coefficient is 0.5. The block slips when the part along the ramp passes that limit, and that happens when the tangent of the angle equals the coefficient: at 26.6 degrees.', show: 'slip' },
+        { say: 'Static friction has a limit: the coefficient of static friction times the normal force. Here the coefficient is 0.5. The block slips when the part along the ramp passes that limit, and that happens when the tangent of the angle equals the coefficient: at 26.6 degrees.', show: ['step', 'slip'] },
         { say: 'Notice that the mass cancelled. A heavy block and a light block, of the same material, slip at the same angle.', focus: 'ramp.block' },
       ],
     },
     {
       chapter: 'Sliding without friction',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'sliding without friction' },
         slide('A frictionless ramp', 1.3),
         { kind: 'math', id: 'free', size: 'md', lines: ['ma = mg\\sin\\theta \\quad\\Rightarrow\\quad a = g\\sin\\theta = 9.81 \\times \\sin 30^\\circ = \\good{4.91\\ \\text{m/s}^2}'] },
       ],
       lines: [
-        { say: 'Now let a block go on a frictionless ramp, tilted at thirty degrees. The only force along the ramp is the part of the weight that points down it.', show: ['ramp', 'ramp.weight', 'ramp.components', 'ramp.normal', 'ramp.velocity', 'ramp.readout'], play: 'ramp.go', playDelay: 5.6 },
+        { say: 'Now let a block go on a frictionless ramp, tilted at thirty degrees. The only force along the ramp is the part of the weight that points down it.', show: ['step', 'ramp', 'ramp.weight', 'ramp.components', 'ramp.normal', 'ramp.velocity', 'ramp.readout'], play: 'ramp.go', playDelay: 5.6 },
         { say: 'The net force is m g sine theta, so m "a" equals m g sine theta. The mass cancels, and "a" is g sine theta: 4.91 metres per second squared. That is half of g, because the sine of thirty degrees is one half.', show: 'free', focus: 'ramp.block' },
       ],
     },
     {
       chapter: 'Sliding with friction',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'sliding with friction' },
         slide('The same ramp, with friction', 1.5, [0.25, 0.2]),
         { kind: 'math', id: 'rough', size: 'md', lines: ['a = g(\\sin\\theta - \\mu_k\\cos\\theta) = 9.81 \\times (0.5 - 0.2 \\times 0.866) = \\good{3.21\\ \\text{m/s}^2}'] },
       ],
       lines: [
-        { say: 'Here is the same ramp, with a coefficient of kinetic friction of 0.2. As the block slides down, friction points up the ramp, against the motion.', show: ['ramp', 'ramp.weight', 'ramp.components', 'ramp.normal', 'ramp.friction', 'ramp.velocity', 'ramp.readout'], play: 'ramp.go', playDelay: 5.4 },
+        { say: 'Here is the same ramp, with a coefficient of kinetic friction of 0.2. As the block slides down, friction points up the ramp, against the motion.', show: ['step', 'ramp', 'ramp.weight', 'ramp.components', 'ramp.normal', 'ramp.friction', 'ramp.velocity', 'ramp.readout'], play: 'ramp.go', playDelay: 5.4 },
         { say: 'Kinetic friction is the coefficient times the normal force. On a ramp, the normal force is m g cos theta, not m g. So the acceleration is g, times sine theta minus the coefficient times cos theta: 3.21 metres per second squared.', show: 'rough' },
         { say: 'The block still speeds up, but more slowly than before. And once again, the mass has cancelled.', focus: 'ramp.block' },
       ],
@@ -150,26 +156,41 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Along the ramp: $mg\\sin\\theta$. Into the ramp: $mg\\cos\\theta$',
-            'The normal force is $mg\\cos\\theta$, **less than the weight**',
-            'A block at rest slips when $\\tan\\theta$ passes $\\mu_s$',
-            'Sliding down: $a = g\\sin\\theta$, or $a = g(\\sin\\theta - \\mu_k\\cos\\theta)$ with friction',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['along the ramp', '→', 'mg sin θ', '·', 'into it', '→', 'mg cos θ'],
+            ['normal force', '=', 'mg cos θ', '<', 'weight'],
+            ['slips when', '→', 'tan θ > μs'],
+            ['sliding', '→', 'a = g sin θ', '·', 'less with friction'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. On a ramp, the weight splits into m g sine theta along the ramp, and m g cos theta into it.', show: 'sum.0' },
-        { say: 'The normal force equals the part into the ramp, so it is less than the weight.', show: 'sum.1' },
-        { say: 'A block at rest slips when the tangent of the angle passes the coefficient of static friction.', show: 'sum.2' },
-        { say: 'And a block that slides down has an acceleration of g sine theta, or less than that when there is friction.', show: 'sum.3' },
+        { say: 'So, to recap. On a ramp, the weight splits into m g sine theta along the ramp, and m g cos theta into it.', show: ['step', 'recap.0'] },
+        { say: 'The normal force equals the part into the ramp, so it is less than the weight.', show: 'recap.1' },
+        { say: 'A block at rest slips when the tangent of the angle passes the coefficient of static friction.', show: 'recap.2' },
+        { say: 'And a block that slides down has an acceleration of g sine theta, or less than that when there is friction.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the two slopes',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two slopes', md: 'A steeper slope, more weight along it.' },
+        { kind: 'bars', id: 'bars', items: [{ label: '10° slope', value: 1.7, tone: 'adj', note: '9.81 × sin 10° = 1.7 m/s²' }, { label: '40° slope', value: 6.3, tone: 'opp', note: '9.81 × sin 40° = 6.3 m/s²' }] },
+      ],
+      lines: [
+        { say: 'Now back to the two slopes. With no friction, the acceleration down a slope is g sine theta.', show: 'end' },
+        { say: 'On a ten degree slope, that is 9.81 times sine ten degrees, about 1.7 metres per second squared.', show: 'bars.0' },
+        { say: 'On a forty degree slope, it is about 6.3 metres per second squared, nearly four times as much.', show: 'bars.1' },
+        { say: 'The weight is the same on both. The steeper slope simply turns more of it along the direction the ball can move.' },
       ],
     },
   ],

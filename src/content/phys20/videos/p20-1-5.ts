@@ -66,24 +66,30 @@ const video: Explainer = {
   id: 'p20-1-5',
   lessonId: 'p20-1-5',
   title: 'Free Fall',
+  style: 'paper',
   thumbnail: 'sim',
   summary:
     'With gravity as the only force, every object speeds up at the same rate, 9.81 m/s². Watch a light ball and a heavy ball fall together, follow a dropped ball second by second, and see why a ball thrown straight up is still accelerating at the instant it stops at the top.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Kinematics', title: 'Free Fall', subtitle: 'Motion with gravity as the only force' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Free Fall', md: 'Drop a hammer and a feather together.', question: 'Which one lands first?' },
+        { kind: 'cards', id: 'drop', size: 'md', rows: [['hammer', '·', 'feather']] },
+      ],
       lines: [
-        { say: 'Drop a hammer and a feather on Earth, and the hammer lands first. An astronaut tried the same thing on the Moon, where there is no air, and the two landed together.', show: 'title' },
-        { say: 'Take away air resistance, and every falling object, heavy or light, speeds up at exactly the same rate.' },
+        { say: 'Hold a hammer in one hand and a feather in the other, and let them go at the same moment.', show: ['hook', 'drop'] },
+        { say: 'Which one lands first?', show: 'hook.question' },
+        { say: 'On Earth, the hammer wins easily. But that is because of the air. The feather is slowed down by air resistance far more than the hammer.' },
+        { say: 'Take away the air, and every falling object, heavy or light, speeds up at exactly the same rate. By the end of this video, you will know that rate, and you will hear about a famous test of it.' },
       ],
     },
     {
       chapter: 'The acceleration due to gravity',
       layout: 'center',
-      main: [together, { kind: 'math', id: 'g', size: 'md', lines: ['g = 9.81\\ \\text{m/s}^2 \\text{, downwards, for every object in free fall}'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the acceleration due to gravity' }, together, { kind: 'math', id: 'g', size: 'md', lines: ['g = 9.81\\ \\text{m/s}^2 \\text{, downwards, for every object in free fall}'] }],
       lines: [
-        { say: 'An object is in free fall when gravity is the only force acting on it. Here are two balls, of one kilogram and five kilograms. The pink arrows are their weights.', show: 'sim', play: 'sim.weigh', playDelay: 5 },
+        { say: 'An object is in free fall when gravity is the only force acting on it. Here are two balls, of one kilogram and five kilograms. The pink arrows are their weights.', show: ['step', 'sim'], play: 'sim.weigh', playDelay: 5 },
         { say: 'The heavy ball is pulled five times as hard. But it also has five times the mass to get moving. Watch them fall, in slow motion.', show: ['sim.velocity', 'sim.readout', 'sim.clock', 'sim.strobe'], play: 'sim.drop', playDelay: 5.2 },
         { say: 'They fall side by side, with the same velocity at every moment. Near the surface of the Earth, every object in free fall has the same acceleration: 9.81 metres per second squared, downwards.', show: 'g', focus: 'sim' },
       ],
@@ -91,12 +97,12 @@ const video: Explainer = {
     {
       chapter: 'Dropped from rest',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'dropped from rest' },
         drop,
         { kind: 'math', id: 'eq', size: 'md', lines: ['\\good{v = gt = 9.81 \\times 3 = 29.4\\ \\text{m/s}} \\qquad \\thc{d = \\tfrac{1}{2}gt^2 = \\tfrac{1}{2} \\times 9.81 \\times 3^2 = 44.1\\ \\text{m}}'] },
       ],
       lines: [
-        { say: 'Free fall is motion with a constant acceleration, so the equations of motion all apply. For a drop, take down as positive. Then u is zero, and "a" is g. Watch a ball fall for three seconds, with a mark every half second.', show: ['sim', 'sim.velocity', 'sim.readout', 'sim.clock', 'sim.strobe', 'sim.graph'], play: 'sim.go', playDelay: 11 },
+        { say: 'Free fall is motion with a constant acceleration, so the equations of motion all apply. For a drop, take down as positive. Then u is zero, and "a" is g. Watch a ball fall for three seconds, with a mark every half second.', show: ['step', 'sim', 'sim.velocity', 'sim.readout', 'sim.clock', 'sim.strobe', 'sim.graph'], play: 'sim.go', playDelay: 11 },
         { say: 'The marks spread out, because the ball covers more distance in each half second than in the one before. And the velocity graph is a straight line. The ball gains 9.81 metres per second, every second.', focus: 'sim' },
         { say: 'So after three seconds, its velocity is g t: 29.4 metres per second. And it has fallen half g t squared: 44.1 metres.', show: 'eq', focus: 'sim.ball' },
       ],
@@ -104,12 +110,12 @@ const video: Explainer = {
     {
       chapter: 'Thrown straight up',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'thrown straight up' },
         toss,
         { kind: 'math', id: 'top', size: 'md', lines: ['\\good{0 = 15 - 9.81t \\;\\Rightarrow\\; t = 1.53\\ \\text{s}} \\qquad \\thc{0 = 15^2 - 2(9.81)d \\;\\Rightarrow\\; d = 11.5\\ \\text{m}}'] },
       ],
       lines: [
-        { say: 'Now a ball is thrown straight up, at fifteen metres per second. For a throw, take up as positive. Then u is plus fifteen, and the acceleration is minus 9.81. Watch it rise.', show: ['sim', 'sim.velocity', 'sim.readout', 'sim.clock', 'sim.graph'], play: 'sim.up', playDelay: 10.4 },
+        { say: 'Now a ball is thrown straight up, at fifteen metres per second. For a throw, take up as positive. Then u is plus fifteen, and the acceleration is minus 9.81. Watch it rise.', show: ['step', 'sim', 'sim.velocity', 'sim.readout', 'sim.clock', 'sim.graph'], play: 'sim.up', playDelay: 10.4 },
         { say: 'The ball lost 9.81 metres per second, every second, until its velocity was zero. From v equals u plus "a" t, that took 1.53 seconds. From v squared equals u squared plus two "a" d, the ball rose 11.5 metres.', show: 'top', focus: 'sim.ball' },
         { say: 'At the top, the velocity is zero. Is the acceleration zero as well? Watch the graph as the ball comes down.', play: 'sim.down', playDelay: 5.6 },
         { say: 'The line never bent. It passed straight through zero with the same slope, minus 9.81. Gravity did not switch off at the top. And the motion is symmetrical: the ball took as long to come down as to go up, and it returned at fifteen metres per second, downwards.', focus: 'sim' },
@@ -134,26 +140,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Free fall: gravity is the **only force**, and $g = 9.81\\ \\text{m/s}^2$ downwards',
-            'Heavy and light objects fall **with the same acceleration**',
-            'Dropped from rest: $v = gt$ and $d = \\tfrac{1}{2}gt^2$',
-            'Thrown up: at the top $v = 0$, but the acceleration is **still** $g$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['free fall', '→', { text: 'a = 9.81 m/s² down', on: true }],
+            ['heavy', '=', 'light', '→', 'same acceleration'],
+            ['from rest', '→', 'v = gt', '·', 'd = ½gt²'],
+            ['at the top', '→', 'v = 0', '·', 'a still g'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. In free fall, gravity is the only force, and the acceleration is 9.81 metres per second squared, downwards.', show: 'sum.0' },
-        { say: 'Heavy and light objects fall with the same acceleration.', show: 'sum.1' },
-        { say: 'For an object dropped from rest, v equals g t, and d equals half g t squared.', show: 'sum.2' },
-        { say: 'And for an object thrown upwards, the velocity is zero at the top, but the acceleration is still g.', show: 'sum.3' },
+        { say: 'So, to recap. In free fall, gravity is the only force, and the acceleration is 9.81 metres per second squared, downwards.', show: ['step', 'recap.0'] },
+        { say: 'Heavy and light objects fall with the same acceleration.', show: 'recap.1' },
+        { say: 'For an object dropped from rest, v equals g t, and d equals half g t squared.', show: 'recap.2' },
+        { say: 'And for an object thrown upwards, the velocity is zero at the top, but the acceleration is still g.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'A hammer and a feather on the Moon',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'The Moon, 1971', md: 'A hammer, a feather, and no air.' },
+        { kind: 'cards', id: 'moon', size: 'md', rows: [['no air', '→', 'no air resistance', '→', { text: 'they land together', tone: 'good', on: true }]] },
+      ],
+      lines: [
+        { say: 'One last story. In nineteen seventy-one, on the Apollo 15 mission, the astronaut David Scott stood on the Moon in front of a television camera.', caption: 'One last story. In 1971, on the Apollo 15 mission, the astronaut David Scott stood on the Moon in front of a television camera.', show: 'end' },
+        { say: 'He held up a geologist’s hammer and a falcon feather, and let them go together. With no air on the Moon, they fell side by side and landed at the same moment.', show: 'moon' },
+        { say: 'The Moon’s gravity is weaker than Earth’s, so they fell more slowly than they would here. But they fell together, exactly as the physics in this video predicts.' },
       ],
     },
   ],

@@ -61,6 +61,7 @@ const video: Explainer = {
   id: 'p20-1-7-b',
   lessonId: 'p20-1-7',
   title: 'Relative Velocity, Part 2: Crossing a Current',
+  style: 'paper',
   thumbnailTitle: 'Crossing a Current',
   thumbnail: 'sim',
   summary:
@@ -68,17 +69,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Kinematics', title: 'Relative Velocity', subtitle: 'Part 2: crossing a current' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Relative Velocity, Part 2', md: 'Point a boat straight across a flowing river.', question: 'Where will it land?' },
+        { kind: 'cards', id: 'river', size: 'md', rows: [['boat', '→', 'across'], ['current', '→', 'downstream']] },
+      ],
       lines: [
-        { say: "A boat's velocity relative to the bank is its velocity relative to the water, plus the velocity of the water. In part one, everything moved along one line.", show: 'title' },
-        { say: 'Now the boat points across the river, while the current flows along it. The two velocities are at right angles.' },
+        { say: 'A boat sets off from one bank of a river, pointing straight across.', show: ['hook', 'river.0'] },
+        { say: 'But the whole river is flowing along, carrying the water, and the boat with it.', show: 'river.1' },
+        { say: 'So where on the far bank will the boat land?', show: 'hook.question' },
+        { say: 'In part one, everything moved along one line. Now the two velocities are at right angles. By the end of this video, you will be able to say where the boat lands, and which way to point it to land straight across.' },
       ],
     },
     {
       chapter: 'Pointing straight across',
       layout: 'split',
       leftWidth: 540,
-      left: [across],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'pointing straight across' }, across],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'A river is **100 m** wide and flows at **3 m/s**. A boat that moves at **5 m/s** through the water points straight across.' },
         { kind: 'math', id: 'time', size: 'md', lines: ['\\adj{\\text{Crossing time: } t = \\dfrac{100}{5} = 20\\ \\text{s}}'] },
@@ -86,7 +92,7 @@ const video: Explainer = {
         { kind: 'math', id: 'speed', size: 'md', lines: ['\\good{v = \\sqrt{5^2 + 3^2} = 5.83\\ \\text{m/s}}'] },
       ],
       lines: [
-        { say: 'A river is a hundred metres wide, and flows at three metres per second. A boat that moves at five metres per second through the water points straight across.', show: ['sim', 'q'] },
+        { say: 'A river is a hundred metres wide, and flows at three metres per second. A boat that moves at five metres per second through the water points straight across.', show: ['step', 'sim', 'q'] },
         { say: "The blue arrow is the boat's velocity relative to the water. The pink arrow is the current, drawn from its tip. The green arrow closes the triangle. It is the boat's velocity relative to the bank.", show: ['sim.own', 'sim.velocity'], play: 'sim.name' },
         { say: 'Watch where the boat really goes.', show: ['sim.trail', 'sim.strobe', 'sim.clock'], play: 'sim.go', playDelay: 1.4 },
         { say: 'The boat pointed straight across the whole way. Yet it travelled along the green arrow, and landed downstream.', focus: 'sim.boat' },
@@ -99,7 +105,7 @@ const video: Explainer = {
       chapter: 'Landing directly opposite',
       layout: 'split',
       leftWidth: 540,
-      left: [upstream],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'landing directly opposite' }, upstream],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'To land **directly opposite**, the boat must point partly **upstream**.' },
         { kind: 'math', id: 'head', size: 'md', lines: ['\\adj{5}\\sin\\theta = \\hyp{3}', '\\thc{\\theta = 36.9^\\circ}'] },
@@ -107,7 +113,7 @@ const video: Explainer = {
         { kind: 'math', id: 'long', size: 'md', lines: ['t = \\dfrac{100}{4} = 25\\ \\text{s}'] },
       ],
       lines: [
-        { say: 'What if the boat must land directly opposite? Then it has to point partly upstream, so that part of its own velocity cancels the current.', show: ['sim', 'q', 'sim.own', 'sim.velocity'], play: 'sim.name' },
+        { say: 'What if the boat must land directly opposite? Then it has to point partly upstream, so that part of its own velocity cancels the current.', show: ['step', 'sim', 'q', 'sim.own', 'sim.velocity'], play: 'sim.name' },
         { say: 'Now the blue arrow is the hypotenuse of the triangle. Its upstream part must equal the current: five sine theta equals three. So theta is 36.9 degrees, upstream from straight across.', show: ['head', 'sim.angle'] },
         { say: 'What is left to carry the boat across? The square root of five squared minus three squared: four metres per second.', show: 'slow' },
         { say: 'Watch it cross.', show: ['sim.trail', 'sim.strobe', 'sim.clock'], hide: 'sim.angle', play: 'sim.go', playDelay: 1.2 },
@@ -118,14 +124,14 @@ const video: Explainer = {
       chapter: 'Which way is faster?',
       layout: 'split',
       leftWidth: 540,
-      left: [both],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'which way is faster?' }, both],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'Boat **A** points straight across. Boat **B** points upstream.' },
         { kind: 'text', id: 'ra', size: 'md', md: '**A** crosses in **20 s**, and lands **60 m** downstream.' },
         { kind: 'text', id: 'rb', size: 'md', md: '**B** lands directly opposite, and takes **25 s**.' },
       ],
       lines: [
-        { say: 'Here are both boats, leaving together. Boat A points straight across. Boat B points upstream. Which one reaches the far bank first?', show: ['sim', 'q', 'sim.velocity'] },
+        { say: 'Here are both boats, leaving together. Boat A points straight across. Boat B points upstream. Which one reaches the far bank first?', show: ['step', 'sim', 'q', 'sim.velocity'] },
         { say: 'Watch the race.', show: ['sim.trail', 'sim.strobe', 'sim.clock'], play: 'sim.go', playDelay: 1.2 },
         { say: 'Boat A wins. All of its own velocity points across, so it crosses in twenty seconds, and lands sixty metres downstream.', show: 'ra', focus: 'sim.a' },
         { say: 'Boat B lands exactly opposite, and pays for it with a slower crossing. So the current changes where a boat lands. It cannot change how long a boat that points straight across takes.', show: 'rb', focus: 'sim.b' },
@@ -150,26 +156,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Pointing straight across, a boat is **carried downstream**',
-            'Crossing time $= \\dfrac{\\text{width}}{\\text{boat speed}}$, and drift $=$ current $\\times$ time',
-            'Speed relative to the bank $= \\sqrt{v_{\\text{boat}}^2 + v_{\\text{current}}^2}$',
-            'To travel straight across, point upstream: $\\sin\\theta = \\dfrac{v_{\\text{current}}}{v_{\\text{boat}}}$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['point straight across', '→', 'carried downstream'],
+            ['time', '=', 'width', '÷', 'boat speed', '·', 'drift', '=', 'current × time'],
+            ['speed to the bank', '→', 'Pythagoras'],
+            ['land opposite', '→', 'point upstream', '·', 'sin θ = current ÷ boat'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A boat that points straight across a current is carried downstream.', show: 'sum.0' },
-        { say: "Its crossing time is the width divided by the boat's own speed, and its drift is the current times that time.", show: 'sum.1' },
-        { say: 'Its speed relative to the bank comes from Pythagoras, because the two velocities are at right angles.', show: 'sum.2' },
-        { say: "And to travel straight across, the boat points upstream, at the angle whose sine is the current's speed divided by the boat's speed.", show: 'sum.3' },
+        { say: 'So, to recap. A boat that points straight across a current is carried downstream.', show: ['step', 'recap.0'] },
+        { say: 'Its crossing time is the width divided by the boat’s own speed, and its drift is the current times that time.', show: 'recap.1' },
+        { say: 'Its speed relative to the bank comes from Pythagoras, because the two velocities are at right angles.', show: 'recap.2' },
+        { say: 'And to travel straight across, the boat points upstream, at the angle whose sine is the current’s speed divided by the boat’s speed.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the river',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the river', md: 'It lands downstream.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['across', '→', 'set by the boat'], ['along', '→', 'set by the current']] },
+      ],
+      lines: [
+        { say: 'Now back to the boat that pointed straight across. The boat’s own speed decides how long it takes to cross.', show: ['end', 'ans.0'] },
+        { say: 'All that time, the current carries it downstream. So it lands downstream of the point opposite, by the current’s speed times the crossing time.', show: 'ans.1' },
+        { say: 'Ferry pilots know this well. To arrive opposite, they point a little upstream, so the current and the boat together carry them straight across.' },
       ],
     },
   ],
