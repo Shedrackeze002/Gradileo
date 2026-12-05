@@ -25,14 +25,19 @@ test('the question screen grows on a large display and returns to normal size on
   const errors = trackErrors(page);
   await openQuiz(page);
 
-  // A laptop-sized window keeps the normal size.
+  // A tablet-sized window keeps the normal size.
+  await page.setViewportSize({ width: 820, height: 1180 });
   expect(await rootPx(page)).toBe(16);
-  const laptopCard = await width(page, 'main .card');
+  const tabletCard = await width(page, 'main .card');
+
+  // A laptop, or a monitor at 125% to 150% Windows scaling, already grows.
+  await page.setViewportSize({ width: 1355, height: 1325 });
+  expect(await rootPx(page)).toBeGreaterThan(19);
 
   // A wide 1440p monitor: bigger text, a wider column, and every question number on show.
   await page.setViewportSize({ width: 2560, height: 1440 });
-  expect(await rootPx(page)).toBeGreaterThan(27);
-  expect(await width(page, 'main .card')).toBeGreaterThan(laptopCard * 1.4);
+  expect(await rootPx(page)).toBeGreaterThan(30);
+  expect(await width(page, 'main .card')).toBeGreaterThan(tabletCard * 1.4);
   const strip = page.getByRole('button', { name: 'Question 1', exact: true }).locator('..');
   expect(await strip.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
   await expectNoHorizontalScroll(page);

@@ -238,6 +238,13 @@
   html.focus-scale {
     font-size: clamp(100%, min(1.1vw, 2.4vh), 200%);
   }
+  /* From laptop width up the screen grows sooner, so a laptop or a monitor at 125% or 150%
+     Windows scaling (about 1280 to 1440 CSS pixels wide) is not left at the phone size. */
+  @media (min-width: 1024px) {
+    html.focus-scale {
+      font-size: clamp(100%, min(1.45vw, 2.6vh), 200%);
+    }
+  }
 }
 
 @layer components {
