@@ -129620,6 +129620,69 @@
       }
     ]
   },
+  "p30-1-3-c": {
+    "lessonId": "p30-1-3",
+    "title": "Semi vs Semi: A Head-On Crash",
+    "duration": 433,
+    "voice": "af_heart",
+    "chapters": [
+      {
+        "title": "Introduction",
+        "t": 0
+      },
+      {
+        "title": "The forces",
+        "t": 41.344
+      },
+      {
+        "title": "The speeds",
+        "t": 72.181
+      },
+      {
+        "title": "The momentum",
+        "t": 113.997
+      },
+      {
+        "title": "How hard they push",
+        "t": 162.17
+      },
+      {
+        "title": "Loaded against empty",
+        "t": 201.346
+      },
+      {
+        "title": "Who feels it more",
+        "t": 238.795
+      },
+      {
+        "title": "Your turn",
+        "t": 305.362
+      },
+      {
+        "title": "Recap",
+        "t": 353.521
+      },
+      {
+        "title": "The crash at Crush",
+        "t": 383.855
+      }
+    ],
+    "cues": [
+      {
+        "id": "p30-1-3-c:q",
+        "t": 326.565,
+        "prompt": "A 30,000 kg semi moving east at 20 m/s hits a 20,000 kg semi moving west at 20 m/s, head on, and they lock together. What is the velocity of the wreck just after the crash?",
+        "choices": [
+          "$0$ m/s",
+          "$4$ m/s east",
+          "$4$ m/s west",
+          "$20$ m/s east"
+        ],
+        "answer": 1,
+        "working": "Total momentum: $30{,}000 \\times 20 + 20{,}000 \\times (-20) = 200{,}000$ kg·m/s, so $v = 200{,}000 \\div 50{,}000 = 4$ m/s east."
+      }
+    ]
+  },
   "p30-1-4": {
     "lessonId": "p30-1-4",
     "title": "Kinetic Energy in Collisions",

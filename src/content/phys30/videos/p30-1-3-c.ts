@@ -136,7 +136,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Why does the wreck stop dead? Momentum tells us. Momentum is mass times velocity, and the bars under the road show it for each truck.', show: ['step', 'sim', 'sim.bars'] },
+        { say: 'Why does the wreck stop dead? Momentum tells us. Momentum is mass times velocity, and the bars under the road show it for each truck.', show: ['step', 'sim', 'sim.bars'], play: 'sim.come', playDelay: 1.5 },
         { say: 'Truck A has 32,000 times fifteen, which is positive 480,000 kilogram metres per second. Truck B has just as much, but it points the other way, so it is negative 480,000.', show: 'p' },
         { say: 'Add them, and the total is zero. In a crash, the total momentum stays the same, so it is still zero afterwards. Watch the total bar as they hit.', show: 'sim.total', play: 'sim.all', playDelay: 2.5 },
         { say: 'A wreck with no momentum is not moving. That is why it stops right where the trucks met.', focus: 'sim.total' },
@@ -193,8 +193,8 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Watch what happens, in slow motion.', show: ['step', 'sim', 'sim.velocity', 'sim.bars'], play: 'sim.all', playDelay: 0.4 },
-        { say: 'Before the crash, the loaded truck has 480,000 kilogram metres per second, and the empty one has negative 240,000, so the total is positive 240,000.', show: 'sim.total' },
+        { say: 'Now look at the momentum bars. Before the crash, the loaded truck has 480,000 kilogram metres per second, and the empty one has negative 240,000, so the total is positive 240,000.', show: ['step', 'sim', 'sim.velocity', 'sim.bars', 'sim.total'], play: 'sim.come', playDelay: 0.5 },
+        { say: 'Now watch the crash, in slow motion.', play: 'sim.all', playDelay: 0.4 },
         { say: 'After they lock together, the whole wreck of 48,000 kilograms still carries 240,000. Divide, and it moves off at five metres per second, the way the loaded truck was going.', focus: 'sim.total' },
         { say: 'So the loaded truck\'s velocity changed by ten metres per second.', show: 'dv.0' },
         { say: 'The empty truck was stopped and then shoved backwards: a change of twenty metres per second. That is twice as much.', show: 'dv.1' },
