@@ -243,7 +243,7 @@ function AllDone() {
 }
 
 export function WorkRow({ w }: { w: StudentWork }) {
-  const due = dueLabel(w.assignment.dueAt);
+  const due = dueLabel(w.assignment.dueAt, w.best);
   return (
     <Link to={`/s/work/${w.assignment.id}`} className="flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-2">
       <TypeIcon type={w.assignment.type} />

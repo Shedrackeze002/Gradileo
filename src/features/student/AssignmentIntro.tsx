@@ -65,10 +65,18 @@ export default function AssignmentIntro() {
         eyebrow={TYPE_LABEL[as.type]}
         title={as.title}
         subtitle={
-          <span className={cn(due.tone === 'overdue' ? 'text-bad-ink' : due.tone === 'urgent' ? 'text-warn-ink' : '')}>
-            {/* "Due today at 3:00 PM · Fri, Nov 13 at 3:00 PM" adds the date; "Due Fri, Nov 13" would only repeat it. */}
-            {as.dueAt && !/today|tomorrow|Overdue|Was due/.test(due.text) ? `Due ${fmtDateTime(as.dueAt)}` : `${due.text}${as.dueAt ? ` · ${fmtDateTime(as.dueAt)}` : ''}`}
-          </span>
+          best ? (
+            // Handed in: the due date is only for reference, so it is never shown as overdue.
+            <span>
+              {as.dueAt ? `${new Date(as.dueAt) < new Date() ? 'Was due' : 'Due'} ${fmtDateTime(as.dueAt)} · ` : ''}
+              {best.late ? 'Submitted late' : 'Submitted'}
+            </span>
+          ) : (
+            <span className={cn(due.tone === 'overdue' ? 'text-bad-ink' : due.tone === 'urgent' ? 'text-warn-ink' : '')}>
+              {/* "Due today at 3:00 PM · Fri, Nov 13 at 3:00 PM" adds the date; "Due Fri, Nov 13" would only repeat it. */}
+              {as.dueAt && !/today|tomorrow|Overdue|Was due/.test(due.text) ? `Due ${fmtDateTime(as.dueAt)}` : `${due.text}${as.dueAt ? ` · ${fmtDateTime(as.dueAt)}` : ''}`}
+            </span>
+          )
         }
       />
 
