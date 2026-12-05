@@ -87,6 +87,7 @@ const video: Explainer = {
   id: 'p30-2-8-b',
   lessonId: 'p30-2-8',
   title: 'Charges Moving in Circles',
+  style: 'paper',
   thumbnailTitle: 'Charges in Circles',
   thumbnail: 'ring',
   summary:
@@ -94,18 +95,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'Charges Moving in Circles', subtitle: 'The magnetic force as a centripetal force' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Charges Moving in Circles', md: 'A mass spectrometer can tell apart atoms that differ by two neutrons.', question: 'How does a magnet sort atoms by mass?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['carbon-12', '·', 'carbon-14', '→', { text: 'which is which?', on: true }]] },
+      ],
       lines: [
-        { say: 'A magnetic force never speeds a charge up, and never slows it down. It only turns it.', show: 'title' },
-        { say: 'So what path does a charge follow, when the force on it keeps turning it, at the same rate, for ever?' },
+        { say: 'Carbon-12 and carbon-14 atoms are chemically the same. One just has two extra neutrons.', show: 'hook' },
+        { say: 'A machine called a mass spectrometer can still separate them, one atom at a time.', show: 'x' },
+        { say: 'It does it with a magnet. How does a magnet sort atoms by their mass?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to find the radius and the period of a charge moving in a magnetic field, and see how the machine works.' },
       ],
     },
     {
       chapter: 'A circle',
       layout: 'center',
-      main: [ring, { kind: 'math', id: 'm', size: 'md', lines: ['qvB = \\dfrac{mv^2}{r} \\qquad \\text{so} \\qquad r = \\thc{\\dfrac{mv}{qB}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a circle' }, ring, { kind: 'math', id: 'm', size: 'md', lines: ['qvB = \\dfrac{mv^2}{r} \\qquad \\text{so} \\qquad r = \\thc{\\dfrac{mv}{qB}}'] }],
       lines: [
-        { say: 'Send a proton across a uniform magnetic field. The force on it has a constant size, and is always at right angles to its velocity. That is exactly what circular motion needs.', show: ['ring', 'ring.magnetic', 'ring.velocity', 'ring.force', 'ring.trail'], play: 'ring.go', playDelay: 1.5 },
+        { say: 'Send a proton across a uniform magnetic field. The force on it has a constant size, and is always at right angles to its velocity. That is exactly what circular motion needs.', show: ['step', 'ring', 'ring.magnetic', 'ring.velocity', 'ring.force', 'ring.trail'], play: 'ring.go', playDelay: 1.5 },
         { say: 'So the proton goes round a circle, at a steady speed. The magnetic force points to the centre all the way round. It is the centripetal force.', show: 'ring.radius', play: 'ring.on' },
         { say: 'Set the magnetic force equal to the centripetal force. q v B equals m v squared over r. One v cancels, and the radius is m v over q B.', show: 'm' },
         { say: 'This proton moves at 3.0 times ten to the six metres per second, in a field of 0.50 teslas. Its circle has a radius of 6.3 centimetres.', focus: 'ring.p' },
@@ -114,12 +120,12 @@ const video: Explainer = {
     {
       chapter: 'What sets the radius?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'what sets the radius?' },
         two(380),
         { kind: 'math', id: 'r', size: 'md', lines: ['r = \\dfrac{mv}{qB} = \\dfrac{1.67 \\times 10^{-27} \\times 3.0 \\times 10^{6}}{1.60 \\times 10^{-19} \\times 0.50} = \\thc{0.063\\ \\text{m}}'] },
       ],
       lines: [
-        { say: 'Here are two protons in the same field. The one on the left moves twice as fast as the one on the right.', show: ['two', 'two.magnetic', 'two.velocity'] },
+        { say: 'Here are two protons in the same field. The one on the left moves twice as fast as the one on the right.', show: ['step', 'two', 'two.magnetic', 'two.velocity'] },
         { say: 'The radius is m v over q B, so twice the speed gives a circle twice as large. A heavier particle would follow a larger circle too.', show: ['two.trail', 'two.radius'], play: 'two.go' },
         { say: 'For the faster proton, the mass times the speed, divided by the charge times the field, is 0.063 metres.', show: 'r' },
         { say: 'Now make the field twice as strong. Both circles shrink to half the size. A stronger field, or a larger charge, gives a tighter circle.', hide: 'r', play: 'two.strong', playDelay: 0.5 },
@@ -128,7 +134,7 @@ const video: Explainer = {
     {
       chapter: 'The time for one circle',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the time for one circle' },
         two(330),
         {
           kind: 'math',
@@ -138,7 +144,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Watch the two protons again, and see when each one gets back to its start.', show: ['two', 'two.magnetic', 'two.velocity', 'two.trail'], play: 'two.go', playDelay: 1.5 },
+        { say: 'Watch the two protons again, and see when each one gets back to its start.', show: ['step', 'two', 'two.magnetic', 'two.velocity', 'two.trail'], play: 'two.go', playDelay: 1.5 },
         { say: 'They finish together. The time for one circle is the distance round, two pi r, divided by the speed. Put in r equals m v over q B, and the speed cancels. The period is two pi m over q B.', caption: 'They finish together. The time for one circle is the distance round, 2πr, divided by the speed. Put in r = mv ÷ qB, and the speed cancels. The period is 2πm ÷ qB.', show: 't.0' },
         { say: 'A faster particle has further to go, but it takes the same time. For a proton in this field, one circle takes 1.31 times ten to the negative seven seconds. That is nearly eight million circles each second.', show: 't.1', play: 'two.again' },
       ],
@@ -146,12 +152,12 @@ const video: Explainer = {
     {
       chapter: 'The mass spectrometer',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the mass spectrometer' },
         spectrometer,
         { kind: 'math', id: 'k', size: 'md', lines: ['m = \\dfrac{qBr}{v} = \\dfrac{1.60 \\times 10^{-19} \\times 0.40 \\times 0.156}{3.0 \\times 10^{5}} = \\thc{3.33 \\times 10^{-26}\\ \\text{kg}}'] },
       ],
       lines: [
-        { say: 'A mass spectrometer uses these circles to measure the masses of atoms. The atoms are ionized, so that each has a charge, and a velocity selector lets through only one speed.', show: ['spec', 'spec.magnetic'] },
+        { say: 'A mass spectrometer uses these circles to measure the masses of atoms. The atoms are ionized, so that each has a charge, and a velocity selector lets through only one speed.', show: ['step', 'spec', 'spec.magnetic'] },
         { say: 'The ions enter a magnetic field, and each follows a semicircle to a detector. Here are two kinds of neon ion, with the same charge and the same speed.', show: ['spec.trail', 'spec.radius'], play: 'spec.go', playDelay: 3 },
         { say: 'The heavier ion follows the larger circle, and lands further along. The two kinds of neon have been sorted by mass.', focus: 'spec.b' },
         { say: 'Measure the radius, and the mass follows. m equals q B r over v. The first ion had a radius of 0.156 metres, which gives 3.33 times ten to the negative twenty-six kilograms. That is 20 atomic mass units: neon-20.', show: 'k' },
@@ -176,28 +182,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A charge that crosses a uniform magnetic field goes round a **circle**, at a steady speed',
-            'The magnetic force is the centripetal force: $qvB = \\dfrac{mv^2}{r}$',
-            'The radius is $r = \\dfrac{mv}{qB}$',
-            'The period, $T = \\dfrac{2\\pi m}{qB}$, does **not** depend on the speed',
-            'A mass spectrometer sorts ions by mass: $m = \\dfrac{qBr}{v}$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['across a uniform B', '→', 'a circle, steady speed'],
+            ['magnetic force', '=', 'centripetal force'],
+            [{ text: 'r = m v ÷ q B', on: true }],
+            ['T = 2π m ÷ q B', '→', 'not on speed'],
+            ['spectrometer', '→', 'sorts by mass'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A charge that crosses a uniform magnetic field goes round a circle, at a steady speed.', show: 'sum.0' },
-        { say: 'The magnetic force is the centripetal force.', show: 'sum.1' },
-        { say: 'The radius is m v over q B: larger for a faster or heavier particle, and smaller in a stronger field.', show: 'sum.2' },
-        { say: 'The period is two pi m over q B. It does not depend on the speed.', caption: 'The period is 2πm ÷ qB. It does not depend on the speed.', show: 'sum.3' },
-        { say: 'And a mass spectrometer uses the radius to sort ions by their mass.', show: 'sum.4' },
+        { say: 'So, to recap. A charge that crosses a uniform magnetic field goes round a circle, at a steady speed.', show: ['step', 'recap.0'] },
+        { say: 'The magnetic force is the centripetal force.', show: 'recap.1' },
+        { say: 'The radius is m v over q B: larger for a faster or heavier particle, and smaller in a stronger field.', show: 'recap.2' },
+        { say: 'The period is two pi m over q B. It does not depend on the speed.', caption: 'The period is 2πm ÷ qB. It does not depend on the speed.', show: 'recap.3' },
+        { say: 'And a mass spectrometer uses the radius to sort ions by their mass.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the carbon atoms',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the carbon atoms', md: 'Heavier ions swing wider circles.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['same q, v and B', '→', 'r ∝ m'], ['carbon-14', '→', { text: 'the wider circle', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the two carbon atoms. In the machine, each one becomes an ion with the same charge, and they are sent into the magnetic field at the same speed.', show: ['end', 'ans.0'] },
+        { say: 'The radius is m v over q B. With the same charge, speed and field, the radius depends only on the mass, so the heavier carbon-14 ions swing round a slightly wider circle and land in a different place.', show: 'ans.1' },
+        { say: 'Counting the carbon-14 atoms this way is how scientists date bones, wood and cloth that are thousands of years old.' },
       ],
     },
   ],

@@ -93,6 +93,7 @@ const video: Explainer = {
   id: 'p30-3-5',
   lessonId: 'p30-3-5',
   title: "Young's Double-Slit Experiment",
+  style: 'paper',
   thumbnailTitle: 'The Double Slit',
   thumbnail: 'y',
   summary:
@@ -100,18 +101,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electromagnetic Radiation', title: "Young's Double-Slit Experiment", subtitle: 'Light added to light can make darkness' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Young’s Double-Slit Experiment', md: 'Thomas Young shone light through two narrow slits.', question: 'How can light added to light make darkness?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['light', '+', 'light', '→', { text: 'dark?', on: true }]] },
+      ],
       lines: [
-        { say: 'For more than a century, physicists argued about what light is. Isaac Newton pictured a stream of tiny particles. Christiaan Huygens pictured a wave.', show: 'title' },
-        { say: 'Mirrors and lenses could not settle it, since both pictures explain reflection and refraction. In eighteen oh one, Thomas Young settled it, with two narrow slits.', caption: 'Mirrors and lenses could not settle it, since both pictures explain reflection and refraction. In 1801, Thomas Young settled it, with two narrow slits.' },
+        { say: 'More than two hundred years ago, Thomas Young let sunlight through two narrow slits, very close together, and onto a screen.', show: 'hook' },
+        { say: 'He expected two bright strips. Instead he saw a row of bright and dark stripes.', show: 'x' },
+        { say: 'In the dark stripes, light from both slits was arriving, and yet there was darkness. How can light added to light make darkness?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to explain the stripes, and use them to measure the wavelength of light.' },
       ],
     },
     {
       chapter: 'Diffraction',
       layout: 'center',
-      main: [gap],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'diffraction' }, gap],
       lines: [
-        { say: 'Start with water waves, seen from above. They arrive at a wall with a gap in it. Beyond the gap, the waves spread out a little, into the region behind the wall. This spreading is called diffraction.', show: 'gap', play: 'gap.a' },
+        { say: 'Start with water waves, seen from above. They arrive at a wall with a gap in it. Beyond the gap, the waves spread out a little, into the region behind the wall. This spreading is called diffraction.', show: ['step', 'gap'], play: 'gap.a' },
         { say: 'This gap is much wider than the wavelength. So the waves carry almost straight on, and only their edges bend.', play: 'gap.b' },
         { say: 'Now make the gap narrower. The narrower the gap, the more the waves spread. When the gap is about as wide as the wavelength, they spread in every direction.', play: 'gap.narrow' },
         { say: 'The wavelength of light is less than a thousandth of a millimetre. So light spreads like this only through a very narrow slit. That is why we do not see light bend round corners, and why shadows look sharp.', play: 'gap.on' },
@@ -120,9 +126,9 @@ const video: Explainer = {
     {
       chapter: 'Two slits',
       layout: 'center',
-      main: [young],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'two slits' }, young],
       lines: [
-        { say: 'Young sent light of one colour through two narrow slits, close together. The light diffracts at each slit. So two sets of waves spread out, in step, and overlap.', show: 'y', play: 'y.a' },
+        { say: 'Young sent light of one colour through two narrow slits, close together. The light diffracts at each slit. So two sets of waves spread out, in step, and overlap.', show: ['step', 'y'], play: 'y.a' },
         { say: 'Where two waves meet, they add. Where crest meets crest, they make a larger wave. That is constructive interference. Where crest meets trough, they cancel. That is destructive interference.', show: 'y.pattern', play: 'y.b' },
         { say: 'So the screen does not show two bright lines. It shows a row of bright and dark bands, called fringes.', show: 'y.fringes', play: 'y.c' },
         { say: 'Particles cannot cancel one another. A stream of particles would make just two bright lines. The dark fringes were the evidence that light is a wave.', play: 'y.d' },
@@ -131,9 +137,9 @@ const video: Explainer = {
     {
       chapter: 'Bright or dark?',
       layout: 'center',
-      main: [point],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'bright or dark?' }, point],
       lines: [
-        { say: 'To see why, follow the light to one point on the screen, P. Light reaches P from both slits. At the centre of the screen, the two paths are the same length. So the waves arrive in step, crest with crest, and the centre is bright.', show: ['p', 'p.fringes', 'p.paths', 'p.difference', 'p.traces', 'p.loudness'], play: 'p.a' },
+        { say: 'To see why, follow the light to one point on the screen, P. Light reaches P from both slits. At the centre of the screen, the two paths are the same length. So the waves arrive in step, crest with crest, and the centre is bright.', show: ['step', 'p', 'p.fringes', 'p.paths', 'p.difference', 'p.traces', 'p.loudness'], play: 'p.a' },
         { say: 'Move P up the screen. Now the light from slit two has farther to go. Here, its path is longer by half a wavelength. So a crest from one slit arrives with a trough from the other. They cancel, and this point is dark.', play: 'p.dark' },
         { say: 'Move on. Now the path difference is one whole wavelength. Crests arrive together again, and this is the next bright fringe.', play: 'p.bright' },
         { say: 'And the pattern repeats. One and a half wavelengths: dark. Two wavelengths: bright.', play: 'p.more' },
@@ -156,9 +162,9 @@ const video: Explainer = {
     {
       chapter: 'The fringe spacing',
       layout: 'center',
-      main: [spacing, { kind: 'math', id: 'dx', size: 'md', lines: ['\\Delta x = \\dfrac{\\lambda L}{d}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the fringe spacing' }, spacing, { kind: 'math', id: 'dx', size: 'md', lines: ['\\Delta x = \\dfrac{\\lambda L}{d}'] }],
       lines: [
-        { say: 'Three lengths set the pattern. The distance d between the slits. The distance L from the slits to the screen. And the wavelength of the light. Near the centre, the bright fringes are evenly spaced, a distance delta x apart.', caption: 'Three lengths set the pattern. The distance d between the slits. The distance L from the slits to the screen. And the wavelength of the light. Near the centre, the bright fringes are evenly spaced, a distance Δx apart.', show: ['sp', 'sp.fringes', 'sp.lengths'], play: 'sp.a' },
+        { say: 'Three lengths set the pattern. The distance d between the slits. The distance L from the slits to the screen. And the wavelength of the light. Near the centre, the bright fringes are evenly spaced, a distance delta x apart.', caption: 'Three lengths set the pattern. The distance d between the slits. The distance L from the slits to the screen. And the wavelength of the light. Near the centre, the bright fringes are evenly spaced, a distance Δx apart.', show: ['step', 'sp', 'sp.fringes', 'sp.lengths'], play: 'sp.a' },
         { say: 'The fringe spacing is the wavelength, times L, divided by d.', caption: 'The fringe spacing is the wavelength, times L, divided by d.', show: 'dx.0', play: 'sp.b' },
         { say: 'Bring the slits closer together, and the fringes move apart. A smaller d gives a larger spacing.', play: 'sp.closer' },
         { say: 'Light of a longer wavelength gives wider fringes too. So red light makes wider fringes than blue light.', play: 'sp.colour' },
@@ -169,13 +175,13 @@ const video: Explainer = {
       chapter: 'Measuring a wavelength',
       layout: 'split',
       leftWidth: 540,
-      left: [example],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'measuring a wavelength' }, example],
       right: [
         { kind: 'math', id: 'g', size: 'md', lines: ['d = 0.25\\text{ mm} \\qquad L = 2.0\\text{ m}', '\\Delta x = 4.8\\text{ mm}'] },
         { kind: 'math', id: 'w', size: 'md', lines: ['\\lambda = \\dfrac{\\Delta x \\, d}{L}', '\\lambda = \\dfrac{4.8 \\times 10^{-3} \\times 0.25 \\times 10^{-3}}{2.0}', '\\lambda = \\brand{6.0 \\times 10^{-7}\\text{ m}} = 600\\text{ nm}'] },
       ],
       lines: [
-        { say: 'This is how Young measured the wavelength of light. Two slits are 0.25 millimetres apart. The screen is 2 metres away, and the bright fringes are 4.8 millimetres apart.', show: ['ex', 'ex.fringes', 'ex.lengths', 'g.0', 'g.1'], play: 'ex.a' },
+        { say: 'This is how Young measured the wavelength of light. Two slits are 0.25 millimetres apart. The screen is 2 metres away, and the bright fringes are 4.8 millimetres apart.', show: ['step', 'ex', 'ex.fringes', 'ex.lengths', 'g.0', 'g.1'], play: 'ex.a' },
         { say: 'Rearrange the equation. The wavelength is delta x, times d, divided by L.', caption: 'Rearrange the equation. The wavelength is Δx, times d, divided by L.', show: 'w.0', play: 'ex.b' },
         { say: 'Change every length to metres first. 4.8 millimetres is 4.8 times ten to the negative three metres, and 0.25 millimetres is 0.25 times ten to the negative three metres.', caption: 'Change every length to metres first. 4.8 mm is 4.8 × 10⁻³ m, and 0.25 mm is 0.25 × 10⁻³ m.', show: 'w.1', play: 'ex.c' },
         { say: 'The wavelength is 6.0 times ten to the negative seven metres. That is 600 nanometres, which is orange light.', caption: 'The wavelength is 6.0 × 10⁻⁷ m. That is 600 nm, which is orange light.', show: 'w.2', play: 'ex.d' },
@@ -200,28 +206,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Diffraction**: a wave spreads out after it passes through a gap, most when the gap is about one wavelength wide',
-            'Light from two slits overlaps and makes bright and dark **fringes**',
-            'Bright: path difference $= n\\lambda$. Dark: path difference $= \\left(n - \\tfrac{1}{2}\\right)\\lambda$',
-            'The dark fringes show that light is a **wave**',
-            'Fringe spacing: $\\Delta x = \\dfrac{\\lambda L}{d}$, with every length in metres',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['diffraction', '→', 'greatest when the gap ≈ λ'],
+            ['two slits', '→', 'bright and dark fringes'],
+            ['bright → n λ', '·', 'dark → odd half λ'],
+            ['dark fringes', '→', 'light is a wave'],
+            [{ text: 'Δx = λ L ÷ d', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Diffraction is the spreading of a wave after it passes through a gap. It is greatest when the gap is about one wavelength wide.', show: 'sum.0' },
-        { say: 'Light from two slits overlaps, and makes bright and dark fringes.', show: 'sum.1' },
-        { say: 'A point is bright where the path difference is a whole number of wavelengths, and dark where it is an odd number of half wavelengths.', show: 'sum.2' },
-        { say: 'Particles cannot cancel, so the dark fringes show that light is a wave.', show: 'sum.3' },
-        { say: 'And the fringe spacing is the wavelength, times L, divided by d, with every length in metres.', caption: 'And the fringe spacing is the wavelength, times L, divided by d, with every length in metres.', show: 'sum.4' },
+        { say: 'So, to recap. Diffraction is the spreading of a wave after it passes through a gap. It is greatest when the gap is about one wavelength wide.', show: ['step', 'recap.0'] },
+        { say: 'Light from two slits overlaps, and makes bright and dark fringes.', show: 'recap.1' },
+        { say: 'A point is bright where the path difference is a whole number of wavelengths, and dark where it is an odd number of half wavelengths.', show: 'recap.2' },
+        { say: 'Particles cannot cancel, so the dark fringes show that light is a wave.', show: 'recap.3' },
+        { say: 'And the fringe spacing is the wavelength, times L, divided by d, with every length in metres.', caption: 'And the fringe spacing is the wavelength, times L, divided by d, with every length in metres.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the two slits',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two slits', md: 'Waves can cancel.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['crest', '+', 'trough', '→', 'nothing'], ['path difference ½ λ', '→', { text: 'a dark fringe', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to Young’s screen. Light is a wave, and at a dark fringe, the waves from the two slits arrive exactly out of step.', show: ['end', 'ans.0'] },
+        { say: 'The path from one slit is half a wavelength longer than from the other, so a crest from one arrives with a trough from the other, and they cancel.', show: 'ans.1' },
+        { say: 'Particles of light, as most people then pictured them, could never cancel each other. So the dark stripes were strong evidence that light travels as a wave.' },
       ],
     },
   ],

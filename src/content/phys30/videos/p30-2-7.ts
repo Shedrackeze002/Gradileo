@@ -111,6 +111,7 @@ const video: Explainer = {
   id: 'p30-2-7',
   lessonId: 'p30-2-7',
   title: 'Magnets and Magnetic Fields',
+  style: 'paper',
   thumbnailTitle: 'Magnetic Fields',
   thumbnail: 'field',
   summary:
@@ -118,18 +119,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'Magnets and Magnetic Fields', subtitle: 'A third kind of field' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Magnets and Magnetic Fields', md: 'The north end of a compass needle points north.', question: 'So is the Earth’s north a north pole, or a south pole?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['compass N', '→', 'points north']] },
+      ],
       lines: [
-        { say: 'A compass needle swings round to point north, wherever on the Earth you stand. Sailors used this for hundreds of years before anyone could explain it.', show: 'title' },
-        { say: 'The explanation is a third kind of field. A mass sets up a gravitational field, a charge sets up an electric field, and a magnet sets up a magnetic field.' },
+        { say: 'Hold a compass flat, and its needle swings round until one end points north. That end is called the north pole of the needle.', show: 'hook' },
+        { say: 'And like poles repel, while unlike poles attract.', show: 'x' },
+        { say: 'So what kind of magnetic pole must be sitting near the Earth’s geographic north?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to describe magnetic poles and fields, explain why iron is magnetic, and answer that question.' },
       ],
     },
     {
       chapter: 'Two poles',
       layout: 'center',
-      main: [poles, { kind: 'text', id: 'rule', md: '**Like** poles repel. **Unlike** poles attract.' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'two poles' }, poles, { kind: 'text', id: 'rule', md: '**Like** poles repel. **Unlike** poles attract.' }],
       lines: [
-        { say: 'Every magnet has two poles, called north and south. The north pole is the end that points north when the magnet is free to turn.', show: 'poles' },
+        { say: 'Every magnet has two poles, called north and south. The north pole is the end that points north when the magnet is free to turn.', show: ['step', 'poles'] },
         { say: 'Bring two north poles together, and they push each other apart. Like poles repel.', show: 'poles.force', play: 'poles.like', playDelay: 0.5 },
         { say: 'Now turn one magnet round, so that a south pole faces a north pole. They pull together. Unlike poles attract.', show: 'rule', play: 'poles.unlike', playDelay: 0.5 },
       ],
@@ -137,9 +143,9 @@ const video: Explainer = {
     {
       chapter: 'Poles come in pairs',
       layout: 'center',
-      main: [whole, halves, { kind: 'text', id: 'pairs', md: 'A north pole never exists without a south pole.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'poles come in pairs' }, whole, halves, { kind: 'text', id: 'pairs', md: 'A north pole never exists without a south pole.' }],
       lines: [
-        { say: 'What if you cut a magnet in half? You might expect a north pole on its own, and a south pole on its own.', show: 'whole' },
+        { say: 'What if you cut a magnet in half? You might expect a north pole on its own, and a south pole on its own.', show: ['step', 'whole'] },
         { say: 'You do not get them. You get two complete magnets, each with both poles.', show: 'halves', play: 'halves.part', playDelay: 1.5 },
         { say: 'Poles always come in pairs. This is one way magnetism differs from electricity, where a positive charge can exist without a negative one.', show: 'pairs' },
       ],
@@ -147,9 +153,9 @@ const video: Explainer = {
     {
       chapter: 'The magnetic field',
       layout: 'center',
-      main: [field],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the magnetic field' }, field],
       lines: [
-        { say: 'The space round a magnet holds a magnetic field. Its strength has the symbol B, and it is measured in teslas.', show: 'field' },
+        { say: 'The space round a magnet holds a magnetic field. Its strength has the symbol B, and it is measured in teslas.', show: ['step', 'field'] },
         { say: 'The direction of the field at a point is the way the north end of a small compass points there. Carry a compass round the magnet, and its needle turns as it goes.', show: 'field.compass', play: 'field.tour', playDelay: 3.5 },
         { say: 'Field lines show the whole pattern. Outside the magnet, they leave the north pole and curve round to the south pole.', show: 'field.lines' },
         { say: 'The lines are closest together near the poles, where the field is strongest. And they never cross.' },
@@ -159,9 +165,9 @@ const video: Explainer = {
     {
       chapter: 'Why iron is magnetic',
       layout: 'center',
-      main: [domains, { kind: 'text', id: 'ferro', md: 'Iron, nickel and cobalt are **ferromagnetic**: their domains can be lined up.' }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'why iron is magnetic' }, domains, { kind: 'text', id: 'ferro', md: 'Iron, nickel and cobalt are **ferromagnetic**: their domains can be lined up.' }],
       lines: [
-        { say: 'A magnet attracts iron strongly, but not copper or aluminium. Why? A piece of iron is made of tiny regions called domains, and each domain is a small magnet.', show: 'dom' },
+        { say: 'A magnet attracts iron strongly, but not copper or aluminium. Why? A piece of iron is made of tiny regions called domains, and each domain is a small magnet.', show: ['step', 'dom'] },
         { say: 'In an ordinary piece of iron, the domains point in all directions, and their fields cancel.' },
         { say: 'Bring a magnet near. Its field turns the domains to point the same way, and the iron becomes a magnet itself.', play: 'dom.near', playDelay: 1 },
         { say: 'This is why a magnet picks up a steel paper clip. And heating a magnet, or hammering it, shakes the domains out of line and weakens it.', show: 'ferro' },
@@ -170,9 +176,9 @@ const video: Explainer = {
     {
       chapter: 'The Earth',
       layout: 'center',
-      main: [earth, { kind: 'text', id: 'south', md: 'The magnetic pole near the geographic north is a **south** pole.' }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the earth' }, earth, { kind: 'text', id: 'south', md: 'The magnetic pole near the geographic north is a **south** pole.' }],
       lines: [
-        { say: 'The Earth behaves as if a huge bar magnet lay inside it. Its field reaches far out into space.', show: ['earth', 'earth.lines'] },
+        { say: 'The Earth behaves as if a huge bar magnet lay inside it. Its field reaches far out into space.', show: ['step', 'earth', 'earth.lines'] },
         { say: 'Everywhere on the surface, the north end of a compass needle points along that field, towards the geographic north.', show: 'earth.compass' },
         { say: 'But unlike poles attract. So the pole of the Earth\'s magnet that lies near the geographic north must be a south pole.', show: 'south', focus: 'earth.m' },
       ],
@@ -196,28 +202,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Like** poles repel and **unlike** poles attract; poles always come in pairs',
-            'Magnetic field strength, $B$, is measured in **teslas**',
-            'Field lines leave the **north** pole and curve round to the **south** pole, in closed loops',
-            'Iron is magnetic because its **domains** can be lined up',
-            'The Earth\'s magnetic pole near the geographic north is a **south** pole',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['like → repel', '·', 'unlike → attract'],
+            ['poles', '→', 'always in pairs'],
+            ['B', '→', 'teslas'],
+            ['lines', '→', 'N to S, closed loops'],
+            ['iron', '→', 'its domains line up'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Like poles repel, and unlike poles attract. Poles always come in pairs.', show: 'sum.0' },
-        { say: 'Magnetic field strength is measured in teslas.', show: 'sum.1' },
-        { say: 'Field lines leave the north pole and curve round to the south pole, and every line is a closed loop.', show: 'sum.2' },
-        { say: 'Iron is magnetic because its domains can be lined up.', show: 'sum.3' },
-        { say: 'And the Earth\'s magnetic pole near the geographic north is really a south pole.', show: 'sum.4' },
+        { say: 'So, to recap. Like poles repel, and unlike poles attract. Poles always come in pairs.', show: ['step', 'recap.0'] },
+        { say: 'Magnetic field strength is measured in teslas.', show: 'recap.1' },
+        { say: 'Field lines leave the north pole and curve round to the south pole, and every line is a closed loop.', show: 'recap.2' },
+        { say: 'Iron is magnetic because its domains can be lined up.', show: 'recap.3' },
+        { say: 'And the Earth\'s magnetic pole near the geographic north is really a south pole.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the compass',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the compass', md: 'It is really a south pole.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['N attracts', '→', 'S'], ['near geographic north', '→', { text: 'a south magnetic pole', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the compass. Its north pole is pulled towards the Earth’s geographic north, and unlike poles attract.', show: ['end', 'ans.0'] },
+        { say: 'So the magnetic pole near the geographic north must really be a south pole. We call it the north magnetic pole only because it is in the north.', show: 'ans.1' },
+        { say: 'It does not stay in one place either. In recent decades it has drifted by tens of kilometres a year, so maps that use a compass have to be updated.' },
       ],
     },
   ],

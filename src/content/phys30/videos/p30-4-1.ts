@@ -42,24 +42,30 @@ const video: Explainer = {
   id: 'p30-4-1',
   lessonId: 'p30-4-1',
   title: 'Cathode Rays',
+  style: 'paper',
   thumbnail: 'pl',
   summary:
     'A glow crosses a glass tube with the air pumped out. See what cathode rays do: a cross casts a sharp shadow, a paddle wheel is pushed along, and the beam bends towards a positive plate and in a magnetic field. They are streams of electrons, a part of every atom.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atomic and Nuclear Physics', title: 'Cathode Rays', subtitle: 'The discovery of the electron' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Cathode Rays', md: 'Pump the air out of a glass tube, switch on a high voltage, and the glass glows green.', question: 'What is travelling down the tube?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['empty tube', '+', 'high voltage', '→', { text: 'a green glow', on: true }]] },
+      ],
       lines: [
-        { say: 'For most of the eighteen hundreds, the atom was thought to be the smallest piece of matter, a tiny solid ball that could not be divided.', caption: 'For most of the 1800s, the atom was thought to be the smallest piece of matter, a tiny solid ball that could not be divided.', show: 'title' },
-        { say: 'Then physicists passed electricity through glass tubes, and saw a strange glow.' },
+        { say: 'In the late eighteen hundreds, scientists pumped nearly all of the air out of glass tubes, and connected a high voltage across metal plates at the two ends.', show: 'hook' },
+        { say: 'The far end of the glass began to glow green. Something was streaming out of the negative plate, the cathode, and hitting the glass.', show: 'x' },
+        { say: 'They called it cathode rays. But what was really travelling down the tube?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know the evidence, one experiment at a time, and what it showed about the inside of every atom.' },
       ],
     },
     {
       chapter: 'A glow in a tube',
       layout: 'center',
-      main: [glow],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a glow in a tube' }, glow],
       lines: [
-        { say: 'A cathode ray tube is a sealed glass tube with two metal plates inside. The negative plate is called the cathode, and the positive plate is the anode.', show: ['glow', 'glow.names'], play: 'glow.a' },
+        { say: 'A cathode ray tube is a sealed glass tube with two metal plates inside. The negative plate is called the cathode, and the positive plate is the anode.', show: ['step', 'glow', 'glow.names'], play: 'glow.a' },
         { say: 'A high voltage is connected across them. With air in the tube, nothing gets far. Whatever leaves the cathode strikes gas molecules on the way.', play: 'glow.on' },
         { say: 'So almost all of the air is pumped out. Now rays leave the cathode, cross the tube, and make the far end glow.', play: 'glow.pump' },
         { say: 'They were named cathode rays. But what are they?', play: 'glow.d' },
@@ -68,27 +74,27 @@ const video: Explainer = {
     {
       chapter: 'Straight lines',
       layout: 'center',
-      main: [shadow],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'straight lines' }, shadow],
       lines: [
-        { say: 'Experiments showed how the rays behave. First, stand a metal cross in their way. It casts a sharp shadow on the end of the tube, so the rays travel in straight lines.', show: ['sh', 'sh.names', 'sh.face'], play: 'sh.up' },
+        { say: 'Experiments showed how the rays behave. First, stand a metal cross in their way. It casts a sharp shadow on the end of the tube, so the rays travel in straight lines.', show: ['step', 'sh', 'sh.names', 'sh.face'], play: 'sh.up' },
         { say: 'Fold the cross down, and the whole end glows again.', play: 'sh.down' },
       ],
     },
     {
       chapter: 'Mass and momentum',
       layout: 'center',
-      main: [wheel],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'mass and momentum' }, wheel],
       lines: [
-        { say: 'Second, put a light paddle wheel in their path. When the voltage is switched on, the wheel starts to turn, and it rolls away from the cathode.', show: ['pw', 'pw.names'], play: 'pw.go' },
+        { say: 'Second, put a light paddle wheel in their path. When the voltage is switched on, the wheel starts to turn, and it rolls away from the cathode.', show: ['step', 'pw', 'pw.names'], play: 'pw.go' },
         { say: 'Something is pushing it. So the rays are made of particles, which have mass and carry momentum.', play: 'pw.on' },
       ],
     },
     {
       chapter: 'Negative charge',
       layout: 'center',
-      main: [plates],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'negative charge' }, plates],
       lines: [
-        { say: 'Third, pass a narrow beam between two charged plates. It bends towards the positive plate, and away from the negative one.', show: ['pl', 'pl.names', 'pl.straight'], play: 'pl.up' },
+        { say: 'Third, pass a narrow beam between two charged plates. It bends towards the positive plate, and away from the negative one.', show: ['step', 'pl', 'pl.names', 'pl.straight'], play: 'pl.up' },
         { say: 'Swap the plates, and the beam bends the other way. So the particles carry a negative charge.', play: 'pl.swap' },
         { say: 'Light and X-rays pass between charged plates without bending. Cathode rays bend, so they cannot be waves of that kind.', play: 'pl.none' },
       ],
@@ -96,25 +102,25 @@ const video: Explainer = {
     {
       chapter: 'In a magnetic field',
       layout: 'center',
-      main: [magnet],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'in a magnetic field' }, magnet],
       lines: [
-        { say: 'Fourth, a magnetic field deflects them. Here the field points into the page, and the beam bends down, at right angles to the field and to its own motion.', show: ['mg', 'mg.names', 'mg.straight'], play: 'mg.in' },
+        { say: 'Fourth, a magnetic field deflects them. Here the field points into the page, and the beam bends down, at right angles to the field and to its own motion.', show: ['step', 'mg', 'mg.names', 'mg.straight'], play: 'mg.in' },
         { say: 'Turn the field round, and the beam bends up. This is exactly what the hand rule of Unit 2 predicts for moving negative charges.', play: 'mg.out' },
       ],
     },
     {
       chapter: 'Always the same',
       layout: 'center',
-      main: [same],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'always the same' }, same],
       lines: [
-        { say: 'Last, the rays are the same whatever metal the cathode is made of, and whatever gas is left in the tube. The beam bends by the same amount every time.', show: ['sm', 'sm.names', 'sm.straight', 'sm.made'], play: 'sm.a' },
+        { say: 'Last, the rays are the same whatever metal the cathode is made of, and whatever gas is left in the tube. The beam bends by the same amount every time.', show: ['step', 'sm', 'sm.names', 'sm.straight', 'sm.made'], play: 'sm.a' },
         { say: 'In eighteen ninety-seven, J. J. Thomson measured the ratio of the charge of the particles to their mass. He found the same value for every metal and every gas, so the particles had to be a part of every atom.', caption: 'In 1897, J. J. Thomson measured the ratio of the charge of the particles to their mass. He found the same value for every metal and every gas, so the particles had to be a part of every atom.', play: 'sm.b' },
       ],
     },
     {
       chapter: 'The electron',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 7, label: 'the electron' },
         {
           kind: 'table',
           id: 't',
@@ -127,7 +133,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Cathode rays', md: 'Cathode rays are streams of fast **electrons**. Each electron has a negative charge, and a mass about 1800 times smaller than the mass of the lightest atom.' },
       ],
       lines: [
-        { say: 'The ratio was about 1,800 times larger than the ratio for a hydrogen ion, which is the lightest ion.', show: ['t', 't.0', 't.1'] },
+        { say: 'The ratio was about 1,800 times larger than the ratio for a hydrogen ion, which is the lightest ion.', show: ['step', 't', 't.0', 't.1'] },
         { say: 'The two carry charges of the same size. So the new particle had to have only about one eighteen-hundredth of the mass.', caption: 'The two carry charges of the same size. So the new particle had to have only about 1/1800 of the mass.' },
         { say: 'It was named the electron. Cathode rays are streams of fast electrons.', show: 'def' },
       ],
@@ -135,9 +141,9 @@ const video: Explainer = {
     {
       chapter: "Thomson's atom",
       layout: 'center',
-      main: [pudding],
+      main: [{ kind: 'step', id: 'step', n: 8, label: 'thomson’s atom' }, pudding],
       lines: [
-        { say: 'So atoms have parts. But an atom has no charge overall, so the negative electrons must be balanced by positive charge somewhere.', show: 'pp', play: 'pp.a' },
+        { say: 'So atoms have parts. But an atom has no charge overall, so the negative electrons must be balanced by positive charge somewhere.', show: ['step', 'pp'], play: 'pp.a' },
         { say: 'Thomson pictured the atom as a soft ball of positive charge, with the electrons dotted through it, like raisins in a bun.', show: 'pp.names', play: 'pp.b' },
         { say: 'It is called the plum pudding model. The next lesson puts it to the test.', play: 'pp.c' },
       ],
@@ -161,28 +167,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Cathode rays leave the **cathode** and travel in straight lines',
-            'They push a paddle wheel, so they are particles with **mass** and **momentum**',
-            'They bend towards a positive plate, so they are **negative**',
-            'They are the same for every metal and gas: **electrons** are a part of every atom',
-            'Thomson pictured the atom as a ball of positive charge with electrons dotted through it',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['cathode rays', '→', 'straight lines'],
+            ['push a paddle wheel', '→', 'mass and momentum'],
+            ['bend to +', '→', 'negative charge'],
+            ['every metal, every gas', '→', { text: 'electrons', on: true }],
+            ['Thomson', '→', 'positive ball, electrons dotted in'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Cathode rays leave the cathode, and travel in straight lines.', show: 'sum.0' },
-        { say: 'They push a paddle wheel, so they are particles with mass and momentum.', show: 'sum.1' },
-        { say: 'They bend towards a positive plate, so they carry a negative charge.', show: 'sum.2' },
-        { say: 'They are the same for every metal and every gas. They are electrons, and electrons are a part of every atom.', show: 'sum.3' },
-        { say: 'And Thomson pictured the atom as a ball of positive charge, with the electrons dotted through it.', show: 'sum.4' },
+        { say: 'So, to recap. Cathode rays leave the cathode, and travel in straight lines.', show: ['step', 'recap.0'] },
+        { say: 'They push a paddle wheel, so they are particles with mass and momentum.', show: 'recap.1' },
+        { say: 'They bend towards a positive plate, so they carry a negative charge.', show: 'recap.2' },
+        { say: 'They are the same for every metal and every gas. They are electrons, and electrons are a part of every atom.', show: 'recap.3' },
+        { say: 'And Thomson pictured the atom as a ball of positive charge, with the electrons dotted through it.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the tube',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the tube', md: 'A stream of electrons.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['cathode rays', '=', 'electrons'], ['electrons', '→', { text: 'inside every atom', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the glowing tube. The rays had mass, carried negative charge, and were the same whatever the metal or the gas. They were a stream of tiny particles, which we now call electrons.', show: ['end', 'ans.0'] },
+        { say: 'J. J. Thomson showed this in eighteen ninety-seven. It was the first time anyone had found a particle smaller than an atom.', caption: 'J. J. Thomson showed this in 1897. It was the first time anyone had found a particle smaller than an atom.', show: 'ans.1' },
+        { say: 'For most of the next century, the same kind of tube made the pictures in televisions, with a beam of electrons painting the screen.' },
       ],
     },
   ],

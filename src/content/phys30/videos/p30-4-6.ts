@@ -35,24 +35,30 @@ const video: Explainer = {
   id: 'p30-4-6',
   lessonId: 'p30-4-6',
   title: 'Half-Life',
+  style: 'paper',
   thumbnail: 'io',
   summary:
     'Nobody can say when one nucleus will decay, but a sample follows a regular pattern. Watch 400 nuclei decay at random while the graph of the number left draws itself, see why half are left after each half-life, and use the decay equation for whole half-lives, for times in between, and to find a half-life.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atomic and Nuclear Physics', title: 'Half-Life', subtitle: 'How a radioactive sample decays' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Half-Life', md: 'Nobody can say when one radioactive nucleus will decay.', question: 'So how can we say how long a sample will last?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['one nucleus', '→', 'random', '·', 'many', '→', 'regular']] },
+      ],
       lines: [
-        { say: 'Nobody can say when one particular unstable nucleus will decay. It might be in the next second, or not for a thousand years.', show: 'title' },
-        { say: 'Yet a sample of them decays in a perfectly regular way. Let us watch one.' },
+        { say: 'Watch a single radioactive nucleus, and you cannot say when it will decay. It might be in the next second, or in a thousand years.', show: 'hook' },
+        { say: 'Yet scientists say that half of a sample of radon-222 will decay in about three point eight days, every time.', show: 'x' },
+        { say: 'If each nucleus is random, how can we say so exactly how long a sample will last?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to use the half-life to work out how much of a sample is left at any time.' },
       ],
     },
     {
       chapter: 'Random, but regular',
       layout: 'center',
-      main: [iodine],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'random, but regular' }, iodine],
       lines: [
-        { say: 'Here are 400 nuclei of iodine-131. Decay is random. Each nucleus has the same chance of decaying in each second, whatever its age, and we cannot tell which one will go next.', show: ['io', 'io.names', 'io.left'], play: 'io.a' },
+        { say: 'Here are 400 nuclei of iodine-131. Decay is random. Each nucleus has the same chance of decaying in each second, whatever its age, and we cannot tell which one will go next.', show: ['step', 'io', 'io.names', 'io.left'], play: 'io.a' },
         { say: 'But in any given time, the same fraction of the nuclei that are left will decay. Watch the number left on a graph, for 8 days.', show: ['io.graph', 'io.ahead'], play: 'io.b' },
         { say: 'Half of the nuclei have decayed. The time for half of the nuclei in a sample to decay is called the half-life. For iodine-131, it is 8 days.', show: 'io.halves', play: 'io.c' },
         { say: 'Now wait for another 8 days. Half of the nuclei that were left decay. So one quarter of the original number remains. The sample has not all gone.', play: 'io.d' },
@@ -63,18 +69,18 @@ const video: Explainer = {
     {
       chapter: 'The decay equation',
       layout: 'center',
-      main: [dose, { kind: 'math', id: 'eq', size: 'md', lines: ['N = N_0 \\left(\\tfrac{1}{2}\\right)^{t/T}', 'N = 80 \\times \\left(\\tfrac{1}{2}\\right)^{24/8} = 80 \\times \\tfrac{1}{8} = \\thc{10\\ \\text{mg}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the decay equation' }, dose, { kind: 'math', id: 'eq', size: 'md', lines: ['N = N_0 \\left(\\tfrac{1}{2}\\right)^{t/T}', 'N = 80 \\times \\left(\\tfrac{1}{2}\\right)^{24/8} = 80 \\times \\tfrac{1}{8} = \\thc{10\\ \\text{mg}}'] }],
       lines: [
-        { say: 'All of this is in one equation. The amount left, N, is the amount at the start, N zero, times one half to the power of t over T. Here t is the time that has passed, and T is the half-life. So t over T counts the half-lives.', caption: 'All of this is in one equation. The amount left, N, is the amount at the start, N₀, times ½ to the power of t/T. Here t is the time that has passed, and T is the half-life. So t/T counts the half-lives.', show: ['mg', 'mg.names', 'mg.left', 'mg.graph', 'mg.ahead', 'eq.0'], play: 'mg.a' },
+        { say: 'All of this is in one equation. The amount left, N, is the amount at the start, N zero, times one half to the power of t over T. Here t is the time that has passed, and T is the half-life. So t over T counts the half-lives.', caption: 'All of this is in one equation. The amount left, N, is the amount at the start, N₀, times ½ to the power of t/T. Here t is the time that has passed, and T is the half-life. So t/T counts the half-lives.', show: ['step', 'mg', 'mg.names', 'mg.left', 'mg.graph', 'mg.ahead', 'eq.0'], play: 'mg.a' },
         { say: 'A sample holds 80 milligrams of iodine-131. How much is left after 24 days? 24 over 8 is 3 half-lives. So the amount is 80 times one eighth, which is 10 milligrams.', caption: 'A sample holds 80 mg of iodine-131. How much is left after 24 days? 24 ÷ 8 is 3 half-lives. So the amount is 80 × 1/8, which is 10 mg.', show: ['eq.1', 'mg.halves'], play: 'mg.b' },
       ],
     },
     {
       chapter: 'Between half-lives',
       layout: 'center',
-      main: [cobalt, { kind: 'math', id: 'c1', size: 'md', lines: ['\\dfrac{t}{T} = \\dfrac{12}{5.3} = 2.2642', 'N = 200 \\times \\left(\\tfrac{1}{2}\\right)^{2.2642} = \\thc{41.63\\ \\text{g}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'between half-lives' }, cobalt, { kind: 'math', id: 'c1', size: 'md', lines: ['\\dfrac{t}{T} = \\dfrac{12}{5.3} = 2.2642', 'N = 200 \\times \\left(\\tfrac{1}{2}\\right)^{2.2642} = \\thc{41.63\\ \\text{g}}'] }],
       lines: [
-        { say: 'The equation also works when the time is not a whole number of half-lives. Cobalt-60 has a half-life of 5.3 years. How much of a 200 gram sample is left after 12 years?', show: ['co', 'co.names', 'co.left', 'co.graph', 'co.ahead', 'co.halves'], play: 'co.a' },
+        { say: 'The equation also works when the time is not a whole number of half-lives. Cobalt-60 has a half-life of 5.3 years. How much of a 200 gram sample is left after 12 years?', show: ['step', 'co', 'co.names', 'co.left', 'co.graph', 'co.ahead', 'co.halves'], play: 'co.a' },
         { say: 'Work out t over T first: 12 over 5.3 is 2.2642 half-lives.', caption: 'Work out t/T first: 12 ÷ 5.3 is 2.2642 half-lives.', show: 'c1.0', play: 'co.b' },
         { say: 'Then raise one half to that power with a calculator, and multiply by 200. That gives 41.63 grams. It is between the 50 grams left after two half-lives and the 25 grams left after three, as it should be.', caption: 'Then raise ½ to that power with a calculator, and multiply by 200. That gives 41.63 g. It is between the 50 g left after two half-lives and the 25 g left after three, as it should be.', show: 'c1.1', play: 'co.c' },
       ],
@@ -82,9 +88,9 @@ const video: Explainer = {
     {
       chapter: 'Working backwards',
       layout: 'center',
-      main: [back, { kind: 'math', id: 'b1', size: 'md', lines: ['\\dfrac{400}{50} = 8 = 2^3', 'T = \\dfrac{45}{3} = \\thc{15\\ \\text{hours}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'working backwards' }, back, { kind: 'math', id: 'b1', size: 'md', lines: ['\\dfrac{400}{50} = 8 = 2^3', 'T = \\dfrac{45}{3} = \\thc{15\\ \\text{hours}}'] }],
       lines: [
-        { say: 'We can also work backwards. The amount of an isotope in a sample falls from 400 milligrams to 50 milligrams in 45 hours. What is its half-life?', caption: 'We can also work backwards. The amount of an isotope in a sample falls from 400 mg to 50 mg in 45 hours. What is its half-life?', show: ['bk', 'bk.left', 'bk.graph'], play: 'bk.a' },
+        { say: 'We can also work backwards. The amount of an isotope in a sample falls from 400 milligrams to 50 milligrams in 45 hours. What is its half-life?', caption: 'We can also work backwards. The amount of an isotope in a sample falls from 400 mg to 50 mg in 45 hours. What is its half-life?', show: ['step', 'bk', 'bk.left', 'bk.graph'], play: 'bk.a' },
         { say: '400 over 50 is 8, and 8 is 2 cubed. So the amount has halved three times: 3 half-lives have passed.', caption: '400 ÷ 50 is 8, and 8 is 2³. So the amount has halved three times: 3 half-lives have passed.', show: ['b1.0', 'bk.halves'], play: 'bk.b' },
         { say: 'Three half-lives take 45 hours, so one half-life is 45 over 3, which is 15 hours.', caption: 'Three half-lives take 45 hours, so one half-life is 45 ÷ 3, which is 15 hours.', show: 'b1.1', play: 'bk.c' },
       ],
@@ -108,28 +114,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Decay is **random** for one nucleus, but a large sample follows a regular pattern',
-            'The **half-life** is the time for half of the nuclei in a sample to decay',
-            'After $n$ half-lives, the fraction left is $\\left(\\tfrac{1}{2}\\right)^{n}$',
-            'For any time: $N = N_0 \\left(\\tfrac{1}{2}\\right)^{t/T}$, where $T$ is the half-life',
-            'The half-life does not depend on temperature, pressure or chemical state',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['one → random', '·', 'many → regular'],
+            ['half-life', '→', 'half decay'],
+            ['n half-lives', '→', '(½)ⁿ left'],
+            [{ text: 'N = N₀ (½)^(t ÷ T)', on: true }],
+            ['temperature, pressure', '→', 'no effect'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Decay is random for one nucleus, but a large sample follows a regular pattern.', show: 'sum.0' },
-        { say: 'The half-life is the time for half of the nuclei in a sample to decay.', show: 'sum.1' },
-        { say: 'After n half-lives, the fraction left is one half to the power of n.', caption: 'After n half-lives, the fraction left is (½)ⁿ.', show: 'sum.2' },
-        { say: 'For any time, N equals N zero times one half to the power of t over T, where T is the half-life.', caption: 'For any time, N = N₀ × (½)^(t/T), where T is the half-life.', show: 'sum.3' },
-        { say: 'And the half-life does not depend on temperature, pressure or chemical state.', show: 'sum.4' },
+        { say: 'So, to recap. Decay is random for one nucleus, but a large sample follows a regular pattern.', show: ['step', 'recap.0'] },
+        { say: 'The half-life is the time for half of the nuclei in a sample to decay.', show: 'recap.1' },
+        { say: 'After n half-lives, the fraction left is one half to the power of n.', caption: 'After n half-lives, the fraction left is (½)ⁿ.', show: 'recap.2' },
+        { say: 'For any time, N equals N zero times one half to the power of t over T, where T is the half-life.', caption: 'For any time, N = N₀ × (½)^(t/T), where T is the half-life.', show: 'recap.3' },
+        { say: 'And the half-life does not depend on temperature, pressure or chemical state.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the sample',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the sample', md: 'Huge numbers make chance predictable.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['1 coin', '→', 'heads or tails?'], ['a million coins', '→', { text: 'about half heads', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the sample. It is like tossing coins. You cannot say how one coin will land, but toss a million, and very close to half will be heads.', show: ['end', 'ans.0'] },
+        { say: 'A sample holds billions upon billions of nuclei, each with the same chance of decaying in a given time. So in one half-life, as near to half of them as anyone could measure have decayed.', show: 'ans.1' },
+        { say: 'Then half of the rest decay in the next half-life, and so on. The randomness of each nucleus is exactly what makes the whole sample so predictable.' },
       ],
     },
   ],

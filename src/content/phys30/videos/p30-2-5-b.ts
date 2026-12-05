@@ -102,24 +102,30 @@ const video: Explainer = {
   id: 'p30-2-5-b',
   lessonId: 'p30-2-5',
   title: 'Millikan\'s Oil Drops',
+  style: 'paper',
   thumbnail: 'oil',
   summary:
     'Robert Millikan measured the charge of the electron with drops of oil hanging between two charged plates. A drop hangs at rest when the electric force balances its weight (qE = mg), which gives its charge, q = mgd ÷ ΔV. Every drop carried a whole number of the same smallest charge: charge is quantized.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'Millikan\'s Oil Drops', subtitle: 'Measuring the charge of one electron' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Millikan’s Oil Drops', md: 'Robert Millikan watched tiny drops of oil through a microscope.', question: 'How could a floating drop measure the charge of one electron?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['oil drop', '+', 'two plates', '→', { text: 'e', on: true }]] },
+      ],
       lines: [
-        { say: 'In nineteen oh nine, Robert Millikan measured the charge of a single electron.', caption: 'In 1909, Robert Millikan measured the charge of a single electron.', show: 'title' },
-        { say: 'He did it with a mist of tiny oil drops, two metal plates, and a microscope.' },
+        { say: 'In nineteen oh nine, Robert Millikan sprayed a fine mist of oil between two metal plates, and watched the drops through a microscope.', caption: 'In 1909, Robert Millikan sprayed a fine mist of oil between two metal plates, and watched the drops through a microscope.', show: 'hook' },
+        { say: 'Some of the drops had picked up a small electric charge.', show: 'x' },
+        { say: 'By adjusting the voltage, he could make a single drop hang perfectly still. How could a floating drop measure the charge of one electron?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to work out the charge on a drop, and see what Millikan found.' },
       ],
     },
     {
       chapter: 'A drop between two plates',
       layout: 'center',
-      main: [chamber],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a drop between two plates' }, chamber],
       lines: [
-        { say: 'Millikan sprayed a fine mist of oil between two level metal plates. Some of the drops picked up a few extra electrons, so they were negative.', show: ['oil', 'oil.potential'] },
+        { say: 'Millikan sprayed a fine mist of oil between two level metal plates. Some of the drops picked up a few extra electrons, so they were negative.', show: ['step', 'oil', 'oil.potential'] },
         { say: 'Two forces act on a drop. Its weight pulls it down. The electric force pulls it up, towards the positive plate.', show: ['oil.lines', 'oil.force'] },
         { say: 'With too little voltage, the weight is the larger force, and the drop falls.', play: 'oil.fall', playDelay: 2.5 },
         { say: 'Turn the voltage up. The electric force grows, and the drop slows down and stops. With too much voltage, it rises.', play: 'oil.rise', playDelay: 0.5 },
@@ -128,9 +134,9 @@ const video: Explainer = {
     {
       chapter: 'Balance',
       layout: 'center',
-      main: [tuned, { kind: 'math', id: 'm', size: 'md', lines: ['qE = mg \\qquad E = \\dfrac{\\Delta V}{d}', 'q = \\dfrac{mgd}{\\Delta V}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'balance' }, tuned, { kind: 'math', id: 'm', size: 'md', lines: ['qE = mg \\qquad E = \\dfrac{\\Delta V}{d}', 'q = \\dfrac{mgd}{\\Delta V}'] }],
       lines: [
-        { say: 'Millikan watched one drop through a microscope. He turned the voltage up and down, until the drop hung at rest.', show: ['oil', 'oil.lines', 'oil.potential', 'oil.force'], play: 'oil.tune', playDelay: 1.5 },
+        { say: 'Millikan watched one drop through a microscope. He turned the voltage up and down, until the drop hung at rest.', show: ['step', 'oil', 'oil.lines', 'oil.potential', 'oil.force'], play: 'oil.tune', playDelay: 1.5 },
         { say: 'A drop at rest has no net force on it. The electric force balances its weight: q E equals m g. And between the plates, the field is the potential difference divided by the distance.', show: 'm.0' },
         { say: 'Put the two together. The charge on the drop is m g d, divided by the potential difference.', show: 'm.1' },
       ],
@@ -138,7 +144,7 @@ const video: Explainer = {
     {
       chapter: 'The charge of a drop',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the charge of a drop' },
         balanced,
         {
           kind: 'math',
@@ -148,7 +154,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'This drop has a mass of 6.53 times ten to the negative fifteen kilograms. It hangs at rest between plates 2.0 centimetres apart, with 1,600 volts between them.', show: ['oil', 'oil.lines', 'oil.potential', 'oil.gap', 'oil.force'] },
+        { say: 'This drop has a mass of 6.53 times ten to the negative fifteen kilograms. It hangs at rest between plates 2.0 centimetres apart, with 1,600 volts between them.', show: ['step', 'oil', 'oil.lines', 'oil.potential', 'oil.gap', 'oil.force'] },
         { say: 'Put in the numbers, with the distance in metres. The charge is 8.01 times ten to the negative nineteen coulombs.', show: 'c.0' },
         { say: 'Divide by the elementary charge, and the answer is 5.0. This drop carries five extra electrons.', show: ['c.1', 'oil.charge'] },
       ],
@@ -156,13 +162,13 @@ const video: Explainer = {
     {
       chapter: 'Charge comes in steps',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'charge comes in steps' },
         four,
         { kind: 'math', id: 'n', size: 'md', lines: ['q = n \\times 1.60 \\times 10^{-19}\\ \\text{C}'] },
         { kind: 'text', id: 'never', md: 'Charge is **quantized**. A charge of $2.4 \\times 10^{-19}$ C is impossible: it is one and a half elementary charges.' },
       ],
       lines: [
-        { say: 'Millikan measured thousands of drops. Here are four of the same mass, in the same field, with three, five, seven and ten extra electrons.', show: ['oil', 'oil.lines', 'oil.potential', 'oil.charge'] },
+        { say: 'Millikan measured thousands of drops. Here are four of the same mass, in the same field, with three, five, seven and ten extra electrons.', show: ['step', 'oil', 'oil.lines', 'oil.potential', 'oil.charge'] },
         { say: 'Let them go. The drop with five electrons hangs at rest. The one with fewer falls, and the ones with more rise, because the field pulls harder on a drop with more charge.', show: 'oil.velocity', play: 'oil.sort', playDelay: 1.5 },
         { say: 'Every charge that Millikan measured was a whole number of the same smallest charge: 1.60 times ten to the negative nineteen coulombs.', show: 'n.0' },
         { say: 'There was never a value in between. Charge is quantized, and that smallest amount is the elementary charge.', show: 'never' },
@@ -187,26 +193,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'An oil drop hangs at rest when the electric force **balances** its weight: $qE = mg$',
-            'Between plates, $E = \\dfrac{\\Delta V}{d}$, so $q = \\dfrac{mgd}{\\Delta V}$',
-            'Every charge is a **whole number** of the elementary charge, $1.60 \\times 10^{-19}$ C',
-            'Charge is **quantized**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['balanced', '→', 'q E = m g'],
+            [{ text: 'q = m g d ÷ ΔV', on: true }],
+            ['every charge', '=', 'N e'],
+            ['charge', '→', 'quantized'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. An oil drop hangs at rest when the electric force balances its weight.', show: 'sum.0' },
-        { say: 'Between the plates, that gives the charge on the drop: m g d, divided by the potential difference.', show: 'sum.1' },
-        { say: 'Every charge is a whole number of the elementary charge.', show: 'sum.2' },
-        { say: 'So charge is quantized.', show: 'sum.3' },
+        { say: 'So, to recap. An oil drop hangs at rest when the electric force balances its weight.', show: ['step', 'recap.0'] },
+        { say: 'Between the plates, that gives the charge on the drop: m g d, divided by the potential difference.', show: 'recap.1' },
+        { say: 'Every charge is a whole number of the elementary charge.', show: 'recap.2' },
+        { say: 'So charge is quantized.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the oil drops',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the oil drops', md: 'Every charge was a whole number of e.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['hundreds of drops', '→', 'q = N e'], ['e', '≈', { text: '1.6 × 10⁻¹⁹ C', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to Millikan’s microscope. A drop hangs still when the electric force upwards balances its weight, so its charge is m g d over the potential difference.', show: ['end', 'ans.0'] },
+        { say: 'Millikan measured hundreds of drops. Every charge he found was a whole number times the same small amount, about one point six times ten to the minus nineteen coulombs. No drop ever carried half of it.', show: 'ans.1' },
+        { say: 'That smallest step is the charge of one electron. It helped earn Millikan the Nobel Prize in nineteen twenty-three.', caption: 'That smallest step is the charge of one electron. It helped earn Millikan the Nobel Prize in 1923.' },
       ],
     },
   ],

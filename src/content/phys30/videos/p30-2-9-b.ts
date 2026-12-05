@@ -63,24 +63,30 @@ const video: Explainer = {
   id: 'p30-2-9-b',
   lessonId: 'p30-2-9',
   title: 'The Electric Motor',
+  style: 'paper',
   thumbnail: 'spin',
   summary:
     'Bend a wire into a coil between the poles of a magnet, and the forces on its two sides turn it. See why a coil with fixed wires stops at the upright position, how a split-ring commutator reverses the current every half turn to keep the coil turning, and find the force on one side of a coil with F = NBIL.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'The Electric Motor', subtitle: 'How a current makes a coil turn' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The Electric Motor', md: 'A toy car’s motor spins the same way for as long as the battery lasts.', question: 'Why doesn’t the coil just stop after half a turn?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['coil', '+', 'magnet', '+', 'battery', '→', { text: 'non-stop', on: true }]] },
+      ],
       lines: [
-        { say: 'A straight wire in a magnetic field is pushed once, and then it leaves the field. To get motion that goes on, bend the wire into a coil that can turn.', show: 'title' },
-        { say: 'That is an electric motor. It changes electrical energy into kinetic energy.' },
+        { say: 'Inside a toy car is a small electric motor: a coil of wire that can spin between the poles of a magnet.', show: 'hook' },
+        { say: 'Switch it on, and it spins the same way for as long as the battery lasts.', show: 'x' },
+        { say: 'But the forces on a coil should swing it round to one position and hold it there. So why doesn’t the coil just stop after half a turn?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know how a motor keeps turning, and how to work out the force that drives it.' },
       ],
     },
     {
       chapter: 'A coil in a field',
       layout: 'center',
-      main: [fixed],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a coil in a field' }, fixed],
       lines: [
-        { say: 'Here is a rectangular coil on an axle, between the poles of a magnet. We look along the axle, so we see the two long sides of the coil end-on.', show: ['fixed', 'fixed.lines'] },
+        { say: 'Here is a rectangular coil on an axle, between the poles of a magnet. We look along the axle, so we see the two long sides of the coil end-on.', show: ['step', 'fixed', 'fixed.lines'] },
         { say: 'The current goes along one side, and comes back along the other. So it comes out of the page in the side on the right, and goes into the page in the side on the left.', focus: 'fixed.c' },
         { say: 'The two sides carry opposite currents through the same field, so the forces on them are opposite. The right side is pushed up, and the left side is pushed down.', show: 'fixed.force' },
         { say: 'Together, the two forces turn the coil. But watch what happens. The coil swings to the upright position, rocks to and fro, and stops.', play: 'fixed.run', playDelay: 2.5, wait: 4 },
@@ -91,9 +97,9 @@ const video: Explainer = {
     {
       chapter: 'The commutator',
       layout: 'center',
-      main: [spin],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the commutator' }, spin],
       lines: [
-        { say: 'The answer is a split-ring commutator. It is a metal ring, cut into two halves. Each half is joined to one end of the coil, and turns with it.', show: ['spin', 'spin.lines'], focus: 'spin.c' },
+        { say: 'The answer is a split-ring commutator. It is a metal ring, cut into two halves. Each half is joined to one end of the coil, and turns with it.', show: ['step', 'spin', 'spin.lines'], focus: 'spin.c' },
         { say: 'Two brushes press on the ring. They stay where they are, and carry the current in and out.' },
         { say: 'Now the coil turns as before. But each time it passes the upright position, each half of the ring moves on to the other brush. That reverses the current in the coil.', show: 'spin.force', play: 'spin.run' },
         { say: 'Watch the side on the right. Whichever side of the coil is there, its current comes out of the page, and the force on it is up. So the forces always turn the coil the same way, and it keeps turning.', play: 'spin.on' },
@@ -104,12 +110,12 @@ const video: Explainer = {
     {
       chapter: 'The force on one side',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the force on one side' },
         side,
         { kind: 'math', id: 'n', size: 'md', lines: ['F = NBIL', 'F = 100 \\times 0.20 \\times 1.5 \\times 0.040 = \\opp{1.2\\ \\text{N}}'] },
       ],
       lines: [
-        { say: 'How large are these forces? A coil has many turns, and each turn of a side is a wire that feels B I L. So for a coil of N turns, the force on one side is N B I L.', show: ['side', 'side.lines', 'side.force', 'n.0'] },
+        { say: 'How large are these forces? A coil has many turns, and each turn of a side is a wire that feels B I L. So for a coil of N turns, the force on one side is N B I L.', show: ['step', 'side', 'side.lines', 'side.force', 'n.0'] },
         { say: 'This coil has 100 turns. Each side is 4.0 centimetres long, in a field of 0.20 teslas, and the current is 1.5 amperes. So the force is 100, times 0.20, times 1.5, times 0.040, which is 1.2 newtons.', show: 'n.1' },
         { say: 'A larger current, more turns, or a stronger magnet all make the force larger, and the motor more powerful.' },
       ],
@@ -133,28 +139,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'In a motor, the forces on the two sides of the coil are **opposite**, so they turn it',
-            'With fixed wires, the coil would stop at the upright position',
-            'The **split-ring commutator** reverses the current in the coil every half turn',
-            'So the coil keeps turning the same way',
-            'The force on one side of a coil of $N$ turns: $F = NBIL$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['two sides', '→', 'opposite forces', '→', 'a turn'],
+            ['fixed wires', '→', 'stops upright'],
+            ['split ring', '→', 'reverses I every half turn'],
+            ['so', '→', 'it keeps turning one way'],
+            [{ text: 'F = N B I L', on: true }, '→', 'one side'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. In a motor, the forces on the two sides of the coil are opposite, so they turn it.', show: 'sum.0' },
-        { say: 'With fixed wires, the coil would stop at the upright position.', show: 'sum.1' },
-        { say: 'The split-ring commutator reverses the current in the coil every half turn.', show: 'sum.2' },
-        { say: 'So the coil keeps turning the same way.', show: 'sum.3' },
-        { say: 'And the force on one side of a coil of N turns is N B I L.', show: 'sum.4' },
+        { say: 'So, to recap. In a motor, the forces on the two sides of the coil are opposite, so they turn it.', show: ['step', 'recap.0'] },
+        { say: 'With fixed wires, the coil would stop at the upright position.', show: 'recap.1' },
+        { say: 'The split-ring commutator reverses the current in the coil every half turn.', show: 'recap.2' },
+        { say: 'So the coil keeps turning the same way.', show: 'recap.3' },
+        { say: 'And the force on one side of a coil of N turns is N B I L.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the toy car',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the toy car', md: 'The commutator flips the current every half turn.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['half a turn', '→', 'current reversed'], ['forces reversed', '→', { text: 'still turning the same way', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the toy car. Without help, the coil would turn until it stood upright, and the forces would hold it there.', show: ['end', 'ans.0'] },
+        { say: 'But the motor has a split-ring commutator. Just as the coil passes upright, the commutator reverses the current in the coil, so the forces reverse too, and they keep pushing it round the same way.', show: 'ans.1' },
+        { say: 'That happens every half turn, many times a second, and the motor keeps spinning for as long as the battery can push a current.' },
       ],
     },
   ],

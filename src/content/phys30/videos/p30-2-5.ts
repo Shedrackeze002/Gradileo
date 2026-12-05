@@ -72,6 +72,7 @@ const video: Explainer = {
   id: 'p30-2-5',
   lessonId: 'p30-2-5',
   title: 'Charges Moving in a Uniform Field',
+  style: 'paper',
   thumbnailTitle: 'Charges in a Field',
   thumbnail: 'gun',
   summary:
@@ -79,16 +80,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'Charges Moving in a Uniform Field', subtitle: 'Constant force, constant acceleration' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Charges Moving in a Uniform Field', md: 'In an old oscilloscope, electrons fly from a hot wire to a glowing screen.', question: 'How fast do a thousand volts make an electron go?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['hot wire', '→', '1000 V', '→', { text: 'speed?', on: true }]] },
+      ],
       lines: [
-        { say: 'An old television, an electron microscope and an X-ray tube all begin the same way. Electrons are let go near a negative plate, and pulled towards a positive one.', show: 'title' },
-        { say: 'Between the plates the field is uniform, so the force on a charge is constant. Everything you know about constant acceleration applies.' },
+        { say: 'Inside an old oscilloscope, a hot wire gives off electrons, and a potential difference speeds them towards a glowing screen.', show: 'hook' },
+        { say: 'A thousand volts is a common figure for that first push.', show: 'x' },
+        { say: 'How fast do a thousand volts make an electron go?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to answer that, and also work out how a beam of electrons bends when it crosses a field.' },
       ],
     },
     {
       chapter: 'Constant acceleration',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'constant acceleration' },
         proton,
         {
           kind: 'math',
@@ -98,7 +104,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A particle of charge q in a field E feels a force q E. By Newton\'s second law, its acceleration is the force divided by its mass.', show: ['gap', 'gap.lines', 'gap.charge', 'm.0'] },
+        { say: 'A particle of charge q in a field E feels a force q E. By Newton\'s second law, its acceleration is the force divided by its mass.', show: ['step', 'gap', 'gap.lines', 'gap.charge', 'm.0'] },
         { say: 'Let a proton go in a field of 2,000 newtons per coulomb. The force on it never changes, so it speeds up steadily, all the way across.', show: ['gap.force', 'gap.velocity', 'gap.trail'], play: 'gap.go', playDelay: 4 },
         { say: 'Its acceleration is 1.92 times ten to the eleven metres per second squared. A proton has so little mass that its acceleration is enormous, and gravity can be ignored.', show: 'm.1' },
         { say: 'A positive particle accelerates along the field. A negative particle accelerates against it.' },
@@ -107,7 +113,7 @@ const video: Explainer = {
     {
       chapter: 'Speed from a potential difference',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'speed from a potential difference' },
         gun(260, [-0.03, 0.09, -0.0137, 0.0137]),
         {
           kind: 'math',
@@ -117,7 +123,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'To find the speed a particle gains, energy is quicker than kinematics. A particle that starts from rest loses potential energy, and all of it becomes kinetic energy.', show: ['gun', 'gun.lines', 'gun.charge', 'gun.potential', 'v.0'] },
+        { say: 'To find the speed a particle gains, energy is quicker than kinematics. A particle that starts from rest loses potential energy, and all of it becomes kinetic energy.', show: ['step', 'gun', 'gun.lines', 'gun.charge', 'gun.potential', 'v.0'] },
         { say: 'This electron starts from rest at the negative plate. It is pulled through 1,000 volts, and out through a hole in the positive plate.', show: ['gun.energy', 'gun.velocity', 'gun.trail'], play: 'gun.go', playDelay: 2 },
         { say: 'Solve the equation for the speed: 1.87 times ten to the seven metres per second. That is about six percent of the speed of light.', show: 'v.1' },
       ],
@@ -125,9 +131,9 @@ const video: Explainer = {
     {
       chapter: 'The gap does not matter',
       layout: 'center',
-      main: [gun(360, [-0.03, 0.09, -0.019, 0.019]), { kind: 'text', id: 'only', md: 'The speed depends on the **potential difference**, not on the distance between the plates.' }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the gap does not matter' }, gun(360, [-0.03, 0.09, -0.019, 0.019]), { kind: 'text', id: 'only', md: 'The speed depends on the **potential difference**, not on the distance between the plates.' }],
       lines: [
-        { say: 'Here is the same electron again, leaving at 1.87 times ten to the seven metres per second.', show: ['gun', 'gun.lines', 'gun.charge', 'gun.potential', 'gun.energy', 'gun.velocity', 'gun.trail'], play: 'gun.go' },
+        { say: 'Here is the same electron again, leaving at 1.87 times ten to the seven metres per second.', show: ['step', 'gun', 'gun.lines', 'gun.charge', 'gun.potential', 'gun.energy', 'gun.velocity', 'gun.trail'], play: 'gun.go' },
         { say: 'Now push the plates closer together, keep the 1,000 volts, and let it go again. The field is stronger, so the acceleration is larger. But it acts over a shorter distance.', play: 'gun.near', playDelay: 1 },
         { say: 'The electron leaves at exactly the same speed. The distance between the plates is not in the equation. Only the potential difference matters.', show: 'only' },
       ],
@@ -135,9 +141,9 @@ const video: Explainer = {
     {
       chapter: 'Across the field',
       layout: 'center',
-      main: [across(340, [-0.02, 0.1, -0.018, 0.018])],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'across the field' }, across(340, [-0.02, 0.1, -0.018, 0.018])],
       lines: [
-        { say: 'Now fire an electron along the gap between two level plates. The field points straight down, so the force on the electron is straight up.', show: ['beam', 'beam.lines', 'beam.charge'] },
+        { say: 'Now fire an electron along the gap between two level plates. The field points straight down, so the force on the electron is straight up.', show: ['step', 'beam', 'beam.lines', 'beam.charge'] },
         { say: 'Along the plates there is no force, so its speed that way never changes. Across the plates it has a constant acceleration. It behaves like a ball thrown horizontally, and it follows a parabola.', show: ['beam.trail', 'beam.velocity'], play: 'beam.go', playDelay: 3 },
         { say: 'The straight row of dots shows where it would have gone with no field. Past the plates there is no force, and it carries on in a straight line.' },
       ],
@@ -145,7 +151,7 @@ const video: Explainer = {
     {
       chapter: 'The deflection',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the deflection' },
         across(204, [-0.02, 0.1, -0.0108, 0.0108]),
         {
           kind: 'math',
@@ -159,7 +165,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'How far is it deflected? The plates are 6.0 centimetres long, and the electron enters at 2.0 times ten to the seven metres per second. So it spends 3.0 nanoseconds between them.', show: ['beam', 'beam.lines', 'beam.charge', 'beam.trail', 'd.0'], play: 'beam.go', playDelay: 2 },
+        { say: 'How far is it deflected? The plates are 6.0 centimetres long, and the electron enters at 2.0 times ten to the seven metres per second. So it spends 3.0 nanoseconds between them.', show: ['step', 'beam', 'beam.lines', 'beam.charge', 'beam.trail', 'd.0'], play: 'beam.go', playDelay: 2 },
         { say: 'The field is 4,000 newtons per coulomb, so its acceleration is q E over m: 7.03 times ten to the fourteen metres per second squared, upward.', show: 'd.1' },
         { say: 'It starts with no upward velocity, so the distance is one half a t squared. The electron is deflected 3.2 millimetres upward.', show: 'd.2' },
       ],
@@ -183,26 +189,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'In a uniform field the acceleration is constant: $a = \\dfrac{qE}{m}$',
-            'From rest through a potential difference: $q\\,\\Delta V = \\dfrac{1}{2}mv^2$',
-            'The speed gained does **not** depend on the distance between the plates',
-            'A charge that enters across the field follows a **parabola**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['uniform field', '→', 'a = q E ÷ m'],
+            [{ text: 'q ΔV = ½ m v²', on: true }],
+            ['the gap', '→', 'no effect on the speed'],
+            ['across the field', '→', 'a parabola'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. In a uniform field, a charged particle has a constant acceleration: q E over m.', show: 'sum.0' },
-        { say: 'A particle that starts from rest and moves through a potential difference turns its potential energy into kinetic energy.', show: 'sum.1' },
-        { say: 'The speed it gains does not depend on the distance between the plates.', show: 'sum.2' },
-        { say: 'And a charge that enters across the field keeps its speed along the plates, and follows a parabola.', show: 'sum.3' },
+        { say: 'So, to recap. In a uniform field, a charged particle has a constant acceleration: q E over m.', show: ['step', 'recap.0'] },
+        { say: 'A particle that starts from rest and moves through a potential difference turns its potential energy into kinetic energy.', show: 'recap.1' },
+        { say: 'The speed it gains does not depend on the distance between the plates.', show: 'recap.2' },
+        { say: 'And a charge that enters across the field keeps its speed along the plates, and follows a parabola.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the oscilloscope',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the oscilloscope', md: 'About nineteen million metres per second.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['q ΔV', '=', '½ m v²'], ['1000 V', '→', { text: 'v ≈ 1.9 × 10⁷ m/s', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the oscilloscope. The electron starts almost at rest, so all of the energy it gains, the charge times the potential difference, becomes kinetic energy.', show: ['end', 'ans.0'] },
+        { say: 'Put in the charge and the tiny mass of an electron, and a thousand volts gives a speed of about nineteen million metres per second. That is more than six per cent of the speed of light.', show: 'ans.1' },
+        { say: 'Then the beam passes between two more plates, which push it sideways. It bends along a parabola, and that is how the oscilloscope steers the bright spot across its screen.' },
       ],
     },
   ],

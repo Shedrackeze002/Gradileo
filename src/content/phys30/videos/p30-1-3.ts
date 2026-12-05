@@ -55,7 +55,7 @@ const orange = (mass: number, x: number, v = 0): MotionBody => ({ id: 'orange', 
 
 // Blue, 2 kg at 3 m/s, meets orange, 4 kg at rest: they couple and roll on at 1 m/s.
 const couple = () => crash(blue(2, 3), orange(4, 5.6), { type: 'stick', after: 2.6, max: 7.5 });
-const coupleSlow = () => crash(blue(2, 3, 2.4), orange(4, 5.6), { type: 'stick', after: 2.4, slow: 165, max: 7.5 });
+const coupleSlow = () => crash(blue(2, 3, 2.4), orange(4, 5.6), { type: 'stick', after: 2.4, slow: 165, max: 7.5, height: 380 });
 // The lesson's tackle: 80 kg running east at 7 m/s meets 100 kg running west at 3 m/s, and they hold on.
 const tackle = (): MotionEl => ({
   ...crash(
@@ -74,6 +74,7 @@ const video: Explainer = {
   id: 'p30-1-3',
   lessonId: 'p30-1-3',
   title: 'Conservation of Momentum',
+  style: 'paper',
   thumbnailTitle: 'Momentum in Collisions',
   thumbnail: 'sim',
   summary:
@@ -81,18 +82,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Momentum and Impulse', title: 'Conservation of Momentum', subtitle: 'A collision shares momentum out, but never loses it' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Conservation of Momentum', md: 'One snooker ball hits another head-on, and stops dead.', question: 'Where did its momentum go?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['moving ball', '→', 'stops', '·', 'still ball', '→', 'moves']] },
+      ],
       lines: [
-        { say: 'In a collision, one object slows down and another speeds up. It looks as if motion is simply passed along. Physics makes that idea exact.', show: 'title' },
-        { say: 'In this video, you will watch momentum pass from one cart to another, and see that the total never changes.' },
+        { say: 'On a snooker table, a ball rolls straight into another ball that is sitting still.', show: 'hook' },
+        { say: 'The first ball stops dead, and the second one rolls away at almost the same speed.', show: 'x' },
+        { say: 'The first ball had momentum a moment ago, and now it has none. Where did its momentum go?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to follow the momentum through any collision along a line, and find the speeds afterwards.' },
       ],
     },
     {
       chapter: 'A collision',
       layout: 'center',
-      main: [couple(), { kind: 'text', id: 'point', size: 'lg', md: 'Momentum **passed** from blue to orange. The [[theta:total]] did not change.' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'before and after' }, couple(), { kind: 'text', id: 'point', size: 'lg', md: 'Momentum **passed** from blue to orange. The [[theta:total]] did not change.' }],
       lines: [
-        { say: 'The blue cart has a mass of two kilograms, and it rolls at three metres per second. The orange cart has four kilograms, and it is at rest.', show: ['sim', 'sim.velocity'] },
+        { say: 'The blue cart has a mass of two kilograms, and it rolls at three metres per second. The orange cart has four kilograms, and it is at rest.', show: ['step', 'sim', 'sim.velocity'] },
         { say: 'Before they meet, look at the bars. Blue has six. Orange has zero. So the total momentum is six.', show: ['sim.bars', 'sim.total'] },
         { say: 'Watch the bars as the carts collide and lock together.', play: 'sim.hit', playDelay: 1.6 },
         { say: 'The blue cart slowed down, and the orange cart sped up. Now they roll together at one metre per second.', focus: ['sim.blue', 'sim.orange'] },
@@ -102,9 +108,9 @@ const video: Explainer = {
     {
       chapter: 'Why the total stays the same',
       layout: 'center',
-      main: [coupleSlow(), { kind: 'callout', id: 'law', tone: 'key', title: 'Conservation of momentum', md: 'The total momentum of an **isolated system** stays constant: total **before** = total **after**.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'equal and opposite forces' }, coupleSlow(), { kind: 'callout', id: 'law', tone: 'key', title: 'Conservation of momentum', md: 'The total momentum of an **isolated system** stays constant: total **before** = total **after**.' }],
       lines: [
-        { say: 'Here is the same collision again. This time, we slow the moment of contact right down.', show: ['sim', 'sim.velocity', 'sim.bars', 'sim.total'], play: 'sim.approach', playDelay: 4.4 },
+        { say: 'Here is the same collision again. This time, we slow the moment of contact right down.', show: ['step', 'sim', 'sim.velocity', 'sim.bars', 'sim.total'], play: 'sim.approach', playDelay: 4.4 },
         {
           say: 'While the bumpers are squeezed together, the blue cart pushes the orange cart forwards. And the orange cart pushes the blue cart backwards, exactly as hard. That is Newton’s third law. The two forces are equal, they point in opposite directions, and they last for exactly the same time. So the two impulses are equal and opposite.',
           play: 'sim.touch',
@@ -116,12 +122,12 @@ const video: Explainer = {
     {
       chapter: 'Solving a collision',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'solving a collision' },
         { kind: 'math', id: 'eq', size: 'md', lines: ['\\thc{m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2}'] },
         { kind: 'math', id: 'work', size: 'lg', lines: ['\\adj{2 \\times 3} + \\opp{4 \\times 0} = (\\adj{2} + \\opp{4}) \\times v', '6 = 6v \\qquad v = 1\\ \\text{m/s}'] },
       ],
       lines: [
-        { say: 'Because the total never changes, we can predict a collision before it happens. Add up the momentum of everything just before the collision, and set it equal to the total just after.', show: 'eq' },
+        { say: 'Because the total never changes, we can predict a collision before it happens. Add up the momentum of everything just before the collision, and set it equal to the total just after.', show: ['step', 'eq'] },
         { say: 'Take the two carts that locked together. Before, blue had two times three, and orange had four times zero. After, they move as one object of six kilograms, at one velocity.', show: 'work.0' },
         { say: 'So six equals six times the velocity. The velocity is one metre per second, which is exactly what the carts did.', show: 'work.1', focus: 'work.1' },
       ],
@@ -129,9 +135,9 @@ const video: Explainer = {
     {
       chapter: 'A head-on collision',
       layout: 'center',
-      main: [tackle(), { kind: 'math', id: 'tk', size: 'md', lines: ['\\adj{80 \\times 7} + \\opp{100 \\times (-3)} = 180v', '\\adj{560} \\opp{{}- 300} = 260 = 180v \\qquad v = \\good{+1.44\\ \\text{m/s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'head-on' }, tackle(), { kind: 'math', id: 'tk', size: 'md', lines: ['\\adj{80 \\times 7} + \\opp{100 \\times (-3)} = 180v', '\\adj{560} \\opp{{}- 300} = 260 = 180v \\qquad v = \\good{+1.44\\ \\text{m/s}}'] }],
       lines: [
-        { say: 'When two objects meet head on, one of the momenta is negative. A rugby player of eighty kilograms runs east at seven metres per second. A player of one hundred kilograms runs west at three metres per second. Take east as positive.', show: ['sim', 'sim.velocity', 'sim.bars', 'sim.total'] },
+        { say: 'When two objects meet head on, one of the momenta is negative. A rugby player of eighty kilograms runs east at seven metres per second. A player of one hundred kilograms runs west at three metres per second. Take east as positive.', show: ['step', 'sim', 'sim.velocity', 'sim.bars', 'sim.total'] },
         { say: 'They tackle, and hold on to each other. Which way do they go?', play: 'sim.hit', playDelay: 0.6, wait: 0.8 },
         { say: 'Before the tackle, the total is eighty times seven, plus one hundred times negative three. After it, one hundred and eighty kilograms move together.', show: 'tk.0' },
         { say: 'Five hundred and sixty minus three hundred is two hundred and sixty. Divide by one hundred and eighty, and the velocity is positive 1.44 metres per second. They move east. The lighter player wins, because that player brought more momentum.', show: 'tk.1' },
@@ -141,9 +147,9 @@ const video: Explainer = {
     {
       chapter: 'A bounce',
       layout: 'center',
-      main: [bounce(), { kind: 'math', id: 'bn', size: 'md', lines: ['\\adj{2 \\times 4} + \\opp{1 \\times (-1)} = \\adj{2 \\times 1.5} + \\opp{1 \\times v}', '7 = 3 + v \\qquad v = \\good{+4\\ \\text{m/s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'a bounce' }, bounce(), { kind: 'math', id: 'bn', size: 'md', lines: ['\\adj{2 \\times 4} + \\opp{1 \\times (-1)} = \\adj{2 \\times 1.5} + \\opp{1 \\times v}', '7 = 3 + v \\qquad v = \\good{+4\\ \\text{m/s}}'] }],
       lines: [
-        { say: 'Objects do not have to stick together. If they bounce apart, you need one of the velocities after the collision to find the other. The blue cart, two kilograms, moves at four metres per second. The orange cart, one kilogram, comes the other way at one metre per second.', show: ['sim', 'sim.velocity', 'sim.bars', 'sim.total'] },
+        { say: 'Objects do not have to stick together. If they bounce apart, you need one of the velocities after the collision to find the other. The blue cart, two kilograms, moves at four metres per second. The orange cart, one kilogram, comes the other way at one metre per second.', show: ['step', 'sim', 'sim.velocity', 'sim.bars', 'sim.total'] },
         { say: 'Watch them bounce. Afterwards, the blue cart moves at 1.5 metres per second.', play: 'sim.hit', playDelay: 0.4, wait: 0.6 },
         { say: 'Before, the total is two times four, plus one times negative one, which is seven. After, blue has two times 1.5, which is three.', show: 'bn.0' },
         { say: 'So the orange cart must have the other four. Its velocity is positive four metres per second. It has turned around, and the total is still seven.', show: 'bn.1', focus: 'sim.orange' },
@@ -178,26 +184,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'In a collision, objects push on each other with **equal and opposite** forces',
-            'What one object loses, the other **gains**',
-            'Total momentum just before = total momentum just after',
-            'Give every velocity its **sign** before you add',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['equal and opposite forces', '→', 'equal and opposite Δp'],
+            ['one loses', '=', 'the other gains'],
+            [{ text: 'total before = total after', on: true }],
+            ['every velocity', '→', 'with its sign'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. In a collision, the objects push on each other with equal and opposite forces.', show: 'sum.0' },
-        { say: 'So whatever momentum one object loses, the other gains.', show: 'sum.1' },
-        { say: 'The total momentum just before the collision equals the total momentum just after it.', show: 'sum.2' },
-        { say: 'And every velocity needs its sign before you add.', show: 'sum.3' },
+        { say: 'So, to recap. In a collision, the objects push on each other with equal and opposite forces.', show: ['step', 'recap.0'] },
+        { say: 'So whatever momentum one object loses, the other gains.', show: 'recap.1' },
+        { say: 'The total momentum just before the collision equals the total momentum just after it.', show: 'recap.2' },
+        { say: 'And every velocity needs its sign before you add.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the snooker ball',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the snooker ball', md: 'Its momentum passed to the other ball.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['first ball', '−', 'p', '·', 'second ball', '+', 'p'], ['total', '→', { text: 'the same', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the snooker table. During the hit, the two balls push on each other with equal and opposite forces, for the same short time.', show: ['end', 'ans.0'] },
+        { say: 'So the first ball loses exactly the momentum that the second ball gains. The balls have the same mass, so the second ball rolls away with almost the speed the first one had.', show: 'ans.1' },
+        { say: 'The momentum did not vanish. It moved from one ball to the other, and the total stayed the same.' },
       ],
     },
   ],

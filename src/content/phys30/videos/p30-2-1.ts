@@ -88,24 +88,30 @@ const video: Explainer = {
   id: 'p30-2-1',
   lessonId: 'p30-2-1',
   title: 'Electric Charge',
+  style: 'paper',
   thumbnail: 'bench',
   summary:
     'There are two kinds of electric charge: like charges repel and unlike charges attract. See why only electrons move when an object is charged, count a charge in elementary charges with q = Ne, and watch the electrons of a metal move when a charged rod comes near.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'Electric Charge', subtitle: 'What moves when a spark jumps' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Electric Charge', md: 'Pull off a wool jumper in the dark, and tiny sparks crackle.', question: 'Where does that charge come from?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['wool', '+', 'rubbing', '→', { text: 'sparks', on: true }]] },
+      ],
       lines: [
-        { say: 'Pull a wool sweater over your head on a dry day, and your hair stands up. Walk across a carpet, touch a door handle, and a spark jumps.', show: 'title' },
-        { say: 'Both happen for the same reason. A few electrons have moved from one object to another. This lesson is about electric charge: what it is, and how we count it.' },
+        { say: 'Pull a wool jumper off over your head in a dark room, and you may see tiny sparks and hear them crackle.', show: 'hook' },
+        { say: 'Nothing was plugged in, and no battery was involved.', show: 'x' },
+        { say: 'So where does that charge come from?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know what electric charge is, where it comes from, and why some materials hold on to it while others let it flow away.' },
       ],
     },
     {
       chapter: 'Two kinds of charge',
       layout: 'center',
-      main: [kinds, { kind: 'text', id: 'rule', size: 'lg', md: 'Like charges [[bad:repel]]. Unlike charges [[good:attract]].' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'two kinds of charge' }, kinds, { kind: 'text', id: 'rule', size: 'lg', md: 'Like charges [[bad:repel]]. Unlike charges [[good:attract]].' }],
       lines: [
-        { say: 'There are two kinds of electric charge. We call them positive and negative. Here are two small balls, and each one carries a positive charge.', show: 'sim' },
+        { say: 'There are two kinds of electric charge. We call them positive and negative. Here are two small balls, and each one carries a positive charge.', show: ['step', 'sim'] },
         { say: 'Watch what happens when we let them go.', show: 'sim.force', play: 'sim.repel', playDelay: 0.6 },
         { say: 'They push each other apart. Two negative charges do exactly the same.', play: 'sim.negative', playDelay: 2 },
         { say: 'But make one positive and the other negative, and they pull together.', play: 'sim.unlike', playDelay: 0.4 },
@@ -115,9 +121,9 @@ const video: Explainer = {
     {
       chapter: 'Where charge comes from',
       layout: 'center',
-      main: [atoms, { kind: 'text', id: 'only', md: 'The protons stay in the nucleus. Only **electrons** can leave.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'where charge comes from' }, atoms, { kind: 'text', id: 'only', md: 'The protons stay in the nucleus. Only **electrons** can leave.' }],
       lines: [
-        { say: 'Charge comes from inside the atom. The nucleus holds protons, which are positive. Around it move electrons, which are negative.', show: 'atoms' },
+        { say: 'Charge comes from inside the atom. The nucleus holds protons, which are positive. Around it move electrons, which are negative.', show: ['step', 'atoms'] },
         { say: 'A proton and an electron have charges of exactly the same size. Each of these atoms has three of each, so it is neutral.', show: 'atoms.charge' },
         { say: 'In a solid, the protons are locked in place. Only electrons can leave. Watch one cross from the atom on the left to the atom on the right.', show: 'only', play: 'atoms.cross', playDelay: 5 },
         { say: 'The atom that lost an electron is now positive. The atom that gained it is negative.', focus: 'atoms.left' },
@@ -126,9 +132,9 @@ const video: Explainer = {
     {
       chapter: 'Only electrons move',
       layout: 'center',
-      main: [rub, { kind: 'math', id: 'total', size: 'md', lines: ['\\bad{(+4\\ \\text{nC})} + \\adj{(-4\\ \\text{nC})} = 0'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'only electrons move' }, rub, { kind: 'math', id: 'total', size: 'md', lines: ['\\bad{(+4\\ \\text{nC})} + \\adj{(-4\\ \\text{nC})} = 0'] }],
       lines: [
-        { say: 'Now rub a glass rod with a piece of silk. Each red plus is positive charge, which stays where it is. Each blue dot stands for billions of electrons.', show: ['bench', 'bench.charge'] },
+        { say: 'Now rub a glass rod with a piece of silk. Each red plus is positive charge, which stays where it is. Each blue dot stands for billions of electrons.', show: ['step', 'bench', 'bench.charge'] },
         { say: 'As they rub, electrons move from the glass to the silk.', play: 'bench.rub' },
         { say: 'The rod has lost electrons, so it is positive. The silk has gained them, so it is negative. No proton went anywhere.', focus: 'bench.rod' },
         { say: 'Now look at the total. Positive four plus negative four is still zero. Charge is never created or destroyed. It only moves from one object to another. This is the conservation of charge.', show: 'total' },
@@ -137,12 +143,12 @@ const video: Explainer = {
     {
       chapter: 'Counting charge',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'counting charge' },
         { kind: 'math', id: 'e', size: 'lg', lines: ['e = 1.60 \\times 10^{-19}\\ \\text{C}', 'q = Ne'] },
         { kind: 'math', id: 'rod', size: 'md', lines: ['q = 2.5 \\times 10^{10} \\times 1.60 \\times 10^{-19} = \\bad{+4.0 \\times 10^{-9}\\ \\text{C}}', 'N = \\dfrac{q}{e} = \\dfrac{4.8 \\times 10^{-8}}{1.60 \\times 10^{-19}} = \\adj{3.0 \\times 10^{11}\\ \\text{electrons}}'] },
       ],
       lines: [
-        { say: 'Charge is measured in coulombs. The charge of one proton is called the elementary charge, e. It is 1.60 times ten to the negative nineteen coulombs. An electron has a charge of the same size, but negative.', show: 'e.0' },
+        { say: 'Charge is measured in coulombs. The charge of one proton is called the elementary charge, e. It is 1.60 times ten to the negative nineteen coulombs. An electron has a charge of the same size, but negative.', show: ['step', 'e.0'] },
         { say: 'Every charge is a whole number of these. So the charge of an object is q equals N e, where N is the number of electrons it has gained or lost.', show: 'e.1' },
         { say: 'Our glass rod lost twenty-five billion electrons. Multiply that by e, and its charge is 4.0 times ten to the negative nine coulombs. That is positive four nanocoulombs.', show: 'rod.0' },
         { say: 'To go the other way, divide by e. A balloon with a charge of negative 4.8 times ten to the negative eight coulombs carries three hundred billion extra electrons.', show: 'rod.1' },
@@ -151,9 +157,9 @@ const video: Explainer = {
     {
       chapter: 'Conductors and insulators',
       layout: 'center',
-      main: [metal, { kind: 'text', id: 'two', md: '[[good:Conductor]]: electrons move through all of it. [[opp:Insulator]]: they stay where they are.' }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'conductors and insulators' }, metal, { kind: 'text', id: 'two', md: '[[good:Conductor]]: electrons move through all of it. [[opp:Insulator]]: they stay where they are.' }],
       lines: [
-        { say: 'In a metal, some electrons are free to move through the whole object. A metal is a conductor. Watch the electrons of this metal sphere as a negative rod comes near.', show: ['bench', 'bench.charge'], play: 'bench.near', playDelay: 7 },
+        { say: 'In a metal, some electrons are free to move through the whole object. A metal is a conductor. Watch the electrons of this metal sphere as a negative rod comes near.', show: ['step', 'bench', 'bench.charge'], play: 'bench.near', playDelay: 7 },
         { say: 'They are pushed to the far side. The sphere is still neutral, but its charge is separated. Take the rod away, and they spread out again.', play: 'bench.away', playDelay: 5.5 },
         { say: 'Plastic, glass and rubber are insulators. They hold their electrons in place. That is why the charges on the rod did not move at all.', show: 'two', focus: 'bench.rod' },
       ],
@@ -177,28 +183,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Like charges **repel**, and unlike charges **attract**',
-            'Only **electrons** move: gain them to be negative, lose them to be positive',
-            'Charge comes in whole steps: $q = Ne$, with $e = 1.60 \\times 10^{-19}$ C',
-            'Charge is **conserved**: it moves, but the total stays the same',
-            'Electrons move through a **conductor** and stay put in an **insulator**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['like → repel', '·', 'unlike → attract'],
+            ['gain electrons → −', '·', 'lose electrons → +'],
+            [{ text: 'q = N e', on: true }, '·', 'e = 1.60 × 10⁻¹⁹ C'],
+            ['total charge', '→', 'never changes'],
+            ['conductor → electrons flow', '·', 'insulator → they stay'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. There are two kinds of charge. Like charges repel, and unlike charges attract.', show: 'sum.0' },
-        { say: 'Only electrons move. An object that gains electrons is negative, and one that loses electrons is positive.', show: 'sum.1' },
-        { say: 'Charge comes in whole steps of the elementary charge, so q equals N e.', show: 'sum.2' },
-        { say: 'Charge is conserved. It moves from one object to another, but the total never changes.', show: 'sum.3' },
-        { say: 'And electrons move freely through a conductor, but they stay where they are in an insulator.', show: 'sum.4' },
+        { say: 'So, to recap. There are two kinds of charge. Like charges repel, and unlike charges attract.', show: ['step', 'recap.0'] },
+        { say: 'Only electrons move. An object that gains electrons is negative, and one that loses electrons is positive.', show: 'recap.1' },
+        { say: 'Charge comes in whole steps of the elementary charge, so q equals N e.', show: 'recap.2' },
+        { say: 'Charge is conserved. It moves from one object to another, but the total never changes.', show: 'recap.3' },
+        { say: 'And electrons move freely through a conductor, but they stay where they are in an insulator.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the jumper',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the jumper', md: 'Rubbing moves electrons from one thing to another.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['electrons move', '→', 'one side −, the other +'], ['total charge', '→', { text: 'still zero', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the jumper. As the wool rubs against your shirt or your hair, electrons are pulled from one material onto the other.', show: ['end', 'ans.0'] },
+        { say: 'So one side ends up negative and the other positive. No charge is made and none is destroyed. It only moves, and the total is still zero.', show: 'ans.1' },
+        { say: 'Wool and hair are insulators, so the charge stays put until the gap is small enough for it to jump across as a spark. Lightning is the same thing, on a much larger scale.' },
       ],
     },
   ],
