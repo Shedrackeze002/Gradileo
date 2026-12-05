@@ -79,7 +79,7 @@ const video: Explainer = {
       chapter: 'Mind the mole ratio',
       layout: 'center',
       main: [{ kind: 'step', id: 'step', n: 3, label: 'mind the mole ratio' },
-        { kind: 'text', id: 'q', size: 'md', align: 'center', md: '$20.00\\ \\text{mL}$ of $\\ce{H2SO4(aq)}$ needs $24.80\\ \\text{mL}$ of $0.150\\ \\text{mol/L}$ $\\ce{NaOH}$: $\\ce{H2SO4 + 2NaOH -> Na2SO4 + 2H2O}$. Find the acid’s concentration, to four decimal places.' },
+        { kind: 'text', id: 'q', size: 'md', align: 'center', md: '$20.00\\ \\text{mL}$ of $\\ce{H2SO4}$ needs $24.80\\ \\text{mL}$ of $0.150\\ \\text{mol/L}$ $\\ce{NaOH}$: $\\ce{H2SO4 + 2NaOH -> Na2SO4 + 2H2O}$.' },
         {
           kind: 'math',
           id: 'm',

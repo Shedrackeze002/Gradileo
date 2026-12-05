@@ -16,7 +16,7 @@ const bump: MotionEl = {
   velocityScale: 34,
   poster: 'hit',
   clips: { hit: { reset: true, phases: collision(fast, slow, { type: 'bounce', after: 1.1, hidden: true }) } },
-  height: 300,
+  height: 220,
 };
 
 /** A gas, with one particle followed in yellow: a zigzag of short straight lines. */
