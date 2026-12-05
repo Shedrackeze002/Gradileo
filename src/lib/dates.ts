@@ -15,8 +15,19 @@ export function relative(iso: string | null | undefined): string {
   return formatDistanceToNowStrict(new Date(iso), { addSuffix: true });
 }
 
-/** "Due today at 3:00 PM", "Due tomorrow", "Due in 3 days", "Overdue by 2 days". */
-export function dueLabel(iso: string | null | undefined): { text: string; tone: 'neutral' | 'soon' | 'urgent' | 'overdue' } {
+/**
+ * "Due today at 3:00 PM", "Due tomorrow", "Due in 3 days", "Overdue by 2 days".
+ * Pass `done` for work the student has already handed in: it reads "Submitted Dec 3" (or
+ * "Submitted late · Dec 3") instead, so finished work past its due date is never called overdue.
+ */
+export function dueLabel(
+  iso: string | null | undefined,
+  done?: { submittedAt: string | null; late?: boolean } | null,
+): { text: string; tone: 'neutral' | 'soon' | 'urgent' | 'overdue' } {
+  if (done) {
+    const when = done.submittedAt ? format(new Date(done.submittedAt), 'MMM d') : '';
+    return { text: done.late ? `Submitted late${when ? ` · ${when}` : ''}` : `Submitted${when ? ` ${when}` : ''}`, tone: 'neutral' };
+  }
   if (!iso) return { text: 'No due date', tone: 'neutral' };
   const d = new Date(iso);
   const now = new Date();
