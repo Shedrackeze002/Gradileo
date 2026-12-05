@@ -136,7 +136,10 @@ items ship or decisions change.
 - Homework, quiz, exam and practice screens grow with a large display (owner, 29 Nov 2026): on a
   wide monitor the text, answer boxes, buttons, figures and the column itself scale up to twice
   their size (owner approved the larger samples the same day), the question numbers wrap so all
-  of them show, and phones, tablets and laptops keep their usual size.
+  of them show. 5 Dec 2026: a student's exam on a Windows monitor at display scaling (about 1355
+  CSS pixels wide) was still at the normal size, so from 1024 pixels wide the screen now grows
+  sooner (about 20px text on a laptop) and the question, options and answer box are larger; phones
+  and tablets keep their usual size.
 - Adding questions to an assignment with Draft with AI (owner, 29 Nov 2026): when the work
   already has questions, "Add to them" is now the choice it starts on, the AI is shown the
   questions already there and told not to repeat them, and any question it writes that copies

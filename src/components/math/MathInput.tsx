@@ -124,7 +124,7 @@ export function MathInput({
             spellCheck={false}
             inputMode={mode === 'number' ? 'decimal' : 'text'}
             className={cn(
-              'input h-12 font-mono text-[1rem] tracking-wide',
+              'input h-12 font-mono text-[1rem] tracking-wide lg:[.focus-scale_&]:h-14 lg:[.focus-scale_&]:text-[1.125rem]',
               suffix && 'pr-16',
               status === 'correct' && 'border-good bg-good-soft/40 focus:border-good focus:ring-good/15',
               status === 'incorrect' && 'border-bad bg-bad-soft/40 focus:border-bad focus:ring-bad/15',
