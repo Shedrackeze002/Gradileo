@@ -3483,7 +3483,17 @@ export interface StepEl {
 export interface ArtEl {
   kind: 'art';
   id: string;
-  items: Array<{ draw: 'truck' | 'ball' | 'cart' | 'clay' | 'wall' | 'apple'; label?: string; tone?: Tone; size?: number }>;
+  items: Array<{
+    draw: 'truck' | 'ball' | 'cart' | 'clay' | 'wall' | 'apple' | 'car' | 'stopwatch' | 'sign' | 'track' | 'graph'
+      | 'rope' | 'book' | 'moon' | 'earth' | 'parachute' | 'skateboard' | 'rocket'
+      | 'box' | 'bucket' | 'bulb' | 'battery'
+      | 'ripples' | 'glass' | 'lights' | 'kettle';
+    label?: string;
+    /** Short words written on the drawing's face (a road sign, a stopwatch). */
+    text?: string;
+    tone?: Tone;
+    size?: number;
+  }>;
   height?: number;
 }
 

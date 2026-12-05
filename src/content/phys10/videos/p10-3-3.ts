@@ -78,24 +78,31 @@ const video: Explainer = {
   id: 'p10-3-3',
   lessonId: 'p10-3-3',
   title: 'Gravitational Potential Energy',
+  style: 'paper',
   thumbnail: 'sim',
   summary:
     'Lifting something stores energy in its height: gravitational potential energy = mass × g × height. Watch the work of a lift turn into stored energy, see it come back as motion when the crate falls, and find out why a long ramp and a straight lift store exactly the same amount.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Work, Energy and Power', title: 'Gravitational Potential Energy', subtitle: 'The energy stored by lifting' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Gravitational Potential Energy', md: 'Lift a bucket of water onto a shelf.', question: 'Where did the energy you used go?' },
+        { kind: 'art', id: 'art', height: 220, items: [{ draw: 'bucket', tone: 'adj', size: 1.1 }] },
+      ],
       lines: [
-        { say: 'Lifting a bucket of water takes work. That energy is not lost. It is stored in the raised bucket, and you get it back, as motion, if the bucket falls.', show: 'title' },
-        { say: 'Energy stored by lifting something against gravity is called gravitational potential energy. In this lesson, you will see how to work it out.' },
+        { say: 'Lift a bucket of water from the floor onto a high shelf.', show: ['hook', 'art.0'] },
+        { say: 'It takes effort, and when you put the bucket down, it just sits there, not moving.' },
+        { say: 'So where did the energy you used go?', show: 'hook.question' },
+        { say: 'It is not lost. It is stored in the raised bucket, and you get it back, as motion, if the bucket falls.' },
+        { say: 'Energy stored by lifting something against gravity is called gravitational potential energy. By the end of this video, you will be able to work it out, and you will see a power station that runs on it.' },
       ],
     },
     {
       chapter: 'Lifting stores energy',
       layout: 'center',
-      main: [lift, { kind: 'math', id: 'ep', size: 'md', lines: ['\\hyp{E_p} = mgh = 20 \\times 9.8 \\times 5 = \\hyp{980\\ \\text{J}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'lifting stores energy' }, lift, { kind: 'math', id: 'ep', size: 'md', lines: ['\\hyp{E_p} = mgh = 20 \\times 9.8 \\times 5 = \\hyp{980\\ \\text{J}}'] }],
       lines: [
-        { say: 'A twenty kilogram crate sits on the ground. On Earth, g is nine point eight newtons per kilogram, so its weight is twenty times nine point eight: one hundred and ninety-six newtons.', show: 'sim', play: 'sim.weigh', playDelay: 7 },
+        { say: 'A twenty kilogram crate sits on the ground. On Earth, g is nine point eight newtons per kilogram, so its weight is twenty times nine point eight: one hundred and ninety-six newtons.', show: ['step', 'sim'], play: 'sim.weigh', playDelay: 7 },
         { say: 'To lift it steadily, a rope must pull upwards with a force equal to the weight.', play: 'sim.ready', playDelay: 1.5 },
         { say: 'Now lift the crate through five metres, and watch the work that the rope does.', show: 'sim.energy', play: 'sim.up', playDelay: 1.2 },
         { say: 'The rope did one hundred and ninety-six, times five, which is nine hundred and eighty joules of work. The crate is not moving, so where is that energy? It is stored in the height of the crate, as gravitational potential energy.', focus: 'sim.crate' },
@@ -105,9 +112,9 @@ const video: Explainer = {
     {
       chapter: 'Getting the energy back',
       layout: 'center',
-      main: [drop, { kind: 'text', id: 'change', size: 'md', md: 'Going **up**, an object **gains** potential energy. Coming **down**, it **loses** the same amount.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'getting it back' }, drop, { kind: 'text', id: 'change', size: 'md', md: 'Going **up**, an object **gains** potential energy. Coming **down**, it **loses** the same amount.' }],
       lines: [
-        { say: 'Here is the crate, five metres up, with its nine hundred and eighty joules. Now cut the rope.', show: ['sim', 'sim.energy', 'sim.velocity'], play: 'sim.fall', playDelay: 5 },
+        { say: 'Here is the crate, five metres up, with its nine hundred and eighty joules. Now cut the rope.', show: ['step', 'sim', 'sim.energy', 'sim.velocity'], play: 'sim.fall', playDelay: 5 },
         { say: 'As it falls, its potential energy drains away, and it gains speed. Just before it lands, all nine hundred and eighty joules have come back as energy of motion.' },
         { say: 'So what matters is the change in height. Going up, an object gains potential energy. Coming down, it loses the same amount.', show: 'change' },
       ],
@@ -115,9 +122,9 @@ const video: Explainer = {
     {
       chapter: 'Only the height counts',
       layout: 'center',
-      main: [ramp, { kind: 'math', id: 'same', size: 'md', lines: ['\\hyp{E_p} = mgh = 10 \\times 9.8 \\times 3 = \\hyp{294\\ \\text{J}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'only the height counts' }, ramp, { kind: 'math', id: 'same', size: 'md', lines: ['\\hyp{E_p} = mgh = 10 \\times 9.8 \\times 3 = \\hyp{294\\ \\text{J}}'] }],
       lines: [
-        { say: 'A platform is three metres high. One way up is a ladder. Another is this long, gentle ramp, more than eight metres from end to end.', show: ['sim', 'sim.height'] },
+        { say: 'A platform is three metres high. One way up is a ladder. Another is this long, gentle ramp, more than eight metres from end to end.', show: ['step', 'sim', 'sim.height'] },
         { say: 'Push a ten kilogram trolley all the way up the ramp, and watch the energy it gains.', show: 'sim.energy', play: 'sim.up', playDelay: 1.5 },
         { say: 'It has gained two hundred and ninety-four joules. Now work out m g h for a straight lift of three metres. Ten, times nine point eight, times three, is two hundred and ninety-four joules. Exactly the same.', show: 'same' },
         { say: 'The length of the path does not matter. Only the vertical height counts. A ramp and a ladder to the same platform store the same energy.', focus: 'sim.trolley' },
@@ -142,26 +149,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'end',
-          check: true,
-          items: [
-            'Gravitational potential energy: $E_p = mgh$, in joules',
-            'On Earth, g = 9.8 N/kg',
-            'Going up is a gain, and coming down is a loss',
-            'Only the vertical height counts, not the length of the path',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'potential energy', on: true }, '=', 'm', '×', 'g', '×', 'h'],
+            ['on Earth', '→', 'g = 9.8 N/kg'],
+            ['up', '→', 'gain', '·', 'down', '→', 'lose'],
+            ['only the change in height counts'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Gravitational potential energy is the energy of height. It equals mass, times g, times height.', show: 'end.0' },
-        { say: 'On Earth, g is nine point eight newtons per kilogram.', show: 'end.1' },
-        { say: 'Going up, an object gains potential energy. Coming down, it loses it.', show: 'end.2' },
-        { say: 'And only the change in vertical height counts, not the length of the path.', show: 'end.3' },
+        { say: 'So, to recap. Gravitational potential energy is the energy of height. It equals mass, times g, times height.', show: ['step', 'recap.0'] },
+        { say: 'On Earth, g is nine point eight newtons per kilogram.', show: 'recap.1' },
+        { say: 'Going up, an object gains potential energy. Coming down, it loses it.', show: 'recap.2' },
+        { say: 'And only the change in vertical height counts, not the length of the path.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'A battery made of water',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Pumped storage', md: 'A battery made of a lake.' },
+        { kind: 'cards', id: 'lake', size: 'md', rows: [['spare electricity', '→', 'pump water uphill', '→', { text: 'stored as height', on: true }], ['water runs down', '→', 'turbines', '→', { text: 'electricity again', tone: 'good', on: true }]] },
+      ],
+      lines: [
+        { say: 'One last thing. Some power stations store energy in exactly the way your bucket did.', show: 'end' },
+        { say: 'When there is spare electricity, they pump water from a low lake up to a high one. The energy is stored as gravitational potential energy.', show: 'lake.0' },
+        { say: 'When people need more electricity, the water is let back down through turbines, and the height turns back into electricity. It works like a giant battery made of water and a hill.', show: 'lake.1' },
       ],
     },
   ],

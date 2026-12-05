@@ -76,24 +76,30 @@ const video: Explainer = {
   id: 'p10-5-1',
   lessonId: 'p10-5-1',
   title: 'Charge and Current',
+  style: 'paper',
   thumbnail: 'e',
   summary:
     'What is electric charge, and what is a current? Watch like charges push apart and unlike charges pull together, see the electrons in a wire start to drift the moment a switch closes, and count the charge passing an ammeter to find Q = It. Then see why the current is the same on both sides of a lamp.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electricity', title: 'Charge and Current', subtitle: 'What flows in a circuit' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Charge and Current', md: 'Pull off a jumper in the dark, and it crackles.', question: 'Where do the tiny sparks come from?' },
+        { kind: 'art', id: 'art', height: 200, items: [{ draw: 'bulb', size: 0.95 }] },
+      ],
       lines: [
-        { say: 'Pull off a jumper in a dark room, and you may see tiny sparks. Flick a switch, and a lamp lights at once.', show: 'title' },
-        { say: 'Both are the work of electric charge. In this lesson, you will see what charge is, and what happens when it flows.' },
+        { say: 'Pull a woolly jumper off over your head in a dark room, and you may hear it crackle, and see tiny sparks.', show: 'hook' },
+        { say: 'Where do those sparks come from?', show: 'hook.question' },
+        { say: 'Now flick a light switch. The lamp lights at once, even though it may be metres of wire away from the switch.', show: 'art.0' },
+        { say: 'Both are the work of electric charge. By the end of this video, you will know what charge is, what happens when it flows, and where the sparks come from.' },
       ],
     },
     {
       chapter: 'Electric charge',
       layout: 'center',
-      main: [pairs, { kind: 'text', id: 'rule', size: 'md', md: 'Like charges **repel**. Unlike charges **attract**. Charge is measured in **coulombs (C)**.' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'electric charge' }, pairs, { kind: 'text', id: 'rule', size: 'md', md: 'Like charges **repel**. Unlike charges **attract**. Charge is measured in **coulombs (C)**.' }],
       lines: [
-        { say: 'Everything is made of atoms, and atoms hold two kinds of electric charge. Protons carry positive charge, and electrons carry negative charge.', show: 'q' },
+        { say: 'Everything is made of atoms, and atoms hold two kinds of electric charge. Protons carry positive charge, and electrons carry negative charge.', show: ['step', 'q'] },
         { say: 'Put two positive charges close together, and they push each other apart. Two negative charges do the same. Like charges repel.', play: 'q.repel', playDelay: 2 },
         { say: 'But a positive charge and a negative charge pull towards each other. Unlike charges attract.', play: 'q.attract', playDelay: 1.5 },
         { say: 'Charge is measured in coulombs. Most objects hold equal amounts of positive and negative charge, so they are neutral.', show: 'rule' },
@@ -102,7 +108,7 @@ const video: Explainer = {
     {
       chapter: 'Charge that can move',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'charge that can move' },
         { kind: 'callout', id: 'rub', tone: 'key', title: 'Only electrons move', md: 'Rubbing moves **electrons** from one object to another. The one that gains electrons becomes **negative**. The one that loses them is left **positive**.' },
         {
           kind: 'table',
@@ -115,7 +121,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'In a solid, the protons are fixed inside the atoms. Only electrons can move. Rub a plastic rod with a cloth, and electrons move from the cloth onto the rod.', show: 'rub' },
+        { say: 'In a solid, the protons are fixed inside the atoms. Only electrons can move. Rub a plastic rod with a cloth, and electrons move from the cloth onto the rod.', show: ['step', 'rub'] },
         { say: 'The rod has gained electrons, so it is negatively charged. The cloth has lost them, so it is left positively charged. No charge was made. It was only moved.' },
         { say: 'In a conductor, some electrons are free to move through the material, so charge flows easily. Metals such as copper and aluminium are conductors.', show: ['mat', 'mat.0'] },
         { say: 'In an insulator, such as rubber, glass or plastic, every electron is held in its atom. Charge cannot flow through it.', show: 'mat.1' },
@@ -124,9 +130,9 @@ const video: Explainer = {
     {
       chapter: 'Electric current',
       layout: 'center',
-      main: [drift, { kind: 'text', id: 'conv', size: 'md', md: '**Conventional current** runs from positive to negative. The electrons drift the other way.' }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'electric current' }, drift, { kind: 'text', id: 'conv', size: 'md', md: '**Conventional current** runs from positive to negative. The electrons drift the other way.' }],
       lines: [
-        { say: 'Here is a battery, a switch and a lamp, joined by copper wire. The wire is already full of free electrons, shown in blue. The switch is open, so the loop is not complete.', show: ['c', 'c.charges'] },
+        { say: 'Here is a battery, a switch and a lamp, joined by copper wire. The wire is already full of free electrons, shown in blue. The switch is open, so the loop is not complete.', show: ['step', 'c', 'c.charges'] },
         { say: 'Close the switch, and the battery pushes every electron in the loop at once. They all drift round together, and the lamp lights. This steady flow of charge is an electric current.', play: 'c.on', playDelay: 0.5 },
         { say: 'Open the switch, and the flow stops everywhere. A current needs a complete circuit: an unbroken loop of conductor, with a source of energy such as a battery.', play: 'c.off' },
         { say: 'Electrons are negative, so they drift away from the negative terminal of the battery, and round to the positive terminal.', play: 'c.run' },
@@ -136,9 +142,9 @@ const video: Explainer = {
     {
       chapter: 'Charge, current and time',
       layout: 'center',
-      main: [meter, { kind: 'math', id: 'eq', size: 'md', lines: ['\\text{current} = \\dfrac{\\text{charge}}{\\text{time}} \\qquad I = \\dfrac{Q}{t} \\qquad \\thc{Q = It}', 'Q = It = 2 \\times 30 = \\thc{60\\ \\text{C}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'Q = I t' }, meter, { kind: 'math', id: 'eq', size: 'md', lines: ['\\text{current} = \\dfrac{\\text{charge}}{\\text{time}} \\qquad I = \\dfrac{Q}{t} \\qquad \\thc{Q = It}', 'Q = It = 2 \\times 30 = \\thc{60\\ \\text{C}}'] }],
       lines: [
-        { say: 'Current is the rate of flow of charge. It is measured in amperes, with an ammeter. A current of one ampere means that one coulomb of charge passes each second.', show: ['m', 'm.charges', 'm.current'] },
+        { say: 'Current is the rate of flow of charge. It is measured in amperes, with an ammeter. A current of one ampere means that one coulomb of charge passes each second.', show: ['step', 'm', 'm.charges', 'm.current'] },
         { say: 'Now the switch closes, and the ammeters read two amperes. So two coulombs pass every second. Watch the charge add up for five seconds.', show: ['m.clock', 'm.charge'], play: 'm.count', playDelay: 2 },
         { say: 'After five seconds, ten coulombs have passed. Two times five is ten. The charge is the current times the time.', caption: 'After five seconds, ten coulombs have passed. Two times five is ten. The charge is the current times the time: Q = It.', show: 'eq.0' },
         { say: 'So if this current of two amperes flows for thirty seconds, the charge is two times thirty, which is sixty coulombs.', show: 'eq.1' },
@@ -148,9 +154,9 @@ const video: Explainer = {
     {
       chapter: 'Current is not used up',
       layout: 'center',
-      main: [carry, { kind: 'callout', id: 'same', tone: 'mistake', title: 'Thinking current is used up', md: 'The current is the **same on both sides** of a lamp. The charge carries **energy** to the lamp, and it is the energy that is transferred.' }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'current is not used up' }, carry, { kind: 'callout', id: 'same', tone: 'mistake', title: 'Thinking current is used up', md: 'The current is the **same on both sides** of a lamp. The charge carries **energy** to the lamp, and it is the energy that is transferred.' }],
       lines: [
-        { say: 'Look at the two ammeters, one on each side of the lamp. They read the same. The current is not used up as it passes through the lamp.', show: ['e', 'e.charges', 'e.current'], play: 'e.run' },
+        { say: 'Look at the two ammeters, one on each side of the lamp. They read the same. The current is not used up as it passes through the lamp.', show: ['step', 'e', 'e.charges', 'e.current'], play: 'e.run' },
         { say: 'What the lamp takes is energy. Each charge leaves the battery carrying energy, shown here in bright yellow. It gives that energy to the lamp, and comes out dim.', show: 'e.energy', play: 'e.run' },
         { say: 'Then it goes back to the battery, collects more energy, and goes round again. The charge is never used up. It carries the energy, and the lamp turns that energy into light.', show: 'same', play: 'e.run' },
       ],
@@ -174,28 +180,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'end',
-          check: true,
-          items: [
-            'Charge is positive or negative. Like charges repel, unlike charges attract',
-            'Rubbing moves electrons. Charge is never made or destroyed',
-            'Conductors have electrons that are free to move. Insulators do not',
-            'Current is the rate of flow of charge: Q = It, in amperes',
-            'Conventional current runs from positive to negative. Electrons drift the other way',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['like charges', '→', 'repel', '·', 'unlike charges', '→', 'attract'],
+            ['rubbing', '→', 'moves electrons', '·', 'never made or destroyed'],
+            ['conductors', '→', 'free electrons', '·', 'insulators', '→', 'none'],
+            [{ text: 'charge', on: true }, '=', 'current', '×', 'time'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Charge is positive or negative. Like charges repel, and unlike charges attract.', show: 'end.0' },
-        { say: 'Rubbing moves electrons from one object to another. Charge is never made or destroyed.', show: 'end.1' },
-        { say: 'Conductors have electrons that are free to move. Insulators do not.', show: 'end.2' },
-        { say: 'Current is the rate of flow of charge. Charge equals current times time, with the current in amperes.', show: 'end.3' },
-        { say: 'And conventional current runs from positive to negative, while the electrons drift the other way.', show: 'end.4' },
+        { say: 'So, to recap. Charge is positive or negative. Like charges repel, and unlike charges attract.', show: ['step', 'recap.0'] },
+        { say: 'Rubbing moves electrons from one object to another. Charge is never made or destroyed.', show: 'recap.1' },
+        { say: 'Conductors have electrons that are free to move. Insulators do not.', show: 'recap.2' },
+        { say: 'Current is the rate of flow of charge. Charge equals current times time, with the current in amperes. Conventional current runs from positive to negative, while the electrons drift the other way.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the jumper',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the jumper', md: 'Rubbing moves electrons.' },
+        { kind: 'cards', id: 'spark', size: 'md', rows: [['wool rubs hair', '→', 'electrons move'], ['charge builds up', '→', { text: 'spark', tone: 'theta', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the jumper. As it slides over your hair and clothes, the rubbing moves electrons from one material to the other.', show: 'end' },
+        { say: 'Wool and hair are insulators, so the extra charge cannot flow away. It builds up, until it is strong enough to jump across a tiny gap of air.', show: 'spark' },
+        { say: 'That jump is a tiny current through the air, and it heats the air so much that it glows and crackles. A flash of lightning is the same thing, millions of times bigger.' },
       ],
     },
   ],

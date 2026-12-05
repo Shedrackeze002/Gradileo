@@ -71,24 +71,31 @@ const video: Explainer = {
   id: 'p10-1-2',
   lessonId: 'p10-1-2',
   title: 'Speed, Distance and Time',
+  style: 'paper',
   thumbnail: 'sim',
   summary:
     'Speed is the distance travelled each second. Watch carts leave a mark every second, work out a speed from a distance and a time, predict how far a cart will go, and see what the average speed of a journey really means.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Describing Motion', title: 'Speed, Distance and Time', subtitle: 'How fast, how far and how long' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Speed, Distance and Time', md: '100 metres in 9.58 seconds.', question: 'Could that runner beat a car at 40 km/h?' },
+        { kind: 'art', id: 'art', height: 250, items: [{ draw: 'stopwatch', text: '9.58 s', tone: 'brand', size: 1.15 }, { draw: 'car', label: '40 km/h', tone: 'opp', size: 1.15 }] },
+      ],
       lines: [
-        { say: 'A sprinter and a snail can both travel one metre. What differs is how long it takes.', show: 'title' },
-        { say: 'In this lesson, you will see what speed means, how to work it out, and what the average speed of a journey tells you.' },
+        { say: 'In two thousand and nine, Usain Bolt ran one hundred metres in 9.58 seconds. That is the fastest anyone had ever run it.', caption: 'In 2009, Usain Bolt ran 100 metres in 9.58 seconds. That is the fastest anyone had ever run it.', show: ['hook', 'art.0'] },
+        { say: 'Now picture a car driving through town at forty kilometres per hour.', show: 'art.1' },
+        { say: 'If they raced over one hundred metres, could the runner beat the car?', show: 'hook.question' },
+        { say: 'It is hard to say, because one is given as a time and the other as a speed. To compare them, we need to know exactly what speed means.' },
+        { say: 'By the end of this video, you will be able to work it out, and you will see the answer at the end.' },
       ],
     },
     {
       chapter: 'What speed means',
       layout: 'center',
-      main: [steady, { kind: 'callout', id: 'def', tone: 'definition', title: 'Speed', md: 'The **distance travelled each second**. It tells us how fast something moves.' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'distance each second' }, steady, { kind: 'callout', id: 'def', tone: 'definition', title: 'Speed', md: 'The **distance travelled each second**. It tells us how fast something moves.' }],
       lines: [
-        { say: 'This cart rolls along a track at a steady pace. Watch the marks it leaves behind, one every second.', show: ['sim', 'sim.clock', 'sim.strobe'], play: 'sim.go', playDelay: 3 },
+        { say: 'This cart rolls along a track at a steady pace. Watch the marks it leaves behind, one every second.', show: ['step', 'sim', 'sim.clock', 'sim.strobe'], play: 'sim.go', playDelay: 3 },
         { say: 'The marks are evenly spaced, two metres apart. In every second, the cart covers the same two metres. So it has a steady speed of two metres per second.', show: 'sim.velocity', focus: 'sim.cart' },
         { say: 'Speed is the distance travelled each second. It tells us how fast something moves.', show: 'def', focus: 'sim' },
       ],
@@ -96,9 +103,9 @@ const video: Explainer = {
     {
       chapter: 'A faster cart',
       layout: 'center',
-      main: [race, { kind: 'text', id: 'rule', size: 'md', md: 'In the same time, the **faster** cart travels **further**.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'faster means further' }, race, { kind: 'text', id: 'rule', size: 'md', md: 'In the same time, the **faster** cart travels **further**.' }],
       lines: [
-        { say: 'Now two carts start together. Watch how far each one goes in three seconds.', show: ['sim', 'sim.clock', 'sim.strobe'], play: 'sim.go', playDelay: 2.6 },
+        { say: 'Now two carts start together. Watch how far each one goes in three seconds.', show: ['step', 'sim', 'sim.clock', 'sim.strobe'], play: 'sim.go', playDelay: 2.6 },
         { say: 'Cart A covered six metres, and cart B covered twelve. The marks of cart B are twice as far apart, because it covers four metres every second. Its speed is four metres per second.', show: ['sim.velocity', 'sim.distance'], focus: 'sim.bottom' },
         { say: 'In the same time, a faster object travels further.', show: 'rule', focus: 'sim' },
       ],
@@ -106,12 +113,12 @@ const video: Explainer = {
     {
       chapter: 'The speed formula',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'v = d ÷ t' },
         { kind: 'math', id: 'law', size: 'xl', lines: ['\\text{speed} = \\dfrac{\\text{distance}}{\\text{time}}', 'v = \\dfrac{d}{t}'] },
         { kind: 'math', id: 'check', size: 'md', lines: ['v = \\dfrac{12\\ \\text{m}}{3\\ \\text{s}} = \\good{4\\ \\text{m/s}}'] },
       ],
       lines: [
-        { say: 'To find a speed, divide the distance travelled by the time taken.', show: 'law.0' },
+        { say: 'To find a speed, divide the distance travelled by the time taken.', show: ['step', 'law.0'] },
         { say: 'In symbols, v equals d over t. With the distance in metres and the time in seconds, the speed is in metres per second.', show: 'law.1', focus: 'law.1' },
         { say: 'Check it with cart B. It travelled twelve metres in three seconds. Twelve divided by three is four metres per second, just as we saw.', show: 'check', focus: 'law' },
       ],
@@ -119,9 +126,9 @@ const video: Explainer = {
     {
       chapter: 'Finding a distance or a time',
       layout: 'center',
-      main: [predict, { kind: 'math', id: 'turn', size: 'md', lines: ['d = v \\times t = 3 \\times 4 = \\good{12\\ \\text{m}} \\qquad t = \\dfrac{d}{v} = \\dfrac{12}{3} = \\good{4\\ \\text{s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'turn it round' }, predict, { kind: 'math', id: 'turn', size: 'md', lines: ['d = v \\times t = 3 \\times 4 = \\good{12\\ \\text{m}} \\qquad t = \\dfrac{d}{v} = \\dfrac{12}{3} = \\good{4\\ \\text{s}}'] }],
       lines: [
-        { say: 'The formula can be turned round, to find a distance. Distance equals speed times time.', show: ['sim', 'sim.velocity', 'sim.clock'] },
+        { say: 'The formula can be turned round, to find a distance. Distance equals speed times time.', show: ['step', 'sim', 'sim.velocity', 'sim.clock'] },
         { say: 'This cart moves at three metres per second. How far will it go in four seconds? Three times four is twelve metres. Let us check. Watch the distance and the clock.', show: ['sim.distance', 'sim.strobe'], play: 'sim.go', playDelay: 9.5 },
         { say: 'After four seconds, the cart has gone exactly twelve metres.', focus: 'sim.cart' },
         { say: 'And when you know the distance and the speed, you can find the time. Time equals distance divided by speed. Twelve metres, at three metres per second, takes four seconds.', show: 'turn', focus: 'sim' },
@@ -130,9 +137,9 @@ const video: Explainer = {
     {
       chapter: 'Average speed',
       layout: 'center',
-      main: [journey, { kind: 'math', id: 'avg', size: 'md', lines: ['\\text{average speed} = \\dfrac{\\text{total distance}}{\\text{total time}} = \\dfrac{10\\ \\text{m}}{4\\ \\text{s}} = \\good{2.5\\ \\text{m/s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'average speed' }, journey, { kind: 'math', id: 'avg', size: 'md', lines: ['\\text{average speed} = \\dfrac{\\text{total distance}}{\\text{total time}} = \\dfrac{10\\ \\text{m}}{4\\ \\text{s}} = \\good{2.5\\ \\text{m/s}}'] }],
       lines: [
-        { say: 'Real journeys are rarely steady. Watch cart D on the top track. It starts fast, then slows down.', show: ['sim', 'sim.clock', 'sim.velocity', 'sim.distance'], play: 'sim.trip', playDelay: 4 },
+        { say: 'Real journeys are rarely steady. Watch cart D on the top track. It starts fast, then slows down.', show: ['step', 'sim', 'sim.clock', 'sim.velocity', 'sim.distance'], play: 'sim.trip', playDelay: 4 },
         { say: 'It moved at four metres per second for one second, then at two metres per second for three seconds. Altogether, it travelled ten metres in four seconds.', focus: 'sim.top' },
         { say: 'The average speed is the total distance divided by the total time. Ten metres divided by four seconds is two point five metres per second.', show: 'avg', focus: 'sim' },
         { say: 'Here is what that number means. Cart E, on the bottom track, will move at a steady two point five metres per second. Start them together.', show: 'sim.strobe', play: 'sim.both', playDelay: 8 },
@@ -159,26 +166,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Speed** is the distance travelled each second, in m/s',
-            'speed = distance ÷ time',
-            'distance = speed × time, and time = distance ÷ speed',
-            '**Average speed** = total distance ÷ total time',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'speed', on: true }, '=', 'distance', '÷', 'time'],
+            ['distance', '=', 'speed', '×', 'time'],
+            [{ text: 'average speed', on: true }, '=', 'total distance', '÷', 'total time'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Speed is the distance travelled each second, measured in metres per second.', show: 'sum.0' },
-        { say: 'Speed equals distance divided by time.', show: 'sum.1' },
-        { say: 'Turn it round to find a distance, speed times time, or a time, distance divided by speed.', show: 'sum.2' },
-        { say: 'And the average speed of a journey is the total distance divided by the total time.', show: 'sum.3' },
+        { say: 'So, to recap. Speed is the distance travelled each second, measured in metres per second. Speed equals distance divided by time.', show: ['step', 'recap.0'] },
+        { say: 'Turn it round to find a distance, speed times time, or a time, distance divided by speed.', show: 'recap.1' },
+        { say: 'And the average speed of a journey is the total distance divided by the total time.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'The runner and the car',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the race', md: 'The runner against the car.' },
+        { kind: 'bars', id: 'bars', items: [{ label: 'Runner, average', value: 10.4, note: '100 m ÷ 9.58 s = 10.4 m/s' }, { label: 'Car', value: 11.1, tone: 'opp', note: '40 km/h ÷ 3.6 = 11.1 m/s' }] },
+      ],
+      lines: [
+        { say: 'Now back to the race. The runner covered one hundred metres in 9.58 seconds. One hundred divided by 9.58 is about 10.4 metres per second.', show: ['end', 'bars.0'] },
+        { say: 'The car moves at forty kilometres per hour. Divide by three point six, and that is about 11.1 metres per second.', show: 'bars.1' },
+        { say: 'So over the whole race, the car is a little faster, and it would win by about half a second.' },
+        { say: 'But that is only the average. The runner started from rest, and for a few seconds in the middle of that race, he was moving at more than twelve metres per second, faster than the car.' },
       ],
     },
   ],

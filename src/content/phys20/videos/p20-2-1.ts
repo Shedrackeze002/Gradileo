@@ -33,7 +33,7 @@ const pressed: RampEl = {
   length: 8,
   bodies: [{ id: 'crate', mass: 20, x: 4, width: 1.3, tone: 'theta' }],
   label: 'At rest on a level floor',
-  height: 420,
+  height: 370,
   pad: [150, 150],
   forceScale: 0.6,
   clips: {
@@ -110,6 +110,7 @@ const video: Explainer = {
   id: 'p20-2-1',
   lessonId: 'p20-2-1',
   title: 'Forces and Free-Body Diagrams',
+  style: 'paper',
   thumbnailTitle: 'Free-Body Diagrams',
   thumbnail: 'sim',
   summary:
@@ -117,18 +118,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Dynamics', title: 'Forces and Free-Body Diagrams', subtitle: 'One object, and every force on it' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Forces and Free-Body Diagrams', md: 'A book lies perfectly still on a table.', question: 'Is any force acting on it?' },
+        { kind: 'art', id: 'art', height: 180, items: [{ draw: 'book', tone: 'hyp' }] },
+      ],
       lines: [
-        { say: 'Kinematics describes how things move. Dynamics asks why. And the answer is always the same: forces.', show: 'title' },
-        { say: 'Before any calculation, a physicist draws the object alone, and marks every force that acts on it. Get that drawing right, and the rest of the problem follows.' },
+        { say: 'A book lies on a table. It is not moving, and it is not about to.', show: ['hook', 'art.0'] },
+        { say: 'Is any force acting on it at all?', show: 'hook.question' },
+        { say: 'Kinematics describes how things move. Dynamics asks why, and the answer is always forces. Before any calculation, a physicist draws the object alone, and marks every force that acts on it.' },
+        { say: 'By the end of this video, you will be able to draw that picture, called a free-body diagram, for any object, and you will see what is really acting on the book.' },
       ],
     },
     {
       chapter: 'Four forces',
       layout: 'center',
-      main: [crate, { kind: 'math', id: 'fg', size: 'md', lines: ['\\hyp{F_g = mg = 12 \\times 9.81 = 117.7\\ \\text{N}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'four forces' }, crate, { kind: 'math', id: 'fg', size: 'md', lines: ['\\hyp{F_g = mg = 12 \\times 9.81 = 117.7\\ \\text{N}}'] }],
       lines: [
-        { say: 'Here is a crate of twelve kilograms on a rough floor. To find the forces on it, ask two questions. First: is it near a planet? Then it has a weight. The weight is the mass times g: 117.7 newtons, straight down.', show: ['sim', 'sim.weight', 'fg'] },
+        { say: 'Here is a crate of twelve kilograms on a rough floor. To find the forces on it, ask two questions. First: is it near a planet? Then it has a weight. The weight is the mass times g: 117.7 newtons, straight down.', show: ['step', 'sim', 'sim.weight', 'fg'] },
         { say: 'Second: what is touching it? The floor is. A surface pushes at right angles to itself, and that push is called the normal force. The crate does not move up or down, so here the normal force balances the weight.', show: 'sim.normal' },
         { say: 'A rope touches the crate as well. A rope pulls along its own length, and that pull is called tension.', play: 'sim.name', playDelay: 2.2 },
         { say: 'And as the crate slides, the rough floor rubs against it. That is friction. It points along the surface, against the sliding.', show: 'sim.friction', play: 'sim.drag', playDelay: 2.4 },
@@ -138,13 +144,13 @@ const video: Explainer = {
     {
       chapter: 'Finding the normal force',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'finding the normal force' },
         pressed,
         { kind: 'math', id: 'down', size: 'md', lines: ['\\adj{F_N = F_g + 50 = 196.2 + 50 = 246.2\\ \\text{N}}'] },
         { kind: 'math', id: 'up', size: 'md', lines: ['\\adj{F_N = F_g - 80 = 196.2 - 80 = 116.2\\ \\text{N}}'] },
       ],
       lines: [
-        { say: 'The normal force is not always equal to the weight. This crate of twenty kilograms weighs 196.2 newtons, and at rest on a level floor, the normal force is 196.2 newtons as well.', show: ['sim', 'sim.weight', 'sim.normal'] },
+        { say: 'The normal force is not always equal to the weight. This crate of twenty kilograms weighs 196.2 newtons, and at rest on a level floor, the normal force is 196.2 newtons as well.', show: ['step', 'sim', 'sim.weight', 'sim.normal'] },
         { say: 'Now a worker pushes straight down on it, with fifty newtons. The crate still does not move, so the forces up must equal the forces down. The floor has to hold up the crate, and resist the push as well: 246.2 newtons.', play: 'sim.down', show: 'down', playDelay: 2 },
         { say: 'Pull up on it with eighty newtons instead, which is not enough to lift it. Now the rope carries part of the weight, and the floor has less to hold up: 116.2 newtons.', play: 'sim.up', hide: 'down', show: 'up', playDelay: 0.8 },
         { say: 'So never assume the normal force. Always find it from the balance of the forces.', focus: 'sim.crate' },
@@ -153,9 +159,9 @@ const video: Explainer = {
     {
       chapter: 'Net force',
       layout: 'center',
-      main: [sled, { kind: 'math', id: 'net', size: 'md', lines: ['F_{\\text{net}} = 120 + 45 - 60 = \\thc{105\\ \\text{N [E]}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'net force' }, sled, { kind: 'math', id: 'net', size: 'md', lines: ['F_{\\text{net}} = 120 + 45 - 60 = \\thc{105\\ \\text{N [E]}}'] }],
       lines: [
-        { say: 'The net force is the sum of all the forces on an object. This sled is pulled east with a hundred and twenty newtons, and pushed east with forty-five. Friction of sixty newtons acts west.', show: 'line', play: 'line.name', playDelay: 4.4 },
+        { say: 'The net force is the sum of all the forces on an object. This sled is pulled east with a hundred and twenty newtons, and pushed east with forty-five. Friction of sixty newtons acts west.', show: ['step', 'line'], play: 'line.name', playDelay: 4.4 },
         { say: 'For forces along one line, choose a positive direction, give each force a sign, and add. With east as positive, the net force is a hundred and twenty, plus forty-five, minus sixty: a hundred and five newtons, east.', show: ['net', 'line.net'] },
         { say: 'The net force is the single force that would have the same effect as all of them together. And it is the net force that changes the motion.', show: ['line.velocity', 'line.readout'], play: 'line.go', playDelay: 4.6 },
       ],
@@ -163,9 +169,9 @@ const video: Explainer = {
     {
       chapter: 'A steady velocity',
       layout: 'center',
-      main: [steady, { kind: 'text', id: 'zero', size: 'md', md: 'At rest, or at a **steady velocity**, the net force is **zero**.' }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'a steady velocity' }, steady, { kind: 'text', id: 'zero', size: 'md', md: 'At rest, or at a **steady velocity**, the net force is **zero**.' }],
       lines: [
-        { say: 'This box is pushed with forty-five newtons, and it moves at a steady two metres per second. How large is the friction on it?', show: ['line', 'line.velocity'], play: 'line.go', playDelay: 0.4 },
+        { say: 'This box is pushed with forty-five newtons, and it moves at a steady two metres per second. How large is the friction on it?', show: ['step', 'line', 'line.velocity'], play: 'line.go', playDelay: 0.4 },
         { say: 'Its velocity is not changing, so the net force is zero. The friction must balance the push exactly: forty-five newtons.', show: ['zero', 'line.net'], focus: 'line.box' },
         { say: 'This surprises many people. The box is moving, and yet there is no net force on it. A net force is needed to change a velocity, not to keep one.' },
       ],
@@ -189,26 +195,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Weight** $F_g = mg$ acts straight down; the **normal force** is at right angles to the surface',
-            '**Tension** pulls along a rope; **friction** acts against the sliding',
-            'A **free-body diagram** shows one object, with every force **on** it',
-            'With no acceleration along a direction, the forces along it **balance**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['weight', '=', 'mg down', '·', 'normal force', '→', 'at right angles'],
+            ['tension', '→', 'along the rope', '·', 'friction', '→', 'against the sliding'],
+            [{ text: 'free-body diagram', on: true }, '→', 'one object, every force'],
+            ['no acceleration', '→', 'net force', '=', '0'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Weight is m g, straight down, and the normal force is at right angles to the surface.', show: 'sum.0' },
-        { say: 'Tension pulls along a rope, and friction acts along the surface, against the sliding.', show: 'sum.1' },
-        { say: 'A free-body diagram shows one object, with an arrow for every force that acts on it.', show: 'sum.2' },
-        { say: 'And when an object does not accelerate along a direction, the forces along that direction balance. At rest, or at a steady velocity, the net force is zero.', show: 'sum.3' },
+        { say: 'So, to recap. Weight is m g, straight down, and the normal force is at right angles to the surface.', show: ['step', 'recap.0'] },
+        { say: 'Tension pulls along a rope, and friction acts along the surface, against the sliding.', show: 'recap.1' },
+        { say: 'A free-body diagram shows one object, with an arrow for every force that acts on it.', show: 'recap.2' },
+        { say: 'And when an object does not accelerate along a direction, the forces along that direction balance. At rest, or at a steady velocity, the net force is zero.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the book',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the book', md: 'Two forces, and they balance.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['weight', '↓', '·', 'normal force', '↑'], ['net force', '=', { text: '0', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the book. Gravity pulls it down with its weight, m g.', show: ['end', 'ans.0'] },
+        { say: 'The table pushes it up with the normal force. Because the book does not accelerate, the two are equal, and the net force is zero.', show: 'ans.1' },
+        { say: 'So there are forces on the book, two of them. Lying still does not mean no forces. It means the forces balance.' },
       ],
     },
   ],

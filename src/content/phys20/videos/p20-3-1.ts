@@ -66,6 +66,7 @@ const video: Explainer = {
   id: 'p20-3-1',
   lessonId: 'p20-3-1',
   title: 'Uniform Circular Motion',
+  style: 'paper',
   thumbnailTitle: 'Circular Motion',
   thumbnail: 'puck',
   summary:
@@ -73,20 +74,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Circular Motion', title: 'Uniform Circular Motion', subtitle: 'A steady speed, and still accelerating' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Uniform Circular Motion', md: 'A rider on a carousel moves at a steady speed.', question: 'So why is the rider accelerating?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['steady speed', '+', 'turning', '→', { text: 'acceleration', on: true }]] },
+      ],
       lines: [
-        { say: 'A child on a roundabout moves at a steady speed. A speedometer fixed to the seat would never change its reading.', show: 'title' },
-        { say: 'And yet the child is accelerating the whole time. This lesson shows how that can be, and gives the acceleration a size and a direction.' },
+        { say: 'A rider on a carousel goes round and round at a steady speed. A speedometer on the seat would never change its reading.', show: 'hook' },
+        { say: 'And yet physicists say the rider is accelerating, every moment of the ride.', show: 'x' },
+        { say: 'How can something accelerate without speeding up or slowing down?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know the answer, and you will be able to work out the size and the direction of that acceleration.' },
       ],
     },
     {
       chapter: 'Period and frequency',
       layout: 'split',
       leftWidth: 540,
-      left: [roundabout()],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'period and frequency' }, roundabout()],
       right: [{ kind: 'math', id: 'pf', size: 'md', lines: ['T = \\dfrac{25\\ \\text{s}}{10\\ \\text{turns}} = \\hyp{2.5\\ \\text{s}}', 'f = \\dfrac{10\\ \\text{turns}}{25\\ \\text{s}} = \\hyp{0.4\\ \\text{Hz}}', '\\thc{f = \\dfrac{1}{T}} \\qquad \\thc{T = \\dfrac{1}{f}}'] }],
       lines: [
-        { say: 'Here is a roundabout, seen from above. It turns at a steady rate, and child A sits one and a half metres from the centre. Moving round a circle at a steady speed is called uniform circular motion.', show: ['spin', 'spin.clock', 'spin.turns'], play: 'spin.turn', playDelay: 7 },
+        { say: 'Here is a roundabout, seen from above. It turns at a steady rate, and child A sits one and a half metres from the centre. Moving round a circle at a steady speed is called uniform circular motion.', show: ['step', 'spin', 'spin.clock', 'spin.turns'], play: 'spin.turn', playDelay: 7 },
         { say: 'Two turns took five seconds. In fact this roundabout makes ten turns in twenty-five seconds. The time for one turn is called the period, T: twenty-five over ten, which is 2.5 seconds.', show: 'pf.0' },
         { say: 'The frequency, f, is the number of turns each second. Ten turns in twenty-five seconds is 0.4 turns each second, or 0.4 hertz.', show: 'pf.1' },
         { say: 'Take care which way up the division goes. The period is the time over the turns. The frequency is the turns over the time. Each is one over the other.', show: 'pf.2' },
@@ -96,10 +102,10 @@ const video: Explainer = {
       chapter: 'The speed of a rider',
       layout: 'split',
       leftWidth: 540,
-      left: [roundabout()],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'the speed of a rider' }, roundabout()],
       right: [{ kind: 'math', id: 'sp', size: 'md', lines: ['\\text{one turn} = 2\\pi r', '\\thc{v = \\dfrac{2\\pi r}{T}}', 'v = \\dfrac{2\\pi \\times 1.5}{2.5} = \\good{3.77\\ \\text{m/s}}'] }],
       lines: [
-        { say: 'How fast is the child moving? In one period, the child goes once round the circle. That distance is one circumference: two pi r.', show: ['spin', 'spin.radius', 'spin.trail', 'sp.0'], play: 'spin.once', playDelay: 3 },
+        { say: 'How fast is the child moving? In one period, the child goes once round the circle. That distance is one circumference: two pi r.', show: ['step', 'spin', 'spin.radius', 'spin.trail', 'sp.0'], play: 'spin.once', playDelay: 3 },
         { say: 'Speed is distance over time, so the speed is two pi r, over the period.', show: 'sp.1' },
         { say: 'Two pi times 1.5 metres, over 2.5 seconds, is 3.77 metres per second.', show: ['sp.2', 'spin.velocity'] },
       ],
@@ -108,7 +114,7 @@ const video: Explainer = {
       chapter: 'Same period, different speeds',
       layout: 'split',
       leftWidth: 540,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'same period, different speeds' },
         roundabout({
           bodies: [
             { id: 'child', mass: 30, label: 'A', r: 1.5, period: 2.5, tone: 'opp' },
@@ -118,16 +124,16 @@ const video: Explainer = {
       ],
       right: [{ kind: 'math', id: 'two', size: 'md', lines: ['\\opp{v_A = \\dfrac{2\\pi \\times 1.5}{2.5} = 3.77\\ \\text{m/s}}', '\\adj{v_B = \\dfrac{2\\pi \\times 0.75}{2.5} = 1.88\\ \\text{m/s}}'] }],
       lines: [
-        { say: 'Now a second child, B, sits half as far from the centre. Watch the two of them. They stay side by side, and both go round once in the same 2.5 seconds.', show: ['spin', 'spin.velocity', 'spin.trail'], play: 'spin.once', playDelay: 4 },
+        { say: 'Now a second child, B, sits half as far from the centre. Watch the two of them. They stay side by side, and both go round once in the same 2.5 seconds.', show: ['step', 'spin', 'spin.velocity', 'spin.trail'], play: 'spin.once', playDelay: 4 },
         { say: 'But B travels round a smaller circle in that time, so B is slower: 1.88 metres per second, half the speed of A. Every point on a turning object has the same period, but not the same speed.', show: ['two.0', 'two.1'], focus: 'spin.inner' },
       ],
     },
     {
       chapter: 'The velocity keeps turning',
       layout: 'center',
-      main: [puck],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the velocity keeps turning' }, puck],
       lines: [
-        { say: 'Now look closely at the velocity. This puck goes round a circle at a steady speed. Its velocity always points along the tangent to the circle: the way the puck is moving at that instant.', show: ['puck', 'puck.velocity', 'puck.tangent'] },
+        { say: 'Now look closely at the velocity. This puck goes round a circle at a steady speed. Its velocity always points along the tangent to the circle: the way the puck is moving at that instant.', show: ['step', 'puck', 'puck.velocity', 'puck.tangent'] },
         { say: 'Watch the arrow as the puck goes round. Its length never changes. But its direction changes all the time.', hide: 'puck.tangent', show: 'puck.strobe', play: 'puck.round' },
         { say: 'Velocity is a vector: it has a size and a direction. If either one changes, the velocity has changed. And a changing velocity is an acceleration. So the puck is accelerating, even though it never gets faster or slower.' },
         { say: 'Which way does the acceleration point? Towards the centre of the circle, at right angles to the velocity. It is called centripetal acceleration, which means centre-seeking.', show: 'puck.accel', play: 'puck.again', playDelay: 4 },
@@ -138,10 +144,10 @@ const video: Explainer = {
       chapter: 'The size of the acceleration',
       layout: 'split',
       leftWidth: 540,
-      left: [bend],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'the size of the acceleration' }, bend],
       right: [{ kind: 'math', id: 'ac', size: 'md', lines: ['\\thc{a_c = \\dfrac{v^2}{r}}', 'a_c = \\dfrac{20^2}{80} = \\thc{5\\ \\text{m/s}^2}', 'a_c = \\dfrac{40^2}{80} = \\thc{20\\ \\text{m/s}^2}'] }],
       lines: [
-        { say: 'The size of the centripetal acceleration is the speed squared, over the radius of the circle.', show: ['bend', 'bend.velocity', 'ac.0'] },
+        { say: 'The size of the centripetal acceleration is the speed squared, over the radius of the circle.', show: ['step', 'bend', 'bend.velocity', 'ac.0'] },
         { say: 'This car takes a bend of radius eighty metres at a steady twenty metres per second. Its acceleration is twenty squared over eighty: five metres per second squared, towards the centre of the bend.', show: ['bend.accel', 'bend.radius', 'ac.1'], play: 'bend.drive', playDelay: 5 },
         { say: 'Now the car speeds up to forty metres per second. Watch the yellow arrow. The speed is squared in the formula, so twice the speed needs four times the acceleration: twenty metres per second squared.', hide: 'bend.radius', show: 'ac.2', play: 'bend.faster', playDelay: 3 },
         { say: 'A tighter bend, with a smaller radius, needs more acceleration too. This is why a sharp bend has to be taken slowly.' },
@@ -150,9 +156,9 @@ const video: Explainer = {
     {
       chapter: 'From the period',
       layout: 'center',
-      main: [ride, { kind: 'math', id: 'per', size: 'md', lines: ['\\thc{a_c = \\dfrac{4\\pi^2 r}{T^2}} \\qquad a_c = \\dfrac{4\\pi^2 \\times 4}{5^2} = \\thc{6.32\\ \\text{m/s}^2}'] }],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'from the period' }, ride, { kind: 'math', id: 'per', size: 'md', lines: ['\\thc{a_c = \\dfrac{4\\pi^2 r}{T^2}} \\qquad a_c = \\dfrac{4\\pi^2 \\times 4}{5^2} = \\thc{6.32\\ \\text{m/s}^2}'] }],
       lines: [
-        { say: 'Sometimes you know the period and not the speed. Put two pi r over T into the formula in place of v, and the acceleration is four pi squared r, over T squared.', show: ['ride', 'ride.radius', 'ride.period', 'per'] },
+        { say: 'Sometimes you know the period and not the speed. Put two pi r over T into the formula in place of v, and the acceleration is four pi squared r, over T squared.', show: ['step', 'ride', 'ride.radius', 'ride.period', 'per'] },
         { say: 'A seat on a fairground ride moves round a circle of radius four metres, once every five seconds. Four pi squared, times four, over five squared, is 6.32 metres per second squared.', show: ['ride.accel', 'ride.velocity', 'ride.readout'], play: 'ride.go', playDelay: 2 },
       ],
     },
@@ -175,26 +181,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Period $T$ is the time for one turn; frequency is the turns each second: $f = \\dfrac{1}{T}$',
-            'Speed round a circle: $v = \\dfrac{2\\pi r}{T}$',
-            'The velocity lies along the **tangent**, and its direction keeps changing',
-            'Centripetal acceleration points to the **centre**: $a_c = \\dfrac{v^2}{r} = \\dfrac{4\\pi^2 r}{T^2}$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['period T', '→', 'time for one turn', '·', 'f = 1 ÷ T'],
+            ['speed', '=', '2πr ÷ T'],
+            ['velocity', '→', 'along the tangent, always turning'],
+            [{ text: 'a = v² ÷ r', on: true }, '→', 'towards the centre'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. The period is the time for one turn, and the frequency is the number of turns each second. Each is one over the other.', show: 'sum.0' },
-        { say: 'The speed round a circle is the circumference over the period: two pi r over T.', show: 'sum.1' },
-        { say: 'The velocity lies along the tangent. Its size is steady, but its direction keeps changing.', show: 'sum.2' },
-        { say: 'So there is a centripetal acceleration, towards the centre: v squared over r. Twice the speed needs four times the acceleration.', show: 'sum.3' },
+        { say: 'So, to recap. The period is the time for one turn, and the frequency is the number of turns each second. Each is one over the other.', show: ['step', 'recap.0'] },
+        { say: 'The speed round a circle is the circumference over the period: two pi r over T.', show: 'recap.1' },
+        { say: 'The velocity lies along the tangent. Its size is steady, but its direction keeps changing.', show: 'recap.2' },
+        { say: 'So there is a centripetal acceleration, towards the centre: v squared over r.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the carousel',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the carousel', md: 'Its direction changes, so it accelerates.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['acceleration', '=', 'rate of change of velocity'], ['velocity', '=', 'speed', '+', { text: 'direction', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the carousel. Acceleration is the rate of change of velocity, not of speed.', show: ['end', 'ans.0'] },
+        { say: 'And velocity has a direction as well as a size. The rider keeps the same speed, but the direction of motion keeps turning, so the velocity keeps changing.', show: 'ans.1' },
+        { say: 'That change always points to the centre of the circle. It is the centripetal acceleration we found, v squared over r.' },
       ],
     },
   ],
