@@ -39,8 +39,8 @@ const video: Explainer = {
       leftWidth: 640,
       left: [{ kind: 'step', id: 'step', n: 1, label: 'reactants and products' }, figure('mg', [burn, burnLabels], 360)],
       right: [
-        { kind: 'callout', id: 'rx', tone: 'definition', title: 'Chemical reaction', md: 'Substances change into **new substances** with different properties. The atoms are rearranged; none are made and none are destroyed.' },
-        { kind: 'callout', id: 'rp', tone: 'definition', title: 'Reactants and products', md: 'The **reactants** are used up. The **products** are the new substances that form.' },
+        { kind: 'callout', id: 'rx', tone: 'definition', title: 'Chemical reaction', md: 'Substances change into **new substances**. Atoms are rearranged, never made or destroyed.' },
+        { kind: 'callout', id: 'rp', tone: 'definition', title: 'Reactants and products', md: 'The **reactants** are used up, and the **products** form.' },
       ],
       lines: [
         { say: 'In a chemical reaction, substances change into new substances with different properties. The atoms are rearranged. None are made, and none are destroyed.', show: ['step', 'rx'] },

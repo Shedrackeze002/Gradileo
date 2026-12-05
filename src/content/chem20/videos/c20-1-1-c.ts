@@ -51,6 +51,7 @@ const video: Explainer = {
   id: 'c20-1-1-c',
   lessonId: 'c20-1-1',
   title: 'Atoms, Ions and the Periodic Table, Part 3: How Atoms Become Ions',
+  style: 'paper',
   thumbnailTitle: 'How Atoms Become Ions',
   thumbnail: 'na',
   summary:
@@ -58,21 +59,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 3', title: 'How Atoms Become Ions', subtitle: 'Losing and gaining electrons' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Forming ions', md: 'Neon hardly reacts. Sodium and chlorine react fiercely.', question: 'What makes the difference?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Ne', '→', 'inert', '·', 'Na + Cl', '→', 'fierce']] },
+      ],
       lines: [
-        { say: 'Neon and argon hardly react with anything. Sodium and chlorine react fiercely. The difference is in how full their outer energy levels are.', show: 'title' },
-        { say: 'In this part, you will see how a sodium atom and a chlorine atom become ions, and read the charge of any main-group ion from its group.' },
+        { say: 'Neon and argon hardly react with anything.', show: 'hook' },
+        { say: 'Sodium and chlorine, on either side of neon in the table, react fiercely.', show: 'x' },
+        { say: 'So what does neon have that sodium and chlorine lack?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how atoms become ions, and predict an ion’s charge from its group.' },
       ],
     },
     {
       chapter: 'A stable octet',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a stable octet' },
         { kind: 'callout', id: 'oct', tone: 'key', title: 'Stable octet', md: 'The noble gases hardly react, because their outer level is full: $8$ valence electrons ($2$ for helium). Other main-group atoms gain or lose electrons until they have the same arrangement as the **nearest noble gas**.' },
         { kind: 'callout', id: 'ion', tone: 'definition', title: 'Ion, cation and anion', md: 'An **ion** has a charge, because its electrons do not equal its protons. A **cation** is a positive ion: the atom **lost** electrons. An **anion** is a negative ion: the atom **gained** electrons.' },
       ],
       lines: [
-        { say: 'The noble gases hardly react, because their outer energy level is full: eight valence electrons, called a stable octet, or two for helium.', show: 'oct' },
+        { say: 'The noble gases hardly react, because their outer energy level is full: eight valence electrons, called a stable octet, or two for helium.', show: ['step', 'oct'] },
         { say: 'Other main-group atoms gain or lose electrons until they have the same arrangement as the nearest noble gas.' },
         { say: 'An ion is an atom or group of atoms with a charge, because its electrons do not equal its protons.', show: 'ion' },
         { say: 'A cation is a positive ion, formed when an atom loses electrons. An anion is a negative ion, formed when an atom gains electrons.' },
@@ -82,10 +88,10 @@ const video: Explainer = {
       chapter: 'Metals lose electrons',
       layout: 'split',
       leftWidth: 500,
-      left: [sodium],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'metals lose electrons' }, sodium],
       right: [{ kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\text{11 protons, 11 electrons}', '\\text{loses 1: 2, 8, like neon}', '\\text{charge: } 11 - 10 = +1', '\\ce{Na+}\\text{, the sodium ion}'] }],
       lines: [
-        { say: 'Metals lose electrons. A sodium atom has eleven protons and eleven electrons, arranged two, eight, one.', show: ['na', 'na.labels', 'na.arrangement', 'm.0'], focus: 'm.0' },
+        { say: 'Metals lose electrons. A sodium atom has eleven protons and eleven electrons, arranged two, eight, one.', show: ['step', 'na', 'na.labels', 'na.arrangement', 'm.0'], focus: 'm.0' },
         { say: 'Losing its one valence electron leaves ten electrons, arranged two, eight: the same arrangement as neon.', show: 'm.1', play: 'na.lose', focus: ['m.1', 'na'] },
         { say: 'With eleven protons and only ten electrons, the ion has one more positive charge than negative: a charge of one plus.', show: ['m.2', 'na.charges'], focus: ['m.2', 'na'] },
         { say: 'This is the sodium ion, N A plus. The square brackets show that the charge belongs to the whole ion.', caption: 'This is the sodium ion, written Na⁺. The square brackets show that the charge belongs to the whole ion.', show: 'm.3', focus: 'm.3' },
@@ -95,10 +101,10 @@ const video: Explainer = {
       chapter: 'Non-metals gain electrons',
       layout: 'split',
       leftWidth: 500,
-      left: [chlorine],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'non-metals gain electrons' }, chlorine],
       right: [{ kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\text{17 protons, 17 electrons}', '\\text{gains 1: 2, 8, 8, like argon}', '\\text{charge: } 17 - 18 = -1', '\\ce{Cl-}\\text{, the chloride ion}'] }],
       lines: [
-        { say: 'Non-metals gain electrons. A chlorine atom has seventeen protons and seventeen electrons, arranged two, eight, seven.', show: ['cl', 'cl.labels', 'cl.arrangement', 'm.0'], focus: 'm.0' },
+        { say: 'Non-metals gain electrons. A chlorine atom has seventeen protons and seventeen electrons, arranged two, eight, seven.', show: ['step', 'cl', 'cl.labels', 'cl.arrangement', 'm.0'], focus: 'm.0' },
         { say: 'Gaining one electron gives eighteen electrons, arranged two, eight, eight: the same arrangement as argon.', show: 'm.1', play: 'cl.gain', focus: ['m.1', 'cl'] },
         { say: 'With seventeen protons and eighteen electrons, there is one more negative charge than positive: a charge of one minus.', show: ['m.2', 'cl.charges'], focus: ['m.2', 'cl'] },
         { say: 'This is the chloride ion, C L minus. Its name changes the ending of chlorine to chloride.', caption: 'This is the chloride ion, Cl⁻. Its name changes the ending of chlorine to chloride.', show: 'm.3', focus: 'm.3' },
@@ -108,7 +114,7 @@ const video: Explainer = {
       chapter: 'The charge from the group',
       layout: 'split',
       leftWidth: 640,
-      left: [chargeTable],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'the charge from the group' }, chargeTable],
       right: [
         {
           kind: 'table',
@@ -125,7 +131,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'So the charge of a main-group ion follows from its group.', show: 'pt.table' },
+        { say: 'So the charge of a main-group ion follows from its group.', show: ['step', 'pt.table'] },
         { say: 'Metals in groups one, two and thirteen lose one, two or three electrons: charges of one plus, two plus and three plus.', show: ['pt.metals', 'g.0', 'g.1', 'g.2', 'pt.c1', 'pt.c2', 'pt.c13'], focus: ['g.0', 'g.1', 'g.2'] },
         { say: 'Non-metals in groups fifteen, sixteen and seventeen gain three, two or one, to complete an octet: three minus, two minus and one minus.', show: ['pt.nonmetals', 'g.3', 'g.4', 'g.5', 'pt.c15', 'pt.c16', 'pt.c17'], focus: ['g.3', 'g.4', 'g.5'] },
         { say: 'Carbon and silicon, in group fourteen, would have to gain or lose four electrons, so they usually share electrons instead. And the noble gases, already full, do not form ions.', focus: 'g' },
@@ -150,26 +156,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Atoms gain or lose electrons to reach the arrangement of the nearest noble gas, usually an octet.',
-            'Metals lose electrons and form **cations**; non-metals gain electrons and form **anions**.',
-            'Groups 1, 2 and 13 form 1+, 2+ and 3+ ions; groups 15, 16 and 17 form 3−, 2− and 1− ions.',
-            'Groups 14 and 18 do not usually form ions.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['goal', '→', 'nearest noble gas', '·', 'octet'],
+            ['metals', '→', 'cations', '·', 'non-metals', '→', 'anions'],
+            ['1, 2, 13', '→', '+', '·', '15, 16, 17', '→', '−'],
+            ['groups 14, 18', '→', { text: 'no ions', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Atoms gain or lose electrons to reach the arrangement of the nearest noble gas, usually an octet.', show: 'sum.0' },
-        { say: 'Metals lose electrons and form cations. Non-metals gain electrons and form anions.', show: 'sum.1' },
-        { say: 'Groups one, two and thirteen form ions of one plus, two plus and three plus. Groups fifteen, sixteen and seventeen form three minus, two minus and one minus.', show: 'sum.2' },
-        { say: 'Groups fourteen and eighteen do not usually form ions. In part four, you will name ions and count their electrons. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Atoms gain or lose electrons to reach the arrangement of the nearest noble gas, usually an octet.', show: ['step', 'recap.0'] },
+        { say: 'Metals lose electrons and form cations. Non-metals gain electrons and form anions.', show: 'recap.1' },
+        { say: 'Groups one, two and thirteen form ions of one plus, two plus and three plus. Groups fifteen, sixteen and seventeen form three minus, two minus and one minus.', show: 'recap.2' },
+        { say: 'Groups fourteen and eighteen do not usually form ions.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the three elements',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the three elements', md: 'Neon already has an octet.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Na', '→', 'Na⁺', '·', 'Cl', '→', 'Cl⁻', '·', { text: 'both like neon', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to neon. Its outer level already holds a full octet, so it has no reason to react.', show: ['end', 'ans.0'] },
+        { say: 'Sodium has one electron too many and chlorine one too few. When sodium hands its electron to chlorine, both end up with neon’s and argon’s full octets. In part four, you will name ions and count their electrons. See you there!' },
       ],
     },
   ],

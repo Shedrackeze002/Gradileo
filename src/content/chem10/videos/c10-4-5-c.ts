@@ -143,7 +143,7 @@ const video: Explainer = {
           rows: [
             ['react', '→', 'collide', '+', 'activation energy'],
             ['concentration', '·', 'pressure', '·', 'surface area', '→', 'more often'],
-            ['temperature', '→', 'more often + harder', '·', 'catalyst', '→', { text: 'lower hump', on: true }],
+            ['heat', '→', 'faster, harder hits', '·', 'catalyst', '→', { text: 'lower hump', on: true }],
           ],
         },
       ],

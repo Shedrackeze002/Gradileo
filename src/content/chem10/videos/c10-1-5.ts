@@ -136,11 +136,11 @@ const video: Explainer = {
       layout: 'center',
       main: [
         { kind: 'headline', id: 'end', kicker: 'Back to the two flames', md: 'One burns, the other feeds a fire.' },
-        { kind: 'cards', id: 'ans', size: 'md', rows: [['flame', '→', 'catches fire', '·', 'flame over circle', '→', { text: 'makes fires fiercer', on: true }]] },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['flame', '→', 'catches fire'], ['flame over circle', '→', { text: 'makes fires fiercer', on: true }]] },
       ],
       lines: [
         { say: 'Now back to the two flames. A plain flame marks a flammable substance, which catches fire easily.', show: ['end', 'ans.0'] },
-        { say: 'A flame over a circle marks an oxidizer. It may not burn itself, but it supplies oxygen and makes other things burn far more fiercely, so the two must be stored apart. In part two, you will learn the pictograms for harm to people and the environment. See you there!' },
+        { say: 'A flame over a circle marks an oxidizer. It may not burn itself, but it supplies oxygen and makes other things burn far more fiercely, so the two must be stored apart. In part two, you will learn the pictograms for harm to people and the environment. See you there!', show: 'ans.1' },
       ],
     },
   ],

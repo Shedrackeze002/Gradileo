@@ -24,6 +24,7 @@ const video: Explainer = {
   id: 'c20-2-3',
   lessonId: 'c20-2-3',
   title: "Boyle's Law, Part 1: Pressure and Volume",
+  style: 'paper',
   thumbnailTitle: 'Pressure and Volume',
   thumbnail: 'g',
   summary:
@@ -31,17 +32,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forms of Matter: Gases · Part 1', title: 'Pressure and Volume', subtitle: 'Squeeze a gas, and it shrinks' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Boyle’s law', md: 'A finger over a syringe, and the plunger pushed in.', question: 'How does the volume depend on the pressure?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['syringe', '→', 'push in', '→', 'pushes back']] },
+      ],
       lines: [
-        { say: 'Hold a finger over the tip of a syringe and push the plunger in. The trapped air is squeezed into a smaller space, and the further you push, the harder it pushes back.', show: 'title' },
-        { say: 'In this lesson, you will see how the volume of a gas depends on the pressure on it, explain why, and use Boyle’s law to find a new volume or pressure. This first part looks at the measurements, and the law.' },
+        { say: 'Hold a finger over the tip of a syringe and push the plunger in.', show: 'hook' },
+        { say: 'The trapped air is squeezed into a smaller space, and the further you push, the harder it pushes back.', show: 'x' },
+        { say: 'Is there a simple rule linking the pressure and the volume?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know Boyle’s law, and what its graph looks like.' },
       ],
     },
     {
       chapter: 'Measuring pressure and volume',
       layout: 'split',
       leftWidth: 600,
-      left: [syringe],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'measuring pressure and volume' }, syringe],
       right: [
         {
           kind: 'table',
@@ -58,7 +64,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Imagine a sample of air trapped in a gas syringe, sealed at the tip. No gas can get in or out, and the temperature is kept the same throughout.', show: ['s', 's.gauge', 's.volume'] },
+        { say: 'Imagine a sample of air trapped in a gas syringe, sealed at the tip. No gas can get in or out, and the temperature is kept the same throughout.', show: ['step', 's', 's.gauge', 's.volume'] },
         { say: 'The gauge reads the pressure on the gas: one hundred kilopascals to start with, and the gas takes up two point zero zero litres.', focus: 's.gauge' },
         { say: 'The pressure is raised step by step, and the volume is measured each time.', show: ['t', 't.0', 't.1', 't.2', 't.3', 't.4', 't.5'] },
         { say: 'Watch the walls as well. Each flash is a particle hitting them, and the number under the syringe counts the hits each second.', show: ['s.hits', 's.rate'] },
@@ -72,7 +78,7 @@ const video: Explainer = {
       chapter: 'The graph',
       layout: 'split',
       leftWidth: 760,
-      left: [graph],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'the graph' }, graph],
       right: [
         {
           kind: 'bullets',
@@ -81,7 +87,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'On a graph of volume against pressure, the points lie on a curve that falls steeply at first, and then levels off.', show: ['g.grid', 'g.axes', 'g.pv'] },
+        { say: 'On a graph of volume against pressure, the points lie on a curve that falls steeply at first, and then levels off.', show: ['step', 'g.grid', 'g.axes', 'g.pv'] },
         { say: 'From A to B, the pressure doubles, from fifty to one hundred kilopascals, and the volume halves, from four litres to two.', show: ['g.A', 'g.B', 'b.0'], focus: ['g.A', 'g.B'] },
         { say: 'From B to C, the same thing happens again: the pressure doubles, and the volume halves, to one litre.', show: ['g.C', 'b.1'], focus: ['g.B', 'g.C'] },
         { say: 'Each doubling of the pressure squeezes the gas by a smaller amount in litres, which is why the curve flattens out. It comes closer and closer to the pressure axis, but never reaches it.', show: 'b.2', focus: 'g.pv' },
@@ -90,13 +96,13 @@ const video: Explainer = {
     {
       chapter: 'Boyle’s law',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'Boyle’s law' },
         { kind: 'callout', id: 'inv', tone: 'definition', title: 'Inversely proportional', md: 'Two quantities are **inversely proportional** when their product stays the same. If one is multiplied by a factor, the other is divided by the same factor.' },
         { kind: 'callout', id: 'law', tone: 'key', title: 'Boyle’s law', md: 'For a fixed amount of gas at constant temperature, the volume is inversely proportional to the pressure.' },
         { kind: 'math', id: 'm', size: 'xl', lines: ['P_1V_1 = P_2V_2'] },
       ],
       lines: [
-        { say: 'Two quantities are inversely proportional when their product stays the same. If one is multiplied by a factor, the other is divided by the same factor. Double one, and the other halves. Triple one, and the other falls to a third.', show: 'inv' },
+        { say: 'Two quantities are inversely proportional when their product stays the same. If one is multiplied by a factor, the other is divided by the same factor. Double one, and the other halves. Triple one, and the other falls to a third.', show: ['step', 'inv'] },
         { say: 'Boyle’s law says that for a fixed amount of gas at constant temperature, the volume is inversely proportional to the pressure.', show: 'law' },
         { say: 'In symbols, P one V one equals P two V two. P one and V one are the pressure and volume before a change. P two and V two are the pressure and volume after it.', caption: 'In symbols, P₁V₁ = P₂V₂. P₁ and V₁ are the pressure and volume before a change. P₂ and V₂ are the pressure and volume after it.', show: 'm', focus: 'm' },
         { say: 'The law is named after Robert Boyle, who published his measurements on air trapped in a glass tube in sixteen sixty-two.' },
@@ -121,26 +127,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'At constant temperature, doubling the pressure on a gas **halves** its volume.',
-            'Pressure and volume are **inversely proportional**: their product stays the same.',
-            'A graph of volume against pressure falls steeply, then levels off.',
-            '**Boyle’s law**: $P_1V_1 = P_2V_2$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['double P', '→', 'half V'],
+            ['P × V', '=', 'constant'],
+            ['V against P', '→', 'steep, then flat'],
+            ['P₁V₁', '=', { text: 'P₂V₂', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. At constant temperature, doubling the pressure on a gas halves its volume.', show: 'sum.0' },
-        { say: 'Pressure and volume are inversely proportional: their product stays the same.', show: 'sum.1' },
-        { say: 'A graph of volume against pressure falls steeply, then levels off.', show: 'sum.2' },
-        { say: 'And Boyle’s law says P one V one equals P two V two. In part two, you will see why squeezing a gas raises its pressure. See you there!', caption: 'And Boyle’s law says P₁V₁ = P₂V₂. In part two, you will see why squeezing a gas raises its pressure. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. At constant temperature, doubling the pressure on a gas halves its volume.', show: ['step', 'recap.0'] },
+        { say: 'Pressure and volume are inversely proportional: their product stays the same.', show: 'recap.1' },
+        { say: 'A graph of volume against pressure falls steeply, then levels off.', show: 'recap.2' },
+        { say: 'And Boyle’s law says P one V one equals P two V two.', caption: 'And Boyle’s law says P₁V₁ = P₂V₂.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the syringe',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the syringe', md: 'Pressure and volume are inversely proportional.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['100 kPa × 40 mL', '=', '200 kPa ×', { text: '20 mL', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the syringe. If the air starts at forty millilitres and a hundred kilopascals, pushing it to twenty millilitres doubles the pressure to two hundred.', show: ['end', 'ans.0'] },
+        { say: 'Pressure times volume stays the same. That is Boyle’s law, true as long as the temperature and the amount of gas do not change. In part two, you will see why squeezing a gas raises its pressure. See you there!' },
       ],
     },
   ],

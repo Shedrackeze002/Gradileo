@@ -151,6 +151,7 @@ const video: Explainer = {
   id: 'c20-1-7-b',
   lessonId: 'c20-1-7',
   title: 'Polar and Non-polar Molecules, Part 2: Shape Decides',
+  style: 'paper',
   thumbnailTitle: 'Shape Decides',
   thumbnail: 'm',
   summary:
@@ -158,23 +159,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 2', title: 'Shape Decides', subtitle: 'Do the pulls cancel?' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Shape and polarity', md: 'CO₂ and H₂O each have two polar bonds.', question: 'Why is only water polar?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['CO₂', '·', 'H₂O', '→', 'two polar bonds each']] },
+      ],
       lines: [
-        { say: 'Carbon dioxide and water each have two polar bonds. Yet water is polar, and carbon dioxide is not.', show: 'title' },
-        { say: 'In this part, you will see why: a molecule’s shape decides whether the pulls of its bonds cancel.' },
+        { say: 'Carbon dioxide and water each have two polar bonds.', show: 'hook' },
+        { say: 'In both, oxygen pulls on the shared electrons.', show: 'x' },
+        { say: 'Yet water is a polar molecule, and carbon dioxide is not. Why?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how a molecule’s shape decides whether the pulls of its bonds cancel.' },
       ],
     },
     {
       chapter: 'Carbon dioxide',
       layout: 'split',
       leftWidth: 560,
-      left: [co2],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'carbon dioxide' }, co2],
       right: [
         { kind: 'callout', id: 'key', tone: 'key', title: 'A tug of war', md: 'Each polar bond pulls electron charge towards its more electronegative atom. Equal pulls in opposite directions **cancel**.' },
         { kind: 'math', id: 's', size: 'md', align: 'left', lines: ['\\text{O } 3.4,\\ \\text{C } 2.6\\text{: polar bonds}', '\\text{linear: the pulls are opposite}', '\\text{they cancel: non-polar}'] },
       ],
       lines: [
-        { say: 'Picture each polar bond as a rope in a tug of war, pulling electron charge towards its more electronegative atom. Equal pulls in opposite directions cancel, and the molecule is non-polar. Pulls that do not cancel make it polar.', show: 'key' },
+        { say: 'Picture each polar bond as a rope in a tug of war, pulling electron charge towards its more electronegative atom. Equal pulls in opposite directions cancel, and the molecule is non-polar. Pulls that do not cancel make it polar.', show: ['step', 'key'] },
         { say: 'Carbon dioxide has polar bonds. Oxygen, at three point four, pulls harder than carbon, at two point six, so each oxygen is delta minus, and the carbon delta plus.', caption: 'Carbon dioxide has polar bonds. Oxygen, at 3.4, pulls harder than carbon, at 2.6, so each oxygen is δ−, and the carbon δ+.', show: ['m.shape', 'm.charges', 's.0'], focus: 's.0' },
         { say: 'Carbon has two bonded atoms and no lone pairs, so the molecule is linear, with the oxygens on opposite sides.', show: 's.1', focus: 's.1' },
         { say: 'The two equal pulls point in exactly opposite directions, and cancel. So carbon dioxide is non-polar, even though both of its bonds are polar.', show: ['m.pulls', 'm.verdict', 's.2'], focus: ['m.pulls', 's.2'] },
@@ -184,13 +190,13 @@ const video: Explainer = {
       chapter: 'Water',
       layout: 'split',
       leftWidth: 560,
-      left: [h2o],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'water' }, h2o],
       right: [
         { kind: 'math', id: 's', size: 'md', align: 'left', lines: ['\\text{O } 3.4,\\ \\text{H } 2.2\\text{: polar bonds}', '\\text{V-shaped: same-way pulls}', '\\text{they do not cancel: polar}'] },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Polar bonds, polar molecule?', md: 'Not always. A molecule needs polar bonds to be polar, but its **shape** decides whether their pulls cancel.' },
       ],
       lines: [
-        { say: 'Water has polar bonds too. Oxygen, at three point four, pulls harder than hydrogen, at two point two.', caption: 'Water has polar bonds too. Oxygen, at 3.4, pulls harder than hydrogen, at 2.2.', show: ['m.shape', 's.0'], focus: 's.0' },
+        { say: 'Water has polar bonds too. Oxygen, at three point four, pulls harder than hydrogen, at two point two.', caption: 'Water has polar bonds too. Oxygen, at 3.4, pulls harder than hydrogen, at 2.2.', show: ['step', 'm.shape', 's.0'], focus: 's.0' },
         { say: 'But water is V-shaped. Both bonds pull electron charge towards the oxygen at the point of the V, so the pulls lean the same way, and cannot cancel.', show: ['m.pulls', 's.1'], focus: ['m.pulls', 's.1'] },
         { say: 'So water is polar. The oxygen side is delta minus, and the side with the two hydrogens is delta plus.', caption: 'So water is polar. The oxygen side is δ−, and the side with the two hydrogens is δ+.', show: ['m.charges', 'm.verdict', 's.2'], focus: ['m.charges', 's.2'] },
         { say: 'So polar bonds do not always make a polar molecule. Carbon dioxide has two, and it is non-polar. The shape decides whether the pulls cancel.', show: 'oops' },
@@ -199,10 +205,10 @@ const video: Explainer = {
     {
       chapter: 'Both molecules, up close',
       layout: 'split',
-      left: [co2Atoms],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'both molecules, up close' }, co2Atoms],
       right: [waterAtoms],
       lines: [
-        { say: 'Here are both molecules up close. In carbon dioxide, each oxygen shares two pairs with the carbon atom.', show: 'ca', play: 'ca.share' },
+        { say: 'Here are both molecules up close. In carbon dioxide, each oxygen shares two pairs with the carbon atom.', show: ['step', 'ca'], play: 'ca.share' },
         { say: 'Each oxygen pulls its shared pairs towards itself. The two pulls are equal and point in opposite directions, so they cancel.', show: 'ca.charges', play: 'ca.pull' },
         { say: 'In water, oxygen pulls both shared pairs towards itself as well. But the two hydrogen atoms sit on the same side, so the pulls lean the same way: the oxygen side is delta minus, and the hydrogen side delta plus.', caption: 'In water, oxygen pulls both shared pairs towards itself as well. But the two hydrogen atoms sit on the same side, so the pulls lean the same way: the oxygen side is δ−, and the hydrogen side δ+.', show: ['wa', 'wa.charges'], play: ['wa.share'] },
         { say: 'Watch the pairs slide towards the oxygen.', play: 'wa.pull' },
@@ -211,7 +217,7 @@ const video: Explainer = {
     {
       chapter: 'Symmetry',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'symmetry' },
         {
           kind: 'table',
           id: 't',
@@ -227,7 +233,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Symmetry', md: 'A molecule is **symmetrical** when identical outer atoms are spaced evenly around the central atom. Its pulls cancel.' },
       ],
       lines: [
-        { say: 'Linear, trigonal planar and tetrahedral molecules, with identical outer atoms, are non-polar. The outer atoms are spread evenly, so the pulls balance.', show: ['t.0', 't.1', 't.2'], focus: ['t.0', 't.1', 't.2'] },
+        { say: 'Linear, trigonal planar and tetrahedral molecules, with identical outer atoms, are non-polar. The outer atoms are spread evenly, so the pulls balance.', show: ['step', 't.0', 't.1', 't.2'], focus: ['t.0', 't.1', 't.2'] },
         { say: 'In V-shaped and trigonal pyramidal molecules, the lone pairs crowd the bonds over to one side, so the pulls lean the same way. These molecules are polar.', show: ['t.3', 't.4'], focus: ['t.3', 't.4'] },
         { say: 'A molecule with identical outer atoms spaced evenly around the central atom has symmetry, and its pulls cancel.', show: 'def', focus: 't' },
       ],
@@ -235,9 +241,9 @@ const video: Explainer = {
     {
       chapter: 'Three outer atoms, two shapes',
       layout: 'center',
-      main: [pair],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'three outer atoms, two shapes' }, pair],
       lines: [
-        { say: 'Boron trifluoride and ammonia each have three identical outer atoms, with polar bonds.', show: ['m.b-shape', 'm.n-shape'] },
+        { say: 'Boron trifluoride and ammonia each have three identical outer atoms, with polar bonds.', show: ['step', 'm.b-shape', 'm.n-shape'] },
         { say: 'Boron trifluoride is trigonal planar, with the fluorines one hundred twenty degrees apart. Three equal pulls spread evenly around a flat triangle cancel, so it is non-polar.', show: ['m.b-pulls', 'm.b-verdict'], focus: 'm.b-pulls' },
         { say: 'Ammonia is trigonal pyramidal. All three pulls lean up towards the nitrogen at the top, so they do not cancel. Ammonia is polar, with the nitrogen delta minus.', caption: 'Ammonia is trigonal pyramidal. All three pulls lean up towards the nitrogen at the top, so they do not cancel. Ammonia is polar, with the nitrogen δ−.', show: ['m.n-pulls', 'm.n-charges', 'm.n-verdict'], focus: ['m.n-pulls', 'm.n-charges'] },
       ],
@@ -261,24 +267,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Each polar bond pulls electron charge towards its more electronegative atom.',
-            '**Symmetrical** molecules (linear, trigonal planar, tetrahedral, identical outer atoms) are non-polar: $\\ce{CO2}$, $\\ce{BF3}$.',
-            'V-shaped and trigonal pyramidal molecules are polar: $\\ce{H2O}$, $\\ce{NH3}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['polar bond', '→', 'pull towards δ−'],
+            ['symmetrical', '+', 'identical outer atoms', '→', 'cancel'],
+            ['V-shaped', '·', 'pyramidal', '→', { text: 'polar', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Each polar bond pulls electron charge towards its more electronegative atom.', show: 'sum.0' },
-        { say: 'In symmetrical molecules, linear, trigonal planar or tetrahedral with identical outer atoms, the pulls cancel, so they are non-polar.', show: 'sum.1' },
-        { say: 'V-shaped and trigonal pyramidal molecules are polar, because their pulls lean the same way. In part three, you will see what happens when the outer atoms are not all the same. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Each polar bond pulls electron charge towards its more electronegative atom.', show: ['step', 'recap.0'] },
+        { say: 'In symmetrical molecules, linear, trigonal planar or tetrahedral with identical outer atoms, the pulls cancel, so they are non-polar.', show: 'recap.1' },
+        { say: 'V-shaped and trigonal pyramidal molecules are polar, because their pulls lean the same way.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the two molecules',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two molecules', md: 'Straight line cancels. Bent does not.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['O=C=O', '→', 'pulls cancel', '·', 'bent H₂O', '→', { text: 'pulls add', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to carbon dioxide and water. Carbon dioxide is a straight line, so its two oxygens pull in exactly opposite directions and the pulls cancel.', show: ['end', 'ans.0'] },
+        { say: 'Water is bent, so both pulls lean towards the oxygen side. They add up, and the molecule is polar. In part three, you will see what happens when the outer atoms are not all the same. See you there!' },
       ],
     },
   ],

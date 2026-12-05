@@ -163,7 +163,7 @@ const video: Explainer = {
       layout: 'center',
       main: [
         { kind: 'headline', id: 'end', kicker: 'Back to the two reactions', md: 'Compare the bonds broken and made.' },
-        { kind: 'cards', id: 'ans', size: 'md', rows: [['more given out', '→', 'exothermic', '·', 'more taken in', '→', { text: 'endothermic', on: true }]] },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['more out', '→', 'exothermic', '·', 'more in', '→', { text: 'endothermic', on: true }]] },
       ],
       lines: [
         { say: 'Now back to our two reactions. When methane burns, making the new bonds in carbon dioxide and water gives out more energy than breaking the old bonds took in, so heat is given out.', show: ['end', 'ans.0'] },

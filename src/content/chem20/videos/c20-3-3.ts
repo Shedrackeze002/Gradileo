@@ -19,6 +19,7 @@ const video: Explainer = {
   id: 'c20-3-3',
   lessonId: 'c20-3-3',
   title: 'Percent Concentration and Parts per Million, Part 1: Concentration and Percent by Mass per Volume',
+  style: 'paper',
   thumbnailTitle: 'Concentration and Percent (w/V)',
   thumbnail: 'j',
   summary:
@@ -26,18 +27,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter as Solutions, Acids and Bases · Part 1', title: 'Concentration and Percent (w/V)', subtitle: 'How much solute, in how much solution?' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Percent concentration', md: '15 g of sugar dissolved to make 250 mL of solution.', question: 'What is its concentration?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['15 g sugar', '·', '250 mL solution']] },
+      ],
       lines: [
-        { say: 'Read the label on a bottle of vinegar or a bag of plant food, and you will usually find a percentage. A water-testing report gives parts per million instead.', show: 'title' },
-        { say: 'Both answer the same question: how much of one substance is mixed into another? This first part explains concentration, and the percentage used most for solids in water.' },
+        { say: 'Read the label on a bottle of vinegar or a bag of plant food, and you will usually find a percentage.', show: 'hook' },
+        { say: 'Here, fifteen grams of sugar is dissolved to make two hundred and fifty millilitres of solution.', show: 'x' },
+        { say: 'How do we give its concentration as a percentage?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know concentration, the three percentages, and how to make a solution.' },
       ],
     },
     {
       chapter: 'A solution forming, up close',
       layout: 'center',
-      main: [sugarDissolving('sd')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a solution forming, up close' }, sugarDissolving('sd')],
       lines: [
-        { say: 'Here is a lump of sugar, the solute, held above some water, the solvent.', show: ['sd', 'sd.labels'] },
+        { say: 'Here is a lump of sugar, the solute, held above some water, the solvent.', show: ['step', 'sd', 'sd.labels'] },
         { say: 'Let it go, and the water pulls the sugar molecules off one by one until they are spread evenly through the solution.', play: 'sd.drop' },
         { say: 'Concentration tells us how much solute there is in a given amount of that solution.' },
       ],
@@ -46,13 +52,13 @@ const video: Explainer = {
       chapter: 'Concentration',
       layout: 'split',
       leftWidth: 560,
-      left: [jugAndCup],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'concentration' }, jugAndCup],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Concentration', md: 'The amount of solute in a given quantity of solution. A **concentrated** solution has a large amount; a **dilute** solution has a small amount.' },
         { kind: 'text', id: 'ratio', size: 'md', md: 'Every concentration is a **ratio**: an amount of solute divided by a quantity of solution.' },
       ],
       lines: [
-        { say: 'Stir a spoonful of sugar into a cup of tea, and the tea tastes sweet. Stir it into a large jug of water, and you can hardly taste it.' },
+        { show: 'step', say: 'Stir a spoonful of sugar into a cup of tea, and the tea tastes sweet. Stir it into a large jug of water, and you can hardly taste it.' },
         { say: 'The concentration of a solution is the amount of solute in a given quantity of solution: a lot in a concentrated solution, and a little in a dilute one.', show: 'def' },
         { say: 'A cup poured from a well-stirred jug has the same concentration as the jug: less solute, but in less solution. So every concentration is a ratio of solute to solution.', show: ['j', 'ratio'], focus: 'j' },
       ],
@@ -60,7 +66,7 @@ const video: Explainer = {
     {
       chapter: 'Three percentages',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'three percentages' },
         {
           kind: 'table',
           id: 't',
@@ -74,7 +80,7 @@ const video: Explainer = {
         { kind: 'text', id: 'names', size: 'md', align: 'center', md: 'Some books write % (m/V) for % (w/V), and % (m/m) for % (w/w). They mean the same thing.' },
       ],
       lines: [
-        { say: 'Solutes and solutions can be measured by mass or by volume, so there are three percentages. The letter w stands for weight, meaning mass, and V for volume.' },
+        { show: 'step', say: 'Solutes and solutions can be measured by mass or by volume, so there are three percentages. The letter w stands for weight, meaning mass, and V for volume.' },
         { say: 'Percent by mass per volume, w over V, is grams of solute per one hundred millilitres of solution.', caption: 'Percent by mass per volume, % (w/V), is grams of solute per 100 mL of solution.', show: 't.0', focus: 't.0' },
         { say: 'Percent by volume, V over V, is millilitres of solute per one hundred millilitres of solution.', caption: 'Percent by volume, % (V/V), is millilitres of solute per 100 mL of solution.', show: 't.1', focus: 't.1' },
         { say: 'And percent by mass, w over w, is grams of solute per one hundred grams of solution. Some books write m instead of w.', caption: 'And percent by mass, % (w/w), is grams of solute per 100 g of solution. Some books write m instead of w.', show: ['t.2', 'names'], focus: 't.2' },
@@ -83,13 +89,13 @@ const video: Explainer = {
     {
       chapter: 'A sugar solution',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'a sugar solution' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Percent by mass per volume', md: '% (w/V) $= \\dfrac{\\text{mass of solute (g)}}{\\text{volume of solution (mL)}} \\times 100\\%$' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: '$18.4\\ \\text{g}$ of sugar is dissolved in water to make $350\\ \\text{mL}$ of solution. What is the concentration in % (w/V), to the nearest hundredth?' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\dfrac{18.4\\ \\text{g}}{350\\ \\text{mL}} \\times 100\\% = 5.257\\%', '\\approx 5.26\\%\\ (\\text{w/V})'] },
       ],
       lines: [
-        { say: 'For a solid dissolved in water, use percent by mass per volume: grams of solute, over millilitres of solution, times one hundred percent.', show: 'def' },
+        { say: 'For a solid dissolved in water, use percent by mass per volume: grams of solute, over millilitres of solution, times one hundred percent.', show: ['step', 'def'] },
         { say: 'Eighteen point four grams of sugar is dissolved to make three hundred fifty millilitres of solution. What is the concentration, to the nearest hundredth?', show: 'q' },
         { say: 'Eighteen point four over three hundred fifty, times one hundred percent, is five point two five seven percent.', show: 'm.0', focus: 'm.0' },
         { say: 'Rounded, five point two six percent, w over V: every one hundred millilitres holds five point two six grams of sugar.', caption: 'Rounded, 5.26% (w/V): every 100 mL holds 5.26 g of sugar.', show: 'm.1', focus: 'm.1' },
@@ -98,13 +104,13 @@ const video: Explainer = {
     {
       chapter: 'Making a solution',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'making a solution' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'What mass of solute is needed to make $350\\ \\text{mL}$ of a 6.2% (w/V) solution, to the nearest tenth?' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['m = \\dfrac{6.2\\ \\text{g}}{100\\ \\text{mL}} \\times 350\\ \\text{mL} = 21.7\\ \\text{g}'] },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Check the size', md: '$350\\ \\text{mL}$ is $3.5$ lots of $100\\ \\text{mL}$, so the mass is $3.5 \\times 6.2\\ \\text{g}$: a little over $20\\ \\text{g}$.' },
       ],
       lines: [
-        { say: 'You can also turn a percentage around. A six point two percent solution, w over V, has six point two grams of solute in every one hundred millilitres.', caption: 'You can also turn a percentage around. A 6.2% (w/V) solution has 6.2 g of solute in every 100 mL.' },
+        { show: 'step', say: 'You can also turn a percentage around. A six point two percent solution, w over V, has six point two grams of solute in every one hundred millilitres.', caption: 'You can also turn a percentage around. A 6.2% (w/V) solution has 6.2 g of solute in every 100 mL.' },
         { say: 'What mass of solute is needed to make three hundred fifty millilitres of it?', show: 'q' },
         { say: 'Scale up: six point two grams per one hundred millilitres, times three hundred fifty millilitres, is twenty-one point seven grams.', show: 'm', focus: 'm' },
         { say: 'Check: three and a half lots of one hundred millilitres must need a little over twenty grams. Estimates like this catch a misplaced decimal point.', show: 'tip' },
@@ -129,26 +135,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Concentration** is the amount of solute in a given quantity of solution: a ratio.',
-            'Three percentages: % (w/V), % (V/V) and % (w/w).',
-            '% (w/V) $= \\dfrac{\\text{mass of solute (g)}}{\\text{volume of solution (mL)}} \\times 100\\%$',
-            'To make a solution, scale the grams per $100\\ \\text{mL}$ up to the volume you need.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['concentration', '→', 'solute in a quantity of solution'],
+            ['m/v', '·', 'v/v', '·', 'm/m'],
+            ['% m/v', '=', 'g ÷ mL × 100%'],
+            ['make it', '→', { text: 'scale to the volume', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Concentration is the amount of solute in a given quantity of solution.', show: 'sum.0' },
-        { say: 'There are three percentages: by mass per volume, by volume, and by mass.', show: 'sum.1' },
-        { say: 'Percent by mass per volume is grams of solute over millilitres of solution, times one hundred percent.', show: 'sum.2' },
-        { say: 'And to make a solution, scale up to the volume you need. In part two, you will find the other two percentages. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Concentration is the amount of solute in a given quantity of solution.', show: ['step', 'recap.0'] },
+        { say: 'There are three percentages: by mass per volume, by volume, and by mass.', show: 'recap.1' },
+        { say: 'Percent by mass per volume is grams of solute over millilitres of solution, times one hundred percent.', show: 'recap.2' },
+        { say: 'And to make a solution, scale up to the volume you need.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the sugar',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the sugar', md: 'Grams over millilitres.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['15 ÷ 250 × 100%', '=', { text: '6.0% m/v', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the sugar. Percent by mass per volume is grams of solute over millilitres of solution, times a hundred percent.', show: ['end', 'ans.0'] },
+        { say: 'Fifteen over two hundred and fifty is nought point nought six, so the solution is six point nought percent, mass per volume. In part two, you will find the other two percentages. See you there!' },
       ],
     },
   ],

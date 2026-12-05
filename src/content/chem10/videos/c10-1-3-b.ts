@@ -158,7 +158,7 @@ const video: Explainer = {
       layout: 'center',
       main: [
         { kind: 'headline', id: 'end', kicker: 'Back to the alcohol', md: 'They boil at different temperatures.' },
-        { kind: 'cards', id: 'ans', size: 'md', rows: [['heat to 78 °C', '→', 'ethanol first', '·', 'water stays', '→', { text: 'fractional distillation', on: true }]] },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['ethanol boils first', '→', { text: 'fractional distillation', on: true }]] },
       ],
       lines: [
         { say: 'Now back to the alcohol and water. Ethanol boils at seventy-eight degrees and water at a hundred, so their boiling points are different.', show: ['end', 'ans.0'] },

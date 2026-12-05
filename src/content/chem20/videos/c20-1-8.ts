@@ -21,6 +21,7 @@ const video: Explainer = {
   id: 'c20-1-8',
   lessonId: 'c20-1-8',
   title: 'Intermolecular Forces, Part 1: Forces Between Molecules',
+  style: 'paper',
   thumbnailTitle: 'Forces Between Molecules',
   thumbnail: 'm',
   summary:
@@ -28,18 +29,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 1', title: 'Forces Between Molecules', subtitle: 'What boiling really overcomes' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Intermolecular forces', md: 'Methane boils at −162 °C. Water boils at 100 °C.', question: 'Why, when they are the same size?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['CH₄', '→', '−162 °C', '·', 'H₂O', '→', '100 °C']] },
+      ],
       lines: [
-        { say: 'At room temperature, methane is a gas: it boils at about minus one hundred sixty-two degrees Celsius. Water is a liquid that boils at one hundred degrees.', caption: 'At room temperature, methane is a gas: it boils at about −162 °C. Water is a liquid that boils at 100 °C.', show: 'title' },
-        { say: 'Yet the two molecules are about the same size, and each has ten electrons. Why do water molecules cling to each other so much more tightly?' },
-        { say: 'The answer lies in the attractions between molecules. This first part separates them from the bonds inside molecules. Then you will meet London dispersion forces, dipole–dipole forces and hydrogen bonds, and compare boiling points.' },
+        { say: 'At room temperature, methane is a gas. It boils at about minus one hundred and sixty-two degrees Celsius.', show: 'hook' },
+        { say: 'Water is a liquid that boils at one hundred degrees.', show: 'x' },
+        { say: 'Yet the two molecules are about the same size, each with ten electrons. Why such a difference?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the difference between bonds inside molecules and forces between them, and what boiling overcomes.' },
       ],
     },
     {
       chapter: 'Inside and between',
       layout: 'split',
       leftWidth: 580,
-      left: [between],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'inside and between' }, between],
       right: [
         {
           kind: 'bullets',
@@ -49,7 +54,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Intermolecular force', md: 'An attraction between neighbouring molecules, much weaker than the covalent bonds inside them.' },
       ],
       lines: [
-        { say: 'Two different kinds of attraction hold a molecular substance together.', show: ['m.w1-mol', 'm.w2-mol', 'm.w3-mol'] },
+        { say: 'Two different kinds of attraction hold a molecular substance together.', show: ['step', 'm.w1-mol', 'm.w2-mol', 'm.w3-mol'] },
         { say: 'Intramolecular bonds are the covalent bonds that hold the atoms together inside each molecule.', show: ['m.intra', 'b.0'], focus: ['m.intra', 'b.0'] },
         { say: 'Intermolecular forces are attractions that act between neighbouring molecules.', show: ['m.f1', 'm.f2', 'm.inter', 'b.1'], focus: ['m.f1', 'm.f2', 'b.1'] },
         { say: 'An intermolecular force is much weaker than the covalent bonds inside the molecules.', show: 'def' },
@@ -59,12 +64,12 @@ const video: Explainer = {
       chapter: 'What boiling overcomes',
       layout: 'split',
       leftWidth: 580,
-      left: [steam],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'what boiling overcomes' }, steam],
       right: [
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Boiling does not break molecules apart', md: 'When water boils, its molecules do **not** split into hydrogen and oxygen. Only the attractions *between* the molecules are overcome.' },
       ],
       lines: [
-        { say: 'When water boils, its molecules move apart from one another, but each molecule stays whole. Steam is still made of H two O molecules.', caption: 'When water boils, its molecules move apart from one another, but each molecule stays whole. Steam is still made of H₂O molecules.', show: ['bw', 'bw.labels', 'bw.thermo'], play: 'bw.boil' },
+        { say: 'When water boils, its molecules move apart from one another, but each molecule stays whole. Steam is still made of H two O molecules.', caption: 'When water boils, its molecules move apart from one another, but each molecule stays whole. Steam is still made of H₂O molecules.', show: ['step', 'bw', 'bw.labels', 'bw.thermo'], play: 'bw.boil' },
         { say: 'Boiling overcomes only the intermolecular forces. Breaking all the oxygen–hydrogen bonds in some water would take more than twenty times as much energy as boiling it.' },
         { say: 'So when water boils, its molecules do not split into hydrogen and oxygen. Only the attractions between the molecules are overcome. The bonds inside them stay as they were.', show: 'oops' },
       ],
@@ -72,13 +77,13 @@ const video: Explainer = {
     {
       chapter: 'Boiling point',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'boiling point' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Boiling point', md: 'The temperature at which bubbles of a liquid’s gas form throughout the liquid. **Stronger** intermolecular forces mean a **higher** boiling point.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{CH4}\\text{: about } {-162}\\ ^\\circ\\text{C} \\qquad \\ce{H2O}\\text{: } 100\\ ^\\circ\\text{C}'] },
         { kind: 'text', id: 'note', size: 'md', align: 'center', md: 'Boiling points in this lesson are for normal air pressure.' },
       ],
       lines: [
-        { say: 'The boiling point of a liquid is the temperature at which bubbles of its gas form throughout the liquid.', show: 'def' },
+        { say: 'The boiling point of a liquid is the temperature at which bubbles of its gas form throughout the liquid.', show: ['step', 'def'] },
         { say: 'The stronger the intermolecular forces, the more energy the molecules need to escape from one another, so the higher the boiling point.' },
         { say: 'So the forces between water molecules must be much stronger than those between methane molecules. The boiling points in this lesson are all for normal air pressure.', show: ['m', 'note'] },
       ],
@@ -102,24 +107,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Intramolecular** bonds hold atoms together inside a molecule; **intermolecular forces** act between molecules and are much weaker.',
-            'Boiling overcomes only the intermolecular forces: the molecules stay whole.',
-            'Stronger intermolecular forces mean a **higher boiling point**.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['intramolecular', '→', 'inside', '·', 'intermolecular', '→', 'between, weaker'],
+            ['boiling', '→', 'only between', '·', 'molecules stay whole'],
+            ['stronger forces', '→', { text: 'higher boiling point', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Intramolecular bonds hold the atoms together inside a molecule. Intermolecular forces act between molecules, and are much weaker.', show: 'sum.0' },
-        { say: 'Boiling overcomes only the intermolecular forces, so the molecules stay whole.', show: 'sum.1' },
-        { say: 'And the stronger the forces, the higher the boiling point. In part two, you will meet the first two of these forces. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Intramolecular bonds hold the atoms together inside a molecule. Intermolecular forces act between molecules, and are much weaker.', show: ['step', 'recap.0'] },
+        { say: 'Boiling overcomes only the intermolecular forces, so the molecules stay whole.', show: 'recap.1' },
+        { say: 'And the stronger the forces, the higher the boiling point.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the two molecules',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two molecules', md: 'Water’s molecules hold each other more strongly.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['water', '→', { text: 'stronger forces between molecules', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to methane and water. Boiling does not break any molecule apart. It only pulls whole molecules away from each other.', show: ['end', 'ans.0'] },
+        { say: 'Water boils so much higher because its molecules attract each other much more strongly. Over the next parts, you will see exactly which forces do that. In part two, you will meet the first two of these forces. See you there!' },
       ],
     },
   ],

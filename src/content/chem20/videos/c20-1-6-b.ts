@@ -112,6 +112,7 @@ const video: Explainer = {
   id: 'c20-1-6-b',
   lessonId: 'c20-1-6',
   title: 'Shapes of Molecules, Part 2: Shapes With No Lone Pairs',
+  style: 'paper',
   thumbnailTitle: 'Shapes With No Lone Pairs',
   thumbnail: 'm',
   summary:
@@ -119,18 +120,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 2', title: 'Shapes With No Lone Pairs', subtitle: 'Linear, trigonal planar and tetrahedral' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Molecular shapes', md: 'CO₂, BF₃ and CH₄.', question: 'What shape does each make?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['2 groups', '·', '3 groups', '·', '4 groups']] },
+      ],
       lines: [
-        { say: 'In part one, you counted the electron groups around a central atom. Now you will use that count to predict a shape.', show: 'title' },
-        { say: 'In this part, every group is a bonded atom. Two, three or four groups give three shapes, each with its own bond angle.' },
+        { say: 'In part one, you counted the electron groups around a central atom.', show: 'hook' },
+        { say: 'Carbon dioxide has two groups, boron trifluoride three, and methane four, and every group is a bonded atom.', show: 'x' },
+        { say: 'Groups spread as far apart as they can. So what shape does each make?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the three shapes that two, three and four bonded groups make, with their angles.' },
       ],
     },
     {
       chapter: 'Spreading out',
       layout: 'center',
-      main: [spreading('sp')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'spreading out' }, spreading('sp')],
       lines: [
-        { say: 'Here is the rule from part one in action: carbon dioxide, boron trifluoride and methane, with their outer atoms crowded together.', show: 'sp' },
+        { say: 'Here is the rule from part one in action: carbon dioxide, boron trifluoride and methane, with their outer atoms crowded together.', show: ['step', 'sp'] },
         { say: 'The groups repel and spread out as far as they can. Each of these molecules has no lone pairs, so its shape follows straight from the number of groups.', play: 'sp.go' },
       ],
     },
@@ -138,10 +144,10 @@ const video: Explainer = {
       chapter: 'Two groups: linear',
       layout: 'split',
       leftWidth: 600,
-      left: [co2],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'two groups: linear' }, co2],
       right: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'Linear', md: 'The atoms lie in a straight line; the bond angle is $180^\\circ$.\n\nExamples: $\\ce{CO2}$, $\\ce{HCN}$, $\\ce{CS2}$.' }],
       lines: [
-        { say: 'Carbon dioxide has two groups on carbon, one for each oxygen atom. Two groups get as far apart as possible on opposite sides of the carbon atom.', show: 'm.shape' },
+        { say: 'Carbon dioxide has two groups on carbon, one for each oxygen atom. Two groups get as far apart as possible on opposite sides of the carbon atom.', show: ['step', 'm.shape'] },
         { say: 'So the three atoms lie in a straight line. This shape is called linear, and the bond angle is one hundred eighty degrees.', show: ['m.angle', 'm.name', 'def'], focus: 'm.angle' },
         { say: 'Hydrogen cyanide and carbon disulfide are linear too.' },
       ],
@@ -150,10 +156,10 @@ const video: Explainer = {
       chapter: 'Three groups: trigonal planar',
       layout: 'split',
       leftWidth: 600,
-      left: [bf3],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'three groups: trigonal planar' }, bf3],
       right: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'Trigonal planar', md: 'Three atoms surround the central atom in a flat triangle, $120^\\circ$ apart.\n\nExamples: $\\ce{BF3}$, $\\ce{CH2O}$.' }],
       lines: [
-        { say: 'Boron trifluoride has three groups on boron, and no lone pairs. Three groups spread out in a flat triangle, with a fluorine atom at each corner.', show: 'm.shape' },
+        { say: 'Boron trifluoride has three groups on boron, and no lone pairs. Three groups spread out in a flat triangle, with a fluorine atom at each corner.', show: ['step', 'm.shape'] },
         { say: 'This shape is called trigonal planar: trigonal for the triangle, and planar because it is flat. The bond angles are one hundred twenty degrees.', show: ['m.angle', 'm.name', 'def'], focus: 'm.angle' },
       ],
     },
@@ -161,13 +167,13 @@ const video: Explainer = {
       chapter: 'Four groups: tetrahedral',
       layout: 'split',
       leftWidth: 600,
-      left: [ch4],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'four groups: tetrahedral' }, ch4],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Tetrahedral', md: 'Four atoms sit at the corners of a tetrahedron around the central atom, $109.5^\\circ$ apart.\n\nExamples: $\\ce{CH4}$, $\\ce{CCl4}$, $\\ce{SiH4}$.' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Tetrahedral is not flat', md: 'A flat cross has $90^\\circ$ angles. In space, four groups get further apart: $109.5^\\circ$.' },
       ],
       lines: [
-        { say: 'Methane has four groups on carbon, and four groups spread out in three dimensions.', show: 'm.shape' },
+        { say: 'Methane has four groups on carbon, and four groups spread out in three dimensions.', show: ['step', 'm.shape'] },
         { say: 'In this drawing, the solid lines lie in the page, the wedge comes out towards you, and the dashed line goes back behind the page.', focus: ['m.bond-C-H3-0', 'm.bond-C-H4-0'] },
         { say: 'The hydrogen atoms sit at the corners of a tetrahedron, a pyramid with four triangular faces. This shape is tetrahedral, with bond angles of one hundred nine point five degrees.', show: ['m.cage', 'm.angle', 'm.name', 'def'], focus: ['m.cage', 'm.angle'] },
         { say: 'On paper, methane is often drawn as a flat cross, with ninety degree angles. But in space, the bonds get further apart than that.', show: 'oops', focus: 'm' },
@@ -177,7 +183,7 @@ const video: Explainer = {
       chapter: 'Methanal',
       layout: 'split',
       leftWidth: 500,
-      left: [ch2o],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'methanal' }, ch2o],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'Predict the shape and bond angle of methanal (formaldehyde), $\\ce{CH2O}$.' },
         {
@@ -189,7 +195,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Predict the shape and bond angle of methanal, C H two O.', caption: 'Predict the shape and bond angle of methanal, CH₂O.', show: 'q' },
+        { say: 'Predict the shape and bond angle of methanal, C H two O.', caption: 'Predict the shape and bond angle of methanal, CH₂O.', show: ['step', 'q'] },
         { say: 'Its Lewis structure has carbon in the centre, with single bonds to two hydrogen atoms, a double bond to oxygen, and no lone pairs.', show: 's.0', focus: 's.0' },
         { say: 'That is three bonded atoms, and the double bond counts as one group: three groups.', show: ['s.1', 'm.shape'], focus: 's.1' },
         { say: 'Three groups make a flat triangle, so methanal is trigonal planar, with angles of about one hundred twenty degrees.', show: ['s.2', 'm.angle', 'm.name'], focus: ['s.2', 'm.angle'] },
@@ -198,12 +204,12 @@ const video: Explainer = {
     {
       chapter: 'Two more rules',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'two more rules' },
         { kind: 'callout', id: 'mixed', tone: 'key', title: 'Different outer atoms', md: 'In $\\ce{CH3Cl}$ or $\\ce{CHCl3}$, carbon still has 4 bonded atoms and no lone pairs, so the molecule is **tetrahedral**. The angles are close to $109.5^\\circ$, but not exactly.' },
         { kind: 'callout', id: 'two', tone: 'tip', title: 'Two atoms make a line', md: 'A molecule of only two atoms, such as $\\ce{HCl}$, $\\ce{N2}$ or $\\ce{Cl2}$, is always **linear**. It has no central atom and no bond angle to predict.' },
       ],
       lines: [
-        { say: 'In chloromethane and chloroform, carbon still has four bonded atoms and no lone pairs, so they are tetrahedral too. Their outer atoms differ, so the angles are close to one hundred nine point five degrees, but not exact.', show: 'mixed' },
+        { say: 'In chloromethane and chloroform, carbon still has four bonded atoms and no lone pairs, so they are tetrahedral too. Their outer atoms differ, so the angles are close to one hundred nine point five degrees, but not exact.', show: ['step', 'mixed'] },
         { say: 'And a molecule of two atoms, such as hydrogen chloride, is always linear, because any two points lie on a straight line. It has no bond angle to predict.', show: 'two' },
       ],
     },
@@ -226,26 +232,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '2 groups: **linear**, $180^\\circ$ ($\\ce{CO2}$, $\\ce{HCN}$).',
-            '3 groups: **trigonal planar**, $120^\\circ$ ($\\ce{BF3}$, $\\ce{CH2O}$).',
-            '4 groups: **tetrahedral**, $109.5^\\circ$ ($\\ce{CH4}$), not a flat cross.',
-            'A double bond is one group, and a molecule of two atoms is always linear.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['2 groups', '→', 'linear', '·', '180°'],
+            ['3 groups', '→', 'trigonal planar', '·', '120°'],
+            ['4 groups', '→', 'tetrahedral', '·', '109.5°'],
+            ['double bond', '=', '1 group', '·', { text: 'two atoms → line', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Two groups make a linear molecule, at one hundred eighty degrees.', show: 'sum.0' },
-        { say: 'Three groups make a trigonal planar molecule, at one hundred twenty degrees.', show: 'sum.1' },
-        { say: 'Four groups make a tetrahedral molecule, at one hundred nine point five degrees.', show: 'sum.2' },
-        { say: 'A double bond counts as one group, and two atoms always make a line. In part three, you will see how lone pairs change the shape. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Two groups make a linear molecule, at one hundred eighty degrees.', show: ['step', 'recap.0'] },
+        { say: 'Three groups make a trigonal planar molecule, at one hundred twenty degrees.', show: 'recap.1' },
+        { say: 'Four groups make a tetrahedral molecule, at one hundred nine point five degrees.', show: 'recap.2' },
+        { say: 'A double bond counts as one group, and two atoms always make a line.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the three molecules',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the three molecules', md: 'Each spreads its groups evenly.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['CO₂', '→', 'linear', '·', 'BF₃', '→', 'flat triangle', '·', 'CH₄', '→', { text: 'tetrahedron', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to our three molecules. Carbon dioxide’s two groups sit on opposite sides, so it is linear, at a hundred and eighty degrees.', show: ['end', 'ans.0'] },
+        { say: 'Boron trifluoride is a flat triangle at a hundred and twenty degrees, and methane points its four bonds to the corners of a tetrahedron, at a hundred and nine point five. In part three, you will see how lone pairs change the shape. See you there!' },
       ],
     },
   ],

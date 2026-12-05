@@ -59,6 +59,7 @@ const video: Explainer = {
   id: 'c20-1-6-c',
   lessonId: 'c20-1-6',
   title: 'Shapes of Molecules, Part 3: Lone Pairs Change the Shape',
+  style: 'paper',
   thumbnailTitle: 'Lone Pairs Change the Shape',
   thumbnail: 'm',
   summary:
@@ -66,18 +67,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 3', title: 'Lone Pairs Change the Shape', subtitle: 'Trigonal pyramidal and V-shaped' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Lone pairs and shape', md: 'Ammonia and water both have four electron groups.', question: 'Why isn’t either tetrahedral?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['CH₄', '·', 'NH₃', '·', 'H₂O', '→', '4 groups']] },
+      ],
       lines: [
-        { say: 'Ammonia and water both have four electron groups around the central atom, just like methane. Yet neither molecule is tetrahedral.', show: 'title' },
-        { say: 'In this part, you will see how lone pairs change the shape and the bond angles, and then predict any shape in four steps.' },
+        { say: 'Ammonia and water both have four electron groups around the central atom, just like methane.', show: 'hook' },
+        { say: 'Methane is tetrahedral.', show: 'x' },
+        { say: 'Yet neither ammonia nor water is tetrahedral. Why not?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how lone pairs change the shape and the bond angles.' },
       ],
     },
     {
       chapter: 'Lone pairs, up close',
       layout: 'center',
-      main: [lonePairs('lp')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'lone pairs, up close' }, lonePairs('lp')],
       lines: [
-        { say: 'Lone pairs repel too. Here are ammonia and water, with their electron groups crowded together. The yellow balls are the lone pairs.', show: 'lp' },
+        { say: 'Lone pairs repel too. Here are ammonia and water, with their electron groups crowded together. The yellow balls are the lone pairs.', show: ['step', 'lp'] },
         { say: 'Each has four groups, so they spread out to the corners of a tetrahedron, just like methane.', play: 'lp.spread' },
         { say: 'But a shape is named from the atoms only. Leave out the lone pairs, and ammonia is a pyramid, trigonal pyramidal, while water is V-shaped.', play: 'lp.name' },
       ],
@@ -86,13 +92,13 @@ const video: Explainer = {
       chapter: 'Ammonia: trigonal pyramidal',
       layout: 'split',
       leftWidth: 580,
-      left: [nh3],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'ammonia: trigonal pyramidal' }, nh3],
       right: [
         { kind: 'callout', id: 'key', tone: 'key', title: 'Named from the atoms', md: 'Lone pairs take up space, but the shape is named from the **positions of the atoms only**.' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Trigonal pyramidal', md: 'A central atom with 3 bonded atoms and 1 lone pair: a pyramid on a triangular base.' },
       ],
       lines: [
-        { say: 'Ammonia, N H three, has four electron groups: three bonded hydrogen atoms and one lone pair. They point roughly to the corners of a tetrahedron.', caption: 'Ammonia, NH₃, has four electron groups: three bonded hydrogen atoms and one lone pair. They point roughly to the corners of a tetrahedron.', show: ['m.shape', 'm.lp'] },
+        { say: 'Ammonia, N H three, has four electron groups: three bonded hydrogen atoms and one lone pair. They point roughly to the corners of a tetrahedron.', caption: 'Ammonia, NH₃, has four electron groups: three bonded hydrogen atoms and one lone pair. They point roughly to the corners of a tetrahedron.', show: ['step', 'm.shape', 'm.lp'] },
         { say: 'The lone pair takes up space, but the shape is named from the positions of the atoms only.', show: 'key', focus: 'm.lp' },
         { say: 'Leave out the lone pair, and nitrogen sits at the top of a low pyramid, with the three hydrogen atoms as its base. This shape is called trigonal pyramidal.', show: ['m.cage', 'm.name', 'def'], focus: ['m.cage', 'm.name'] },
         { say: 'Its bond angle is about one hundred seven degrees, a little less than in a tetrahedron.', show: 'm.angle', focus: 'm.angle' },
@@ -102,17 +108,17 @@ const video: Explainer = {
       chapter: 'Water: V-shaped',
       layout: 'split',
       leftWidth: 580,
-      left: [h2o],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'water: V-shaped' }, h2o],
       right: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'V-shaped (bent)', md: 'A central atom with 2 bonded atoms and 2 lone pairs: the three atoms form a V.' }],
       lines: [
-        { say: 'Water also has four groups around its oxygen atom, but two of them are lone pairs.', show: ['m.shape', 'm.lp1', 'm.lp2'] },
+        { say: 'Water also has four groups around its oxygen atom, but two of them are lone pairs.', show: ['step', 'm.shape', 'm.lp1', 'm.lp2'] },
         { say: 'Leave out the lone pairs, and the three atoms form a V. This shape is called V-shaped, or bent, and its bond angle is about one hundred four point five degrees.', show: ['m.name', 'def', 'm.angle'], focus: ['m.shape', 'm.angle'] },
       ],
     },
     {
       chapter: 'Lone pairs squeeze the angles',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'lone pairs squeeze the angles' },
         {
           kind: 'table',
           id: 't',
@@ -126,7 +132,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'key', tone: 'key', title: 'Lone pairs repel more strongly', md: 'A lone pair is held by only one nucleus, so it spreads out more widely and squeezes the bond angles.' },
       ],
       lines: [
-        { say: 'Why are those angles smaller? A lone pair is held by only one nucleus, so it spreads out more widely around the central atom than a bonding pair does.', show: 'key' },
+        { say: 'Why are those angles smaller? A lone pair is held by only one nucleus, so it spreads out more widely around the central atom than a bonding pair does.', show: ['step', 'key'] },
         { say: 'So lone pairs repel more strongly than bonding pairs, and they squeeze the bond angles below the tetrahedral angle.', show: 't.0', focus: 't.0' },
         { say: 'And two lone pairs squeeze harder than one: about one hundred seven degrees in ammonia, but about one hundred four point five in water.', show: ['t.1', 't.2'], focus: ['t.1', 't.2'] },
         { say: 'These are the measured angles in ammonia and water. Other molecules with these shapes have somewhat different angles, but always less than one hundred nine point five degrees.', focus: 't' },
@@ -136,7 +142,7 @@ const video: Explainer = {
       chapter: 'Four steps',
       layout: 'split',
       leftWidth: 560,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'four steps' },
         {
           kind: 'bullets',
           id: 'steps',
@@ -153,7 +159,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'To predict any shape, draw the Lewis structure and find the central atom. Count its groups: bonded atoms plus lone pairs. Name the shape, then read off the bond angle.', show: 'steps' },
+        { say: 'To predict any shape, draw the Lewis structure and find the central atom. Count its groups: bonded atoms plus lone pairs. Name the shape, then read off the bond angle.', show: ['step', 'steps'] },
         { say: 'Phosphorus trichloride has three bonds and one lone pair on phosphorus: four groups. Like ammonia, it is trigonal pyramidal, with bond angles less than one hundred nine point five degrees.', show: ['s.0', 's.1'], focus: ['s.0', 's.1'] },
         { say: 'Hydrogen cyanide has two bonded atoms on carbon, since the triple bond is one group, and no lone pairs. It is linear, at one hundred eighty degrees.', show: ['s.2', 's.3'], focus: ['s.2', 's.3'] },
       ],
@@ -177,26 +183,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The shape is named from the **atoms only**, but lone pairs still take up space.',
-            '4 groups, 1 lone pair: **trigonal pyramidal**, about $107^\\circ$ ($\\ce{NH3}$).',
-            '4 groups, 2 lone pairs: **V-shaped (bent)**, about $104.5^\\circ$ ($\\ce{H2O}$).',
-            'Lone pairs repel more strongly, so they squeeze the bond angles.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['shape', '→', 'atoms only', '·', 'lone pairs take space'],
+            ['1 lone pair', '→', 'trigonal pyramidal', '·', '107°'],
+            ['2 lone pairs', '→', 'V-shaped', '·', '104.5°'],
+            ['lone pairs', '→', { text: 'squeeze the angles', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The shape is named from the atoms only, but lone pairs still take up space.', show: 'sum.0' },
-        { say: 'Four groups with one lone pair make a trigonal pyramidal molecule, at about one hundred seven degrees.', show: 'sum.1' },
-        { say: 'Four groups with two lone pairs make a V-shaped, or bent, molecule, at about one hundred four point five degrees.', show: 'sum.2' },
-        { say: 'Lone pairs repel more strongly, so they squeeze the bond angles. Next, you will use these shapes to decide whether a molecule is polar.', show: 'sum.3' },
+        { say: 'So, to recap. The shape is named from the atoms only, but lone pairs still take up space.', show: ['step', 'recap.0'] },
+        { say: 'Four groups with one lone pair make a trigonal pyramidal molecule, at about one hundred seven degrees.', show: 'recap.1' },
+        { say: 'Four groups with two lone pairs make a V-shaped, or bent, molecule, at about one hundred four point five degrees.', show: 'recap.2' },
+        { say: 'Lone pairs repel more strongly, so they squeeze the bond angles.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the three molecules',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the three molecules', md: 'Lone pairs are invisible in the shape.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['NH₃', '→', 'pyramid', '·', 'H₂O', '→', { text: 'bent', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to ammonia and water. Their electron groups still point to the corners of a tetrahedron, but we name a shape from the atoms only.', show: ['end', 'ans.0'] },
+        { say: 'Ammonia has one corner taken by a lone pair, so its atoms form a pyramid. Water has two, so its atoms are bent, and the lone pairs squeeze the angles below a hundred and nine point five. Next, you will use these shapes to decide whether a molecule is polar.' },
       ],
     },
   ],

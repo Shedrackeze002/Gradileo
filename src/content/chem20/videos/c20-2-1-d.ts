@@ -56,6 +56,7 @@ const video: Explainer = {
   id: 'c20-2-1-d',
   lessonId: 'c20-2-1',
   title: 'Gases and the Kinetic Molecular Theory, Part 4: Mass, Speed and Real Gases',
+  style: 'paper',
   thumbnailTitle: 'Mass, Speed and Real Gases',
   thumbnail: 'hm',
   summary:
@@ -63,23 +64,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forms of Matter: Gases · Part 4', title: 'Mass, Speed and Real Gases', subtitle: 'Same energy, different speeds' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Particle speeds', md: 'Air holds nitrogen, oxygen and a little hydrogen.', question: 'At the same temperature, which moves fastest?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['H₂', '·', 'N₂', '·', 'O₂', '→', 'same temperature']] },
+      ],
       lines: [
-        { say: 'The air around you is a mixture of gases, all at the same temperature. Yet some of its molecules move much faster than others.', show: 'title' },
-        { say: 'In this part, you will see why lighter particles move faster, and when a real gas behaves like the ideal gas of the theory.' },
+        { say: 'The air around you is a mixture of gases, all at the same temperature.', show: 'hook' },
+        { say: 'Yet some of its molecules move much faster than others.', show: 'x' },
+        { say: 'So at the same temperature, which molecules move fastest, and why?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see why lighter particles move faster, and when a real gas behaves like an ideal one.' },
       ],
     },
     {
       chapter: 'Average kinetic energy',
       layout: 'split',
       leftWidth: 780,
-      left: [pair],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'average kinetic energy' }, pair],
       right: [
         { kind: 'callout', id: 'key', tone: 'key', title: 'Average kinetic energy', md: 'It depends **only on the Kelvin temperature**: not on which gas it is, its pressure, or how much gas there is.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['E_\\text{k} = \\tfrac{1}{2}mv^2'] },
       ],
       lines: [
-        { say: 'The particles in a gas do not all move at the same speed. Collisions keep speeding some up and slowing others down, so at any moment there is a spread of speeds.', show: 'hm' },
+        { say: 'The particles in a gas do not all move at the same speed. Collisions keep speeding some up and slowing others down, so at any moment there is a spread of speeds.', show: ['step', 'hm'] },
         { say: 'That is why the theory speaks of the average kinetic energy, and that average depends only on the Kelvin temperature: not on which gas it is, its pressure, or how much gas there is.', show: 'key' },
         { say: 'So hydrogen and oxygen at the same temperature, as the two thermometers show, have the same average kinetic energy. Yet the light hydrogen molecules dart about, while the heavy oxygen molecules move slowly.', show: ['hm.labels', 'hm.thermo'], focus: 'hm.thermo' },
         { say: 'Kinetic energy is one half m v squared. So the lighter molecules must move faster to carry the same energy: a smaller m needs a larger v.', caption: 'Kinetic energy is ½mv². So the lighter molecules must move faster to carry the same energy: a smaller m needs a larger v.', show: 'm', focus: 'm' },
@@ -89,7 +95,7 @@ const video: Explainer = {
     {
       chapter: 'How much faster?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'how much faster?' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Hydrogen, $\\ce{H2}$, and oxygen, $\\ce{O2}$, are at the same temperature. Atomic masses: $\\ce{H}$ about $1$, $\\ce{O}$ about $16$. Which molecules move faster on average?' },
         {
           kind: 'math',
@@ -104,7 +110,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Hydrogen and oxygen are at the same temperature. Which molecules move faster, and by how much?', show: 'q' },
+        { say: 'Hydrogen and oxygen are at the same temperature. Which molecules move faster, and by how much?', show: ['step', 'q'] },
         { say: 'Both have the same average kinetic energy, one half m v squared.', caption: 'Both have the same average kinetic energy, ½mv².', show: 'm.0', focus: 'm.0' },
         { say: 'With atomic masses of about one and sixteen, an oxygen molecule, about thirty-two, has about sixteen times the mass of a hydrogen molecule, about two.', show: 'm.1', focus: 'm.1' },
         { say: 'For the same one half m v squared, a mass sixteen times smaller needs a v squared sixteen times larger.', caption: 'For the same ½mv², a mass sixteen times smaller needs a v² sixteen times larger.', show: 'm.2', focus: 'm.2' },
@@ -115,9 +121,9 @@ const video: Explainer = {
     {
       chapter: 'A ring in a tube',
       layout: 'center',
-      main: [tube, { kind: 'math', id: 'eq', size: 'lg', lines: ['\\ce{NH3 + HCl -> NH4Cl}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a ring in a tube' }, tube, { kind: 'math', id: 'eq', size: 'lg', lines: ['\\ce{NH3 + HCl -> NH4Cl}'] }],
       lines: [
-        { say: 'A classic demonstration shows the difference. Cotton wool soaked in ammonia solution goes in one end of a long glass tube, and cotton wool soaked in hydrochloric acid in the other, with air between them.', show: ['tb', 'tb.labels'] },
+        { say: 'A classic demonstration shows the difference. Cotton wool soaked in ammonia solution goes in one end of a long glass tube, and cotton wool soaked in hydrochloric acid in the other, with air between them.', show: ['step', 'tb', 'tb.labels'] },
         { say: 'Ammonia gas and hydrogen chloride gas diffuse towards each other through the air. Where they meet, they react to form solid ammonium chloride: a white ring in a real tube, shown here in yellow.', show: 'eq', play: 'tb.go' },
         { say: 'The ring forms nearer the hydrochloric acid end. The lighter ammonia molecules, about seventeen, travel farther in the same time than the heavier hydrogen chloride molecules, about thirty-six point five.', show: 'tb.middle', focus: 'tb.middle' },
       ],
@@ -125,7 +131,7 @@ const video: Explainer = {
     {
       chapter: 'Real gases',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'real gases' },
         {
           kind: 'bullets',
           id: 'b',
@@ -138,7 +144,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'When is a real gas most ideal?', md: 'At **high temperature** and **low pressure**.' },
       ],
       lines: [
-        { say: 'No real gas is perfectly ideal. Its particles do take up some space, and they attract each other a little. Under everyday conditions, these effects are small.', show: 'b.0' },
+        { say: 'No real gas is perfectly ideal. Its particles do take up some space, and they attract each other a little. Under everyday conditions, these effects are small.', show: ['step', 'b.0'] },
         { say: 'High pressure makes them matter more. Squeezed together, the particles take up a noticeable part of the space, and they are near enough to attract each other.', show: 'b.1' },
         { say: 'So does low temperature. Slow particles linger near one another, so their attractions can pull them together. Cool a gas enough, and it condenses to a liquid.', show: 'b.2' },
         { say: 'So a real gas behaves most like an ideal gas at high temperature and low pressure, where its particles are far apart and moving fast.', show: 'tip' },
@@ -163,24 +169,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'At the same temperature, every gas has the same **average kinetic energy**, $\\tfrac{1}{2}mv^2$.',
-            '**Lighter particles move faster**: $\\ce{H2}$ about $4$ times as fast as $\\ce{O2}$.',
-            'Real gases are most like an ideal gas at **high temperature** and **low pressure**.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['same temperature', '→', 'same average KE'],
+            ['lighter', '→', 'faster', '·', 'H₂', '≈', '4 × O₂'],
+            ['most ideal', '→', { text: 'hot and low pressure', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. At the same temperature, every gas has the same average kinetic energy.', show: 'sum.0' },
-        { say: 'So lighter particles move faster. Hydrogen molecules move about four times as fast as oxygen molecules.', show: 'sum.1' },
-        { say: 'And real gases are most like an ideal gas at high temperature and low pressure. That completes this lesson. Well done!', show: 'sum.2' },
+        { say: 'So, to recap. At the same temperature, every gas has the same average kinetic energy.', show: ['step', 'recap.0'] },
+        { say: 'So lighter particles move faster. Hydrogen molecules move about four times as fast as oxygen molecules.', show: 'recap.1' },
+        { say: 'And real gases are most like an ideal gas at high temperature and low pressure.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the air',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the air', md: 'Same energy, so lighter means faster.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['½mv² same', '→', 'small m', '→', { text: 'big v', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the air. At one temperature, every kind of molecule has the same average kinetic energy, one half m v squared.', show: ['end', 'ans.0'] },
+        { say: 'A lighter molecule must move faster to carry the same energy. Hydrogen is sixteen times lighter than oxygen, so it moves about four times as fast. That completes this lesson. Well done!' },
       ],
     },
   ],

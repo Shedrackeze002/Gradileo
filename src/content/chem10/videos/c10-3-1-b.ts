@@ -5,8 +5,8 @@ import { chargeRow } from './lib/c10-3-figures.ts';
 import { oneIon } from './lib/c10-atoms.ts';
 
 // A magnesium atom losing its two outer electrons, and an oxygen atom gaining two.
-const magnesium = oneIon('mga', { symbol: 'Mg', protons: 12, name: 'magnesium' }, 2, 280);
-const oxygen = oneIon('oxa', { symbol: 'O', protons: 8, name: 'oxygen' }, -2, 280);
+const magnesium = oneIon('mga', { symbol: 'Mg', protons: 12, name: 'magnesium' }, 2, 220);
+const oxygen = oneIon('oxa', { symbol: 'O', protons: 8, name: 'oxygen' }, -2, 220);
 
 // The first 20 elements, metals (orange) and non-metals (blue) that form ions, with the charge of
 // each group's ions under its column.

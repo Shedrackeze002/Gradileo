@@ -45,6 +45,7 @@ const video: Explainer = {
   id: 'c20-1-4',
   lessonId: 'c20-1-4',
   title: 'Electronegativity and Bond Types, Part 1: Electronegativity',
+  style: 'paper',
   thumbnailTitle: 'Electronegativity',
   thumbnail: 'en',
   summary:
@@ -52,20 +53,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 1', title: 'Electronegativity', subtitle: 'A tug-of-war over shared electrons' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Electronegativity', md: 'H₂ shares evenly. In HCl, chlorine pulls harder.', question: 'Which atoms pull hardest on shared electrons?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['H—H', '→', 'even', '·', 'H—Cl', '→', 'uneven']] },
+      ],
       lines: [
-        { say: 'In a molecule of hydrogen, two identical atoms share a pair of electrons perfectly evenly. In hydrogen chloride, the chlorine atom pulls the shared pair closer to itself.', show: 'title' },
-        { say: 'This lesson measures that pull. This part shows what electronegativity is and how it changes across the periodic table; the later parts use it to sort bonds into three kinds.' },
+        { say: 'In a molecule of hydrogen, two identical atoms share a pair of electrons perfectly evenly.', show: 'hook' },
+        { say: 'In hydrogen chloride, the chlorine atom pulls the shared pair closer to itself.', show: 'x' },
+        { say: 'So which atoms pull hardest on shared electrons, and where are they in the periodic table?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know what electronegativity is, and how it changes across the table.' },
       ],
     },
     {
       chapter: 'A tug-of-war',
       layout: 'split',
       leftWidth: 560,
-      left: [tug],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'a tug-of-war' }, tug],
       right: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'Electronegativity', md: 'How strongly an atom in a bond attracts the **shared electrons**. It has no units. On the **Pauling scale**, fluorine is highest, at $4.0$.' }],
       lines: [
-        { say: 'Picture a bond as a tug-of-war over the shared electrons. Two hydrogen atoms pull equally, so the pair sits in the middle.', show: ['tug', 'tug.labels'], play: 'tug.hh' },
+        { say: 'Picture a bond as a tug-of-war over the shared electrons. Two hydrogen atoms pull equally, so the pair sits in the middle.', show: ['step', 'tug', 'tug.labels'], play: 'tug.hh' },
         { say: 'A hydrogen atom and a chlorine atom share a pair too, but here chlorine pulls harder.', play: 'tug.hcl' },
         { say: 'So the shared pair slides away from the middle and sits closer to the chlorine atom.', play: 'tug.pull' },
         { say: 'How hard an atom pulls is its electronegativity: how strongly an atom in a bond attracts the shared electrons. It is a number with no units.', show: 'def' },
@@ -75,9 +81,9 @@ const video: Explainer = {
     {
       chapter: 'The values',
       layout: 'center',
-      main: [values],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the values' }, values],
       lines: [
-        { say: 'This course uses these Pauling values, rounded to one decimal place. The deeper the colour, the higher the value.', show: 'en.table' },
+        { say: 'This course uses these Pauling values, rounded to one decimal place. The deeper the colour, the higher the value.', show: ['step', 'en.table'] },
         { say: 'Hydrogen is two point two, carbon two point six, nitrogen three point zero, oxygen three point four, and chlorine three point two.', show: 'en.key', focus: 'en.key' },
         { say: 'Other tables may round a few values differently: carbon is sometimes listed as two point five. So always use the values a question gives you.', hide: 'en.key' },
       ],
@@ -85,9 +91,9 @@ const video: Explainer = {
     {
       chapter: 'Trends in the table',
       layout: 'center',
-      main: [trends],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'trends in the table' }, trends],
       lines: [
-        { say: 'Across a period, from left to right, electronegativity increases. Each step adds a proton to the nucleus, while the valence electrons stay in the same level, so the pull on shared electrons is stronger.', show: ['en.table', 'en.across'], focus: 'en.across' },
+        { say: 'Across a period, from left to right, electronegativity increases. Each step adds a proton to the nucleus, while the valence electrons stay in the same level, so the pull on shared electrons is stronger.', show: ['step', 'en.table', 'en.across'], focus: 'en.across' },
         { say: 'Down a group, it decreases. Each step adds an energy level, so the valence electrons are farther from the nucleus, and shielded by more inner electrons.', show: 'en.down', focus: 'en.down' },
         { say: 'So the most electronegative elements are non-metals at the top right: fluorine, oxygen, nitrogen and chlorine. The least electronegative are metals at the bottom left, such as caesium.', show: ['en.top', 'en.low'], focus: ['en.top', 'en.low'] },
         { say: 'Noble gases are usually not given values. They already have full valence shells and rarely form bonds, so there is little to measure.' },
@@ -96,12 +102,12 @@ const video: Explainer = {
     {
       chapter: 'Using the trends',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'using the trends' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Without the table: which is more electronegative, sulfur or chlorine? Oxygen or sulfur?' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\text{S, Cl: same period, Cl further right} \\;\\Rightarrow\\; \\text{Cl}', '\\text{O, S: same group, O higher up} \\;\\Rightarrow\\; \\text{O}', '\\text{Cl } 3.2 > \\text{S } 2.6 \\qquad \\text{O } 3.4 > \\text{S } 2.6'] },
       ],
       lines: [
-        { say: 'Without the table, which is more electronegative: sulfur or chlorine? And oxygen or sulfur?', show: 'q' },
+        { say: 'Without the table, which is more electronegative: sulfur or chlorine? And oxygen or sulfur?', show: ['step', 'q'] },
         { say: 'Sulfur and chlorine are in the same period, and chlorine is further right, so chlorine is more electronegative.', show: 'm.0', focus: 'm.0' },
         { say: 'Oxygen and sulfur are in the same group, and oxygen is higher up, so oxygen is more electronegative.', show: 'm.1', focus: 'm.1' },
         { say: 'The table agrees: chlorine is three point two and oxygen three point four, against two point six for sulfur.', show: 'm.2', focus: 'm.2' },
@@ -126,26 +132,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Electronegativity**: how strongly an atom in a bond attracts the shared electrons; fluorine is highest, at $4.0$.',
-            'It **increases** across a period and **decreases** down a group.',
-            'Most electronegative: F, O, N, Cl at the top right; least: metals at the bottom left.',
-            'Use the values a question gives you.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['electronegativity', '→', 'pull on shared electrons', '·', 'F highest'],
+            ['across', '↑', '·', 'down', '↓'],
+            ['top right', '→', 'most', '·', 'bottom left', '→', 'least'],
+            ['use the values', '→', { text: 'a question gives', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Electronegativity is how strongly an atom in a bond attracts the shared electrons, and fluorine is the highest.', show: 'sum.0' },
-        { say: 'It increases across a period and decreases down a group.', show: 'sum.1' },
-        { say: 'So the most electronegative elements are at the top right, and the least at the bottom left.', show: 'sum.2' },
-        { say: 'And always use the values a question gives you. In part two, you will use electronegativity to classify bonds. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Electronegativity is how strongly an atom in a bond attracts the shared electrons, and fluorine is the highest.', show: ['step', 'recap.0'] },
+        { say: 'It increases across a period and decreases down a group.', show: 'recap.1' },
+        { say: 'So the most electronegative elements are at the top right, and the least at the bottom left.', show: 'recap.2' },
+        { say: 'And always use the values a question gives you.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the tug-of-war',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the tug-of-war', md: 'Fluorine wins every tug-of-war.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['F 4.0', '>', 'O 3.4', '>', 'Cl 3.2', '>', { text: 'H 2.2', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the tug-of-war. Electronegativity rises across a period and falls down a group, so the strongest pullers sit at the top right.', show: ['end', 'ans.0'] },
+        { say: 'Fluorine pulls hardest of all, then oxygen, then chlorine and nitrogen. In hydrogen chloride, chlorine’s pull beats hydrogen’s. In part two, you will use electronegativity to classify bonds. See you there!' },
       ],
     },
   ],

@@ -49,7 +49,7 @@ const video: Explainer = {
     {
       chapter: 'Six changes of state',
       layout: 'center',
-      main: [{ kind: 'step', id: 'step', n: 2, label: 'six changes of state' }, figure('cs', [stateChanges()], 600)],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'six changes of state' }, figure('cs', [stateChanges()], 530)],
       lines: [
         { say: 'Heating gives the particles more energy, so they move faster. With enough energy, they overcome some of the forces between them, and the substance changes state. Cooling does the reverse.', show: ['step', 'cs.solid', 'cs.liquid', 'cs.gas'] },
         { say: 'Melting turns a solid into a liquid. Freezing, also called solidifying, turns a liquid into a solid.', show: ['cs.melt', 'cs.freeze'], focus: ['cs.melt', 'cs.freeze'] },

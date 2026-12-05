@@ -23,6 +23,7 @@ const video: Explainer = {
   id: 'c20-4-1-d',
   lessonId: 'c20-4-1',
   title: 'Balancing Equations and Types of Reactions, Part 4: Five Types of Reactions',
+  style: 'paper',
   thumbnailTitle: 'Five Types of Reactions',
   thumbnail: 'pat',
   summary:
@@ -30,18 +31,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 4', title: 'Five Types of Reactions', subtitle: 'Spot the pattern from the reactants' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Types of reaction', md: 'Zn + CuSO₄, and AgNO₃ + NaCl.', question: 'Which pattern does each follow?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Zn + CuSO₄', '·', 'AgNO₃ + NaCl']] },
+      ],
       lines: [
-        { say: 'Many reactions follow one of a few patterns. Recognise the pattern, and you know what to expect before you balance anything.', show: 'title' },
-        { say: 'In this last part, you will sort reactions into five types, and predict the type from the reactants alone.' },
+        { say: 'Many reactions follow one of a few patterns, and recognising the pattern tells you what to expect.', show: 'hook' },
+        { say: 'Zinc dropped into copper sulfate solution, and silver nitrate mixed with sodium chloride.', show: 'x' },
+        { say: 'Before balancing anything, which type is each one, and what will it make?', show: 'hook.question' },
+        { say: 'By the end of this part, you will sort reactions into five types, and predict products from the reactants.' },
       ],
     },
     {
       chapter: 'One element replacing another',
       layout: 'center',
-      main: [displacement('dp', { seed: 3 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'one element replacing another' }, displacement('dp', { seed: 3 })],
       lines: [
-        { say: 'Here is iron in copper two sulfate solution on the left, and copper in iron two sulfate solution on the right.', caption: 'Here is iron in copper(II) sulfate solution on the left, and copper in iron(II) sulfate solution on the right.', show: ['dp', 'dp.labels', 'dp.key'] },
+        { say: 'Here is iron in copper two sulfate solution on the left, and copper in iron two sulfate solution on the right.', caption: 'Here is iron in copper(II) sulfate solution on the left, and copper in iron(II) sulfate solution on the right.', show: ['step', 'dp', 'dp.labels', 'dp.key'] },
         { say: 'On the left, each copper ion that hits the iron takes an iron atom’s place: copper builds up, and iron goes into solution. On the right, nothing happens.', show: 'dp.tally', play: 'dp.go' },
         { say: 'An element taking the place of another in a compound is a single replacement, one of the five types of reaction in this part.' },
       ],
@@ -49,20 +55,20 @@ const video: Explainer = {
     {
       chapter: 'Element or compound?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'element or compound?' },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Element or compound?', md: 'An **element**’s formula has one symbol: $\\ce{Na}$, $\\ce{O2}$, $\\ce{P4}$. A **compound**’s formula has two or more: $\\ce{NaCl}$, $\\ce{H2O}$, $\\ce{CH4}$.' },
       ],
       lines: [
-        { say: 'First, sort every reactant and product. An element’s formula has one symbol, even with a subscript, like sodium, O two, or P four.', caption: 'First, sort every reactant and product. An element’s formula has one symbol, even with a subscript, like Na, O₂ or P₄.', show: 'tip' },
+        { say: 'First, sort every reactant and product. An element’s formula has one symbol, even with a subscript, like sodium, O two, or P four.', caption: 'First, sort every reactant and product. An element’s formula has one symbol, even with a subscript, like Na, O₂ or P₄.', show: ['step', 'tip'] },
         { say: 'A compound’s formula has two or more symbols, like sodium chloride, water or methane. Then match the pattern.' },
       ],
     },
     {
       chapter: 'Five patterns',
       layout: 'center',
-      main: [patterns],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'five patterns' }, patterns],
       lines: [
-        { say: 'In a formation, elements combine to make one compound. Sodium and chlorine form sodium chloride.', caption: 'In a formation, elements combine to make one compound: 2Na + Cl₂ → 2NaCl.', show: rowParts(0) },
+        { show: 'step', say: 'In a formation, elements combine to make one compound. Sodium and chlorine form sodium chloride.', caption: 'In a formation, elements combine to make one compound: 2Na + Cl₂ → 2NaCl.', show: rowParts(0) },
         { say: 'A simple decomposition is the reverse: a compound breaks down into its elements, usually when heated, or when electricity passes through it. Water splits into hydrogen and oxygen.', caption: 'A simple decomposition is the reverse: a compound breaks down into its elements, usually when heated, or when electricity passes through it: 2H₂O → 2H₂ + O₂.', show: rowParts(1) },
         { say: 'In a single replacement, an element takes the place of a similar element in a compound. Zinc replaces copper in copper two sulfate, and chlorine replaces bromine in sodium bromide.', caption: 'In a single replacement, an element takes the place of a similar element in a compound: Zn + CuSO₄ → ZnSO₄ + Cu, and Cl₂ + 2NaBr → 2NaCl + Br₂.', show: rowParts(2) },
         { say: 'In a double replacement, two compounds, usually in solution, swap ions. It is the kind of reaction that forms a precipitate, and a neutralisation is one as well.', caption: 'In a double replacement, two compounds, usually in solution, swap ions: AgNO₃ + NaCl → AgCl + NaNO₃. It is the kind of reaction that forms a precipitate, and a neutralisation is one as well.', show: rowParts(3) },
@@ -72,7 +78,7 @@ const video: Explainer = {
     {
       chapter: 'Name the type',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'name the type' },
         {
           kind: 'math',
           id: 'm',
@@ -86,7 +92,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'What type of reaction is this? Aluminium reacts with copper two chloride to form aluminium chloride and copper.', caption: 'What type of reaction is 2Al + 3CuCl₂ → 2AlCl₃ + 3Cu?', show: 'm.0' },
+        { say: 'What type of reaction is this? Aluminium reacts with copper two chloride to form aluminium chloride and copper.', caption: 'What type of reaction is 2Al + 3CuCl₂ → 2AlCl₃ + 3Cu?', show: ['step', 'm.0'] },
         { say: 'An element and a compound give a compound and an element: aluminium has taken the place of copper. It is a single replacement.', show: 'm.1', focus: 'm.1' },
         { say: 'Now heat mercury two oxide, and it breaks down into mercury and oxygen. One compound reacts, and both products are elements. It is a simple decomposition.', caption: 'Now heat mercury(II) oxide: 2HgO → 2Hg + O₂. One compound reacts, and both products are elements. It is a simple decomposition.', show: ['m.2', 'm.3'], focus: 'm.3' },
       ],
@@ -94,7 +100,7 @@ const video: Explainer = {
     {
       chapter: 'Predict from the reactants',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'predict from the reactants' },
         {
           kind: 'bullets',
           id: 'b',
@@ -108,7 +114,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'You do not even need the products: the reactants alone decide the type. One compound alone is a simple decomposition. Two elements make a formation.', show: ['b.0', 'b.1'] },
+        { say: 'You do not even need the products: the reactants alone decide the type. One compound alone is a simple decomposition. Two elements make a formation.', show: ['step', 'b.0', 'b.1'] },
         { say: 'A hydrocarbon, an alcohol or a sugar with oxygen is a complete combustion.', show: 'b.2', focus: 'b.2' },
         { say: 'Any other element with a compound is a single replacement, and two compounds make a double replacement.', show: ['b.3', 'b.4'] },
         { say: 'Watch out: pentane and oxygen look like an element and a compound, but nothing is replaced. The pentane burns to carbon dye-oxide and water. So look for a fuel with oxygen first.', caption: 'Watch out: pentane, C₅H₁₂, and oxygen look like an element and a compound, but nothing is replaced. The pentane burns to carbon dioxide and water. So look for a fuel with oxygen first.', focus: 'b.2' },
@@ -133,26 +139,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Formation**: element + element → compound. **Simple decomposition**: compound → elements.',
-            '**Single replacement**: element + compound. **Double replacement**: two compounds swap ions.',
-            '**Complete combustion**: a hydrocarbon, alcohol or sugar burns in oxygen to $\\ce{CO2}$ and $\\ce{H2O}$.',
-            'The reactants alone decide the type; a fuel with oxygen is a combustion.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['formation', '→', 'elements join', '·', 'decomposition', '→', 'into elements'],
+            ['single replacement', '·', 'double replacement'],
+            ['combustion', '→', 'CO₂ + H₂O'],
+            ['reactants', '→', { text: 'decide the type', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. In a formation, elements make a compound. In a simple decomposition, a compound breaks into its elements.', show: 'sum.0' },
-        { say: 'In a single replacement, an element replaces another in a compound, and in a double replacement, two compounds swap ions.', show: 'sum.1' },
-        { say: 'In a complete combustion, a hydrocarbon, alcohol or sugar burns in oxygen to carbon dye-oxide and water.', caption: 'In a complete combustion, a hydrocarbon, alcohol or sugar burns in oxygen to carbon dioxide and water.', show: 'sum.2' },
-        { say: 'And the reactants alone decide the type. That completes this lesson. Next, you will write net ionic equations, which show only the ions that react.', show: 'sum.3' },
+        { say: 'So, to recap. In a formation, elements make a compound. In a simple decomposition, a compound breaks into its elements.', show: ['step', 'recap.0'] },
+        { say: 'In a single replacement, an element replaces another in a compound, and in a double replacement, two compounds swap ions.', show: 'recap.1' },
+        { say: 'In a complete combustion, a hydrocarbon, alcohol or sugar burns in oxygen to carbon dye-oxide and water.', caption: 'In a complete combustion, a hydrocarbon, alcohol or sugar burns in oxygen to carbon dioxide and water.', show: 'recap.2' },
+        { say: 'And the reactants alone decide the type.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the two reactions',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two reactions', md: 'An element, or two compounds?' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Zn + CuSO₄', '→', 'single', '·', 'AgNO₃ + NaCl', '→', { text: 'double', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to our reactions. Zinc is an element meeting a compound, so it is a single replacement: zinc takes copper’s place, making zinc sulfate and copper.', show: ['end', 'ans.0'] },
+        { say: 'Silver nitrate and sodium chloride are two compounds, so it is a double replacement: they swap ions, making silver chloride and sodium nitrate. That completes this lesson. Next, you will write net ionic equations, which show only the ions that react.' },
       ],
     },
   ],

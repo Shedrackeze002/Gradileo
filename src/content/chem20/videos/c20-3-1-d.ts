@@ -58,6 +58,7 @@ const video: Explainer = {
   id: 'c20-3-1-d',
   lessonId: 'c20-3-1',
   title: 'Solutions, Electrolytes and Dissociation, Part 4: Moles of Ions and Ionisation',
+  style: 'paper',
   thumbnailTitle: 'Moles of Ions and Ionisation',
   thumbnail: 'hcl',
   summary:
@@ -65,23 +66,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter as Solutions, Acids and Bases · Part 4', title: 'Moles of Ions and Ionisation', subtitle: 'Counting ions, and acids that make them' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Counting ions', md: 'Al₂(SO₄)₃ holds 17 atoms.', question: 'How many ions does it release?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Al₂(SO₄)₃', '→', '17 atoms', '→', '? ions']] },
+      ],
       lines: [
-        { say: 'One formula unit of aluminium sulfate holds seventeen atoms. How many ions does it release in water?', show: 'title' },
-        { say: 'In this part, you will count the ions a compound releases, mole by mole, and see how an acid, with no ions of its own, forms ions in water.' },
+        { say: 'One formula unit of aluminium sulfate holds seventeen atoms.', show: 'hook' },
+        { say: 'When it dissolves, it breaks into ions.', show: 'x' },
+        { say: 'Is that seventeen ions, or fewer? How many does it really release?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to count the ions a compound releases, mole by mole, and see how acids form ions.' },
       ],
     },
     {
       chapter: 'Count ions, not atoms',
       layout: 'split',
       leftWidth: 400,
-      left: [ions],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'count ions, not atoms' }, ions],
       right: [
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{Al2(SO4)3}\\text{: } 2 + 3 + 12 = 17 \\text{ atoms}', '\\ce{Al2(SO4)3(s)}', '\\qquad \\ce{-> 2Al^3+(aq) + 3SO4^2-(aq)}', '2 + 3 = 5 \\text{ ions}'] },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Count ions, not atoms', md: 'Read the number of ions from the **coefficients** of the dissociation equation, never from the total number of atoms.' },
       ],
       lines: [
-        { say: 'Count the atoms in aluminium sulfate: two aluminium, three sulfur, and twelve oxygen. That is seventeen atoms.', show: 'm.0', focus: 'm.0' },
+        { say: 'Count the atoms in aluminium sulfate: two aluminium, three sulfur, and twelve oxygen. That is seventeen atoms.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'But in water it releases only five ions: two aluminium ions, and three sulfate ions. Each sulfate ion stays whole.', show: ['m.1', 'm.2', 'm.3', 'f.al', 'f.so4'], focus: ['m.1', 'm.2', 'm.3'] },
         { say: 'So read the number of ions from the coefficients of the dissociation equation, never from the total number of atoms.', show: 'tip' },
       ],
@@ -89,7 +95,7 @@ const video: Explainer = {
     {
       chapter: 'Moles of ions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'moles of ions' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: '$0.40\\ \\text{mol}$ of aluminium sulfate, $\\ce{Al2(SO4)3}$, dissolves completely in water. How many moles of ions does it release in total?' },
         {
           kind: 'math',
@@ -104,7 +110,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A dissociation equation works for moles as well. One mole of calcium chloride releases one mole of calcium ions and two moles of chloride ions.' },
+        { show: 'step', say: 'A dissociation equation works for moles as well. One mole of calcium chloride releases one mole of calcium ions and two moles of chloride ions.' },
         { say: 'Zero point four zero moles of aluminium sulfate dissolves completely in water. How many moles of ions does it release in total?', show: 'q' },
         { say: 'Write the dissociation equation first.', show: 'm.0', focus: 'm.0' },
         { say: 'Each mole of the compound releases two plus three, or five moles of ions.', show: 'm.1', focus: 'm.1' },
@@ -115,13 +121,13 @@ const video: Explainer = {
     {
       chapter: 'Acids ionise',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'acids ionise' },
         ionising,
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{HCl(aq) + H2O(l) -> H3O+(aq) + Cl-(aq)}'] },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Ionisation', md: 'The formation of ions from a molecular substance. An acid **ionises** when its molecules react with water.' },
       ],
       lines: [
-        { say: 'An acid is a molecular compound, yet its solution conducts. Pure hydrogen chloride is a gas made of molecules, with no ions at all.', show: 'hcl.acid' },
+        { say: 'An acid is a molecular compound, yet its solution conducts. Pure hydrogen chloride is a gas made of molecules, with no ions at all.', show: ['step', 'hcl.acid'] },
         { say: 'When it dissolves, each molecule reacts with a water molecule. It gives a hydrogen ion to the water molecule, forming a hydronium ion, and a chloride ion.', show: ['hcl.plus1', 'hcl.water', 'hcl.arrow', 'hcl.h3o', 'hcl.plus2', 'hcl.cl'], focus: ['hcl.h3o', 'hcl.cl'] },
         { say: 'In symbols: H C L plus H two O gives H three O plus, and the chloride ion.', caption: 'In symbols: HCl(aq) + H₂O(l) → H₃O⁺(aq) + Cl⁻(aq).', show: 'm', focus: 'm' },
         { say: 'The hydronium ions are what make the solution acidic; a later lesson looks at them in depth. This formation of ions from a molecular substance is called ionisation.', show: 'def' },
@@ -131,10 +137,10 @@ const video: Explainer = {
       chapter: 'Hydrogen chloride in water',
       layout: 'split',
       leftWidth: 560,
-      left: [acidIonising('hi', 420)],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'hydrogen chloride in water' }, acidIonising('hi', 420)],
       right: [{ kind: 'math', id: 'm2', size: 'md', align: 'left', lines: ['\\ce{HCl + H2O}', '\\ce{-> H3O+ + Cl-}'] }],
       lines: [
-        { say: 'Watch it happen. Here are hydrogen chloride molecules, a hydrogen atom joined to a chlorine atom, among water molecules in blue.', show: ['hi', 'hi.labels', 'hi.tally'] },
+        { say: 'Watch it happen. Here are hydrogen chloride molecules, a hydrogen atom joined to a chlorine atom, among water molecules in blue.', show: ['step', 'hi', 'hi.labels', 'hi.tally'] },
         { say: 'When a hydrogen chloride molecule meets a water molecule, the hydrogen leaves the chlorine and joins the water, making a hydronium ion. The chlorine is set free as a chloride ion.', play: 'hi.go', show: ['m2.0', 'm2.1'] },
         { say: 'A solution of molecules has become a solution of ions, so it conducts. That is ionisation.' },
       ],
@@ -142,7 +148,7 @@ const video: Explainer = {
     {
       chapter: 'Dissociation or ionisation?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'dissociation or ionisation?' },
         {
           kind: 'table',
           id: 't',
@@ -156,7 +162,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['\\text{Dissociation: } \\ce{NaOH(s) -> Na+(aq) + OH-(aq)}', '\\text{Ionisation: } \\ce{HNO3(aq) + H2O(l) -> H3O+(aq) + NO3-(aq)}'] },
       ],
       lines: [
-        { say: 'Dissociation and ionisation both give a solution full of ions, but the ions come from different places.' },
+        { show: 'step', say: 'Dissociation and ionisation both give a solution full of ions, but the ions come from different places.' },
         { say: 'Dissociation happens to ionic compounds, including hydroxide bases. Their ions already exist, held in a crystal lattice, and in water they simply separate.', show: ['t.0', 't.1', 't.2'] },
         { say: 'Ionisation happens to acids. They start as neutral molecules with no ions, and in water the molecules react to form new ions.' },
         { say: 'So sodium hydroxide dissociates into sodium ions and hydroxide ions, while nitric acid ionises, forming hydronium ions and nitrate ions.', show: 'm', focus: 'm' },
@@ -181,26 +187,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Count ions from the dissociation equation, never from the atoms: $\\ce{Al2(SO4)3}$ releases 5 ions.',
-            'Moles of ions $=$ moles of compound $\\times$ ions per formula unit.',
-            'Acids are molecular, but they **ionise** in water, forming $\\ce{H3O+}$ ions.',
-            'Dissociation separates ions that already exist; ionisation forms new ones.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['count', '→', 'from the equation', '·', 'not atoms'],
+            ['mol ions', '=', 'mol compound × ions per unit'],
+            ['acids', '→', 'ionise', '→', 'H₃O⁺'],
+            ['dissociation', '→', 'existing ions', '·', 'ionisation', '→', { text: 'new ions', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Count ions from the dissociation equation, never from the atoms.', show: 'sum.0' },
-        { say: 'Moles of ions equals moles of compound, times the number of ions per formula unit.', show: 'sum.1' },
-        { say: 'Acids are molecular, but they ionise in water, forming hydronium ions.', show: 'sum.2' },
-        { say: 'And dissociation separates ions that already exist, while ionisation forms new ones. That completes this lesson. Next, you will find out how much of a compound can dissolve.', show: 'sum.3' },
+        { say: 'So, to recap. Count ions from the dissociation equation, never from the atoms.', show: ['step', 'recap.0'] },
+        { say: 'Moles of ions equals moles of compound, times the number of ions per formula unit.', show: 'recap.1' },
+        { say: 'Acids are molecular, but they ionise in water, forming hydronium ions.', show: 'recap.2' },
+        { say: 'And dissociation separates ions that already exist, while ionisation forms new ones.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to aluminium sulfate',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to aluminium sulfate', md: 'Sulfate stays whole.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Al₂(SO₄)₃', '→', '2 Al³⁺ + 3 SO₄²⁻', '=', { text: '5 ions', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to aluminium sulfate. The sulfate ions are polyatomic, so each stays whole, with its sulfur and four oxygens together.', show: ['end', 'ans.0'] },
+        { say: 'One formula unit releases two aluminium ions and three sulfate ions: five ions, not seventeen. One mole of it gives five moles of ions. That completes this lesson. Next, you will find out how much of a compound can dissolve.' },
       ],
     },
   ],

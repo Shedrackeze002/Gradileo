@@ -22,6 +22,7 @@ const video: Explainer = {
   id: 'c20-4-2-c',
   lessonId: 'c20-4-2',
   title: 'Net Ionic Equations, Part 3: Lowest Terms, and Starting from Names',
+  style: 'paper',
   thumbnailTitle: 'Lowest Terms, and Starting from Names',
   thumbnail: 'te',
   summary:
@@ -29,22 +30,27 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 3', title: 'Lowest Terms, and Starting from Names', subtitle: 'Check the atoms and the charge' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Net ionic equations', md: 'Iron(III) chloride meets sodium hydroxide.', question: 'What is the net ionic equation?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['FeCl₃', '+', 'NaOH', '→', 'brown solid']] },
+      ],
       lines: [
-        { say: 'Crossing out the spectators does not always finish the job. Sometimes every coefficient left shares a factor, and sometimes you are given only names.', show: 'title' },
-        { say: 'In this part, you will write a net ionic equation in lowest terms, check that it balances, and write one from the names of the solutions.' },
+        { say: 'Crossing out the spectators does not always finish the job.', show: 'hook' },
+        { say: 'Iron three chloride and sodium hydroxide make a rusty brown precipitate of iron three hydroxide.', show: 'x' },
+        { say: 'How many hydroxide ions does each iron ion need, and what is the net ionic equation?', show: 'hook.question' },
+        { say: 'By the end of this part, you will write net ionic equations in lowest terms, and from names alone.' },
       ],
     },
     {
       chapter: 'Lowest terms',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'lowest terms' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Solutions of aluminium sulfate and barium nitrate are mixed: $\\ce{Al2(SO4)3(aq) + 3Ba(NO3)2(aq) -> 3BaSO4(s) + 2Al(NO3)3(aq)}$.' },
         total,
         { kind: 'math', id: 'n', size: 'md', lines: ['\\ce{3Ba^2+(aq) + 3SO4^2-(aq) -> 3BaSO4(s)}', '\\div 3\\text{:} \\quad \\ce{Ba^2+(aq) + SO4^2-(aq) -> BaSO4(s)}'] },
       ],
       lines: [
-        { say: 'Solutions of aluminium sulfate and barium nitrate are mixed, and barium sulfate precipitates.', show: 'q' },
+        { say: 'Solutions of aluminium sulfate and barium nitrate are mixed, and barium sulfate precipitates.', show: ['step', 'q'] },
         { say: 'In the total ionic equation, aluminium sulfate gives two aluminium ions and three sulfate ions. Three units of barium nitrate give three barium ions and six nitrate ions.', show: ['te.row-0', 'te.row-1'] },
         { say: 'The aluminium ions and the nitrate ions are spectators. Cross them out.', show: 'te.x', focus: ['te.al', 'te.no3', 'te.al2', 'te.no32'] },
         { say: 'What is left: three barium ions plus three sulfate ions give three units of solid barium sulfate.', caption: 'What is left: 3Ba²⁺(aq) + 3SO₄²⁻(aq) → 3BaSO₄(s).', show: 'n.0', focus: 'n.0' },
@@ -54,7 +60,7 @@ const video: Explainer = {
     {
       chapter: 'Balance the net ionic equation',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'balance the net ionic equation' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Balance the net ionic equation', md: 'Check the atoms and the charge. One $\\ce{OH-}$ cannot make a neutral solid with $\\ce{Fe^3+}$: it takes three.' },
         {
           kind: 'math',
@@ -64,14 +70,14 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Always check the atoms and the charge. The iron three ion plus one hydroxide ion cannot give iron three hydroxide: the solid holds three hydroxide ions.', caption: 'Always check the atoms and the charge. Fe³⁺(aq) + OH⁻(aq) → Fe(OH)₃(s) is not balanced: the solid holds three hydroxide ions.', show: ['oops', 'm.0'], focus: 'm.0' },
+        { say: 'Always check the atoms and the charge. The iron three ion plus one hydroxide ion cannot give iron three hydroxide: the solid holds three hydroxide ions.', caption: 'Always check the atoms and the charge. Fe³⁺(aq) + OH⁻(aq) → Fe(OH)₃(s) is not balanced: the solid holds three hydroxide ions.', show: ['step', 'oops', 'm.0'], focus: 'm.0' },
         { say: 'One iron three ion needs three hydroxide ions to make a neutral solid. Plus three, and three times minus one, make zero.', caption: 'One Fe³⁺ ion needs three OH⁻ ions to make a neutral solid: Fe³⁺(aq) + 3OH⁻(aq) → Fe(OH)₃(s). (3+) + 3(1−) = 0.', show: ['m.1', 'm.2'], focus: ['m.1', 'm.2'] },
       ],
     },
     {
       chapter: 'Three hydroxide ions for each iron ion',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'three hydroxide ions for each iron ion' },
         precipitate(
           'fh',
           {
@@ -84,7 +90,7 @@ const video: Explainer = {
         ),
       ],
       lines: [
-        { say: 'Watch iron three ions meet hydroxide ions. There are three times as many hydroxide ions, and three times as many sodium and nitrate ions to balance the charges.', show: ['fh', 'fh.labels', 'fh.key'], play: 'fh.mix' },
+        { say: 'Watch iron three ions meet hydroxide ions. There are three times as many hydroxide ions, and three times as many sodium and nitrate ions to balance the charges.', show: ['step', 'fh', 'fh.labels', 'fh.key'], play: 'fh.mix' },
         { say: 'Each iron three ion picks up hydroxide ions one at a time. Only when it holds three is the unit neutral and complete, and then it sinks as solid iron three hydroxide.', focus: 'fh.p', show: 'fh.tally' },
         { say: 'That is why the net ionic equation needs a three in front of the hydroxide ion: one iron three ion takes three of them.', caption: 'That is why the net ionic equation needs a 3 in front of OH⁻: one Fe³⁺ ion takes three of them.', focus: 'fh.p' },
       ],
@@ -92,7 +98,7 @@ const video: Explainer = {
     {
       chapter: 'Starting from names',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'starting from names' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Solutions of aluminium nitrate and sodium hydroxide are mixed, and aluminium hydroxide precipitates. Write the net ionic equation, and name the spectator ions.' },
         {
           kind: 'bullets',
@@ -102,7 +108,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{Al^3+(aq) + 3OH-(aq) -> Al(OH)3(s)}'] },
       ],
       lines: [
-        { say: 'Often you are told only the names. You do not need the whole formula equation: the net ionic equation of a precipitation is the precipitate’s own ions coming together, in the ratio its formula shows.' },
+        { show: 'step', say: 'Often you are told only the names. You do not need the whole formula equation: the net ionic equation of a precipitation is the precipitate’s own ions coming together, in the ratio its formula shows.' },
         { say: 'Solutions of aluminium nitrate and sodium hydroxide are mixed, and aluminium hydroxide precipitates.', show: 'q' },
         { say: 'Aluminium hydroxide holds three hydroxide ions for each aluminium ion.', show: 'b.0', focus: 'b.0' },
         { say: 'So the net ionic equation is: the aluminium ion plus three hydroxide ions gives solid aluminium hydroxide.', caption: 'So the net ionic equation is Al³⁺(aq) + 3OH⁻(aq) → Al(OH)₃(s).', show: 'm', focus: 'm' },
@@ -112,7 +118,7 @@ const video: Explainer = {
     {
       chapter: 'More precipitates',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'more precipitates' },
         {
           kind: 'table',
           id: 't',
@@ -125,7 +131,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here are three more. In each, the precipitate’s ions come together in the ratio of its formula: two hydroxide ions for copper two hydroxide, one carbonate ion for calcium carbonate, and two chloride ions for lead two chloride.', caption: 'Here are three more. In each, the precipitate’s ions come together in the ratio of its formula: two hydroxide ions for Cu(OH)₂, one carbonate ion for CaCO₃, and two chloride ions for PbCl₂.', show: 't' },
+        { say: 'Here are three more. In each, the precipitate’s ions come together in the ratio of its formula: two hydroxide ions for copper two hydroxide, one carbonate ion for calcium carbonate, and two chloride ions for lead two chloride.', caption: 'Here are three more. In each, the precipitate’s ions come together in the ratio of its formula: two hydroxide ions for Cu(OH)₂, one carbonate ion for CaCO₃, and two chloride ions for PbCl₂.', show: ['step', 't'] },
       ],
     },
     {
@@ -147,24 +153,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Divide out a common factor: a net ionic equation is written in **lowest terms**.',
-            '**Check** the atoms and the charge: $\\ce{Fe^3+(aq) + 3OH-(aq) -> Fe(OH)3(s)}$.',
-            'From names: the precipitate’s ions come together in the **ratio of its formula**.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['common factor', '→', 'divide out'],
+            ['check', '→', 'atoms and charge'],
+            ['from names', '→', { text: 'ions in the formula ratio', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Divide out any common factor, so the net ionic equation is in lowest terms.', show: 'sum.0' },
-        { say: 'Check every net ionic equation for atoms and for charge.', show: 'sum.1' },
-        { say: 'And from names, the precipitate’s ions come together in the ratio of its formula. In part four, you will write the net ionic equation for a neutralisation. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Divide out any common factor, so the net ionic equation is in lowest terms.', show: ['step', 'recap.0'] },
+        { say: 'Check every net ionic equation for atoms and for charge.', show: 'recap.1' },
+        { say: 'And from names, the precipitate’s ions come together in the ratio of its formula.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the brown solid',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the brown solid', md: 'Three hydroxides balance one iron(III).' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Fe³⁺ + 3OH⁻', '→', { text: 'Fe(OH)₃(s)', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the brown solid. Iron three is three plus and hydroxide is one minus, so each iron ion needs three hydroxide ions.', show: ['end', 'ans.0'] },
+        { say: 'Sodium and chloride are spectators, so the net ionic equation is F e three plus, plus three O H minus, gives solid iron three hydroxide. Charge check: three plus and three minus make zero on each side. In part four, you will write the net ionic equation for a neutralisation. See you there!' },
       ],
     },
   ],

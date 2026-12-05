@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c20-1-5',
   lessonId: 'c20-1-5',
   title: 'Lewis Structures, Part 1: Counting Valence Electrons',
+  style: 'paper',
   thumbnailTitle: 'Counting Valence Electrons',
   thumbnail: false,
   summary:
@@ -12,18 +13,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 1', title: 'Counting Valence Electrons', subtitle: 'Every Lewis structure starts with a count' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Counting valence electrons', md: 'Why is water H₂O, not H₃O?', question: 'What sets how many bonds an atom forms?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['H₂O', '✓', '·', 'H₃O', '✗']] },
+      ],
       lines: [
-        { say: 'Why is water H two O, and not H three O? And why does carbon almost always form four bonds?', caption: 'Why is water H₂O, and not H₃O? And why does carbon almost always form four bonds?', show: 'title' },
-        { say: 'The answers lie in the valence electrons, the outer electrons that atoms share when they bond. A Lewis structure is a diagram that keeps track of every one of them.' },
-        { say: 'This first part counts the valence electrons in a molecule or ion. The later parts sort them into pairs, draw structures step by step, and add double and triple bonds.' },
+        { say: 'Why is water H two O, and not H three O?', show: 'hook' },
+        { say: 'And why does carbon almost always form four bonds?', show: 'x' },
+        { say: 'The answers lie in the valence electrons. So how do we count them for a whole molecule or ion?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to count the valence electrons in any molecule or ion, ready to draw a Lewis structure.' },
       ],
     },
     {
       chapter: 'Valence electrons from the group',
       layout: 'split',
       leftWidth: 600,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'valence electrons from the group' },
         {
           kind: 'table',
           id: 't',
@@ -42,7 +47,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'rule', tone: 'key', title: 'From the group number', md: 'Groups 1 and 2: the group number.\n\nGroups 13 to 18: the group number − 10.' },
       ],
       lines: [
-        { say: 'Every Lewis structure starts with a count. For a main-group element, the valence electrons come from its group. In groups thirteen to eighteen, take away ten.', show: 'rule' },
+        { say: 'Every Lewis structure starts with a count. For a main-group element, the valence electrons come from its group. In groups thirteen to eighteen, take away ten.', show: ['step', 'rule'] },
         { say: 'Hydrogen has one valence electron, and boron three. Carbon and silicon have four, and nitrogen and phosphorus five.', show: ['t.0', 't.1', 't.2', 't.3'], focus: ['t.0', 't.1', 't.2', 't.3'] },
         { say: 'Oxygen and sulfur have six, and the halogens, fluorine, chlorine, bromine and iodine, have seven.', show: ['t.4', 't.5'], focus: ['t.4', 't.5'] },
       ],
@@ -50,9 +55,9 @@ const video: Explainer = {
     {
       chapter: 'Valence electrons, up close',
       layout: 'center',
-      main: [hydride('ch4', { symbol: 'C', protons: 6, name: 'carbon', tone: 'brand' }, 4, 460)],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'valence electrons, up close' }, hydride('ch4', { symbol: 'C', protons: 6, name: 'carbon', tone: 'brand' }, 4, 460)],
       lines: [
-        { say: 'Here is what that count means, up close. A carbon atom has two electrons in its first level, and four in its outer level: its four valence electrons.', show: 'ch4' },
+        { say: 'Here is what that count means, up close. A carbon atom has two electrons in its first level, and four in its outer level: its four valence electrons.', show: ['step', 'ch4'] },
         { say: 'Four hydrogen atoms bring one each. Carbon shares a pair with each of them, so its outer level holds eight: four bonds.', play: 'ch4.share' },
       ],
     },
@@ -60,7 +65,7 @@ const video: Explainer = {
       chapter: 'Adding up a molecule',
       layout: 'split',
       leftWidth: 560,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'adding up a molecule' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Total valence electrons', md: 'Add up the valence electrons of **every atom** in the formula.' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'How many valence electrons are in a molecule of chloromethane, $\\ce{CH3Cl}$?' },
       ],
@@ -74,7 +79,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'To count a whole molecule, add up the valence electrons of every atom. Take chloromethane, C H three C L.', caption: 'To count a whole molecule, add up the valence electrons of every atom. Take chloromethane, CH₃Cl.', show: ['def', 'q'] },
+        { say: 'To count a whole molecule, add up the valence electrons of every atom. Take chloromethane, C H three C L.', caption: 'To count a whole molecule, add up the valence electrons of every atom. Take chloromethane, CH₃Cl.', show: ['step', 'def', 'q'] },
         { say: 'One carbon atom gives four. Three hydrogen atoms give three times one: three. And one chlorine atom gives seven.', show: ['m.0', 'm.1', 'm.2'], focus: ['m.0', 'm.1', 'm.2'] },
         { say: 'Four plus three plus seven is fourteen valence electrons. Electrons go into a Lewis structure in pairs, so halve it: seven pairs.', show: ['m.3', 'm.4'], focus: ['m.3', 'm.4'] },
       ],
@@ -83,7 +88,7 @@ const video: Explainer = {
       chapter: 'Ions: add or subtract',
       layout: 'split',
       leftWidth: 520,
-      left: [{ kind: 'callout', id: 'ion', tone: 'definition', title: 'For a polyatomic ion', md: '**Add one** electron for each negative charge.\n\n**Subtract one** for each positive charge.' }],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'ions: add or subtract' }, { kind: 'callout', id: 'ion', tone: 'definition', title: 'For a polyatomic ion', md: '**Add one** electron for each negative charge.\n\n**Subtract one** for each positive charge.' }],
       right: [
         {
           kind: 'math',
@@ -99,7 +104,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'An ion has gained or lost electrons, so its charge changes the count. Add one electron for each negative charge, and subtract one for each positive charge.', show: 'ion' },
+        { say: 'An ion has gained or lost electrons, so its charge changes the count. Add one electron for each negative charge, and subtract one for each positive charge.', show: ['step', 'ion'] },
         { say: 'Take the carbonate ion, C O three, two minus. Its atoms give four, plus three times six: twenty-two. The charge is two minus, so add two: twenty-four.', caption: 'Take the carbonate ion, CO₃²⁻. Its atoms give four, plus three times six: twenty-two. The charge is two minus, so add two: twenty-four.', show: ['m.0', 'm.1'], focus: ['m.0', 'm.1'] },
         { say: 'Now the ammonium ion, N H four plus. Its atoms give five, plus four: nine. The charge is one plus, so subtract one: eight.', caption: 'Now the ammonium ion, NH₄⁺. Its atoms give five, plus four: nine. The charge is one plus, so subtract one: eight.', show: ['m.2', 'm.3'], focus: ['m.2', 'm.3'] },
       ],
@@ -107,12 +112,12 @@ const video: Explainer = {
     {
       chapter: 'Getting the charge backwards',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'getting the charge backwards' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Getting the charge backwards', md: 'A **negative** charge means **more** electrons, so you add. A **positive** charge means **fewer** electrons, so you subtract.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{OH-}\\text{:}\\quad 6 + 1 + 1 = 8', '\\ce{H3O+}\\text{:}\\quad 3 \\times 1 + 6 - 1 = 8'] },
       ],
       lines: [
-        { say: 'A common mistake is to get the charge backwards. Negative means more electrons, so you add: the hydroxide ion, O H minus, has six plus one, plus one: eight.', caption: 'A common mistake is to get the charge backwards. Negative means more electrons, so you add: the hydroxide ion, OH⁻, has six plus one, plus one: eight.', show: ['oops', 'm.0'], focus: 'm.0' },
+        { say: 'A common mistake is to get the charge backwards. Negative means more electrons, so you add: the hydroxide ion, O H minus, has six plus one, plus one: eight.', caption: 'A common mistake is to get the charge backwards. Negative means more electrons, so you add: the hydroxide ion, OH⁻, has six plus one, plus one: eight.', show: ['step', 'oops', 'm.0'], focus: 'm.0' },
         { say: 'Positive means fewer electrons, so you subtract: the hydronium ion, H three O plus, has three plus six, minus one: also eight.', caption: 'Positive means fewer electrons, so you subtract: the hydronium ion, H₃O⁺, has three plus six, minus one: also eight.', show: 'm.1', focus: 'm.1' },
       ],
     },
@@ -135,26 +140,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Valence electrons come from the group: groups 13 to 17 have the group number − 10.',
-            'Add up the valence electrons of every atom: $\\ce{CH3Cl}$ has $4 + 3 + 7 = 14$.',
-            'For an ion, add 1 for each negative charge and subtract 1 for each positive charge.',
-            'Halve the total to find the number of pairs.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['valence electrons', '→', 'group', '·', '13–17', '→', '− 10'],
+            ['molecule', '→', 'add every atom', '·', 'CH₃Cl = 14'],
+            ['− charge', '→', 'add', '·', '+ charge', '→', 'subtract'],
+            ['total', '÷ 2', '→', { text: 'pairs', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Valence electrons come from the group. For groups thirteen to seventeen, take away ten.', show: 'sum.0' },
-        { say: 'To count a molecule, add up every atom. Chloromethane has fourteen.', show: 'sum.1' },
-        { say: 'For an ion, add one for each negative charge, and subtract one for each positive charge.', show: 'sum.2' },
-        { say: 'Then halve the total to find the pairs. In part two, you will see what those pairs do. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Valence electrons come from the group. For groups thirteen to seventeen, take away ten.', show: ['step', 'recap.0'] },
+        { say: 'To count a molecule, add up every atom. Chloromethane has fourteen.', show: 'recap.1' },
+        { say: 'For an ion, add one for each negative charge, and subtract one for each positive charge.', show: 'recap.2' },
+        { say: 'Then halve the total to find the pairs.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to water',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to water', md: 'Count the electrons first.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['O 6', '+', 'H 1 × 2', '=', '8', '→', { text: '4 pairs', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to water. Oxygen brings six valence electrons and each hydrogen one, so water has eight, which is four pairs.', show: ['end', 'ans.0'] },
+        { say: 'Those four pairs give oxygen exactly an octet with two hydrogens. In part two, you will see where each pair goes. In part two, you will see what those pairs do. See you there!' },
       ],
     },
   ],

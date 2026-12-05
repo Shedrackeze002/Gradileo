@@ -62,6 +62,7 @@ const video: Explainer = {
   id: 'c20-2-6-d',
   lessonId: 'c20-2-6',
   title: "Avogadro's Law and Molar Volume, Part 4: Using Molar Volume",
+  style: 'paper',
   thumbnailTitle: 'Using Molar Volume',
   thumbnail: 'c',
   summary:
@@ -69,27 +70,32 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forms of Matter: Gases · Part 4', title: 'Using Molar Volume', subtitle: 'Amount, volume and mass' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Using molar volume', md: '8.0 g of oxygen gas at STP.', question: 'What volume does it fill?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['8.0 g O₂', '→', '? L at STP']] },
+      ],
       lines: [
-        { say: 'In part three, you met the molar volume: twenty-two point four litres per mole at S T P, and twenty-four point eight at S A T P.', caption: 'In part three, you met the molar volume: 22.4 L/mol at STP, and 24.8 L/mol at SATP.', show: 'title' },
-        { say: 'In this part, you will use it to change between the amount, the volume and the mass of a gas.' },
+        { say: 'In part three, you met the molar volume: twenty-two point four litres per mole at S T P, and twenty-four point eight at S A T P.', show: 'hook' },
+        { say: 'Here is eight point nought grams of oxygen gas at S T P.', show: 'x' },
+        { say: 'What volume does it fill?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to change between amount, volume and mass for any gas.' },
       ],
     },
     {
       chapter: 'Volume follows amount',
       layout: 'split',
       leftWidth: 520,
-      left: [amounts],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'volume follows amount' }, amounts],
       right: [{ kind: 'text', id: 't', size: 'md', md: 'At STP, **every mole** of gas takes up $22.4\\ \\text{L}$. Twice the moles, twice the room.' }],
       lines: [
-        { say: 'At S T P, every mole of gas takes up twenty-two point four litres. More gas, at the same temperature and pressure, needs proportionally more room, so its particles hit the walls just as often.', caption: 'At STP, every mole of gas takes up 22.4 L. More gas, at the same temperature and pressure, needs proportionally more room, so its particles hit the walls just as often.', show: ['am', 'am.hits', 't'], focus: 'am.a' },
+        { say: 'At S T P, every mole of gas takes up twenty-two point four litres. More gas, at the same temperature and pressure, needs proportionally more room, so its particles hit the walls just as often.', caption: 'At STP, every mole of gas takes up 22.4 L. More gas, at the same temperature and pressure, needs proportionally more room, so its particles hit the walls just as often.', show: ['step', 'am', 'am.hits', 't'], focus: 'am.a' },
         { say: 'So one point seven five moles of nitrogen fills one point seven five times as much: thirty-nine point two litres.', caption: 'So 1.75 mol of nitrogen fills 1.75 times as much: 39.2 L.', show: 'am.labels', focus: 'am.b' },
       ],
     },
     {
       chapter: 'Moles and litres',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'moles and litres' },
         { kind: 'math', id: 'f', size: 'lg', lines: ['V = n \\times V_m \\qquad n = \\dfrac{V}{V_m}'] },
         {
           kind: 'table',
@@ -103,7 +109,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Let the units decide', md: 'Multiply when you want litres: $\\text{mol} \\times \\text{L/mol} = \\text{L}$. Divide when you want moles: $\\text{L} \\div \\text{L/mol} = \\text{mol}$.' },
       ],
       lines: [
-        { say: 'The volume is the amount times the molar volume, and the amount is the volume divided by the molar volume.', show: 'f' },
+        { say: 'The volume is the amount times the molar volume, and the amount is the volume divided by the molar volume.', show: ['step', 'f'] },
         { say: 'What volume does one point seven five moles of nitrogen occupy at S T P? Multiply by twenty-two point four litres per mole: thirty-nine point two litres.', caption: 'What volume does 1.75 mol of nitrogen occupy at STP? Multiply by 22.4 L/mol: 39.2 L.', show: 'ex.0', focus: 'ex.0' },
         { say: 'How many moles of carbon dioxide are in fifty point zero litres at S A T P? Divide by twenty-four point eight litres per mole: two point zero two moles.', caption: 'How many moles of carbon dioxide are in 50.0 L at SATP? Divide by 24.8 L/mol: 2.02 mol.', show: 'ex.1', focus: 'ex.1' },
         { say: 'Let the units decide. Moles times litres per mole gives litres, and litres divided by litres per mole gives moles.', show: 'tip', focus: 'ex' },
@@ -112,25 +118,25 @@ const video: Explainer = {
     {
       chapter: 'The wrong molar volume',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the wrong molar volume' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'The wrong molar volume', md: '$22.4\\ \\text{L/mol}$ belongs to STP only. Read the conditions before you choose.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\text{at SATP: } \\dfrac{50.0}{24.8} = \\good{2.02\\ \\text{mol}}', '\\text{not } \\bad{\\dfrac{50.0}{22.4} = 2.23\\ \\text{mol}}'] },
       ],
       lines: [
-        { say: 'Twenty-two point four litres per mole belongs to S T P only. Using it at S A T P would give two point two three moles instead of two point zero two.', caption: '22.4 L/mol belongs to STP only. Using it at SATP would give 2.23 mol instead of 2.02 mol.', show: ['oops', 'm'] },
+        { say: 'Twenty-two point four litres per mole belongs to S T P only. Using it at S A T P would give two point two three moles instead of two point zero two.', caption: '22.4 L/mol belongs to STP only. Using it at SATP would give 2.23 mol instead of 2.02 mol.', show: ['step', 'oops', 'm'] },
         { say: 'So read the conditions before you choose a molar volume.' },
       ],
     },
     {
       chapter: 'Mass to volume',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'mass to volume' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'What volume does $25.0\\ \\text{g}$ of carbon dioxide, $\\ce{CO2}$, occupy at STP, to the nearest tenth? At STP the molar volume of a gas is $22.4\\ \\text{L/mol}$. Use C $12.01\\ \\text{g/mol}$, O $16.00\\ \\text{g/mol}$.' },
         forward,
         { kind: 'math', id: 'm', size: 'md', lines: ['M = 12.01 + 2 \\times 16.00 = 44.01\\ \\text{g/mol}', 'n = \\dfrac{25.0}{44.01} = 0.5681\\ \\text{mol} \\qquad V = 0.5681 \\times 22.4 = \\good{12.7\\ \\text{L}}'] },
       ],
       lines: [
-        { say: 'Moles connect mass and volume. Divide a mass by the molar mass to get moles, then multiply by the molar volume to get litres.', show: ['c.m', 'c.a1', 'c.n', 'c.a2', 'c.v'] },
+        { say: 'Moles connect mass and volume. Divide a mass by the molar mass to get moles, then multiply by the molar volume to get litres.', show: ['step', 'c.m', 'c.a1', 'c.n', 'c.a2', 'c.v'] },
         { say: 'What volume does twenty-five point zero grams of carbon dioxide occupy at S T P?', caption: 'What volume does 25.0 g of carbon dioxide occupy at STP?', show: ['q', 'c.m-value'] },
         { say: 'The molar mass of carbon dioxide is twelve point zero one plus two times sixteen point zero zero: forty-four point zero one grams per mole.', caption: 'The molar mass of carbon dioxide is 12.01 + 2 × 16.00: 44.01 g/mol.', show: 'm.0', focus: 'm.0' },
         { say: 'Twenty-five point zero divided by forty-four point zero one is zero point five six eight one moles. Times twenty-two point four, that is twelve point seven litres.', caption: '25.0 ÷ 44.01 = 0.5681 mol. Times 22.4, that is 12.7 L.', show: ['m.1', 'c.n-value', 'c.v-value'], focus: ['m.1', 'c.v-value'] },
@@ -139,13 +145,13 @@ const video: Explainer = {
     {
       chapter: 'Volume to mass',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'volume to mass' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'What is the mass of $5.00\\ \\text{L}$ of ammonia, $\\ce{NH3}$, at SATP, to the nearest hundredth? At SATP the molar volume of a gas is $24.8\\ \\text{L/mol}$. Use N $14.01\\ \\text{g/mol}$, H $1.01\\ \\text{g/mol}$.' },
         backward,
         { kind: 'math', id: 'm', size: 'md', lines: ['M = 14.01 + 3 \\times 1.01 = 17.04\\ \\text{g/mol}', 'n = \\dfrac{5.00}{24.8} = 0.2016\\ \\text{mol} \\qquad m = 0.2016 \\times 17.04 = \\good{3.44\\ \\text{g}}'] },
       ],
       lines: [
-        { say: 'The same path works backwards. What is the mass of five point zero zero litres of ammonia at S A T P?', caption: 'The same path works backwards. What is the mass of 5.00 L of ammonia at SATP?', show: ['q', 'c.v', 'c.v-value'] },
+        { say: 'The same path works backwards. What is the mass of five point zero zero litres of ammonia at S A T P?', caption: 'The same path works backwards. What is the mass of 5.00 L of ammonia at SATP?', show: ['step', 'q', 'c.v', 'c.v-value'] },
         { say: 'The molar mass of ammonia is fourteen point zero one plus three times one point zero one: seventeen point zero four grams per mole.', caption: 'The molar mass of ammonia is 14.01 + 3 × 1.01: 17.04 g/mol.', show: 'm.0', focus: 'm.0' },
         { say: 'Divide the volume by the molar volume: zero point two zero one six moles. Then multiply by the molar mass: three point four four grams.', caption: 'Divide the volume by the molar volume: 0.2016 mol. Then multiply by the molar mass: 3.44 g.', show: ['c.b2', 'c.n', 'c.n-value', 'c.b1', 'c.m', 'c.m-value', 'm.1'], focus: ['m.1', 'c.m-value'] },
         { say: 'Keep the unrounded amount in your calculator between steps, and round only the final answer.' },
@@ -174,24 +180,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '$V = n \\times V_m$ and $n = \\dfrac{V}{V_m}$, with the molar volume for the conditions given.',
-            'Mass to volume: divide by $M$, then multiply by $V_m$.',
-            'Volume to mass: divide by $V_m$, then multiply by $M$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['n × 22.4', '→', 'litres', '·', 'L ÷ 22.4', '→', 'moles'],
+            ['mass', '÷ M', '× molar volume'],
+            ['volume', '÷ molar volume', { text: '× M', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Multiply an amount by the molar volume to get litres, and divide a volume by it to get moles.', show: 'sum.0' },
-        { say: 'Mass to volume: divide by the molar mass, then multiply by the molar volume.', show: 'sum.1' },
-        { say: 'Volume to mass: divide by the molar volume, then multiply by the molar mass. Next, the ideal gas law brings all four quantities together.', show: 'sum.2' },
+        { say: 'So, to recap. Multiply an amount by the molar volume to get litres, and divide a volume by it to get moles.', show: ['step', 'recap.0'] },
+        { say: 'Mass to volume: divide by the molar mass, then multiply by the molar volume.', show: 'recap.1' },
+        { say: 'Volume to mass: divide by the molar volume, then multiply by the molar mass.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the oxygen',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the oxygen', md: 'Mass to moles, then moles to litres.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['8.0 ÷ 32.0', '=', '0.25 mol', '→', '× 22.4', '=', { text: '5.6 L', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the oxygen. Oxygen gas is O two, with a molar mass of thirty-two grams per mole, so eight grams is nought point two five moles.', show: ['end', 'ans.0'] },
+        { say: 'At S T P each mole fills twenty-two point four litres, so the oxygen fills five point six litres. Next, the ideal gas law brings all four quantities together.' },
       ],
     },
   ],

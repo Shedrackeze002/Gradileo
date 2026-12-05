@@ -42,6 +42,7 @@ const video: Explainer = {
   id: 'c20-4-2-b',
   lessonId: 'c20-4-2',
   title: 'Net Ionic Equations, Part 2: Spotting Spectators and Counting Ions',
+  style: 'paper',
   thumbnailTitle: 'Spotting Spectators and Counting Ions',
   thumbnail: 'bs',
   summary:
@@ -49,17 +50,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 2', title: 'Spotting Spectators and Counting Ions', subtitle: 'Which pair forms the solid?' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Spectator ions', md: 'Lead(II) nitrate meets potassium iodide.', question: 'Which ions are spectators?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Pb(NO₃)₂', '+', 'KI', '→', 'yellow solid']] },
+      ],
       lines: [
-        { say: 'In a precipitation reaction, the ions swap partners. One new pair forms the solid. The other pair simply stays dissolved.', show: 'title' },
-        { say: 'In this part, you will spot the spectators quickly, and count how many of each ion a compound releases.' },
+        { say: 'In a precipitation reaction, the ions swap partners. One new pair forms the solid, and the other pair stays dissolved.', show: 'hook' },
+        { say: 'Lead two nitrate and potassium iodide make a bright yellow precipitate.', show: 'x' },
+        { say: 'Which ions are the spectators, and how many of each are there?', show: 'hook.question' },
+        { say: 'By the end of this part, you will spot the spectators quickly, and count the ions a compound releases.' },
       ],
     },
     {
       chapter: 'Spotting the spectators',
       layout: 'split',
       leftWidth: 440,
-      left: [mixed],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'spotting the spectators' }, mixed],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: '$\\ce{BaCl2(aq) + Na2SO4(aq) ->}$ $\\ce{BaSO4(s) + 2NaCl(aq)}$' },
         {
@@ -70,7 +76,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'The other pair', md: 'The spectators are the ions of the **dissolved product**, here $\\ce{NaCl(aq)}$.' },
       ],
       lines: [
-        { say: 'Solutions of barium chloride and sodium sulfate are mixed, and barium sulfate precipitates. Which ions are spectators?', show: ['q', 'sw.glass', 'sw.liquid', 'sw.label'] },
+        { say: 'Solutions of barium chloride and sodium sulfate are mixed, and barium sulfate precipitates. Which ions are spectators?', show: ['step', 'q', 'sw.glass', 'sw.liquid', 'sw.label'] },
         { say: 'The barium ions and the sulfate ions end up in the solid, barium sulfate, so they react.', show: ['b.0', 'sw.solid'], focus: 'sw.solid' },
         { say: 'The sodium ions and the chloride ions are dissolved before the reaction, and still dissolved after it. They are the spectators.', show: ['b.1', 'sw.spect'], focus: 'sw.spect' },
         { say: 'So the net ionic equation is: the barium ion plus the sulfate ion gives solid barium sulfate.', caption: 'So the net ionic equation is Ba²⁺(aq) + SO₄²⁻(aq) → BaSO₄(s).', show: 'b.2', focus: 'b.2' },
@@ -80,7 +86,7 @@ const video: Explainer = {
     {
       chapter: 'Watching barium sulfate form',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'watching barium sulfate form' },
         precipitate(
           'bs',
           {
@@ -93,7 +99,7 @@ const video: Explainer = {
         ),
       ],
       lines: [
-        { say: 'Here is the mixture of barium chloride and sodium sulfate solutions, ion by ion. Watch which ions end up in the solid.', show: ['bs', 'bs.labels', 'bs.key'], play: 'bs.mix' },
+        { say: 'Here is the mixture of barium chloride and sodium sulfate solutions, ion by ion. Watch which ions end up in the solid.', show: ['step', 'bs', 'bs.labels', 'bs.key'], play: 'bs.mix' },
         { say: 'The barium ions and the sulfate ions lock together and sink. They are the ions that react.', focus: 'bs.p', show: 'bs.tally' },
         { say: 'The sodium ions and the chloride ions are still moving freely when it is over. They are the spectators.', focus: 'bs.p' },
       ],
@@ -101,7 +107,7 @@ const video: Explainer = {
     {
       chapter: 'Counting the ions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'counting the ions' },
         { kind: 'callout', id: 'k', tone: 'key', title: 'How many of each ion', md: 'Coefficient of the compound **×** the number of that ion in one formula unit. A polyatomic ion stays whole, with its charge.' },
         {
           kind: 'math',
@@ -115,7 +121,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A formula equation counts formula units. So the number of each ion is the coefficient in front of the compound, times the number of that ion in one formula unit.', show: 'k' },
+        { say: 'A formula equation counts formula units. So the number of each ion is the coefficient in front of the compound, times the number of that ion in one formula unit.', show: ['step', 'k'] },
         { say: 'Two units of potassium iodide give two potassium ions and two iodide ions.', caption: '2KI(aq) gives two potassium ions and two iodide ions.', show: 'm.0', focus: 'm.0' },
         { say: 'Three units of calcium chloride give three calcium ions, and three times two, or six chloride ions.', caption: '3CaCl₂(aq) gives three calcium ions, and 3 × 2, or six chloride ions.', show: 'm.1', focus: 'm.1' },
         { say: 'And two units of sodium phosphate give six sodium ions, but only two phosphate ions. A polyatomic ion stays whole: phosphate is never split into phosphorus and oxygen.', caption: 'And 2Na₃PO₄(aq) gives six sodium ions, but only two phosphate ions. A polyatomic ion stays whole: phosphate is never split into phosphorus and oxygen.', show: 'm.2', focus: 'm.2' },
@@ -124,13 +130,13 @@ const video: Explainer = {
     {
       chapter: 'Lead(II) nitrate and potassium iodide',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'lead(II) nitrate and potassium iodide' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Solutions of lead(II) nitrate and potassium iodide are mixed: $\\ce{Pb(NO3)2(aq) + 2KI(aq) -> PbI2(s) + 2KNO3(aq)}$. Write the net ionic equation.' },
         total,
         { kind: 'math', id: 'n', size: 'md', lines: ['\\ce{Pb^2+(aq) + 2I-(aq) -> PbI2(s)}', '\\text{Charge: } (2+) + 2(1-) = 0'] },
       ],
       lines: [
-        { say: 'Solutions of lead two nitrate and potassium iodide are mixed, and lead two iodide precipitates.', caption: 'Solutions of lead(II) nitrate and potassium iodide are mixed, and lead(II) iodide precipitates.', show: 'q' },
+        { say: 'Solutions of lead two nitrate and potassium iodide are mixed, and lead two iodide precipitates.', caption: 'Solutions of lead(II) nitrate and potassium iodide are mixed, and lead(II) iodide precipitates.', show: ['step', 'q'] },
         { say: 'Lead two nitrate gives one lead two ion and two nitrate ions. Two units of potassium iodide give two potassium ions and two iodide ions. That is the total ionic equation.', caption: 'Pb(NO₃)₂ gives one Pb²⁺ ion and two NO₃⁻ ions. 2KI gives two K⁺ ions and two I⁻ ions. That is the total ionic equation.', show: ['te.row-0', 'te.row-1'] },
         { say: 'The potassium ions and the nitrate ions are spectators. Cross them out.', show: 'te.x', focus: ['te.k', 'te.no3', 'te.k2', 'te.no32'] },
         { say: 'What is left is the net ionic equation: the lead two ion plus two iodide ions gives solid lead two iodide.', caption: 'What is left is the net ionic equation: Pb²⁺(aq) + 2I⁻(aq) → PbI₂(s).', show: 'n.0', focus: 'n.0' },
@@ -156,24 +162,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The two ions that form the precipitate react; the **other two** are spectators.',
-            'Each ion: the **coefficient** × the number in one formula unit. $\\ce{3CaCl2}$ gives $\\ce{6Cl-}$.',
-            'A **polyatomic ion** stays whole, with its charge.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['precipitate ions', '→', 'react', '·', 'the other two', '→', 'spectators'],
+            ['ions', '=', 'coefficient × per unit', '·', '3CaCl₂', '→', '6 Cl⁻'],
+            ['polyatomic ion', '→', { text: 'stays whole', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The two ions that form the precipitate react, and the other two are the spectators.', show: 'sum.0' },
-        { say: 'The number of each ion is the coefficient, times the number of that ion in one formula unit. Three units of calcium chloride give six chloride ions.', show: 'sum.1' },
-        { say: 'And a polyatomic ion stays whole. In part three, you will write net ionic equations in lowest terms, and from names alone. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. The two ions that form the precipitate react, and the other two are the spectators.', show: ['step', 'recap.0'] },
+        { say: 'The number of each ion is the coefficient, times the number of that ion in one formula unit. Three units of calcium chloride give six chloride ions.', show: 'recap.1' },
+        { say: 'And a polyatomic ion stays whole.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the yellow solid',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the yellow solid', md: 'Lead meets iodide.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Pb²⁺ + 2I⁻', '→', 'PbI₂(s)', '·', 'K⁺, NO₃⁻', '→', { text: 'spectators', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the yellow solid. It is lead two iodide, so lead and iodide ions are the ones that react.', show: ['end', 'ans.0'] },
+        { say: 'The potassium and nitrate ions stay dissolved, so they are spectators. With two K I for each lead nitrate, there are two of each. In part three, you will write net ionic equations in lowest terms, and from names alone. See you there!' },
       ],
     },
   ],

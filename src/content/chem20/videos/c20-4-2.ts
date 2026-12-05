@@ -22,6 +22,7 @@ const video: Explainer = {
   id: 'c20-4-2',
   lessonId: 'c20-4-2',
   title: 'Net Ionic Equations, Part 1: Total and Net Ionic Equations',
+  style: 'paper',
   thumbnailTitle: 'Total and Net Ionic Equations',
   thumbnail: 'ab',
   summary:
@@ -29,17 +30,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 1', title: 'Total and Net Ionic Equations', subtitle: 'Which ions really react?' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Total and net ionic equations', md: 'KCl, NaCl or CaCl₂ with silver nitrate.', question: 'Why is the precipitate always the same?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['AgNO₃', '+', 'any chloride', '→', 'AgCl(s)']] },
+      ],
       lines: [
-        { say: 'In lesson three point two, mixing silver nitrate and sodium chloride solutions made a white precipitate of silver chloride. Use potassium chloride or calcium chloride instead, and exactly the same white solid appears.', show: 'title' },
-        { say: 'The sodium, potassium, calcium and nitrate ions make no difference, because they never take part. Only the silver ions and the chloride ions react.' },
-        { say: 'In this lesson, you will write equations that show only the change that really happens. This first part introduces them. Later parts find spectator ions, count ions, and finish with neutralisation.' },
+        { say: 'In lesson three point two, mixing silver nitrate and sodium chloride solutions made a white precipitate of silver chloride.', show: 'hook' },
+        { say: 'Use potassium chloride or calcium chloride instead, and exactly the same white solid forms.', show: 'x' },
+        { say: 'Why is the precipitate always the same, whatever the chloride?', show: 'hook.question' },
+        { say: 'By the end of this part, you will write total ionic and net ionic equations, and spot spectator ions.' },
       ],
     },
     {
       chapter: 'Three ways to write a reaction',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'three ways to write a reaction' },
         {
           kind: 'table',
           id: 't',
@@ -53,7 +58,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'sp', tone: 'definition', title: 'Spectator ion', md: 'An ion that is in the solution before and after the reaction, **unchanged**. It appears in exactly the same form on both sides of the total ionic equation.' },
       ],
       lines: [
-        { say: 'An equation with whole formulas, like those in lesson four point one, is a formula equation. It is easy to balance, but it hides what the solutions really hold.', show: 't.0' },
+        { say: 'An equation with whole formulas, like those in lesson four point one, is a formula equation. It is easy to balance, but it hides what the solutions really hold.', show: ['step', 't.0'] },
         { say: 'An ionic compound dissociates when it dissolves. A solution of potassium bromide holds separate potassium ions and bromide ions, not potassium bromide units.' },
         { say: 'So a total ionic equation writes every dissolved ionic compound as its separate ions. Solids, such as a precipitate, and molecular substances, such as water, stay whole.', show: 't.1', focus: 't.1' },
         { say: 'A spectator ion is in the solution before and after the reaction, unchanged. It appears in exactly the same form on both sides of the total ionic equation.', show: 'sp' },
@@ -63,13 +68,13 @@ const video: Explainer = {
     {
       chapter: 'Silver nitrate and potassium bromide',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'silver nitrate and potassium bromide' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Solutions of silver nitrate and potassium bromide are mixed: $\\ce{AgNO3(aq) + KBr(aq) -> AgBr(s) + KNO3(aq)}$. Write the total ionic and the net ionic equations.' },
         total,
         { kind: 'math', id: 'n', size: 'md', lines: ['\\ce{Ag+(aq) + Br-(aq) -> AgBr(s)}', '\\text{Charge: } (1+) + (1-) = 0 \\quad \\text{and the solid has none}'] },
       ],
       lines: [
-        { say: 'Solutions of silver nitrate and potassium bromide are mixed. Step one is the balanced formula equation, with state symbols.', show: 'q' },
+        { say: 'Solutions of silver nitrate and potassium bromide are mixed. Step one is the balanced formula equation, with state symbols.', show: ['step', 'q'] },
         { say: 'Step two: split each dissolved ionic compound into its ions. The solid, silver bromide, stays whole. This is the total ionic equation.', show: ['te.row-0', 'te.row-1'] },
         { say: 'Step three: the potassium ions and the nitrate ions appear unchanged on both sides. They are spectators, so cross them out.', show: 'te.x', focus: ['te.k', 'te.no3', 'te.k2', 'te.no32'] },
         { say: 'Step four: write what is left. The silver ion plus the bromide ion gives solid silver bromide. That is the net ionic equation.', caption: 'Step four: write what is left. Ag⁺(aq) + Br⁻(aq) → AgBr(s). That is the net ionic equation.', show: 'n.0', focus: 'n.0' },
@@ -80,7 +85,7 @@ const video: Explainer = {
     {
       chapter: 'Watching silver bromide form',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'watching silver bromide form' },
         precipitate(
           'ab',
           {
@@ -93,7 +98,7 @@ const video: Explainer = {
         ),
       ],
       lines: [
-        { say: 'Here are the two solutions just mixed: silver, nitrate, potassium and bromide ions among water molecules. Watch them.', show: ['ab', 'ab.labels', 'ab.key'], play: 'ab.mix' },
+        { say: 'Here are the two solutions just mixed: silver, nitrate, potassium and bromide ions among water molecules. Watch them.', show: ['step', 'ab', 'ab.labels', 'ab.key'], play: 'ab.mix' },
         { say: 'Each silver ion that meets a bromide ion locks on to it, and they sink together as solid silver bromide.', focus: 'ab.p', show: 'ab.tally' },
         { say: 'The potassium ions and the nitrate ions keep moving just as before. They are the spectators, and the net ionic equation leaves them out.', focus: 'ab.p' },
       ],
@@ -101,12 +106,12 @@ const video: Explainer = {
     {
       chapter: 'Keep the solid whole',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'keep the solid whole' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Keep the solid whole', md: 'A precipitate is a solid, not dissolved ions, so it is never split. Split only the ionic substances marked (aq).' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{-> AgBr(s)} \\quad \\good{\\checkmark}', '\\ce{-> Ag+(aq) + Br-(aq)} \\quad \\bad{\\times}'] },
       ],
       lines: [
-        { say: 'One warning. The precipitate is a solid, not dissolved ions, so it is never split. On the product side, write solid silver bromide, never its two ions.', show: ['oops', 'm'] },
+        { say: 'One warning. The precipitate is a solid, not dissolved ions, so it is never split. On the product side, write solid silver bromide, never its two ions.', show: ['step', 'oops', 'm'] },
         { say: 'Split only the substances that are ionic and marked aqueous.' },
       ],
     },
@@ -129,24 +134,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **total ionic equation** splits every dissolved ionic compound into its ions; solids stay whole.',
-            '**Spectator ions** appear unchanged on both sides.',
-            'The **net ionic equation** leaves them out: $\\ce{Ag+(aq) + Br-(aq) -> AgBr(s)}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['total ionic', '→', 'dissolved compounds split', '·', 'solids whole'],
+            ['spectators', '→', 'same on both sides'],
+            ['net ionic', '→', { text: 'leaves them out', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A total ionic equation splits every dissolved ionic compound into its ions, and solids stay whole.', show: 'sum.0' },
-        { say: 'Spectator ions appear unchanged on both sides.', show: 'sum.1' },
-        { say: 'And the net ionic equation leaves them out. In part two, you will spot spectators quickly, and count the ions a compound releases. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A total ionic equation splits every dissolved ionic compound into its ions, and solids stay whole.', show: ['step', 'recap.0'] },
+        { say: 'Spectator ions appear unchanged on both sides.', show: 'recap.1' },
+        { say: 'And the net ionic equation leaves them out.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the chlorides',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the chlorides', md: 'Only silver and chloride react.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Ag⁺(aq) + Cl⁻(aq)', '→', { text: 'AgCl(s)', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the chlorides. In every case, the reaction that actually happens is silver ions meeting chloride ions.', show: ['end', 'ans.0'] },
+        { say: 'Sodium, potassium, calcium and nitrate ions are spectators. Leave them out, and the net ionic equation is the same every time. In part two, you will spot spectators quickly, and count the ions a compound releases. See you there!' },
       ],
     },
   ],

@@ -177,7 +177,7 @@ const video: Explainer = {
           id: 'recap',
           size: 'md',
           rows: [
-            ['group 1', '→', 'alkali', '·', 'group 2', '→', 'alkaline earth', '·', '3–12', '→', 'transition'],
+            ['groups 1 · 2 · 3–12', '→', 'alkali · alkaline earth · transition'],
             ['group 17', '→', 'halogens', '·', 'group 18', '→', 'noble gases'],
             ['transition metals', '→', 'hard, dense', '·', { text: 'less reactive', on: true }],
           ],

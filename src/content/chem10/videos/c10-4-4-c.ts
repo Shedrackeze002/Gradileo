@@ -63,8 +63,8 @@ const video: Explainer = {
       leftWidth: 640,
       left: [{ kind: 'step', id: 'step', n: 3, label: 'catalysts' }, cat],
       right: [
-        { kind: 'callout', id: 'def', tone: 'definition', title: 'Catalyst', md: 'Speeds up a reaction without being used up, by giving it a **different route** with a **lower activation energy**.' },
-        { kind: 'callout', id: 'k', tone: 'key', title: 'On the diagram', md: 'The hump is lower, but the reactants and products stay where they were: the **energy change does not change**.' },
+        { kind: 'callout', id: 'def', tone: 'definition', title: 'Catalyst', md: 'Speeds up a reaction without being used up, by a route with a **lower activation energy**.' },
+        { kind: 'callout', id: 'k', tone: 'key', title: 'On the diagram', md: 'The hump is lower, but the **energy change stays the same**.' },
       ],
       lines: [
         { say: 'A catalyst speeds up a reaction without being used up. It does this by giving the reaction a different route, with a lower activation energy.', show: ['step', 'def'] },
