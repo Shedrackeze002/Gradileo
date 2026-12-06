@@ -153,7 +153,10 @@ See `src/video/script.ts` for every element and option. In short:
   a force with `resist` is friction (it stops with the body). `collision(a, b, …)` gives the three
   phases of a collision (approach, touch, after) with the equal and opposite forces that change
   the velocities, so momentum is conserved by the forces, not typed in (`type: 'stick'` or
-  `'bounce'`; `restitution: 0.5` makes a bounce that parts at half the closing speed). Showing
+  `'bounce'`; `restitution: 0.5` makes a bounce that parts at half the closing speed; `pulse: true`
+  makes the force rise from zero to a peak half way through the touch and fall back, as in a real
+  crash, in two phases with the same impulse, so the arrows grow and shrink together and a
+  force-time graph is a triangle; `p30-1-3-d` is the example). Showing
   the element shows
   the tracks and bodies; its parts add `velocity`, `readout` (acceleration), `net` (net force),
   `strobe`, `clock`, `graph` (velocity against time, drawing itself, or distance against time
@@ -170,7 +173,8 @@ See `src/video/script.ts` for every element and option. In short:
   to a peak and falls again takes two phases), and `graph: { y: 'impulse', of: ['cart'], seconds,
   max, force: 'Push' }` draws the force against time as it acts: the area under the line fills in
   and the impulse so far is written over it (`ms: true` numbers the time axis in milliseconds,
-  for a collision played with `slow`). That graph and the momentum bars fit together in an
+  for a collision played with `slow`; a force of a million newtons or more is numbered in
+  meganewtons, MN). That graph and the momentum bars fit together in an
   element 560 px high. Two bodies with the same label get bars with the same name, so name them
   A and B when their bars are compared. The
   displacement's label sits beside its arrow, so leave about 300 px of track free on one side.

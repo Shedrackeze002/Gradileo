@@ -434,6 +434,14 @@ export interface CollisionOptions {
   names?: [onFirst: string, onSecond: string];
   /** Draw no arrows for the forces: at full speed they would only flash for a few frames. */
   hidden?: boolean;
+  /**
+   * A force that rises steadily from zero to a peak half way through the touch and falls back to
+   * zero, as in a real crash, instead of a steady one: the touch then takes two phases (rise and
+   * fall), the peak is twice the steady force, so the impulse and the velocities after are the
+   * same, and two bodies that stick still squeeze `squeeze` (the pulse is symmetric about its
+   * middle).
+   */
+  pulse?: boolean;
 }
 
 /**
@@ -459,18 +467,20 @@ export function collision(a: MotionBody, b: MotionBody, o: CollisionOptions): Mo
   const vbAfter = (a.mass * va + b.mass * vb + a.mass * e * closing) / total;
   const force = (b.mass * (vbAfter - vb)) / touch;
   const [onA, onB] = o.names ?? [`${b.label ?? b.id} on ${a.label ?? a.id}`, `${a.label ?? a.id} on ${b.label ?? b.id}`];
+  const hide = o.hidden ? { hidden: true } : {};
+  /** The two equal and opposite forces, steady at `n` or changing steadily from `n` to `to`. */
+  const pair = (n: number, to?: number): MotionForce[] => [
+    { on: a.id, name: onA, n: -n, ...(to === undefined ? {} : { to: -to }), tone: 'bad' as const, ...hide },
+    { on: b.id, name: onB, n, ...(to === undefined ? {} : { to }), tone: 'good' as const, ...hide },
+  ];
   return [
     ...(gap > EPS ? [{ dur: gap / closing }] : []),
-    {
-      dur: touch,
-      slow: o.slow,
-      contact: [a.id, b.id],
-      note: o.note,
-      forces: [
-        { on: a.id, name: onA, n: -force, tone: 'bad' as const, ...(o.hidden ? { hidden: true } : {}) },
-        { on: b.id, name: onB, n: force, tone: 'good' as const, ...(o.hidden ? { hidden: true } : {}) },
-      ],
-    },
+    ...(o.pulse
+      ? [
+          { dur: touch / 2, slow: o.slow, contact: [a.id, b.id] as [string, string], note: o.note, forces: pair(0, 2 * force) },
+          { dur: touch / 2, slow: o.slow, note: o.note, forces: pair(2 * force, 0) },
+        ]
+      : [{ dur: touch, slow: o.slow, contact: [a.id, b.id] as [string, string], note: o.note, forces: pair(force) }]),
     { dur: o.after },
   ];
 }
