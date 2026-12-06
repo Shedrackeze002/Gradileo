@@ -18,6 +18,7 @@ export type { MotionPath };
 import { checkAtoms } from './atoms.ts';
 import { checkMolecules } from './molecules.ts';
 import { checkScatter } from './scatter.ts';
+import { MODELS } from './world/models.ts';
 
 /** The name on every frame, thumbnail and YouTube description. */
 export const BRAND = 'Gradileo';
@@ -3625,6 +3626,11 @@ export interface Explainer {
   /** One or two sentences for the YouTube description. */
   summary: string;
   /**
+   * Credit lines for material made by others, for the YouTube description: a 3D world drawing a
+   * detailed model (src/video/world/models.ts) must carry that model's `credit`.
+   */
+  credits?: string[];
+  /**
    * An exam or quiz question video (roadmap item 11): the question it solves, where the question
    * comes from and under what licence, and the lesson it practises. Its header reads "Exam
    * Question" and its YouTube description carries the source line.
@@ -5029,6 +5035,11 @@ export function checkScript(x: Explainer): string[] {
         diagrams.set(e.id, new Set<string>([...WORLD_PARTS, ...e.trucks.map((t) => t.id)]));
         motions.set(e.id, e);
         problems.push(...checkWorld(e).map((p) => `Scene ${si + 1}: world "${e.id}": ${p}`));
+        // a detailed model's licence asks for its credit
+        for (const m of new Set(e.trucks.map((t) => t.model))) {
+          const credit = MODELS[m]?.credit;
+          if (credit && !(x.credits ?? []).includes(credit)) problems.push(`Scene ${si + 1}: world "${e.id}": add MODELS.${m}.credit (src/video/world/models.ts) to the video's credits.`);
+        }
       }
       if (e.kind === 'circuit') {
         diagrams.set(e.id, new Set<string>([...CIRCUIT_PARTS, ...e.parts.map((part) => part.id), ...(e.lead ? [e.lead.id] : [])]));

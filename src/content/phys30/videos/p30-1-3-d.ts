@@ -1,4 +1,5 @@
 import type { Explainer, WorldCam, WorldEl, WorldShot, WorldTruck } from '@/video/script.ts';
+import { MODELS } from '@/video/world/models.ts';
 
 // Lesson 1.3, part 4, made for the same viewer as p30-1-3-c, a truck driver who asked for two
 // EMPTY semis meeting head on at 65 mph each (a reply on the exam question video about a truck
@@ -149,6 +150,7 @@ const video: Explainer = {
   thumbnail: 'sim',
   summary:
     'A truck driver who watches the channel asked us to model two empty semis meeting head on at 65 mph each. We follow the forces through the crash as they rise and fall, see why the two trucks always push on each other equally, and use momentum and energy to find how hard each truck is stopped, where all that energy goes, and why a load or a second of braking changes the numbers. This is a general physics model with round numbers, not a reconstruction of any real crash.',
+  credits: [MODELS.classic.credit, MODELS.modern.credit],
   scenes: [
     {
       layout: 'center',
