@@ -40,6 +40,7 @@ const video: Explainer = {
   id: 'c20-4-3',
   lessonId: 'c20-4-3',
   title: 'The Mole and Molar Mass, Part 1: Molar Mass',
+  style: 'paper',
   thumbnailTitle: 'Molar Mass',
   thumbnail: 'gb',
   summary:
@@ -47,19 +48,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 1', title: 'Molar Mass', subtitle: 'The mass of one mole' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Molar mass', md: 'A 5.00 g sip of water.', question: 'How many molecules is that?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['5.00 g', 'H₂O', '→', '? molecules']] },
+      ],
       lines: [
-        { say: 'A small sip of water, five point zero zero grams of it, holds about one point six seven times ten to the twenty-third water molecules. Counting them at one a second would take far longer than the universe has existed.', caption: 'A small sip of water, 5.00 g of it, holds about 1.67 × 10²³ water molecules. Counting them at one a second would take far longer than the universe has existed.', show: 'title' },
-        { say: 'Yet a chemist counts them in a moment with a balance, because a mole of any substance has a known mass.' },
-        { say: 'This first part finds molar masses. Later parts add hydrates, convert between mass and moles, and count molecules and atoms.' },
+        { say: 'A small sip of water, five point nought nought grams, holds an enormous number of molecules.', show: 'hook' },
+        { say: 'Counting them at one a second would take far longer than the universe has existed.', show: 'x' },
+        { say: 'So how can chemists find that number with a balance?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to find the molar mass of any compound, including formulas with brackets.' },
       ],
     },
     {
       chapter: 'Adding up a molar mass',
       layout: 'center',
-      main: [reaction('am', { from: [{ t: 'N', label: 'N: 14.01' }, { t: 'H', n: 3, label: 'H: 1.01 each' }], to: [{ t: 'NH3', label: 'NH₃' }], foot: { after: '14.01 + 3 × 1.01 = 17.04 g/mol' } })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'adding up a molar mass' }, reaction('am', { from: [{ t: 'N', label: 'N: 14.01' }, { t: 'H', n: 3, label: 'H: 1.01 each' }], to: [{ t: 'NH3', label: 'NH₃' }], foot: { after: '14.01 + 3 × 1.01 = 17.04 g/mol' } })],
       lines: [
-        { say: 'Here is a nitrogen atom and three hydrogen atoms, each with its molar mass.', show: 'am' },
+        { say: 'Here is a nitrogen atom and three hydrogen atoms, each with its molar mass.', show: ['step', 'am'] },
         { say: 'Watch them join into ammonia. Every atom is still there, so the masses simply add.', play: 'am.go' },
         { say: 'Fourteen point zero one plus three times one point zero one is seventeen point zero four grams per mole.', caption: 'Fourteen point zero one plus three times one point zero one is 17.04 g/mol.' },
       ],
@@ -67,13 +72,13 @@ const video: Explainer = {
     {
       chapter: 'The mole and molar mass',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the mole and molar mass' },
         { kind: 'text', id: 'mole', size: 'md', align: 'center', md: 'One **mole** of anything holds $6.02 \\times 10^{23}$ particles: **Avogadro’s number**.' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Molar mass', md: 'The **molar mass**, $M$, of a substance is the mass of one mole of it, in grams per mole ($\\text{g/mol}$). For a compound, add the molar masses of all the atoms in one formula unit.' },
         { kind: 'text', id: 'dp', size: 'md', align: 'center', md: 'Use the values a question gives, to two decimal places: H $1.01\\ \\text{g/mol}$, O $16.00\\ \\text{g/mol}$.' },
       ],
       lines: [
-        { say: 'The mole is the chemist’s counting unit. One mole of anything holds six point zero two times ten to the twenty-third particles: Avogadro’s number.', caption: 'The mole is the chemist’s counting unit. One mole of anything holds 6.02 × 10²³ particles: Avogadro’s number.', show: 'mole' },
+        { say: 'The mole is the chemist’s counting unit. One mole of anything holds six point zero two times ten to the twenty-third particles: Avogadro’s number.', caption: 'The mole is the chemist’s counting unit. One mole of anything holds 6.02 × 10²³ particles: Avogadro’s number.', show: ['step', 'mole'] },
         { say: 'The molar mass, capital M, is the mass of one mole of a substance, in grams per mole. For a compound, add the molar masses of all the atoms in one formula unit.', show: 'def' },
         { say: 'Each element’s molar mass comes from the periodic table, and questions state the values to use, to two decimal places. Keep the compound’s molar mass to two decimal places as well.', show: 'dp' },
       ],
@@ -81,26 +86,26 @@ const video: Explainer = {
     {
       chapter: 'Water',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'water' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'What is the molar mass of water, $\\ce{H2O}$, to the nearest hundredth? Use H $1.01\\ \\text{g/mol}$ and O $16.00\\ \\text{g/mol}$.' },
         waterBar,
         { kind: 'math', id: 'm', size: 'lg', lines: ['M(\\ce{H2O}) = 2(1.01) + 16.00 = \\good{18.02\\ \\text{g/mol}}'] },
       ],
       lines: [
-        { say: 'Water first. One molecule holds two hydrogen atoms and one oxygen atom.', show: ['q', 'wb.h', 'wb.o'] },
+        { say: 'Water first. One molecule holds two hydrogen atoms and one oxygen atom.', show: ['step', 'q', 'wb.h', 'wb.o'] },
         { say: 'Two times one point zero one, plus sixteen point zero zero, is eighteen point zero two grams per mole.', show: ['m', 'wb.total'], focus: ['m', 'wb.total'] },
       ],
     },
     {
       chapter: 'Glucose',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'glucose' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'What is the molar mass of glucose, $\\ce{C6H12O6}$? Use C $12.01$, H $1.01$ and O $16.00\\ \\text{g/mol}$.' },
         glucoseBar,
         { kind: 'math', id: 'm', size: 'md', lines: ['M = 6(12.01) + 12(1.01) + 6(16.00)', '= 72.06 + 12.12 + 96.00 = \\good{180.18\\ \\text{g/mol}}'] },
       ],
       lines: [
-        { say: 'Glucose, C six H twelve O six, holds six carbon atoms, twelve hydrogen atoms and six oxygen atoms.', caption: 'Glucose, C₆H₁₂O₆, holds six carbon atoms, twelve hydrogen atoms and six oxygen atoms.', show: ['q', 'm.0'] },
+        { say: 'Glucose, C six H twelve O six, holds six carbon atoms, twelve hydrogen atoms and six oxygen atoms.', caption: 'Glucose, C₆H₁₂O₆, holds six carbon atoms, twelve hydrogen atoms and six oxygen atoms.', show: ['step', 'q', 'm.0'] },
         { say: 'Six times twelve point zero one is seventy-two point zero six grams of carbon.', show: 'gb.c', focus: 'gb.c' },
         { say: 'Twelve times one point zero one is twelve point one two grams of hydrogen, and six times sixteen point zero zero is ninety-six point zero zero grams of oxygen.', show: ['gb.h', 'gb.o'], focus: ['gb.h', 'gb.o'] },
         { say: 'Together, one hundred eighty point one eight grams per mole.', show: ['m.1', 'gb.total'], focus: ['m.1', 'gb.total'] },
@@ -109,7 +114,7 @@ const video: Explainer = {
     {
       chapter: 'Brackets',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'brackets' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Use Ca $40.08$, O $16.00$, H $1.01$, Al $26.98$ and S $32.06\\ \\text{g/mol}$.' },
         {
           kind: 'math',
@@ -124,7 +129,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A subscript after a bracket multiplies everything inside it. So calcium hydroxide holds one calcium, two oxygen and two hydrogen atoms.', caption: 'A subscript after a bracket multiplies everything inside it. So Ca(OH)₂ holds one calcium, two oxygen and two hydrogen atoms.', show: ['q', 'm.0'], focus: 'm.0' },
+        { say: 'A subscript after a bracket multiplies everything inside it. So calcium hydroxide holds one calcium, two oxygen and two hydrogen atoms.', caption: 'A subscript after a bracket multiplies everything inside it. So Ca(OH)₂ holds one calcium, two oxygen and two hydrogen atoms.', show: ['step', 'q', 'm.0'], focus: 'm.0' },
         { say: 'Forty point zero eight, plus two times sixteen point zero zero, plus two times one point zero one: seventy-four point one zero grams per mole.', show: 'm.1', focus: 'm.1' },
         { say: 'Aluminium sulfate holds two aluminium atoms, three sulfur atoms, and three times four, or twelve oxygen atoms.', caption: 'Al₂(SO₄)₃ holds two aluminium atoms, three sulfur atoms, and 3 × 4, or twelve oxygen atoms.', show: 'm.2', focus: 'm.2' },
         { say: 'Two times twenty-six point nine eight, plus three times thirty-two point zero six, plus twelve times sixteen: three hundred forty-two point one four grams per mole.', show: 'm.3', focus: 'm.3' },
@@ -133,11 +138,11 @@ const video: Explainer = {
     {
       chapter: 'The bracket multiplies everything',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'the bracket multiplies everything' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'The bracket multiplies everything inside', md: 'In $\\ce{Al2(SO4)3}$ the 3 multiplies both the sulfur and the oxygen. Counting only 1 S and 4 O gives $2(26.98) + 32.06 + 4(16.00) = 150.02\\ \\text{g/mol}$, far too small.' },
       ],
       lines: [
-        { say: 'A common slip is to forget the bracket, and count only one sulfur and four oxygen atoms. That gives one hundred fifty point zero two grams per mole, far too small.', show: 'oops' },
+        { say: 'A common slip is to forget the bracket, and count only one sulfur and four oxygen atoms. That gives one hundred fifty point zero two grams per mole, far too small.', show: ['step', 'oops'] },
       ],
     },
     {
@@ -159,24 +164,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The **molar mass**, $M$, is the mass of one mole, in $\\text{g/mol}$.',
-            'Add the molar masses of all the atoms, to two decimal places: $M(\\ce{H2O}) = 18.02\\ \\text{g/mol}$.',
-            'A subscript after a bracket multiplies **every atom** inside it.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['molar mass', '→', 'g/mol'],
+            ['add the atoms', '·', 'H₂O', '=', '18.02 g/mol'],
+            ['(…)ₙ', '→', { text: 'multiplies everything inside', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The molar mass is the mass of one mole, in grams per mole.', show: 'sum.0' },
-        { say: 'Add the molar masses of all the atoms, to two decimal places. Water is eighteen point zero two grams per mole.', show: 'sum.1' },
-        { say: 'And a subscript after a bracket multiplies every atom inside it. In part two, you will find the molar mass of a hydrate, a crystal with water built in. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. The molar mass is the mass of one mole, in grams per mole.', show: ['step', 'recap.0'] },
+        { say: 'Add the molar masses of all the atoms, to two decimal places. Water is eighteen point zero two grams per mole.', show: 'recap.1' },
+        { say: 'And a subscript after a bracket multiplies every atom inside it.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the sip',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the sip', md: 'Molar mass turns grams into moles.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['5.00 ÷ 18.02', '=', '0.277 mol', '→', { text: '1.67 × 10²³', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the sip. Water’s molar mass is eighteen point nought two grams per mole, so five point nought nought grams is nought point two seven seven moles.', show: ['end', 'ans.0'] },
+        { say: 'Times Avogadro’s number, that is about one point six seven times ten to the twenty-third molecules, all found with a balance. In part two, you will find the molar mass of a hydrate, a crystal with water built in. See you there!' },
       ],
     },
   ],

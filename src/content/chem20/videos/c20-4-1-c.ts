@@ -23,6 +23,7 @@ const video: Explainer = {
   id: 'c20-4-1-c',
   lessonId: 'c20-4-1',
   title: 'Balancing Equations and Types of Reactions, Part 3: Balancing Combustion Reactions',
+  style: 'paper',
   thumbnailTitle: 'Balancing Combustion Reactions',
   thumbnail: 'f',
   summary:
@@ -30,18 +31,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 3', title: 'Balancing Combustion Reactions', subtitle: 'Carbon, then hydrogen, then oxygen' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Balancing combustion', md: 'Ethane burns: C₂H₆ + O₂ → CO₂ + H₂O.', question: 'What if oxygen needs half a molecule?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['C₂H₆', '+', 'O₂', '→', 'CO₂', '+', 'H₂O']] },
+      ],
       lines: [
-        { say: 'Propane in a barbecue, octane in a car engine, ethanol in a camping stove: when a fuel burns in plenty of oxygen, it forms carbon dye-oxide and water.', caption: 'Propane in a barbecue, octane in a car engine, ethanol in a camping stove: when a fuel burns in plenty of oxygen, it forms carbon dioxide and water.', show: 'title' },
-        { say: 'Oxygen turns up in both products, so these equations need a plan. In this part, you will balance burning fuels, including two that need extra care.' },
+        { say: 'Propane in a barbecue, octane in a car engine, ethanol in a camping stove: a fuel burning in plenty of oxygen forms carbon dioxide and water.', show: 'hook' },
+        { say: 'Take ethane, C two H six. Balance carbon and hydrogen, and the right side ends up with seven oxygen atoms.', show: 'x' },
+        { say: 'Seven is odd, and oxygen comes in pairs. What do we do?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to balance any combustion, including fuels that contain oxygen.' },
       ],
     },
     {
       chapter: 'Ethene burning, up close',
       layout: 'center',
-      main: [reaction('eb', { from: [{ t: 'C2H4' }, { t: 'O2', n: 3 }], to: [{ t: 'CO2', n: 2 }, { t: 'H2O', n: 2 }], counts: true })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'ethene burning, up close' }, reaction('eb', { from: [{ t: 'C2H4' }, { t: 'O2', n: 3 }], to: [{ t: 'CO2', n: 2 }, { t: 'H2O', n: 2 }], counts: true })],
       lines: [
-        { say: 'Here is a molecule of ethene, a fuel, with three oxygen molecules.', show: 'eb' },
+        { say: 'Here is a molecule of ethene, a fuel, with three oxygen molecules.', show: ['step', 'eb'] },
         { say: 'Watch it burn. The two carbon atoms make two carbon dioxide molecules, and the four hydrogen atoms make two water molecules.', play: 'eb.go' },
         { say: 'Those products hold six oxygen atoms, which is why three oxygen molecules were needed. Carbon first, then hydrogen, then oxygen.' },
       ],
@@ -50,7 +56,7 @@ const video: Explainer = {
       chapter: 'Carbon, hydrogen, then oxygen',
       layout: 'split',
       leftWidth: 480,
-      left: [fuel],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'carbon, hydrogen, then oxygen' }, fuel],
       right: [
         {
           kind: 'math',
@@ -67,7 +73,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Balance propane burning: C three H eight, plus O two, gives C O two, plus H two O.', caption: 'Balance propane burning: C₃H₈ + O₂ → CO₂ + H₂O.', show: ['m.0', 'f.mol', 'f.name'] },
+        { say: 'Balance propane burning: C three H eight, plus O two, gives C O two, plus H two O.', caption: 'Balance propane burning: C₃H₈ + O₂ → CO₂ + H₂O.', show: ['step', 'm.0', 'f.mol', 'f.name'] },
         { say: 'Oxygen turns up in both products, so it goes last. Balance carbon first, then hydrogen, then oxygen.' },
         { say: 'Carbon: propane holds three carbon atoms, and each ends up in a molecule of carbon dye-oxide. So write three C O two.', caption: 'Carbon: propane holds three carbon atoms, and each ends up in a molecule of carbon dioxide. So write 3CO₂.', show: ['m.1', 'f.c-to'], focus: ['m.1', 'f.c-to'] },
         { say: 'Hydrogen: eight atoms, and each water molecule holds two. So write four H two O.', caption: 'Hydrogen: eight atoms, and each water molecule holds two. So write 4H₂O.', show: ['m.2', 'f.h-to'], focus: ['m.2', 'f.h-to'] },
@@ -78,7 +84,7 @@ const video: Explainer = {
     {
       chapter: 'When oxygen needs a half',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'when oxygen needs a half' },
         {
           kind: 'math',
           id: 'm',
@@ -93,7 +99,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Now ethane: C two H six, plus O two, gives C O two, plus H two O.', caption: 'Now ethane: C₂H₆ + O₂ → CO₂ + H₂O.', show: 'm.0' },
+        { say: 'Now ethane: C two H six, plus O two, gives C O two, plus H two O.', caption: 'Now ethane: C₂H₆ + O₂ → CO₂ + H₂O.', show: ['step', 'm.0'] },
         { say: 'Carbon: two C O two. Hydrogen: six atoms, so three H two O.', caption: 'Carbon: 2CO₂. Hydrogen: six atoms, so 3H₂O.', show: 'm.1', focus: 'm.1' },
         { say: 'Oxygen: the right side has two times two, plus three: seven oxygen atoms. That would be three and a half molecules of O two.', caption: 'Oxygen: the right side has 2 × 2 + 3: seven oxygen atoms. That would be three and a half molecules of O₂.', show: 'm.2', focus: 'm.2' },
         { say: 'Coefficients must be whole numbers, so double every one: two ethane, seven O two, four C O two and six H two O.', caption: 'Coefficients must be whole numbers, so double every one: 2C₂H₆ + 7O₂ → 4CO₂ + 6H₂O.', show: 'm.3', focus: 'm.3' },
@@ -103,7 +109,7 @@ const video: Explainer = {
     {
       chapter: 'Oxygen in the fuel',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'oxygen in the fuel' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Oxygen in the fuel', md: 'An alcohol or a sugar already contains oxygen. Count it before you choose the coefficient of $\\ce{O2}$.' },
         {
           kind: 'math',
@@ -117,7 +123,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'An alcohol or a sugar already contains oxygen, and that oxygen is easy to forget. Take ethanol, C two H five O H.', caption: 'An alcohol or a sugar already contains oxygen, and that oxygen is easy to forget. Take ethanol, C₂H₅OH.', show: 'oops' },
+        { say: 'An alcohol or a sugar already contains oxygen, and that oxygen is easy to forget. Take ethanol, C two H five O H.', caption: 'An alcohol or a sugar already contains oxygen, and that oxygen is easy to forget. Take ethanol, C₂H₅OH.', show: ['step', 'oops'] },
         { say: 'Carbon gives two C O two, and the six hydrogen atoms give three H two O.', caption: 'Carbon gives 2CO₂, and the six hydrogen atoms give 3H₂O.', show: 'm.0', focus: 'm.0' },
         { say: 'So the right side has four plus three, or seven oxygen atoms. One of them comes from the ethanol itself, so O two supplies only six: three O two molecules.', caption: 'So the right side has 4 + 3, or seven oxygen atoms. One of them comes from the ethanol itself, so O₂ supplies only six: three O₂ molecules.', show: 'm.1', focus: 'm.1' },
         { say: 'The balanced equation: C two H five O H, plus three O two, gives two C O two, plus three H two O. Oxygen: seven on each side.', caption: 'The balanced equation: C₂H₅OH + 3O₂ → 2CO₂ + 3H₂O. Oxygen: seven on each side.', show: 'm.2', focus: 'm.2' },
@@ -142,24 +148,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A burning fuel: balance **carbon**, then **hydrogen**, and **oxygen** last.',
-            'If oxygen needs half a molecule, **double every coefficient**.',
-            'An alcohol or a sugar **contains oxygen**: count it before choosing the coefficient of $\\ce{O2}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['C', '→', 'H', '→', 'O last'],
+            ['half an O₂', '→', 'double everything'],
+            ['alcohol or sugar', '→', { text: 'count its oxygen', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. When a fuel burns, balance carbon, then hydrogen, and oxygen last.', show: 'sum.0' },
-        { say: 'If oxygen needs half a molecule, double every coefficient.', show: 'sum.1' },
-        { say: 'And an alcohol or a sugar contains oxygen, so count it before you choose the coefficient of O two. In part four, you will sort reactions into five types. See you there!', caption: 'And an alcohol or a sugar contains oxygen, so count it before you choose the coefficient of O₂. In part four, you will sort reactions into five types. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. When a fuel burns, balance carbon, then hydrogen, and oxygen last.', show: ['step', 'recap.0'] },
+        { say: 'If oxygen needs half a molecule, double every coefficient.', show: 'recap.1' },
+        { say: 'And an alcohol or a sugar contains oxygen, so count it before you choose the coefficient of O two.', caption: 'And an alcohol or a sugar contains oxygen, so count it before you choose the coefficient of O₂.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to ethane',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to ethane', md: 'Double every coefficient.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['C₂H₆ + 3½O₂', '→', '2CO₂ + 3H₂O', '→', { text: '× 2', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to ethane. Two carbons give two C O two, and six hydrogens give three H two O, so the right has seven oxygen atoms, which is three and a half O two.', show: ['end', 'ans.0'] },
+        { say: 'We cannot have half a molecule, so double everything: two C two H six plus seven O two gives four C O two plus six H two O. In part four, you will sort reactions into five types. See you there!' },
       ],
     },
   ],

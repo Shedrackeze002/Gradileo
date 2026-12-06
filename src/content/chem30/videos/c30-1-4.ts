@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c30-1-4',
   lessonId: 'c30-1-4',
   title: 'Communicating Enthalpy Changes, Part 1: Energy in the Equation',
+  style: 'paper',
   thumbnailTitle: 'Energy in the Equation',
   thumbnail: false,
   summary:
@@ -12,18 +13,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 1', title: 'Energy in the Equation', subtitle: 'Four ways to say the same thing' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Writing energy changes', md: 'Burning methane, three books, three ways.', question: 'Do they agree?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['table', '·', 'handbook', '·', 'textbook']] },
+      ],
       lines: [
-        { say: 'A data table, a handbook and a textbook can each write the energy of burning methane in a different way. All of them say the same thing.', show: 'title' },
-        { say: 'In this lesson, you will read and write each way, and move from one to another. This part puts the energy into the equation itself. Later parts cover molar enthalpies and enthalpy diagrams.' },
+        { say: 'A data table, a handbook and a textbook each write the energy of burning methane in a different way.', show: 'hook' },
+        { say: 'One puts the energy inside the equation, and another writes it beside the equation.', show: 'x' },
+        { say: 'Do they all say the same thing?', show: 'hook.question' },
+        { say: 'By the end of this part, you will read and write an energy term inside an equation.' },
       ],
     },
     {
       chapter: 'Bonds breaking and forming',
       layout: 'center',
-      main: [breakAndForm('bf', { seed: 1 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'bonds breaking and forming' }, breakAndForm('bf', { seed: 1 })],
       lines: [
-        { say: 'Here are bonds breaking on the left and bonds forming on the right, each with a thermometer.', show: ['bf', 'bf.labels', 'bf.key', 'bf.tally', 'bf.thermo'] },
+        { say: 'Here are bonds breaking on the left and bonds forming on the right, each with a thermometer.', show: ['step', 'bf', 'bf.labels', 'bf.key', 'bf.tally', 'bf.thermo'] },
         { say: 'Watch the thermometers. Breaking bonds takes energy in, and forming bonds gives energy out.', play: 'bf.go' },
         { say: 'Which wins decides whether a reaction releases or absorbs energy, and that energy can be written as part of the equation itself.' },
       ],
@@ -31,7 +37,7 @@ const video: Explainer = {
     {
       chapter: 'Four ways',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'four ways' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Thermochemical equation', md: 'A balanced chemical equation, with states, that also shows its energy change: as an energy term in the equation, or as an enthalpy change beside it.' },
         {
           kind: 'table',
@@ -46,7 +52,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A thermochemical equation is a balanced chemical equation, with states, that also shows its energy change.', show: 'def' },
+        { say: 'A thermochemical equation is a balanced chemical equation, with states, that also shows its energy change.', show: ['step', 'def'] },
         {
           say: 'Here is the combustion of methane, forming water vapour, written four ways. First, as an energy term in the equation: eight hundred two point five kilojoules, written with the products.',
           caption: 'Here is the combustion of methane, forming water vapour, written four ways. First, as an energy term in the equation: 802.5 kJ, written with the products.',
@@ -67,7 +73,7 @@ const video: Explainer = {
     {
       chapter: 'Which side?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'which side?' },
         {
           kind: 'math',
           id: 'm',
@@ -97,13 +103,13 @@ const video: Explainer = {
           show: ['m.1', 'b.1'],
           focus: 'm.1',
         },
-        { say: 'An energy term is always written as a positive amount. The side it is on carries the meaning.', show: 'tip', focus: 'm' },
+        { say: 'An energy term is always written as a positive amount. The side it is on carries the meaning.', show: ['step', 'tip'], focus: 'm' },
       ],
     },
     {
       chapter: 'Reading an energy term',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'reading an energy term' },
         {
           kind: 'text',
           id: 'q',
@@ -124,7 +130,7 @@ const video: Explainer = {
           caption: 'Limestone, CaCO₃, decomposes into calcium oxide and carbon dioxide when it is heated strongly. 179.2 kJ is written with the reactant. What is ΔrH?',
           show: 'q',
         },
-        { say: 'The energy is written with the reactant, so it is absorbed.', show: 's.0' },
+        { say: 'The energy is written with the reactant, so it is absorbed.', show: ['step', 's.0'] },
         {
           say: 'The system gains enthalpy, so delta r H is positive one hundred seventy-nine point two kilojoules. The reaction is endothermic.',
           caption: 'The system gains enthalpy, so ΔrH = +179.2 kJ. The reaction is endothermic.',
@@ -136,7 +142,7 @@ const video: Explainer = {
     {
       chapter: 'No minus signs in energy terms',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'no minus signs in energy terms' },
         {
           kind: 'callout',
           id: 'mis',
@@ -152,7 +158,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is a common mistake: writing minus eight hundred two point five kilojoules at the end of the methane equation.', show: ['mis', 'm.0'] },
+        { say: 'Here is a common mistake: writing minus eight hundred two point five kilojoules at the end of the methane equation.', show: ['step', 'mis', 'm.0'] },
         {
           say: 'That mixes up two methods. The minus sign belongs to delta r H, written beside the equation. As a term, the energy is simply placed on the side where it appears.',
           caption: 'That mixes up two methods. The minus sign belongs to ΔrH, written beside the equation. As a term, the energy is simply placed on the side where it appears.',
@@ -189,26 +195,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Four ways: an **energy term**, **$\\Delta_r H$** beside the equation, a **molar enthalpy**, an **enthalpy diagram**.',
-            'Exothermic: the energy term goes with the products, and $\\Delta_r H$ is negative.',
-            'Endothermic: the energy term goes with the reactants, and $\\Delta_r H$ is positive.',
-            'An energy term carries no minus sign.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['energy term', '·', 'ΔrH', '·', 'molar', '·', 'diagram'],
+            ['exothermic', '→', 'term with products', '·', 'ΔrH < 0'],
+            ['endothermic', '→', 'term with reactants', '·', 'ΔrH > 0'],
+            ['energy term', '→', { text: 'no minus sign', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. An energy change can be an energy term, delta r H beside the equation, a molar enthalpy, or an enthalpy diagram.', caption: 'Let’s sum up. An energy change can be an energy term, ΔrH beside the equation, a molar enthalpy, or an enthalpy diagram.', show: 'sum.0' },
-        { say: 'In an exothermic reaction, the energy term goes with the products, and delta r H is negative.', caption: 'In an exothermic reaction, the energy term goes with the products, and ΔrH is negative.', show: 'sum.1' },
-        { say: 'In an endothermic reaction, it goes with the reactants, and delta r H is positive.', caption: 'In an endothermic reaction, it goes with the reactants, and ΔrH is positive.', show: 'sum.2' },
-        { say: 'And an energy term carries no minus sign. In part two, you will find the molar enthalpy of each substance in an equation. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. An energy change can be an energy term, delta r H beside the equation, a molar enthalpy, or an enthalpy diagram.', caption: 'So, to recap. An energy change can be an energy term, ΔrH beside the equation, a molar enthalpy, or an enthalpy diagram.', show: ['step', 'recap.0'] },
+        { say: 'In an exothermic reaction, the energy term goes with the products, and delta r H is negative.', caption: 'In an exothermic reaction, the energy term goes with the products, and ΔrH is negative.', show: 'recap.1' },
+        { say: 'In an endothermic reaction, it goes with the reactants, and delta r H is positive.', caption: 'In an endothermic reaction, it goes with the reactants, and ΔrH is positive.', show: 'recap.2' },
+        { say: 'And an energy term carries no minus sign.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the three books',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the three books', md: 'Same reaction, same energy.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['CH₄ + 2O₂', '→', 'CO₂ + 2H₂O + 802 kJ']] },
+      ],
+      lines: [
+        { say: 'Now back to the three books. Writing eight hundred two kilojoules with the products says the same thing as a delta r H of negative eight hundred two kilojoules.', show: ['end', 'ans.0'] },
+        { say: 'So all three books agree, and only the way of writing changes. In part two, you will find the molar enthalpy of each substance in an equation. See you there!' },
       ],
     },
   ],

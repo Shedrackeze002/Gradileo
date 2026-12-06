@@ -49,24 +49,30 @@ const video: Explainer = {
   id: 'c7-3-2',
   lessonId: 'c7-3-2',
   title: 'Solutions and Concentration',
+  style: 'paper',
   thumbnail: 'f',
   summary:
     'A solute dissolves in a solvent to make a solution. Dissolved particles spread out but are not destroyed, so the mass of the solution is the mass of the solute plus the mass of the solvent. Concentration in grams per litre is the mass of solute divided by the volume of solution in litres; change millilitres to litres first.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Mixtures and Solutions', title: 'Solutions and Concentration', subtitle: 'Solute, solvent, and how strong a solution is' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Solutions and concentration', md: '20 g of sugar is stirred into 250 mL of water.', question: 'Where did the sugar go, and how strong is the drink?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['20 g sugar', '+', '250 mL water']] },
+      ],
       lines: [
-        { say: 'Stir a spoonful of sugar into water, and it vanishes. But it is still there: the water tastes sweet, and nothing has been lost.', show: 'title' },
-        { say: 'In this video, you will learn the words for the parts of a solution, and how to say exactly how strong a solution is.' },
+        { say: 'Stir a spoonful of sugar into water, and it seems to vanish.', show: 'hook' },
+        { say: 'Say we stir twenty grams of sugar into two hundred and fifty millilitres of water.', show: 'x' },
+        { say: 'The water tastes sweet, so the sugar is still there. So where did it go, and how strong is the drink?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know the words for the parts of a solution, and how to say exactly how strong a solution is.' },
       ],
     },
     {
       chapter: 'Dissolving',
       layout: 'center',
-      main: [drop],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'dissolving' }, drop],
       lines: [
-        { say: 'Here is a lump of sugar in water, and beside it a lump of sand in water. The yellow particles are sugar, the orange ones are sand, and the blue ones are water.', show: ['p', 'p.labels'] },
+        { say: 'Here is a lump of sugar in water, and beside it a lump of sand in water. The yellow particles are sugar, the orange ones are sand, and the blue ones are water.', show: ['step', 'p', 'p.labels'] },
         { say: 'Let’s drop them in, and watch. The water particles pull the sugar particles off the lump, one by one, and they spread out between the water particles. The sugar dissolves.', play: 'p.drop', show: 'p.count', focus: 'p.s' },
         { say: 'The sand does not. Its particles hold on to one another far more strongly than the water can pull them, so the sand stays in one piece. Sand is insoluble.', focus: 'p.d' },
       ],
@@ -74,7 +80,7 @@ const video: Explainer = {
     {
       chapter: 'Solute, solvent and solution',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'solute, solvent and solution' },
         {
           kind: 'table',
           id: 'parts',
@@ -88,7 +94,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Dissolving is not melting', md: 'Sugar in tea does not melt. Its particles **spread out** between the water particles.' },
       ],
       lines: [
-        { say: 'A solution forms when one substance dissolves in another. The solute is the substance that dissolves, like the sugar.', show: ['parts', 'parts.0'], focus: 'parts.0' },
+        { say: 'A solution forms when one substance dissolves in another. The solute is the substance that dissolves, like the sugar.', show: ['step', 'parts', 'parts.0'], focus: 'parts.0' },
         { say: 'The solvent is the substance it dissolves in, like the water. Water dissolves so many things that it is called the universal solvent.', show: 'parts.1', focus: 'parts.1' },
         { say: 'And the solution is the mixture that forms. A substance that dissolves is soluble, and one that does not, like sand in water, is insoluble.', show: 'parts.2', focus: 'parts.2' },
         { say: 'Dissolving is not melting. Sugar would need over one hundred and eighty degrees to melt. In tea, its particles simply spread out between the water particles.', show: 'oops' },
@@ -97,22 +103,22 @@ const video: Explainer = {
     {
       chapter: 'Mass is conserved',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'mass is conserved' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\text{mass of solution} = \\text{mass of solute} + \\text{mass of solvent}', '25\\ \\text{g} + 200\\ \\text{g} = 225\\ \\text{g}'] },
       ],
       lines: [
-        { say: 'Remember the sugar particles spreading out through the water. When a solute dissolves, its particles become too small to see, but they are not destroyed. So mass is conserved. The mass of the solution is the mass of the solute plus the mass of the solvent.', show: 'm.0', focus: 'm.0' },
+        { say: 'Remember the sugar particles spreading out through the water. When a solute dissolves, its particles become too small to see, but they are not destroyed. So mass is conserved. The mass of the solution is the mass of the solute plus the mass of the solvent.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'Dissolve twenty-five grams of salt in two hundred grams of water, and the solution has a mass of two hundred and twenty-five grams.', show: 'm.1', focus: 'm.1' },
       ],
     },
     {
       chapter: 'Concentration',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'concentration' },
         { kind: 'math', id: 'f', size: 'lg', lines: ['\\text{concentration} = \\dfrac{\\text{mass of solute (g)}}{\\text{volume of solution (L)}}', '250\\ \\text{mL} = 0.25\\ \\text{L}', '\\dfrac{4}{0.25} = 16\\ \\text{g/L}'] },
       ],
       lines: [
-        { say: 'A cup of tea with three spoonfuls of sugar is sweeter than one with a single spoonful. The amount of solute in each litre of solution is its concentration, in grams per litre.', show: 'f.0', focus: 'f.0' },
+        { say: 'A cup of tea with three spoonfuls of sugar is sweeter than one with a single spoonful. The amount of solute in each litre of solution is its concentration, in grams per litre.', show: ['step', 'f.0'], focus: 'f.0' },
         { say: 'Four grams of salt is dissolved to make two hundred and fifty millilitres of solution. First, change the volume to litres: two hundred and fifty millilitres is zero point two five litres.', show: 'f.1', focus: 'f.1' },
         { say: 'Four divided by zero point two five is sixteen, so the concentration is sixteen grams per litre.', show: 'f.2', focus: 'f.2' },
       ],
@@ -120,9 +126,9 @@ const video: Explainer = {
     {
       chapter: 'Concentrated and dilute',
       layout: 'center',
-      main: [strengths, { kind: 'callout', id: 'dil', tone: 'tip', title: 'Diluting', md: 'Adding more solvent spreads the same solute through a bigger volume, so each litre holds less.' }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'concentrated and dilute' }, strengths, { kind: 'callout', id: 'dil', tone: 'tip', title: 'Diluting', md: 'Adding more solvent spreads the same solute through a bigger volume, so each litre holds less.' }],
       lines: [
-        { say: 'Here are two sugar solutions, with the same amount of water. A concentrated solution has a lot of solute in each litre, and a dilute one has only a little.', show: ['c', 'c.labels'] },
+        { say: 'Here are two sugar solutions, with the same amount of water. A concentrated solution has a lot of solute in each litre, and a dilute one has only a little.', show: ['step', 'c', 'c.labels'] },
         { say: 'Look how many yellow sugar particles there are among the water in each one. The concentrated solution is sweeter.', focus: ['c.c', 'c.d'] },
         { say: 'Adding more solvent spreads the same solute through a bigger volume, so each litre holds less. Adding water makes a solution more dilute.', show: 'dil' },
       ],
@@ -146,26 +152,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The **solute** dissolves in the **solvent** to make a **solution**.',
-            'Mass of solution = mass of solute + mass of solvent.',
-            '**Concentration** (g/L) = mass of solute ÷ volume in litres.',
-            'Change mL to L first.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['solute', '+', 'solvent', '→', 'solution'],
+            ['mass of solution', '=', 'solute + solvent'],
+            ['concentration', '=', 'grams ÷ litres'],
+            ['mL', '→', { text: 'L first', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The solute dissolves in the solvent to make a solution.', show: 'sum.0' },
-        { say: 'Nothing is lost, so the mass of the solution is the mass of the solute plus the mass of the solvent.', show: 'sum.1' },
-        { say: 'Concentration in grams per litre is the mass of solute divided by the volume in litres.', show: 'sum.2' },
-        { say: 'So always change millilitres to litres first. Next, you will find out how much of a solute can dissolve.', show: 'sum.3' },
+        { say: 'So, to recap. The solute dissolves in the solvent to make a solution.', show: ['step', 'recap.0'] },
+        { say: 'Nothing is lost, so the mass of the solution is the mass of the solute plus the mass of the solvent.', show: 'recap.1' },
+        { say: 'Concentration in grams per litre is the mass of solute divided by the volume in litres.', show: 'recap.2' },
+        { say: 'So always change millilitres to litres first.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the sugar',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the sugar', md: 'The sugar spreads out between the water particles.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['250 mL', '=', '0.25 L'], ['20 g ÷ 0.25 L', '=', { text: '80 g/L', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the sugar. It broke up into particles too small to see, which spread out evenly between the water particles.', show: ['end', 'ans.0'] },
+        { say: 'For the strength, change two hundred and fifty millilitres to nought point two five litres. Twenty grams divided by nought point two five litres is eighty grams per litre. Next, you will find out how much of a solute can dissolve.', show: 'ans.1' },
       ],
     },
   ],

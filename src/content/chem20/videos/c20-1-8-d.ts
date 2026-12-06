@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c20-1-8-d',
   lessonId: 'c20-1-8',
   title: 'Intermolecular Forces, Part 4: Comparing Boiling Points',
+  style: 'paper',
   thumbnailTitle: 'Comparing Boiling Points',
   thumbnail: 'br',
   summary:
@@ -12,16 +13,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 4', title: 'Comparing Boiling Points', subtitle: 'Hydrogen bonds, then polarity, then electrons' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Comparing boiling points', md: 'H₂S has more electrons than water.', question: 'Why does water boil 160 degrees higher?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['H₂O', '→', '100 °C', '·', 'H₂S', '→', '−60 °C']] },
+      ],
       lines: [
-        { say: 'Hydrogen sulfide has more electrons than water. Yet water boils at one hundred degrees Celsius, and hydrogen sulfide at only about minus sixty.', caption: 'Hydrogen sulfide has more electrons than water. Yet water boils at 100 °C, and hydrogen sulfide at only about −60 °C.', show: 'title' },
-        { say: 'In this part, you will explain that, and compare the boiling points of two substances in three steps.' },
+        { say: 'Hydrogen sulfide has more electrons than water.', show: 'hook' },
+        { say: 'Yet water boils at one hundred degrees Celsius, and hydrogen sulfide at only about minus sixty.', show: 'x' },
+        { say: 'More electrons should mean stronger forces. So why does water boil so much higher?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to compare the boiling points of substances in the right order of reasoning.' },
       ],
     },
     {
       chapter: 'Why water boils so high',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'why water boils so high' },
         {
           kind: 'math',
           id: 'm',
@@ -35,7 +41,7 @@ const video: Explainer = {
         { kind: 'text', id: 'ch4', size: 'md', align: 'center', md: 'Methane, $\\ce{CH4}$: also 10 electrons, no hydrogen bonds, about $-162\\ ^\\circ\\text{C}$.' },
       ],
       lines: [
-        { say: 'Count the electrons. Hydrogen sulfide has two plus sixteen: eighteen, more than the ten in water. So hydrogen sulfide has the stronger London forces.', show: 'm.0', focus: 'm.0' },
+        { say: 'Count the electrons. Hydrogen sulfide has two plus sixteen: eighteen, more than the ten in water. So hydrogen sulfide has the stronger London forces.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'But in water, hydrogen is bonded to oxygen, so its molecules form hydrogen bonds. In hydrogen sulfide, hydrogen is bonded to sulfur, so there are none.', show: 'm.1', focus: 'm.1' },
         { say: 'The hydrogen bonds matter far more than the difference in electrons. That is why water boils so high for such a small molecule. Methane, with the same ten electrons and no hydrogen bonds, boils at about minus one hundred sixty-two degrees.', show: ['m.2', 'ch4'], focus: ['m.2', 'ch4'] },
       ],
@@ -43,7 +49,7 @@ const video: Explainer = {
     {
       chapter: 'Three questions in order',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'three questions in order' },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Comparing boiling points in order', md: 'A higher boiling point means stronger intermolecular forces. Ask three questions, in order.' },
         {
           kind: 'bullets',
@@ -56,7 +62,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A higher boiling point means stronger intermolecular forces. To compare two substances, ask three questions, in order.', show: 'tip' },
+        { say: 'A higher boiling point means stronger intermolecular forces. To compare two substances, ask three questions, in order.', show: ['step', 'tip'] },
         { say: 'First, hydrogen bonds: if only one of them forms hydrogen bonds, it has the higher boiling point.', show: 'q.0' },
         { say: 'Second, polarity: if that does not decide it, a polar substance boils higher than a non-polar one.', show: 'q.1' },
         { say: 'Third, electrons: if they are still alike, the one with more electrons has stronger London forces, and the higher boiling point.', show: 'q.2' },
@@ -65,7 +71,7 @@ const video: Explainer = {
     {
       chapter: 'Pairs of substances',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'pairs of substances' },
         {
           kind: 'table',
           id: 't',
@@ -81,7 +87,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here are some pairs. Ethane and carbon tetrachloride boil higher than methane, because they have more electrons.', show: ['t.0', 't.1'], focus: ['t.0', 't.1'] },
+        { say: 'Here are some pairs. Ethane and carbon tetrachloride boil higher than methane, because they have more electrons.', show: ['step', 't.0', 't.1'], focus: ['t.0', 't.1'] },
         { say: 'Hydrogen fluoride boils higher than hydrogen chloride, and ammonia higher than phosphine, because of hydrogen bonds.', caption: 'Hydrogen fluoride boils higher than hydrogen chloride, and ammonia higher than phosphine, PH₃, because of hydrogen bonds.', show: ['t.2', 't.3'], focus: ['t.2', 't.3'] },
         { say: 'And when two substances have the same number of electrons, hydrogen bonds or polarity decide. Methanol beats ethane, and hydrogen chloride beats fluorine.', show: ['t.4', 't.5'], focus: ['t.4', 't.5'] },
       ],
@@ -89,7 +95,7 @@ const video: Explainer = {
     {
       chapter: 'Methanol and ethane',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'methanol and ethane' },
         {
           kind: 'math',
           id: 'm',
@@ -103,7 +109,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Methanol boils at about sixty-five degrees Celsius, but ethane at about minus eighty-nine. Why?' },
+        { show: 'step', say: 'Methanol boils at about sixty-five degrees Celsius, but ethane at about minus eighty-nine. Why?' },
         { say: 'Methanol has six plus four plus eight: eighteen electrons. Ethane has twelve plus six: also eighteen. So their London forces are similar.', show: ['m.0', 'm.1'], focus: ['m.0', 'm.1'] },
         { say: 'But methanol has a hydrogen bonded directly to oxygen, so its molecules form hydrogen bonds, while ethane is non-polar, with London forces only. Hydrogen bonds hold methanol molecules together much more strongly.', show: ['m.2', 'm.3'], focus: ['m.2', 'm.3'] },
       ],
@@ -111,14 +117,14 @@ const video: Explainer = {
     {
       chapter: 'Heating them side by side',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'heating them side by side' },
         boilingRace('br', [
           { id: 'e', label: 'ethane: London forces', bond: 0.5, tone: 'theta' },
           { id: 'm', label: 'methanol: hydrogen bonds too', bond: 1.15, tone: 'adj' },
         ], 400),
       ],
       lines: [
-        { say: 'Here are the two liquids, cold, warmed side by side by the same heater. Each ball stands for a molecule.', show: ['br', 'br.labels', 'br.thermo'] },
+        { say: 'Here are the two liquids, cold, warmed side by side by the same heater. Each ball stands for a molecule.', show: ['step', 'br', 'br.labels', 'br.thermo'] },
         { say: 'Ethane molecules attract one another only by London forces, so they escape first: the ethane boils away while the methanol is still a liquid.', play: 'br.heat', focus: 'br.e' },
         { say: 'Methanol molecules are held by hydrogen bonds as well, so they need to be much hotter before they break free.', focus: 'br.m' },
       ],
@@ -126,9 +132,9 @@ const video: Explainer = {
     {
       chapter: 'Size still matters',
       layout: 'center',
-      main: [{ kind: 'callout', id: 'note', tone: 'key', title: 'Size still matters', md: 'The order works for molecules of **similar size**. Iodine, $\\ce{I2}$, with 106 electrons, is non-polar, yet it boils at about $184\\ ^\\circ\\text{C}$: higher than water.' }],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'size still matters' }, { kind: 'callout', id: 'note', tone: 'key', title: 'Size still matters', md: 'The order works for molecules of **similar size**. Iodine, $\\ce{I2}$, with 106 electrons, is non-polar, yet it boils at about $184\\ ^\\circ\\text{C}$: higher than water.' }],
       lines: [
-        { say: 'The order works for molecules of similar size. A very large non-polar molecule can have London forces strong enough to beat a small polar one.', show: 'note' },
+        { say: 'The order works for molecules of similar size. A very large non-polar molecule can have London forces strong enough to beat a small polar one.', show: ['step', 'note'] },
         { say: 'Iodine, with one hundred six electrons, boils at about one hundred eighty-four degrees Celsius: higher than water.' },
       ],
     },
@@ -151,24 +157,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A higher boiling point means stronger intermolecular forces.',
-            'Compare in order: **hydrogen bonds**, then **polarity**, then the **number of electrons**.',
-            'Hydrogen bonds give water its high boiling point: $\\ce{H2O}$ $100\\ ^\\circ\\text{C}$, $\\ce{H2S}$ about $-60\\ ^\\circ\\text{C}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['higher boiling point', '→', 'stronger forces'],
+            ['hydrogen bonds', '→', 'polarity', '→', 'electrons'],
+            ['water', '→', { text: 'hydrogen bonds', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A higher boiling point means stronger intermolecular forces.', show: 'sum.0' },
-        { say: 'Compare in order: hydrogen bonds first, then polarity, then the number of electrons.', show: 'sum.1' },
-        { say: 'And hydrogen bonds give water its unusually high boiling point. That completes this lesson, and you can now explain why water is a liquid while methane is a gas.', show: 'sum.2' },
+        { say: 'So, to recap. A higher boiling point means stronger intermolecular forces.', show: ['step', 'recap.0'] },
+        { say: 'Compare in order: hydrogen bonds first, then polarity, then the number of electrons.', show: 'recap.1' },
+        { say: 'And hydrogen bonds give water its unusually high boiling point.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to water',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to water', md: 'Hydrogen bonds come first.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['H₂O', '→', 'H bonds', '·', 'H₂S', '→', { text: 'none', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to water and hydrogen sulfide. Ask about hydrogen bonds first. Water’s hydrogens are on oxygen, so it forms them.', show: ['end', 'ans.0'] },
+        { say: 'Sulfur is not electronegative enough, so hydrogen sulfide forms none. That outweighs its extra electrons, and water boils far higher. That completes this lesson, and you can now explain why water is a liquid while methane is a gas.' },
       ],
     },
   ],

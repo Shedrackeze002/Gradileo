@@ -24,6 +24,7 @@ const video: Explainer = {
   id: 'c20-3-3-b',
   lessonId: 'c20-3-3',
   title: 'Percent Concentration and Parts per Million, Part 2: Percent by Volume and Percent by Mass',
+  style: 'paper',
   thumbnailTitle: 'Percent by Volume and by Mass',
   thumbnail: 'v',
   summary:
@@ -31,18 +32,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter as Solutions, Acids and Bases · Part 2', title: 'Percent by Volume and Percent by Mass', subtitle: 'Two more ways to measure' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Percent by volume and mass', md: '25 g of salt dissolves in 225 g of water.', question: 'What is the percent by mass?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['25 g salt', '+', '225 g water']] },
+      ],
       lines: [
-        { say: 'When the solute is a liquid, measuring it by volume is easiest. When precision matters, chemists weigh everything on a balance instead.', show: 'title' },
-        { say: 'In this part, you will find percent by volume and percent by mass, and see the trap in each.' },
+        { say: 'When the solute is a liquid, measuring it by volume is easiest. When precision matters, chemists weigh everything instead.', show: 'hook' },
+        { say: 'Twenty-five grams of salt is dissolved in two hundred and twenty-five grams of water.', show: 'x' },
+        { say: 'What is its percent by mass, and is it twenty-five over two hundred and twenty-five?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to find percent by volume and percent by mass.' },
       ],
     },
     {
       chapter: 'Salt dissolving, up close',
       layout: 'center',
-      main: [{ ...saltDissolving('sd'), key: true }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'salt dissolving, up close' }, { ...saltDissolving('sd'), key: true }],
       lines: [
-        { say: 'Here is a crystal of sodium chloride dropped into water.', show: ['sd', 'sd.labels', 'sd.key'] },
+        { say: 'Here is a crystal of sodium chloride dropped into water.', show: ['step', 'sd', 'sd.labels', 'sd.key'] },
         { say: 'Water molecules pull the ions off the crystal until they spread all through the water.', play: 'sd.drop' },
         { say: 'The salt has not vanished. Its mass is still there, now part of the mass of the solution, and percent by mass compares the two.' },
       ],
@@ -50,13 +56,13 @@ const video: Explainer = {
     {
       chapter: 'Percent by volume',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'percent by volume' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Percent by volume', md: '% (V/V) $= \\dfrac{\\text{volume of solute}}{\\text{volume of solution}} \\times 100\\%$: millilitres of solute per $100\\ \\text{mL}$ of solution.' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'A solution contains $90\\ \\text{mL}$ of ethanol in $650\\ \\text{mL}$ of solution. What is its concentration in % (V/V), to the nearest tenth?' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\dfrac{90\\ \\text{mL}}{650\\ \\text{mL}} \\times 100\\% = 13.846\\% \\approx 13.8\\%\\ (\\text{V/V})'] },
       ],
       lines: [
-        { say: 'When the solute is a liquid, such as ethanol mixed with water, it is easier to measure both by volume.' },
+        { show: 'step', say: 'When the solute is a liquid, such as ethanol mixed with water, it is easier to measure both by volume.' },
         { say: 'Percent by volume, V over V, is the volume of solute divided by the volume of solution, times one hundred percent: millilitres of solute per one hundred millilitres of solution.', caption: 'Percent by volume, % (V/V), is the volume of solute divided by the volume of solution, times 100%: millilitres of solute per 100 mL of solution.', show: 'def' },
         { say: 'A solution contains ninety millilitres of ethanol in six hundred fifty millilitres of solution. What is its concentration, to the nearest tenth?', show: 'q' },
         { say: 'Ninety divided by six hundred fifty, times one hundred percent, is thirteen point eight four six percent. Rounded, thirteen point eight percent, V over V.', caption: '90 ÷ 650 × 100% = 13.846%. Rounded, 13.8% (V/V).', show: 'm', focus: 'm' },
@@ -66,13 +72,13 @@ const video: Explainer = {
       chapter: 'Volumes do not always add',
       layout: 'split',
       leftWidth: 640,
-      left: [mixing],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'volumes do not always add' }, mixing],
       right: [
         { kind: 'callout', id: 'note', tone: 'key', title: 'Volumes do not always add', md: '$50\\ \\text{mL}$ of ethanol and $50\\ \\text{mL}$ of water make slightly **less** than $100\\ \\text{mL}$: the molecules pack together more closely.' },
         { kind: 'text', id: 't', size: 'md', md: 'So % (V/V) uses the volume of the **solution**, measured after mixing.' },
       ],
       lines: [
-        { say: 'Here is why the question gives the volume of the solution. Mix fifty millilitres of ethanol with fifty millilitres of water.', show: ['v.eth-glass', 'v.eth-liquid', 'v.eth-label', 'v.plus', 'v.wat-glass', 'v.wat-liquid', 'v.wat-label'] },
+        { say: 'Here is why the question gives the volume of the solution. Mix fifty millilitres of ethanol with fifty millilitres of water.', show: ['step', 'v.eth-glass', 'v.eth-liquid', 'v.eth-label', 'v.plus', 'v.wat-glass', 'v.wat-liquid', 'v.wat-label'] },
         { say: 'You get slightly less than one hundred millilitres of solution. The two kinds of molecule pack together more closely than either does alone.', show: ['v.arrow', 'v.mix-glass', 'v.mix-liquid', 'v.mix-label', 'v.line', 'note'], focus: 'v.line' },
         { say: 'So percent by volume uses the volume of the solution, measured after mixing, not the sum of the volumes poured in.', show: 't' },
       ],
@@ -80,13 +86,13 @@ const video: Explainer = {
     {
       chapter: 'Percent by mass',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'percent by mass' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Percent by mass', md: '% (w/w) $= \\dfrac{\\text{mass of solute}}{\\text{mass of solution}} \\times 100\\%$: grams of solute per $100\\ \\text{g}$ of solution.' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: '$24.5\\ \\text{g}$ of salt is dissolved in $160\\ \\text{g}$ of water. What is the concentration in % (w/w), to the nearest tenth?' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\text{mass of solution} = 24.5 + 160 = 184.5\\ \\text{g}', '\\dfrac{24.5}{184.5} \\times 100\\% = 13.28\\% \\approx 13.3\\%\\ (\\text{w/w})'] },
       ],
       lines: [
-        { say: 'Percent by mass compares two masses. Masses are easy to measure precisely on a balance, and unlike a volume, a mass does not change when the solution warms up or cools down.' },
+        { show: 'step', say: 'Percent by mass compares two masses. Masses are easy to measure precisely on a balance, and unlike a volume, a mass does not change when the solution warms up or cools down.' },
         { say: 'Percent by mass, w over w, is the mass of solute divided by the mass of solution, times one hundred percent.', caption: 'Percent by mass, % (w/w), is the mass of solute divided by the mass of solution, times 100%.', show: 'def' },
         { say: 'Twenty-four point five grams of salt is dissolved in one hundred sixty grams of water. What is the concentration, to the nearest tenth?', show: 'q' },
         { say: 'The question gives the mass of the water. Add the solute to find the mass of the solution: one hundred eighty-four point five grams.', show: 'm.0', focus: 'm.0' },
@@ -96,12 +102,12 @@ const video: Explainer = {
     {
       chapter: 'The mass of the solution',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the mass of the solution' },
         { kind: 'callout', id: 'mis', tone: 'mistake', title: 'The mass of the solution', md: 'The solution is the solute **plus** the water. Dividing by the mass of the water alone gives too large a concentration:' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\bad{\\dfrac{24.5}{160} \\times 100\\% = 15.3\\%}'] },
       ],
       lines: [
-        { say: 'The trap is dividing by the mass of the water alone. That gives fifteen point three percent, a concentration larger than it should be.', show: ['mis', 'm'] },
+        { say: 'The trap is dividing by the mass of the water alone. That gives fifteen point three percent, a concentration larger than it should be.', show: ['step', 'mis', 'm'] },
         { say: 'So read whether a question gives you the mass of the water, or the mass of the solution.' },
       ],
     },
@@ -124,26 +130,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '% (V/V) is millilitres of solute per $100\\ \\text{mL}$ of solution, measured after mixing.',
-            '% (w/w) is grams of solute per $100\\ \\text{g}$ of solution.',
-            'The mass of a solution is the mass of the solute plus the mass of the water.',
-            'Each percentage is $\\dfrac{\\text{solute}}{\\text{solution}} \\times 100\\%$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['% v/v', '→', 'mL per 100 mL', '·', 'after mixing'],
+            ['% m/m', '→', 'g per 100 g'],
+            ['solution', '=', 'solute + water'],
+            ['solute ÷ solution', '× 100%'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Percent by volume is millilitres of solute per one hundred millilitres of solution, measured after mixing.', show: 'sum.0' },
-        { say: 'Percent by mass is grams of solute per one hundred grams of solution.', show: 'sum.1' },
-        { say: 'The mass of a solution is the mass of the solute plus the mass of the water.', show: 'sum.2' },
-        { say: 'And each percentage is the solute over the solution, times one hundred percent. In part three, you will use parts per million. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Percent by volume is millilitres of solute per one hundred millilitres of solution, measured after mixing.', show: ['step', 'recap.0'] },
+        { say: 'Percent by mass is grams of solute per one hundred grams of solution.', show: 'recap.1' },
+        { say: 'The mass of a solution is the mass of the solute plus the mass of the water.', show: 'recap.2' },
+        { say: 'And each percentage is the solute over the solution, times one hundred percent.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the salt',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the salt', md: 'Divide by the whole solution.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['25 ÷ (25 + 225)', '× 100%', '=', { text: '10%', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the salt. The percentage is the solute over the solution, and the solution is the salt plus the water, two hundred and fifty grams.', show: ['end', 'ans.0'] },
+        { say: 'Twenty-five over two hundred and fifty is a tenth, so the solution is ten percent by mass, not eleven. In part three, you will use parts per million. See you there!' },
       ],
     },
   ],

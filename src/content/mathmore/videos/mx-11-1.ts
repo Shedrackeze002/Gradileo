@@ -29,37 +29,43 @@ const video: Explainer = {
   id: 'mx-11-1',
   lessonId: 'mx-11-1',
   title: 'Frequency Trees',
+  style: 'paper',
   thumbnail: 't',
   summary: 'A frequency tree splits a total into groups, then splits each group again, and the branches from each point add up to the number there. Of 80 museum visitors, 50 adults (20 bought a ticket) and 30 children (18 bought one): P(adult who bought) = 20/80 = 1/4, and P(child, given they bought) = 18/38 = 9/19.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Frequency Trees, Histograms and Cumulative Frequency', title: 'Frequency Trees', subtitle: 'Sorting a group twice' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Frequency trees', md: '80 museum visitors: 30 children, and some bought special tickets.', question: 'How many adults bought one?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['80', '→', 'adults, children', '→', 'ticket or not']] },
+      ],
       lines: [
-        { say: 'When a group of people is sorted twice, first one way and then another, a frequency tree keeps track of every count at once.', show: 'title' },
-        { say: 'In this video, you will learn to complete a frequency tree, and to read probabilities from it.' },
+        { say: 'Eighty people visited a museum, and thirty of them were children.', show: 'hook' },
+        { say: 'Some of the adults and some of the children bought a ticket for a special exhibition.', show: 'x' },
+        { say: 'The group is sorted twice, first by age and then by ticket. So how do we keep track of every count at once?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to complete a frequency tree, and read probabilities from it.' },
       ],
     },
     {
       chapter: 'What a frequency tree is',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'what a frequency tree is' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Frequency tree', md: 'Shows how a total splits into groups, and how each group splits again. Each number is a count, and the branches from each point **add up** to the number at that point.' },
       ],
       lines: [
-        { say: 'A frequency tree shows how a total splits into groups, and how each group splits again. Each number is a count, and the branches coming out of a point always add up to the number at that point.', show: 'def' },
+        { say: 'A frequency tree shows how a total splits into groups, and how each group splits again. Each number is a count, and the branches coming out of a point always add up to the number at that point.', show: ['step', 'def'] },
       ],
     },
     {
       chapter: 'Completing a tree',
       layout: 'split',
       leftWidth: 820,
-      left: [tree('t', 480)],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'completing a tree' }, tree('t', 480)],
       right: [
         { kind: 'math', id: 'm', size: 'md', lines: ['80 - 30 = 50', '50 - 20 = 30', '30 - 18 = 12'] },
       ],
       lines: [
-        { say: 'Eighty people visited a museum, and thirty of them were children. Twenty of the adults and eighteen of the children bought a ticket for a special exhibition. Let’s complete the tree.', show: ['t.root', 't.children'] },
+        { say: 'Eighty people visited a museum, and thirty of them were children. Twenty of the adults and eighteen of the children bought a ticket for a special exhibition. Let’s complete the tree.', show: ['step', 't.root', 't.children'] },
         { say: 'The first split is adults and children. Eighty take away thirty gives fifty adults.', show: ['t.adults', 'm.0'], focus: ['t.a', 'm.0'] },
         { say: 'Then each group splits by whether they bought a ticket. Twenty adults bought one, so fifty take away twenty, which is thirty, did not.', show: ['t.ab', 't.an', 'm.1'], focus: ['t.anl', 'm.1'] },
         { say: 'Eighteen children bought one, so thirty take away eighteen, which is twelve, did not.', show: ['t.cb', 't.cn', 'm.2'], focus: ['t.cnl', 'm.2'] },
@@ -68,12 +74,12 @@ const video: Explainer = {
     {
       chapter: 'Fractions and percentages',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'fractions and percentages' },
         { kind: 'math', id: 'm', size: 'md', lines: ['\\tfrac{3}{5} \\text{ of } 80 = \\tfrac{80}{5} \\times 3 = 48', '25\\% \\text{ of } 48 = 0.25 \\times 48 = 12'] },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Counts are whole numbers', md: 'Work out each count before you put it on the tree. Every number on a frequency tree must be a whole number.' },
       ],
       lines: [
-        { say: 'Sometimes the information is a fraction or a percentage. Work out the count first. Three fifths of eighty is eighty divided by five, times three, which is forty eight.', show: 'm.0', focus: 'm.0' },
+        { say: 'Sometimes the information is a fraction or a percentage. Work out the count first. Three fifths of eighty is eighty divided by five, times three, which is forty eight.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'And twenty five percent of forty eight is zero point two five times forty eight, which is twelve.', show: 'm.1', focus: 'm.1' },
         { say: 'Every number on a frequency tree is a count, so it must be a whole number. If you get a decimal, check your working.', show: 'tip' },
       ],
@@ -82,12 +88,12 @@ const video: Explainer = {
       chapter: 'Probabilities',
       layout: 'split',
       leftWidth: 820,
-      left: [tree('p', 480)],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'probabilities' }, tree('p', 480)],
       right: [
         { kind: 'math', id: 'm', size: 'md', lines: ['\\frac{20}{80} = \\frac{1}{4}', '20 + 18 = 38', '\\frac{18}{38} = \\frac{9}{19}'] },
       ],
       lines: [
-        { say: 'The probability of choosing someone from a group is the count for that group, divided by the total we are choosing from.', show: whole('p') },
+        { say: 'The probability of choosing someone from a group is the count for that group, divided by the total we are choosing from.', show: ['step', ...whole('p')] },
         { say: 'A visitor is chosen at random. What is the probability that they are an adult who bought a ticket? Twenty of the eighty visitors are, so it is twenty over eighty, which is one quarter.', show: 'm.0', focus: ['p.abl', 'm.0'] },
         { say: 'Now one of the visitors who bought a ticket is chosen. We are choosing only from them, so the total changes. Twenty plus eighteen, which is thirty eight, bought a ticket.', show: 'm.1', focus: ['p.abl', 'p.cbl', 'm.1'] },
         { say: 'Eighteen of them are children, so the probability that it is a child is eighteen over thirty eight, which simplifies to nine nineteenths.', show: 'm.2', focus: ['p.cbl', 'm.2'] },
@@ -96,11 +102,11 @@ const video: Explainer = {
     {
       chapter: 'The right total',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the right total' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Dividing by the wrong total', md: '"One of the visitors **who bought a ticket**" means we choose from the $38$ who bought one, not from all $80$.' },
       ],
       lines: [
-        { say: 'Read the question carefully to see which group we choose from. One of the visitors who bought a ticket means the total is thirty eight, not eighty. Dividing by eighty is a common mistake.', show: 'oops' },
+        { say: 'Read the question carefully to see which group we choose from. One of the visitors who bought a ticket means the total is thirty eight, not eighty. Dividing by eighty is a common mistake.', show: ['step', 'oops'] },
       ],
     },
     {
@@ -122,21 +128,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['A frequency tree splits a total into groups, then splits each group again.', 'The branches from each point add up to the number at that point.', 'Probability $= \\dfrac{\\text{count we want}}{\\text{count we choose from}}$.', 'If we are told something first, choose only from that group.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['a total', '→', 'groups', '→', 'groups again'],
+            ['branches', '→', 'add up to the point they come from'],
+            ['probability', '=', 'count ÷ the right total'],
+            [{ text: 'told something first', on: true }, '→', 'choose from that group'],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A frequency tree splits a total into groups, then splits each group again.', show: 'sum.0' },
-        { say: 'The branches from each point add up to the number at that point.', show: 'sum.1' },
-        { say: 'A probability is the count we want, divided by the count we are choosing from.', show: 'sum.2' },
-        { say: 'And if we are told something about the person first, choose only from that group. In the next lesson, we draw histograms with unequal class widths. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. A frequency tree splits a total into groups, then splits each group again.', show: ['step', 'recap.0'] },
+        { say: 'The branches from each point add up to the number at that point.', show: 'recap.1' },
+        { say: 'A probability is the count we want, divided by the count we are choosing from.', show: 'recap.2' },
+        { say: 'And if we are told something about the person first, choose only from that group.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the museum',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the museum', md: 'Each split must add back up.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['80', '→', '50 adults', '+', '30 children'], ['50 adults', '→', { text: '20 tickets', on: true }, '+', '30 without']] },
+      ],
+      lines: [
+        { say: 'Now back to the museum. Eighty visitors split into fifty adults and thirty children, because the branches must add to eighty.', show: ['end', 'ans.0'] },
+        { say: 'Twenty of the adults bought a ticket, so the other thirty did not. The children split the same way.', show: 'ans.1' },
+        { say: 'Now any question can be read straight from the tree, as long as you divide by the right total. In the next lesson, we draw histograms with unequal class widths. See you there!' },
       ],
     },
   ],

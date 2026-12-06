@@ -36,6 +36,7 @@ const video: Explainer = {
   id: 'c30-2-3',
   lessonId: 'c30-2-3',
   title: 'Predicting Redox Reactions, Part 1: Comparing Oxidising Agents',
+  style: 'paper',
   thumbnailTitle: 'Comparing Oxidising Agents',
   thumbnail: 'b',
   summary:
@@ -43,23 +44,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 1', title: 'Comparing Oxidising Agents', subtitle: 'Which ions take electrons from which metals' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Spontaneous redox', md: 'Copper pipes, zinc coatings, gold.', question: 'Why do some last and some dissolve?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['copper', '·', 'zinc', '·', 'gold', '→', '?']] },
+      ],
       lines: [
-        { say: 'Copper pipes can carry water for decades, but a zinc coating on a steel bucket slowly dissolves away, and gold stays bright for thousands of years.', show: 'title' },
-        { say: 'Some redox reactions happen as soon as the reactants meet; others do not happen at all. In this lesson, you will predict which is which. This part compares oxidising agents by experiment. Later parts use a table to predict reactions, even in mixtures.' },
+        { say: 'Copper pipes carry water for decades, but a zinc coating on a steel bucket slowly dissolves away.', show: 'hook' },
+        { say: 'Gold stays bright for thousands of years.', show: 'x' },
+        { say: 'Why do some redox reactions happen at once, while others never happen?', show: 'hook.question' },
+        { say: 'By the end of this part, you will put oxidising agents in order by experiment.' },
       ],
     },
     {
       chapter: 'Two wires',
       layout: 'split',
       leftWidth: 560,
-      left: [wires],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'two wires' }, wires],
       right: [
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{Cu + 2Ag+ -> Cu^2+ + 2Ag}', '\\ce{Ag + Cu^2+} \\text{: no change}'] },
         { kind: 'callout', id: 'key', tone: 'key', title: 'Stronger and weaker', md: '$\\ce{Ag+}$ is the **stronger oxidising agent**: it takes electrons from $\\ce{Cu}$. $\\ce{Cu}$ is the **stronger reducing agent**.' },
       ],
       lines: [
-        { say: 'A classic experiment. Place a copper wire in colourless silver nitrate solution.', show: ['b.cu-beaker', 'b.cu-solution', 'b.cu-wire', 'b.cu-label'] },
+        { say: 'A classic experiment. Place a copper wire in colourless silver nitrate solution.', show: ['step', 'b.cu-beaker', 'b.cu-solution', 'b.cu-wire', 'b.cu-label'] },
         {
           say: 'Needles of silver grow on the wire, and the solution turns blue as copper two ions form. Copper plus two silver ions gives copper two ions plus two silver.',
           caption: 'Needles of silver grow on the wire, and the solution turns blue as copper(II) ions form. Cu + 2Ag⁺ → Cu²⁺ + 2Ag.',
@@ -77,7 +83,7 @@ const video: Explainer = {
     {
       chapter: 'Putting them in order',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'putting them in order' },
         { kind: 'math', id: 'm', size: 'md', lines: ['\\ce{Zn + Cu^2+ -> Zn^2+ + Cu} \\qquad \\ce{Cu + Zn^2+}\\text{: no change}'] },
         order,
       ],
@@ -87,27 +93,27 @@ const video: Explainer = {
           caption: 'Try another pair. Zinc in copper(II) sulfate solution gets a coat of copper, but copper in a solution of zinc ions does not change. So copper(II) ions are a stronger oxidising agent than zinc ions.',
           show: 'm',
         },
-        { say: 'Testing pairs like this puts oxidising agents in order of strength: silver ions first, then copper two ions, then zinc ions.', caption: 'Testing pairs like this puts oxidising agents in order of strength: Ag⁺ first, then Cu²⁺, then Zn²⁺.', show: ['t.head', 't.ag', 't.cu', 't.zn', 't.oa-arrow'], focus: 't.oa-arrow' },
+        { say: 'Testing pairs like this puts oxidising agents in order of strength: silver ions first, then copper two ions, then zinc ions.', caption: 'Testing pairs like this puts oxidising agents in order of strength: Ag⁺ first, then Cu²⁺, then Zn²⁺.', show: ['step', 't.head', 't.ag', 't.cu', 't.zn', 't.oa-arrow'], focus: 't.oa-arrow' },
         { say: 'Beside each ion is the metal it becomes, and the metals run the other way. Zinc gives up electrons most easily, so it is the strongest reducing agent of the three.', show: 't.ra-arrow', focus: 't.ra-arrow' },
       ],
     },
     {
       chapter: 'Zinc and copper, up close',
       layout: 'center',
-      main: [displacement('zc', { metal: 'zinc', seed: 3 })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'zinc and copper, up close' }, displacement('zc', { metal: 'zinc', seed: 3 })],
       lines: [
-        { say: 'Here is that second pair up close: zinc in copper two sulfate solution, beside copper in zinc sulfate solution.', caption: 'Here is that second pair up close: zinc in copper(II) sulfate solution, beside copper in zinc sulfate solution.', show: ['zc', 'zc.labels', 'zc.key', 'zc.tally'], play: 'zc.go' },
+        { say: 'Here is that second pair up close: zinc in copper two sulfate solution, beside copper in zinc sulfate solution.', caption: 'Here is that second pair up close: zinc in copper(II) sulfate solution, beside copper in zinc sulfate solution.', show: ['step', 'zc', 'zc.labels', 'zc.key', 'zc.tally'], play: 'zc.go' },
         { say: 'Each copper two ion that hits the zinc takes two electrons from a zinc atom. It becomes a copper atom, and the zinc atom goes into the solution as a zinc ion. On the right, the zinc ions hit the copper again and again, and nothing happens.', caption: 'Each Cu²⁺ ion that hits the zinc takes two electrons from a zinc atom. It becomes a copper atom, and the zinc atom goes into the solution as a zinc ion. On the right, the zinc ions hit the copper again and again, and nothing happens.' },
       ],
     },
     {
       chapter: 'Spontaneous',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'spontaneous' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Spontaneous reaction', md: 'Happens on its own once the reactants are mixed, with **no continuous supply of energy** from outside. A non-spontaneous reaction does not happen unless energy is put in.' },
       ],
       lines: [
-        { say: 'Copper in silver nitrate is a spontaneous reaction. It happens on its own once the reactants are mixed, with no continuous supply of energy from outside.', show: 'def' },
+        { say: 'Copper in silver nitrate is a spontaneous reaction. It happens on its own once the reactants are mixed, with no continuous supply of energy from outside.', show: ['step', 'def'] },
         { say: 'Silver in copper two nitrate is non-spontaneous: it does not happen unless energy is put in.', caption: 'Silver in copper(II) nitrate is non-spontaneous: it does not happen unless energy is put in.' },
       ],
     },
@@ -139,24 +145,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '$\\ce{Ag+}$ takes electrons from $\\ce{Cu}$, but $\\ce{Cu^2+}$ cannot take them from $\\ce{Ag}$: $\\ce{Ag+}$ is the stronger oxidising agent.',
-            'Testing pairs puts oxidising agents in order of strength.',
-            'A **spontaneous** reaction happens on its own, with no continuous supply of energy.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['Ag⁺', '+', 'Cu', '→', 'reacts', '·', 'Cu²⁺ + Ag', '→', 'no'],
+            ['test pairs', '→', 'an order of strength'],
+            ['spontaneous', '→', { text: 'on its own', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Silver ions take electrons from copper, but copper two ions cannot take them from silver. Silver ions are the stronger oxidising agent.', caption: 'Let’s sum up. Silver ions take electrons from copper, but copper(II) ions cannot take them from silver. Silver ions are the stronger oxidising agent.', show: 'sum.0' },
-        { say: 'Testing pairs puts oxidising agents in order of strength.', show: 'sum.1' },
-        { say: 'A spontaneous reaction happens on its own. In part two, you will read these orders from a redox table. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Silver ions take electrons from copper, but copper two ions cannot take them from silver. Silver ions are the stronger oxidising agent.', caption: 'So, to recap. Silver ions take electrons from copper, but copper(II) ions cannot take them from silver. Silver ions are the stronger oxidising agent.', show: ['step', 'recap.0'] },
+        { say: 'Testing pairs puts oxidising agents in order of strength.', show: 'recap.1' },
+        { say: 'A spontaneous reaction happens on its own.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the pipes',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the pipes', md: 'Order decides who reacts.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['strong oxidising agent', '+', 'weak metal', '→', { text: 'no reaction', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the copper pipes. The ions in tap water are too weak as oxidising agents to take electrons from copper.', show: ['end', 'ans.0'] },
+        { say: 'Zinc gives up electrons more easily, so it slowly dissolves, and gold hardly gives them up at all. In part two, you will read these orders from a redox table. See you there!' },
       ],
     },
   ],

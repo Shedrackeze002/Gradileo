@@ -10,22 +10,28 @@ const video: Explainer = {
   id: 'mx-13-1',
   lessonId: 'mx-13-1',
   title: 'Resolving Forces and Equilibrium',
+  style: 'paper',
   thumbnail: 'lamp',
   summary: 'A force F at an angle θ to the horizontal has components F cos θ horizontally and F sin θ vertically, so 20 N at 30° gives about 17.3 N and 10 N. To find a resultant, add components and use Pythagoras: 8 N and 6 N at right angles give 10 N at 36.9°. In equilibrium the components balance, so a 50 N lamp on strings at 30° and 60° has tensions 25 N and about 43.3 N.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Mechanics: Forces at Angles, Projectiles and Moments', title: 'Resolving Forces and Equilibrium', subtitle: 'Splitting forces at right angles' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Resolving forces', md: 'A 200 N sign hangs from two cables, each at 30° to the horizontal.', question: 'How hard does each cable pull?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['two cables', '·', '30°', '·', '200 N']] },
+      ],
       lines: [
-        { say: 'Forces rarely line up neatly. A rope pulls at an angle, a slope pushes at an angle, and two cables hold a sign from different sides.', show: 'title' },
-        { say: 'In this video, you will learn to split a force into two parts at right angles, add forces by adding their parts, and use that to find the forces on an object that stays still.' },
+        { say: 'Forces rarely line up neatly. A rope pulls at an angle, and a slope pushes at an angle.', show: 'hook' },
+        { say: 'Here, a sign weighing two hundred newtons hangs from two cables, each at thirty degrees to the horizontal.', show: 'x' },
+        { say: 'The sign stays still, so the forces must balance. So how hard does each cable pull?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to split a force into components, add forces, and find the forces on an object in equilibrium.' },
       ],
     },
     {
       chapter: 'Resolving a force',
       layout: 'split',
       leftWidth: 560,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'resolving a force' },
         figure('f', [
           force('F', [0, 0], 30, 3.4, '20\\text{ N}', { tone: 'hyp' }),
           segment('x', [0, 0], [c30, 0], { tone: 'adj', weight: 4, dashed: true, label: '20\\cos 30^\\circ', labelSide: 'right' }),
@@ -38,7 +44,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['20\\cos 30^\\circ \\approx 17.3\\text{ N}', '20\\sin 30^\\circ = 10\\text{ N}'] },
       ],
       lines: [
-        { say: 'A force of twenty newtons acts at thirty degrees above the horizontal. It pulls partly across and partly up.', show: ['f.F', 'f.ang'] },
+        { say: 'A force of twenty newtons acts at thirty degrees above the horizontal. It pulls partly across and partly up.', show: ['step', 'f.F', 'f.ang'] },
         { say: 'Resolving the force means splitting it into two components at right angles that together have the same effect. The force is the hypotenuse of a right-angled triangle.', show: ['def', 'f.x', 'f.y'] },
         { say: 'The side next to the angle is twenty cos thirty, about seventeen point three newtons horizontally.', show: 'm.0', focus: ['f.x', 'm.0'] },
         { say: 'The side opposite the angle is twenty sine thirty, which is ten newtons vertically.', show: 'm.1', focus: ['f.y', 'm.1'] },
@@ -47,12 +53,12 @@ const video: Explainer = {
     {
       chapter: 'The resultant',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the resultant' },
         { kind: 'text', id: 'q', md: 'Forces of $8$ N along the $x$-direction and $6$ N along the $y$-direction act on a particle. Find the resultant.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['X = 8, \\quad Y = 6', 'R = \\sqrt{8^2 + 6^2} = 10\\text{ N}', '\\theta = \\tan^{-1}\\left(\\tfrac{6}{8}\\right) \\approx 36.9^\\circ'] },
       ],
       lines: [
-        { say: 'To add several forces, resolve every force in the same two directions, add the components, and put the totals back together.', show: 'q' },
+        { say: 'To add several forces, resolve every force in the same two directions, add the components, and put the totals back together.', show: ['step', 'q'] },
         { say: 'Here the forces are already at right angles: eight newtons along x and six newtons along y.', show: 'm.0', focus: 'm.0' },
         { say: 'The resultant is the hypotenuse, so by Pythagoras’ theorem it is the square root of sixty four plus thirty six, which is ten newtons.', show: 'm.1', focus: 'm.1' },
         { say: 'Its direction is the inverse tangent of six over eight, about thirty six point nine degrees to the x direction.', show: 'm.2', focus: 'm.2' },
@@ -62,7 +68,7 @@ const video: Explainer = {
       chapter: 'Equilibrium',
       layout: 'split',
       leftWidth: 560,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'equilibrium' },
         figure('lamp', [
           segment('ceil', [lampL[0] - 0.5, lampR[1]], [lampR[0] + 0.5, lampR[1]], { tone: 'muted' }),
           segment('s1', [0, 0], lampL, { tone: 'muted' }),
@@ -78,7 +84,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['T_1\\cos 30^\\circ = T_2\\cos 60^\\circ', 'T_2 = \\sqrt{3}\\,T_1', 'T_1\\sin 30^\\circ + T_2\\sin 60^\\circ = 50', '\\tfrac{1}{2}T_1 + \\tfrac{3}{2}T_1 = 50', 'T_1 = 25\\text{ N},\\ T_2 \\approx 43.3\\text{ N}'] },
       ],
       lines: [
-        { say: 'An object is in equilibrium when the resultant force on it is zero. Then the forces balance in every direction: up equals down, and left equals right.' },
+        { show: 'step', say: 'An object is in equilibrium when the resultant force on it is zero. Then the forces balance in every direction: up equals down, and left equals right.' },
         { say: 'A lamp of weight fifty newtons hangs from two strings, one at thirty degrees and one at sixty degrees to the horizontal. Find the tensions.', show: ['lamp.ceil', 'lamp.s1', 'lamp.s2', 'lamp.body', 'lamp.w', 'lamp.t1', 'lamp.t2', 'lamp.a1', 'lamp.a2'] },
         { say: 'Horizontally, the two pulls balance: T one cos thirty equals T two cos sixty. That simplifies to T two equals root three times T one.', show: ['m.0', 'm.1'], focus: 'm.1' },
         { say: 'Vertically, the two upward parts hold up the weight: T one sine thirty plus T two sine sixty equals fifty.', show: 'm.2', focus: 'm.2' },
@@ -105,20 +111,38 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['$F$ at $\\theta$ to a direction: $F\\cos\\theta$ along it and $F\\sin\\theta$ across it.', 'Resultant: add components, then $R = \\sqrt{X^2 + Y^2}$ and $\\tan\\theta = \\tfrac{Y}{X}$.', 'In equilibrium, the components balance in each direction.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['F cos θ', '·', 'F sin θ'],
+            ['resultant', '→', 'add components', '→', 'Pythagoras', '·', 'tan⁻¹'],
+            ['equilibrium', '→', { text: 'components balance', on: true }],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A force at an angle theta has a component F cos theta along that direction, and F sine theta at right angles to it.', show: 'sum.0' },
-        { say: 'To find a resultant, add the components, then use Pythagoras’ theorem and the inverse tangent.', show: 'sum.1' },
-        { say: 'And in equilibrium, the components balance in each direction. In the next lesson, we add a new force: friction. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A force at an angle theta has a component F cos theta along that direction, and F sine theta at right angles to it.', show: ['step', 'recap.0'] },
+        { say: 'To find a resultant, add the components, then use Pythagoras’ theorem and the inverse tangent.', show: 'recap.1' },
+        { say: 'And in equilibrium, the components balance in each direction.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the sign',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the sign', md: 'Resolve vertically: the upward parts hold the weight.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['2T sin 30°', '=', '200', '→', { text: 'T = 200 N', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the sign. Each cable pulls with a tension T, and its upward component is T sine thirty degrees.', show: ['end', 'ans.0'] },
+        { say: 'The two upward components together hold the weight, so two T sine thirty equals two hundred, and since sine thirty is a half, T is two hundred newtons.' },
+        { say: 'Each cable pulls as hard as the whole sign weighs, because so much of its pull goes sideways. In the next lesson, we add a new force: friction. See you there!' },
       ],
     },
   ],

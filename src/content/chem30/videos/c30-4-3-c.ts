@@ -26,6 +26,7 @@ const video: Explainer = {
   id: 'c30-4-3-c',
   lessonId: 'c30-4-3',
   title: "Le Châtelier's Principle, Part 3: Volume and Pressure",
+  style: 'paper',
   thumbnailTitle: 'Volume and Pressure',
   thumbnail: 's',
   summary:
@@ -33,16 +34,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Equilibrium Focusing on Acid–Base Systems · Part 3', title: 'Volume and Pressure', subtitle: 'Count the gas molecules' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Volume and pressure', md: 'A sealed syringe of gas.', question: 'How does the mixture push back?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['2NO₂', '⇌', 'N₂O₄', '·', 'squeeze']] },
+      ],
       lines: [
-        { say: 'Push in the plunger of a sealed syringe of gas, and the pressure inside rises. If the gases are at equilibrium, the mixture shifts to push back.', show: 'title' },
-        { say: 'In this part, you will predict the shift when the volume or pressure changes, and see which changes cause no shift at all.' },
+        { say: 'Push in the plunger of a sealed syringe of gas, and the pressure inside rises.', show: 'hook' },
+        { say: 'If the gases are at equilibrium, the mixture shifts to push back.', show: 'x' },
+        { say: 'Which way does it shift?', show: 'hook.question' },
+        { say: 'By the end of this part, you will predict the shift when volume or pressure changes.' },
       ],
     },
     {
       chapter: 'Count the gas molecules',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'count the gas molecules' },
         { kind: 'callout', id: 'key', tone: 'key', title: 'Volume and pressure', md: 'A **smaller volume** (higher pressure) shifts an equilibrium towards the side with **fewer gas molecules**; a larger volume shifts it towards more. Count only the gases.' },
         {
           kind: 'table',
@@ -57,7 +63,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Squeezing a mixture of gases into a smaller volume raises the pressure. The system shifts towards the side with fewer gas molecules, which lowers the pressure again. A larger volume does the opposite.', show: 'key' },
+        { say: 'Squeezing a mixture of gases into a smaller volume raises the pressure. The system shifts towards the side with fewer gas molecules, which lowers the pressure again. A larger volume does the opposite.', show: ['step', 'key'] },
         { say: 'Count only the gases, using the coefficients. Nitrogen plus three hydrogen: four moles of gas on the left, and two on the right. A smaller volume shifts it right.', show: 'tb.0', focus: 'tb.0' },
         { say: 'Dye-nitrogen tetroxide: one on the left and two on the right, so it shifts left.', caption: 'Dinitrogen tetroxide: one on the left and two on the right, so it shifts left.', show: 'tb.1', focus: 'tb.1' },
         { say: 'For calcium carbonate, the solids do not count: zero on the left and one on the right, so left again.', show: 'tb.2', focus: 'tb.2' },
@@ -67,12 +73,12 @@ const video: Explainer = {
     {
       chapter: 'Squeezing a brown gas',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'squeezing a brown gas' },
         { kind: 'math', id: 'eq', size: 'md', lines: ['\\ce{N2O4(g) <=> 2NO2(g)} \\qquad 1 \\text{ mole of gas} \\to 2'] },
         syringe,
       ],
       lines: [
-        { say: 'Dye-nitrogen tetroxide and brown nitrogen dioxide are at equilibrium in a syringe. The plunger is pushed in, halving the volume.', caption: 'Dinitrogen tetroxide and brown nitrogen dioxide are at equilibrium in a syringe. The plunger is pushed in, halving the volume.', show: ['eq', 's.a-box', 's.a-n2o4', 's.a-no2', 's.la'] },
+        { say: 'Dye-nitrogen tetroxide and brown nitrogen dioxide are at equilibrium in a syringe. The plunger is pushed in, halving the volume.', caption: 'Dinitrogen tetroxide and brown nitrogen dioxide are at equilibrium in a syringe. The plunger is pushed in, halving the volume.', show: ['step', 'eq', 's.a-box', 's.a-n2o4', 's.a-no2', 's.la'] },
         { say: 'At first the mixture looks darker, because the same gas is squeezed into half the space.', show: ['s.arr1', 's.b-box', 's.b-n2o4', 's.b-no2', 's.lb'], focus: 's.b-no2' },
         { say: 'There is one mole of gas on the left and two on the right, so the smaller volume favours the left. Some brown nitrogen dioxide pairs up into colourless dye-nitrogen tetroxide, and the colour fades a little.', caption: 'There is one mole of gas on the left and two on the right, so the smaller volume favours the left. Some brown nitrogen dioxide pairs up into colourless dinitrogen tetroxide, and the colour fades a little.', show: ['s.arr2', 's.c-box', 's.c-n2o4', 's.c-no2', 's.lc'], focus: 's.c-n2o4' },
       ],
@@ -80,21 +86,21 @@ const video: Explainer = {
     {
       chapter: 'Squeezing, up close',
       layout: 'center',
-      main: [n2o4Stress('sq', 'squeeze', { seed: 3 })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'squeezing, up close' }, n2o4Stress('sq', 'squeeze', { seed: 3 })],
       lines: [
-        { say: 'Here is the syringe up close, at equilibrium. Blue pairs are dye-nitrogen tetroxide, and orange particles are nitrogen dioxide. Watch the count of nitrogen dioxide as the plunger squeezes the gas into half the space.', caption: 'Here is the syringe up close, at equilibrium. Blue pairs are dinitrogen tetroxide, and orange particles are nitrogen dioxide. Watch the count of nitrogen dioxide as the plunger squeezes the gas into half the space.', show: ['sq', 'sq.labels', 'sq.key', 'sq.tally'], play: 'sq.stress' },
+        { say: 'Here is the syringe up close, at equilibrium. Blue pairs are dye-nitrogen tetroxide, and orange particles are nitrogen dioxide. Watch the count of nitrogen dioxide as the plunger squeezes the gas into half the space.', caption: 'Here is the syringe up close, at equilibrium. Blue pairs are dinitrogen tetroxide, and orange particles are nitrogen dioxide. Watch the count of nitrogen dioxide as the plunger squeezes the gas into half the space.', show: ['step', 'sq', 'sq.labels', 'sq.key', 'sq.tally'], play: 'sq.stress' },
         { say: 'Crowded together, nitrogen dioxide molecules meet more often and pair up, while a pair still splits no faster than before. So the count falls: the system shifts left, towards fewer gas molecules.', focus: 'sq.tally' },
       ],
     },
     {
       chapter: 'Changes that cause no shift',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'changes that cause no shift' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Adding a gas that does not react', md: 'Argon added to a sealed flask of fixed volume raises the total pressure, but changes the concentration of **no gas in the equilibrium**: no shift. Only a change in volume changes the concentrations of all the gases at once.' },
         { kind: 'callout', id: 'solid', tone: 'tip', title: 'More solid or liquid', md: 'Adding more of a pure solid or liquid changes no concentration, so it causes no shift either.' },
       ],
       lines: [
-        { say: 'Here is a trap. Adding argon to a sealed flask of fixed volume raises the total pressure. But argon does not react, and it changes the concentration of no gas in the equilibrium. So there is no shift.', show: 'oops' },
+        { say: 'Here is a trap. Adding argon to a sealed flask of fixed volume raises the total pressure. But argon does not react, and it changes the concentration of no gas in the equilibrium. So there is no shift.', show: ['step', 'oops'] },
         { say: 'Only a change in volume changes the concentrations of all the gases at once.' },
         { say: 'In the same way, adding more of a pure solid or liquid changes no concentration, so it causes no shift either.', show: 'solid' },
       ],
@@ -118,24 +124,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A smaller volume (higher pressure) shifts an equilibrium towards **fewer gas molecules**.',
-            'Count only the gases; equal numbers on each side means no shift.',
-            'A non-reacting gas at constant volume, or more of a pure solid or liquid, causes **no shift**.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['smaller volume', '→', 'fewer gas molecules'],
+            ['count gases', '·', 'equal', '→', 'no shift'],
+            ['inert gas', '·', 'more solid', '→', { text: 'no shift', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A smaller volume, or a higher pressure, shifts an equilibrium towards the side with fewer gas molecules.', show: 'sum.0' },
-        { say: 'Count only the gases. Equal numbers on each side means no shift.', show: 'sum.1' },
-        { say: 'A gas that does not react, added at constant volume, causes no shift, and neither does more of a pure solid or liquid. In part four, you will change the temperature. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A smaller volume, or a higher pressure, shifts an equilibrium towards the side with fewer gas molecules.', show: ['step', 'recap.0'] },
+        { say: 'Count only the gases. Equal numbers on each side means no shift.', show: 'recap.1' },
+        { say: 'A gas that does not react, added at constant volume, causes no shift, and neither does more of a pure solid or liquid.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the syringe',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the syringe', md: 'Fewer molecules, less pressure.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['2NO₂', '→', { text: 'N₂O₄', on: true }, '·', 'paler']] },
+      ],
+      lines: [
+        { say: 'Now back to the syringe. Two molecules of brown nitrogen dioxide join to make one colourless molecule.', show: ['end', 'ans.0'] },
+        { say: 'Fewer molecules means less pressure, so squeezing shifts it right, and the brown colour fades. In part four, you will change the temperature. See you there!' },
       ],
     },
   ],

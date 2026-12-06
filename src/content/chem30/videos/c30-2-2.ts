@@ -31,6 +31,7 @@ const video: Explainer = {
   id: 'c30-2-2',
   lessonId: 'c30-2-2',
   title: 'Oxidation Numbers, Part 1: Electron Bookkeeping',
+  style: 'paper',
   thumbnailTitle: 'Electron Bookkeeping',
   thumbnail: 'w',
   summary:
@@ -38,22 +39,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 1', title: 'Electron Bookkeeping', subtitle: 'What an oxidation number is' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Oxidation numbers', md: 'Methane burns, and nothing has a charge.', question: 'How is carbon oxidised?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['CH₄', '+', '2O₂', '→', 'CO₂', '+', '2H₂O']] },
+      ],
       lines: [
-        {
-          say: 'When natural gas burns, methane plus two oxygen gives carbon dye-oxide plus two water. Every substance is a molecule with no charge, yet carbon has clearly been oxidised: it has combined with oxygen.',
-          caption: 'When natural gas burns, CH₄ + 2O₂ → CO₂ + 2H₂O. Every substance is a molecule with no charge, yet carbon has clearly been oxidised: it has combined with oxygen.',
-          show: 'title',
-        },
-        { say: 'To follow electrons through molecules, chemists keep count with oxidation numbers. This part explains them and gives the rules; later parts put them to work.' },
+        { say: 'When natural gas burns, methane and oxygen give carbon dye-oxide and water.', show: 'hook' },
+        { say: 'Every substance is a molecule with no charge, yet carbon has clearly combined with oxygen.', show: 'x' },
+        { say: 'How can carbon be oxidised if no electrons are fully lost?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know what an oxidation number is, and the rules for finding one.' },
       ],
     },
     {
       chapter: 'A shared pair pulled aside',
       layout: 'center',
-      main: [polarShare('hcl', { symbol: 'H', protons: 1, name: 'hydrogen', tone: 'good' }, { symbol: 'Cl', protons: 17, name: 'chlorine', tone: 'adj' }, 2.8, 0.6, 400)],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a shared pair pulled aside' }, polarShare('hcl', { symbol: 'H', protons: 1, name: 'hydrogen', tone: 'good' }, { symbol: 'Cl', protons: 17, name: 'chlorine', tone: 'adj' }, 2.8, 0.6, 400)],
       lines: [
-        { say: 'Here are a hydrogen atom and a chlorine atom.', show: ['hcl', 'hcl.labels'] },
+        { say: 'Here are a hydrogen atom and a chlorine atom.', show: ['step', 'hcl', 'hcl.labels'] },
         { say: 'Watch them share a pair of electrons, and then chlorine pull the pair towards itself.', play: 'hcl.go' },
         { say: 'Oxidation numbers pretend that the more electronegative atom takes the pair completely. So chlorine counts as minus one and hydrogen as plus one.' },
       ],
@@ -62,7 +64,7 @@ const video: Explainer = {
       chapter: 'Shared, but not equally',
       layout: 'split',
       leftWidth: 460,
-      left: [water],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'shared, but not equally' }, water],
       right: [
         {
           kind: 'callout',
@@ -74,7 +76,7 @@ const video: Explainer = {
         { kind: 'text', id: 'sign', size: 'md', md: 'Sign first: oxidation number $+2$.  \nSign last: ion charge $2{+}$.' },
       ],
       lines: [
-        { say: 'In a covalent bond, the electrons are shared, but not always equally: the more electronegative atom pulls them closer.', show: ['w.h1', 'w.o', 'w.h2', 'w.o-dots', 'w.bond-h1-o', 'w.bond-o-h2'] },
+        { say: 'In a covalent bond, the electrons are shared, but not always equally: the more electronegative atom pulls them closer.', show: ['step', 'w.h1', 'w.o', 'w.h2', 'w.o-dots', 'w.bond-h1-o', 'w.bond-o-h2'] },
         { say: 'An oxidation number pretends that atom takes them completely. It is the charge an atom would have if every bond were ionic, with the shared electrons given to the more electronegative atom.', show: 'def' },
         { say: 'In water, oxygen is more electronegative than hydrogen, so it is counted with both bonding pairs.', show: 'w.ring', focus: 'w.ring' },
         { say: 'Oxygen has six valence electrons of its own, but is counted with eight: two extra, so it is minus two. Each hydrogen is counted with none of its electron, so it is plus one.', show: 'w.on', focus: 'w.on' },
@@ -84,7 +86,7 @@ const video: Explainer = {
     {
       chapter: 'The rules',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the rules' },
         {
           kind: 'table',
           id: 't',
@@ -101,7 +103,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Apply these rules in order. The first rule that fits an atom decides its oxidation number.' },
+        { show: 'step', say: 'Apply these rules in order. The first rule that fits an atom decides its oxidation number.' },
         { say: 'One: an atom in an element is zero, as in sodium metal, oxygen gas, P four or S eight.', caption: 'One: an atom in an element is 0, as in sodium metal, oxygen gas, P₄ or S₈.', show: 't.0', focus: 't.0' },
         { say: 'Two: a monatomic ion has the oxidation number of its charge. The iron three ion is plus three, and the sulfide ion is minus two.', caption: 'Two: a monatomic ion has the oxidation number of its charge. The iron(III) ion is +3, and the sulfide ion is −2.', show: 't.1', focus: 't.1' },
         { say: 'Three: in compounds, group one metals are plus one, group two metals plus two, and aluminium plus three.', show: 't.2', focus: 't.2' },
@@ -114,7 +116,7 @@ const video: Explainer = {
     {
       chapter: 'Back to methane',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'back to methane' },
         {
           kind: 'math',
           id: 'm',
@@ -123,7 +125,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Back to methane. Hydrogen is plus one, and the four hydrogens make plus four. The total must be zero, so carbon is minus four.', show: 'm.0', focus: 'm.0' },
+        { say: 'Back to methane. Hydrogen is plus one, and the four hydrogens make plus four. The total must be zero, so carbon is minus four.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'In carbon dye-oxide, oxygen is minus two, and the two oxygens make minus four, so carbon is plus four. Part four shows why that rise means carbon is oxidised.', caption: 'In carbon dioxide, oxygen is −2, and the two oxygens make −4, so carbon is +4. Part four shows why that rise means carbon is oxidised.', show: 'm.1', focus: 'm.1' },
       ],
     },
@@ -146,24 +148,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'An **oxidation number** is the charge an atom would have if all its bonds were ionic.',
-            'It is written sign first: $+2$, $-1$.',
-            'Apply the rules in order; the oxidation numbers add up to $0$ in a compound and to the charge in an ion.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['oxidation number', '=', 'charge if ionic'],
+            ['sign first', '→', '+4', '·', '−2'],
+            ['rules in order', '→', { text: 'sum finds the last', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. An oxidation number is the charge an atom would have if all its bonds were ionic.', show: 'sum.0' },
-        { say: 'It is written with the sign first.', show: 'sum.1' },
-        { say: 'Apply the rules in order, and let the sum find the last atom. In part two, you will use the rules on compounds and polyatomic ions. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. An oxidation number is the charge an atom would have if all its bonds were ionic.', show: ['step', 'recap.0'] },
+        { say: 'It is written with the sign first.', show: 'recap.1' },
+        { say: 'Apply the rules in order, and let the sum find the last atom.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to methane',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to methane', md: 'Carbon goes from −4 to +4.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['C in CH₄', '=', '−4', '→', 'C in CO₂', '=', { text: '+4', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to methane. Carbon is minus four in methane and plus four in carbon dye-oxide.', show: ['end', 'ans.0'] },
+        { say: 'Its oxidation number goes up by eight, so carbon is oxidised, even though no ion ever forms. In part two, you will use the rules on compounds and polyatomic ions. See you there!' },
       ],
     },
   ],

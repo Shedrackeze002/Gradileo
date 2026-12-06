@@ -28,6 +28,7 @@ const video: Explainer = {
   id: 'c20-2-6-c',
   lessonId: 'c20-2-6',
   title: "Avogadro's Law and Molar Volume, Part 3: Moles and Molar Volume",
+  style: 'paper',
   thumbnailTitle: 'Moles and Molar Volume',
   thumbnail: 'g',
   summary:
@@ -35,21 +36,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forms of Matter: Gases · Part 3', title: 'Moles and Molar Volume', subtitle: 'One mole of any gas' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The molar volume', md: '22.4 L of hydrogen and 22.4 L of oxygen at STP.', question: 'Do they weigh the same?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['22.4 L H₂', '·', '22.4 L O₂']] },
+      ],
       lines: [
-        { say: 'Avogadro’s law counts gas in moles.', show: 'title' },
-        { say: 'In this part, you will recap the mole, then meet the molar volume: the volume of one mole of any gas.' },
+        { say: 'Avogadro’s law counts gas in moles.', show: 'hook' },
+        { say: 'At S T P, twenty-two point four litres of any gas holds one mole.', show: 'x' },
+        { say: 'Take twenty-two point four litres of hydrogen and twenty-two point four litres of oxygen. Do they weigh the same?', show: 'hook.question' },
+        { say: 'By the end of this part, you will recap the mole, and know the molar volume of a gas.' },
       ],
     },
     {
       chapter: 'The mole',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the mole' },
         { kind: 'callout', id: 'mole', tone: 'definition', title: 'Mole', md: 'The **mole** (mol) is the unit of **amount of substance**. One mole of anything contains about $6.02 \\times 10^{23}$ particles: **Avogadro’s number**.' },
         { kind: 'callout', id: 'mm', tone: 'definition', title: 'Molar mass', md: 'The **molar mass**, $M$, is the mass of one mole, in $\\text{g/mol}$: add up the molar masses of the atoms in the formula. Then $n = \\dfrac{m}{M}$.' },
       ],
       lines: [
-        { say: 'Particles are far too small and too many to count one by one, so chemists count them in huge bundles called moles, as eggs are counted in dozens.', show: 'mole' },
+        { say: 'Particles are far too small and too many to count one by one, so chemists count them in huge bundles called moles, as eggs are counted in dozens.', show: ['step', 'mole'] },
         { say: 'One mole of anything contains about six point zero two times ten to the twenty-third particles: Avogadro’s number.', caption: 'One mole of anything contains about 6.02 × 10²³ particles: Avogadro’s number.' },
         { say: 'The molar mass is the mass of one mole, in grams per mole. The amount in moles is the mass divided by the molar mass.', show: 'mm' },
       ],
@@ -57,13 +63,13 @@ const video: Explainer = {
     {
       chapter: 'From mass to moles',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'from mass to moles' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'How many moles are in $16.0\\ \\text{g}$ of oxygen gas, $\\ce{O2}$? Use the molar mass O $16.00\\ \\text{g/mol}$.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['M = 2 \\times 16.00 = 32.00\\ \\text{g/mol}', 'n = \\dfrac{m}{M} = \\dfrac{16.0\\ \\text{g}}{32.00\\ \\text{g/mol}} = \\good{0.500\\ \\text{mol}}'] },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Diatomic gases', md: 'Hydrogen, nitrogen, oxygen and chlorine are two-atom molecules: $\\ce{H2}$, $\\ce{N2}$, $\\ce{O2}$ and $\\ce{Cl2}$. Chlorine gas is $2 \\times 35.45 = 70.90\\ \\text{g/mol}$. Noble gases, such as $\\ce{He}$ and $\\ce{Ar}$, are single atoms.' },
       ],
       lines: [
-        { say: 'How many moles are in sixteen point zero grams of oxygen gas?', caption: 'How many moles are in 16.0 g of oxygen gas?', show: 'q' },
+        { say: 'How many moles are in sixteen point zero grams of oxygen gas?', caption: 'How many moles are in 16.0 g of oxygen gas?', show: ['step', 'q'] },
         { say: 'Oxygen gas is made of O two molecules, so its molar mass is two times sixteen point zero zero, or thirty-two point zero zero grams per mole.', caption: 'Oxygen gas is made of O₂ molecules, so its molar mass is 2 × 16.00, or 32.00 g/mol.', show: 'm.0', focus: 'm.0' },
         { say: 'Divide the mass by the molar mass: zero point five zero zero moles.', caption: 'Divide the mass by the molar mass: 0.500 mol.', show: 'm.1', focus: 'm.1' },
         {
@@ -77,7 +83,7 @@ const video: Explainer = {
     {
       chapter: 'Molar volume',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'molar volume' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Molar volume', md: 'The **molar volume**, $V_m$, is the volume of one mole of a gas at a stated temperature and pressure, in $\\text{L/mol}$. It is the same for **every** gas.' },
         {
           kind: 'table',
@@ -91,7 +97,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['22.4 \\times \\dfrac{298.15}{273.15} \\times \\dfrac{101.325}{100} = 24.8\\ \\text{L}'] },
       ],
       lines: [
-        { say: 'Equal volumes hold equal numbers of particles. So one mole of any gas takes up the same volume at a given temperature and pressure: the molar volume, in litres per mole.', show: 'def' },
+        { say: 'Equal volumes hold equal numbers of particles. So one mole of any gas takes up the same volume at a given temperature and pressure: the molar volume, in litres per mole.', show: ['step', 'def'] },
         {
           say: 'S T P, standard temperature and pressure, is zero degrees Celsius and one hundred one point three two five kilopascals. There, the molar volume is twenty-two point four litres per mole.',
           caption: 'STP, standard temperature and pressure, is 0°C and 101.325 kPa. There, the molar volume is 22.4 L/mol.',
@@ -111,9 +117,9 @@ const video: Explainer = {
     {
       chapter: 'Same volume, different masses',
       layout: 'center',
-      main: [moles, { kind: 'text', id: 'k', size: 'md', md: 'At STP, one mole of each gas fills $22.4\\ \\text{L}$.' }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'same volume, different masses' }, moles, { kind: 'text', id: 'k', size: 'md', md: 'At STP, one mole of each gas fills $22.4\\ \\text{L}$.' }],
       lines: [
-        { say: 'So at S T P, one mole of hydrogen, nitrogen, oxygen or carbon dioxide fills twenty-two point four litres, with the same number of molecules.', caption: 'So at STP, one mole of hydrogen, nitrogen, oxygen or carbon dioxide fills 22.4 L, with the same number of molecules.', show: ['g', 'k'] },
+        { say: 'So at S T P, one mole of hydrogen, nitrogen, oxygen or carbon dioxide fills twenty-two point four litres, with the same number of molecules.', caption: 'So at STP, one mole of hydrogen, nitrogen, oxygen or carbon dioxide fills 22.4 L, with the same number of molecules.', show: ['step', 'g', 'k'] },
         { say: 'The volumes are the same, but the masses are not: from two point zero two grams for hydrogen, to forty-four point zero one grams for carbon dioxide.', caption: 'The volumes are the same, but the masses are not: from 2.02 g for hydrogen, to 44.01 g for carbon dioxide.', show: 'g.labels' },
       ],
     },
@@ -140,24 +146,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **mole** is about $6.02 \\times 10^{23}$ particles, and $n = \\dfrac{m}{M}$.',
-            'Hydrogen, nitrogen, oxygen and chlorine gases are two-atom molecules.',
-            'Molar volume: $22.4\\ \\text{L/mol}$ at STP ($0^\\circ\\text{C}$, $101.325\\ \\text{kPa}$) and $24.8\\ \\text{L/mol}$ at SATP ($25^\\circ\\text{C}$, $100\\ \\text{kPa}$).',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['1 mol', '=', '6.02 × 10²³', '·', 'n = m ÷ M'],
+            ['H₂', '·', 'N₂', '·', 'O₂', '·', 'Cl₂', '→', 'two atoms'],
+            ['22.4 L/mol at STP', '·', { text: '24.8 at SATP', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A mole is about six point zero two times ten to the twenty-third particles, and the amount is the mass divided by the molar mass.', caption: 'Let’s sum up. A mole is about 6.02 × 10²³ particles, and the amount is the mass divided by the molar mass.', show: 'sum.0' },
-        { say: 'Hydrogen, nitrogen, oxygen and chlorine gases are two-atom molecules.', show: 'sum.1' },
-        { say: 'The molar volume is twenty-two point four litres per mole at S T P, and twenty-four point eight at S A T P. In part four, you will put it to use. See you there!', caption: 'The molar volume is 22.4 L/mol at STP, and 24.8 L/mol at SATP. In part four, you will put it to use. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A mole is about six point zero two times ten to the twenty-third particles, and the amount is the mass divided by the molar mass.', caption: 'So, to recap. A mole is about 6.02 × 10²³ particles, and the amount is the mass divided by the molar mass.', show: ['step', 'recap.0'] },
+        { say: 'Hydrogen, nitrogen, oxygen and chlorine gases are two-atom molecules.', show: 'recap.1' },
+        { say: 'The molar volume is twenty-two point four litres per mole at S T P, and twenty-four point eight at S A T P.', caption: 'The molar volume is 22.4 L/mol at STP, and 24.8 L/mol at SATP.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the two gases',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two gases', md: 'Same number of molecules, different masses.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['1 mol H₂', '=', '2.0 g', '·', '1 mol O₂', '=', { text: '32.0 g', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to our two gases. Equal volumes at S T P hold equal numbers of molecules, one mole of each.', show: ['end', 'ans.0'] },
+        { say: 'But a mole of hydrogen has a mass of two grams and a mole of oxygen thirty-two, so the oxygen weighs sixteen times as much. In part four, you will put it to use. See you there!' },
       ],
     },
   ],

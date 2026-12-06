@@ -35,6 +35,7 @@ const video: Explainer = {
   id: 'c30-1-3-c',
   lessonId: 'c30-1-3',
   title: 'Molar Enthalpy, Part 3: The Bomb Calorimeter',
+  style: 'paper',
   thumbnailTitle: 'The Bomb Calorimeter',
   thumbnail: 'bomb',
   summary:
@@ -42,18 +43,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 3', title: 'The Bomb Calorimeter', subtitle: 'Burning a sample under water' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The bomb calorimeter', md: 'A spoonful of sugar.', question: 'How much energy is inside?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['sugar', '+', 'oxygen', '→', { text: 'energy', on: true }]] },
+      ],
       lines: [
-        { say: 'How much energy is in a spoonful of sugar? To find out, chemists burn it completely, sealed inside a steel container under water.', show: 'title' },
-        { say: 'In this part, you will see how a bomb calorimeter works, and use it to find a molar enthalpy of combustion.' },
+        { say: 'A spoonful of sugar gives you energy for a run.', show: 'hook' },
+        { say: 'Chemists find out how much by burning it completely, sealed in a steel container under water.', show: 'x' },
+        { say: 'How much energy is in each mole of sugar?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how a bomb calorimeter works, and use it to find a molar enthalpy of combustion.' },
       ],
     },
     {
       chapter: 'Burning in a sealed vessel',
       layout: 'center',
-      main: [sparked('fl', { seed: 2 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'burning in a sealed vessel' }, sparked('fl', { seed: 2 })],
       lines: [
-        { say: 'Here are hydrogen and oxygen sealed in a strong container, like the steel bomb of a bomb calorimeter.', show: ['fl', 'fl.labels', 'fl.key', 'fl.tally', 'fl.thermo'] },
+        { say: 'Here are hydrogen and oxygen sealed in a strong container, like the steel bomb of a bomb calorimeter.', show: ['step', 'fl', 'fl.labels', 'fl.key', 'fl.tally', 'fl.thermo'] },
         { say: 'A spark sets off the reaction, and the energy it releases spreads through the container.', play: 'fl.spark' },
         { say: 'Nothing escapes, so all of that energy ends up warming the calorimeter and the water around it, which is what we measure.' },
       ],
@@ -62,7 +68,7 @@ const video: Explainer = {
       chapter: 'Inside a bomb calorimeter',
       layout: 'split',
       leftWidth: 620,
-      left: [calorimeter],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'inside a bomb calorimeter' }, calorimeter],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Heat capacity', md: 'The bomb, the bucket and the water warm together, so the calorimeter has one **heat capacity**, $C$, in $\\text{kJ/°C}$.' },
         { kind: 'math', id: 'm', size: 'xl', lines: ['Q = C\\Delta t'] },
@@ -81,13 +87,13 @@ const video: Explainer = {
           caption: 'The steel bomb, the bucket and the water all warm together. So the whole calorimeter is described by one heat capacity, C, in kJ/°C, found beforehand by burning a sample with a known energy.',
           show: 'def',
         },
-        { say: 'Then the heat is simply Q equals C delta t.', caption: 'Then the heat is simply Q = CΔt.', show: 'm' },
+        { say: 'Then the heat is simply Q equals C delta t.', caption: 'Then the heat is simply Q = CΔt.', show: ['step', 'm'] },
       ],
     },
     {
       chapter: 'Burning glucose',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'burning glucose' },
         {
           kind: 'text',
           id: 'q',
@@ -107,7 +113,7 @@ const video: Explainer = {
           say: 'A one point two zero zero gram sample of glucose burns in a bomb calorimeter, whose heat capacity is nine point two five kilojoules per degree Celsius. The temperature rises by two point zero two degrees.',
           show: 'q',
         },
-        { say: 'Heat: nine point two five times two point zero two is eighteen point six nine kilojoules.', show: 'm.0', focus: 'm.0' },
+        { say: 'Heat: nine point two five times two point zero two is eighteen point six nine kilojoules.', show: ['step', 'm.0'], focus: 'm.0' },
         {
           say: 'Amount: one point two zero zero grams, over one hundred eighty point one eight grams per mole, is zero point zero zero six six six zero moles.',
           show: 'm.1',
@@ -125,10 +131,10 @@ const video: Explainer = {
       chapter: 'A simple calorimeter for fuels',
       layout: 'split',
       leftWidth: 600,
-      left: [burner],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'a simple calorimeter for fuels' }, burner],
       right: [{ kind: 'callout', id: 'note', tone: 'key', title: 'A burner under a can', md: 'Quick and simple, but much of the heat of the flame warms the **air**, so the molar enthalpy found is usually far **smaller in size** than the bomb calorimeter value.' }],
       lines: [
-        { say: 'A fuel can also be burned in a small burner under a metal can of water. This is quick and simple.', show: ['burn.burner', 'burn.burner-tag', 'burn.flame', 'burn.flame-tag', 'burn.can', 'burn.can-tag', 'burn.thermometer', 'burn.thermometer-tag'] },
+        { say: 'A fuel can also be burned in a small burner under a metal can of water. This is quick and simple.', show: ['step', 'burn.burner', 'burn.burner-tag', 'burn.flame', 'burn.flame-tag', 'burn.can', 'burn.can-tag', 'burn.thermometer', 'burn.thermometer-tag'] },
         { say: 'But much of the heat of the flame warms the air instead of the water.', show: 'burn.loss', focus: 'burn.loss' },
         { say: 'So the molar enthalpy found this way is usually far smaller in size than the bomb calorimeter value.', show: 'note' },
       ],
@@ -159,24 +165,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A bomb calorimeter has one heat capacity, $C$, for the whole instrument: $Q = C\\Delta t$.',
-            'Glucose: $Q = 18.69\\ \\text{kJ}$, $n = 0.006660\\ \\text{mol}$, $\\Delta_c H_m = -2806\\ \\text{kJ/mol}$.',
-            'A burner under a can loses much of its heat to the air, so its value is too small in size.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['Q', '=', 'CΔt', '·', 'one C for all'],
+            ['glucose', '→', '−2806 kJ/mol'],
+            ['can + burner', '→', { text: 'heat lost to air', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A bomb calorimeter has one heat capacity for the whole instrument, so Q equals C delta t.', caption: 'Let’s sum up. A bomb calorimeter has one heat capacity for the whole instrument, so Q = CΔt.', show: 'sum.0' },
-        { say: 'Burning glucose gave a molar enthalpy of combustion of negative two thousand eight hundred six kilojoules per mole.', caption: 'Burning glucose gave a molar enthalpy of combustion of −2806 kJ/mol.', show: 'sum.1' },
-        { say: 'And a burner under a can loses much of its heat to the air. In part four, you will use a molar enthalpy to find the energy of any amount. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A bomb calorimeter has one heat capacity for the whole instrument, so Q equals C delta t.', caption: 'So, to recap. A bomb calorimeter has one heat capacity for the whole instrument, so Q = CΔt.', show: ['step', 'recap.0'] },
+        { say: 'Burning glucose gave a molar enthalpy of combustion of negative two thousand eight hundred six kilojoules per mole.', caption: 'Burning glucose gave a molar enthalpy of combustion of −2806 kJ/mol.', show: 'recap.1' },
+        { say: 'And a burner under a can loses much of its heat to the air.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the sugar',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the sugar', md: 'Every joule stays in the bomb.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['glucose', '→', { text: '−2806 kJ/mol', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the spoonful of sugar. Sealed in the bomb, all of its energy goes into the steel and the water around it.', show: ['end', 'ans.0'] },
+        { say: 'That is why the bomb gives a reliable value: negative two thousand eight hundred six kilojoules for each mole of glucose. In part four, you will use a molar enthalpy to find the energy of any amount. See you there!' },
       ],
     },
   ],

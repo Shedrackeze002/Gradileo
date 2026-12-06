@@ -12,6 +12,7 @@ const video: Explainer = {
   id: 'c30-1-7-c',
   lessonId: 'c30-1-7',
   title: 'Activation Energy and Catalysts, Part 3: Catalysts',
+  style: 'paper',
   thumbnailTitle: 'Catalysts',
   thumbnail: 'e',
   summary:
@@ -19,17 +20,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 3', title: 'Catalysts', subtitle: 'A lower barrier, the same $\\Delta H$' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Catalysts', md: 'A catalytic converter and your enzymes.', question: 'How do they speed things up?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['converter', '·', 'enzymes', '→', 'faster']] },
+      ],
       lines: [
-        { say: 'A catalytic converter cleans the exhaust gases from a car, and the enzymes in your cells run reactions at body temperature. Both are catalysts.', show: 'title' },
-        { say: 'In this part, you will see how a catalyst speeds up a reaction without changing its enthalpy change.' },
+        { say: 'A catalytic converter cleans the exhaust gases from a car.', show: 'hook' },
+        { say: 'The enzymes in your cells run reactions at body temperature.', show: 'x' },
+        { say: 'How do they speed reactions up without being used up?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how a catalyst lowers the barrier without changing the enthalpy change.' },
       ],
     },
     {
       chapter: 'A lower barrier',
       layout: 'split',
       leftWidth: 640,
-      left: [cat],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'a lower barrier' }, cat],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Catalyst', md: 'A substance that speeds up a reaction **without being used up**. It provides a different pathway, through a different activated complex, with a **lower activation energy**.' },
         {
@@ -43,7 +49,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A catalyst is a substance that speeds up a reaction without being used up. It provides a different pathway, through a different activated complex, with a lower activation energy.', show: 'def' },
+        { say: 'A catalyst is a substance that speeds up a reaction without being used up. It provides a different pathway, through a different activated complex, with a lower activation energy.', show: ['step', 'def'] },
         {
           say: 'Here is the reaction from before, in grey, and the same reaction with a catalyst, in green. The catalysed hump reaches only one hundred seventy-five kilojoules.',
           show: ['e.axes', 'e.grid', 'e.curve', 'e.cat-curve', 'e.reactants', 'e.products', 'e.no-cat', 'e.cat'],
@@ -56,7 +62,7 @@ const video: Explainer = {
     {
       chapter: 'What does not change',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'what does not change' },
         {
           kind: 'bullets',
           id: 'b',
@@ -68,7 +74,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'So, first, both activation energies fall by the same amount.', show: 'b.0', focus: 'b.0' },
+        { say: 'So, first, both activation energies fall by the same amount.', show: ['step', 'b.0'], focus: 'b.0' },
         { say: 'Second, delta H does not change. The reactants and products are the same substances, at the same levels, so delta H is negative one hundred kilojoules by either path.', show: 'b.1', focus: 'b.1' },
         { say: 'And third, the catalyst is not consumed. It takes part in the pathway, but it is regenerated at the end.', show: 'b.2', focus: 'b.2' },
       ],
@@ -76,12 +82,12 @@ const video: Explainer = {
     {
       chapter: 'Why it is faster',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'why it is faster' },
         { kind: 'callout', id: 'key', tone: 'key', title: 'More collisions succeed', md: 'At the same temperature, the particles have the same spread of energies. With a lower barrier, a much **larger fraction** of the collisions have enough energy to react.' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'A catalyst does not add energy', md: 'It does not heat the reactants or give the particles more kinetic energy, and it does not change how much energy the reaction releases or absorbs. It only lowers the barrier.' },
       ],
       lines: [
-        { say: 'Why is the reaction faster? At the same temperature, the particles have the same spread of energies as before.', show: 'key' },
+        { say: 'Why is the reaction faster? At the same temperature, the particles have the same spread of energies as before.', show: ['step', 'key'] },
         { say: 'But with a lower barrier, a much larger fraction of the collisions that already happen have enough energy to react.' },
         { say: 'So a catalyst does not heat the reactants, or give the particles more energy, and it does not change how much energy the reaction releases or absorbs. It only lowers the barrier.', show: 'oops' },
       ],
@@ -89,16 +95,16 @@ const video: Explainer = {
     {
       chapter: 'Two barriers, up close',
       layout: 'center',
-      main: [catalysed('ct', { seed: 4 })],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'two barriers, up close' }, catalysed('ct', { seed: 4 })],
       lines: [
-        { say: 'Here is the same mixture of hydrogen and oxygen in two boxes, at the same temperature. The right box has a lower barrier, as a catalyst would give. The catalyst itself is not drawn. Watch the count of water molecules in each.', show: ['ct', 'ct.labels', 'ct.tally', 'ct.thermo'], play: 'ct.go' },
+        { say: 'Here is the same mixture of hydrogen and oxygen in two boxes, at the same temperature. The right box has a lower barrier, as a catalyst would give. The catalyst itself is not drawn. Watch the count of water molecules in each.', show: ['step', 'ct', 'ct.labels', 'ct.tally', 'ct.thermo'], play: 'ct.go' },
         { say: 'The particles started at the same temperature, so they move at the same speeds in both boxes. But on the right, many more collisions get over the lower barrier, so water forms there, while the left box makes none at all in this time.', focus: 'ct.tally' },
       ],
     },
     {
       chapter: 'Catalysts at work',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'catalysts at work' },
         {
           kind: 'table',
           id: 't',
@@ -117,7 +123,7 @@ const video: Explainer = {
           show: 't.0',
           focus: 't.0',
         },
-        { say: 'In living cells, proteins called enzymes catalyse almost every reaction. One enzyme in the liver makes hydrogen peroxide break down millions of times faster than it would on its own.', show: 't.1', focus: 't.1' },
+        { say: 'In living cells, proteins called enzymes catalyse almost every reaction. One enzyme in the liver makes hydrogen peroxide break down millions of times faster than it would on its own.', show: ['step', 't.1'], focus: 't.1' },
         { say: 'And in a catalytic converter, harmful exhaust gases react on the surface of hot metals such as platinum.', show: 't.2', focus: 't.2' },
       ],
     },
@@ -140,24 +146,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **catalyst** provides a pathway with a lower activation energy, and is not used up.',
-            'Both activation energies fall by the **same amount**; $\\Delta H$ does **not** change.',
-            'With a lower barrier, a larger fraction of collisions succeed at the same temperature.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['catalyst', '→', 'lower Ea', '·', 'not used up'],
+            ['both Ea', '↓', 'same amount', '·', 'ΔH same'],
+            ['lower barrier', '→', { text: 'more succeed', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A catalyst provides a pathway with a lower activation energy, and it is not used up.', show: 'sum.0' },
-        { say: 'Both activation energies fall by the same amount, and delta H does not change.', show: 'sum.1' },
-        { say: 'With a lower barrier, a larger fraction of collisions succeed at the same temperature. In part four, you will find activation energies from numbers alone, with and without a catalyst. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A catalyst provides a pathway with a lower activation energy, and it is not used up.', show: ['step', 'recap.0'] },
+        { say: 'Both activation energies fall by the same amount, and delta H does not change.', show: 'recap.1' },
+        { say: 'With a lower barrier, a larger fraction of collisions succeed at the same temperature.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the converter',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the converter', md: 'A lower hill, same valley.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['catalyst', '→', { text: 'Ea ↓', on: true }, '·', 'ΔH same']] },
+      ],
+      lines: [
+        { say: 'Now back to the catalytic converter. Its metal surface gives the exhaust gases a pathway with a lower barrier.', show: ['end', 'ans.0'] },
+        { say: 'More collisions get over it at the same temperature, so the harmful gases react quickly, and the energy they release is unchanged. In part four, you will find activation energies from numbers alone, with and without a catalyst. See you there!' },
       ],
     },
   ],

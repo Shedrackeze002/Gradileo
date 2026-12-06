@@ -117,6 +117,7 @@ const video: Explainer = {
   id: 'c20-1-5-d',
   lessonId: 'c20-1-5',
   title: 'Lewis Structures, Part 4: Double and Triple Bonds',
+  style: 'paper',
   thumbnailTitle: 'Double and Triple Bonds',
   thumbnail: 'm',
   summary:
@@ -124,17 +125,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 4', title: 'Double and Triple Bonds', subtitle: 'When atoms share more than one pair' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Multiple bonds', md: 'CO₂ with single bonds leaves carbon short.', question: 'How does carbon reach an octet?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['O—C—O', '→', 'C has 4', '→', '?']] },
+      ],
       lines: [
-        { say: 'Sometimes single bonds leave the central atom short of an octet, because there are not enough electrons to go round.', show: 'title' },
-        { say: 'In this part, atoms share two or even three pairs to fix that, and you will meet a few special cases.' },
+        { say: 'Sometimes single bonds leave the central atom short of an octet.', show: 'hook' },
+        { say: 'Draw carbon dioxide with single bonds, give each oxygen its lone pairs, and carbon has only four electrons.', show: 'x' },
+        { say: 'There are no electrons left over. So how does carbon reach an octet?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to use double and triple bonds, and spot a special exception.' },
       ],
     },
     {
       chapter: 'Carbon dioxide',
       layout: 'split',
       leftWidth: 560,
-      left: [co2],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'carbon dioxide' }, co2],
       right: [
         {
           kind: 'math',
@@ -145,7 +151,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Draw carbon dioxide, C O two. Four plus two times six is sixteen electrons, or eight pairs, with carbon in the centre.', caption: 'Draw carbon dioxide, CO₂. Four plus two times six is sixteen electrons, or eight pairs, with carbon in the centre.', show: 's.0', focus: 's.0' },
+        { say: 'Draw carbon dioxide, C O two. Four plus two times six is sixteen electrons, or eight pairs, with carbon in the centre.', caption: 'Draw carbon dioxide, CO₂. Four plus two times six is sixteen electrons, or eight pairs, with carbon in the centre.', show: ['step', 's.0'], focus: 's.0' },
         { say: 'Two single bonds, and three lone pairs on each oxygen, place all eight pairs.', show: ['m.s-O1', 'm.s-C', 'm.s-O2', 'm.s-bond-C-O1', 'm.s-bond-C-O2', 'm.s-O1-dots', 'm.s-O2-dots', 's.1'], focus: 's.1' },
         { say: 'But carbon has only two bonds: four electrons, not eight. The central atom still lacks an octet.', show: ['m.s-note', 's.2'], focus: ['m.s-note', 's.2'] },
         { say: 'So move one lone pair from each oxygen into its bond, making two double bonds.', show: ['m.d-O1', 'm.d-C', 'm.d-O2', 'm.d-bond-C-O1', 'm.d-bond-C-O2', 'm.d-O1-dots', 'm.d-O2-dots'], focus: ['m.d-bond-C-O1', 'm.d-bond-C-O2'] },
@@ -156,13 +162,13 @@ const video: Explainer = {
       chapter: 'Hydrogen cyanide',
       layout: 'split',
       leftWidth: 560,
-      left: [hcn],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'hydrogen cyanide' }, hcn],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Double and triple bonds', md: 'A **double bond** is two bonding pairs shared by the same two atoms, drawn as $=$. A **triple bond** is three, drawn as $\\equiv$.' },
         { kind: 'math', id: 's', size: 'md', align: 'left', lines: ['1 + 4 + 5 = 10\\text{: } 5 \\text{ pairs}', '\\ce{H-C#N}\\text{: 4 bonding pairs}'] },
       ],
       lines: [
-        { say: 'A double bond is two bonding pairs shared by the same two atoms. A triple bond is three.', show: 'def' },
+        { say: 'A double bond is two bonding pairs shared by the same two atoms. A triple bond is three.', show: ['step', 'def'] },
         { say: 'Draw hydrogen cyanide, H C N: ten electrons, or five pairs. Carbon goes in the middle, since hydrogen cannot be central, and carbon is less electronegative than nitrogen.', caption: 'Draw hydrogen cyanide, HCN: ten electrons, or five pairs. Carbon goes in the middle, since hydrogen cannot be central, and carbon is less electronegative than nitrogen.', show: 's.0', focus: 's.0' },
         { say: 'Two bonds, and three lone pairs on nitrogen, place all five pairs. But carbon has only four electrons.', show: ['m.s-H', 'm.s-C', 'm.s-N', 'm.s-bond-H-C', 'm.s-bond-C-N', 'm.s-N-dots', 'm.s-note'], focus: 'm.s-note' },
         { say: 'So turn two of nitrogen’s lone pairs into bonds, making a triple bond. Now carbon has eight electrons. There are four bonding pairs, and one lone pair, on nitrogen.', show: ['m.t-H', 'm.t-C', 'm.t-N', 'm.t-bond-H-C', 'm.t-bond-C-N', 'm.t-N-dots', 'm.t-note', 's.1'], focus: ['m.t-note', 's.1'] },
@@ -171,7 +177,7 @@ const video: Explainer = {
     {
       chapter: 'A double bond is two pairs',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a double bond is two pairs' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Counting bonding pairs', md: 'A double bond counts as **two** bonding pairs, and a triple bond as **three**. $\\ce{CO2}$ shows two bonds but has 4 bonding pairs.' },
         {
           kind: 'table',
@@ -185,17 +191,17 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'When you count bonding pairs, a double bond counts as two, and a triple bond as three. Carbon dioxide shows two bonds, but it has four bonding pairs.', show: ['oops', 't.0'] },
+        { say: 'When you count bonding pairs, a double bond counts as two, and a triple bond as three. Carbon dioxide shows two bonds, but it has four bonding pairs.', show: ['step', 'oops', 't.0'] },
         { say: 'The check still works: four plus four is eight, half of sixteen. Methanal, C H two O, also has four bonding pairs, with two lone pairs on oxygen.', caption: 'The check still works: four plus four is eight, half of sixteen. Methanal, CH₂O, also has four bonding pairs, with two lone pairs on oxygen.', show: ['t.1', 't.2'], focus: 't.2' },
       ],
     },
     {
       chapter: 'Double and triple bonds, up close',
       layout: 'split',
-      left: [twoShare('o2', { symbol: 'O', protons: 8, name: 'oxygen', tone: 'bad' }, { symbol: 'O', protons: 8, name: 'oxygen', tone: 'opp' }, 2.5, 2, 420)],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'double and triple bonds, up close' }, twoShare('o2', { symbol: 'O', protons: 8, name: 'oxygen', tone: 'bad' }, { symbol: 'O', protons: 8, name: 'oxygen', tone: 'opp' }, 2.5, 2, 420)],
       right: [twoShare('n2', { symbol: 'N', protons: 7, name: 'nitrogen', tone: 'theta' }, { symbol: 'N', protons: 7, name: 'nitrogen', tone: 'brand' }, 2.5, 3, 420)],
       lines: [
-        { say: 'Here are double and triple bonds, up close. Two oxygen atoms have six outer electrons each. They share two pairs, a double bond, and each ends up with eight.', show: 'o2', play: 'o2.share' },
+        { say: 'Here are double and triple bonds, up close. Two oxygen atoms have six outer electrons each. They share two pairs, a double bond, and each ends up with eight.', show: ['step', 'o2'], play: 'o2.share' },
         { say: 'Two nitrogen atoms have five each, so they share three pairs: a triple bond. Again, each ends up with eight.', show: 'n2', play: 'n2.share' },
       ],
     },
@@ -203,7 +209,7 @@ const video: Explainer = {
       chapter: 'Molecules of two atoms',
       layout: 'split',
       leftWidth: 420,
-      left: [pairs],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'molecules of two atoms' }, pairs],
       right: [
         {
           kind: 'math',
@@ -214,7 +220,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A molecule of two atoms has no central atom. The two atoms simply share enough pairs to give each an octet.' },
+        { show: 'step', say: 'A molecule of two atoms has no central atom. The two atoms simply share enough pairs to give each an octet.' },
         { say: 'Chlorine has a single bond and three lone pairs on each atom.', show: ['m.cl-a', 'm.cl-b', 'm.cl-bond-a-b', 'm.cl-a-dots', 'm.cl-b-dots', 's.0', 's.1'], focus: ['s.0', 's.1'] },
         { say: 'Hydrogen fluoride has one bond, and three lone pairs, all on fluorine.', show: ['m.hf-a', 'm.hf-b', 'm.hf-bond-a-b', 'm.hf-b-dots', 's.2', 's.3'], focus: ['s.2', 's.3'] },
         { say: 'Nitrogen, with ten electrons, needs a triple bond, and one lone pair on each atom.', show: ['m.n-a', 'm.n-b', 'm.n-bond-a-b', 'm.n-a-dots', 'm.n-b-dots', 's.4', 's.5'], focus: ['s.4', 's.5'] },
@@ -224,10 +230,10 @@ const video: Explainer = {
       chapter: 'An exception: boron trifluoride',
       layout: 'split',
       leftWidth: 560,
-      left: [bf3],
+      left: [{ kind: 'step', id: 'step', n: 6, label: 'an exception: boron trifluoride' }, bf3],
       right: [{ kind: 'callout', id: 'note', tone: 'key', title: 'An exception to the octet rule', md: '$\\ce{BF3}$ has $3 + 3 \\times 7 = 24$ electrons: 3 bonding pairs and 9 lone pairs. Boron is stable with **six** electrons, so do not add a double bond.' }],
       lines: [
-        { say: 'Boron trifluoride has twenty-four electrons, or twelve pairs. Three bonds, and three lone pairs on each fluorine, use them all, leaving boron with only six electrons.', show: ['note', 'm'] },
+        { say: 'Boron trifluoride has twenty-four electrons, or twelve pairs. Three bonds, and three lone pairs on each fluorine, use them all, leaving boron with only six electrons.', show: ['step', 'note', 'm'] },
         { say: 'Boron is stable with six, so do not add a double bond. Boron trifluoride is an exception to the octet rule.', focus: 'm.note' },
       ],
     },
@@ -250,26 +256,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'If the central atom lacks an octet, turn outer lone pairs into double or triple bonds.',
-            'A **double bond** is 2 bonding pairs; a **triple bond** is 3: $\\ce{O=C=O}$, $\\ce{H-C#N}$.',
-            'Two atoms share enough pairs for both octets: $\\ce{Cl2}$, $\\ce{HF}$, $\\ce{N#N}$.',
-            'Boron in $\\ce{BF3}$ is an exception, with only six electrons.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['centre short', '→', 'lone pairs become bonds'],
+            ['double', '=', '2 pairs', '·', 'triple', '=', '3 pairs'],
+            ['two atoms', '→', 'enough pairs for both'],
+            ['BF₃', '→', { text: 'only 6 on boron', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. If the central atom lacks an octet, turn outer lone pairs into double or triple bonds.', show: 'sum.0' },
-        { say: 'A double bond is two bonding pairs, and a triple bond three.', show: 'sum.1' },
-        { say: 'Two atoms share enough pairs to give both an octet.', show: 'sum.2' },
-        { say: 'And boron trifluoride is an exception, with six electrons on boron. Next, you will predict the shapes of molecules.', show: 'sum.3' },
+        { say: 'So, to recap. If the central atom lacks an octet, turn outer lone pairs into double or triple bonds.', show: ['step', 'recap.0'] },
+        { say: 'A double bond is two bonding pairs, and a triple bond three.', show: 'recap.1' },
+        { say: 'Two atoms share enough pairs to give both an octet.', show: 'recap.2' },
+        { say: 'And boron trifluoride is an exception, with six electrons on boron.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to carbon dioxide',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to carbon dioxide', md: 'Each oxygen shares a second pair.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['O=C=O', '→', { text: 'carbon has 8', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to carbon dioxide. Turn one lone pair on each oxygen into a second bonding pair, so each side becomes a double bond.', show: ['end', 'ans.0'] },
+        { say: 'Carbon now shares four pairs, eight electrons, and each oxygen keeps its octet too. O, double bond, C, double bond, O. Next, you will predict the shapes of molecules.' },
       ],
     },
   ],

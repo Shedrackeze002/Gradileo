@@ -10,6 +10,7 @@ const video: Explainer = {
   id: 'c30-2-1-b',
   lessonId: 'c30-2-1',
   title: 'Oxidation and Reduction, Part 2: Half-Reactions',
+  style: 'paper',
   thumbnailTitle: 'Half-Reactions',
   thumbnail: 'g',
   summary:
@@ -17,21 +18,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 2', title: 'Half-Reactions', subtitle: 'Showing the electrons' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Half-reactions', md: 'The electrons are hiding.', question: 'How do you make them show?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Fe', '+', 'Cu²⁺', '→', 'Fe²⁺', '+', 'Cu', '·', 'e⁻ ?']] },
+      ],
       lines: [
-        {
-          say: 'In the iron nail reaction, iron plus copper two ions gives iron two ions plus copper. Two electrons move from each iron atom, but no electron appears in the equation.',
-          caption: 'In the iron nail reaction, Fe + Cu²⁺ → Fe²⁺ + Cu. Two electrons move from each iron atom, but no electron appears in the equation.',
-          show: 'title',
-        },
-        { say: 'Every electron lost on one side is gained on the other, so they hide. In this part, you will write each half of the change separately, so the electrons show.' },
+        { say: 'In the iron nail reaction, two electrons move from each iron atom to a copper two ion.', show: 'hook' },
+        { say: 'But no electron appears anywhere in the equation.', show: 'x' },
+        { say: 'How do you make the electrons show?', show: 'hook.question' },
+        { say: 'By the end of this part, you will write each half of the change separately, as a half-reaction.' },
       ],
     },
     {
       chapter: 'Two halves',
       layout: 'split',
       leftWidth: 480,
-      left: [nail],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'two halves' }, nail],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Half-reaction', md: 'The **oxidation** or the **reduction** part of a redox reaction, with the electrons written as $\\ce{e-}$.' },
         {
@@ -45,7 +47,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A half-reaction shows either the oxidation or the reduction part of a redox reaction, with the electrons written in.', show: ['def', 'g.giver', 'g.taker', 'g.e'] },
+        { say: 'A half-reaction shows either the oxidation or the reduction part of a redox reaction, with the electrons written in.', show: ['step', 'def', 'g.giver', 'g.taker', 'g.e'] },
         {
           say: 'Iron loses two electrons. So in the oxidation half-reaction, the electrons are products: iron gives iron two ions plus two electrons.',
           caption: 'Iron loses two electrons. So in the oxidation half-reaction, the electrons are products: Fe(s) → Fe²⁺(aq) + 2e⁻.',
@@ -63,21 +65,21 @@ const video: Explainer = {
     {
       chapter: 'Two halves, up close',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'two halves, up close' },
         redox('nc', [
           { id: 'na', symbol: 'Na', protons: 11, name: 'sodium', at: [5, 3.6], tone: 'brand' },
           { id: 'cl', symbol: 'Cl', protons: 17, name: 'chlorine', at: [15, 3.6], tone: 'good' },
         ], [{ from: 'na', to: null, n: 1 }, { fill: 'cl', to: 18 }]),
       ],
       lines: [
-        { say: 'Here are the two halves up close, with sodium and chlorine. First the oxidation half: watch the sodium atom lose its one outer electron. Then the reduction half: watch the chlorine atom take one electron into its outer shell.', show: ['nc', 'nc.labels', 'nc.arrangement'], play: 'nc.give' },
+        { say: 'Here are the two halves up close, with sodium and chlorine. First the oxidation half: watch the sodium atom lose its one outer electron. Then the reduction half: watch the chlorine atom take one electron into its outer shell.', show: ['step', 'nc', 'nc.labels', 'nc.arrangement'], play: 'nc.give' },
         { say: 'Sodium gives a sodium ion plus one electron, so in its half-reaction the electron is a product. Chlorine plus one electron gives a chloride ion, so in its half-reaction the electron is a reactant. Put the halves together, and the electron simply moves from sodium to chlorine.', caption: 'Na → Na⁺ + e⁻, so in its half-reaction the electron is a product. Cl + e⁻ → Cl⁻, so in its half-reaction the electron is a reactant. Put the halves together, and the electron simply moves from sodium to chlorine.', show: 'nc.charges' },
       ],
     },
     {
       chapter: 'Atoms and charge',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'atoms and charge' },
         {
           kind: 'math',
           id: 'm',
@@ -91,7 +93,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Each half-reaction balances, both in atoms and in charge. In the oxidation, the charge is zero on the left. On the right, plus two and minus two make zero.', show: 'm.0', focus: 'm.0' },
+        { say: 'Each half-reaction balances, both in atoms and in charge. In the oxidation, the charge is zero on the left. On the right, plus two and minus two make zero.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'In the reduction, plus two and minus two make zero on the left, and the copper atom on the right has no charge.', show: 'm.1', focus: 'm.1' },
         { say: 'Now add the two half-reactions. Two electrons appear on each side, so they cancel.', show: 'm.2', focus: 'm.2' },
         { say: 'What is left is the redox equation you started with.', show: 'm.3', focus: 'm.3' },
@@ -100,7 +102,7 @@ const video: Explainer = {
     {
       chapter: 'Chlorine and bromide',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'chlorine and bromide' },
         {
           kind: 'math',
           id: 'm',
@@ -126,7 +128,7 @@ const video: Explainer = {
           show: 'm.1',
           focus: 'm.1',
         },
-        { say: 'Check the charge: minus two on the left, and minus two from the electrons on the right.', show: 'm.2', focus: 'm.2' },
+        { say: 'Check the charge: minus two on the left, and minus two from the electrons on the right.', show: ['step', 'm.2'], focus: 'm.2' },
         {
           say: 'Chlorine molecules, with no charge, become chloride ions, each minus one, so they gain electrons: chlorine plus two electrons gives two chloride ions. Minus two on both sides.',
           caption: 'Chlorine molecules, with no charge, become chloride ions, each −1, so they gain electrons: Cl₂(g) + 2e⁻ → 2Cl⁻(aq). −2 on both sides.',
@@ -138,12 +140,12 @@ const video: Explainer = {
     {
       chapter: 'Electrons on the wrong side',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'electrons on the wrong side' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Electrons on the wrong side', md: 'Zinc **loses** electrons, so they are **products**. Always check that the total charge is the same on both sides.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\bad{\\ce{Zn(s) + 2e- -> Zn^2+(aq)}} \\qquad {-2} \\ne {+2}', '\\good{\\ce{Zn(s) -> Zn^2+(aq) + 2e-}} \\qquad 0 = 0'] },
       ],
       lines: [
-        { say: 'A common mistake: zinc plus two electrons gives zinc ions. The charge is minus two on the left and plus two on the right, so it does not balance.', show: 'm.0', focus: 'm.0' },
+        { say: 'A common mistake: zinc plus two electrons gives zinc ions. The charge is minus two on the left and plus two on the right, so it does not balance.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'Zinc loses electrons, so they are products, on the right: zinc gives zinc ions plus two electrons. Now the charge is zero on both sides.', show: ['m.1', 'oops'], focus: 'm.1' },
       ],
     },
@@ -175,26 +177,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **half-reaction** shows the oxidation or the reduction, with its electrons.',
-            'Oxidation: electrons are **products**. Reduction: electrons are **reactants**.',
-            'Each half-reaction balances in **atoms** and in **charge**.',
-            'Adding the two half-reactions cancels the electrons.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['half-reaction', '→', 'one change', '+', 'its e⁻'],
+            ['oxidation', '→', 'e⁻ products', '·', 'reduction', '→', 'e⁻ reactants'],
+            ['balance', '→', 'atoms and charge'],
+            ['add', '→', { text: 'e⁻ cancel', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A half-reaction shows the oxidation or the reduction, with its electrons.', show: 'sum.0' },
-        { say: 'In an oxidation, the electrons are products. In a reduction, they are reactants.', show: 'sum.1' },
-        { say: 'Each half-reaction balances in atoms and in charge, so check the charge every time.', show: 'sum.2' },
-        { say: 'Adding the two cancels the electrons. In part three, you will meet the oxidising agent and the reducing agent. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. A half-reaction shows the oxidation or the reduction, with its electrons.', show: ['step', 'recap.0'] },
+        { say: 'In an oxidation, the electrons are products. In a reduction, they are reactants.', show: 'recap.1' },
+        { say: 'Each half-reaction balances in atoms and in charge, so check the charge every time.', show: 'recap.2' },
+        { say: 'Adding the two cancels the electrons.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the iron nail',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the iron nail', md: 'Two halves, two electrons.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Fe', '→', 'Fe²⁺ + 2e⁻'], ['Cu²⁺ + 2e⁻', '→', { text: 'Cu', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the iron nail. Iron gives iron two ions plus two electrons, so the electrons are products of the oxidation.', show: ['end', 'ans.0'] },
+        { say: 'Copper two ions plus two electrons give copper, so they are reactants in the reduction, and adding the halves cancels them. In part three, you will meet the oxidising agent and the reducing agent. See you there!', show: 'ans.1' },
       ],
     },
   ],

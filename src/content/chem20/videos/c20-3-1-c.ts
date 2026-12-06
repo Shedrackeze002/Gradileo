@@ -34,6 +34,7 @@ const video: Explainer = {
   id: 'c20-3-1-c',
   lessonId: 'c20-3-1',
   title: 'Solutions, Electrolytes and Dissociation, Part 3: Dissociation Equations',
+  style: 'paper',
   thumbnailTitle: 'Dissociation Equations',
   thumbnail: 'd',
   summary:
@@ -41,20 +42,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter as Solutions, Acids and Bases · Part 3', title: 'Dissociation Equations', subtitle: 'How an ionic compound comes apart in water' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Dissociation', md: 'Solid salt does not conduct. Salt water does.', question: 'What happens to the crystal as it dissolves?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['NaCl(s)', '→', '✗', '·', 'NaCl(aq)', '→', '✓']] },
+      ],
       lines: [
-        { say: 'Solid sodium chloride does not conduct electricity, yet salt water does. Something happens to the crystal as it dissolves.', show: 'title' },
-        { say: 'In this part, you will see a crystal come apart in water, and write dissociation equations that count the ions it releases.' },
+        { say: 'Solid sodium chloride does not conduct electricity, yet salt water does.', show: 'hook' },
+        { say: 'The ions were in the crystal all along.', show: 'x' },
+        { say: 'So what happens to the crystal as it dissolves, that sets its ions free?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see a crystal come apart in water, and write dissociation equations.' },
       ],
     },
     {
       chapter: 'A crystal in water',
       layout: 'split',
       leftWidth: 560,
-      left: [saltDissolving('sx', 420)],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'a crystal in water' }, saltDissolving('sx', 420)],
       right: [{ kind: 'callout', id: 'k', tone: 'key', title: 'Dissociation', md: 'The ions in the crystal **separate** and spread through the water: sodium ions and chloride ions, one of each for every $\\ce{NaCl}$.' }],
       lines: [
-        { say: 'Here is a crystal of sodium chloride: sodium ions in purple and chloride ions in green, packed side by side. Watch what water does to it.', show: ['sx', 'sx.labels'] },
+        { say: 'Here is a crystal of sodium chloride: sodium ions in purple and chloride ions in green, packed side by side. Watch what water does to it.', show: ['step', 'sx', 'sx.labels'] },
         { say: 'Water molecules, in blue, crowd round the crystal and tug at the ions on its surface. One by one, the ions come away and spread through the water.', play: 'sx.drop' },
         { say: 'The ions that were held together in the solid are now separate, moving freely. This separating of ions is called dissociation.', show: 'k' },
       ],
@@ -63,7 +69,7 @@ const video: Explainer = {
       chapter: 'Pulling the lattice apart',
       layout: 'split',
       leftWidth: 600,
-      left: [dissolving],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'pulling the lattice apart' }, dissolving],
       right: [
         {
           kind: 'bullets',
@@ -77,7 +83,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'In the solid, the ions are locked in place in a crystal lattice, so they cannot carry a current.', show: ['d.lat-ions', 'b.0'] },
+        { say: 'In the solid, the ions are locked in place in a crystal lattice, so they cannot carry a current.', show: ['step', 'd.lat-ions', 'b.0'] },
         { say: 'In water, polar water molecules crowd round the ions at the surface of the crystal.', show: ['d.lat-water', 'b.1'], focus: 'd.lat-water' },
         { say: 'The negative oxygen ends of the molecules face the positive ions, and the positive hydrogen ends face the negative ions.', show: 'b.2' },
         { say: 'They pull the ions away, one by one. Each ion then moves through the solution, surrounded by water molecules.', show: ['d.cat-ion', 'd.cat-water', 'd.an-ion', 'd.an-water', 'b.3'], focus: ['d.cat-water', 'd.an-water'] },
@@ -86,13 +92,13 @@ const video: Explainer = {
     {
       chapter: 'Dissociation',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'dissociation' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Dissociation', md: 'The separation of an ionic compound into its ions as it dissolves. A **dissociation equation** shows the solid compound on the left and the separate aqueous ions on the right.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{NaCl(s) -> Na+(aq) + Cl-(aq)}'] },
         { kind: 'text', id: 'fu', size: 'md', align: 'center', md: 'One **formula unit** is the smallest group of ions the formula describes: one $\\ce{Na+}$ and one $\\ce{Cl-}$.' },
       ],
       lines: [
-        { say: 'This separation of an ionic compound into its ions, as it dissolves, is called dissociation.', show: 'def' },
+        { say: 'This separation of an ionic compound into its ions, as it dissolves, is called dissociation.', show: ['step', 'def'] },
         { say: 'Its equation shows the solid on the left, and the separate aqueous ions on the right: solid sodium chloride gives aqueous sodium ions and chloride ions.', caption: 'Its equation shows the solid on the left, and the separate aqueous ions on the right: NaCl(s) → Na⁺(aq) + Cl⁻(aq).', show: 'm', focus: 'm' },
         { say: 'One formula unit is the smallest group of ions the formula describes. For sodium chloride, that is one sodium ion and one chloride ion.', show: 'fu' },
       ],
@@ -101,7 +107,7 @@ const video: Explainer = {
       chapter: 'Four steps',
       layout: 'split',
       leftWidth: 460,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'four steps' },
         {
           kind: 'bullets',
           id: 'st',
@@ -115,7 +121,7 @@ const video: Explainer = {
       ],
       right: [{ kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{Ca^2+} \\text{ and } \\ce{Cl-}', '\\ce{CaCl2(s) -> Ca^2+(aq) + 2Cl-(aq)}', '(+2) + 2 \\times (-1) = 0', '1 + 2 = 3\\ \\text{ions}'] }],
       lines: [
-        { say: 'To write a dissociation equation, follow four steps. Take calcium chloride.' },
+        { show: 'step', say: 'To write a dissociation equation, follow four steps. Take calcium chloride.' },
         { say: 'Step one: identify the ions, with their charges: the calcium ion, two plus, and the chloride ion, minus.', show: ['st.0', 'm.0'], focus: 'm.0' },
         { say: 'Step two: count each ion in one formula unit, and write the counts as coefficients. The subscript two means two chloride ions.', show: ['st.1', 'm.1'], focus: 'm.1' },
         { say: 'Step three: keep polyatomic ions whole. There are none here.', show: 'st.2' },
@@ -127,7 +133,7 @@ const video: Explainer = {
       chapter: 'Aluminium sulfate',
       layout: 'split',
       leftWidth: 420,
-      left: [ions],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'aluminium sulfate' }, ions],
       right: [
         {
           kind: 'math',
@@ -138,7 +144,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Now aluminium sulfate. Its ions are the aluminium ion, three plus, and the polyatomic sulfate ion, S O four, two minus.', caption: 'Now aluminium sulfate, Al₂(SO₄)₃. Its ions are the aluminium ion, Al³⁺, and the polyatomic sulfate ion, SO₄²⁻.', show: 'm.0', focus: 'm.0' },
+        { say: 'Now aluminium sulfate. Its ions are the aluminium ion, three plus, and the polyatomic sulfate ion, S O four, two minus.', caption: 'Now aluminium sulfate, Al₂(SO₄)₃. Its ions are the aluminium ion, Al³⁺, and the polyatomic sulfate ion, SO₄²⁻.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'The subscript two gives two aluminium ions. The three after the bracket gives three sulfate ions, each kept whole.', show: ['f.al', 'f.so4', 'm.1', 'm.2'], focus: ['m.1', 'm.2'] },
         { say: 'Check: two times plus three is plus six, and three times minus two is minus six. They add up to zero.', show: 'm.3', focus: 'm.3' },
         { say: 'So each formula unit releases five ions in all.', show: 'm.4', focus: ['m.4', 'f'] },
@@ -147,7 +153,7 @@ const video: Explainer = {
     {
       chapter: 'Polyatomic ions stay whole',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'polyatomic ions stay whole' },
         { kind: 'callout', id: 'mis', tone: 'mistake', title: 'Polyatomic ions stay whole', md: 'Do not split $\\ce{SO4^2-}$ into sulfur and oxygen, or join three sulfate ions into one. Each ion keeps its own charge; the number of ions is a coefficient.' },
         {
           kind: 'table',
@@ -161,7 +167,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Do not split the sulfate ion into sulfur and oxygen, or join the three sulfate ions into one. Each ion keeps its own charge, and the number of ions becomes a coefficient.', show: 'mis' },
+        { say: 'Do not split the sulfate ion into sulfur and oxygen, or join the three sulfate ions into one. Each ion keeps its own charge, and the number of ions becomes a coefficient.', show: ['step', 'mis'] },
         { say: 'The same steps give these. Magnesium nitrate releases one magnesium ion and two nitrate ions.', show: 't.0', focus: 't.0' },
         { say: 'Ammonium sulfate releases two ammonium ions and one sulfate ion.', show: 't.1', focus: 't.1' },
         { say: 'And potassium phosphate releases three potassium ions and one phosphate ion.', show: 't.2', focus: 't.2' },
@@ -186,26 +192,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'In water, polar water molecules pull the ions of a lattice apart: **dissociation**.',
-            'The subscripts become coefficients: $\\ce{CaCl2(s) -> Ca^2+(aq) + 2Cl-(aq)}$.',
-            'Polyatomic ions stay whole, and each ion keeps its own charge.',
-            'Check that the charges on the right add up to zero.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['polar water', '→', 'pulls ions apart'],
+            ['subscripts', '→', 'coefficients'],
+            ['polyatomic ions', '→', 'stay whole'],
+            ['charges', '→', { text: 'add to zero', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. In water, polar water molecules pull the ions of a lattice apart: dissociation.', show: 'sum.0' },
-        { say: 'In a dissociation equation, the subscripts of the formula become coefficients.', show: 'sum.1' },
-        { say: 'Polyatomic ions stay whole, and each ion keeps its own charge.', show: 'sum.2' },
-        { say: 'And the charges always add up to zero. In part four, you will count moles of ions, and see how acids form ions. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. In water, polar water molecules pull the ions of a lattice apart: dissociation.', show: ['step', 'recap.0'] },
+        { say: 'In a dissociation equation, the subscripts of the formula become coefficients.', show: 'recap.1' },
+        { say: 'Polyatomic ions stay whole, and each ion keeps its own charge.', show: 'recap.2' },
+        { say: 'And the charges always add up to zero.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the crystal',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the crystal', md: 'Water pulls the lattice apart.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['NaCl(s)', '→', { text: 'Na⁺(aq) + Cl⁻(aq)', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the crystal. In the solid, every ion is locked in the lattice, so none can move.', show: ['end', 'ans.0'] },
+        { say: 'In water, the slightly negative oxygens pull on sodium ions and the slightly positive hydrogens pull on chloride ions, until the lattice comes apart and the ions drift free. In part four, you will count moles of ions, and see how acids form ions. See you there!' },
       ],
     },
   ],

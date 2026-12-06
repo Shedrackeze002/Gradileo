@@ -31,6 +31,7 @@ const video: Explainer = {
   id: 'c30-3-4',
   lessonId: 'c30-3-4',
   title: 'Functional Groups, Part 1: Eight Families',
+  style: 'paper',
   thumbnailTitle: 'Eight Families',
   thumbnail: 'g',
   summary:
@@ -38,21 +39,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 1', title: 'Eight Families', subtitle: 'A small group of atoms that changes everything' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Functional groups', md: 'Sanitiser, vinegar, nail-polish remover.', question: 'What makes each one different?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['ethanol', '·', 'ethanoic acid', '·', 'propanone']] },
+      ],
       lines: [
-        { say: 'Hand sanitiser, vinegar and nail-polish remover are all small organic molecules: ethanol, ethanoic acid and propa-nohn. Each is a short carbon chain with a small group of atoms attached.', caption: 'Hand sanitiser, vinegar and nail-polish remover are all small organic molecules: ethanol, ethanoic acid and propanone. Each is a short carbon chain with a small group of atoms attached.', show: 'title' },
-        { say: 'In this lesson, you will meet these groups. This part shows the eight families. Part two tells the families with oxygen apart, part three names alcohols, haloalkanes and acids, and part four explains boiling points and solubility.' },
+        { say: 'Hand sanitiser, vinegar and nail-polish remover are all small organic molecules.', show: 'hook' },
+        { say: 'Each is a short carbon chain with a small group of atoms attached.', show: 'x' },
+        { say: 'Why does that small group change everything?', show: 'hook.question' },
+        { say: 'By the end of this part, you will meet eight families and their functional groups.' },
       ],
     },
     {
       chapter: 'Functional groups',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'functional groups' },
         pair,
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Functional group', md: 'An atom or group of atoms that gives an organic molecule its typical **properties and reactions**. The same group means the same **family**.' },
       ],
       lines: [
-        { say: 'Ethane and ethanol both have a chain of two carbon atoms. But ethane is a gas, while ethanol is a liquid that mixes with water.', show: ['e.ethane', 'e.ethanol'] },
+        { say: 'Ethane and ethanol both have a chain of two carbon atoms. But ethane is a gas, while ethanol is a liquid that mixes with water.', show: ['step', 'e.ethane', 'e.ethanol'] },
         { say: 'The difference is one small group of atoms: the O H group of ethanol.', caption: 'The difference is one small group of atoms: the OH group of ethanol.', focus: ['e.ol-a3', 'e.ol-a4'] },
         { say: 'A group like this is called a functional group: an atom or group of atoms that gives an organic molecule its typical properties and reactions.', show: 'def' },
         { say: 'Compounds with the same functional group belong to the same family, and behave alike.' },
@@ -61,9 +67,9 @@ const video: Explainer = {
     {
       chapter: 'Swapping in a group, up close',
       layout: 'center',
-      main: [swapGroups('sg')],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'swapping in a group, up close' }, swapGroups('sg')],
       lines: [
-        { say: 'Here is the idea up close. Start with ethane, an alkane.', show: 'sg' },
+        { say: 'Here is the idea up close. Start with ethane, an alkane.', show: ['step', 'sg'] },
         { say: 'Replace one hydrogen atom with an O H group, a hydroxyl group, and the molecule becomes ethanol, an alcohol.', caption: 'Replace one hydrogen atom with an OH group, a hydroxyl group, and the molecule becomes ethanol, an alcohol.', play: 'sg.oh' },
         { say: 'Put a chlorine atom there instead, and it becomes chloroethane, a haloalkane. The group decides the family.', play: 'sg.cl' },
       ],
@@ -71,7 +77,7 @@ const video: Explainer = {
     {
       chapter: 'Eight families',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'eight families' },
         {
           kind: 'table',
           id: 't',
@@ -89,7 +95,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here are the eight families. Alcohols have a hydroxyl group, O H, as in ethanol. Haloalkanes have a halogen atom, named with a prefix such as chloro, as in chloroethane.', caption: 'Here are the eight families. Alcohols have a hydroxyl group, –OH, as in ethanol. Haloalkanes have a halogen atom, named with a prefix such as chloro-, as in chloroethane.', show: ['t.0', 't.1'], focus: ['t.0', 't.1'] },
+        { say: 'Here are the eight families. Alcohols have a hydroxyl group, O H, as in ethanol. Haloalkanes have a halogen atom, named with a prefix such as chloro, as in chloroethane.', caption: 'Here are the eight families. Alcohols have a hydroxyl group, –OH, as in ethanol. Haloalkanes have a halogen atom, named with a prefix such as chloro-, as in chloroethane.', show: ['step', 't.0', 't.1'], focus: ['t.0', 't.1'] },
         { say: 'Carboxylic acids have a carboxyl group, C O O H, as in ethanoic acid, the acid in vinegar. Esters have a C O O link between two carbon chains, as in methyl ethanoate.', caption: 'Carboxylic acids have a carboxyl group, –COOH, as in ethanoic acid, the acid in vinegar. Esters have a –COO– link between two carbon chains, as in methyl ethanoate.', show: ['t.2', 't.3'], focus: ['t.2', 't.3'] },
         { say: 'Aldehydes have a C H O group at the end of the chain, as in ethanal. Ketones have a carbon-oxygen double bond inside the chain, as in propa-nohn.', caption: 'Aldehydes have a –CHO group at the end of the chain, as in ethanal. Ketones have a C=O inside the chain, as in propanone.', show: ['t.4', 't.5'], focus: ['t.4', 't.5'] },
         { say: 'Ethers have an oxygen atom between two carbon chains, as in methoxy-methane. And amines have an amino group, N H two, as in methanamine.', caption: 'Ethers have an oxygen atom between two carbon chains, as in methoxymethane. And amines have an amino group, –NH₂, as in methanamine.', show: ['t.6', 't.7'], focus: ['t.6', 't.7'] },
@@ -99,13 +105,13 @@ const video: Explainer = {
       chapter: 'Hydroxyl and carboxyl groups',
       layout: 'split',
       leftWidth: 560,
-      left: [groups],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'hydroxyl and carboxyl groups' }, groups],
       right: [
         { kind: 'callout', id: 'oh', tone: 'definition', title: 'Hydroxyl group', md: '$\\ce{-OH}$: an oxygen bonded to a hydrogen and to a carbon of the chain. It makes an **alcohol**.' },
         { kind: 'callout', id: 'cooh', tone: 'definition', title: 'Carboxyl group', md: '$\\ce{-COOH}$: a carbon with a double bond to one oxygen and a single bond to an $\\ce{-OH}$. It makes a **carboxylic acid**.' },
       ],
       lines: [
-        { say: 'Two groups deserve a closer look. The hydroxyl group is an oxygen atom bonded to a hydrogen atom, and to a carbon of the chain. It makes a compound an alcohol.', show: [...ETHANOL, 'oh'], focus: ['g.ol-a3', 'g.ol-a4'] },
+        { say: 'Two groups deserve a closer look. The hydroxyl group is an oxygen atom bonded to a hydrogen atom, and to a carbon of the chain. It makes a compound an alcohol.', show: ['step', ...ETHANOL, 'oh'], focus: ['g.ol-a3', 'g.ol-a4'] },
         { say: 'The carboxyl group is a carbon atom with a double bond to one oxygen, and a single bond to an O H group.', caption: 'The carboxyl group is a carbon atom with a double bond to one oxygen, and a single bond to an –OH group.', show: [...ACID, 'cooh'], focus: ['g.ac-a2', 'g.ac-a2-up', 'g.ac-a3', 'g.ac-a4'] },
         { say: 'It makes a compound a carboxylic acid. The hydrogen of its O H can be given away, which makes the compound acidic.', caption: 'It makes a compound a carboxylic acid. The hydrogen of its –OH can be given away, which makes the compound acidic.', focus: 'g.ac-a4' },
       ],
@@ -129,24 +135,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **functional group** gives a family its properties and reactions.',
-            'Alcohol $\\ce{-OH}$, haloalkane (a halogen), carboxylic acid $\\ce{-COOH}$, ester $\\ce{-COO-{}}$.',
-            'Aldehyde $\\ce{-CHO}$, ketone $\\ce{-CO-{}}$, ether $\\ce{-O-{}}$, amine $\\ce{-NH2}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['functional group', '→', 'the family’s behaviour'],
+            ['–OH', '·', '–X', '·', '–COOH', '·', '–COO–'],
+            ['C=O', '·', 'C–O–C', '·', { text: '–NH₂', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A functional group gives a family of compounds its properties and reactions.', show: 'sum.0' },
-        { say: 'Alcohols have a hydroxyl group, haloalkanes a halogen atom, carboxylic acids a carboxyl group, and esters a C O O link.', caption: 'Alcohols have a hydroxyl group, haloalkanes a halogen atom, carboxylic acids a carboxyl group, and esters a –COO– link.', show: 'sum.1' },
-        { say: 'Aldehydes and ketones have a carbon-oxygen double bond, ethers an oxygen between two chains, and amines an amino group. In part two, you will tell the families with oxygen apart. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A functional group gives a family of compounds its properties and reactions.', show: ['step', 'recap.0'] },
+        { say: 'Alcohols have a hydroxyl group, haloalkanes a halogen atom, carboxylic acids a carboxyl group, and esters a C O O link.', caption: 'Alcohols have a hydroxyl group, haloalkanes a halogen atom, carboxylic acids a carboxyl group, and esters a –COO– link.', show: 'recap.1' },
+        { say: 'Aldehydes and ketones have a carbon-oxygen double bond, ethers an oxygen between two chains, and amines an amino group.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the three bottles',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the three bottles', md: 'One group, one family each.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['–OH', '·', '–COOH', '·', { text: 'C=O', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the three bottles. The sanitiser has a hydroxyl group, so it is an alcohol, and the vinegar has a carboxyl group, so it is an acid.', show: ['end', 'ans.0'] },
+        { say: 'The nail-polish remover has a carbon-oxygen double bond inside its chain, so it is a ketone. In part two, you will tell the families with oxygen apart. See you there!' },
       ],
     },
   ],

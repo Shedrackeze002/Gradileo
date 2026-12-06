@@ -9,22 +9,28 @@ const video: Explainer = {
   id: 'mx-14-5',
   lessonId: 'mx-14-5',
   title: 'The Binomial Distribution',
+  style: 'paper',
   thumbnail: 'bg',
   summary: 'X ~ B(n, p) counts the successes in n independent trials, each with the same probability of success p, and P(X = r) = nCr pʳ(1 − p)ⁿ⁻ʳ. For X ~ B(10, 0.3), P(X = 3) ≈ 0.2668. Cumulative probabilities add up from 0: P(X ≥ 3) = 1 − P(X ≤ 2) ≈ 0.6172.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Statistics: Sampling, Data and the Binomial Distribution', title: 'The Binomial Distribution', subtitle: 'Counting successes' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The binomial distribution', md: 'A player scores each free throw with probability 0.3.', question: 'What are the chances of exactly 3 baskets in 10?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['n = 10', '·', 'p = 0.3']] },
+      ],
       lines: [
-        { say: 'A basketball player takes ten free throws, and scores each one with probability zero point three. The number scored could be anything from zero to ten.', show: 'title' },
-        { say: 'The binomial distribution gives the probability of each. In this video, you will learn when it applies, and how to find exact and cumulative probabilities.' },
+        { say: 'A basketball player takes ten free throws.', show: 'hook' },
+        { say: 'Each one goes in with probability nought point three, whatever happened before.', show: 'x' },
+        { say: 'The number scored could be anything from nought to ten. So what are the chances of exactly three baskets?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know when the binomial distribution applies, and how to find exact and cumulative probabilities.' },
       ],
     },
     {
       chapter: 'When it applies',
       layout: 'split',
       leftWidth: 620,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'when it applies' },
         figure('bg', [barGraph({ categories: probs.map((_, r) => String(r)), values: probs, max: 0.3, step: 0.1, height: 5, titles: { y: 'Probability' } })], 420),
       ],
       right: [
@@ -32,7 +38,7 @@ const video: Explainer = {
         { kind: 'bullets', id: 'c', items: ['the number of trials $n$ is fixed;', 'each trial is a success or a failure;', 'the probability $p$ is the same each time;', 'the trials are independent.'] },
       ],
       lines: [
-        { say: 'A random variable X has a binomial distribution, written X is B of n, p, when it counts the successes in n trials, under four conditions.', show: 'def' },
+        { say: 'A random variable X has a binomial distribution, written X is B of n, p, when it counts the successes in n trials, under four conditions.', show: ['step', 'def'] },
         { say: 'There is a fixed number of trials, n. Each trial has two outcomes: success or failure.', show: ['c.0', 'c.1'], focus: ['c.0', 'c.1'] },
         { say: 'The probability of success, p, is the same for every trial. And the trials are independent.', show: ['c.2', 'c.3'], focus: ['c.2', 'c.3'] },
         { say: 'Here is the distribution for the ten free throws. Three successes is the most likely result, and ten successes is almost impossible.', show: ['bg.scale', ...probs.map((_, r) => `bg.b${r}`)] },
@@ -42,12 +48,12 @@ const video: Explainer = {
     {
       chapter: 'An exact probability',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'an exact probability' },
         { kind: 'math', id: 'f', size: 'lg', lines: ['P(X = r) = \\binom{n}{r} p^r (1 - p)^{n - r}'] },
         { kind: 'math', id: 'm', size: 'lg', lines: ['P(X = 3) = \\binom{10}{3}(0.3)^3(0.7)^7', '= 120 \\times 0.027 \\times 0.08235\\ldots \\approx 0.2668'] },
       ],
       lines: [
-        { say: 'The probability of exactly r successes is n choose r, times p to the power r, times one minus p to the power n minus r.', show: 'f', focus: 'f' },
+        { say: 'The probability of exactly r successes is n choose r, times p to the power r, times one minus p to the power n minus r.', show: ['step', 'f'], focus: 'f' },
         { say: 'p to the r, times one minus p to the n minus r, is the probability of one particular order of r successes and the rest failures. n choose r counts how many such orders there are.' },
         { say: 'For the free throws, X is B of ten, zero point three. The probability of exactly three is ten choose three, times zero point three cubed, times zero point seven to the power seven.', show: 'm.0', focus: 'm.0' },
         { say: 'Ten choose three is one hundred twenty, so the probability is about zero point two six six eight.', show: 'm.1', focus: 'm.1' },
@@ -56,12 +62,12 @@ const video: Explainer = {
     {
       chapter: 'Cumulative probabilities',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'cumulative probabilities' },
         { kind: 'bullets', id: 'r', items: ['$P(X \\ge r) = 1 - P(X \\le r - 1)$', '$P(X > r) = 1 - P(X \\le r)$', '$P(a \\le X \\le b) = P(X \\le b) - P(X \\le a - 1)$'] },
         { kind: 'math', id: 'm', size: 'lg', lines: ['P(X \\ge 3) = 1 - P(X \\le 2)', '= 1 - (0.0282 + 0.1211 + 0.2335)', '\\approx 0.6172'] },
       ],
       lines: [
-        { say: 'A cumulative probability, such as X is at most r, adds the probabilities from zero up to r. Calculators find these directly. Other forms are turned into at most.', show: 'r.0' },
+        { say: 'A cumulative probability, such as X is at most r, adds the probabilities from zero up to r. Calculators find these directly. Other forms are turned into at most.', show: ['step', 'r.0'] },
         { say: 'At least r is one minus at most r minus one. More than r is one minus at most r. And a range is the difference of two cumulative probabilities.', show: ['r.1', 'r.2'] },
         { say: 'For the free throws, find the probability of at least three. That is one minus the probability of at most two.', show: 'm.0', focus: 'm.0' },
         { say: 'At most two is zero, one or two successes: about zero point three eight two eight. So at least three is about zero point six one seven two.', show: ['m.1', 'm.2'], focus: 'm.2' },
@@ -87,21 +93,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['$\\mathrm{B}(n, p)$: $n$ independent trials, each with success probability $p$.', '$P(X = r) = \\dbinom{n}{r}p^r(1 - p)^{n - r}$.', '$P(X \\ge r) = 1 - P(X \\le r - 1)$.', '“At least one” is $1 - P(X = 0)$.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['n independent trials', '·', 'same p', '→', 'binomial'],
+            ['P(X = r)', '=', 'ⁿCᵣ pʳ (1 − p)ⁿ⁻ʳ'],
+            ['P(X ≥ r)', '=', '1 − P(X ≤ r − 1)'],
+            ['at least one', '=', { text: '1 − P(none)', on: true }],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The binomial distribution counts successes in n independent trials, each with the same probability p.', show: 'sum.0' },
-        { say: 'The probability of exactly r successes is n choose r, p to the r, one minus p to the n minus r.', show: 'sum.1' },
-        { say: 'At least r is one minus at most r minus one.', show: 'sum.2' },
-        { say: 'And at least one is one minus the probability of none. In the next lesson, we use the binomial distribution to test a claim. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. The binomial distribution counts successes in n independent trials, each with the same probability p.', show: ['step', 'recap.0'] },
+        { say: 'The probability of exactly r successes is n choose r, p to the r, one minus p to the n minus r.', show: 'recap.1' },
+        { say: 'At least r is one minus at most r minus one.', show: 'recap.2' },
+        { say: 'And at least one is one minus the probability of none.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the free throws',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the free throws', md: 'About 0.267.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['¹⁰C₃ × 0.3³ × 0.7⁷', '≈', { text: '0.267', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the free throws. There are ten choose three, which is a hundred and twenty, ways to pick which three go in.', show: ['end', 'ans.0'] },
+        { say: 'Each of those ways has probability nought point three cubed, times nought point seven to the power seven.' },
+        { say: 'Multiply, and the chance of exactly three baskets is about nought point two six seven, the most likely single result. In the next lesson, we use the binomial distribution to test a claim. See you there!' },
       ],
     },
   ],

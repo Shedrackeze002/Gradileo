@@ -6,22 +6,28 @@ const video: Explainer = {
   id: 'cx-17-4',
   lessonId: 'cx-17-4',
   title: 'Sulfur, Sulfur Dioxide and Sulfuric Acid',
+  style: 'paper',
   thumbnail: 'ct',
   summary:
     'Rhombic sulfur is stable below 96 °C and monoclinic sulfur above it, and plastic sulfur forms when boiling sulfur is poured into cold water. Sulfur dioxide is made from a sulfite and dilute acid; it is an acidic, choking gas and a reducing agent that turns acidified dichromate green. The Contact process joins sulfur dioxide and oxygen over vanadium(V) oxide at about 450 °C, and sulfuric acid acts as an acid, an oxidising agent, a dehydrating agent and a drying agent.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Non-metals and Their Compounds', title: 'Sulfur, Sulfur Dioxide and Sulfuric Acid', subtitle: 'The most made chemical in the world' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Sulfur and sulfuric acid', md: 'A yellow solid near volcanoes.', question: 'Why is its acid so important?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['S', '→', 'SO₂', '→', 'SO₃', '→', 'H₂SO₄']] },
+      ],
       lines: [
-        { say: 'Sulfur is a yellow solid found near volcanoes, and its acid, sulfuric acid, is made in larger amounts than any other chemical.', show: 'title' },
-        { say: 'In this lesson, you will describe the forms of sulfur, sulfur dioxide, the Contact process, and the four ways sulfuric acid acts.' },
+        { say: 'Sulfur is a yellow solid found near volcanoes.', show: 'hook' },
+        { say: 'Its acid, sulfuric acid, is made in larger amounts than any other chemical.', show: 'x' },
+        { say: 'How is it made, and what makes it so useful?', show: 'hook.question' },
+        { say: 'By the end of this lesson, you will describe sulfur, sulfur dioxide, the Contact process, and sulfuric acid.' },
       ],
     },
     {
       chapter: 'Allotropes of sulfur',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'allotropes of sulfur' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Allotropes', md: 'Different forms of the same element in the same physical state.' },
         {
           kind: 'table',
@@ -31,16 +37,16 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Allotropes are different forms of the same element in the same physical state. Sulfur has two crystal forms.', show: 'def' },
+        { say: 'Allotropes are different forms of the same element in the same physical state. Sulfur has two crystal forms.', show: ['step', 'def'] },
         { say: 'Rhombic sulfur is stable below ninety-six degrees, and monoclinic sulfur above it. Boiling sulfur poured into cold water gives soft, rubbery plastic sulfur, made of long tangled chains.', caption: 'Rhombic sulfur is stable below 96 °C, and monoclinic sulfur above it. Boiling sulfur poured into cold water gives soft, rubbery plastic sulfur, made of long tangled chains.', show: 't' },
       ],
     },
     {
       chapter: 'Burning sulfur',
       layout: 'center',
-      main: [sulfurToAcid('sa', 420)],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'burning sulfur' }, sulfurToAcid('sa', 420)],
       lines: [
-        { say: 'Here is a sulfur atom, an oxygen molecule, and a water molecule in the air, up close.', show: 'sa' },
+        { say: 'Here is a sulfur atom, an oxygen molecule, and a water molecule in the air, up close.', show: ['step', 'sa'] },
         { say: 'The sulfur burns, taking both oxygen atoms, to make sulfur dioxide.', play: 'sa.burn' },
         { say: 'Sulfur dioxide is an acidic oxide. With water it makes sulfurous acid, which is why sulfur dioxide from burning fuels causes acid rain.', play: 'sa.rain' },
       ],
@@ -48,12 +54,12 @@ const video: Explainer = {
     {
       chapter: 'Sulfur dioxide',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'sulfur dioxide' },
         { kind: 'math', id: 'm', size: 'md', lines: ['\\ce{Na2SO3 + 2HCl -> 2NaCl + H2O + SO2}'] },
         { kind: 'bullets', id: 'b', items: ['Colourless, choking, denser than air, soluble.', 'A **reducing agent**: turns orange acidified dichromate **green**.', 'Bleaches flowers by reduction; the colour slowly returns.', 'Uses: preserving fruit juice, bleaching wood pulp, making sulfuric acid.'] },
       ],
       lines: [
-        { say: 'In the laboratory, sulfur dioxide is made by warming sodium sulfite with dilute hydrochloric acid. It is a colourless, choking gas, denser than air.', show: ['m', 'b.0'] },
+        { say: 'In the laboratory, sulfur dioxide is made by warming sodium sulfite with dilute hydrochloric acid. It is a colourless, choking gas, denser than air.', show: ['step', 'm', 'b.0'] },
         { say: 'It is a reducing agent, so it turns orange acidified potassium dichromate green, which is its test. It bleaches by reduction, so the colour slowly comes back in air.', show: ['b.1', 'b.2'] },
         { say: 'It is used to preserve fruit juices, to bleach wood pulp, and above all to make sulfuric acid.', show: 'b.3' },
       ],
@@ -61,12 +67,12 @@ const video: Explainer = {
     {
       chapter: 'The Contact process',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the Contact process' },
         reaction('ct', { from: [{ t: 'SO2', n: 2 }, { t: 'O2' }], to: [{ t: 'SO3', n: 2 }], counts: true, height: 300 }),
         { kind: 'text', id: 'c', size: 'md', md: 'Vanadium(V) oxide catalyst, about **450 °C**, 1 to 2 atmospheres.' },
       ],
       lines: [
-        { say: 'In the Contact process, sulfur is burned to sulfur dioxide. Then two sulfur dioxide molecules and one oxygen molecule join to make two sulfur trioxide molecules.', show: 'ct', play: 'ct.go' },
+        { say: 'In the Contact process, sulfur is burned to sulfur dioxide. Then two sulfur dioxide molecules and one oxygen molecule join to make two sulfur trioxide molecules.', show: ['step', 'ct'], play: 'ct.go' },
         { say: 'This happens over a vanadium five oxide catalyst at about four hundred fifty degrees and one to two atmospheres. The yield is already high, so expensive high pressure is not worth it.', caption: 'This happens over a vanadium(V) oxide catalyst at about 450 °C and 1 to 2 atmospheres. The yield is already high, so expensive high pressure is not worth it.', show: 'c' },
         { say: 'The sulfur trioxide is absorbed in concentrated sulfuric acid to make oleum, which is then diluted. Water is not used directly, because it makes a fine acid mist that is hard to collect.' },
       ],
@@ -74,7 +80,7 @@ const video: Explainer = {
     {
       chapter: 'How sulfuric acid acts',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'how sulfuric acid acts' },
         {
           kind: 'table',
           id: 't',
@@ -88,7 +94,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Dilute sulfuric acid behaves as a typical acid. Hot and concentrated, it is an oxidising agent, and even reacts with copper, giving sulfur dioxide.', show: ['t.0', 't.1'] },
+        { say: 'Dilute sulfuric acid behaves as a typical acid. Hot and concentrated, it is an oxidising agent, and even reacts with copper, giving sulfur dioxide.', show: ['step', 't.0', 't.1'] },
         { say: 'Concentrated, it is a dehydrating agent, pulling the elements of water out of sugar to leave black carbon. And it is a drying agent, removing water that is only mixed with a gas.', show: ['t.2', 't.3'] },
       ],
     },
@@ -111,26 +117,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Rhombic sulfur below 96 °C, monoclinic above; plastic sulfur in cold water.',
-            'SO₂: acidic, choking, a reducing agent that turns dichromate green.',
-            'Contact process: 2SO₂ + O₂ ⇌ 2SO₃ over V₂O₅ at about 450 °C.',
-            'Sulfuric acid: an acid, an oxidising, a dehydrating and a drying agent.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['rhombic', '<96 °C', '·', 'monoclinic', '>96 °C'],
+            ['SO₂', '→', 'acidic · reducing'],
+            ['SO₂ + O₂', '→', 'V₂O₅ · 450 °C'],
+            ['acid · oxidiser · dehydrator · drier'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Rhombic sulfur is stable below ninety-six degrees, monoclinic above, and plastic sulfur forms in cold water.', caption: 'Let’s sum up. Rhombic sulfur is stable below 96 °C, monoclinic above, and plastic sulfur forms in cold water.', show: 'sum.0' },
-        { say: 'Sulfur dioxide is an acidic, choking gas and a reducing agent that turns dichromate green.', show: 'sum.1' },
-        { say: 'The Contact process joins sulfur dioxide and oxygen over vanadium five oxide at about four hundred fifty degrees.', caption: 'The Contact process joins sulfur dioxide and oxygen over vanadium(V) oxide at about 450 °C.', show: 'sum.2' },
-        { say: 'And sulfuric acid acts as an acid, an oxidising agent, a dehydrating agent and a drying agent.', show: 'sum.3' },
+        { say: 'So, to recap. Rhombic sulfur is stable below ninety-six degrees, monoclinic above, and plastic sulfur forms in cold water.', caption: 'So, to recap. Rhombic sulfur is stable below 96 °C, monoclinic above, and plastic sulfur forms in cold water.', show: ['step', 'recap.0'] },
+        { say: 'Sulfur dioxide is an acidic, choking gas and a reducing agent that turns dichromate green.', show: 'recap.1' },
+        { say: 'The Contact process joins sulfur dioxide and oxygen over vanadium five oxide at about four hundred fifty degrees.', caption: 'The Contact process joins sulfur dioxide and oxygen over vanadium(V) oxide at about 450 °C.', show: 'recap.2' },
+        { say: 'And sulfuric acid acts as an acid, an oxidising agent, a dehydrating agent and a drying agent.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the acid',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the acid', md: 'Four jobs in one.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['H₂SO₄', '→', { text: 'four ways', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to sulfuric acid. It acts as an acid, an oxidising agent, a dehydrating agent and a drying agent.', show: ['end', 'ans.0'] },
+        { say: 'That range of jobs is why industry makes more of it than of anything else.' },
       ],
     },
   ],

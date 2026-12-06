@@ -25,6 +25,7 @@ const video: Explainer = {
   id: 'c20-1-8-c',
   lessonId: 'c20-1-8',
   title: 'Intermolecular Forces, Part 3: Hydrogen Bonds',
+  style: 'paper',
   thumbnailTitle: 'Hydrogen Bonds',
   thumbnail: 'm',
   summary:
@@ -32,23 +33,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 3', title: 'Hydrogen Bonds', subtitle: 'The strongest of the three' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Hydrogen bonds', md: 'Water clings to itself far more than its size suggests.', question: 'What special attraction does it have?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['H₂O', '→', 'small', '·', 'sticky']] },
+      ],
       lines: [
-        { say: 'Water molecules cling to each other far more tightly than their size suggests. The reason is a special attraction called a hydrogen bond.', show: 'title' },
-        { say: 'In this part, you will see when hydrogen bonds form, which molecules have them, and how the three forces add up.' },
+        { say: 'Water molecules cling to each other far more tightly than their size suggests.', show: 'hook' },
+        { say: 'It takes a lot of energy to boil water, and insects can walk on its surface.', show: 'x' },
+        { say: 'So what special attraction does water have?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see when hydrogen bonds form, and how strong they are.' },
       ],
     },
     {
       chapter: 'Hydrogen on N, O or F',
       layout: 'split',
       leftWidth: 600,
-      left: [hbonds()],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'hydrogen on N, O or F' }, hbonds()],
       right: [
         { kind: 'text', id: 'en', size: 'md', md: 'Electronegativity: N $3.0$, O $3.4$, F $4.0$.' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Hydrogen bond', md: 'The attraction between H bonded directly to N, O or F in one molecule and a lone pair on an N, O or F atom of another molecule.' },
       ],
       lines: [
-        { say: 'Something special happens when hydrogen is bonded directly to nitrogen, oxygen or fluorine. These atoms are so electronegative that they pull the shared electrons well away from the small hydrogen atom, leaving it strongly delta plus.', caption: 'Something special happens when hydrogen is bonded directly to nitrogen, oxygen or fluorine. These atoms are so electronegative that they pull the shared electrons well away from the small hydrogen atom, leaving it strongly δ+.', show: ['m.w0-mol', 'm.w0-lp1', 'm.w0-lp2', 'm.plus', 'en'], focus: 'm.plus' },
+        { say: 'Something special happens when hydrogen is bonded directly to nitrogen, oxygen or fluorine. These atoms are so electronegative that they pull the shared electrons well away from the small hydrogen atom, leaving it strongly delta plus.', caption: 'Something special happens when hydrogen is bonded directly to nitrogen, oxygen or fluorine. These atoms are so electronegative that they pull the shared electrons well away from the small hydrogen atom, leaving it strongly δ+.', show: ['step', 'm.w0-mol', 'm.w0-lp1', 'm.w0-lp2', 'm.plus', 'en'], focus: 'm.plus' },
         { say: 'That hydrogen is strongly attracted to a lone pair on a nitrogen, oxygen or fluorine atom of a neighbouring molecule. This attraction is called a hydrogen bond.', show: ['m.w4-mol', 'm.minus', 'm.hb4', 'def'], focus: 'm.hb4' },
         { say: 'For molecules of similar size, hydrogen bonds are the strongest of the three intermolecular forces.' },
       ],
@@ -56,14 +62,14 @@ const video: Explainer = {
     {
       chapter: 'Water and hydrogen sulfide',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'water and hydrogen sulfide' },
         sameTemperature('ws', 0.55, [
           { id: 's', label: 'hydrogen sulfide, H₂S', bond: 0.5, tone: 'theta' },
           { id: 'w', label: 'water, H₂O', bond: 1.3, tone: 'adj' },
         ], 400),
       ],
       lines: [
-        { say: 'See what hydrogen bonds do. Here are hydrogen sulfide and water at room temperature, each ball standing for a molecule. A hydrogen sulfide molecule even has more electrons than a water molecule.', show: ['ws', 'ws.labels', 'ws.thermo'] },
+        { say: 'See what hydrogen bonds do. Here are hydrogen sulfide and water at room temperature, each ball standing for a molecule. A hydrogen sulfide molecule even has more electrons than a water molecule.', show: ['step', 'ws', 'ws.labels', 'ws.thermo'] },
         { say: 'Yet hydrogen sulfide is a gas: its molecules fly freely apart. Water molecules are held by hydrogen bonds as well, so at the same temperature they cling together as a liquid.', focus: 'ws.w' },
       ],
     },
@@ -71,7 +77,7 @@ const video: Explainer = {
       chapter: 'Up to four per water molecule',
       layout: 'split',
       leftWidth: 600,
-      left: [hbonds()],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'up to four per water molecule' }, hbonds()],
       right: [
         {
           kind: 'bullets',
@@ -80,7 +86,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Water, ammonia, hydrogen fluoride and methanol all form hydrogen bonds.', show: ['m.w0-mol', 'm.w0-lp1', 'm.w0-lp2', 'b.0'] },
+        { say: 'Water, ammonia, hydrogen fluoride and methanol all form hydrogen bonds.', show: ['step', 'm.w0-mol', 'm.w0-lp1', 'm.w0-lp2', 'b.0'] },
         { say: 'Each water molecule can form up to four: two through its hydrogen atoms, and two through the lone pairs on its oxygen.', show: ['m.w1-mol', 'm.w2-mol', 'm.w3-mol', 'm.w4-mol', 'm.hb1', 'm.hb2', 'm.hb3', 'm.hb4', 'b.1'], focus: ['m.hb1', 'm.hb2', 'm.hb3', 'm.hb4'] },
         { say: 'Despite its name, a hydrogen bond is an intermolecular force, not a covalent bond. It is much weaker than the covalent oxygen–hydrogen bond inside a water molecule.', show: 'b.2', focus: 'b.2' },
       ],
@@ -88,19 +94,19 @@ const video: Explainer = {
     {
       chapter: 'Not every hydrogen',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'not every hydrogen' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: '“It contains hydrogen, so it forms hydrogen bonds”', md: 'The hydrogen must be bonded **directly to N, O or F**. $\\ce{CH4}$, $\\ce{H2S}$ and $\\ce{HCl}$ contain hydrogen but form no hydrogen bonds.' },
         { kind: 'text', id: 'meoh', size: 'md', align: 'center', md: 'In methanol, $\\ce{CH3OH}$, only the H on the O forms hydrogen bonds; the three on the C cannot.' },
       ],
       lines: [
-        { say: 'Watch out: the hydrogen must be bonded directly to nitrogen, oxygen or fluorine. Methane, hydrogen sulfide and hydrogen chloride all contain hydrogen, but they form no hydrogen bonds.', show: 'oops' },
+        { say: 'Watch out: the hydrogen must be bonded directly to nitrogen, oxygen or fluorine. Methane, hydrogen sulfide and hydrogen chloride all contain hydrogen, but they form no hydrogen bonds.', show: ['step', 'oops'] },
         { say: 'In methanol, C H three O H, only the hydrogen on the oxygen can form hydrogen bonds. The three on the carbon cannot.', caption: 'In methanol, CH₃OH, only the hydrogen on the oxygen can form hydrogen bonds. The three on the carbon cannot.', show: 'meoh' },
       ],
     },
     {
       chapter: 'The forces add up',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the forces add up' },
         {
           kind: 'table',
           id: 't',
@@ -113,7 +119,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The forces add up. Every molecule has London dispersion forces. Polar molecules also have dipole–dipole forces, and molecules with hydrogen on nitrogen, oxygen or fluorine have hydrogen bonds as well.' },
+        { show: 'step', say: 'The forces add up. Every molecule has London dispersion forces. Polar molecules also have dipole–dipole forces, and molecules with hydrogen on nitrogen, oxygen or fluorine have hydrogen bonds as well.' },
         { say: 'Methane has London forces only. Hydrogen chloride has London and dipole–dipole forces.', show: ['t.0', 't.1'], focus: ['t.0', 't.1'] },
         { say: 'And ammonia has all three. It is trigonal pyramidal, so it is polar, and each hydrogen is bonded to nitrogen, which has a lone pair.', show: 't.2', focus: 't.2' },
       ],
@@ -137,24 +143,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **hydrogen bond**: H bonded to N, O or F, attracted to a lone pair on an N, O or F of another molecule.',
-            'The strongest of the three forces for molecules of similar size, but much weaker than a covalent bond.',
-            'The forces add up: London for all, dipole–dipole for polar molecules, hydrogen bonds for H on N, O or F.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['H on N, O, F', '→', 'lone pair on N, O, F'],
+            ['strongest of the three', '·', 'weaker than covalent'],
+            ['forces', '→', { text: 'add up', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A hydrogen bond forms when hydrogen bonded to nitrogen, oxygen or fluorine is attracted to a lone pair on one of those atoms in another molecule.', show: 'sum.0' },
-        { say: 'It is the strongest of the three forces for molecules of similar size, but much weaker than a covalent bond.', show: 'sum.1' },
-        { say: 'And the forces add up. In part four, you will use them to compare boiling points. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A hydrogen bond forms when hydrogen bonded to nitrogen, oxygen or fluorine is attracted to a lone pair on one of those atoms in another molecule.', show: ['step', 'recap.0'] },
+        { say: 'It is the strongest of the three forces for molecules of similar size, but much weaker than a covalent bond.', show: 'recap.1' },
+        { say: 'And the forces add up.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to water',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to water', md: 'Water makes hydrogen bonds.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['O—H ··· O', '→', { text: 'up to 4 per molecule', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to water. Its hydrogens are bonded to oxygen, so they are strongly delta plus, and they are attracted to lone pairs on neighbouring oxygens. These are hydrogen bonds.', show: ['end', 'ans.0'] },
+        { say: 'Each water molecule can make up to four of them, which is why water holds together so tightly for such a small molecule. In part four, you will use them to compare boiling points. See you there!' },
       ],
     },
   ],

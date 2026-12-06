@@ -30,6 +30,7 @@ const video: Explainer = {
   id: 'c30-1-1-d',
   lessonId: 'c30-1-1',
   title: 'Energy in Chemical Systems, Part 4: Bonds Broken and Bonds Formed',
+  style: 'paper',
   thumbnailTitle: 'Bonds Broken and Bonds Formed',
   thumbnail: 'bonds',
   summary:
@@ -37,22 +38,27 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 4', title: 'Bonds Broken and Bonds Formed', subtitle: 'Where the energy of a reaction comes from' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Bonds and energy', md: 'Some reactions give energy out, some take it in.', question: 'Why the difference?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['break bonds', '→', 'absorb'], ['form bonds', '→', 'release']] },
+      ],
       lines: [
-        { say: 'Why do some reactions release energy, while others absorb it? The answer lies in the chemical bonds.', show: 'title' },
-        { say: 'In this part, you will explain energy changes with the bonds that break and form, and estimate delta H from bond energies.', caption: 'In this part, you will explain energy changes with the bonds that break and form, and estimate ΔH from bond energies.' },
+        { say: 'Some reactions give out energy, while others take it in.', show: 'hook' },
+        { say: 'Every reaction breaks some bonds and forms new ones.', show: 'x' },
+        { say: 'Why do some reactions release energy, while others absorb it?', show: 'hook.question' },
+        { say: 'By the end of this part, you will explain energy changes with bonds, and estimate delta H from bond energies.' },
       ],
     },
     {
       chapter: 'Breaking and forming',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'breaking and forming' },
         { kind: 'bullets', id: 'b', items: ['**Breaking a bond absorbs energy**: the atoms are pulled apart against their attraction.', '**Forming a bond releases energy**: the atoms pull together.'] },
         { kind: 'math', id: 'm', size: 'md', lines: ['\\begin{aligned} \\Delta H = {} & \\text{energy absorbed breaking bonds} \\\\ & - \\text{energy released forming bonds} \\end{aligned}'] },
         { kind: 'text', id: 't', size: 'md', align: 'center', md: 'More released than absorbed: $\\Delta H$ negative, **exothermic**. More absorbed than released: $\\Delta H$ positive, **endothermic**.' },
       ],
       lines: [
-        { say: 'A reaction breaks the bonds of the reactants and forms the bonds of the products. Breaking a bond absorbs energy: the atoms are pulled apart, against their attraction.', show: 'b.0' },
+        { say: 'A reaction breaks the bonds of the reactants and forms the bonds of the products. Breaking a bond absorbs energy: the atoms are pulled apart, against their attraction.', show: ['step', 'b.0'] },
         { say: 'Forming a bond releases energy: the atoms pull together.', show: 'b.1' },
         { say: 'The enthalpy change is the balance of the two. Delta H equals the energy absorbed breaking bonds, minus the energy released forming bonds.', caption: 'The enthalpy change is the balance of the two. ΔH equals the energy absorbed breaking bonds, minus the energy released forming bonds.', show: 'm' },
         {
@@ -65,16 +71,16 @@ const video: Explainer = {
     {
       chapter: 'Breaking and forming, up close',
       layout: 'center',
-      main: [breakAndForm('bf', { seed: 1 })],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'breaking and forming, up close' }, breakAndForm('bf', { seed: 1 })],
       lines: [
-        { say: 'Here are both up close, with dinitrogen tetroxide, a molecule made of two nitrogen dioxide molecules joined by one bond. On the left, the tube starts with only dinitrogen tetroxide, and its molecules break apart. On the right, it starts with only nitrogen dioxide, and its molecules pair up, forming that bond. Watch the two thermometers as the bonds break on the left and form on the right.', show: ['bf', 'bf.labels', 'bf.key', 'bf.tally', 'bf.thermo'], play: 'bf.go' },
+        { say: 'Here are both up close, with dinitrogen tetroxide, a molecule made of two nitrogen dioxide molecules joined by one bond. On the left, the tube starts with only dinitrogen tetroxide, and its molecules break apart. On the right, it starts with only nitrogen dioxide, and its molecules pair up, forming that bond. Watch the two thermometers as the bonds break on the left and form on the right.', show: ['step', 'bf', 'bf.labels', 'bf.key', 'bf.tally', 'bf.thermo'], play: 'bf.go' },
         { say: 'Breaking the bonds absorbed energy from the particles around them, so the left tube cooled. Forming the bonds released energy, so the right tube warmed. The same bond, broken or formed, moves the same energy in opposite directions.' },
       ],
     },
     {
       chapter: 'Hydrogen and chlorine',
       layout: 'split',
-      left: [steps],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'hydrogen and chlorine' }, steps],
       right: [
         {
           kind: 'text',
@@ -100,7 +106,7 @@ const video: Explainer = {
           show: ['m.0', 'bonds.break', 'bonds.atoms'],
           focus: 'bonds.break',
         },
-        { say: 'On the diagram, that is a climb up to separate atoms.', focus: 'bonds.atoms' },
+        { show: 'step', say: 'On the diagram, that is a climb up to separate atoms.', focus: 'bonds.atoms' },
         {
           say: 'Next, the bonds formed: two hydrogen–chlorine bonds. That releases two times four hundred thirty-two, or eight hundred sixty-four kilojoules.',
           show: ['m.1', 'bonds.form', 'bonds.p'],
@@ -121,7 +127,7 @@ const video: Explainer = {
     {
       chapter: 'Making ammonia',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'making ammonia' },
         {
           kind: 'text',
           id: 'q',
@@ -137,7 +143,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Now the reaction that makes ammonia: nitrogen and three moles of hydrogen form two moles of ammonia.', caption: 'Now the reaction that makes ammonia: N₂(g) + 3H₂(g) → 2NH₃(g).', show: 'q' },
+        { say: 'Now the reaction that makes ammonia: nitrogen and three moles of hydrogen form two moles of ammonia.', caption: 'Now the reaction that makes ammonia: N₂(g) + 3H₂(g) → 2NH₃(g).', show: ['step', 'q'] },
         {
           say: 'Bonds broken: one nitrogen–nitrogen triple bond, at nine hundred forty-five, and three hydrogen–hydrogen bonds. That is two thousand two hundred fifty-three kilojoules absorbed.',
           show: 'm.0',
@@ -154,7 +160,7 @@ const video: Explainer = {
     {
       chapter: 'Breaking bonds never releases energy',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'breaking bonds never releases energy' },
         {
           kind: 'callout',
           id: 'mis',
@@ -164,7 +170,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is a common mistake: saying that a fuel releases the energy stored in its bonds as they break.', show: 'mis' },
+        { say: 'Here is a common mistake: saying that a fuel releases the energy stored in its bonds as they break.', show: ['step', 'mis'] },
         { say: 'But breaking any bond absorbs energy. A fuel releases energy because the bonds of its products, carbon dioxide and water, are stronger: forming them releases more energy than breaking the old bonds took.' },
       ],
     },
@@ -195,26 +201,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Breaking bonds **absorbs** energy; forming bonds **releases** energy.',
-            '$\\Delta H$ = energy absorbed breaking bonds − energy released forming bonds.',
-            'Count the bonds with the coefficients: for $\\ce{H2 + Cl2 -> 2HCl}$, $679 - 864 = -185\\ \\text{kJ}$.',
-            'Bond energies are averages, so the result is an estimate.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['break', '→', 'absorbs', '·', 'form', '→', 'releases'],
+            ['ΔH', '=', 'broken − formed'],
+            ['count bonds', '×', 'coefficients'],
+            ['bond energies', '→', { text: 'an estimate', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Breaking bonds absorbs energy, and forming bonds releases energy.', show: 'sum.0' },
-        { say: 'Delta H is the energy absorbed breaking bonds, minus the energy released forming bonds.', caption: 'ΔH is the energy absorbed breaking bonds, minus the energy released forming bonds.', show: 'sum.1' },
-        { say: 'Count the bonds using the coefficients, as for hydrogen and chlorine.', show: 'sum.2' },
-        { say: 'And bond energies are averages, so the result is an estimate. That completes this lesson. Next, you will measure energy changes with a calorimeter.', show: 'sum.3' },
+        { say: 'So, to recap. Breaking bonds absorbs energy, and forming bonds releases energy.', show: ['step', 'recap.0'] },
+        { say: 'Delta H is the energy absorbed breaking bonds, minus the energy released forming bonds.', caption: 'ΔH is the energy absorbed breaking bonds, minus the energy released forming bonds.', show: 'recap.1' },
+        { say: 'Count the bonds using the coefficients, as for hydrogen and chlorine.', show: 'recap.2' },
+        { say: 'And bond energies are averages, so the result is an estimate.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the bonds',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the bonds', md: 'The balance of breaking and forming decides.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['formed > broken', '→', { text: 'exothermic', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the question. When forming the new bonds releases more energy than breaking the old ones absorbs, the reaction is exothermic.', show: ['end', 'ans.0'] },
+        { say: 'When breaking costs more than forming gives back, it is endothermic. That completes this lesson. Next, you will measure energy changes with a calorimeter.' },
       ],
     },
   ],

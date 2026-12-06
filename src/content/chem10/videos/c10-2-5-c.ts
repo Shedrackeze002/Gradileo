@@ -20,6 +20,7 @@ const video: Explainer = {
   id: 'c10-2-5-c',
   lessonId: 'c10-2-5',
   title: 'Families of Elements, Part 3: The Halogens',
+  style: 'paper',
   thumbnailTitle: 'The Halogens',
   thumbnail: 'at',
   summary:
@@ -27,17 +28,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atoms and the Periodic Table · Part 3', title: 'The Halogens', subtitle: 'Group 17, and why it gets less reactive' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The halogens', md: 'Fluorine, chlorine, bromine, iodine.', question: 'Why does reactivity fall down this group?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['F', '·', 'Cl', '·', 'Br', '·', 'I']] },
+      ],
       lines: [
-        { say: 'Chlorine is reactive enough to kill the germs in drinking water. It belongs to a family of reactive non-metals called the halogens.', show: 'title' },
-        { say: 'In this part, you will meet the halogens, and see why their reactivity runs the opposite way to the alkali metals.' },
+        { say: 'Chlorine is reactive enough to kill the germs in drinking water.', show: 'hook' },
+        { say: 'It belongs to a family of reactive non-metals, the halogens: fluorine, chlorine, bromine and iodine.', show: 'x' },
+        { say: 'In group one, reactivity rises down the group, but here it falls. Why does it run the opposite way?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the halogens, their trends, and why their reactivity falls down the group.' },
       ],
     },
     {
       chapter: 'Salt-formers',
       layout: 'split',
       leftWidth: 560,
-      left: [twoAtoms],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'salt-formers' }, twoAtoms],
       right: [
         {
           kind: 'bullets',
@@ -51,14 +57,14 @@ const video: Explainer = {
           show: ['b.0', 'at', 'at.labels', 'at.arrangement'],
           focus: ['b.0', 'at'],
         },
-        { say: 'Their name means salt-former, because they react with metals to make salts, such as sodium chloride.', show: 'b.1', focus: 'b.1' },
+        { say: 'Their name means salt-former, because they react with metals to make salts, such as sodium chloride.', show: ['step', 'b.1'], focus: 'b.1' },
         { say: 'Fluorine, chlorine, bromine and iodine all exist as molecules of two atoms, and they are toxic.', show: ['b.2', 'b.3'], focus: ['b.2', 'b.3'] },
       ],
     },
     {
       chapter: 'Down the group',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'down the group' },
         {
           kind: 'table',
           id: 't',
@@ -73,7 +79,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'key', tone: 'key', title: 'Reactivity decreases down group 17', md: 'Fluorine is the most reactive of all the non-metals.' },
       ],
       lines: [
-        { say: 'Fluorine is a pale yellow gas, and chlorine a yellow-green gas.', show: ['t.0', 't.1'], focus: ['t.0', 't.1'] },
+        { say: 'Fluorine is a pale yellow gas, and chlorine a yellow-green gas.', show: ['step', 't.0', 't.1'], focus: ['t.0', 't.1'] },
         { say: 'Bromine is a red-brown liquid, and iodine a grey-black solid that gives a purple vapour.', show: ['t.2', 't.3'], focus: ['t.2', 't.3'] },
         {
           say: 'Going down the group, the colours get darker, and the melting and boiling points rise: from minus one hundred eighty-eight degrees Celsius for fluorine to one hundred eighty-four for iodine.',
@@ -86,7 +92,7 @@ const video: Explainer = {
       chapter: 'Why reactivity decreases',
       layout: 'split',
       leftWidth: 560,
-      left: [twoAtoms],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'why reactivity decreases' }, twoAtoms],
       right: [
         {
           kind: 'bullets',
@@ -95,7 +101,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A halogen reacts by gaining one electron to fill its outer shell. Watch fluorine and chlorine each take one.', show: ['b.0', 'at', 'at.labels', 'at.arrangement', 'at.charges'], play: 'at.gain', focus: 'b.0' },
+        { say: 'A halogen reacts by gaining one electron to fill its outer shell. Watch fluorine and chlorine each take one.', show: ['step', 'b.0', 'at', 'at.labels', 'at.arrangement', 'at.charges'], play: 'at.gain', focus: 'b.0' },
         { say: 'Going down the group, the atoms get larger, so the outer shell is further from the nucleus, and an extra electron is attracted less strongly.', show: 'b.1', focus: 'b.1' },
         { say: 'The larger halogens gain an electron less readily, so they are less reactive.' },
       ],
@@ -103,7 +109,7 @@ const video: Explainer = {
     {
       chapter: 'Opposite trends',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'opposite trends' },
         {
           kind: 'table',
           id: 't',
@@ -116,7 +122,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'The trends run in opposite directions', md: 'Both have the same cause: larger atoms hold their outer electrons less strongly. That makes it easier to **lose** an electron, but harder to **gain** one.' },
       ],
       lines: [
-        { say: 'Watch out: reactivity increases down group one, but decreases down group seventeen.', show: 't' },
+        { say: 'Watch out: reactivity increases down group one, but decreases down group seventeen.', show: ['step', 't'] },
         { say: 'Both trends have the same cause: larger atoms hold their outer electrons less strongly. That makes it easier for a metal to lose an electron, but harder for a halogen to gain one.', show: 'oops' },
       ],
     },
@@ -139,24 +145,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Halogens** (group 17): $7$ outer electrons, molecules of two atoms, toxic, salt-formers.',
-            'Down the group: darker colours, higher boiling points, **less reactive**.',
-            'Larger atoms attract an extra electron less strongly: the opposite trend to group 1.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['7 outer electrons', '·', 'X₂', '·', 'make salts'],
+            ['down', '→', 'darker', '·', 'higher boiling', '·', 'less reactive'],
+            ['larger atom', '→', { text: 'weaker pull on a new electron', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The halogens have seven outer electrons, form molecules of two atoms, and react with metals to make salts.', show: 'sum.0' },
-        { say: 'Down the group, their colours darken, their boiling points rise, and they become less reactive.', show: 'sum.1' },
-        { say: 'Larger atoms attract an extra electron less strongly, so the trend runs opposite to group one. In part four, you will use this order to predict displacement reactions, and meet the noble gases. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. The halogens have seven outer electrons, form molecules of two atoms, and react with metals to make salts.', show: ['step', 'recap.0'] },
+        { say: 'Down the group, their colours darken, their boiling points rise, and they become less reactive.', show: 'recap.1' },
+        { say: 'Larger atoms attract an extra electron less strongly, so the trend runs opposite to group one.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the halogens',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the halogens', md: 'Halogens gain an electron.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['group 1', '→', 'lose', '·', 'group 17', '→', { text: 'gain', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the trend. An alkali metal reacts by losing an electron, which gets easier as the atom gets bigger.', show: ['end', 'ans.0'] },
+        { say: 'A halogen reacts by gaining one. In a bigger atom the outer shell is further from the nucleus, so it pulls a new electron in less strongly, and the reactivity falls. In part four, you will use this order to predict displacement reactions, and meet the noble gases. See you there!' },
       ],
     },
   ],

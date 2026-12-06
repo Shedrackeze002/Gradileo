@@ -57,6 +57,7 @@ const video: Explainer = {
   id: 'c20-4-5',
   lessonId: 'c20-4-5',
   title: 'Gas and Solution Stoichiometry, Part 1: Gases at STP and SATP',
+  style: 'paper',
   thumbnailTitle: 'Gases at STP and SATP',
   thumbnail: 'w',
   summary:
@@ -64,19 +65,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 1', title: 'Gases at STP and SATP', subtitle: 'From grams of solid to litres of gas' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Gas stoichiometry', md: 'An airbag fills from 130 g of sodium azide.', question: 'What volume of nitrogen does it make?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['2NaN₃', '→', '2Na + 3N₂']] },
+      ],
       lines: [
-        { say: 'A car’s airbag fills in less than a tenth of a second, as a small charge of sodium azide breaks down into sodium and nitrogen gas.', show: 'title' },
-        { say: 'Nobody can weigh the nitrogen as the bag fills, but its volume can be calculated.' },
-        { say: 'In this lesson, you will do stoichiometry with gases and solutions. This part works with gases at S T P and S A T P. Later parts work backwards, use the ideal gas law, and use solutions.' },
+        { say: 'A car’s airbag fills in less than a tenth of a second, as sodium azide breaks down into sodium and nitrogen gas.', show: 'hook' },
+        { say: 'Say the charge holds a hundred and thirty grams of sodium azide.', show: 'x' },
+        { say: 'Nobody can weigh the nitrogen as the bag fills. So what volume does it make?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to find a gas volume from a mass, using the molar volume.' },
       ],
     },
     {
       chapter: 'An airbag, up close',
       layout: 'center',
-      main: [reaction('ab', { from: [{ t: 'NaN3', n: 2 }], to: [{ t: 'Na', n: 2 }, { t: 'N2', n: 3 }], counts: true })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'an airbag, up close' }, reaction('ab', { from: [{ t: 'NaN3', n: 2 }], to: [{ t: 'Na', n: 2 }, { t: 'N2', n: 3 }], counts: true })],
       lines: [
-        { say: 'Here are two units of sodium azide, the solid inside an airbag.', show: 'ab' },
+        { say: 'Here are two units of sodium azide, the solid inside an airbag.', show: ['step', 'ab'] },
         { say: 'Watch it break down. The sodium is left behind, and the nitrogen atoms pair up as three molecules of nitrogen gas.', play: 'ab.go' },
         { say: 'A little solid makes a lot of gas, which fills the bag. Moles of gas, times the molar volume, tell us how much.' },
       ],
@@ -84,12 +89,12 @@ const video: Explainer = {
     {
       chapter: 'The same path through moles',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the same path through moles' },
         route,
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Gas and solution stoichiometry', md: '**Gas stoichiometry** uses a balanced equation to relate the volume of a gas to the amount, mass or volume of another substance. **Solution stoichiometry** does the same for the volume and concentration of a solution.' },
       ],
       lines: [
-        { say: 'Every stoichiometry problem follows the same path: into moles, the mole ratio, and out of moles again.', show: 'f', focus: 'f.a2' },
+        { say: 'Every stoichiometry problem follows the same path: into moles, the mole ratio, and out of moles again.', show: ['step', 'f'], focus: 'f.a2' },
         { say: 'Gases and solutions are measured by volume, not weighed, so only the first and last steps change.', focus: ['f.a1', 'f.a3'] },
         { say: 'With a gas volume, this is called gas stoichiometry. With the volume and concentration of a solution, it is solution stoichiometry.', show: 'def', focus: 'f' },
       ],
@@ -97,7 +102,7 @@ const video: Explainer = {
     {
       chapter: 'Ways in and out of moles',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'ways in and out of moles' },
         {
           kind: 'table',
           id: 't',
@@ -112,7 +117,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'ex', tone: 'key', title: 'In excess', md: 'A reactant **in excess** never runs out, so the other reactant decides how much product forms.' },
       ],
       lines: [
-        { say: 'Here are the ways in and out of moles. For a mass, n equals m over M.', show: 't.0', focus: 't.0' },
+        { say: 'Here are the ways in and out of moles. For a mass, n equals m over M.', show: ['step', 't.0'], focus: 't.0' },
         { say: 'For a gas at S T P or S A T P, n equals V over the molar volume.', show: 't.1', focus: 't.1' },
         { say: 'At other conditions, use the ideal gas law. And for a solution, n equals c V.', show: ['t.2', 't.3'], focus: ['t.2', 't.3'] },
         { say: 'When a reactant is in excess, there is more than enough of it, so the other reactant decides how much product forms.', show: 'ex', focus: 't' },
@@ -121,7 +126,7 @@ const video: Explainer = {
     {
       chapter: 'Molar volume',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'molar volume' },
         {
           kind: 'math',
           id: 'm',
@@ -130,7 +135,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'One mole of any gas fills the same volume at the same temperature and pressure: the molar volume.' },
+        { show: 'step', say: 'One mole of any gas fills the same volume at the same temperature and pressure: the molar volume.' },
         { say: 'At S T P, zero degrees Celsius and one hundred one point three two five kilopascals, it is twenty-two point four litres per mole.', show: 'm.0', focus: 'm.0' },
         { say: 'At S A T P, twenty-five degrees and one hundred kilopascals, it is twenty-four point eight.', show: 'm.1', focus: 'm.1' },
         { say: 'So the volume of a gas is its moles times the molar volume.', show: 'm.2', focus: 'm.2' },
@@ -139,13 +144,13 @@ const video: Explainer = {
     {
       chapter: 'Filling an airbag',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'filling an airbag' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'An airbag inflates: $\\ce{2NaN3 -> 2Na + 3N2}$. What volume of $\\ce{N2}$ at SATP forms from $65.0\\ \\text{g}$ of $\\ce{NaN3}$, to the nearest tenth? At SATP, $V_m = 24.8\\ \\text{L/mol}$. Use Na $22.99$ and N $14.01\\ \\text{g/mol}$.' },
         airbag,
         { kind: 'math', id: 'm', size: 'md', lines: ['M(\\ce{NaN3}) = 22.99 + 3(14.01) = 65.02\\ \\text{g/mol}'] },
       ],
       lines: [
-        { say: 'Two units of sodium azide give two sodium atoms and three nitrogen molecules. What volume of nitrogen at S A T P forms from sixty-five point zero grams?', caption: '2NaN₃ → 2Na + 3N₂. What volume of nitrogen at SATP forms from 65.0 g of sodium azide?', show: ['q', 'w.m1', 'w.m1-value'] },
+        { say: 'Two units of sodium azide give two sodium atoms and three nitrogen molecules. What volume of nitrogen at S A T P forms from sixty-five point zero grams?', caption: '2NaN₃ → 2Na + 3N₂. What volume of nitrogen at SATP forms from 65.0 g of sodium azide?', show: ['step', 'q', 'w.m1', 'w.m1-value'] },
         { say: 'Sodium azide is sixty-five point zero two grams per mole, so that is zero point nine nine nine seven moles.', show: ['m', 'w.a1', 'w.n1', 'w.n1-value'], focus: 'w.a1' },
         { say: 'Nitrogen to sodium azide is three to two. Times three over two, that is one point five zero zero moles of nitrogen.', show: ['w.a2', 'w.n2', 'w.n2-value'], focus: 'w.a2' },
         { say: 'At S A T P, times twenty-four point eight: thirty-seven point two litres of gas, from sixty-five grams of solid.', show: ['w.a3', 'w.v2', 'w.v2-value'], focus: 'w.a3' },
@@ -170,24 +175,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Change the given quantity to **moles**, use the **mole ratio**, then change the moles to the quantity you want.',
-            'A gas at STP or SATP: $n = \\dfrac{V}{V_m}$ and $V = nV_m$.',
-            '$V_m = 22.4\\ \\text{L/mol}$ at STP and $24.8\\ \\text{L/mol}$ at SATP.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['into moles', '→', 'ratio', '→', 'out of moles'],
+            ['gas at STP or SATP', '→', 'molar volume'],
+            ['22.4 L/mol STP', '·', { text: '24.8 L/mol SATP', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Into moles, the mole ratio, and out of moles.', show: 'sum.0' },
-        { say: 'For a gas at S T P or S A T P, use the molar volume.', show: 'sum.1' },
-        { say: 'The molar volume is twenty-two point four litres per mole at S T P, and twenty-four point eight at S A T P. In part two, you will work backwards, from a gas to a mass. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Into moles, the mole ratio, and out of moles.', show: ['step', 'recap.0'] },
+        { say: 'For a gas at S T P or S A T P, use the molar volume.', show: 'recap.1' },
+        { say: 'The molar volume is twenty-two point four litres per mole at S T P, and twenty-four point eight at S A T P.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the airbag',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the airbag', md: 'Mass to moles, ratio, then litres.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['130 ÷ 65.02', '=', '2.00 mol', '→', '3.00 mol N₂', '→', { text: '74.4 L', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the airbag. A hundred and thirty grams divided by sixty-five point nought two grams per mole is two point nought nought moles of sodium azide.', show: ['end', 'ans.0'] },
+        { say: 'Two azide units give three nitrogen molecules, so that is three point nought nought moles of nitrogen. At S A T P that fills three times twenty-four point eight, seventy-four point four litres. In part two, you will work backwards, from a gas to a mass. See you there!' },
       ],
     },
   ],

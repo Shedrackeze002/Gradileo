@@ -35,6 +35,7 @@ const video: Explainer = {
   id: 'c10-2-3-c',
   lessonId: 'c10-2-3',
   title: 'Electron Shells, Part 3: Outer Electrons, Groups and Periods',
+  style: 'paper',
   thumbnailTitle: 'Outer Electrons',
   thumbnail: 'g1',
   summary:
@@ -42,21 +43,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atoms and the Periodic Table · Part 3', title: 'Outer Electrons, Groups and Periods', subtitle: 'What the last shell tells you' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Outer electrons', md: 'Lithium, sodium and potassium all fizz in water.', question: 'Why do they react the same way?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Li', '·', 'Na', '·', 'K', '→', 'fizz']] },
+      ],
       lines: [
-        { say: 'Why do lithium, sodium and potassium all react with water in the same way? The answer is in their outer shells.', show: 'title' },
-        { say: 'In this part, you will meet outer electrons, and see how the electron arrangement tells you an element’s group and period.' },
+        { say: 'Lithium, sodium and potassium all react with water in the same way, fizzing and giving off hydrogen.', show: 'hook' },
+        { say: 'Their atoms have very different numbers of electrons: three, eleven and nineteen.', show: 'x' },
+        { say: 'So why do they react the same way?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know what outer electrons are, and how an electron arrangement tells you an element’s group and period.' },
       ],
     },
     {
       chapter: 'Outer electrons',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'outer electrons' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Outer electrons', md: 'The electrons in the outermost occupied shell, also called **valence electrons**: the last number in the electron arrangement.' },
         group1,
       ],
       lines: [
-        { say: 'The outer electrons, also called valence electrons, are the electrons in the outermost occupied shell: the last number in the arrangement. They are the ones that meet other atoms when atoms react.', show: 'def' },
+        { say: 'The outer electrons, also called valence electrons, are the electrons in the outermost occupied shell: the last number in the arrangement. They are the ones that meet other atoms when atoms react.', show: ['step', 'def'] },
         { say: 'Lithium is two, one. Sodium is two, eight, one. Potassium is two, eight, eight, one. Watch their electrons fill the shells.', show: ['g1', 'g1.labels', 'g1.arrangement'], play: 'g1.fill' },
         { say: 'Each one has one outer electron. Elements in the same group have the same number of outer electrons, and that is why they behave alike.', focus: 'g1' },
       ],
@@ -65,7 +71,7 @@ const video: Explainer = {
       chapter: 'Groups and periods',
       layout: 'split',
       leftWidth: 640,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'groups and periods' },
         table,
         {
           kind: 'table',
@@ -76,7 +82,7 @@ const video: Explainer = {
       ],
       right: [{ kind: 'bullets', id: 'b', items: ['**period** = number of occupied shells', 'groups **1** and **2**: group = outer electrons', 'groups **13** to **18**: group = outer electrons **+ 10**'] }],
       lines: [
-        { say: 'Down a group, every element has the same number of outer electrons.', show: ['pt.table', 'pt.g1'] },
+        { say: 'Down a group, every element has the same number of outer electrons.', show: ['step', 'pt.table', 'pt.g1'] },
         { say: 'Across a period, every element has the same number of occupied shells: all the elements in period three have three shells.', show: 'pt.p3' },
         { say: 'So the period number is the number of occupied shells.', show: 'b.0', focus: 'b.0' },
         { say: 'In groups one and two, the group number is the number of outer electrons.', show: 'b.1', focus: 'b.1' },
@@ -88,7 +94,7 @@ const video: Explainer = {
       chapter: 'Sulfur and fluorine',
       layout: 'split',
       leftWidth: 544,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'sulfur and fluorine' },
         { kind: 'text', id: 'q1', size: 'md', md: '**Sulfur**, atomic number $16$. Which group and period?' },
         { kind: 'math', id: 'a', size: 'md', align: 'left', lines: ['16 \\text{ electrons: } \\text{2,8,6}', '3 \\text{ shells: period } 3', '\\text{group } 6 + 10 = 16'] },
       ],
@@ -97,7 +103,7 @@ const video: Explainer = {
         { kind: 'math', id: 'b', size: 'md', align: 'left', lines: ['17 - 10 = 7 \\text{ outer electrons}', '2 \\text{ shells: } \\text{2,7}', '2 + 7 = 9 \\text{ electrons: fluorine}'] },
       ],
       lines: [
-        { say: 'Sulfur has atomic number sixteen. In which group and period is it? Its sixteen electrons are arranged two, eight, six.', show: ['q1', 'a.0'], focus: 'a.0' },
+        { say: 'Sulfur has atomic number sixteen. In which group and period is it? Its sixteen electrons are arranged two, eight, six.', show: ['step', 'q1', 'a.0'], focus: 'a.0' },
         { say: 'Three occupied shells puts it in period three. Six outer electrons puts it in group six plus ten: group sixteen.', show: ['a.1', 'a.2'], focus: ['a.1', 'a.2'] },
         { say: 'Now backwards. One of the first twenty elements is in group seventeen and period two. Group seventeen means seventeen minus ten: seven outer electrons.', show: ['q2', 'b.0'], focus: 'b.0' },
         { say: 'Period two means two shells, with the inner one full. So the arrangement is two, seven: nine electrons. Atomic number nine is fluorine.', show: ['b.1', 'b.2'], focus: ['b.1', 'b.2'] },
@@ -106,11 +112,11 @@ const video: Explainer = {
     {
       chapter: 'The last number, not the total',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the last number, not the total' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Outer electrons are the last number', md: 'Aluminium, 2,8,3, has $13$ electrons in all but only **3** outer electrons. It has **3** shells: one for each number in the arrangement.' },
       ],
       lines: [
-        { say: 'Watch out. Aluminium, two, eight, three, has thirteen electrons in all, but only three outer electrons.', show: 'oops' },
+        { say: 'Watch out. Aluminium, two, eight, three, has thirteen electrons in all, but only three outer electrons.', show: ['step', 'oops'] },
         { say: 'And the number of shells is how many numbers the arrangement has, three for aluminium, not the largest number in it.' },
       ],
     },
@@ -133,26 +139,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The **outer electrons** are the last number of the arrangement.',
-            'The number of occupied shells is the **period**.',
-            'The outer electrons give the **group**: the same number for groups 1 and 2, and $10$ more for groups 13 to 18.',
-            'Elements in the same group have the same number of outer electrons.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['outer electrons', '=', 'last number'],
+            ['shells', '=', 'period'],
+            ['outer electrons', '→', 'group', '·', '+10 for 13–18'],
+            ['same group', '→', { text: 'behave alike', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The outer electrons are the last number of the arrangement.', show: 'sum.0' },
-        { say: 'The number of occupied shells is the period.', show: 'sum.1' },
-        { say: 'The outer electrons give the group: the same number for groups one and two, and ten more for groups thirteen to eighteen.', show: 'sum.2' },
-        { say: 'And elements in the same group have the same number of outer electrons, so they behave alike. That completes this lesson. Next, you will explore the whole periodic table.', show: 'sum.3' },
+        { say: 'So, to recap. The outer electrons are the last number of the arrangement.', show: ['step', 'recap.0'] },
+        { say: 'The number of occupied shells is the period.', show: 'recap.1' },
+        { say: 'The outer electrons give the group: the same number for groups one and two, and ten more for groups thirteen to eighteen.', show: 'recap.2' },
+        { say: 'And elements in the same group have the same number of outer electrons, so they behave alike.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the three metals',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the three metals', md: 'Each has one outer electron.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['2,1', '·', '2,8,1', '·', '2,8,8,1', '→', { text: 'one outer electron', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the three metals. Lithium is two, one; sodium is two, eight, one; and potassium is two, eight, eight, one.', show: ['end', 'ans.0'] },
+        { say: 'The last number is one every time. Each has a single outer electron, so they are all in group one, and they behave alike. That completes this lesson. Next, you will explore the whole periodic table.' },
       ],
     },
   ],

@@ -41,6 +41,7 @@ const video: Explainer = {
   id: 'c8-1-3',
   lessonId: 'c8-1-3',
   title: 'Elements, Compounds and Mixtures',
+  style: 'paper',
   thumbnailTitle: 'Compounds and Mixtures',
   thumbnail: 'cmp',
   summary:
@@ -48,16 +49,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atoms, Elements and Compounds', title: 'Elements, Compounds and Mixtures', subtitle: 'Joined or just mixed?' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Compounds and mixtures', md: 'Iron and sulfur, stirred together, then heated.', question: 'Can a magnet still pull out the iron?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['iron', '+', 'sulfur', '→', 'stir', '→', 'heat']] },
+      ],
       lines: [
-        { say: 'Iron filings are grey and magnetic, and sulfur is a yellow powder. Stir them together, and you can still pull the iron out with a magnet.', show: 'title' },
-        { say: 'Heat them, and they glow and turn into a black solid that no magnet can sort. The first is a mixture and the second is a compound. In this video, you will learn to tell them apart.' },
+        { say: 'Iron filings are grey and magnetic, and sulfur is a yellow powder.', show: 'hook' },
+        { say: 'Stir them together, and a magnet can still pull the iron out.', show: 'x' },
+        { say: 'Now heat the mixture until it glows, and let it cool into a black solid. Can a magnet still pull out the iron?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to tell elements, compounds and mixtures apart.' },
       ],
     },
     {
       chapter: 'Three kinds of matter',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'three kinds of matter' },
         {
           kind: 'table',
           id: 'kinds',
@@ -70,7 +76,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'An element contains only one kind of atom, like oxygen, iron or gold.', show: ['kinds', 'kinds.0'], focus: 'kinds.0' },
+        { say: 'An element contains only one kind of atom, like oxygen, iron or gold.', show: ['step', 'kinds', 'kinds.0'], focus: 'kinds.0' },
         { say: 'A compound contains two or more elements chemically joined, like water or sodium chloride.', show: 'kinds.1', focus: 'kinds.1' },
         { say: 'And a mixture contains two or more substances that are not chemically joined, like air or sea water. Elements and compounds are pure substances, but mixtures are not.', show: 'kinds.2', focus: 'kinds.2' },
         { say: 'Brass is copper and zinc melted and stirred together. The two metals are mixed, not joined, and the amounts can vary, so brass is a mixture.' },
@@ -79,7 +85,7 @@ const video: Explainer = {
     {
       chapter: 'Compounds and mixtures compared',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'compounds and mixtures compared' },
         {
           kind: 'table',
           id: 'cmp',
@@ -93,7 +99,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is the iron and sulfur story in a table. The mixture is made just by stirring, but the compound, iron sulfide, needs heating to start a chemical reaction.', show: ['cmp', 'cmp.0'], focus: 'cmp.0' },
+        { say: 'Here is the iron and sulfur story in a table. The mixture is made just by stirring, but the compound, iron sulfide, needs heating to start a chemical reaction.', show: ['step', 'cmp', 'cmp.0'], focus: 'cmp.0' },
         { say: 'In the mixture, each part keeps its own properties: the iron is still grey and magnetic. The compound is a new black solid with properties of its own.', show: 'cmp.1', focus: 'cmp.1' },
         { say: 'A mixture can have any amount of each part. But in a compound the elements are always joined in the same proportions. Every water molecule is two hydrogen atoms to one oxygen atom.', show: 'cmp.2', focus: 'cmp.2' },
         { say: 'Finally, a mixture is easy to separate, here with a magnet. A compound can only be split by another chemical reaction.', show: 'cmp.3', focus: 'cmp.3' },
@@ -102,9 +108,9 @@ const video: Explainer = {
     {
       chapter: 'A magnet, up close',
       layout: 'center',
-      main: [magnet],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a magnet, up close' }, magnet],
       lines: [
-        { say: 'Let’s test both with a magnet, up close. On the left, grains of iron and sulfur are just stirred together. On the right, in iron sulfide, every iron atom is joined to a sulfur atom.', show: ['m', 'm.labels', 'm.key'] },
+        { say: 'Let’s test both with a magnet, up close. On the left, grains of iron and sulfur are just stirred together. On the right, in iron sulfide, every iron atom is joined to a sulfur atom.', show: ['step', 'm', 'm.labels', 'm.key'] },
         { say: 'Here comes the magnet. In the mixture, the iron is still magnetic, so the iron grains jump up out of the sulfur.', play: 'm.go', focus: 'm.mix' },
         { say: 'In the compound, nothing moves. The iron is chemically joined to sulfur, and iron sulfide is not magnetic, so a magnet cannot separate it.', focus: 'm.cmp' },
       ],
@@ -128,26 +134,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Element**: one kind of atom. **Compound**: elements joined. **Mixture**: not joined.',
-            'A mixture keeps its parts’ properties, in any amounts.',
-            'A compound has new properties and fixed proportions.',
-            'Making or splitting a compound needs a chemical reaction.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['element', '·', 'compound', '·', 'mixture'],
+            ['mixture', '→', 'parts keep properties', '·', 'any amount'],
+            ['compound', '→', 'new properties', '·', 'fixed proportions'],
+            ['make or split a compound', '→', { text: 'a reaction', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. An element has one kind of atom, a compound has elements chemically joined, and a mixture has substances that are not joined.', show: 'sum.0' },
-        { say: 'In a mixture, each part keeps its properties and can be in any amount.', show: 'sum.1' },
-        { say: 'A compound has new properties and fixed proportions.', show: 'sum.2' },
-        { say: 'And making or splitting a compound needs a chemical reaction. Next, you will learn to read chemical formulas.', show: 'sum.3' },
+        { say: 'So, to recap. An element has one kind of atom, a compound has elements chemically joined, and a mixture has substances that are not joined.', show: ['step', 'recap.0'] },
+        { say: 'In a mixture, each part keeps its properties and can be in any amount.', show: 'recap.1' },
+        { say: 'A compound has new properties and fixed proportions.', show: 'recap.2' },
+        { say: 'And making or splitting a compound needs a chemical reaction.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the magnet',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the magnet', md: 'Heating made a compound, iron sulfide.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['stirred', '→', 'mixture', '→', 'magnet works'], ['heated', '→', 'iron sulfide', '→', { text: 'magnet fails', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the magnet. Stirred together, iron and sulfur are a mixture, so the iron keeps its properties and the magnet pulls it out.', show: ['end', 'ans.0'] },
+        { say: 'Heating made them react into a compound, iron sulfide, with new properties of its own. The iron is chemically joined to the sulfur, so no magnet can sort it out. Next, you will learn to read chemical formulas.', show: 'ans.1' },
       ],
     },
   ],

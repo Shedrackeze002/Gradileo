@@ -16,6 +16,7 @@ const video: Explainer = {
   id: 'c30-2-3-c',
   lessonId: 'c30-2-3',
   title: 'Predicting Redox Reactions, Part 3: Spontaneous or Not',
+  style: 'paper',
   thumbnailTitle: 'Spontaneous or Not',
   thumbnail: false,
   summary:
@@ -23,21 +24,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 3', title: 'Spontaneous or Not', subtitle: 'Oxidising agent above reducing agent' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Predicting reactions', md: 'Copper in acid, zinc in acid.', question: 'Why only one fizzes?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Cu', '+', 'HCl', '→', 'nothing'], ['Zn', '+', 'HCl', '→', { text: 'H₂', on: true }]] },
+      ],
       lines: [
-        { say: 'Drop a piece of copper into hydrochloric acid, and nothing happens. Drop in a piece of zinc, and bubbles of hydrogen stream off.', show: 'title' },
-        { say: 'A reaction needs an oxidising agent to take electrons and a reducing agent to give them. In this part, you will use their places in the table to predict whether a redox reaction is spontaneous.' },
+        { say: 'Drop a piece of copper into hydrochloric acid, and nothing happens.', show: 'hook' },
+        { say: 'Drop in a piece of zinc, and bubbles of hydrogen stream off.', show: 'x' },
+        { say: 'Why does only one of them react?', show: 'hook.question' },
+        { say: 'By the end of this part, you will use the redox table to predict whether a reaction is spontaneous.' },
       ],
     },
     {
       chapter: 'Copper and silver ions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'copper and silver ions' },
         { kind: 'callout', id: 'rule', tone: 'key', title: 'Predicting spontaneity', md: 'A redox reaction is **spontaneous** when the oxidising agent is **above** the reducing agent in the table. Otherwise, no reaction occurs.' },
         table,
       ],
       lines: [
-        { say: 'Here is the rule. A redox reaction is spontaneous when the oxidising agent is above the reducing agent in the table. When the oxidising agent is below the reducing agent, no reaction occurs.', show: ['rule', 't.head', 't.ag', 't.cu', 't.h', 't.zn'] },
+        { say: 'Here is the rule. A redox reaction is spontaneous when the oxidising agent is above the reducing agent in the table. When the oxidising agent is below the reducing agent, no reaction occurs.', show: ['step', 'rule', 't.head', 't.ag', 't.cu', 't.h', 't.zn'] },
         {
           say: 'Will copper react spontaneously with silver ions? The oxidising agent is the silver ion, at plus zero point eight zero volts. The reducing agent is copper, on the right of the copper row, at plus zero point three four.',
           caption: 'Will copper react spontaneously with silver ions? The oxidising agent is Ag⁺, at +0.80 V. The reducing agent is Cu, on the right of the copper row, at +0.34 V.',
@@ -50,7 +56,7 @@ const video: Explainer = {
     {
       chapter: 'Combining the halves',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'combining the halves' },
         {
           kind: 'math',
           id: 'm',
@@ -69,7 +75,7 @@ const video: Explainer = {
           show: 'm.0',
           focus: 'm.0',
         },
-        { say: 'Silver ions are reduced. Each takes one electron, so the silver half-reaction is used twice.', show: 'm.1', focus: 'm.1' },
+        { say: 'Silver ions are reduced. Each takes one electron, so the silver half-reaction is used twice.', show: ['step', 'm.1'], focus: 'm.1' },
         {
           say: 'Copper plus two silver ions gives copper two ions plus two silver, just as the experiment with the copper wire showed.',
           caption: 'Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s), just as the experiment with the copper wire showed.',
@@ -81,9 +87,9 @@ const video: Explainer = {
     {
       chapter: 'Copper in hydrochloric acid',
       layout: 'center',
-      main: [{ kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Hydrochloric acid contains $\\ce{H+(aq)}$ and $\\ce{Cl-(aq)}$. Will copper react with it?' }, table],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'copper in hydrochloric acid' }, { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Hydrochloric acid contains $\\ce{H+(aq)}$ and $\\ce{Cl-(aq)}$. Will copper react with it?' }, table],
       lines: [
-        { say: 'Will copper react with hydrochloric acid, which contains hydrogen ions and chloride ions?', show: ['q', 't.head', 't.ag', 't.cu', 't.h', 't.zn'] },
+        { say: 'Will copper react with hydrochloric acid, which contains hydrogen ions and chloride ions?', show: ['step', 'q', 't.head', 't.ag', 't.cu', 't.h', 't.zn'] },
         {
           say: 'The oxidising agent is the hydrogen ion, at zero volts. The reducing agent is copper, at plus zero point three four. Hydrogen ions are below copper, so there is no reaction: copper does not dissolve in hydrochloric acid.',
           caption: 'The oxidising agent is H⁺, at 0.00 V. The reducing agent is Cu, at +0.34 V. Hydrogen ions are below copper, so there is no reaction: copper does not dissolve in hydrochloric acid.',
@@ -100,16 +106,16 @@ const video: Explainer = {
     {
       chapter: 'Metals in acid, up close',
       layout: 'center',
-      main: [metalsInAcid('ma')],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'metals in acid, up close' }, metalsInAcid('ma')],
       lines: [
-        { say: 'Here are three metals in the same dilute acid, up close: magnesium, zinc and copper.', show: ['ma', 'ma.labels', 'ma.key'], play: 'ma.fizz' },
+        { say: 'Here are three metals in the same dilute acid, up close: magnesium, zinc and copper.', show: ['step', 'ma', 'ma.labels', 'ma.key'], play: 'ma.fizz' },
         { say: 'Hydrogen ions are above magnesium and zinc in the table, so they take electrons from those metals, and hydrogen bubbles away. Hydrogen ions are below copper, so copper does nothing at all.' },
       ],
     },
     {
       chapter: 'Two oxidising agents',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'two oxidising agents' },
         {
           kind: 'callout',
           id: 'oops',
@@ -119,7 +125,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Watch out for a trick question: will zinc ions react with copper two ions?', caption: 'Watch out for a trick question: will Zn²⁺ react with Cu²⁺?', show: 'oops' },
+        { say: 'Watch out for a trick question: will zinc ions react with copper two ions?', caption: 'Watch out for a trick question: will Zn²⁺ react with Cu²⁺?', show: ['step', 'oops'] },
         { say: 'Both are oxidising agents. Each can only take electrons, and neither has electrons to give. A redox reaction always needs one oxidising agent and one reducing agent.' },
       ],
     },
@@ -152,24 +158,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Spontaneous when the oxidising agent is **above** the reducing agent; otherwise no reaction.',
-            'Combine the half-reactions so the electrons match.',
-            'A redox reaction needs one oxidising agent **and** one reducing agent.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['OA above RA', '→', 'spontaneous', '·', 'else none'],
+            ['combine halves', '→', 'match e⁻'],
+            ['one OA', '+', { text: 'one RA', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A redox reaction is spontaneous when the oxidising agent is above the reducing agent in the table. Otherwise, no reaction occurs.', show: 'sum.0' },
-        { say: 'To write the reaction, combine the half-reactions so the electrons match.', show: 'sum.1' },
-        { say: 'And a reaction needs one of each kind of agent. In part four, you will predict what happens in a mixture of several species. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A redox reaction is spontaneous when the oxidising agent is above the reducing agent in the table. Otherwise, no reaction occurs.', show: ['step', 'recap.0'] },
+        { say: 'To write the reaction, combine the half-reactions so the electrons match.', show: 'recap.1' },
+        { say: 'And a reaction needs one of each kind of agent.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the two metals',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two metals', md: 'Zinc sits below hydrogen ions.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['H⁺ above Zn', '→', 'reacts'], ['H⁺ below Cu', '→', { text: 'no reaction', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the two metals. Hydrogen ions sit above zinc in the table, so they take its electrons and hydrogen bubbles off.', show: ['end', 'ans.0'] },
+        { say: 'Copper sits above hydrogen ions, so the acid is too weak an oxidising agent, and nothing happens. In part four, you will predict what happens in a mixture of several species. See you there!', show: 'ans.1' },
       ],
     },
   ],

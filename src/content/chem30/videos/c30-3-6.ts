@@ -62,6 +62,7 @@ const video: Explainer = {
   id: 'c30-3-6',
   lessonId: 'c30-3-6',
   title: 'Esterification and Polymerisation, Part 1: Esterification',
+  style: 'paper',
   thumbnailTitle: 'Esterification',
   thumbnail: 'r',
   summary:
@@ -69,22 +70,27 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 1', title: 'Esterification', subtitle: 'An acid and an alcohol join' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Esterification', md: 'The smell of a banana.', question: 'Where does it come from?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['acid', '+', 'alcohol', '→', { text: 'ester', on: true }]] },
+      ],
       lines: [
-        { say: 'The smell of a ripe banana, a pineapple or a pear comes from esters, small molecules that fruits make from acids and alcohols.', show: 'title' },
-        { say: 'In this part, you will see how an acid and an alcohol join to make an ester. Then you will name esters, and build long chains called polymers, by addition and by condensation.' },
+        { say: 'The smell of a ripe banana, a pineapple or a pear comes from esters.', show: 'hook' },
+        { say: 'Fruits make these small molecules from acids and alcohols.', show: 'x' },
+        { say: 'How do an acid and an alcohol join?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how esterification works, and which atoms leave.' },
       ],
     },
     {
       chapter: 'Esterification',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'esterification' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Esterification', md: 'The reaction of a **carboxylic acid** with an **alcohol** to form an **ester** and **water**.' },
         { kind: 'callout', id: 'cond', tone: 'definition', title: 'Condensation reaction', md: 'Two molecules join, and a small molecule, usually water, is released.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\text{carboxylic acid + alcohol} \\ \\ce{<=>} \\ \\text{ester + water}'] },
       ],
       lines: [
-        { say: 'Esterification is the reaction of a carboxylic acid with an alcohol, to form an ester and water.', show: ['def', 'm'] },
+        { say: 'Esterification is the reaction of a carboxylic acid with an alcohol, to form an ester and water.', show: ['step', 'def', 'm'] },
         { say: 'It is a condensation reaction. Two molecules join, and a small molecule, water, is released.', show: 'cond' },
         { say: 'Notice the double arrow. The reaction is reversible: the ester and water can react to give back the acid and the alcohol.', focus: 'm' },
       ],
@@ -92,12 +98,12 @@ const video: Explainer = {
     {
       chapter: 'Which atoms leave',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'which atoms leave' },
         reactants,
         { kind: 'text', id: 't', size: 'md', md: 'The **OH** of the acid’s carboxyl group and the **H** of the alcohol’s OH group leave as water.' },
       ],
       lines: [
-        { say: 'Let’s see which atoms leave. Here is ethanoic acid. Its carboxyl group has a carbon with a double-bonded oxygen, and an O H group.', caption: 'Let’s see which atoms leave. Here is ethanoic acid. Its carboxyl group has a carbon with a double-bonded oxygen, and an OH group.', show: ['r.ac', 'r.acid'] },
+        { say: 'Let’s see which atoms leave. Here is ethanoic acid. Its carboxyl group has a carbon with a double-bonded oxygen, and an O H group.', caption: 'Let’s see which atoms leave. Here is ethanoic acid. Its carboxyl group has a carbon with a double-bonded oxygen, and an OH group.', show: ['step', 'r.ac', 'r.acid'] },
         { say: 'Here is ethanol, drawn the other way round, so its O H group faces the acid.', caption: 'Here is ethanol, drawn the other way round, so its OH group faces the acid.', show: ['r.plus', 'r.al', 'r.alcohol'] },
         { say: 'The O H of the acid, and the hydrogen atom of the alcohol’s O H group, leave together. That is H two O: a molecule of water.', caption: 'The OH of the acid, and the hydrogen atom of the alcohol’s OH group, leave together. That is H₂O: a molecule of water.', show: ['r.ring1', 'r.ring2', 't'], focus: ['r.ring1', 'r.ring2', 'r.ac-Os', 'r.ac-Hs', 'r.al-Hx'] },
       ],
@@ -105,12 +111,12 @@ const video: Explainer = {
     {
       chapter: 'The ester',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the ester' },
         ester,
         { kind: 'math', id: 'm', size: 'md', lines: ['\\ce{CH3-COOH + CH3-CH2-OH}', '\\ce{<=>[H2SO4] CH3-COO-CH2-CH3 + H2O}', '\\text{ethyl ethanoate}'] },
       ],
       lines: [
-        { say: 'The acid and the alcohol join through an oxygen atom. The carbon of the acid’s carboxyl group bonds to the oxygen atom of the alcohol.', show: 'e.es', focus: ['e.es-Cb-Os', 'e.es-Os'] },
+        { say: 'The acid and the alcohol join through an oxygen atom. The carbon of the acid’s carboxyl group bonds to the oxygen atom of the alcohol.', show: ['step', 'e.es'], focus: ['e.es-Cb-Os', 'e.es-Os'] },
         { say: 'Water is the other product.', show: ['e.plus', 'e.w'] },
         { say: 'Here is the equation, with the condensed formulas. The ester link is C O O, in the middle of the ester. This ester is called ethyl etha-no-ate.', caption: 'Here is the equation, with the condensed formulas. The ester link is COO, in the middle of the ester. This ester is called ethyl ethanoate.', show: 'm', focus: 'm' },
       ],
@@ -118,9 +124,9 @@ const video: Explainer = {
     {
       chapter: 'Esterification, up close',
       layout: 'center',
-      main: [esterification('es', { n: 2, m: 2, acid: 'ethanoic acid', alcohol: 'ethanol', ester: 'ethyl ethanoate' })],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'esterification, up close' }, esterification('es', { n: 2, m: 2, acid: 'ethanoic acid', alcohol: 'ethanol', ester: 'ethyl ethanoate' })],
       lines: [
-        { say: 'Here is the whole reaction up close, with every atom drawn: ethanoic acid on the left, and ethanol on the right. The atoms that will leave are shaded.', show: 'es' },
+        { say: 'Here is the whole reaction up close, with every atom drawn: ethanoic acid on the left, and ethanol on the right. The atoms that will leave are shaded.', show: ['step', 'es'] },
         { say: 'The ethanol comes up to the acid. The O H of the acid and the H of the alcohol leave together as water, and the acid’s carbon bonds to the alcohol’s oxygen. That is ethyl etha-no-ate.', caption: 'The ethanol comes up to the acid. The OH of the acid and the H of the alcohol leave together as water, and the acid’s carbon bonds to the alcohol’s oxygen. That is ethyl ethanoate.', play: 'es.go' },
       ],
     },
@@ -128,7 +134,7 @@ const video: Explainer = {
       chapter: 'In the laboratory',
       layout: 'split',
       leftWidth: 560,
-      left: [lab],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'in the laboratory' }, lab],
       right: [
         {
           kind: 'bullets',
@@ -141,7 +147,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Esterification is slow and reversible, so a few drops of concentrated sulfuric acid are added as a catalyst.', show: ['b.t', 'b.mix'] },
+        { say: 'Esterification is slow and reversible, so a few drops of concentrated sulfuric acid are added as a catalyst.', show: ['step', 'b.t', 'b.mix'] },
         { say: 'In the laboratory, the acid, the alcohol and the catalyst are warmed together in a water bath.', show: ['b.bath', 's.0'] },
         { say: 'The mixture is then poured into sodium hydrogen carbonate solution, which neutralises the leftover acid.', show: 's.1' },
         { say: 'Then the fruity smell of the ester can be noticed, by gently wafting the air above it towards the nose.', show: 's.2' },
@@ -166,26 +172,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Esterification**: carboxylic acid + alcohol ⇌ ester + water.',
-            'It is a **condensation reaction**: two molecules join and water is released.',
-            'The OH of the acid and the H of the alcohol leave; the two join through an oxygen atom.',
-            'Slow and reversible: concentrated sulfuric acid is the catalyst, warmed in a water bath.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['acid', '+', 'alcohol', '→', 'ester', '+', 'water'],
+            ['condensation', '→', 'water released'],
+            ['–OH (acid)', '+', 'H (alcohol)', '→', 'H₂O'],
+            ['slow', '·', 'reversible', '·', { text: 'H₂SO₄ catalyst', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. In esterification, a carboxylic acid and an alcohol form an ester and water.', show: 'sum.0' },
-        { say: 'It is a condensation reaction: two molecules join, and water is released.', show: 'sum.1' },
-        { say: 'The O H of the acid and the H of the alcohol leave, and the two parts join through an oxygen atom.', caption: 'The OH of the acid and the H of the alcohol leave, and the two parts join through an oxygen atom.', show: 'sum.2' },
-        { say: 'The reaction is slow and reversible, so concentrated sulfuric acid is used as a catalyst. In part two, you will name esters. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. In esterification, a carboxylic acid and an alcohol form an ester and water.', show: ['step', 'recap.0'] },
+        { say: 'It is a condensation reaction: two molecules join, and water is released.', show: 'recap.1' },
+        { say: 'The O H of the acid and the H of the alcohol leave, and the two parts join through an oxygen atom.', caption: 'The OH of the acid and the H of the alcohol leave, and the two parts join through an oxygen atom.', show: 'recap.2' },
+        { say: 'The reaction is slow and reversible, so concentrated sulfuric acid is used as a catalyst.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the banana',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the banana', md: 'An acid met an alcohol.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['ethanoic acid', '+', 'pentanol', '→', { text: 'banana ester', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the banana. Inside the fruit, ethanoic acid and pentanol join, and water leaves.', show: ['end', 'ans.0'] },
+        { say: 'The ester they make is the smell you notice when you peel it. In part two, you will name esters. See you there!' },
       ],
     },
   ],

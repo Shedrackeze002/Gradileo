@@ -50,6 +50,7 @@ const video: Explainer = {
   id: 'c30-4-8-c',
   lessonId: 'c30-4-8',
   title: 'Buffers and Titration Curves, Part 3: Reading Titration Curves',
+  style: 'paper',
   thumbnailTitle: 'Reading Titration Curves',
   thumbnail: 'g',
   summary:
@@ -57,17 +58,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Equilibrium Focusing on Acid–Base Systems · Part 3', title: 'Reading Titration Curves', subtitle: 'Strong and weak acids, and a weak base' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Titration curves', md: 'A pH meter during a titration.', question: 'What does the curve show?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['volume added', '→', 'pH', '→', 'curve']] },
+      ],
       lines: [
-        { say: 'In a titration, a p H meter can record the p H as the titrant is added.', caption: 'In a titration, a pH meter can record the pH as the titrant is added.', show: 'title' },
-        { say: 'This part reads the titration curves of strong and weak acids, and of a weak base.' },
+        { say: 'In a titration, a p H meter can record the p H as the titrant is added.', show: 'hook' },
+        { say: 'The result is a curve with a steep rise somewhere in the middle.', show: 'x' },
+        { say: 'What does its shape tell you about the acid?', show: 'hook.question' },
+        { say: 'By the end of this part, you will read the titration curves of strong and weak acids, and of a weak base.' },
       ],
     },
     {
       chapter: 'A titration curve',
       layout: 'split',
       leftWidth: 600,
-      left: [both],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'a titration curve' }, both],
       right: [
         {
           kind: 'callout',
@@ -78,24 +84,16 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'A titration curve plots p H against the volume of titrant added. Here, twenty-five millilitres of zero point one zero zero moles per litre hydrochloric acid meets sodium hydroxide of the same concentration.',
-          caption: 'A titration curve plots pH against the volume of titrant added. Here, 25.00 mL of 0.100 mol/L hydrochloric acid meets sodium hydroxide of the same concentration.',
-          show: ['g.grid', 'g.axes', 'g.hcl'],
-        },
+        { say: 'A titration curve plots p H against the volume of titrant added. Here, twenty-five millilitres of zero point one zero zero moles per litre hydrochloric acid meets sodium hydroxide of the same concentration.', caption: 'A titration curve plots pH against the volume of titrant added. Here, 25.00 mL of 0.100 mol/L hydrochloric acid meets sodium hydroxide of the same concentration.', show: ['step', 'g.grid', 'g.axes', 'g.hcl'] },
         { say: 'The p H starts at one point zero zero and rises slowly. Near twenty-five millilitres, it shoots up.', caption: 'The pH starts at 1.00 and rises slowly. Near 25 mL, it shoots up.' },
-        {
-          say: 'The equivalence point, where the titrant has exactly reacted with the sample, is the middle of the steep part: here, p H seven, with only water and sodium chloride.',
-          caption: 'The equivalence point, where the titrant has exactly reacted with the sample, is the middle of the steep part: here, pH 7, with only water and sodium chloride.',
-          show: 'def',
-        },
+        { say: 'The equivalence point, where the titrant has exactly reacted with the sample, is the middle of the steep part: here, p H seven, with only water and sodium chloride.', caption: 'The equivalence point, where the titrant has exactly reacted with the sample, is the middle of the steep part: here, pH 7, with only water and sodium chloride.', show: 'def' },
       ],
     },
     {
       chapter: 'A weak acid',
       layout: 'split',
       leftWidth: 600,
-      left: [both],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'a weak acid' }, both],
       right: [
         {
           kind: 'table',
@@ -109,33 +107,18 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'Now acetic acid, at the same concentration. It starts higher, at p H two point eight eight, because a weak acid ionises only partly.',
-          caption: 'Now acetic acid, at the same concentration. It starts higher, at pH 2.88, because a weak acid ionises only partly.',
-          show: ['g.grid', 'g.axes', 'g.hcl', 'g.ac', 't.0'],
-          focus: 't.0',
-        },
+        { say: 'Now acetic acid, at the same concentration. It starts higher, at p H two point eight eight, because a weak acid ionises only partly.', caption: 'Now acetic acid, at the same concentration. It starts higher, at pH 2.88, because a weak acid ionises only partly.', show: ['step', 'g.grid', 'g.axes', 'g.hcl', 'g.ac', 't.0'], focus: 't.0' },
         { say: 'Then comes a gentle buffer region: the mixture of acetic acid and acetate ions is a buffer.' },
-        {
-          say: 'Halfway to the equivalence point, at twelve point five millilitres, the acid and its conjugate base are equal, so the p H equals the p K A, four point seven four.',
-          caption: 'Halfway to the equivalence point, at 12.5 mL, the acid and its conjugate base are equal, so the pH equals the pKa, 4.74.',
-          show: ['g.half', 't.1'],
-          focus: ['g.half', 't.1'],
-        },
-        {
-          say: 'At the equivalence point, the p H is eight point seven two, above seven, because the acetate ions formed are a weak base.',
-          caption: 'At the equivalence point, the pH is 8.72, above 7, because the acetate ions formed are a weak base.',
-          show: ['g.eq', 't.2'],
-          focus: ['g.eq', 't.2'],
-        },
+        { say: 'Halfway to the equivalence point, at twelve point five millilitres, the acid and its conjugate base are equal, so the p H equals the p K A, four point seven four.', caption: 'Halfway to the equivalence point, at 12.5 mL, the acid and its conjugate base are equal, so the pH equals the pKa, 4.74.', show: ['g.half', 't.1'], focus: ['g.half', 't.1'] },
+        { say: 'At the equivalence point, the p H is eight point seven two, above seven, because the acetate ions formed are a weak base.', caption: 'At the equivalence point, the pH is 8.72, above 7, because the acetate ions formed are a weak base.', show: ['g.eq', 't.2'], focus: ['g.eq', 't.2'] },
       ],
     },
     {
       chapter: 'Inside the flask',
       layout: 'center',
-      main: [titrating('tw', { weak: true, seed: 17 })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'inside the flask' }, titrating('tw', { weak: true, seed: 17 })],
       lines: [
-        { say: 'Inside the flask, acetic acid is mostly whole molecules, each holding its hydrogen. The burette adds sodium hydroxide. A hydroxide ion takes the hydrogen straight from a molecule and makes water, leaving an acetate ion. Part way, the flask holds acid and acetate together, a buffer, which is why the curve rises so gently there. Watch the pink indicator: it stays clear until the last acetic acid molecule has given up its hydrogen.', show: ['tw', 'tw.labels', 'tw.key', 'tw.tally'], play: 'tw.titrate' },
+        { say: 'Inside the flask, acetic acid is mostly whole molecules, each holding its hydrogen. The burette adds sodium hydroxide. A hydroxide ion takes the hydrogen straight from a molecule and makes water, leaving an acetate ion. Part way, the flask holds acid and acetate together, a buffer, which is why the curve rises so gently there. Watch the pink indicator: it stays clear until the last acetic acid molecule has given up its hydrogen.', show: ['step', 'tw', 'tw.labels', 'tw.key', 'tw.tally'], play: 'tw.titrate' },
         { say: 'At the equivalence point the flask holds acetate ions, which make it slightly basic, so the steep part is centred above p H seven. One drop more, and the indicator turned pink.', caption: 'At the equivalence point the flask holds acetate ions, which make it slightly basic, so the steep part is centred above pH 7. One drop more, and the indicator turned pink.', focus: 'tw.tally' },
       ],
     },
@@ -143,7 +126,7 @@ const video: Explainer = {
       chapter: 'A weak base',
       layout: 'split',
       leftWidth: 600,
-      left: [base],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'a weak base' }, base],
       right: [
         {
           kind: 'bullets',
@@ -152,24 +135,15 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'A weak base titrated with a strong acid gives the mirror image. Zero point one zero zero moles per litre ammonia starts near p H eleven point one, and falls through a buffer region.',
-          caption: 'A weak base titrated with a strong acid gives the mirror image. 0.100 mol/L ammonia starts near pH 11.1, and falls through a buffer region.',
-          show: ['g.grid', 'g.axes', 'g.nh3', 'b.0', 'b.1'],
-        },
-        {
-          say: 'Its equivalence point is near p H five point three, below seven, because the ammonium ions formed are a weak acid.',
-          caption: 'Its equivalence point is near pH 5.3, below 7, because the ammonium ions formed are a weak acid.',
-          show: ['g.eq', 'b.2'],
-          focus: 'g.eq',
-        },
+        { say: 'A weak base titrated with a strong acid gives the mirror image. Zero point one zero zero moles per litre ammonia starts near p H eleven point one, and falls through a buffer region.', caption: 'A weak base titrated with a strong acid gives the mirror image. 0.100 mol/L ammonia starts near pH 11.1, and falls through a buffer region.', show: ['step', 'g.grid', 'g.axes', 'g.nh3', 'b.0', 'b.1'] },
+        { say: 'Its equivalence point is near p H five point three, below seven, because the ammonium ions formed are a weak acid.', caption: 'Its equivalence point is near pH 5.3, below 7, because the ammonium ions formed are a weak acid.', show: ['g.eq', 'b.2'], focus: 'g.eq' },
       ],
     },
     {
       chapter: 'Reading the curve',
       layout: 'split',
       leftWidth: 520,
-      left: [read],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'reading the curve' }, read],
       right: [
         {
           kind: 'math',
@@ -185,29 +159,10 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'Now read the acetic acid curve. The steep part is centred on twenty-five point zero millilitres, at about p H eight point seven.',
-          caption: 'Now read the acetic acid curve. The steep part is centred on 25.0 mL, at about pH 8.7.',
-          show: ['g.grid', 'g.axes', 'g.ac', 'g.eq-guide', 'g.eq'],
-        },
-        {
-          say: 'There, zero point zero zero two five zero moles of sodium hydroxide has reacted, the same as the moles of acetic acid.',
-          caption: 'There, 0.00250 mol of sodium hydroxide has reacted, the same as the moles of acetic acid.',
-          show: ['m.0', 'm.1'],
-          focus: 'm.1',
-        },
-        {
-          say: 'Over twenty-five millilitres of acid, that is zero point one zero zero moles per litre.',
-          caption: 'Over 25.00 mL of acid, that is 0.100 mol/L.',
-          show: 'm.2',
-          focus: 'm.2',
-        },
-        {
-          say: 'Halfway, at twelve point five millilitres, the graph reads four point seven five. So K A is ten to the minus four point seven five: one point eight times ten to the minus five.',
-          caption: 'Halfway, at 12.5 mL, the graph reads 4.75. So Ka is 10 to the −4.75: 1.8 × 10⁻⁵.',
-          show: ['g.half-guide', 'g.half', 'm.3'],
-          focus: ['g.half', 'm.3'],
-        },
+        { say: 'Now read the acetic acid curve. The steep part is centred on twenty-five point zero millilitres, at about p H eight point seven.', caption: 'Now read the acetic acid curve. The steep part is centred on 25.0 mL, at about pH 8.7.', show: ['step', 'g.grid', 'g.axes', 'g.ac', 'g.eq-guide', 'g.eq'] },
+        { say: 'There, zero point zero zero two five zero moles of sodium hydroxide has reacted, the same as the moles of acetic acid.', caption: 'There, 0.00250 mol of sodium hydroxide has reacted, the same as the moles of acetic acid.', show: ['m.0', 'm.1'], focus: 'm.1' },
+        { say: 'Over twenty-five millilitres of acid, that is zero point one zero zero moles per litre.', caption: 'Over 25.00 mL of acid, that is 0.100 mol/L.', show: 'm.2', focus: 'm.2' },
+        { say: 'Halfway, at twelve point five millilitres, the graph reads four point seven five. So K A is ten to the minus four point seven five: one point eight times ten to the minus five.', caption: 'Halfway, at 12.5 mL, the graph reads 4.75. So Ka is 10 to the −4.75: 1.8 × 10⁻⁵.', show: ['g.half-guide', 'g.half', 'm.3'], focus: ['g.half', 'm.3'] },
       ],
     },
     {
@@ -225,41 +180,42 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'Your turn. Acetic acid is titrated with sodium hydroxide, and the equivalence point is at twenty point zero millilitres. What is the acid’s concentration? Pause the video and try it.',
-          caption: 'Your turn. Acetic acid is titrated with sodium hydroxide, and the equivalence point is at 20.0 mL. What is the acid’s concentration? Pause the video and try it.',
-          show: 'q',
-          wait: 6,
-        },
-        {
-          say: 'The answer is D, zero point one two zero moles per litre: zero point zero zero three zero zero moles, over zero point zero two five zero zero litres. Choice A divides the volumes the wrong way round.',
-          caption: 'The answer is D, 0.120 mol/L: 0.00300 mol, over 0.02500 L. Choice A divides the volumes the wrong way round.',
-          show: 'q.answer',
-        },
+        { say: 'Your turn. Acetic acid is titrated with sodium hydroxide, and the equivalence point is at twenty point zero millilitres. What is the acid’s concentration? Pause the video and try it.', caption: 'Your turn. Acetic acid is titrated with sodium hydroxide, and the equivalence point is at 20.0 mL. What is the acid’s concentration? Pause the video and try it.', show: 'q', wait: 6 },
+        { say: 'The answer is D, zero point one two zero moles per litre: zero point zero zero three zero zero moles, over zero point zero two five zero zero litres. Choice A divides the volumes the wrong way round.', caption: 'The answer is D, 0.120 mol/L: 0.00300 mol, over 0.02500 L. Choice A divides the volumes the wrong way round.', show: 'q.answer' },
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A titration curve plots pH against the volume of titrant; the **equivalence point** is the middle of the steep part.',
-            'Strong acid and strong base: equivalence at pH 7.',
-            'Weak acid: a higher start, a buffer region, $\\text{pH} = \\text{p}K_a$ halfway, and equivalence above 7. Weak base: equivalence below 7.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['equivalence', '→', 'middle of the steep part'],
+            ['strong + strong', '→', 'pH 7'],
+            ['weak acid', '→', 'buffer region', '·', { text: 'above 7', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. On a titration curve, the equivalence point is the middle of the steep part.', show: 'sum.0' },
-        { say: 'A strong acid and a strong base have their equivalence point at p H seven.', caption: 'A strong acid and a strong base have their equivalence point at pH 7.', show: 'sum.1' },
-        {
-          say: 'A weak acid starts higher, has a buffer region, and has its equivalence point above seven; a weak base, below seven. In part four, you will choose indicators. See you there!',
-          show: 'sum.2',
-        },
+        { say: 'So, to recap. On a titration curve, the equivalence point is the middle of the steep part.', show: ['step', 'recap.0'] },
+        { say: 'A strong acid and a strong base have their equivalence point at p H seven.', caption: 'A strong acid and a strong base have their equivalence point at pH 7.', show: 'recap.1' },
+        { say: 'A weak acid starts higher, has a buffer region, and has its equivalence point above seven; a weak base, below seven.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the curve',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the curve', md: 'Its shape names the acid.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['starts high', '+', 'buffer region', '→', { text: 'weak acid', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the curve. A strong acid starts low and jumps sharply through p H seven.', show: ['end', 'ans.0'] },
+        { say: 'A weak acid starts higher, levels off in a buffer region, and reaches equivalence above seven. In part four, you will choose indicators. See you there!' },
       ],
     },
   ],

@@ -47,23 +47,29 @@ const video: Explainer = {
   id: 'c7-2-2',
   lessonId: 'c7-2-2',
   title: 'Changes of State',
+  style: 'paper',
   thumbnail: 'p',
   summary:
     'Melting, evaporating and sublimation need a substance to take in heat; freezing and condensation give heat out. A change of state does not make a new substance. Below its melting point a substance is solid, between its melting and boiling points it is liquid, and above its boiling point it is gas.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Particle Model', title: 'Changes of State', subtitle: 'Melting, boiling, freezing and condensing' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Changes of state', md: 'A cold can of juice comes out of the fridge.', question: 'Where do the drops on the outside come from?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['cold can', '→', 'wet outside']] },
+      ],
       lines: [
-        { say: 'An ice lolly drips on a hot day. A puddle disappears in the sun. A cold can of juice gets wet on the outside.', show: 'title' },
-        { say: 'Each of these is a change of state. In this video, you will name the changes, and use melting and boiling points to predict a substance’s state.' },
+        { say: 'An ice lolly drips on a hot day, and a puddle disappears in the sun.', show: 'hook' },
+        { say: 'And a cold can of juice, taken out of the fridge, soon gets wet on the outside.', show: 'x' },
+        { say: 'The can is sealed, so nothing leaks through. So where do the drops come from?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to name the changes of state, and use melting and boiling points to predict a substance’s state.' },
       ],
     },
     {
       chapter: 'Melting and boiling',
       layout: 'split',
       leftWidth: 560,
-      left: [cycle],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'melting and boiling' }, cycle],
       right: [
         {
           kind: 'table',
@@ -79,7 +85,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A change of state happens when a substance is heated or cooled enough for its particles to change how they are arranged. Here is a solid, with a thermometer beside it.', show: ['p', 'p.thermo'] },
+        { say: 'A change of state happens when a substance is heated or cooled enough for its particles to change how they are arranged. Here is a solid, with a thermometer beside it.', show: ['step', 'p', 'p.thermo'] },
         { say: 'Let’s heat it. The particles take in energy and vibrate harder and harder, until they break out of their rows and slide past one another. The solid has melted into a liquid.', play: 'p.melt', show: ['names', 'names.0'], focus: 'names.0' },
         { say: 'Keep heating. The particles move faster still, until they break away from one another completely and fly apart. The liquid has turned into a gas. This is evaporation, and when it happens all through the liquid, with bubbles, we call it boiling.', play: 'p.boil', show: 'names.1', focus: 'names.1' },
         { say: 'Sublimation turns a solid straight into a gas, without becoming a liquid first. Melting, evaporation and sublimation all need the particles to move apart, so the substance must take in heat.', show: 'names.2', focus: 'names.2' },
@@ -91,14 +97,14 @@ const video: Explainer = {
     {
       chapter: 'Water on a cold can',
       layout: 'split',
-      leftWidth: 760,
-      left: [can],
+      leftWidth: 680,
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'water on a cold can' }, can],
       right: [
         { kind: 'text', id: 'q0', md: 'Drops of water form on the **outside** of a cold can of juice. Where do they come from?' },
-        { kind: 'callout', id: 'ans', tone: 'key', title: 'Condensation', md: 'Invisible **water vapour** in the air touches the cold can, gives out heat, and turns into liquid water.' },
+        { kind: 'callout', id: 'ans', tone: 'key', title: 'Condensation', md: '**Water vapour** in the air touches the cold can, gives out heat and turns to liquid.' },
       ],
       lines: [
-        { say: 'Drops of water form on the outside of a cold can of juice. Where do they come from? They are not juice leaking out.', show: 'q0' },
+        { say: 'Drops of water form on the outside of a cold can of juice. Where do they come from? They are not juice leaking out.', show: ['step', 'q0'] },
         { say: 'The air always holds some invisible water vapour. Here are its particles, with their colour showing how fast they move. The wall on the right is the cold can.', show: ['v', 'v.labels'] },
         { say: 'Watch what happens when a particle hits the cold wall. It gives out heat and slows down, turning blue. Slow particles stick together, and drops of liquid water form and run down.', play: 'v.cool', focus: 'v.b' },
         { say: 'So the drops come from the air. Water vapour touches the cold can, gives out heat, and condenses into liquid water.', show: 'ans' },
@@ -108,13 +114,13 @@ const video: Explainer = {
       chapter: 'Melting and boiling points',
       layout: 'split',
       leftWidth: 620,
-      left: [points],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'melting and boiling points' }, points],
       right: [
         { kind: 'table', id: 'mp', head: ['Substance', 'Melts at (°C)', 'Boils at (°C)'], rows: [['oxygen', '−218', '−183'], ['ethanol', '−114', '78'], ['water', '0', '100']] },
         { kind: 'bullets', id: 'rule', items: ['Below the melting point: **solid**.', 'Between the two: **liquid**.', 'Above the boiling point: **gas**.'] },
       ],
       lines: [
-        { say: 'Each pure substance melts and boils at its own fixed temperatures, called its melting point and its boiling point.', show: ['mp', 'm', 'm.thermo'] },
+        { say: 'Each pure substance melts and boils at its own fixed temperatures, called its melting point and its boiling point.', show: ['step', 'mp', 'm', 'm.thermo'] },
         { say: 'Below its melting point, a substance is a solid.', show: 'rule.0' },
         { say: 'Between its melting and boiling points, it is a liquid.', show: 'rule.1', play: 'm.liquid' },
         { say: 'And above its boiling point, it is a gas.', show: 'rule.2', play: 'm.gas' },
@@ -141,26 +147,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Melting, evaporating and sublimation **take in heat**.',
-            'Freezing and condensation **give out heat**.',
-            'A change of state does not make a new substance.',
-            'Solid below the melting point, liquid between, gas above the boiling point.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['melting', '·', 'evaporation', '·', 'sublimation', '→', 'take in heat'],
+            ['freezing', '·', 'condensation', '→', 'give out heat'],
+            ['change of state', '→', { text: 'no new substance', on: true }],
+            ['below melting point', '→', 'solid', '·', 'above boiling point', '→', 'gas'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Melting, evaporation and sublimation need the substance to take in heat.', show: 'sum.0' },
-        { say: 'Freezing and condensation give heat out.', show: 'sum.1' },
-        { say: 'A change of state never makes a new substance.', show: 'sum.2' },
-        { say: 'And a substance is solid below its melting point, liquid between, and gas above its boiling point. Next, you will find out what temperature and heat really are.', show: 'sum.3' },
+        { say: 'So, to recap. Melting, evaporation and sublimation need the substance to take in heat.', show: ['step', 'recap.0'] },
+        { say: 'Freezing and condensation give heat out.', show: 'recap.1' },
+        { say: 'A change of state never makes a new substance.', show: 'recap.2' },
+        { say: 'And a substance is solid below its melting point, liquid between, and gas above its boiling point.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the can',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the can', md: 'Water vapour in the air condenses on the cold metal.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['water vapour', '→', 'cold can', '→', { text: 'liquid drops', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the can. The drops come from the air around it, which always holds some invisible water vapour.', show: ['end', 'ans.0'] },
+        { say: 'When that vapour touches the cold metal, it gives out heat and condenses into liquid water. It is still water, so no new substance is made. Next, you will find out what temperature and heat really are.' },
       ],
     },
   ],

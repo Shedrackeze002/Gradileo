@@ -7,6 +7,7 @@ const video: Explainer = {
   id: 'c10-1-5-c',
   lessonId: 'c10-1-5',
   title: 'Lab Safety and Hazard Symbols, Part 3: Protecting Yourself and Heating Safely',
+  style: 'paper',
   thumbnailTitle: 'Heating Safely',
   thumbnail: 'tt',
   summary:
@@ -14,16 +15,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter and the Particle Model · Part 3', title: 'Protecting Yourself and Heating Safely', subtitle: 'Rules that prevent accidents' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Working safely', md: 'A test tube of liquid is heated over a flame.', question: 'Which way should it point?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['test tube', '→', 'flame', '→', 'which way?']] },
+      ],
       lines: [
-        { say: 'Most laboratory accidents come from a few simple mistakes. A few rules, followed every single time, prevent them, even when an experiment seems harmless.', show: 'title' },
-        { say: 'In this part, you will learn how to protect yourself, and how to heat things safely. Part four covers handling chemicals and reporting accidents.' },
+        { say: 'Most laboratory accidents come from a few simple mistakes, and a few rules followed every time prevent them.', show: 'hook' },
+        { say: 'Heating a test tube of liquid over a flame is one of the commonest jobs in a lab.', show: 'x' },
+        { say: 'It seems harmless, yet the rule about which way to point it matters. Which way, and why?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know how to protect yourself, and how to heat things safely.' },
       ],
     },
     {
       chapter: 'Protect yourself',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'protect yourself' },
         {
           kind: 'bullets',
           id: 'b',
@@ -36,7 +42,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'First, protect yourself. Wear safety goggles whenever chemicals are being heated, mixed or poured, and keep them over your eyes, not pushed up on your forehead.', show: 'b.0' },
+        { say: 'First, protect yourself. Wear safety goggles whenever chemicals are being heated, mixed or poured, and keep them over your eyes, not pushed up on your forehead.', show: ['step', 'b.0'] },
         { say: 'Tie back long hair, and tuck in loose clothing, before lighting a Bunsen burner, so that nothing can swing into the flame.', show: 'b.1' },
         { say: 'Never eat, drink or taste anything in a laboratory, and wash your hands at the end of every practical. Traces of chemicals can get onto food and into your mouth.', show: 'b.2' },
         { say: 'To smell a substance, and only when your teacher tells you to, hold it away from your face, and waft a little of the vapour towards your nose with your hand.', show: 'b.3' },
@@ -46,13 +52,13 @@ const video: Explainer = {
       chapter: 'Heating a test tube',
       layout: 'split',
       leftWidth: 600,
-      left: [figure('tt', [testTube()])],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'heating a test tube' }, figure('tt', [testTube()])],
       right: [
         { kind: 'callout', id: 'tube', tone: 'key', title: 'Heating a liquid', md: 'Use a **test-tube holder**, heat **gently**, and point the open end **away from everyone**: the liquid can boil suddenly and shoot out.' },
         { kind: 'callout', id: 'seal', tone: 'mistake', title: 'Never heat a sealed container', md: 'The gas inside expands and can **burst** it.' },
       ],
       lines: [
-        { say: 'When heating a liquid in a test tube, hold the tube in a test-tube holder, and heat it gently.', show: ['tt.tube', 'tt.holder', 'tt.flame', 'tube'] },
+        { say: 'When heating a liquid in a test tube, hold the tube in a test-tube holder, and heat it gently.', show: ['step', 'tt.tube', 'tt.holder', 'tt.flame', 'tube'] },
         { say: 'Point the open end away from yourself and everyone else. The liquid can boil suddenly, and shoot out of the tube.', show: 'tt.away', focus: 'tt.away' },
         { say: 'And never heat a container that is sealed. The gas inside expands as it warms, and can burst the container.', show: 'seal' },
       ],
@@ -60,9 +66,9 @@ const video: Explainer = {
     {
       chapter: 'A sealed container, up close',
       layout: 'center',
-      main: [heatedSealed('sg')],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a sealed container, up close' }, heatedSealed('sg')],
       lines: [
-        { say: 'Why does a sealed container burst? Here is the gas inside one, up close, with a gauge to read its pressure.', show: ['sg', 'sg.labels', 'sg.thermo', 'sg.gauge'] },
+        { say: 'Why does a sealed container burst? Here is the gas inside one, up close, with a gauge to read its pressure.', show: ['step', 'sg', 'sg.labels', 'sg.thermo', 'sg.gauge'] },
         { say: 'Heat it, and the particles move faster. They hit the walls harder, and more often, so the pressure climbs.', show: 'sg.hits', play: 'sg.warm', focus: 'sg.gauge' },
         { say: 'The gas has nowhere to go, so the pressure keeps rising as long as the heating goes on, until the container gives way.' },
       ],
@@ -70,7 +76,7 @@ const video: Explainer = {
     {
       chapter: 'Flames and hot glass',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'flames and hot glass' },
         {
           kind: 'bullets',
           id: 'b',
@@ -82,7 +88,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'When a Bunsen burner is lit but not in use, close the air hole to give the yellow safety flame, or turn it off. The hot blue flame is hard to see, and someone could reach into it. Never leave a lit burner unattended.', show: 'b.0' },
+        { say: 'When a Bunsen burner is lit but not in use, close the air hole to give the yellow safety flame, or turn it off. The hot blue flame is hard to see, and someone could reach into it. Never leave a lit burner unattended.', show: ['step', 'b.0'] },
         { say: 'Keep flammable liquids, such as ethanol, well away from flames: their vapour catches fire easily.', show: 'b.1' },
         { say: 'And put hot glassware down on a heat-proof mat. Hot glass looks exactly like cold glass, so nobody can tell by looking.', show: 'b.2' },
       ],
@@ -111,24 +117,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Goggles on, long hair tied back; never eat, drink or taste; waft to smell.',
-            'Heat a test tube gently in a holder, pointing it away from everyone.',
-            'Never heat a sealed container; use the safety flame; hot glass goes on a heat-proof mat.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['goggles', '·', 'hair tied back', '·', 'never taste', '·', 'waft'],
+            ['test tube', '→', 'holder', '·', { text: 'away from everyone', on: true }],
+            ['never heat sealed', '·', 'safety flame', '·', 'heat-proof mat'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Wear goggles, tie back long hair, never eat, drink or taste anything in a laboratory, and waft to smell.', show: 'sum.0' },
-        { say: 'Heat a test tube gently in a holder, pointing it away from everyone.', show: 'sum.1' },
-        { say: 'Never heat a sealed container, use the safety flame when a burner is not in use, and put hot glass on a heat-proof mat. In part four, you will handle chemicals safely, and learn what to report. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Wear goggles, tie back long hair, never eat, drink or taste anything in a laboratory, and waft to smell.', show: ['step', 'recap.0'] },
+        { say: 'Heat a test tube gently in a holder, pointing it away from everyone.', show: 'recap.1' },
+        { say: 'Never heat a sealed container, use the safety flame when a burner is not in use, and put hot glass on a heat-proof mat.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the test tube',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the test tube', md: 'Liquid can spit out of the open end.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['point it', '→', { text: 'away from everyone', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the test tube. A bubble of vapour can form at the bottom and throw hot liquid out of the open end without warning.', show: ['end', 'ans.0'] },
+        { say: 'So hold the tube in a holder, heat it gently near the top of the liquid, and point it away from yourself and everyone else. In part four, you will handle chemicals safely, and learn what to report. See you there!' },
       ],
     },
   ],

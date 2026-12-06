@@ -29,6 +29,7 @@ const video: Explainer = {
   id: 'c20-2-1',
   lessonId: 'c20-2-1',
   title: 'Gases and the Kinetic Molecular Theory, Part 1: The Properties of Gases',
+  style: 'paper',
   thumbnailTitle: 'The Properties of Gases',
   thumbnail: 'm',
   summary:
@@ -36,18 +37,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forms of Matter: Gases · Part 1', title: 'The Properties of Gases', subtitle: 'What every gas has in common' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The kinetic molecular theory', md: 'Perfume opened in one corner of a room.', question: 'How does the smell reach the far corner?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['perfume', '→', 'across the room']] },
+      ],
       lines: [
-        { say: 'Open a bottle of perfume in one corner of a room, and before long someone in the far corner can smell it. Pump air into a bicycle tyre, and the tyre grows firm.', show: 'title' },
-        { say: 'In this lesson, you will meet the kinetic molecular theory, which pictures a gas as tiny particles in constant motion. This first part describes what every gas has in common, and states the theory.' },
-        { say: 'Later parts look inside the theory, and use it to explain how gases behave.' },
+        { say: 'Open a bottle of perfume in one corner of a room, and before long someone in the far corner can smell it.', show: 'hook' },
+        { say: 'Pump air into a bicycle tyre, and the tyre grows firm.', show: 'x' },
+        { say: 'Nobody carries the smell across the room, and nothing solid fills the tyre. So what is going on inside a gas?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the four properties of gases, and the kinetic molecular theory that explains them.' },
       ],
     },
     {
       chapter: 'Four properties',
       layout: 'split',
       leftWidth: 620,
-      left: [states],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'four properties' }, states],
       right: [
         {
           kind: 'bullets',
@@ -61,7 +66,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A solid keeps its own shape, and a liquid keeps its own volume. A gas keeps neither. Whatever it is made of, every gas shares four properties.', show: ['st', 'st.labels'] },
+        { say: 'A solid keeps its own shape, and a liquid keeps its own volume. A gas keeps neither. Whatever it is made of, every gas shares four properties.', show: ['step', 'st', 'st.labels'] },
         { say: 'First, a gas fills its container. It has no fixed shape or volume: it spreads out to fill whatever space it is given.', show: 'b.0', focus: 'st.g' },
         { say: 'Second, a gas is easily compressed. Block the tip of a syringe and push the plunger, and the air inside is squeezed into a much smaller space. Liquids and solids hardly compress at all. Watch both pistons push in: the gas squeezes into a much smaller space, but the liquid stops the piston at once.', show: 'b.1', play: 'st.push' },
         { say: 'Third, a gas has a low density. A litre of air has a mass of only about one point two grams. A litre of liquid water has a mass of about a thousand grams.', show: 'b.2' },
@@ -71,12 +76,12 @@ const video: Explainer = {
     {
       chapter: 'A picture of a gas',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a picture of a gas' },
         { kind: 'text', id: 'word', size: 'lg', align: 'center', md: '*Kinetic* comes from the Greek word for **motion**.' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Kinetic molecular theory', md: 'A model that explains the behaviour of gases by the **motion of their particles**. It describes an **ideal gas** with five ideas.' },
       ],
       lines: [
-        { say: 'Tiny helium atoms and much larger carbon dioxide molecules share these properties alike. To see why, we need a picture of what the particles of a gas are doing.' },
+        { show: 'step', say: 'Tiny helium atoms and much larger carbon dioxide molecules share these properties alike. To see why, we need a picture of what the particles of a gas are doing.' },
         { say: 'The word kinetic comes from the Greek word for motion. The theory pictures a gas as a huge number of tiny particles, atoms or molecules, that never stop moving.', show: 'word' },
         { say: 'The kinetic molecular theory is a model that explains the behaviour of gases by the motion of their particles. It describes an ideal gas with five ideas.', show: 'def' },
       ],
@@ -85,7 +90,7 @@ const video: Explainer = {
       chapter: 'Five ideas',
       layout: 'split',
       leftWidth: 540,
-      left: [moving],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'five ideas' }, moving],
       right: [
         {
           kind: 'bullets',
@@ -100,7 +105,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'One. Gas particles move constantly and randomly, in straight lines between collisions. Follow the yellow particle as it races across the box.', show: ['m', 'm.trail', 'k.0'], focus: 'm.trail' },
+        { say: 'One. Gas particles move constantly and randomly, in straight lines between collisions. Follow the yellow particle as it races across the box.', show: ['step', 'm', 'm.trail', 'k.0'], focus: 'm.trail' },
         { say: 'Two. Gas particles are very small compared with the distances between them.', show: 'k.1', focus: 'm.b' },
         { say: 'Three. Collisions between gas particles, and with the walls, lose no kinetic energy overall. Each flash is a particle bouncing off a wall, as fast as it arrived.', show: ['k.2', 'm.hits'] },
         { say: 'Four. In an ideal gas, the particles do not attract or repel each other.', show: 'k.3', focus: 'm' },
@@ -127,24 +132,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A gas fills its container, is easily compressed, has a low density, and mixes and diffuses.',
-            'The **kinetic molecular theory** pictures a gas as tiny particles in constant, random motion.',
-            'Its five ideas describe an **ideal gas**: motion, tiny particles, no energy lost, no attractions, energy set by temperature.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['fills container', '·', 'compressible', '·', 'low density', '·', 'diffuses'],
+            ['tiny particles', '→', 'constant random motion'],
+            ['five ideas', '→', { text: 'an ideal gas', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Every gas fills its container, is easily compressed, has a low density, and mixes and diffuses.', show: 'sum.0' },
-        { say: 'The kinetic molecular theory pictures a gas as a huge number of tiny particles in constant, random motion.', show: 'sum.1' },
-        { say: 'Its five ideas describe an ideal gas. In part two, you will look more closely at kinetic energy, collisions, and the empty space in a gas. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Every gas fills its container, is easily compressed, has a low density, and mixes and diffuses.', show: ['step', 'recap.0'] },
+        { say: 'The kinetic molecular theory pictures a gas as a huge number of tiny particles in constant, random motion.', show: 'recap.1' },
+        { say: 'Its five ideas describe an ideal gas.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the perfume',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the perfume', md: 'Moving particles carry the smell.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['perfume particles', '→', 'random motion', '→', { text: 'spread out', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the perfume. Its particles are always moving, fast and in random directions, so they spread out among the air particles until they reach the far corner.', show: ['end', 'ans.0'] },
+        { say: 'In the tyre, the same moving particles keep hitting the rubber from inside, and that steady push makes it firm. In part two, you will look more closely at kinetic energy, collisions, and the empty space in a gas. See you there!' },
       ],
     },
   ],

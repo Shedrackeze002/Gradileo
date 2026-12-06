@@ -49,6 +49,7 @@ const video: Explainer = {
   id: 'c30-3-1-b',
   lessonId: 'c30-3-1',
   title: 'Organic Compounds and How They Are Drawn, Part 2: Families of Hydrocarbons',
+  style: 'paper',
   thumbnailTitle: 'Families of Hydrocarbons',
   thumbnail: 'r',
   summary:
@@ -56,16 +57,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 2', title: 'Families of Hydrocarbons', subtitle: 'Single, double and triple bonds, chains and rings' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Hydrocarbon families', md: 'Crude oil and natural gas.', question: 'How do you sort them?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['C', '+', 'H', '→', 'hydrocarbons']] },
+      ],
       lines: [
-        { say: 'Crude oil and natural gas are mixtures of hydrocarbons: compounds made of just two elements, carbon and hydrogen.', show: 'title' },
-        { say: 'In this part, you will sort hydrocarbons into families, and tell saturated hydrocarbons from unsaturated ones.' },
+        { say: 'Crude oil and natural gas are mixtures of hydrocarbons.', show: 'hook' },
+        { say: 'Every one of them is made of just two elements, carbon and hydrogen.', show: 'x' },
+        { say: 'With so many, how do chemists sort them?', show: 'hook.question' },
+        { say: 'By the end of this part, you will sort hydrocarbons into families, and tell saturated from unsaturated.' },
       ],
     },
     {
       chapter: 'Five families',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'five families' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Hydrocarbon', md: 'A compound of **carbon and hydrogen only**.' },
         {
           kind: 'table',
@@ -81,7 +87,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A hydrocarbon is a compound of carbon and hydrogen only. Hydrocarbons are sorted into families by the bonds between their carbon atoms, and by whether the carbons form a chain or a ring.', show: 'def' },
+        { say: 'A hydrocarbon is a compound of carbon and hydrogen only. Hydrocarbons are sorted into families by the bonds between their carbon atoms, and by whether the carbons form a chain or a ring.', show: ['step', 'def'] },
         { say: 'Alkanes have only single bonds, in a chain, like propane.', show: 't.0', focus: 't.0' },
         { say: 'Alkenes have a double bond, like propene. Alkynes have a triple bond, like pro-pine.', caption: 'Alkenes have a double bond, like propene. Alkynes have a triple bond, like propyne.', show: ['t.1', 't.2'], focus: ['t.1', 't.2'] },
         { say: 'Cycloalkanes have single bonds in a ring, like cyclohexane. Aromatic hydrocarbons have a benzene ring.', show: ['t.3', 't.4'], focus: ['t.3', 't.4'] },
@@ -90,12 +96,12 @@ const video: Explainer = {
     {
       chapter: 'Saturated and unsaturated',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'saturated and unsaturated' },
         sat,
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Saturated and unsaturated', md: '**Saturated**: only single bonds between carbons. **Unsaturated**: at least one carbon–carbon double or triple bond.' },
       ],
       lines: [
-        { say: 'Compare propane and propene. Propane has only single bonds between its three carbons. It holds as many hydrogen atoms as its carbons can, eight, so it is saturated.', show: ['f.propane', 'f.pa-name'] },
+        { say: 'Compare propane and propene. Propane has only single bonds between its three carbons. It holds as many hydrogen atoms as its carbons can, eight, so it is saturated.', show: ['step', 'f.propane', 'f.pa-name'] },
         { say: 'Propene has a double bond, and only six hydrogen atoms. It could hold two more, so it is unsaturated.', show: ['f.propene', 'f.pe-name'], focus: ['f.pe-bond-a1-a2-0', 'f.pe-bond-a1-a2-1'] },
         { say: 'So saturated hydrocarbons, the alkanes and cycloalkanes, have only single bonds between carbons. Unsaturated ones, the alkenes, alkynes and cycloalkenes, have at least one double or triple bond.', show: 'def', focus: 'f' },
       ],
@@ -103,18 +109,18 @@ const video: Explainer = {
     {
       chapter: 'Saturated to unsaturated, up close',
       layout: 'center',
-      main: [ethaneToEthene('ee')],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'saturated to unsaturated, up close' }, ethaneToEthene('ee')],
       lines: [
-        { say: 'Here is ethane, up close. Each carbon atom has four single bonds, the most it can have, so ethane is saturated.', show: 'ee' },
+        { say: 'Here is ethane, up close. Each carbon atom has four single bonds, the most it can have, so ethane is saturated.', show: ['step', 'ee'] },
         { say: 'Take away two hydrogen atoms, and the two carbon atoms share a second pair of electrons: a double bond. That is ethene, an unsaturated hydrocarbon.', play: 'ee.go' },
       ],
     },
     {
       chapter: 'Rings',
       layout: 'center',
-      main: [rings, { kind: 'text', id: 'note', size: 'md', align: 'center', md: '**Aromatic**: a benzene ring, with six electrons shared around the ring.' }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'rings' }, rings, { kind: 'text', id: 'note', size: 'md', align: 'center', md: '**Aromatic**: a benzene ring, with six electrons shared around the ring.' }],
       lines: [
-        { say: 'Carbon atoms can also join into a ring. In these line formulas, each corner is a carbon atom, and the hydrogens are left out.', show: CA },
+        { show: 'step', say: 'Carbon atoms can also join into a ring. In these line formulas, each corner is a carbon atom, and the hydrogens are left out.', show: CA },
         { say: 'A ring with only single bonds is a cycloalkane, like cyclohexane. A ring with a double bond is a cycloalkene, like cyclohexene.', show: CE, focus: 'r.ce-k1-k2' },
         { say: 'Benzene, C six H six, is a special ring. Instead of three separate double bonds, its six carbons share six electrons evenly around the whole ring, drawn as a circle.', caption: 'Benzene, C₆H₆, is a special ring. Instead of three separate double bonds, its six carbons share six electrons evenly around the whole ring, drawn as a circle.', show: [...BZ, 'r.bz-ring'], focus: 'r.bz-ring' },
         { say: 'Compounds with a benzene ring are called aromatic, because many of the first ones found had strong smells. The ring is very stable, and does not react the way an alkene does.', show: 'note' },
@@ -123,12 +129,12 @@ const video: Explainer = {
     {
       chapter: 'One formula, two families',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'one formula, two families' },
         c6,
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'One formula, two families', md: '$\\ce{C6H12}$ fits an unsaturated alkene and a saturated ring. Look at the structure. Bromine water tells them apart: an alkene turns it from orange to colourless.' },
       ],
       lines: [
-        { say: 'Be careful with molecular formulas. C six H twelve fits hex-one-ene, an unsaturated alkene, and also cyclohexane, a saturated ring.', caption: 'Be careful with molecular formulas. C₆H₁₂ fits hex-1-ene, an unsaturated alkene, and also cyclohexane, a saturated ring.', show: ['c.he-all', 'c.he-name', 'c.cy-all', 'c.cy-name'] },
+        { say: 'Be careful with molecular formulas. C six H twelve fits hex-one-ene, an unsaturated alkene, and also cyclohexane, a saturated ring.', caption: 'Be careful with molecular formulas. C₆H₁₂ fits hex-1-ene, an unsaturated alkene, and also cyclohexane, a saturated ring.', show: ['step', 'c.he-all', 'c.he-name', 'c.cy-all', 'c.cy-name'] },
         { say: 'So a molecular formula does not always tell you the family. Look at the structure.', show: 'oops' },
         { say: 'In the laboratory, bromine water tells them apart. An alkene quickly turns orange bromine water colourless, while an alkane or a cycloalkane leaves it orange.', focus: ['c.he-h1-h2', 'c.he-h1-h2-ii'] },
       ],
@@ -152,26 +158,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **hydrocarbon** contains only carbon and hydrogen.',
-            'Alkanes: single bonds. Alkenes: a double bond. Alkynes: a triple bond. Cycloalkanes and cycloalkenes: rings. Aromatic: a benzene ring.',
-            '**Saturated**: single bonds only. **Unsaturated**: at least one double or triple bond.',
-            'One molecular formula, such as $\\ce{C6H12}$, can fit two families.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['hydrocarbon', '=', 'C and H only'],
+            ['alkane', '·', 'alkene', '·', 'alkyne', '·', 'rings', '·', 'aromatic'],
+            ['saturated', '→', 'single only', '·', 'unsaturated', '→', 'double or triple'],
+            ['one formula', '→', { text: 'check the structure', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A hydrocarbon contains only carbon and hydrogen.', show: 'sum.0' },
-        { say: 'Alkanes have single bonds, alkenes a double bond and alkynes a triple bond. Cycloalkanes and cycloalkenes are rings, and aromatics have a benzene ring.', show: 'sum.1' },
-        { say: 'Saturated means single bonds only; unsaturated, at least one double or triple bond.', show: 'sum.2' },
-        { say: 'And one molecular formula can fit two families, so look at the structure. In part three, you will see four ways to show a molecule. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. A hydrocarbon contains only carbon and hydrogen.', show: ['step', 'recap.0'] },
+        { say: 'Alkanes have single bonds, alkenes a double bond and alkynes a triple bond. Cycloalkanes and cycloalkenes are rings, and aromatics have a benzene ring.', show: 'recap.1' },
+        { say: 'Saturated means single bonds only; unsaturated, at least one double or triple bond.', show: 'recap.2' },
+        { say: 'And one molecular formula can fit two families, so look at the structure.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to crude oil',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to crude oil', md: 'Bonds sort the families.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['bond type', '+', 'ring?', '→', { text: 'the family', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to crude oil. Its hydrocarbons are sorted by their bonds: single, double or triple, and by whether they form a ring.', show: ['end', 'ans.0'] },
+        { say: 'Most of crude oil is alkanes, which are saturated. In part three, you will see four ways to show a molecule. See you there!' },
       ],
     },
   ],

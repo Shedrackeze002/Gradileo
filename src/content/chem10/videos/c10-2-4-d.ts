@@ -31,6 +31,7 @@ const video: Explainer = {
   id: 'c10-2-4-d',
   lessonId: 'c10-2-4',
   title: 'The Periodic Table, Part 4: Metalloids and the Staircase',
+  style: 'paper',
   thumbnailTitle: 'Metalloids and the Staircase',
   thumbnail: 'pt',
   summary:
@@ -38,23 +39,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atoms and the Periodic Table · Part 4', title: 'Metalloids and the Staircase', subtitle: 'Between metals and non-metals' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Metalloids', md: 'Silicon looks like a metal but shatters.', question: 'Which is it?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['silicon', '→', 'shiny', '·', 'brittle']] },
+      ],
       lines: [
-        { say: 'Most computer chips and solar cells are made from silicon. It looks like a metal, but it shatters like a non-metal.', show: 'title' },
-        { say: 'In this part, you will meet the metalloids like silicon, find them in the periodic table, and use the table to classify an element.' },
+        { say: 'Most computer chips and solar cells are made from silicon.', show: 'hook' },
+        { say: 'It looks like a metal, with a grey shine, but it shatters like a non-metal when you hit it.', show: 'x' },
+        { say: 'So is silicon a metal, or a non-metal?', show: 'hook.question' },
+        { say: 'By the end of this part, you will meet the metalloids, find them in the periodic table, and use the table to classify any element.' },
       ],
     },
     {
       chapter: 'The staircase',
       layout: 'split',
       leftWidth: 640,
-      left: [table()],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'the staircase' }, table()],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Metalloid', md: 'An element with properties between those of metals and non-metals: shiny like a metal, but **brittle**, and it conducts electricity only a little.' },
         { kind: 'text', id: 'semi', size: 'md', md: 'Silicon and germanium are **semiconductors**, used in computer chips and solar cells.' },
       ],
       lines: [
-        { say: 'Between the metals and the non-metals is a staircase-shaped line. The elements along it are the metalloids: boron, silicon, germanium, arsenic, antimony and tellurium.', show: ['pt.table', 'pt.metalloids'], focus: 'pt.metalloids' },
+        { say: 'Between the metals and the non-metals is a staircase-shaped line. The elements along it are the metalloids: boron, silicon, germanium, arsenic, antimony and tellurium.', show: ['step', 'pt.table', 'pt.metalloids'], focus: 'pt.metalloids' },
         { say: 'A metalloid has properties between those of metals and non-metals. Metalloids look shiny like metals, but they are brittle like non-metals, and they conduct electricity only a little, better as they get warmer.', show: 'def' },
         { say: 'Because their conductivity can be controlled, metalloids such as silicon and germanium are semiconductors, used to make computer chips and solar cells.', show: 'semi' },
       ],
@@ -63,7 +69,7 @@ const video: Explainer = {
       chapter: 'Left and right of the line',
       layout: 'split',
       leftWidth: 640,
-      left: [table()],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'left and right of the line' }, table()],
       right: [
         {
           kind: 'bullets',
@@ -72,7 +78,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Elements to the left of the staircase are metals, and elements to the right of it are non-metals.', show: ['pt.table', 'pt.metalloids', 'pt.metals', 'pt.nonmetals', 'b.0', 'b.1'] },
+        { say: 'Elements to the left of the staircase are metals, and elements to the right of it are non-metals.', show: ['step', 'pt.table', 'pt.metalloids', 'pt.metals', 'pt.nonmetals', 'b.0', 'b.1'] },
         { say: 'Moving across a period from left to right, the elements become less metallic.', show: 'b.2', focus: 'b.2' },
         { say: 'Moving down a group, they become more metallic. Group fourteen runs from carbon, a non-metal, through the metalloids silicon and germanium, to tin and lead, which are metals.', show: 'b.3', focus: 'b.3' },
       ],
@@ -80,7 +86,7 @@ const video: Explainer = {
     {
       chapter: 'Across period three, up close',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'across period three, up close' },
         fillRow(
           'p3',
           [
@@ -97,7 +103,7 @@ const video: Explainer = {
         ),
       ],
       lines: [
-        { say: 'Why do elements become less metallic across a period? Here is period three, up close, from sodium to argon.', show: ['p3', 'p3.labels'] },
+        { say: 'Why do elements become less metallic across a period? Here is period three, up close, from sodium to argon.', show: ['step', 'p3', 'p3.labels'] },
         { say: 'Watch the outer shell fill. Sodium has one outer electron, magnesium two, aluminium three, and so on, up to eight in argon.', play: 'p3.fill', show: 'p3.arrangement' },
         { say: 'Metals have few outer electrons, which they lose when they react. Further along the row, the atoms have more outer electrons, and they gain electrons instead, like non-metals. Silicon, in the middle with four, sits on the staircase.', focus: 'p3.si' },
       ],
@@ -106,12 +112,12 @@ const video: Explainer = {
       chapter: 'Classifying by place',
       layout: 'split',
       leftWidth: 640,
-      left: [table()],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'classifying by place' }, table()],
       right: [
         { kind: 'bullets', id: 'b', items: ['Germanium, $\\ce{Ge}$: on the line, a **metalloid**', 'Gallium, $\\ce{Ga}$: left of the line, a **metal**', 'Selenium, $\\ce{Se}$: right of the line, a **non-metal**'] },
       ],
       lines: [
-        { say: 'Classify gallium, selenium and germanium, all in period four.', show: ['pt.table', 'pt.metalloids'] },
+        { say: 'Classify gallium, selenium and germanium, all in period four.', show: ['step', 'pt.table', 'pt.metalloids'] },
         { say: 'Germanium is one of the metalloids on the staircase line.', show: ['pt.ge', 'b.0'], focus: ['pt.ge', 'b.0'] },
         { say: 'Gallium is to the left of the line, below aluminium: a metal.', show: ['pt.ga', 'b.1'], focus: ['pt.ga', 'b.1'] },
         { say: 'Selenium is to the right of the line, below sulfur: a non-metal.', show: ['pt.se', 'b.2'], focus: ['pt.se', 'b.2'] },
@@ -120,7 +126,7 @@ const video: Explainer = {
     {
       chapter: 'Classifying by properties',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'classifying by properties' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'A solid element is shiny and grey, conducts electricity only slightly, and shatters when hit with a hammer.' },
         {
           kind: 'table',
@@ -135,7 +141,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'ans', tone: 'key', title: 'A mixture of the two', md: 'Metal and non-metal properties together: a **metalloid** (it could be silicon).' },
       ],
       lines: [
-        { say: 'Now by properties. A solid element is shiny and grey. It conducts electricity only slightly, and it shatters when hit with a hammer.', show: 'q' },
+        { say: 'Now by properties. A solid element is shiny and grey. It conducts electricity only slightly, and it shatters when hit with a hammer.', show: ['step', 'q'] },
         { say: 'Shiny suggests a metal, but a metal would conduct well, and would flatten when hit.', show: 't.0', focus: 't.0' },
         { say: 'Brittle and a weak conductor are properties of a non-metal.', show: ['t.1', 't.2'], focus: ['t.1', 't.2'] },
         { say: 'A mixture of metal and non-metal properties means a metalloid. It could be silicon.', show: 'ans' },
@@ -160,24 +166,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Metalloids**: boron, silicon, germanium, arsenic, antimony and tellurium, on the staircase line.',
-            'Shiny but brittle, and weak conductors: **semiconductors** such as silicon.',
-            'Left of the line: metals; right: non-metals. Less metallic across a period, more metallic down a group.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['B', '·', 'Si', '·', 'Ge', '·', 'As', '·', 'Sb', '·', 'Te'],
+            ['shiny but brittle', '→', { text: 'semiconductors', on: true }],
+            ['left', '→', 'metals', '·', 'right', '→', 'non-metals'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The metalloids, boron, silicon, germanium, arsenic, antimony and tellurium, lie on the staircase line.', show: 'sum.0' },
-        { say: 'They are shiny but brittle, and conduct only a little, so silicon and germanium are used as semiconductors.', show: 'sum.1' },
-        { say: 'Elements to the left of the line are metals, and to the right, non-metals. That completes this lesson. Next, you will meet the families of elements.', show: 'sum.2' },
+        { say: 'So, to recap. The metalloids, boron, silicon, germanium, arsenic, antimony and tellurium, lie on the staircase line.', show: ['step', 'recap.0'] },
+        { say: 'They are shiny but brittle, and conduct only a little, so silicon and germanium are used as semiconductors.', show: 'recap.1' },
+        { say: 'Elements to the left of the line are metals, and to the right, non-metals.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to silicon',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to silicon', md: 'Silicon is a metalloid.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['silicon', '→', 'on the staircase', '→', { text: 'metalloid', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to silicon. It sits on the staircase line, between the metals and the non-metals, and it has properties of both.', show: ['end', 'ans.0'] },
+        { say: 'So it is a metalloid. It conducts only a little, and that in-between conductivity is exactly what makes it useful in computer chips and solar cells. That completes this lesson. Next, you will meet the families of elements.' },
       ],
     },
   ],

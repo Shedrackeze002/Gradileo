@@ -13,6 +13,7 @@ const video: Explainer = {
   id: 'c30-2-1',
   lessonId: 'c30-2-1',
   title: 'Oxidation and Reduction, Part 1: Losing and Gaining Electrons',
+  style: 'paper',
   thumbnailTitle: 'Losing and Gaining Electrons',
   thumbnail: 'n',
   summary:
@@ -20,22 +21,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 1', title: 'Losing and Gaining Electrons', subtitle: 'What oxidation and reduction mean' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Oxidation and reduction', md: 'An iron nail in blue copper sulfate.', question: 'Where did the copper coat come from?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Fe', '+', 'Cu²⁺', '→', 'Fe²⁺', '+', 'Cu']] },
+      ],
       lines: [
-        {
-          say: 'Drop an iron nail into blue copper two sulfate solution. Within minutes, the nail wears a coat of reddish-brown copper.',
-          caption: 'Drop an iron nail into blue copper(II) sulfate solution. Within minutes, the nail wears a coat of reddish-brown copper.',
-          show: 'title',
-        },
-        { say: 'Rusting iron, a battery and bleach are the same kind of chemistry: electrons move from one substance to another.' },
-        { say: 'This part defines oxidation and reduction. Later parts write half-reactions, name the oxidising and reducing agents, and balance the electrons.' },
+        { say: 'Drop an iron nail into blue copper two sulfate solution.', show: 'hook' },
+        { say: 'Within minutes, the nail wears a coat of reddish-brown copper.', show: 'x' },
+        { say: 'Where did that copper come from, and what happened to the iron?', show: 'hook.question' },
+        { say: 'By the end of this part, you will define oxidation and reduction in terms of electrons.' },
       ],
     },
     {
       chapter: 'Older than the electron',
       layout: 'split',
       leftWidth: 520,
-      left: [burn],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'older than the electron' }, burn],
       right: [
         {
           kind: 'math',
@@ -56,20 +57,20 @@ const video: Explainer = {
           show: 'm.1',
           focus: 'm.1',
         },
-        { say: 'So as magnesium burns, each magnesium atom gives two electrons to an oxygen atom.', show: ['g.giver', 'g.taker', 'g.e', 'g.giver-after', 'g.taker-after', 'm.2'], focus: ['g.e', 'm.2'] },
+        { say: 'So as magnesium burns, each magnesium atom gives two electrons to an oxygen atom.', show: ['step', 'g.giver', 'g.taker', 'g.e', 'g.giver-after', 'g.taker-after', 'm.2'], focus: ['g.e', 'm.2'] },
         { say: 'Chemists now define oxidation and reduction by electrons, which covers many reactions with no oxygen at all.', focus: 'g' },
       ],
     },
     {
       chapter: 'Loss and gain',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'loss and gain' },
         { kind: 'callout', id: 'ox', tone: 'definition', title: 'Oxidation', md: '**Oxidation** is a [[opp:loss]] of electrons. A substance that loses electrons is **oxidised**.' },
         { kind: 'callout', id: 'red', tone: 'definition', title: 'Reduction', md: '**Reduction** is a [[adj:gain]] of electrons. A substance that gains electrons is **reduced**.' },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'OIL RIG', md: '**O**xidation **I**s **L**oss, **R**eduction **I**s **G**ain (of electrons).' },
       ],
       lines: [
-        { say: 'Oxidation is a loss of electrons. A substance that loses electrons is oxidised: magnesium was oxidised.', show: 'ox' },
+        { say: 'Oxidation is a loss of electrons. A substance that loses electrons is oxidised: magnesium was oxidised.', show: ['step', 'ox'] },
         { say: 'Reduction is a gain of electrons. A substance that gains electrons is reduced: oxygen was reduced.', show: 'red' },
         { say: 'To remember which is which, think of oil rig. Oxidation is loss, reduction is gain, of electrons.', caption: 'To remember which is which, think of OIL RIG. Oxidation Is Loss, Reduction Is Gain, of electrons.', show: 'tip' },
       ],
@@ -77,14 +78,14 @@ const video: Explainer = {
     {
       chapter: 'Loss and gain, up close',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'loss and gain, up close' },
         redox('mo', [
           { id: 'mg', symbol: 'Mg', protons: 12, name: 'magnesium', at: [5, 3.6], tone: 'brand' },
           { id: 'o', symbol: 'O', protons: 8, name: 'oxygen', at: [15, 3.6], tone: 'bad' },
         ], [{ from: 'mg', to: 'o', n: 2 }]),
       ],
       lines: [
-        { say: 'Here is magnesium meeting oxygen, atom by atom. Magnesium has two electrons in its outer shell, and oxygen has six. Watch the two outer electrons of the magnesium atom.', show: ['mo', 'mo.labels', 'mo.arrangement'], play: 'mo.give' },
+        { say: 'Here is magnesium meeting oxygen, atom by atom. Magnesium has two electrons in its outer shell, and oxygen has six. Watch the two outer electrons of the magnesium atom.', show: ['step', 'mo', 'mo.labels', 'mo.arrangement'], play: 'mo.give' },
         { say: 'They move across to the oxygen atom. Magnesium has lost two electrons, so it is oxidised, and becomes a magnesium ion with a charge of two plus. Oxygen has gained two electrons, so it is reduced, and becomes an oxide ion with a charge of two minus.', caption: 'They move across to the oxygen atom. Magnesium has lost two electrons, so it is oxidised, and becomes a magnesium ion, Mg²⁺. Oxygen has gained two electrons, so it is reduced, and becomes an oxide ion, O²⁻.', show: 'mo.charges' },
       ],
     },
@@ -92,7 +93,7 @@ const video: Explainer = {
       chapter: 'The iron nail',
       layout: 'split',
       leftWidth: 500,
-      left: [nail],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'the iron nail' }, nail],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Redox reaction', md: 'Electrons are transferred from one substance to another. Oxidation and reduction always happen **together**.' },
         {
@@ -104,7 +105,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Back to the iron nail. Oxidation and reduction always happen together: the electrons lost by one substance are gained by another. That is a redox reaction.', show: ['n.beaker', 'n.solution', 'n.nail', 'def'] },
+        { say: 'Back to the iron nail. Oxidation and reduction always happen together: the electrons lost by one substance are gained by another. That is a redox reaction.', show: ['step', 'n.beaker', 'n.solution', 'n.nail', 'def'] },
         { say: 'Iron plus copper two ions gives iron two ions plus copper.', caption: 'Fe + Cu²⁺ → Fe²⁺ + Cu', show: 'm.0' },
         { say: 'Each iron atom, with no charge, becomes an ion with a charge of two plus. It has lost two electrons, so iron is oxidised.', show: 'm.1', focus: 'm.1' },
         {
@@ -119,7 +120,7 @@ const video: Explainer = {
     {
       chapter: 'Follow the charges',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'follow the charges' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'A strip of zinc is placed in lead(II) nitrate solution. Which substance is oxidised, and which is reduced?' },
         {
           kind: 'math',
@@ -138,7 +139,7 @@ const video: Explainer = {
           caption: 'Try one. Zinc is placed in lead(II) nitrate solution: Zn(s) + Pb²⁺(aq) → Zn²⁺(aq) + Pb(s). What is oxidised, and what is reduced?',
           show: ['q', 'm.0'],
         },
-        { say: 'Zinc atoms, charge zero, become zinc ions, charge two plus. Each loses two electrons, so zinc is oxidised.', show: 'm.1', focus: 'm.1' },
+        { say: 'Zinc atoms, charge zero, become zinc ions, charge two plus. Each loses two electrons, so zinc is oxidised.', show: ['step', 'm.1'], focus: 'm.1' },
         {
           say: 'Lead two ions, charge two plus, become lead atoms, charge zero. Each gains two electrons, so the lead two ions are reduced.',
           caption: 'Lead(II) ions, charge 2+, become lead atoms, charge 0. Each gains two electrons, so the lead(II) ions are reduced.',
@@ -176,24 +177,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Oxidation** is a loss of electrons; **reduction** is a gain of electrons (OIL RIG).',
-            'They always happen together, in a **redox reaction**.',
-            'Follow the charges: a charge that goes up means electrons were lost.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['oxidation', '=', 'loss', '·', 'reduction', '=', 'gain'],
+            ['always together', '→', 'redox'],
+            ['follow', '→', { text: 'the charges', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Oxidation is a loss of electrons, and reduction is a gain: oil rig.', caption: 'Let’s sum up. Oxidation is a loss of electrons, and reduction is a gain: OIL RIG.', show: 'sum.0' },
-        { say: 'They always happen together, in a redox reaction.', show: 'sum.1' },
-        { say: 'And follow the charges. In part two, you will write each change as a half-reaction, with its electrons. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Oxidation is a loss of electrons, and reduction is a gain: oil rig.', caption: 'So, to recap. Oxidation is a loss of electrons, and reduction is a gain: OIL RIG.', show: ['step', 'recap.0'] },
+        { say: 'They always happen together, in a redox reaction.', show: 'recap.1' },
+        { say: 'And follow the charges.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the iron nail',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the iron nail', md: 'Electrons moved from iron to copper.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Fe', '→', 'oxidised', '·', 'Cu²⁺', '→', { text: 'reduced', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the iron nail. Each iron atom lost two electrons, so iron was oxidised, and the nail slowly dissolved.', show: ['end', 'ans.0'] },
+        { say: 'Each copper two ion gained those two electrons, so it was reduced, and became the copper coat. In part two, you will write each change as a half-reaction, with its electrons. See you there!' },
       ],
     },
   ],

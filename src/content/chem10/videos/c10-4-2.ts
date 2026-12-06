@@ -21,6 +21,7 @@ const video: Explainer = {
   id: 'c10-4-2',
   lessonId: 'c10-4-2',
   title: 'Balancing Equations, Part 1: Counting Atoms',
+  style: 'paper',
   thumbnailTitle: 'Counting Atoms',
   thumbnail: 'w',
   summary:
@@ -28,18 +29,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Reactions · Part 1', title: 'Counting Atoms', subtitle: 'Subscripts, coefficients and brackets' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Symbol equations', md: '2Ca(OH)₂', question: 'How many hydrogen atoms does this show?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['2', '·', 'Ca', '·', '(OH)', '·', '₂']] },
+      ],
       lines: [
-        { say: 'A word equation says which substances react, but not how many particles of each take part. A symbol equation uses formulas instead, with numbers in front that count the particles.', show: 'title' },
-        { say: 'In this lesson, you will balance symbol equations. This first part counts the atoms in a formula. Part two balances simple equations, part three adds state symbols, and part four balances fuels and polyatomic ions.' },
+        { say: 'A word equation says which substances react, but not how many particles of each take part.', show: 'hook' },
+        { say: 'A symbol equation uses formulas with numbers in front. Here is one part of one: two C a, O H in brackets, two.', show: 'x' },
+        { say: 'There are three different numbers here. How many hydrogen atoms does it show?', show: 'hook.question' },
+        { say: 'By the end of this lesson, you will know how subscripts, brackets and coefficients count atoms.' },
       ],
     },
     {
       chapter: 'Counting atoms, up close',
       layout: 'center',
-      main: [reaction('hb', { from: [{ t: 'H2', n: 2 }, { t: 'O2' }], to: [{ t: 'H2O', n: 2 }], counts: true })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'counting atoms, up close' }, reaction('hb', { from: [{ t: 'H2', n: 2 }, { t: 'O2' }], to: [{ t: 'H2O', n: 2 }], counts: true })],
       lines: [
-        { say: 'Here are two hydrogen molecules and one oxygen molecule, with the atoms of each element counted underneath.', show: 'hb' },
+        { say: 'Here are two hydrogen molecules and one oxygen molecule, with the atoms of each element counted underneath.', show: ['step', 'hb'] },
         { say: 'Watch them react. The bonds break, and the same atoms join up again as two water molecules.', play: 'hb.go' },
         { say: 'Four hydrogen atoms and two oxygen atoms on each side. Nothing is made or lost, and that is what we check when we count atoms in an equation.' },
       ],
@@ -48,13 +54,13 @@ const video: Explainer = {
       chapter: 'Subscripts and coefficients',
       layout: 'split',
       leftWidth: 420,
-      left: [waters],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'subscripts and coefficients' }, waters],
       right: [
         { kind: 'callout', id: 'sub', tone: 'definition', title: 'Subscript', md: 'The small number after a symbol. It counts the atoms of the element **just before** it: $\\ce{H2O}$ holds 2 hydrogen atoms and 1 oxygen atom.' },
         { kind: 'callout', id: 'coef', tone: 'definition', title: 'Coefficient', md: 'The full-size number **in front** of a formula. It counts whole particles: $\\ce{3H2O}$ is three water molecules.' },
       ],
       lines: [
-        { say: 'A subscript is the small number written after a symbol. It counts the atoms of the element just before it.', show: 'sub' },
+        { say: 'A subscript is the small number written after a symbol. It counts the atoms of the element just before it.', show: ['step', 'sub'] },
         { say: 'Water, H two O, holds two hydrogen atoms and one oxygen atom. The oxygen has no subscript, and no subscript means one.', caption: 'Water, H₂O, holds two hydrogen atoms and one oxygen atom. The oxygen has no subscript, and no subscript means one.', show: ['w.w1', 'w.one'], focus: 'w.w1' },
         { say: 'A coefficient is the full-size number written in front of a formula. It counts whole particles. Three H two O means three water molecules.', caption: 'A coefficient is the full-size number written in front of a formula. It counts whole particles. 3H₂O means three water molecules.', show: ['coef', 'w.w2', 'w.w3', 'w.three'], focus: ['w.w1', 'w.w2', 'w.w3'] },
         { say: 'So three H two O holds three times two, or six hydrogen atoms, and three oxygen atoms.', caption: 'So 3H₂O holds three times two, or six hydrogen atoms, and three oxygen atoms.', focus: 'w' },
@@ -63,7 +69,7 @@ const video: Explainer = {
     {
       chapter: 'Four rules',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'four rules' },
         {
           kind: 'bullets',
           id: 'r',
@@ -76,7 +82,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Four rules count every atom. First, a subscript counts the atom just before it, and no subscript means one.', show: 'r.0' },
+        { say: 'Four rules count every atom. First, a subscript counts the atom just before it, and no subscript means one.', show: ['step', 'r.0'] },
         { say: 'Second, a subscript after a bracket multiplies every atom inside the bracket. Calcium hydroxide, C A, O H in brackets, two, holds two oxygen atoms and two hydrogen atoms.', caption: 'Second, a subscript after a bracket multiplies every atom inside the bracket. Calcium hydroxide, Ca(OH)₂, holds two oxygen atoms and two hydrogen atoms.', show: 'r.1' },
         { say: 'Third, a coefficient multiplies every atom in the whole formula.', show: 'r.2' },
         { say: 'Fourth, when an element appears in more than one place, add the counts. Ethanol, C two H five O H, holds five plus one, or six hydrogen atoms.', caption: 'Fourth, when an element appears in more than one place, add the counts. Ethanol, C₂H₅OH, holds five plus one, or six hydrogen atoms.', show: 'r.3' },
@@ -85,7 +91,7 @@ const video: Explainer = {
     {
       chapter: 'Brackets and a coefficient',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'brackets and a coefficient' },
         { kind: 'text', id: 'q', size: 'lg', align: 'center', md: 'How many atoms of each element are in $\\ce{3Ca(OH)2}$?' },
         {
           kind: 'math',
@@ -99,7 +105,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'How many atoms of each element are shown by three units of calcium hydroxide?', caption: 'How many atoms of each element are shown by 3Ca(OH)₂?', show: 'q' },
+        { say: 'How many atoms of each element are shown by three units of calcium hydroxide?', caption: 'How many atoms of each element are shown by 3Ca(OH)₂?', show: ['step', 'q'] },
         { say: 'Start with one formula. It holds one calcium atom, and the bracket holds one oxygen and one hydrogen atom, taken two times: two oxygen and two hydrogen atoms.', show: 'm.0', focus: 'm.0' },
         { say: 'Now the coefficient three multiplies them all: three calcium atoms, six oxygen atoms and six hydrogen atoms.', show: 'm.1', focus: 'm.1' },
         { say: 'That is fifteen atoms in all.', show: 'm.2', focus: 'm.2' },
@@ -108,7 +114,7 @@ const video: Explainer = {
     {
       chapter: 'More examples',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'more examples' },
         {
           kind: 'table',
           id: 't',
@@ -122,7 +128,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Sulfuric acid, H two S O four, holds two hydrogen atoms, one sulfur atom and four oxygen atoms.', caption: 'Sulfuric acid, H₂SO₄, holds two hydrogen atoms, one sulfur atom and four oxygen atoms.', show: 't.0', focus: 't.0' },
+        { say: 'Sulfuric acid, H two S O four, holds two hydrogen atoms, one sulfur atom and four oxygen atoms.', caption: 'Sulfuric acid, H₂SO₄, holds two hydrogen atoms, one sulfur atom and four oxygen atoms.', show: ['step', 't.0'], focus: 't.0' },
         { say: 'Four N H three is four ammonia molecules: four nitrogen atoms, and four times three, or twelve hydrogen atoms.', caption: '4NH₃ is four ammonia molecules: four nitrogen atoms, and four times three, or twelve hydrogen atoms.', show: 't.1', focus: 't.1' },
         { say: 'Magnesium nitrate has two nitrate groups in brackets, so it holds two nitrogen atoms and two times three, or six oxygen atoms.', caption: 'Magnesium nitrate, Mg(NO₃)₂, has two nitrate groups in brackets, so it holds two nitrogen atoms and two times three, or six oxygen atoms.', show: 't.2', focus: 't.2' },
         { say: 'And two units of aluminium sulfate: aluminium, two times two is four. Sulfur, two times three is six. Oxygen, two times three times four is twenty-four.', caption: 'And 2Al₂(SO₄)₃: aluminium, two times two is four. Sulfur, two times three is six. Oxygen, two times three times four is twenty-four.', show: 't.3', focus: 't.3' },
@@ -147,24 +153,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **subscript** counts the atom just before it; no subscript means 1.',
-            'A number after a **bracket** multiplies everything inside it.',
-            'A **coefficient** multiplies the whole formula.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['subscript', '→', 'atom before it', '·', 'none', '=', '1'],
+            ['after a bracket', '→', 'multiplies inside'],
+            ['coefficient', '→', { text: 'whole formula', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A subscript counts the atom just before it, and no subscript means one.', show: 'sum.0' },
-        { say: 'A number after a bracket multiplies everything inside the bracket.', show: 'sum.1' },
-        { say: 'And a coefficient multiplies the whole formula. In part two, you will use coefficients to balance equations. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A subscript counts the atom just before it, and no subscript means one.', show: ['step', 'recap.0'] },
+        { say: 'A number after a bracket multiplies everything inside the bracket.', show: 'recap.1' },
+        { say: 'And a coefficient multiplies the whole formula.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the formula',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the formula', md: 'Multiply all the way out.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['H', '=', '1 × 2 × 2', '=', { text: '4', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to two C a O H two. Inside the bracket there is one hydrogen, and the two after the bracket doubles it, which makes two in each unit.', show: ['end', 'ans.0'] },
+        { say: 'The coefficient two in front doubles the whole formula, so there are four hydrogen atoms in all. In part two, you will use coefficients to balance equations. See you there!' },
       ],
     },
   ],

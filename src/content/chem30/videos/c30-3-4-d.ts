@@ -41,6 +41,7 @@ const video: Explainer = {
   id: 'c30-3-4-d',
   lessonId: 'c30-3-4',
   title: 'Functional Groups, Part 4: Boiling Points and Solubility',
+  style: 'paper',
   thumbnailTitle: 'Boiling Points and Solubility',
   thumbnail: 'w',
   summary:
@@ -48,16 +49,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 4', title: 'Boiling Points and Solubility', subtitle: 'What the functional group does' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Groups and properties', md: 'A gas and a liquid of the same size.', question: 'Why so different?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['butane', '→', 'gas', '·', 'propan-1-ol', '→', 'liquid']] },
+      ],
       lines: [
-        { say: 'Butane is a gas at room temperature, but propan-one-ol, a molecule of about the same size, is a liquid that boils at about ninety-seven degrees Celsius.', caption: 'Butane is a gas at room temperature, but propan-1-ol, a molecule of about the same size, is a liquid that boils at about 97 °C.', show: 'title' },
-        { say: 'In this part, you will use functional groups to explain boiling points and solubility in water.' },
+        { say: 'Butane is a gas at room temperature.', show: 'hook' },
+        { say: 'Propan-one-ol, a molecule of about the same size, is a liquid that boils at about ninety-seven degrees Celsius.', show: 'x' },
+        { say: 'Why are they so different?', show: 'hook.question' },
+        { say: 'By the end of this part, you will use functional groups to explain boiling points and solubility.' },
       ],
     },
     {
       chapter: 'Forces between molecules',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'forces between molecules' },
         {
           kind: 'bullets',
           id: 'f',
@@ -69,7 +75,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Boiling points and solubility depend on the forces between molecules, which you met in Grade eleven. London dispersion forces act between all molecules, and are stronger for larger molecules.', caption: 'Boiling points and solubility depend on the forces between molecules, which you met in Grade 11. London dispersion forces act between all molecules, and are stronger for larger molecules.', show: 'f.0' },
+        { say: 'Boiling points and solubility depend on the forces between molecules, which you met in Grade eleven. London dispersion forces act between all molecules, and are stronger for larger molecules.', caption: 'Boiling points and solubility depend on the forces between molecules, which you met in Grade 11. London dispersion forces act between all molecules, and are stronger for larger molecules.', show: ['step', 'f.0'] },
         { say: 'Dipole-dipole forces act between polar molecules, such as those with a carbon-oxygen double bond or a halogen atom.', show: 'f.1' },
         { say: 'And hydrogen bonds form when a hydrogen atom bonded to oxygen or nitrogen is attracted to an oxygen or nitrogen atom of another molecule. Alcohols, carboxylic acids and amines can hydrogen bond to each other.', show: 'f.2' },
       ],
@@ -77,7 +83,7 @@ const video: Explainer = {
     {
       chapter: 'Same size, different groups',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'same size, different groups' },
         {
           kind: 'table',
           id: 't',
@@ -93,7 +99,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'To see the effect of the functional group alone, compare molecules of about the same size, so that their dispersion forces are about the same. These six all have molar masses near sixty grams per mole.', show: 't.0' },
+        { say: 'To see the effect of the functional group alone, compare molecules of about the same size, so that their dispersion forces are about the same. These six all have molar masses near sixty grams per mole.', show: ['step', 't.0'] },
         { say: 'The alkane, butane, has only dispersion forces. It boils at about minus one degree Celsius.', caption: 'The alkane, butane, has only dispersion forces. It boils at about −1 °C.', focus: 't.0' },
         { say: 'The ether, aldehyde and ketone are polar, so dipole-dipole forces raise their boiling points, to between seven and fifty-six degrees.', caption: 'The ether, aldehyde and ketone are polar, so dipole–dipole forces raise their boiling points, to between 7 and 56 °C.', show: ['t.1', 't.2', 't.3'], focus: ['t.1', 't.2', 't.3'] },
         { say: 'The alcohol and the acid can hydrogen bond, so they boil highest. The acid boils at about one hundred eighteen degrees: pairs of acid molecules hold together by two hydrogen bonds.', caption: 'The alcohol and the acid can hydrogen bond, so they boil highest. The acid boils at about 118 °C: pairs of acid molecules hold together by two hydrogen bonds.', show: ['t.4', 't.5'], focus: ['t.4', 't.5'] },
@@ -102,7 +108,7 @@ const video: Explainer = {
     {
       chapter: 'Heating them side by side',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'heating them side by side' },
         boilingRace('br', [
           { id: 'b', label: 'butane', bond: 0.5, tone: 'theta' },
           { id: 'k', label: 'propanone', bond: 0.8, tone: 'opp' },
@@ -110,14 +116,14 @@ const video: Explainer = {
         ], 400),
       ],
       lines: [
-        { say: 'Here are three liquids of about the same size, warmed side by side by the same heater. Each ball stands for a molecule.', show: ['br', 'br.labels', 'br.thermo'] },
+        { say: 'Here are three liquids of about the same size, warmed side by side by the same heater. Each ball stands for a molecule.', show: ['step', 'br', 'br.labels', 'br.thermo'] },
         { say: 'Butane molecules attract one another only by dispersion forces, so they escape first. The ketone, propanone, is polar, so it holds on longer. Propan-one-ol molecules hydrogen bond, so it boils last.', caption: 'Butane molecules attract one another only by dispersion forces, so they escape first. The ketone, propanone, is polar, so it holds on longer. Propan-1-ol molecules hydrogen bond, so it boils last.', play: 'br.heat' },
       ],
     },
     {
       chapter: 'Solubility in water',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'solubility in water' },
         water,
         {
           kind: 'bullets',
@@ -131,7 +137,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Solubility in water follows the same idea: like dissolves like.', show: ['s.0', 'w.ethanol', 'w.water'] },
+        { say: 'Solubility in water follows the same idea: like dissolves like.', show: ['step', 's.0', 'w.ethanol', 'w.water'] },
         { say: 'Small molecules that can hydrogen bond with water, such as methanol, ethanol and ethanoic acid, mix with water in any proportion.', show: ['s.1', 'w.hb'], focus: 'w.hb' },
         { say: 'Hydrocarbons and haloalkanes cannot hydrogen bond with water, and hardly dissolve.', show: 's.2' },
         { say: 'Along a family, a longer hydrocarbon chain makes a compound less soluble. Butan-one-ol dissolves only partly, and hexan-one-ol barely at all.', caption: 'Along a family, a longer hydrocarbon chain makes a compound less soluble. Butan-1-ol dissolves only partly, and hexan-1-ol barely at all.', show: 's.3' },
@@ -156,26 +162,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Compare boiling points for molecules of similar size.',
-            'Alkanes lowest; polar ethers, aldehydes and ketones higher; alcohols and carboxylic acids, which hydrogen bond, highest.',
-            'Small alcohols and acids dissolve in water; hydrocarbons and haloalkanes do not.',
-            'A longer carbon chain makes a compound less soluble.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['compare', '→', 'similar size'],
+            ['alkane', '<', 'polar', '<', 'H-bonding'],
+            ['small –OH, –COOH', '→', 'dissolve'],
+            ['longer chain', '→', { text: 'less soluble', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. To see what a functional group does, compare molecules of similar size.', show: 'sum.0' },
-        { say: 'Alkanes boil lowest, the polar ethers, aldehydes and ketones higher, and alcohols and carboxylic acids, which hydrogen bond, highest.', show: 'sum.1' },
-        { say: 'Small alcohols and acids dissolve in water because they hydrogen bond with it. Hydrocarbons and haloalkanes do not.', show: 'sum.2' },
-        { say: 'And a longer carbon chain makes a compound less soluble. That completes this lesson on functional groups.', show: 'sum.3' },
+        { say: 'So, to recap. To see what a functional group does, compare molecules of similar size.', show: ['step', 'recap.0'] },
+        { say: 'Alkanes boil lowest, the polar ethers, aldehydes and ketones higher, and alcohols and carboxylic acids, which hydrogen bond, highest.', show: 'recap.1' },
+        { say: 'Small alcohols and acids dissolve in water because they hydrogen bond with it. Hydrocarbons and haloalkanes do not.', show: 'recap.2' },
+        { say: 'And a longer carbon chain makes a compound less soluble.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the two molecules',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two molecules', md: 'The –OH holds them together.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['–OH', '→', 'H bonds', '→', { text: 'higher bp', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to butane and propan-one-ol. The alcohol’s hydroxyl group lets its molecules hydrogen bond to each other.', show: ['end', 'ans.0'] },
+        { say: 'Those strong attractions take much more energy to break, so the alcohol is a liquid. That completes this lesson on functional groups.' },
       ],
     },
   ],

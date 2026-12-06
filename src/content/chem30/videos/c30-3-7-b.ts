@@ -35,6 +35,7 @@ const video: Explainer = {
   id: 'c30-3-7-b',
   lessonId: 'c30-3-7',
   title: 'Fossil Fuels and Combustion, Part 2: Cracking',
+  style: 'paper',
   thumbnailTitle: 'Cracking',
   thumbnail: 'f',
   summary:
@@ -42,21 +43,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 2', title: 'Cracking', subtitle: 'Breaking big molecules into useful ones' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Cracking', md: 'Too many large molecules.', question: 'How do you make more petrol?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['large alkanes', '→', '?', '→', 'petrol']] },
+      ],
       lines: [
-        { say: 'Crude oil holds more large molecules than are needed, and fewer of the small ones in demand for petrol.', show: 'title' },
-        { say: 'In this part, you will see how cracking fixes that mismatch, and how to complete a cracking equation by counting atoms.' },
+        { say: 'Crude oil holds more large molecules than are needed.', show: 'hook' },
+        { say: 'It holds fewer of the small ones that are in demand for petrol.', show: 'x' },
+        { say: 'How do refineries make more of the small ones?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how cracking works, and complete a cracking equation.' },
       ],
     },
     {
       chapter: 'Cracking',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'cracking' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Cracking', md: 'Breaks large alkane molecules into smaller ones by heating them, often with a catalyst. The products are a **smaller alkane** and one or more **alkenes**, such as ethene and propene.' },
         crack,
       ],
       lines: [
-        { say: 'Cracking breaks large alkane molecules into smaller ones, by heating them, often with a catalyst.', show: 'def' },
+        { say: 'Cracking breaks large alkane molecules into smaller ones, by heating them, often with a catalyst.', show: ['step', 'def'] },
         { say: 'Here is decane, with ten carbon atoms. Only its carbons are drawn here, to keep the picture simple.', caption: 'Here is decane, C₁₀H₂₂, with ten carbon atoms. Only its carbons are drawn here, to keep the picture simple.', show: ['f.big', 'f.big-name'] },
         { say: 'Cracking can break it into octane, an alkane with eight carbons, and ethene, an alkene with two.', show: ['f.arrow', 'f.alk', 'f.plus', 'f.ene', 'f.alk-name', 'f.ene-name'] },
         { say: 'The products are always a smaller alkane and one or more alkenes. Alkenes such as ethene and propene are used to make polymers and other chemicals, which is another reason cracking matters.', focus: ['f.ene', 'f.ene-name'] },
@@ -65,9 +71,9 @@ const video: Explainer = {
     {
       chapter: 'Cracking, up close',
       layout: 'center',
-      main: [cracking('ck')],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'cracking, up close' }, cracking('ck')],
       lines: [
-        { say: 'Here is a smaller example up close, with every atom drawn: hexane, C six H fourteen.', caption: 'Here is a smaller example up close, with every atom drawn: hexane, C₆H₁₄.', show: 'ck' },
+        { say: 'Here is a smaller example up close, with every atom drawn: hexane, C six H fourteen.', caption: 'Here is a smaller example up close, with every atom drawn: hexane, C₆H₁₄.', show: ['step', 'ck'] },
         { say: 'Heat breaks a carbon–carbon bond. One hydrogen atom moves across, and the two carbons left behind share a second pair: the products are butane, an alkane, and ethene, an alkene.', play: 'ck.crack' },
         { say: 'Count them: six carbons and fourteen hydrogens before, and the same atoms after.' },
       ],
@@ -75,12 +81,12 @@ const video: Explainer = {
     {
       chapter: 'Atoms are conserved',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'atoms are conserved' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{C10H22 -> C8H18 + C2H4}', '\\text{C: } 10 = 8 + 2 \\qquad \\text{H: } 22 = 18 + 4'] },
         { kind: 'text', id: 't', size: 'md', md: 'An alkane is $\\text{C}_n\\text{H}_{2n+2}$; an alkene with one double bond is $\\text{C}_n\\text{H}_{2n}$.' },
       ],
       lines: [
-        { say: 'Atoms are conserved, so the products contain all the carbon and hydrogen atoms of the large molecule.', show: 'm.0' },
+        { say: 'Atoms are conserved, so the products contain all the carbon and hydrogen atoms of the large molecule.', show: ['step', 'm.0'] },
         { say: 'Check: ten carbons on the left, and eight plus two on the right. Twenty-two hydrogens on the left, and eighteen plus four on the right.', show: 'm.1', focus: 'm.1' },
         { say: 'It helps to remember the general formulas. An alkane is C n H two n plus two, and an alkene with one double bond is C n H two n.', caption: 'It helps to remember the general formulas. An alkane is CₙH₂ₙ₊₂, and an alkene with one double bond is CₙH₂ₙ.', show: 't' },
       ],
@@ -88,7 +94,7 @@ const video: Explainer = {
     {
       chapter: 'A missing product',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'a missing product' },
         { kind: 'text', id: 'q', size: 'md', md: 'Complete the cracking equation $\\ce{C14H30 -> C8H18 + 2X}$.' },
         {
           kind: 'math',
@@ -98,7 +104,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Try one. Complete the cracking equation: C fourteen H thirty gives C eight H eighteen, plus two molecules of X.', caption: 'Try one. Complete the cracking equation: C₁₄H₃₀ → C₈H₁₈ + 2X.', show: 'q' },
+        { say: 'Try one. Complete the cracking equation: C fourteen H thirty gives C eight H eighteen, plus two molecules of X.', caption: 'Try one. Complete the cracking equation: C₁₄H₃₀ → C₈H₁₈ + 2X.', show: ['step', 'q'] },
         { say: 'Carbon first. Fourteen minus eight leaves six carbon atoms, shared between two molecules: three each.', show: 'm.0', focus: 'm.0' },
         { say: 'Hydrogen next. Thirty minus eighteen leaves twelve hydrogen atoms, shared between two molecules: six each.', show: 'm.1', focus: 'm.1' },
         { say: 'So X is C three H six. That fits C n H two n, so it is an alkene: propene.', caption: 'So X is C₃H₆. That fits CₙH₂ₙ, so it is an alkene: propene.', show: ['m.2', 'm.3'], focus: ['m.2', 'm.3'] },
@@ -123,26 +129,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Cracking** breaks large alkanes into smaller ones by heating, often with a catalyst.',
-            'The products are a smaller alkane and one or more alkenes, used to make polymers.',
-            'Atoms are conserved: $\\ce{C10H22 -> C8H18 + C2H4}$.',
-            'For a missing product, subtract the carbons and hydrogens, then share them among the molecules.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['cracking', '→', 'heat', '+', 'catalyst'],
+            ['products', '→', 'alkane', '+', 'alkenes'],
+            ['atoms', '→', 'conserved'],
+            ['missing product', '→', { text: 'subtract atoms', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Cracking breaks large alkane molecules into smaller ones, by heating them, often with a catalyst.', show: 'sum.0' },
-        { say: 'The products are a smaller alkane and one or more alkenes, which are used to make polymers.', show: 'sum.1' },
-        { say: 'Atoms are conserved, so the carbons and hydrogens add up on both sides.', show: 'sum.2' },
-        { say: 'To find a missing product, subtract the atoms, then share them among the molecules. In part three, you will balance combustion equations. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Cracking breaks large alkane molecules into smaller ones, by heating them, often with a catalyst.', show: ['step', 'recap.0'] },
+        { say: 'The products are a smaller alkane and one or more alkenes, which are used to make polymers.', show: 'recap.1' },
+        { say: 'Atoms are conserved, so the carbons and hydrogens add up on both sides.', show: 'recap.2' },
+        { say: 'To find a missing product, subtract the atoms, then share them among the molecules.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the refinery',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the refinery', md: 'Break the big ones.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['C₁₀H₂₂', '→', { text: 'C₈H₁₈ + C₂H₄', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the refinery. A large alkane like decane is heated with a catalyst, and it breaks into octane and ethene.', show: ['end', 'ans.0'] },
+        { say: 'The octane goes into petrol, and the ethene goes to make polymers. In part three, you will balance combustion equations. See you there!' },
       ],
     },
   ],

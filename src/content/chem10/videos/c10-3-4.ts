@@ -36,6 +36,7 @@ const video: Explainer = {
   id: 'c10-3-4',
   lessonId: 'c10-3-4',
   title: 'Bonding and Properties, Part 1: Ionic Compounds',
+  style: 'paper',
   thumbnailTitle: 'Ionic Compounds',
   thumbnail: 'st',
   summary:
@@ -43,21 +44,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Bonding, Names and Formulas · Part 1', title: 'Ionic Compounds', subtitle: 'Two questions that explain properties' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Structure and properties', md: 'Salt stays solid in a hot pan. Wax melts in a candle flame.', question: 'Why such different melting points?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['salt', '→', 'stays solid', '·', 'wax', '→', 'melts']] },
+      ],
       lines: [
-        { say: 'Why does salt stay solid in a hot frying pan, while candle wax melts in the gentle heat of its own flame? Why are electrical wires made of copper, and why can diamond cut glass?', show: 'title' },
-        { say: 'The answers come from the particles a substance is made of, and how strongly they hold on to each other. This part answers two questions for ionic compounds. The later parts cover the other kinds of structure, and how to tell them apart.' },
+        { say: 'Why are electrical wires made of copper, and why can diamond cut glass? The answers come from the particles a substance is made of.', show: 'hook' },
+        { say: 'Start with two kitchen puzzles. Salt stays solid in a hot frying pan, while candle wax melts in the gentle heat of its own flame.', show: 'x' },
+        { say: 'Both are white solids. So why are their melting points so different?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to link melting points and conductivity to the forces between particles, starting with ionic compounds.' },
       ],
     },
     {
       chapter: 'Two questions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'two questions' },
         { kind: 'callout', id: 'q1', tone: 'key', title: 'How strong are the forces that must be overcome?', md: 'Strong forces between particles mean a high **melting point**, the temperature at which a solid turns into a liquid. Weak forces mean a low one.' },
         { kind: 'callout', id: 'q2', tone: 'key', title: 'Are there charged particles that are free to move?', md: 'A substance conducts electricity only if it contains charged particles, electrons or ions, that can move through it. **Electrical conductivity** is how well it lets a current pass.' },
       ],
       lines: [
-        { say: 'Almost every property in this lesson comes down to two questions. First: how strong are the forces that must be overcome?', show: 'q1' },
+        { say: 'Almost every property in this lesson comes down to two questions. First: how strong are the forces that must be overcome?', show: ['step', 'q1'] },
         { say: 'To melt a solid, its particles must be shaken loose from their fixed places. Strong forces take a lot of energy to overcome, so the melting point, the temperature at which a solid turns into a liquid, is high.' },
         { say: 'Weak forces mean a low melting point: the substance may even be a liquid or a gas at room temperature.' },
         { say: 'Second: are there charged particles that are free to move? An electric current is a flow of charge, so a substance conducts electricity only if it contains charged particles, electrons or ions, that can move through it.', show: 'q2' },
@@ -67,7 +73,7 @@ const video: Explainer = {
       chapter: 'High melting points',
       layout: 'split',
       leftWidth: 500,
-      left: [crystal],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'high melting points' }, crystal],
       right: [
         {
           kind: 'table',
@@ -80,7 +86,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'An ionic compound is a giant lattice of positive and negative ions, and every ion is attracted to all the oppositely charged ions around it.', show: 'lat' },
+        { say: 'An ionic compound is a giant lattice of positive and negative ions, and every ion is attracted to all the oppositely charged ions around it.', show: ['step', 'lat'] },
         { say: 'Pulling the ions out of the lattice means overcoming a huge number of strong attractions. So ionic compounds have high melting points. Sodium chloride melts at eight hundred and one degrees Celsius.', show: 'mp.0', focus: 'mp.0' },
         { say: 'Magnesium oxide, with its ions of two plus and two minus, melts at about two thousand eight hundred degrees Celsius.', show: 'mp.1', focus: 'mp.1' },
       ],
@@ -88,9 +94,9 @@ const video: Explainer = {
     {
       chapter: 'Conducting electricity',
       layout: 'center',
-      main: [states],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'conducting electricity' }, states],
       lines: [
-        { say: 'Ions carry charge, but in the solid they are locked in place. So solid sodium chloride does not conduct electricity.', show: ['st.solid-box', 'st.solid-ions', 'st.solid-name'] },
+        { say: 'Ions carry charge, but in the solid they are locked in place. So solid sodium chloride does not conduct electricity.', show: ['step', 'st.solid-box', 'st.solid-ions', 'st.solid-name'] },
         { say: 'When the compound melts, we say it is molten. Now the ions are free to move, and it conducts.', show: ['st.molten-box', 'st.molten-ions', 'st.molten-name'] },
         { say: 'The same happens when it dissolves in water: the ions move through the water, and the solution conducts.' },
       ],
@@ -98,9 +104,9 @@ const video: Explainer = {
     {
       chapter: 'Molten salt, up close',
       layout: 'center',
-      main: [moltenSalt('ms')],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'molten salt, up close' }, moltenSalt('ms')],
       lines: [
-        { say: 'Here is molten sodium chloride up close, between two electrodes. Its ions are free to move about.', show: ['ms', 'ms.labels', 'ms.key'] },
+        { say: 'Here is molten sodium chloride up close, between two electrodes. Its ions are free to move about.', show: ['step', 'ms', 'ms.labels', 'ms.key'] },
         { say: 'Switch on the current. The positive sodium ions drift to the negative electrode, and the negative chloride ions drift to the positive one. The moving ions carry the current.', play: 'ms.run' },
         { say: 'At the electrodes they change, into sodium metal and chlorine gas. You will meet this again as electrolysis.' },
       ],
@@ -108,9 +114,9 @@ const video: Explainer = {
     {
       chapter: 'Dissolving, up close',
       layout: 'center',
-      main: [{ ...saltDissolving('sd'), key: true }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'dissolving, up close' }, { ...saltDissolving('sd'), key: true }],
       lines: [
-        { say: 'Now a crystal of sodium chloride dropped into water, up close.', show: ['sd', 'sd.labels', 'sd.key'] },
+        { say: 'Now a crystal of sodium chloride dropped into water, up close.', show: ['step', 'sd', 'sd.labels', 'sd.key'] },
         { say: 'Water molecules pull the ions off the crystal, one by one, until they are spread all through the water. The ions are free to move, so the solution conducts.', play: 'sd.drop' },
       ],
     },
@@ -118,13 +124,13 @@ const video: Explainer = {
       chapter: 'Soluble but brittle',
       layout: 'split',
       leftWidth: 560,
-      left: [layers],
+      left: [{ kind: 'step', id: 'step', n: 6, label: 'soluble but brittle' }, layers],
       right: [
         { kind: 'text', id: 'sol', size: 'md', md: '**Often soluble in water:** sodium chloride, potassium nitrate. Some are not: calcium carbonate.' },
         { kind: 'text', id: 'hard', size: 'md', md: '**Hard but brittle:** a blow brings ions of the same charge face to face, and they repel.' },
       ],
       lines: [
-        { say: 'Many ionic compounds, such as sodium chloride and potassium nitrate, dissolve in water. Some, such as calcium carbonate, do not.', show: 'sol' },
+        { say: 'Many ionic compounds, such as sodium chloride and potassium nitrate, dissolve in water. Some, such as calcium carbonate, do not.', show: ['step', 'sol'] },
         { say: 'Ionic compounds are hard but brittle. Here are two layers of ions, each ion next to ions of the opposite charge.', show: ['ly.bottom-row', 'ly.top-row', 'hard'] },
         { say: 'A sharp blow shifts one layer along the next.', show: 'ly.push', hide: 'ly.top-row' },
         { say: 'Now ions of the same charge are face to face. They repel, and the crystal shatters.', show: ['ly.shift-row', 'ly.repel'], focus: 'ly.repel' },
@@ -154,26 +160,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Strong forces between particles mean a high melting point; weak forces mean a low one.',
-            'A substance conducts only if it has charged particles that can move.',
-            'Ionic compounds: high melting points, because of strong attractions between ions.',
-            'They conduct when molten or dissolved, not as solids; they are often soluble, and brittle.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['strong forces', '→', 'high melting point'],
+            ['conducts', '→', 'charged particles that move'],
+            ['ionic', '→', { text: 'high melting points', on: true }],
+            ['molten or dissolved', '→', 'conducts', '·', 'brittle'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Strong forces between particles mean a high melting point, and weak forces a low one.', show: 'sum.0' },
-        { say: 'A substance conducts only if it has charged particles that can move.', show: 'sum.1' },
-        { say: 'Ionic compounds have high melting points, because of the strong attractions between their ions.', show: 'sum.2' },
-        { say: 'They conduct only when molten or dissolved, and they are brittle. In part two, you will compare molecules with giant covalent structures. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Strong forces between particles mean a high melting point, and weak forces a low one.', show: ['step', 'recap.0'] },
+        { say: 'A substance conducts only if it has charged particles that can move.', show: 'recap.1' },
+        { say: 'Ionic compounds have high melting points, because of the strong attractions between their ions.', show: 'recap.2' },
+        { say: 'They conduct only when molten or dissolved, and they are brittle.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the salt',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the salt', md: 'Salt’s ions hold each other strongly.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['salt', '→', 'ionic lattice', '·', 'wax', '→', { text: 'molecules, weak forces', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the salt and the wax. Salt is an ionic lattice, with strong attractions between every ion and its neighbours, so a frying pan is nowhere near hot enough to melt it.', show: ['end', 'ans.0'] },
+        { say: 'Wax is made of molecules held to one another only weakly, so a little heat separates them. You will see why in part two. In part two, you will compare molecules with giant covalent structures. See you there!' },
       ],
     },
   ],

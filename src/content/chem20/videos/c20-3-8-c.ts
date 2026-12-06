@@ -46,6 +46,7 @@ const video: Explainer = {
   id: 'c20-3-8-c',
   lessonId: 'c20-3-8',
   title: 'Strong and Weak Acids and Bases, Part 3: Strong Bases',
+  style: 'paper',
   thumbnailTitle: 'Strong Bases',
   thumbnail: 'f',
   summary:
@@ -53,20 +54,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter as Solutions, Acids and Bases · Part 3', title: 'Strong Bases', subtitle: 'Hydroxides that dissociate completely' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Strong bases', md: '0.010 mol/L barium hydroxide.', question: 'What is its hydroxide concentration?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Ba(OH)₂', '·', '0.010 mol/L']] },
+      ],
       lines: [
-        { say: 'Sodium hydroxide and ammonia are both bases. But like acids, bases come in strong and weak kinds.', show: 'title' },
-        { say: 'In this part, you will meet the strong bases, find their hydroxide ion concentration, and see why ammonia is weak.' },
+        { say: 'Sodium hydroxide and ammonia are both bases, and like acids, bases come in strong and weak kinds.', show: 'hook' },
+        { say: 'Take a nought point nought one nought moles per litre solution of barium hydroxide.', show: 'x' },
+        { say: 'What is its hydroxide ion concentration?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the strong bases, find their hydroxide concentration, and see why ammonia is weak.' },
       ],
     },
     {
       chapter: 'Strong bases',
       layout: 'split',
       leftWidth: 640,
-      left: [bases],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'strong bases' }, bases],
       right: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'Strong base', md: 'A base that **dissociates completely** in water, releasing all of its hydroxide ions. The group 1 hydroxides, such as $\\ce{LiOH}$, $\\ce{NaOH}$ and $\\ce{KOH}$, are strong bases, and so are $\\ce{Ba(OH)2}$ and $\\ce{Sr(OH)2}$.' }],
       lines: [
-        { say: 'Metal hydroxides are ionic compounds, so they do not ionise. They dissociate into the ions they are already made of.' },
+        { show: 'step', say: 'Metal hydroxides are ionic compounds, so they do not ionise. They dissociate into the ions they are already made of.' },
         { say: 'A strong base dissociates completely in water, releasing all of its hydroxide ions. The group one hydroxides, such as lithium, sodium and potassium hydroxide, are strong bases. So are barium hydroxide and strontium hydroxide.', show: 'def' },
         { say: 'Each formula unit of sodium hydroxide releases one sodium ion and one hydroxide ion. So there are as many hydroxide ions as sodium ions.', show: ['f.a-glass', 'f.a-liquid', 'f.a-label', 'f.a-na', 'f.a-oh'], focus: 'f.a-oh' },
         { say: 'But each formula unit of barium hydroxide releases one barium ion and two hydroxide ions: twice as many hydroxide ions as barium ions.', show: ['f.b-glass', 'f.b-liquid', 'f.b-label', 'f.b-ba', 'f.b-oh'], focus: 'f.b-oh' },
@@ -75,7 +81,7 @@ const video: Explainer = {
     {
       chapter: 'One or two hydroxide ions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'one or two hydroxide ions' },
         {
           kind: 'table',
           id: 't',
@@ -88,7 +94,7 @@ const video: Explainer = {
         { kind: 'text', id: 'k', size: 'md', align: 'center', md: '$0.020\\ \\text{mol/L}$ $\\ce{Ba(OH)2}$: $\\ [\\ce{OH-}] = 2 \\times 0.020 = 0.040\\ \\text{mol/L}$' },
       ],
       lines: [
-        { say: 'Write the dissociation equation first, and the hydroxide ion concentration follows.' },
+        { show: 'step', say: 'Write the dissociation equation first, and the hydroxide ion concentration follows.' },
         { say: 'A group one hydroxide releases one hydroxide ion per formula unit. So for a solution of concentration c, the hydroxide ion concentration is c.', show: 't.0', focus: 't.0' },
         { say: 'Barium and strontium hydroxide release two hydroxide ions per formula unit, so the hydroxide ion concentration is two c.', show: 't.1', focus: 't.1' },
         { say: 'For example, in zero point zero two zero moles per litre barium hydroxide, the hydroxide ion concentration is zero point zero four zero moles per litre.', caption: 'For example, in 0.020 mol/L barium hydroxide, [OH⁻] = 2 × 0.020 = 0.040 mol/L.', show: 'k' },
@@ -97,9 +103,9 @@ const video: Explainer = {
     {
       chapter: 'A weak base',
       layout: 'center',
-      main: [{ kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{NH3(aq) + H2O(l) <=> NH4+(aq) + OH-(aq)}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a weak base' }, { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{NH3(aq) + H2O(l) <=> NH4+(aq) + OH-(aq)}'] }],
       lines: [
-        { say: 'Ammonia is a common weak base. It is a molecular compound, and it makes hydroxide ions by taking a hydrogen ion from water.', show: 'm' },
+        { say: 'Ammonia is a common weak base. It is a molecular compound, and it makes hydroxide ions by taking a hydrogen ion from water.', show: ['step', 'm'] },
         { say: 'Only a small fraction of its molecules do this, so its solution holds far fewer hydroxide ions than a strong base of the same concentration. As for a weak acid, the double arrow shows that the reaction goes both ways.' },
       ],
     },
@@ -122,24 +128,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **strong base** dissociates completely: the group 1 hydroxides, $\\ce{Ba(OH)2}$ and $\\ce{Sr(OH)2}$.',
-            'Group 1 hydroxide: $[\\ce{OH-}] = c$. Barium or strontium hydroxide: $[\\ce{OH-}] = 2c$.',
-            'Ammonia is a weak base: only a small fraction of its molecules react with water.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['strong base', '→', 'dissociates completely', '·', 'group 1', '·', 'Ba, Sr'],
+            ['group 1', '→', '[OH⁻] = c', '·', 'Ba, Sr', '→', '2c'],
+            ['ammonia', '→', { text: 'weak base', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A strong base dissociates completely. The group one hydroxides, and barium and strontium hydroxide, are strong bases.', show: 'sum.0' },
-        { say: 'For a group one hydroxide, the hydroxide ion concentration equals the base’s concentration. For barium or strontium hydroxide, it is twice the concentration.', show: 'sum.1' },
-        { say: 'And ammonia is a weak base. In part four, you will find the p H of strong acids and strong bases. See you there!', caption: 'And ammonia is a weak base. In part four, you will find the pH of strong acids and strong bases. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A strong base dissociates completely. The group one hydroxides, and barium and strontium hydroxide, are strong bases.', show: ['step', 'recap.0'] },
+        { say: 'For a group one hydroxide, the hydroxide ion concentration equals the base’s concentration. For barium or strontium hydroxide, it is twice the concentration.', show: 'recap.1' },
+        { say: 'And ammonia is a weak base.', caption: 'And ammonia is a weak base.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the barium hydroxide',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the barium hydroxide', md: 'Two hydroxides per unit.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Ba(OH)₂', '→', 'Ba²⁺ + 2OH⁻', '→', { text: '0.020 mol/L', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to barium hydroxide. It is a strong base, so it dissociates completely.', show: ['end', 'ans.0'] },
+        { say: 'Each unit releases two hydroxide ions, so the hydroxide concentration is twice nought point nought one nought, which is nought point nought two nought moles per litre. In part four, you will find the p H of strong acids and strong bases. See you there!' },
       ],
     },
   ],

@@ -27,6 +27,7 @@ const video: Explainer = {
   id: 'c30-4-3-b',
   lessonId: 'c30-4-3',
   title: "Le Châtelier's Principle, Part 2: Reading a Shift",
+  style: 'paper',
   thumbnailTitle: 'Reading a Shift',
   thumbnail: 'g',
   summary:
@@ -34,23 +35,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Equilibrium Focusing on Acid–Base Systems · Part 2', title: 'Reading a Shift', subtitle: 'What happens, and why' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Shifts on a graph', md: 'Hydrogen added to a mixture.', question: 'What does the shift look like?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['+ H₂', '→', 'shift right', '→', '?']] },
+      ],
       lines: [
-        { say: 'Adding a reactant shifts an equilibrium to the right. But what does that look like, and why does it happen at all?', show: 'title' },
-        { say: 'In this part, you will follow a shift on a graph of concentration against time, explain it with the reaction quotient, and predict a change of colour.' },
+        { say: 'Adding a reactant shifts an equilibrium to the right.', show: 'hook' },
+        { say: 'But we have not yet seen what that looks like, or why it happens.', show: 'x' },
+        { say: 'What does the graph do after the stress?', show: 'hook.question' },
+        { say: 'By the end of this part, you will follow a shift on a graph, explain it with Q, and predict a colour change.' },
       ],
     },
     {
       chapter: 'Adding hydrogen',
       layout: 'split',
       leftWidth: 580,
-      left: [graph],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'adding hydrogen' }, graph],
       right: [
         { kind: 'math', id: 'eq', size: 'md', align: 'left', lines: ['\\ce{H2(g) + I2(g) <=> 2HI(g)}', 'K_c = 49.0'] },
         { kind: 'bullets', id: 'b', items: ['At $20\\ \\text{s}$, $[\\ce{H2}]$ jumps from $0.10$ to $0.30$: the **stress**.', 'Shift right: $[\\ce{H2}]$ falls to about $0.25$, still higher than before.', '$[\\ce{I2}]$ falls to about $0.05$; $[\\ce{HI}]$ rises to about $0.80$.'] },
       ],
       lines: [
-        { say: 'Hydrogen and iodine form hydrogen iodide, with K C equal to forty-nine point zero. The system starts at equilibrium.', caption: 'Hydrogen and iodine form hydrogen iodide, with Kc = 49.0. The system starts at equilibrium.', show: ['eq', 'g.grid', 'g.axes', 'g.hi', 'g.i2', 'g.start'] },
+        { say: 'Hydrogen and iodine form hydrogen iodide, with K C equal to forty-nine point zero. The system starts at equilibrium.', caption: 'Hydrogen and iodine form hydrogen iodide, with Kc = 49.0. The system starts at equilibrium.', show: ['step', 'eq', 'g.grid', 'g.axes', 'g.hi', 'g.i2', 'g.start'] },
         { say: 'At twenty seconds, hydrogen is added at constant volume. Its concentration jumps from zero point one zero to zero point three zero moles per litre: the stress.', caption: 'At twenty seconds, hydrogen is added at constant volume. Its concentration jumps from 0.10 to 0.30 mol/L: the stress.', show: ['g.add', 'g.h2', 'b.0'], focus: ['g.h2', 'b.0'] },
         { say: 'The system shifts right. Hydrogen falls, but only to about zero point two five, still higher than before. The change is only partly undone.', caption: 'The system shifts right. Hydrogen falls, but only to about 0.25, still higher than before. The change is only partly undone.', show: ['g.h2-lab', 'b.1'], focus: ['g.h2-lab', 'b.1'] },
         { say: 'Iodine falls to about zero point zero five, because it reacts with the extra hydrogen. And hydrogen iodide rises to about zero point eight zero.', caption: 'Iodine falls to about 0.05, because it reacts with the extra hydrogen. And hydrogen iodide rises to about 0.80.', show: ['g.i2-lab', 'g.hi-lab', 'b.2'], focus: ['g.i2', 'g.hi', 'b.2'] },
@@ -59,16 +65,16 @@ const video: Explainer = {
     {
       chapter: 'Adding a reactant, up close',
       layout: 'center',
-      main: [n2o4Stress('sr', 'more-n2o4', { seed: 15 })],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'adding a reactant, up close' }, n2o4Stress('sr', 'more-n2o4', { seed: 15 })],
       lines: [
-        { say: 'Here is a shift up close, with dye-nitrogen tetroxide as the reactant. The tube is at equilibrium, and the count of orange nitrogen dioxide molecules flickers around one value. Now more dye-nitrogen tetroxide drips in from above.', caption: 'Here is a shift up close, with dinitrogen tetroxide as the reactant. The tube is at equilibrium, and the count of orange nitrogen dioxide molecules flickers around one value. Now more dinitrogen tetroxide drips in from above.', show: ['sr', 'sr.labels', 'sr.key', 'sr.tally'], play: 'sr.stress' },
+        { say: 'Here is a shift up close, with dye-nitrogen tetroxide as the reactant. The tube is at equilibrium, and the count of orange nitrogen dioxide molecules flickers around one value. Now more dye-nitrogen tetroxide drips in from above.', caption: 'Here is a shift up close, with dinitrogen tetroxide as the reactant. The tube is at equilibrium, and the count of orange nitrogen dioxide molecules flickers around one value. Now more dinitrogen tetroxide drips in from above.', show: ['step', 'sr', 'sr.labels', 'sr.key', 'sr.tally'], play: 'sr.stress' },
         { say: 'With more pairs to split, the forward reaction runs faster for a while, and the count of nitrogen dioxide climbs. The system shifts right, using up some of what was added, until the two rates are equal again.', focus: 'sr.tally' },
       ],
     },
     {
       chapter: 'The reaction quotient',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the reaction quotient' },
         {
           kind: 'math',
           id: 'm',
@@ -81,7 +87,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Why does the system shift? Just after the hydrogen is added, the ratio in the expression, called the reaction quotient, Q, is no longer equal to K C.', caption: 'Why does the system shift? Just after the hydrogen is added, the ratio in the expression, called the reaction quotient, Q, is no longer equal to Kc.' },
+        { show: 'step', say: 'Why does the system shift? Just after the hydrogen is added, the ratio in the expression, called the reaction quotient, Q, is no longer equal to K C.', caption: 'Why does the system shift? Just after the hydrogen is added, the ratio in the expression, called the reaction quotient, Q, is no longer equal to Kc.' },
         { say: 'Q is zero point seven zero squared, over zero point three zero times zero point one zero: sixteen point three.', caption: 'Q is 0.70² over 0.30 × 0.10: 16.3.', show: 'm.0', focus: 'm.0' },
         { say: 'Q is less than forty-nine, so the forward reaction runs faster, making hydrogen iodide, until the ratio is back at forty-nine.', show: 'm.1', focus: 'm.1' },
         { say: 'Check with the new concentrations: zero point seven nine seven squared, over zero point two five two times zero point zero five one five, is about forty-nine. The same K C as before.', caption: 'Check with the new concentrations: 0.797² over 0.252 × 0.0515 is about 49. The same Kc as before.', show: 'm.2', focus: 'm.2' },
@@ -90,12 +96,12 @@ const video: Explainer = {
     {
       chapter: 'A colour change',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'a colour change' },
         { kind: 'math', id: 'eq', size: 'lg', lines: ['\\ce{Fe^3+(aq) + SCN^-(aq) <=> FeSCN^2+(aq)}', '\\text{blood-red}'] },
         { kind: 'bullets', id: 'b', items: ['$\\ce{KSCN}$ dissolves, adding $\\ce{SCN-}$ ions, a reactant. ($\\ce{K+}$ ions take no part.)', 'The system shifts **right**, using up some of the added $\\ce{SCN-}$ and making more $\\ce{FeSCN^2+}$.', 'The red colour gets **darker**.'] },
       ],
       lines: [
-        { say: 'Iron three ions and thiocyanate ions form a blood-red complex ion. A few crystals of potassium thiocyanate are dissolved in the mixture. What happens to the colour?', caption: 'Iron(III) ions and thiocyanate ions form a blood-red complex ion. A few crystals of potassium thiocyanate are dissolved in the mixture. What happens to the colour?', show: 'eq' },
+        { say: 'Iron three ions and thiocyanate ions form a blood-red complex ion. A few crystals of potassium thiocyanate are dissolved in the mixture. What happens to the colour?', caption: 'Iron(III) ions and thiocyanate ions form a blood-red complex ion. A few crystals of potassium thiocyanate are dissolved in the mixture. What happens to the colour?', show: ['step', 'eq'] },
         { say: 'Potassium thiocyanate adds thiocyanate ions, a reactant. The potassium ions take no part.', show: 'b.0', focus: 'b.0' },
         { say: 'The system shifts right, using up some of the added thiocyanate and making more of the red complex ion. The red colour gets darker.', show: ['b.1', 'b.2'], focus: ['b.1', 'b.2'] },
       ],
@@ -119,24 +125,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'After a stress, the shift **partly** undoes the change: $[\\ce{H2}]$ ends above where it started.',
-            'Just after the stress, $Q \\ne K_c$; the system shifts until the ratio is back at $K_c$.',
-            'A shift towards a coloured particle deepens the colour; a shift away pales it.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['shift', '→', 'partly undoes the change'],
+            ['Q ≠ K', '→', 'shift until Q = K'],
+            ['towards colour', '→', { text: 'deeper colour', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. After a stress, the shift only partly undoes the change: the added hydrogen ends higher than where it started.', show: 'sum.0' },
-        { say: 'Just after the stress, Q is not equal to K C. The system shifts until the ratio is back at the same K C.', caption: 'Just after the stress, Q is not equal to Kc. The system shifts until the ratio is back at the same Kc.', show: 'sum.1' },
-        { say: 'A shift towards a coloured particle deepens its colour. In part three, you will change the volume and pressure of gases. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. After a stress, the shift only partly undoes the change: the added hydrogen ends higher than where it started.', show: ['step', 'recap.0'] },
+        { say: 'Just after the stress, Q is not equal to K C. The system shifts until the ratio is back at the same K C.', caption: 'Just after the stress, Q is not equal to Kc. The system shifts until the ratio is back at the same Kc.', show: 'recap.1' },
+        { say: 'A shift towards a coloured particle deepens its colour.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the graph',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the graph', md: 'A spike, then a settle.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['H₂ spikes', '→', 'falls a little', '→', { text: 'new level', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the graph. Hydrogen jumps when it is added, then falls as some of it reacts.', show: ['end', 'ans.0'] },
+        { say: 'It settles higher than before, because the shift only partly undoes the change. In part three, you will change the volume and pressure of gases. See you there!' },
       ],
     },
   ],

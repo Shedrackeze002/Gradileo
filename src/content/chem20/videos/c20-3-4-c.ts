@@ -13,6 +13,7 @@ const video: Explainer = {
   id: 'c20-3-4-c',
   lessonId: 'c20-3-4',
   title: 'Molar Concentration, Part 3: Preparing a Standard Solution',
+  style: 'paper',
   thumbnailTitle: 'Preparing a Standard Solution',
   thumbnail: 'f',
   summary:
@@ -20,18 +21,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter as Solutions, Acids and Bases · Part 3', title: 'Preparing a Standard Solution', subtitle: 'Weigh, dissolve, make up to the line' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Standard solutions', md: '250.0 mL of a precise solution is needed.', question: 'Why not just add 250 mL of water to the solid?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['solid', '+', '250 mL water', '→', '?']] },
+      ],
       lines: [
-        { say: 'To find the unknown concentration of a solution, chemists often react it with a solution whose concentration they know precisely.', show: 'title' },
-        { say: 'In this part, you will meet the volumetric flask, and follow the steps that turn a weighed solid into a solution of known concentration.' },
+        { say: 'To find the unknown concentration of a solution, chemists often react it with a solution whose concentration they know precisely.', show: 'hook' },
+        { say: 'Say we need exactly two hundred and fifty point nought millilitres of such a solution.', show: 'x' },
+        { say: 'Why not just weigh the solid, and pour two hundred and fifty millilitres of water onto it?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the volumetric flask, and the steps that make a standard solution.' },
       ],
     },
     {
       chapter: 'Making up to the mark',
       layout: 'center',
-      main: [diluting('dl', { start: 50, unit: 'mL', from: 0.5 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'making up to the mark' }, diluting('dl', { start: 50, unit: 'mL', from: 0.5 })],
       lines: [
-        { say: 'Here is a dissolved solute in a little water, in a volumetric flask.', show: ['dl', 'dl.labels', 'dl.volume', 'dl.key'] },
+        { say: 'Here is a dissolved solute in a little water, in a volumetric flask.', show: ['step', 'dl', 'dl.labels', 'dl.volume', 'dl.key'] },
         { say: 'Water is added up to the mark, and the solute spreads through the whole volume.', play: 'dl.dilute' },
         { say: 'The moles of solute never change, so making up to an exact volume gives an exact concentration: a standard solution.' },
       ],
@@ -40,13 +46,13 @@ const video: Explainer = {
       chapter: 'Standard solutions',
       layout: 'split',
       leftWidth: 420,
-      left: [flaskFig],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'standard solutions' }, flaskFig],
       right: [
         { kind: 'callout', id: 'std', tone: 'definition', title: 'Standard solution', md: 'A solution whose concentration is known **precisely**.' },
         { kind: 'callout', id: 'vol', tone: 'definition', title: 'Volumetric flask', md: 'A flask with a long, narrow neck marked with a single **line**. Filled until the bottom of the meniscus sits on the line, it holds one exact volume, at the temperature marked on it.' },
       ],
       lines: [
-        { say: 'A standard solution is a solution whose concentration is known precisely.', show: 'std' },
+        { say: 'A standard solution is a solution whose concentration is known precisely.', show: ['step', 'std'] },
         { say: 'It is made in a volumetric flask: a flask with a long, narrow neck, marked with a single line.', show: ['f.glass', 'f.mark', 'f.volume', 'vol'], focus: 'f.mark' },
         { say: 'Filled until the bottom of the meniscus sits on the line, it holds one exact volume, such as two hundred fifty point zero millilitres, at the temperature marked on it.', show: 'f.liquid', focus: 'f.liquid' },
       ],
@@ -55,7 +61,7 @@ const video: Explainer = {
       chapter: 'Six steps',
       layout: 'split',
       leftWidth: 420,
-      left: [steps],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'six steps' }, steps],
       right: [
         {
           kind: 'bullets',
@@ -71,7 +77,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is how to make two hundred fifty millilitres of the zero point one two zero moles per litre sodium carbonate solution from part two. It needs three point one eight grams of solid.', show: ['f.glass', 'f.mark', 'f.volume'] },
+        { say: 'Here is how to make two hundred fifty millilitres of the zero point one two zero moles per litre sodium carbonate solution from part two. It needs three point one eight grams of solid.', show: ['step', 'f.glass', 'f.mark', 'f.volume'] },
         { say: 'One. Weigh three point one eight grams of the solid into a clean, dry beaker on a balance.', show: 's.0' },
         { say: 'Two. Dissolve it in a small volume of distilled water, much less than two hundred fifty millilitres, stirring until no solid remains.', show: 's.1' },
         { say: 'Three. Transfer the solution through a funnel into the flask. Rinse the beaker, the stirring rod and the funnel with a little distilled water, and add every rinse to the flask, so that no solute is left behind.', show: ['s.2', 'f.funnel'], focus: 'f.funnel' },
@@ -83,11 +89,11 @@ const video: Explainer = {
     {
       chapter: 'Make up to the volume',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'make up to the volume' },
         { kind: 'callout', id: 'mis', tone: 'mistake', title: 'Make up to the volume; do not add to it', md: 'Dissolving $3.18\\ \\text{g}$ of solid in $250\\ \\text{mL}$ of water does **not** make $250\\ \\text{mL}$ of solution: the dissolved solid changes the volume. The volume in $c = n/V$ is the volume of the **solution**.' },
       ],
       lines: [
-        { say: 'One trap. Dissolving three point one eight grams of solid in two hundred fifty millilitres of water does not make two hundred fifty millilitres of solution, because the dissolved solid changes the volume.', show: 'mis' },
+        { say: 'One trap. Dissolving three point one eight grams of solid in two hundred fifty millilitres of water does not make two hundred fifty millilitres of solution, because the dissolved solid changes the volume.', show: ['step', 'mis'] },
         { say: 'The volume in the formula is the volume of the solution. That is why you dissolve the solid first, and then add water up to the line.' },
       ],
     },
@@ -115,26 +121,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **standard solution** has a precisely known concentration.',
-            'A **volumetric flask** holds one exact volume when the bottom of the meniscus sits on its line.',
-            'Weigh, dissolve, transfer with every rinse, fill to the line, mix, label.',
-            'Make up to the volume; do not dissolve the solid in that volume of water.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['standard solution', '→', 'precisely known c'],
+            ['volumetric flask', '→', 'meniscus on the line'],
+            ['weigh', '→', 'dissolve', '→', 'rinse in', '→', 'fill', '→', 'mix'],
+            ['make up to', '·', { text: 'not add to', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A standard solution has a precisely known concentration.', show: 'sum.0' },
-        { say: 'A volumetric flask holds one exact volume when the bottom of the meniscus sits on its line.', show: 'sum.1' },
-        { say: 'To make the solution, weigh, dissolve, transfer with every rinse, fill to the line, mix, and label.', show: 'sum.2' },
-        { say: 'And make up to the volume, rather than dissolving the solid in that volume of water. In part four, you will find the concentration of each ion in a solution. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. A standard solution has a precisely known concentration.', show: ['step', 'recap.0'] },
+        { say: 'A volumetric flask holds one exact volume when the bottom of the meniscus sits on its line.', show: 'recap.1' },
+        { say: 'To make the solution, weigh, dissolve, transfer with every rinse, fill to the line, mix, and label.', show: 'recap.2' },
+        { say: 'And make up to the volume, rather than dissolving the solid in that volume of water.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the flask',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the flask', md: 'Make up to the volume.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['solid', '+', 'water to the line', '=', { text: '250.0 mL of solution', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to our question. The concentration counts the volume of the solution, not of the water, and dissolving a solid changes the volume.', show: ['end', 'ans.0'] },
+        { say: 'So we dissolve the solid in a little water, rinse every drop into the flask, and fill with water exactly to the line. Then the solution is exactly two hundred and fifty point nought millilitres. In part four, you will find the concentration of each ion in a solution. See you there!' },
       ],
     },
   ],

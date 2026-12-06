@@ -9,22 +9,28 @@ const video: Explainer = {
   id: 'mx-10-1',
   lessonId: 'mx-10-1',
   title: 'Bearings',
+  style: 'paper',
   thumbnail: 'b',
   summary: 'A bearing is an angle measured clockwise from north and written with three figures, such as 060°. The bearing back differs by 180°, so 060° becomes 240°. A ship that sails 12 km on 050° is 12 sin 50° ≈ 9.2 km east, and 5 km north then 3 km east is √34 ≈ 5.8 km on a bearing of about 031.0°.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Bearings, Loci and Measures', title: 'Bearings', subtitle: 'Directions measured from north' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Bearings', md: 'North-east is only accurate to the nearest 45°.', question: 'How do sailors give an exact direction?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['N', '·', 'NE', '·', 'E', '→', 'too rough']] },
+      ],
       lines: [
-        { say: 'Sailors, pilots and walkers need a way to give a direction that cannot be misread. North-east is only accurate to the nearest forty five degrees.', show: 'title' },
-        { say: 'In this video, you will learn to read and write bearings, find the bearing back, and use trigonometry to work out distances and bearings on a journey.' },
+        { say: 'Sailors, pilots and walkers need a way to give a direction that cannot be misread.', show: 'hook' },
+        { say: 'North-east is only accurate to the nearest forty-five degrees, and a small error can put a ship kilometres off course.', show: 'x' },
+        { say: 'Saying left or right depends on which way you are facing. So how do sailors give an exact direction?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to read and write bearings, find the bearing back, and use trigonometry on a journey.' },
       ],
     },
     {
       chapter: 'Three-figure bearings',
       layout: 'split',
       leftWidth: 620,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'three-figure bearings' },
         {
           kind: 'diagram',
           id: 'b',
@@ -49,7 +55,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['\\text{B from A: } 060^\\circ', '\\text{A from B: } 060^\\circ + 180^\\circ', '= 240^\\circ'] },
       ],
       lines: [
-        { say: 'A bearing is a direction given as an angle measured clockwise from north. It is always written with three figures, so sixty degrees is written zero six zero, and due west is two seven zero.', caption: 'A bearing is a direction given as an angle measured clockwise from north. It is always written with three figures, so 60° is written 060°, and due west is 270°.', show: 'def' },
+        { say: 'A bearing is a direction given as an angle measured clockwise from north. It is always written with three figures, so sixty degrees is written zero six zero, and due west is two seven zero.', caption: 'A bearing is a direction given as an angle measured clockwise from north. It is always written with three figures, so 60° is written 060°, and due west is 270°.', show: ['step', 'def'] },
         { say: 'Stand at "A" and face north. Turn clockwise through sixty degrees, and you face B. So the bearing of B from "A" is zero six zero degrees.', caption: 'Stand at A and face north. Turn clockwise through 60 degrees, and you face B. So the bearing of B from A is 060°.', show: ['b.na', 'b.nal', 'b.A', 'b.ab', 'b.B', 'b.a60', 'm.0'], focus: ['b.a60', 'm.0'] },
         { say: 'Now the bearing back, of "A" from B. Draw a north line at B too. The two north lines are parallel, so the angle between south and "A" is also sixty degrees.', show: 'b.back', focus: 'b.b60' },
         { say: 'Turning clockwise from north to "A" takes one hundred eighty degrees to reach south, and sixty more. So the bearing of "A" from B is two four zero degrees.', caption: 'Turning clockwise from north to A takes 180 degrees to reach south, and 60 more. So the bearing of A from B is 240°.', show: ['m.1', 'm.2'], focus: ['m.1', 'm.2'] },
@@ -58,12 +64,12 @@ const video: Explainer = {
     {
       chapter: 'The bearing back',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the bearing back' },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Add or subtract 180°', md: 'If the bearing is less than $180^\\circ$, **add** $180^\\circ$. If it is $180^\\circ$ or more, **subtract** $180^\\circ$.' },
         { kind: 'math', id: 'm', size: 'md', lines: ['075^\\circ + 180^\\circ = 255^\\circ', '310^\\circ - 180^\\circ = 130^\\circ'] },
       ],
       lines: [
-        { say: 'The bearing back always differs from the bearing there by one hundred eighty degrees. If the bearing is less than one hundred eighty, add one hundred eighty. If it is one hundred eighty or more, take one hundred eighty away.', show: 'tip' },
+        { say: 'The bearing back always differs from the bearing there by one hundred eighty degrees. If the bearing is less than one hundred eighty, add one hundred eighty. If it is one hundred eighty or more, take one hundred eighty away.', show: ['step', 'tip'] },
         { say: 'So a bearing of zero seven five degrees has the bearing back two five five degrees.', caption: 'So a bearing of 075° has the bearing back 255°.', show: 'm.0', focus: 'm.0' },
         { say: 'And a bearing of three hundred ten degrees has the bearing back one hundred thirty degrees. The answer must always be between zero and three hundred sixty.', show: 'm.1', focus: 'm.1' },
       ],
@@ -72,7 +78,7 @@ const video: Explainer = {
       chapter: 'How far east?',
       layout: 'split',
       leftWidth: 620,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'how far east?' },
         {
           kind: 'diagram',
           id: 's',
@@ -96,7 +102,7 @@ const video: Explainer = {
         { kind: 'text', id: 'n', md: 'North: $12 \\cos 50^\\circ \\approx 7.7$ km.' },
       ],
       lines: [
-        { say: 'A journey on a bearing makes a right-angled triangle with the north line, so we can use trigonometry.', show: ['s.n', 's.nl', 's.H'] },
+        { say: 'A journey on a bearing makes a right-angled triangle with the north line, so we can use trigonometry.', show: ['step', 's.n', 's.nl', 's.H'] },
         { say: 'A ship sails twelve kilometres from a harbour on a bearing of zero five zero degrees. How far east of the harbour is it?', caption: 'A ship sails 12 kilometres from a harbour on a bearing of 050°. How far east of the harbour is it?', show: ['s.path', 's.S', 's.a50'], focus: 's.a50' },
         { say: 'The distance east makes a right angle with the north–south direction. It is opposite the fifty degree angle, and the twelve kilometres is the hypotenuse.', show: ['s.east', 's.up', 's.r'], focus: 's.east' },
         { say: 'So sine fifty equals the distance east over twelve, and the distance east is twelve sine fifty, which is about nine point two kilometres.', show: ['m.0', 'm.1', 'm.2'], focus: ['m.1', 'm.2'] },
@@ -107,7 +113,7 @@ const video: Explainer = {
       chapter: 'Finding a bearing',
       layout: 'split',
       leftWidth: 560,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'finding a bearing' },
         {
           kind: 'diagram',
           id: 'w',
@@ -130,7 +136,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['\\sqrt{5^2 + 3^2} = \\sqrt{34}', '= 5.83\\ldots \\approx 5.8\\text{ km}', '\\tan\\theta = \\frac{3}{5}', '\\theta = \\tan^{-1}(0.6) = 30.96\\ldots^\\circ', '\\text{Bearing} \\approx 031.0^\\circ'] },
       ],
       lines: [
-        { say: 'Sam walks five kilometres due north, then three kilometres due east. Find Sam’s distance and bearing from the start.', show: ['w.np', 'w.nl', 'w.O', 'w.op', 'w.pq', 'w.r', 'w.Q'] },
+        { say: 'Sam walks five kilometres due north, then three kilometres due east. Find Sam’s distance and bearing from the start.', show: ['step', 'w.np', 'w.nl', 'w.O', 'w.op', 'w.pq', 'w.r', 'w.Q'] },
         { say: 'The direct line back to the start is the hypotenuse of a right-angled triangle. By Pythagoras’ theorem, it is the square root of five squared plus three squared, which is the square root of thirty four, about five point eight kilometres.', show: ['w.oq', 'm.0', 'm.1'], focus: ['w.oq', 'm.1'] },
         { say: 'The bearing is the angle theta at the start, measured clockwise from north. Three kilometres is opposite theta and five kilometres is next to it, so tan theta is three fifths.', show: ['w.t', 'm.2'], focus: ['w.t', 'm.2'] },
         { say: 'The inverse tangent of zero point six is thirty point nine six degrees, so Sam is on a bearing of about zero three one point zero degrees.', caption: 'The inverse tangent of 0.6 is 30.96 degrees, so Sam is on a bearing of about 031.0°.', show: ['m.3', 'm.4'], focus: 'm.4' },
@@ -155,21 +161,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['A bearing is measured clockwise from north, with three figures.', 'The bearing back differs by $180^\\circ$.', 'Draw a north line at each point and find the right-angled triangle.', 'Use Pythagoras’ theorem and trigonometry for distances and bearings.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['clockwise from north', '·', 'three figures'],
+            ['bearing back', '→', '± 180°'],
+            ['north line at each point', '→', 'a right triangle'],
+            [{ text: 'Pythagoras and trigonometry', on: true }],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A bearing is measured clockwise from north, and written with three figures.', show: 'sum.0' },
-        { say: 'The bearing back differs by one hundred eighty degrees.', show: 'sum.1' },
-        { say: 'Draw a north line at each point, and look for the right-angled triangle.', show: 'sum.2' },
-        { say: 'Then use Pythagoras’ theorem and trigonometry to find distances and bearings. In the next lesson, we construct loci. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. A bearing is measured clockwise from north, and written with three figures.', show: ['step', 'recap.0'] },
+        { say: 'The bearing back differs by one hundred eighty degrees.', show: 'recap.1' },
+        { say: 'Draw a north line at each point, and look for the right-angled triangle.', show: 'recap.2' },
+        { say: 'Then use Pythagoras’ theorem and trigonometry to find distances and bearings.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the sailors',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the sailors', md: 'An angle clockwise from north, in three figures.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['north-east', '→', { text: '045°', on: true }, '·', 'the way back', '→', '225°']] },
+      ],
+      lines: [
+        { say: 'Now back to the sailors. A bearing is measured clockwise from north, so it does not matter which way the ship is facing.', show: ['end', 'ans.0'] },
+        { say: 'North-east becomes zero four five degrees, and any direction in between can be given just as exactly, such as zero five two.' },
+        { say: 'The way home is always a hundred and eighty degrees different, so a ship that sailed out on zero four five comes back on two two five. In the next lesson, we construct loci. See you there!' },
       ],
     },
   ],

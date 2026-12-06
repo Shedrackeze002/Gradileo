@@ -6,40 +6,46 @@ const video: Explainer = {
   id: 'cx-14-3',
   lessonId: 'cx-14-3',
   title: 'Preparing and Collecting Gases',
+  style: 'paper',
   thumbnail: 'zn',
   summary:
     'Hydrogen is made from zinc and dilute hydrochloric acid, oxygen from hydrogen peroxide with a manganese(IV) oxide catalyst, and carbon dioxide from marble chips and dilute hydrochloric acid. Slightly soluble gases are collected over water, soluble gases by upward delivery if lighter than air and by downward delivery if denser. Ammonia is dried with quicklime, and most other gases with concentrated sulfuric acid.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Gases, Liquids and Solids', title: 'Preparing and Collecting Gases', subtitle: 'Make it, dry it, collect it' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Preparing gases', md: 'Make it, dry it, collect it.', question: 'Which method for which gas?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['make', '→', 'dry', '→', 'collect']] },
+      ],
       lines: [
-        { say: 'Many practical questions start with a gas: how it was made, how it was dried, and how it was collected. Each choice follows from the gas’s properties.', show: 'title' },
-        { say: 'In this lesson, you will choose the reagents for common gases, and decide how each one is dried and collected.' },
+        { say: 'Many practical questions start with a gas.', show: 'hook' },
+        { say: 'How was it made, how was it dried, and how was it collected?', show: 'x' },
+        { say: 'How do the gas’s own properties decide each choice?', show: 'hook.question' },
+        { say: 'By the end of this lesson, you will choose reagents, drying agents and collection methods.' },
       ],
     },
     {
       chapter: 'Hydrogen from zinc',
       layout: 'center',
-      main: [zincInAcid('zn', 400), { kind: 'math', id: 'e', size: 'md', lines: ['\\ce{Zn + 2HCl -> ZnCl2 + H2}'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'hydrogen from zinc' }, zincInAcid('zn', 400), { kind: 'math', id: 'e', size: 'md', lines: ['\\ce{Zn + 2HCl -> ZnCl2 + H2}'] }],
       lines: [
-        { say: 'Here are zinc granules in dilute hydrochloric acid, up close.', show: ['zn', 'e'] },
+        { say: 'Here are zinc granules in dilute hydrochloric acid, up close.', show: ['step', 'zn', 'e'] },
         { say: 'Each acid particle that hits the zinc takes a zinc atom into solution, and the hydrogen set loose pairs up into hydrogen molecules that bubble off. The reaction is steady and safe, which is just what a laboratory preparation needs.', play: 'zn.fizz' },
       ],
     },
     {
       chapter: 'Oxygen from hydrogen peroxide',
       layout: 'center',
-      main: [reaction('ox', { from: [{ t: 'H2O2', n: 2 }], to: [{ t: 'H2O', n: 2 }, { t: 'O2' }], counts: true })],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'oxygen from hydrogen peroxide' }, reaction('ox', { from: [{ t: 'H2O2', n: 2 }], to: [{ t: 'H2O', n: 2 }, { t: 'O2' }], counts: true })],
       lines: [
-        { say: 'Oxygen comes from hydrogen peroxide, with manganese four oxide as a catalyst. Here are two hydrogen peroxide molecules.', caption: 'Oxygen comes from hydrogen peroxide, with manganese(IV) oxide as a catalyst. Here are two hydrogen peroxide molecules.', show: 'ox' },
+        { say: 'Oxygen comes from hydrogen peroxide, with manganese four oxide as a catalyst. Here are two hydrogen peroxide molecules.', caption: 'Oxygen comes from hydrogen peroxide, with manganese(IV) oxide as a catalyst. Here are two hydrogen peroxide molecules.', show: ['step', 'ox'] },
         { say: 'Watch them break up into two water molecules and one oxygen molecule. The catalyst speeds this up without being used up.', play: 'ox.go' },
       ],
     },
     {
       chapter: 'The common preparations',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the common preparations' },
         {
           kind: 'table',
           id: 't',
@@ -55,14 +61,14 @@ const video: Explainer = {
         { kind: 'callout', id: 'no', tone: 'mistake', title: 'Not dilute sulfuric acid with marble', md: 'Insoluble calcium sulfate coats the chips and stops the reaction.' },
       ],
       lines: [
-        { say: 'Here are the common preparations. Carbon dioxide comes from marble chips and dilute hydrochloric acid, ammonia from ammonium chloride heated with calcium hydroxide, and chlorine from concentrated hydrochloric acid and manganese four oxide.', caption: 'Here are the common preparations. Carbon dioxide comes from marble chips and dilute hydrochloric acid, ammonia from ammonium chloride heated with calcium hydroxide, and chlorine from concentrated hydrochloric acid and manganese(IV) oxide.', show: 't' },
+        { say: 'Here are the common preparations. Carbon dioxide comes from marble chips and dilute hydrochloric acid, ammonia from ammonium chloride heated with calcium hydroxide, and chlorine from concentrated hydrochloric acid and manganese four oxide.', caption: 'Here are the common preparations. Carbon dioxide comes from marble chips and dilute hydrochloric acid, ammonia from ammonium chloride heated with calcium hydroxide, and chlorine from concentrated hydrochloric acid and manganese(IV) oxide.', show: ['step', 't'] },
         { say: 'Some reagents are avoided for good reasons. Dilute sulfuric acid is not used with marble, because insoluble calcium sulfate coats the chips and stops the reaction.', show: 'no', focus: 'no' },
       ],
     },
     {
       chapter: 'Collecting and drying',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'collecting and drying' },
         {
           kind: 'table',
           id: 't',
@@ -72,7 +78,7 @@ const video: Explainer = {
         { kind: 'text', id: 'air', size: 'md', md: 'Air has $M_r \\approx 29$. Dry ammonia with **quicklime** (CaO); dry most others with **concentrated sulfuric acid**.' },
       ],
       lines: [
-        { say: 'How a gas is collected depends on two things: how soluble it is in water, and whether it is lighter or denser than air. A gas that barely dissolves, like hydrogen or oxygen, is collected over water.', show: 't.0' },
+        { say: 'How a gas is collected depends on two things: how soluble it is in water, and whether it is lighter or denser than air. A gas that barely dissolves, like hydrogen or oxygen, is collected over water.', show: ['step', 't.0'] },
         { say: 'A soluble gas lighter than air, like ammonia, rises into an upside-down jar: upward delivery. A soluble gas denser than air sinks into an upright jar: downward delivery. Air has a relative molecular mass of about twenty-nine, so compare with that.', show: ['t.1', 't.2', 'air'] },
         { say: 'A drying agent must not react with the gas. Concentrated sulfuric acid dries most gases, but ammonia is a base and reacts with it, so ammonia is dried with quicklime.', focus: 'air' },
       ],
@@ -96,26 +102,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Hydrogen: zinc and dilute HCl. Oxygen: H₂O₂ and MnO₂. Carbon dioxide: marble and dilute HCl.',
-            'Slightly soluble gases are collected over water.',
-            'Soluble gases: upward delivery if lighter than air, downward if denser.',
-            'Dry ammonia with quicklime, most others with concentrated sulfuric acid.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['H₂', '·', 'O₂', '·', 'CO₂', '→', 'their reagents'],
+            ['barely soluble', '→', 'over water'],
+            ['soluble', '→', 'up if light', '·', 'down if dense'],
+            ['NH₃', '→', 'quicklime', '·', 'others', '→', { text: 'H₂SO₄', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Hydrogen comes from zinc and dilute acid, oxygen from hydrogen peroxide with a catalyst, and carbon dioxide from marble and dilute hydrochloric acid.', show: 'sum.0' },
-        { say: 'Gases that barely dissolve are collected over water.', show: 'sum.1' },
-        { say: 'Soluble gases go by upward delivery if lighter than air, and downward delivery if denser.', show: 'sum.2' },
-        { say: 'And ammonia is dried with quicklime, while most other gases are dried with concentrated sulfuric acid.', show: 'sum.3' },
+        { say: 'So, to recap. Hydrogen comes from zinc and dilute acid, oxygen from hydrogen peroxide with a catalyst, and carbon dioxide from marble and dilute hydrochloric acid.', show: ['step', 'recap.0'] },
+        { say: 'Gases that barely dissolve are collected over water.', show: 'recap.1' },
+        { say: 'Soluble gases go by upward delivery if lighter than air, and downward delivery if denser.', show: 'recap.2' },
+        { say: 'And ammonia is dried with quicklime, while most other gases are dried with concentrated sulfuric acid.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to ammonia',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to ammonia', md: 'Light, soluble, alkaline.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['NH₃', '→', 'quicklime', '·', { text: 'upward delivery', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to ammonia. It dissolves well in water and is lighter than air, so it is collected by upward delivery.', show: ['end', 'ans.0'] },
+        { say: 'It is alkaline, so it is dried with quicklime and never with sulfuric acid.' },
       ],
     },
   ],

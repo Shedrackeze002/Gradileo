@@ -48,6 +48,7 @@ const video: Explainer = {
   id: 'c20-1-1-b',
   lessonId: 'c20-1-1',
   title: 'Atoms, Ions and the Periodic Table, Part 2: Valence Electrons',
+  style: 'paper',
   thumbnailTitle: 'Valence Electrons',
   thumbnail: 'pt',
   summary:
@@ -55,20 +56,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 2', title: 'Valence Electrons', subtitle: 'Reading them from the group' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Valence electrons', md: 'Sodium and potassium both fizz in water.', question: 'Why do elements in a column behave alike?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Na', '·', 'K', '→', 'fizz', '·', 'F', '·', 'Cl', '→', 'attack metals']] },
+      ],
       lines: [
-        { say: 'Sodium and potassium both fizz when they touch water. Fluorine and chlorine both attack metals. Elements in the same column of the periodic table behave alike, and the reason is their outer electrons.', show: 'title' },
-        { say: 'In this part, you will see which electrons an atom uses when it reacts, and find how many it has from its group.' },
+        { say: 'Sodium and potassium both fizz when they touch water.', show: 'hook' },
+        { say: 'Fluorine and chlorine both attack metals.', show: 'x' },
+        { say: 'In each pair, the elements sit in the same column of the periodic table. Why do they behave alike?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to find an atom’s valence electrons from its group.' },
       ],
     },
     {
       chapter: 'Energy levels',
       layout: 'split',
       leftWidth: 620,
-      left: [sodium],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'energy levels' }, sodium],
       right: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'Valence electron', md: 'An electron in the **outermost occupied energy level** of an atom. Valence electrons are the electrons that take part in chemical bonding.' }],
       lines: [
-        { say: 'Electrons are arranged in energy levels, sometimes called shells, around the nucleus. A sodium atom has eleven electrons.', show: ['na', 'na.labels'] },
+        { say: 'Electrons are arranged in energy levels, sometimes called shells, around the nucleus. A sodium atom has eleven electrons.', show: ['step', 'na', 'na.labels'] },
         { say: 'Two are in the first level, eight in the second, and one in the third.', show: 'na.arrangement', play: 'na.fill' },
         { say: 'The electrons in the outermost level are the ones an atom uses when it reacts.', focus: 'na' },
         { say: 'These are valence electrons: electrons in the outermost occupied energy level. They take part in chemical bonding, and sodium has one.', show: 'def' },
@@ -78,13 +84,13 @@ const video: Explainer = {
       chapter: 'Valence electrons from the group',
       layout: 'split',
       leftWidth: 620,
-      left: [valenceTable(false)],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'valence electrons from the group' }, valenceTable(false)],
       right: [
         { kind: 'callout', id: 'g12', tone: 'key', title: 'Groups 1 and 2', md: 'Valence electrons $=$ the **group number**.' },
         { kind: 'callout', id: 'g13', tone: 'key', title: 'Groups 13 to 18', md: 'Valence electrons $=$ the **group number** $- 10$.' },
       ],
       lines: [
-        { say: 'The columns of the periodic table are called groups, numbered one to eighteen. Groups one, two, and thirteen to eighteen hold the main-group elements.', show: 'pt.table' },
+        { say: 'The columns of the periodic table are called groups, numbered one to eighteen. Groups one, two, and thirteen to eighteen hold the main-group elements.', show: ['step', 'pt.table'] },
         { say: 'For these, the group number gives the valence electrons. In groups one and two, they equal the group number.', show: ['g12', 'pt.c1', 'pt.c2', 'pt.row-name'], focus: ['pt.c1', 'pt.c2'] },
         { say: 'In groups thirteen to eighteen, take ten away: group thirteen has three, group fourteen four, and so on up to eight in group eighteen.', show: ['g13', 'pt.c13', 'pt.c14', 'pt.c15', 'pt.c16', 'pt.c17', 'pt.c18'], focus: ['pt.c13', 'pt.c14', 'pt.c15', 'pt.c16', 'pt.c17', 'pt.c18'] },
         { say: 'The transition metals in groups three to twelve, left out of this table, do not follow the rule.', focus: 'pt' },
@@ -94,13 +100,13 @@ const video: Explainer = {
       chapter: 'Families and helium',
       layout: 'split',
       leftWidth: 620,
-      left: [valenceTable(true)],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'families and helium' }, valenceTable(true)],
       right: [
         { kind: 'callout', id: 'key', tone: 'key', title: 'Same group, same behaviour', md: 'The same number of valence electrons, so they behave alike.' },
         { kind: 'callout', id: 'he', tone: 'tip', title: 'Helium is the exception', md: 'Group 18, but only $2$ electrons in all: its one level is full with $2$, so **2** valence electrons.' },
       ],
       lines: [
-        { say: 'Elements in the same group have the same number of valence electrons, which is why they behave alike.', show: ['pt.table', 'pt.row', 'pt.row-name', 'key'] },
+        { say: 'Elements in the same group have the same number of valence electrons, which is why they behave alike.', show: ['step', 'pt.table', 'pt.row', 'pt.row-name', 'key'] },
         { say: 'Some groups have family names: the group one metals are the alkali metals, and group two the alkaline-earth metals.', show: ['pt.alkali', 'pt.earth'], focus: ['pt.alkali', 'pt.earth'] },
         { say: 'Group seventeen is the halogens, and group eighteen the noble gases.', show: ['pt.halogens', 'pt.noble'], focus: ['pt.halogens', 'pt.noble'] },
         { say: 'Helium is the exception. It is in group eighteen, but its single energy level is full with two electrons, so it has two valence electrons, not eight.', show: 'he', focus: 'pt.noble-He' },
@@ -109,12 +115,12 @@ const video: Explainer = {
     {
       chapter: 'Two examples',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'two examples' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'How many valence electrons do calcium (group 2) and bromine (group 17) have?' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\text{calcium, group 2:} \\quad 2 \\text{ valence electrons}', '\\text{bromine, group 17:} \\quad 17 - 10 = 7 \\text{ valence electrons}'] },
       ],
       lines: [
-        { say: 'How many valence electrons do calcium and bromine have?', show: 'q' },
+        { say: 'How many valence electrons do calcium and bromine have?', show: ['step', 'q'] },
         { say: 'Calcium is in group two, so it has two.', show: 'm.0', focus: 'm.0' },
         { say: 'Bromine is in group seventeen, so it has seventeen minus ten, which is seven: the same as fluorine and chlorine above it.', show: 'm.1', focus: 'm.1' },
       ],
@@ -138,26 +144,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Valence electrons** are in the outermost energy level; they take part in bonding.',
-            'Groups 1 and 2: valence electrons = the group number.',
-            'Groups 13 to 18: valence electrons = the group number − 10 (helium has 2).',
-            'The same group means the same number of valence electrons, so similar behaviour.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['valence electrons', '→', 'outermost level', '→', 'bonding'],
+            ['groups 1, 2', '→', 'group number'],
+            ['groups 13–18', '→', 'group − 10', '·', 'He = 2'],
+            ['same group', '→', { text: 'similar behaviour', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Valence electrons are the electrons in the outermost energy level, and they take part in bonding.', show: 'sum.0' },
-        { say: 'In groups one and two, the valence electrons equal the group number.', show: 'sum.1' },
-        { say: 'In groups thirteen to eighteen, they are the group number minus ten. Helium has two.', show: 'sum.2' },
-        { say: 'The same group means the same valence electrons, so similar behaviour. In part three, you will see how atoms gain or lose electrons to become ions. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Valence electrons are the electrons in the outermost energy level, and they take part in bonding.', show: ['step', 'recap.0'] },
+        { say: 'In groups one and two, the valence electrons equal the group number.', show: 'recap.1' },
+        { say: 'In groups thirteen to eighteen, they are the group number minus ten. Helium has two.', show: 'recap.2' },
+        { say: 'The same group means the same valence electrons, so similar behaviour.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the families',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the families', md: 'Same group, same valence electrons.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Na, K', '→', '1 valence e⁻', '·', 'F, Cl', '→', { text: '7 valence e⁻', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to our pairs. Sodium and potassium are in group one, so each has one valence electron to lose.', show: ['end', 'ans.0'] },
+        { say: 'Fluorine and chlorine are in group seventeen, so each has seven and needs one more. The same valence electrons give the same behaviour. In part three, you will see how atoms gain or lose electrons to become ions. See you there!' },
       ],
     },
   ],

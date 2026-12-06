@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c30-1-4-b',
   lessonId: 'c30-1-4',
   title: 'Communicating Enthalpy Changes, Part 2: Molar Enthalpies from an Equation',
+  style: 'paper',
   thumbnailTitle: 'Molar Enthalpies from an Equation',
   thumbnail: false,
   summary:
@@ -12,18 +13,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 2', title: 'Molar Enthalpies from an Equation', subtitle: 'Divide by the coefficient' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Molar enthalpies from an equation', md: 'Hydrogen burns to water.', question: 'How many molar enthalpies?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['2H₂', '+', 'O₂', '→', '2H₂O']] },
+      ],
       lines: [
-        { say: 'One reaction can have several molar enthalpies at once: one for each substance in its equation.', show: 'title' },
-        { say: 'In this part, you will move between delta r H, for a whole equation, and the molar enthalpy of each substance in it.', caption: 'In this part, you will move between ΔrH, for a whole equation, and the molar enthalpy of each substance in it.' },
+        { say: 'Hydrogen burns in oxygen to make water, and the equation has one delta r H.', show: 'hook' },
+        { say: 'But three substances take part, each with its own coefficient.', show: 'x' },
+        { say: 'How many molar enthalpies does this one reaction have?', show: 'hook.question' },
+        { say: 'By the end of this part, you will move between delta r H and the molar enthalpy of each substance.' },
       ],
     },
     {
       chapter: 'Water from its elements',
       layout: 'center',
-      main: [reaction('hb', { from: [{ t: 'H2', n: 2 }, { t: 'O2' }], to: [{ t: 'H2O', n: 2 }], counts: true })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'water from its elements' }, reaction('hb', { from: [{ t: 'H2', n: 2 }, { t: 'O2' }], to: [{ t: 'H2O', n: 2 }], counts: true })],
       lines: [
-        { say: 'Here are two hydrogen molecules and one oxygen molecule.', show: 'hb' },
+        { say: 'Here are two hydrogen molecules and one oxygen molecule.', show: ['step', 'hb'] },
         { say: 'Watch them react to make two water molecules.', play: 'hb.go' },
         { say: 'The energy released belongs to the equation as written. Per mole of oxygen it is the whole amount, but per mole of hydrogen or of water it is half as much.' },
       ],
@@ -31,7 +37,7 @@ const video: Explainer = {
     {
       chapter: 'The equation as written',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the equation as written' },
         { kind: 'callout', id: 'key', tone: 'key', title: 'For the equation as written', md: '$\\Delta_r H$ is the enthalpy change for the equation **exactly as written**, with the amounts given by its coefficients.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\Delta_r H_m = \\dfrac{\\Delta_r H}{\\text{coefficient}}', '\\Delta_r H = \\text{coefficient} \\times \\Delta_r H_m'] },
       ],
@@ -41,14 +47,14 @@ const video: Explainer = {
           caption: 'ΔrH is the enthalpy change for the equation exactly as written, with the amounts given by its coefficients.',
           show: 'key',
         },
-        { say: 'To find the molar enthalpy for one substance, divide delta r H by that substance’s coefficient.', caption: 'To find the molar enthalpy for one substance, divide ΔrH by that substance’s coefficient.', show: 'm.0', focus: 'm.0' },
+        { say: 'To find the molar enthalpy for one substance, divide delta r H by that substance’s coefficient.', caption: 'To find the molar enthalpy for one substance, divide ΔrH by that substance’s coefficient.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'Going the other way, multiply a molar enthalpy by the coefficient to get delta r H for the equation.', caption: 'Going the other way, multiply a molar enthalpy by the coefficient to get ΔrH for the equation.', show: 'm.1', focus: 'm.1' },
       ],
     },
     {
       chapter: 'One equation, three molar enthalpies',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'one equation, three molar enthalpies' },
         { kind: 'math', id: 'eq', size: 'md', lines: ['\\ce{4NH3(g) + 5O2(g) -> 4NO(g) + 6H2O(g)}', '\\Delta_r H = -902.0\\ \\text{kJ}'] },
         {
           kind: 'table',
@@ -72,7 +78,7 @@ const video: Explainer = {
           caption: 'That value is for 4 mol of ammonia, 5 mol of oxygen and 6 mol of water. Per mole of ammonia, divide by 4: −225.5 kJ/mol.',
           show: 't.0',
         },
-        { say: 'Per mole of oxygen, divide by five: negative one hundred eighty point four.', caption: 'Per mole of oxygen, divide by 5: −180.4 kJ/mol.', show: 't.1' },
+        { say: 'Per mole of oxygen, divide by five: negative one hundred eighty point four.', caption: 'Per mole of oxygen, divide by 5: −180.4 kJ/mol.', show: ['step', 't.1'] },
         { say: 'Per mole of water, divide by six: negative one hundred fifty point three.', caption: 'Per mole of water, divide by 6: −150.3 kJ/mol.', show: 't.2' },
         { say: 'One reaction, but a different molar enthalpy for each substance. So always say which substance a molar enthalpy is for.', focus: 't' },
       ],
@@ -80,7 +86,7 @@ const video: Explainer = {
     {
       chapter: 'From a molar enthalpy to the equation',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'from a molar enthalpy to the equation' },
         {
           kind: 'text',
           id: 'q',
@@ -112,7 +118,7 @@ const video: Explainer = {
           show: 'm.0',
           focus: 'm.0',
         },
-        { say: 'Written beside the equation, that is delta r H equals negative ten thousand one hundred forty-eight point two kilojoules.', caption: 'Written beside the equation, that is ΔrH = −10 148.2 kJ.', show: ['m.1', 'm.2'], focus: ['m.1', 'm.2'] },
+        { say: 'Written beside the equation, that is delta r H equals negative ten thousand one hundred forty-eight point two kilojoules.', caption: 'Written beside the equation, that is ΔrH = −10 148.2 kJ.', show: ['step', 'm.1', 'm.2'], focus: ['m.1', 'm.2'] },
         { say: 'The reaction is exothermic, so as an energy term, ten thousand one hundred forty-eight point two kilojoules goes with the products.', caption: 'The reaction is exothermic, so as an energy term, 10 148.2 kJ goes with the products.', show: 'm.3', focus: 'm.3' },
       ],
     },
@@ -144,24 +150,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '$\\Delta_r H$ is for the equation exactly as written.',
-            '$\\Delta_r H_m = \\dfrac{\\Delta_r H}{\\text{coefficient}}$: a different value for each substance.',
-            '$\\Delta_r H = \\text{coefficient} \\times \\Delta_r H_m$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['ΔrH', '→', 'equation as written'],
+            ['molar enthalpy', '=', 'ΔrH ÷ coefficient'],
+            ['molar', '×', 'coefficient', '=', { text: 'ΔrH', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Delta r H is for the equation exactly as written.', caption: 'Let’s sum up. ΔrH is for the equation exactly as written.', show: 'sum.0' },
-        { say: 'Divide by a substance’s coefficient for its molar enthalpy, which can differ from one substance to the next.', show: 'sum.1' },
-        { say: 'And multiply a molar enthalpy by the coefficient to get delta r H. In part three, you will draw and read enthalpy diagrams. See you there!', caption: 'And multiply a molar enthalpy by the coefficient to get ΔrH. In part three, you will draw and read enthalpy diagrams. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Delta r H is for the equation exactly as written.', caption: 'So, to recap. ΔrH is for the equation exactly as written.', show: ['step', 'recap.0'] },
+        { say: 'Divide by a substance’s coefficient for its molar enthalpy, which can differ from one substance to the next.', show: 'recap.1' },
+        { say: 'And multiply a molar enthalpy by the coefficient to get delta r H.', caption: 'And multiply a molar enthalpy by the coefficient to get ΔrH.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the water',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the water', md: 'One reaction, three values.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['H₂', '·', 'O₂', '·', 'H₂O', '→', { text: 'three values', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to hydrogen and oxygen. Divide delta r H by two for hydrogen or for water, and by one for oxygen.', show: ['end', 'ans.0'] },
+        { say: 'So one reaction gives three molar enthalpies, and oxygen’s is twice as large as the others. In part three, you will draw and read enthalpy diagrams. See you there!' },
       ],
     },
   ],

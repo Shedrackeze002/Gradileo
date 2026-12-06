@@ -25,6 +25,7 @@ const video: Explainer = {
   id: 'c20-4-1-b',
   lessonId: 'c20-4-1',
   title: 'Balancing Equations and Types of Reactions, Part 2: Balancing Step by Step',
+  style: 'paper',
   thumbnailTitle: 'Balancing Step by Step',
   thumbnail: 'f',
   summary:
@@ -32,18 +33,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 2', title: 'Balancing Step by Step', subtitle: 'Six habits that keep it short' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Habits for balancing', md: 'Na + Cl₂ → NaCl', question: 'Where is the best place to start?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Na', '+', 'Cl₂', '→', 'NaCl']] },
+      ],
       lines: [
-        { say: 'Balancing an equation is organised trial and error. A few good habits keep it short.', show: 'title' },
-        { say: 'In this part, you will learn six habits, and use them on a formation, on an equation with a polyatomic ion, and on a metal reacting with water.' },
+        { say: 'Balancing an equation is organised trial and error, and a few good habits keep it short.', show: 'hook' },
+        { say: 'Sodium burns in chlorine to make salt: N a plus C l two gives N a C l.', show: 'x' },
+        { say: 'There are two chlorine atoms on the left and one on the right. Where is the best place to start?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know six habits, and use them on harder equations.' },
       ],
     },
     {
       chapter: 'Sodium chloride from its elements',
       layout: 'center',
-      main: [reaction('nc', { from: [{ t: 'Na', n: 2 }, { t: 'Cl2' }], to: [{ t: 'NaCl', n: 2 }], counts: true })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'sodium chloride from its elements' }, reaction('nc', { from: [{ t: 'Na', n: 2 }, { t: 'Cl2' }], to: [{ t: 'NaCl', n: 2 }], counts: true })],
       lines: [
-        { say: 'Here are two sodium atoms and one chlorine molecule.', show: 'nc' },
+        { say: 'Here are two sodium atoms and one chlorine molecule.', show: ['step', 'nc'] },
         { say: 'Watch them react to form sodium chloride.', play: 'nc.go' },
         { say: 'One chlorine molecule brings two chlorine atoms, so it needs two sodium atoms, and makes two units of sodium chloride. That is a formation reaction, balanced.' },
       ],
@@ -51,7 +57,7 @@ const video: Explainer = {
     {
       chapter: 'Six habits',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'six habits' },
         {
           kind: 'bullets',
           id: 's',
@@ -66,7 +72,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'First, count the atoms of each element on both sides.', show: 's.0' },
+        { say: 'First, count the atoms of each element on both sides.', show: ['step', 's.0'] },
         { say: 'Second, start with the largest formula. Leave it at one for now, and balance its elements, metals first.', show: 's.1' },
         { say: 'Third, when a polyatomic ion such as sulfate appears unchanged on both sides, balance it as one unit.', show: 's.2' },
         { say: 'Fourth, even out pairs. A dye-atomic element brings its atoms in pairs, so when the counts are two and three, make both six.', caption: 'Fourth, even out pairs. A diatomic element brings its atoms in pairs, so when the counts are two and three, make both six.', show: 's.3' },
@@ -78,7 +84,7 @@ const video: Explainer = {
       chapter: 'A formation',
       layout: 'split',
       leftWidth: 600,
-      left: [formation],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'a formation' }, formation],
       right: [
         {
           kind: 'math',
@@ -89,7 +95,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Balance aluminium plus bromine, giving aluminium bromide.', caption: 'Balance Al + Br₂ → AlBr₃.', show: ['m.0', 'f.al1', 'f.p', 'f.br1', 'f.arr', 'f.ab1'] },
+        { say: 'Balance aluminium plus bromine, giving aluminium bromide.', caption: 'Balance Al + Br₂ → AlBr₃.', show: ['step', 'm.0', 'f.al1', 'f.p', 'f.br1', 'f.arr', 'f.ab1'] },
         { say: 'Start with aluminium bromide, which holds three bromine atoms. But bromine brings its atoms in pairs, so their number must be even.', show: 'm.1', focus: ['f.ab1', 'f.br1'] },
         { say: 'The smallest number that both three and two divide into is six. Three bromine molecules and two units of aluminium bromide each hold six bromine atoms.', caption: 'The smallest number that both three and two divide into is six. 3Br₂ and 2AlBr₃ each hold six bromine atoms.', show: ['m.2', 'f.br2', 'f.br3', 'f.ab2'], focus: ['m.2', 'f.br1', 'f.br2', 'f.br3', 'f.ab1', 'f.ab2'] },
         { say: 'Two units of aluminium bromide hold two aluminium atoms, so write a two in front of aluminium.', caption: 'Two units of aluminium bromide hold two aluminium atoms, so write 2Al.', show: ['m.3', 'f.al2'], focus: ['m.3', 'f.al1', 'f.al2'] },
@@ -99,7 +105,7 @@ const video: Explainer = {
     {
       chapter: 'Keep the sulfate together',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'keep the sulfate together' },
         {
           kind: 'math',
           id: 'm',
@@ -114,7 +120,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Aluminium reacts with sulfuric acid to form aluminium sulfate and hydrogen gas.', caption: 'Aluminium reacts with sulfuric acid to form aluminium sulfate and hydrogen gas: Al + H₂SO₄ → Al₂(SO₄)₃ + H₂.', show: 'm.0' },
+        { say: 'Aluminium reacts with sulfuric acid to form aluminium sulfate and hydrogen gas.', caption: 'Aluminium reacts with sulfuric acid to form aluminium sulfate and hydrogen gas: Al + H₂SO₄ → Al₂(SO₄)₃ + H₂.', show: ['step', 'm.0'] },
         { say: 'Start with the largest formula, aluminium sulfate. It holds two aluminium atoms, so write a two in front of aluminium.', show: 'm.1', focus: 'm.1' },
         { say: 'The sulfate group stays whole, so count it as one unit. Three sulfate groups on the right need three units of sulfuric acid on the left.', caption: 'The sulfate group stays whole, so count it as one unit. Three sulfate groups on the right need 3H₂SO₄ on the left.', show: 'm.2', focus: 'm.2' },
         { say: 'Three units of sulfuric acid hold six hydrogen atoms, which is three molecules of hydrogen gas. Hydrogen is a lone element, so it comes last.', caption: '3H₂SO₄ holds six hydrogen atoms, which is three molecules of hydrogen gas, 3H₂. Hydrogen is a lone element, so it comes last.', show: 'm.3', focus: 'm.3' },
@@ -124,12 +130,12 @@ const video: Explainer = {
     {
       chapter: 'Water as H–OH',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'water as H–OH' },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Water as H–OH', md: 'When a metal reacts with water to make a hydroxide, think of water as H–OH: one OH group for each OH in the hydroxide, and the leftover H atoms make $\\ce{H2}$.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{Ca + 2H2O -> Ca(OH)2 + H2}', '\\text{Ca } 1 = 1, \\quad \\text{H } 4 = 4, \\quad \\text{O } 2 = 2'] },
       ],
       lines: [
-        { say: 'When a metal reacts with water to make a hydroxide, think of water as H, O H: a hydrogen atom joined to an O H group.', caption: 'When a metal reacts with water to make a hydroxide, think of water as H–OH: a hydrogen atom joined to an OH group.', show: 'tip' },
+        { say: 'When a metal reacts with water to make a hydroxide, think of water as H, O H: a hydrogen atom joined to an O H group.', caption: 'When a metal reacts with water to make a hydroxide, think of water as H–OH: a hydrogen atom joined to an OH group.', show: ['step', 'tip'] },
         { say: 'Calcium reacts with water to form calcium hydroxide and hydrogen gas. Calcium hydroxide holds two O H groups, so it needs two water molecules.', caption: 'Calcium reacts with water to form calcium hydroxide and hydrogen gas. Ca(OH)₂ holds two OH groups, so it needs two water molecules.', show: 'm.0', focus: 'm.0' },
         { say: 'The two hydrogen atoms left over make one hydrogen molecule. Check: one calcium, four hydrogen and two oxygen atoms on each side.', show: 'm.1', focus: 'm.1' },
       ],
@@ -153,24 +159,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Start with the **largest formula**, and balance its elements, metals first.',
-            'Keep **polyatomic ions** together, and even out **pairs**: 2 and 3 make 6.',
-            'Leave **lone elements** until last, then **check** every element.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['largest formula first', '·', 'metals first'],
+            ['polyatomic ions together', '·', '2 and 3', '→', '6'],
+            ['lone elements last', '→', { text: 'check every element', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Start with the largest formula, and balance its elements, metals first.', show: 'sum.0' },
-        { say: 'Keep polyatomic ions together, and even out pairs: two and three make six.', show: 'sum.1' },
-        { say: 'Leave lone elements until last, then check every element. In part three, you will balance burning fuels. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Start with the largest formula, and balance its elements, metals first.', show: ['step', 'recap.0'] },
+        { say: 'Keep polyatomic ions together, and even out pairs: two and three make six.', show: 'recap.1' },
+        { say: 'Leave lone elements until last, then check every element.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the salt',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the salt', md: 'Balance the compound, then the lone elements.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['2Na + Cl₂', '→', { text: '2NaCl', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the salt. Start with the largest formula, N a C l. To use both chlorine atoms, it needs a two in front.', show: ['end', 'ans.0'] },
+        { say: 'That makes two sodium atoms on the right, so sodium, a lone element, comes last: two N a plus C l two gives two N a C l. In part three, you will balance burning fuels. See you there!' },
       ],
     },
   ],

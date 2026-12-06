@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c30-2-4-c',
   lessonId: 'c30-2-4',
   title: 'Balancing Redox Equations, Part 3: Combining Half-Reactions',
+  style: 'paper',
   thumbnailTitle: 'Combining Half-Reactions',
   thumbnail: false,
   summary:
@@ -12,18 +13,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 3', title: 'Combining Half-Reactions', subtitle: 'Match the electrons, add, and cancel' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Combining half-reactions', md: 'Purple permanganate loses its colour.', question: 'How do two halves become one?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['MnO₄⁻', '+', 'Fe²⁺', '→', 'Mn²⁺', '+', 'Fe³⁺']] },
+      ],
       lines: [
-        { say: 'Deep purple permanganate solution loses its colour as it reacts with iron two ions. Chemists use this reaction to measure how much iron a sample holds.', caption: 'Deep purple permanganate solution loses its colour as it reacts with iron(II) ions. Chemists use this reaction to measure how much iron a sample holds.', show: 'title' },
-        { say: 'In this part, you will combine two balanced half-reactions into one balanced redox equation.' },
+        { say: 'Deep purple permanganate solution loses its colour as it reacts with iron two ions.', show: 'hook' },
+        { say: 'Chemists use this reaction to measure how much iron a sample holds.', show: 'x' },
+        { say: 'How do two balanced halves become one balanced equation?', show: 'hook.question' },
+        { say: 'By the end of this part, you will combine two half-reactions into one redox equation.' },
       ],
     },
     {
       chapter: 'Matching the electrons',
       layout: 'center',
-      main: [redox('mc', [{ id: 'c1', symbol: 'Cl', protons: 17, name: 'chlorine', at: [4, 3.6], tone: 'good' }, { id: 'mg', symbol: 'Mg', protons: 12, name: 'magnesium', at: [10, 3.6], tone: 'opp' }, { id: 'c2', symbol: 'Cl', protons: 17, name: 'chlorine', at: [16, 3.6], tone: 'good' }], [{ from: 'mg', to: 'c1', n: 1 }, { from: 'mg', to: 'c2', n: 1 }])],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'matching the electrons' }, redox('mc', [{ id: 'c1', symbol: 'Cl', protons: 17, name: 'chlorine', at: [4, 3.6], tone: 'good' }, { id: 'mg', symbol: 'Mg', protons: 12, name: 'magnesium', at: [10, 3.6], tone: 'opp' }, { id: 'c2', symbol: 'Cl', protons: 17, name: 'chlorine', at: [16, 3.6], tone: 'good' }], [{ from: 'mg', to: 'c1', n: 1 }, { from: 'mg', to: 'c2', n: 1 }])],
       lines: [
-        { say: 'Here is a magnesium atom, which loses two electrons, and two chlorine atoms, which each gain one.', show: ['mc', 'mc.labels', 'mc.arrangement'] },
+        { say: 'Here is a magnesium atom, which loses two electrons, and two chlorine atoms, which each gain one.', show: ['step', 'mc', 'mc.labels', 'mc.arrangement'] },
         { say: 'Watch the electrons move: one to each chlorine.', play: 'mc.give' },
         { say: 'Electrons lost must equal electrons gained, so the chlorine half-reaction is used twice. Multiplying a whole half-reaction to match the electrons is the key step.', show: 'mc.charges' },
       ],
@@ -31,7 +37,7 @@ const video: Explainer = {
     {
       chapter: 'Four more steps',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'four more steps' },
         {
           kind: 'bullets',
           id: 's',
@@ -44,7 +50,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Once both half-reactions are balanced, four more steps finish the job. Seven: multiply each half-reaction so the electrons lost equal the electrons gained.', show: 's.0' },
+        { say: 'Once both half-reactions are balanced, four more steps finish the job. Seven: multiply each half-reaction so the electrons lost equal the electrons gained.', show: ['step', 's.0'] },
         { say: 'Eight: add the two half-reactions.', show: 's.1' },
         { say: 'Nine: cancel what appears on both sides: all the electrons, and any hydrogen ions and water.', show: 's.2' },
         { say: 'Ten: check the atoms and the charge.', show: 's.3' },
@@ -53,7 +59,7 @@ const video: Explainer = {
     {
       chapter: 'Permanganate and iron(II)',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'permanganate and iron(II)' },
         {
           kind: 'math',
           id: 'm',
@@ -75,7 +81,7 @@ const video: Explainer = {
           caption: 'Combine Fe²⁺ → Fe³⁺ + e⁻ with the permanganate half-reaction from part one.',
           show: ['m.0', 'm.1'],
         },
-        { say: 'The oxidation gives one electron, and the reduction takes five. So multiply the oxidation by five: five iron two ions give five iron three ions plus five electrons.', caption: 'The oxidation gives one electron, and the reduction takes five. So multiply the oxidation by five: 5Fe²⁺ → 5Fe³⁺ + 5e⁻.', show: 'm.2', focus: 'm.2' },
+        { say: 'The oxidation gives one electron, and the reduction takes five. So multiply the oxidation by five: five iron two ions give five iron three ions plus five electrons.', caption: 'The oxidation gives one electron, and the reduction takes five. So multiply the oxidation by five: 5Fe²⁺ → 5Fe³⁺ + 5e⁻.', show: ['step', 'm.2'], focus: 'm.2' },
         { say: 'Add the two half-reactions. Five electrons appear on each side, so cancel them.', show: ['m.3', 'm.4'], focus: ['m.3', 'm.4'] },
         {
           say: 'Permanganate, plus five iron two ions, plus eight hydrogen ions, gives manganese two ions, plus five iron three ions, plus four water.',
@@ -89,7 +95,7 @@ const video: Explainer = {
     {
       chapter: 'Multiply the whole half-reaction',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'multiply the whole half-reaction' },
         {
           kind: 'callout',
           id: 'oops',
@@ -109,7 +115,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Watch out. When a half-reaction is multiplied, every coefficient in it is multiplied: the water and hydrogen ions too, not just the electrons.', show: 'oops' },
+        { say: 'Watch out. When a half-reaction is multiplied, every coefficient in it is multiplied: the water and hydrogen ions too, not just the electrons.', show: ['step', 'oops'] },
         {
           say: 'Say the dye-chromate half-reaction is doubled. Doubling only the dye-chromate, the chromium and the electrons leaves fourteen oxygen atoms on the left, and seven on the right.',
           caption: 'Say the dichromate half-reaction is doubled. Doubling only the dichromate, the chromium and the electrons leaves fourteen oxygen atoms on the left, and seven on the right.',
@@ -146,24 +152,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Multiply the half-reactions so the electrons lost equal the electrons gained.',
-            'Add them, and cancel the electrons and anything else on both sides.',
-            'Multiply **every** coefficient of a half-reaction, then check the atoms and the charge.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['multiply', '→', 'e⁻ lost = e⁻ gained'],
+            ['add', '→', 'cancel e⁻', '·', 'cancel repeats'],
+            ['every coefficient', '→', { text: 'check', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Multiply the half-reactions so the electrons lost equal the electrons gained.', show: 'sum.0' },
-        { say: 'Add them, and cancel the electrons and anything else that appears on both sides.', show: 'sum.1' },
-        { say: 'Multiply every coefficient, and check at the end. In part four, you will balance the breath tester reaction, where water and hydrogen ions cancel too. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Multiply the half-reactions so the electrons lost equal the electrons gained.', show: ['step', 'recap.0'] },
+        { say: 'Add them, and cancel the electrons and anything else that appears on both sides.', show: 'recap.1' },
+        { say: 'Multiply every coefficient, and check at the end.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the purple solution',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the purple solution', md: 'Five irons for each permanganate.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['MnO₄⁻ + 5Fe²⁺ + 8H⁺', '→', { text: 'Mn²⁺ + 5Fe³⁺ + 4H₂O', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the purple solution. Permanganate takes five electrons, and each iron two ion gives one.', show: ['end', 'ans.0'] },
+        { say: 'So we multiply the iron half by five, add, and the electrons cancel. In part four, you will balance the breath tester reaction, where water and hydrogen ions cancel too. See you there!' },
       ],
     },
   ],

@@ -7,6 +7,7 @@ const video: Explainer = {
   id: 'c10-1-1-d',
   lessonId: 'c10-1-1',
   title: 'States of Matter and the Particle Model, Part 4: Melting and Boiling Points',
+  style: 'paper',
   thumbnailTitle: 'Melting and Boiling Points',
   thumbnail: 'hc',
   summary:
@@ -14,17 +15,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter and the Particle Model · Part 4', title: 'Melting and Boiling Points', subtitle: 'Reading a heating curve' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Heating curves', md: 'Ice at −20 °C is heated steadily.', question: 'Why does the thermometer stop rising at 0 °C?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['−20 °C', '→', '0 °C', '→', '0 °C', '→', '?']] },
+      ],
       lines: [
-        { say: 'Heat a pure solid steadily, and something surprising happens. While it melts, its temperature stops rising, even though it is still being heated.', show: 'title' },
-        { say: 'In this part, you will read a heating curve, and use melting and boiling points to find the state of a substance at any temperature.' },
+        { say: 'Heat a pure solid steadily, and you would expect its temperature to rise steadily too.', show: 'hook' },
+        { say: 'Start with ice at minus twenty degrees and heat it. The temperature climbs, then stops at zero.', show: 'x' },
+        { say: 'It stays at zero for a long while, even though the heat is still on. Why?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to read a heating curve, and use melting and boiling points to find the state of a substance.' },
       ],
     },
     {
       chapter: 'A heating curve',
       layout: 'split',
       leftWidth: 620,
-      left: [figure('hc', [heatingCurve()])],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'a heating curve' }, figure('hc', [heatingCurve()])],
       right: [
         {
           kind: 'table',
@@ -40,7 +46,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A graph of temperature against time is called a heating curve. This one is for a pure substance that melts at fifty degrees Celsius, and boils at one hundred twenty.', show: ['hc.grid', 'hc.axes'] },
+        { say: 'A graph of temperature against time is called a heating curve. This one is for a pure substance that melts at fifty degrees Celsius, and boils at one hundred twenty.', show: ['step', 'hc.grid', 'hc.axes'] },
         { say: 'In section A, the solid warms up.', show: ['hc.curve-0', 't.0'], focus: 't.0' },
         { say: 'In section B, it melts. Solid and liquid are there together, and the temperature stays at fifty degrees, though it is still being heated.', show: ['hc.curve-1', 'hc.mp', 't.1'], focus: ['hc.curve-1', 't.1'] },
         { say: 'The energy taken in goes into separating the particles, not into making them move faster.' },
@@ -51,13 +57,13 @@ const video: Explainer = {
       chapter: 'Melting and boiling points',
       layout: 'split',
       leftWidth: 440,
-      left: [threeTemperatures('tp', 460)],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'melting and boiling points' }, threeTemperatures('tp', 460)],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Melting point and boiling point', md: 'The **melting point** is the temperature at which a substance melts; a liquid freezes at the same temperature. The **boiling point** is the temperature at which a liquid boils.' },
         { kind: 'bullets', id: 'rule', items: ['Below the melting point: **solid**.', 'Between the two: **liquid**.', 'Above the boiling point: **gas**.'] },
       ],
       lines: [
-        { say: 'The melting point is the temperature at which a substance melts. A liquid freezes at that same temperature. The boiling point is the temperature at which a liquid boils.', show: 'def' },
+        { say: 'The melting point is the temperature at which a substance melts. A liquid freezes at that same temperature. The boiling point is the temperature at which a liquid boils.', show: ['step', 'def'] },
         { say: 'Each pure substance has its own fixed melting and boiling points, so you can tell its state at any temperature.' },
         { say: 'Below its melting point, it is a solid: here the thermometer is below the melting mark, and the particles vibrate in rows.', show: ['rule.0', 'tp', 'tp.thermo'] },
         { say: 'Warm it to between its melting and boiling points, and it is a liquid.', show: 'rule.1', play: 'tp.liquid' },
@@ -68,7 +74,7 @@ const video: Explainer = {
       chapter: 'The state at a temperature',
       layout: 'split',
       leftWidth: 560,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'the state at a temperature' },
         {
           kind: 'table',
           id: 'mp',
@@ -91,7 +97,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here are the melting and boiling points of five substances. What is the state of ethanol at minus one hundred twenty degrees Celsius, twenty degrees, and ninety degrees?', show: ['mp', 'q'], focus: 'mp.1' },
+        { say: 'Here are the melting and boiling points of five substances. What is the state of ethanol at minus one hundred twenty degrees Celsius, twenty degrees, and ninety degrees?', show: ['step', 'mp', 'q'], focus: 'mp.1' },
         { say: 'Minus one hundred twenty is below ethanol’s melting point of minus one hundred fourteen, so ethanol is a solid.', show: 'steps.0' },
         { say: 'Twenty degrees is between the melting point and the boiling point, seventy-eight degrees, so ethanol is a liquid.', show: 'steps.1' },
         { say: 'And ninety degrees is above the boiling point, so ethanol is a gas.', show: 'steps.2' },
@@ -101,9 +107,9 @@ const video: Explainer = {
     {
       chapter: 'Negative temperatures',
       layout: 'center',
-      main: [{ kind: 'callout', id: 'oops', tone: 'mistake', title: 'Take care with negative temperatures', md: 'Further below zero is **colder**: $-120^\\circ\\text{C}$ is colder than $-114^\\circ\\text{C}$, so ethanol is still solid. Oxygen boils at $-183^\\circ\\text{C}$, so at $-150^\\circ\\text{C}$, which is **warmer**, oxygen is already a gas.' }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'negative temperatures' }, { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Take care with negative temperatures', md: 'Further below zero is **colder**: $-120^\\circ\\text{C}$ is colder than $-114^\\circ\\text{C}$, so ethanol is still solid. Oxygen boils at $-183^\\circ\\text{C}$, so at $-150^\\circ\\text{C}$, which is **warmer**, oxygen is already a gas.' }],
       lines: [
-        { say: 'Take care with negative temperatures: further below zero is colder. Minus one hundred twenty is colder than minus one hundred fourteen, so ethanol is still a solid.', show: 'oops' },
+        { say: 'Take care with negative temperatures: further below zero is colder. Minus one hundred twenty is colder than minus one hundred fourteen, so ethanol is still a solid.', show: ['step', 'oops'] },
         { say: 'Oxygen boils at minus one hundred eighty-three degrees, so at minus one hundred fifty, which is warmer, oxygen is already a gas.' },
       ],
     },
@@ -126,24 +132,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A pure substance melts and boils at fixed temperatures.',
-            'While it melts or boils, its temperature stays the same: the flat parts of a heating curve.',
-            'Below the melting point: solid. Between the two: liquid. Above the boiling point: gas.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['pure substance', '→', 'fixed melting and boiling points'],
+            ['melting or boiling', '→', { text: 'flat part', on: true }],
+            ['below', '→', 'solid', '·', 'between', '→', 'liquid', '·', 'above', '→', 'gas'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A pure substance melts and boils at fixed temperatures, its melting point and its boiling point.', show: 'sum.0' },
-        { say: 'While it melts or boils, its temperature stays the same. These are the flat parts of a heating curve.', show: 'sum.1' },
-        { say: 'Below its melting point, a substance is a solid; between the two, a liquid; and above its boiling point, a gas. That completes this lesson on states of matter.', show: 'sum.2' },
+        { say: 'So, to recap. A pure substance melts and boils at fixed temperatures, its melting point and its boiling point.', show: ['step', 'recap.0'] },
+        { say: 'While it melts or boils, its temperature stays the same. These are the flat parts of a heating curve.', show: 'recap.1' },
+        { say: 'Below its melting point, a substance is a solid; between the two, a liquid; and above its boiling point, a gas.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the ice',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the ice', md: 'The energy is pulling particles apart.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['0 °C flat', '→', 'melting', '·', '100 °C flat', '→', { text: 'boiling', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the ice. At zero degrees the ice is melting, and all the energy goes into pulling the particles out of their fixed places, not into making them faster.', show: ['end', 'ans.0'] },
+        { say: 'Only once every bit has melted does the temperature climb again, and it stops once more at a hundred degrees while the water boils. That completes this lesson on states of matter.' },
       ],
     },
   ],

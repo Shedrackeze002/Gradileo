@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c10-1-2-b',
   lessonId: 'c10-1-2',
   title: 'Pure Substances and Mixtures, Part 2: Mixtures',
+  style: 'paper',
   thumbnailTitle: 'Mixtures',
   thumbnail: 'fe',
   summary:
@@ -12,23 +13,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter and the Particle Model · Part 2', title: 'Mixtures', subtitle: 'Substances that are not joined' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Mixtures', md: 'Iron and sulfur, stirred, then heated.', question: 'Which one is the mixture?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['stirred', '→', 'grey-yellow', '·', 'heated', '→', 'black']] },
+      ],
       lines: [
-        { say: 'Stir iron filings into sulfur powder, and you get a grey-yellow powder. Heat them together, and they glow and turn into a black solid. One is a mixture, and the other is a compound.', show: 'title' },
-        { say: 'In this part, you will see what makes a mixture, and how a mixture differs from a compound.' },
+        { say: 'Stir iron filings into sulfur powder, and you get a grey-yellow powder.', show: 'hook' },
+        { say: 'Heat them together, and they glow and turn into a black solid.', show: 'x' },
+        { say: 'One of these is a mixture and the other is a compound. Which is which, and how can we tell?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know what makes a mixture, and how a mixture differs from a compound.' },
       ],
     },
     {
       chapter: 'What a mixture is',
       layout: 'split',
       leftWidth: 600,
-      left: [air('air', 440)],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'what a mixture is' }, air('air', 440)],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Mixture', md: 'Two or more substances **not chemically joined**. Each keeps its own properties, they can be in **any proportions**, and **physical methods** can separate them.' },
         { kind: 'text', id: 'dry', size: 'md', md: 'Dry air by volume: about $78\\%$ nitrogen, $21\\%$ oxygen, $1\\%$ argon and other gases.' },
       ],
       lines: [
-        { say: 'A mixture contains two or more substances that are not chemically joined.', show: 'def' },
+        { say: 'A mixture contains two or more substances that are not chemically joined.', show: ['step', 'def'] },
         { say: 'Each substance keeps its own properties, the substances can be present in any proportions, and physical methods can separate them, such as filtering, evaporating, or using a magnet.' },
         { say: 'Air is a mixture of gases. Nitrogen molecules, oxygen molecules and argon atoms move about among each other, but they are not joined to each other.', show: ['air', 'air.labels'] },
         { say: 'The composition of air varies a little from place to place, but dry air is about seventy-eight percent nitrogen, twenty-one percent oxygen, and one percent argon and other gases, by volume.', show: 'dry' },
@@ -37,9 +43,9 @@ const video: Explainer = {
     {
       chapter: 'Iron and sulfur',
       layout: 'center',
-      main: [ironSulfur('fe', 380)],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'iron and sulfur' }, ironSulfur('fe', 380)],
       lines: [
-        { say: 'Iron and sulfur show the difference. Stirred together, they make a grey-yellow mixture: pink iron grains among yellow sulfur grains.', show: ['fe', 'fe.labels'], focus: 'fe.m' },
+        { say: 'Iron and sulfur show the difference. Stirred together, they make a grey-yellow mixture: pink iron grains among yellow sulfur grains.', show: ['step', 'fe', 'fe.labels'], focus: 'fe.m' },
         { say: 'Heated together, they react to form a black solid, iron sulfide, F e S. This is a compound, a new substance, shown here in purple. In it, every iron atom is joined to a sulfur atom.', caption: 'Heated together, they react to form a black solid, iron sulfide, FeS. This is a compound, a new substance, shown here in purple. In it, every iron atom is joined to a sulfur atom.', focus: 'fe.c' },
         { say: 'Now hold a magnet over both. The iron in the mixture is still magnetic, so the magnet pulls it out. The magnet does not attract the iron sulfide, and no physical method can separate it.', play: 'fe.magnet' },
       ],
@@ -47,7 +53,7 @@ const video: Explainer = {
     {
       chapter: 'Mixture or compound',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'mixture or compound' },
         {
           kind: 'table',
           id: 't',
@@ -61,7 +67,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is the difference side by side. In the mixture, the elements are not joined, and they can be in any proportions. In the compound, they are joined in a fixed ratio: one iron atom for each sulfur atom.', show: 't', focus: ['t.0', 't.1'] },
+        { say: 'Here is the difference side by side. In the mixture, the elements are not joined, and they can be in any proportions. In the compound, they are joined in a fixed ratio: one iron atom for each sulfur atom.', show: ['step', 't'], focus: ['t.0', 't.1'] },
         { say: 'The mixture has the properties of iron and sulfur, and a magnet separates it. The compound has new properties, and only a chemical reaction can break it down.', focus: ['t.2', 't.3'] },
       ],
     },
@@ -89,24 +95,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **mixture**: substances not chemically joined, in any proportions, separated by physical methods.',
-            'Each substance in a mixture keeps its own properties; a compound has new properties.',
-            'Iron and sulfur stirred together: a mixture. Heated together: the compound iron sulfide.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['mixture', '→', 'not joined', '·', 'any proportions', '·', 'separable'],
+            ['mixture', '→', 'own properties', '·', 'compound', '→', 'new ones'],
+            ['stirred', '→', 'mixture', '·', 'heated', '→', { text: 'iron sulfide', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A mixture contains substances that are not chemically joined. They keep their own properties, can be in any proportions, and can be separated by physical methods.', show: 'sum.0' },
-        { say: 'Each substance in a mixture keeps its own properties, while a compound has new properties of its own.', show: 'sum.1' },
-        { say: 'Iron and sulfur stirred together make a mixture. Heated together, they make a compound, iron sulfide. In part three, you will sort mixtures into two kinds. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A mixture contains substances that are not chemically joined. They keep their own properties, can be in any proportions, and can be separated by physical methods.', show: ['step', 'recap.0'] },
+        { say: 'Each substance in a mixture keeps its own properties, while a compound has new properties of its own.', show: 'recap.1' },
+        { say: 'Iron and sulfur stirred together make a mixture. Heated together, they make a compound, iron sulfide.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the iron and sulfur',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the iron and sulfur', md: 'A magnet tells them apart.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['grey-yellow', '→', 'magnet works', '→', { text: 'mixture', on: true }], ['black solid', '→', 'magnet fails', '→', 'compound']] },
+      ],
+      lines: [
+        { say: 'Now back to the iron and sulfur. Hold a magnet over the grey-yellow powder, and the iron jumps out, because each substance in a mixture keeps its own properties.', show: ['end', 'ans.0'] },
+        { say: 'The black solid ignores the magnet. Heating made the atoms join into iron sulfide, a compound with new properties of its own. In part three, you will sort mixtures into two kinds. See you there!', show: 'ans.1' },
       ],
     },
   ],

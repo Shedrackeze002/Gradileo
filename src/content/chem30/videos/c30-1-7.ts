@@ -11,6 +11,7 @@ const video: Explainer = {
   id: 'c30-1-7',
   lessonId: 'c30-1-7',
   title: 'Activation Energy and Catalysts, Part 1: Activation Energy',
+  style: 'paper',
   thumbnailTitle: 'Activation Energy',
   thumbnail: 'e',
   summary:
@@ -18,21 +19,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 1', title: 'Activation Energy', subtitle: 'The energy barrier between reactants and products' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Activation energy', md: 'Fuel and air side by side.', question: 'Why do they not react?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['fuel', '+', 'air', '→', 'nothing', '·', 'spark?']] },
+      ],
       lines: [
-        { say: 'The fuel in a car’s tank and the oxygen in the air could react with a huge release of energy, yet they sit side by side for months. A spark is needed to start them.', show: 'title' },
-        { say: 'Before reactants can become products, they must climb an energy barrier. In this part, you will see what that barrier is, and how a potential energy diagram shows it.' },
+        { say: 'The fuel in a car’s tank and the oxygen in the air could react with a huge release of energy.', show: 'hook' },
+        { say: 'Yet they sit side by side for months.', show: 'x' },
+        { say: 'Why does nothing happen until a spark arrives?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see the energy barrier, and how a potential energy diagram shows it.' },
       ],
     },
     {
       chapter: 'The activated complex',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the activated complex' },
         { kind: 'callout', id: 'ac', tone: 'definition', title: 'Activated complex', md: 'The **activated complex** is the short-lived, unstable arrangement of atoms at the point of highest potential energy during a collision. It can go on to form the products or fall back to the reactants.' },
         { kind: 'callout', id: 'ea', tone: 'definition', title: 'Activation energy', md: 'The **activation energy**, $E_a$, is the minimum energy that colliding particles must have to form the activated complex and react: the height of the energy barrier above the reactants.' },
       ],
       lines: [
-        { say: 'For particles to react, they must collide, in the right orientation and with enough energy.' },
+        { show: 'step', say: 'For particles to react, they must collide, in the right orientation and with enough energy.' },
         { say: 'As they meet, their bonds stretch and begin to break, while new bonds begin to form. For a moment, the atoms make an unstable arrangement with a high potential energy, partway between reactants and products.' },
         { say: 'That arrangement is the activated complex. It can go on to form the products, or fall back to the reactants.', show: 'ac' },
         { say: 'The activation energy is the minimum energy that colliding particles must have to form the activated complex and react. That is the height of the energy barrier.', show: 'ea' },
@@ -41,7 +47,7 @@ const video: Explainer = {
     {
       chapter: 'Why a spark is needed',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'why a spark is needed' },
         {
           kind: 'bullets',
           id: 'b',
@@ -53,7 +59,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Collisions with less energy than the activation energy simply bounce apart.', show: 'b.0', focus: 'b.0' },
+        { say: 'Collisions with less energy than the activation energy simply bounce apart.', show: ['step', 'b.0'], focus: 'b.0' },
         { say: 'At room temperature, only a small fraction of collisions have enough energy.', show: 'b.1', focus: 'b.1' },
         { say: 'That is why a reaction with a large activation energy is slow, or does not start at all, until something such as a spark supplies the energy.', show: 'b.2', focus: 'b.2' },
       ],
@@ -61,9 +67,9 @@ const video: Explainer = {
     {
       chapter: 'A spark, up close',
       layout: 'center',
-      main: [sparked('sk', { seed: 2 })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a spark, up close' }, sparked('sk', { seed: 2 })],
       lines: [
-        { say: 'Here is a mixture of hydrogen and oxygen up close, at room temperature. The molecules collide all the time, but almost every collision is too gentle to reach the activation energy, so they simply bounce apart. Now a spark heats the mixture for a moment.', show: ['sk', 'sk.labels', 'sk.tally', 'sk.thermo'], play: 'sk.spark' },
+        { say: 'Here is a mixture of hydrogen and oxygen up close, at room temperature. The molecules collide all the time, but almost every collision is too gentle to reach the activation energy, so they simply bounce apart. Now a spark heats the mixture for a moment.', show: ['step', 'sk', 'sk.labels', 'sk.tally', 'sk.thermo'], play: 'sk.spark' },
         { say: 'The fastest molecules now collide hard enough to react, and each reaction gives out heat, which makes the next collisions harder still. So the water count climbs on its own, long after the spark is gone.', focus: 'sk.tally' },
       ],
     },
@@ -71,13 +77,13 @@ const video: Explainer = {
       chapter: 'Potential energy diagrams',
       layout: 'split',
       leftWidth: 680,
-      left: [pe],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'potential energy diagrams' }, pe],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Potential energy diagram', md: 'Potential energy against reaction progress: the reactants, a hump at the activated complex, then the products.' },
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['E_a(\\text{forward})', '= 225 - 150 = 75\\ \\text{kJ}'] },
       ],
       lines: [
-        { say: 'A potential energy diagram plots the potential energy of the reacting particles against the progress of the reaction.', show: ['def', 'e.axes', 'e.grid'] },
+        { say: 'A potential energy diagram plots the potential energy of the reacting particles against the progress of the reaction.', show: ['step', 'def', 'e.axes', 'e.grid'] },
         { say: 'Here the reactants start at one hundred fifty kilojoules.', show: 'e.reactants' },
         {
           say: 'As the particles collide, the potential energy rises to a hump at two hundred twenty-five kilojoules: that is the activated complex. Then it falls to the products, at fifty kilojoules.',
@@ -105,26 +111,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Particles react only if they collide in the right orientation and with enough energy.',
-            'The **activated complex** is the unstable arrangement at the top of the energy barrier.',
-            'The **activation energy**, $E_a$, is the minimum energy needed to form it.',
-            'On a **potential energy diagram**, $E_a(\\text{forward})$ = activated complex − reactants.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['collide', '·', 'right way', '·', 'enough energy'],
+            ['activated complex', '→', 'top of the barrier'],
+            ['Ea', '=', 'minimum energy'],
+            ['Ea(fwd)', '=', 'complex − reactants'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Particles react only if they collide in the right orientation and with enough energy.', show: 'sum.0' },
-        { say: 'The activated complex is the unstable arrangement at the top of the energy barrier.', show: 'sum.1' },
-        { say: 'The activation energy is the minimum energy needed to form it.', show: 'sum.2' },
-        { say: 'On a potential energy diagram, the forward activation energy is the activated complex minus the reactants. In part two, you will read the reverse reaction and delta H from the same diagram. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Particles react only if they collide in the right orientation and with enough energy.', show: ['step', 'recap.0'] },
+        { say: 'The activated complex is the unstable arrangement at the top of the energy barrier.', show: 'recap.1' },
+        { say: 'The activation energy is the minimum energy needed to form it.', show: 'recap.2' },
+        { say: 'On a potential energy diagram, the forward activation energy is the activated complex minus the reactants.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the fuel tank',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the fuel tank', md: 'The spark lifts them over the barrier.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['spark', '→', 'Ea', '→', { text: 'reaction', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the fuel tank. At room temperature, almost no collisions have enough energy to reach the activated complex.', show: ['end', 'ans.0'] },
+        { say: 'A spark gives a few molecules that energy, and the heat they release carries the rest over the barrier. In part two, you will read the reverse reaction and delta H from the same diagram. See you there!' },
       ],
     },
   ],

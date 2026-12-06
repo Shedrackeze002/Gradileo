@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c10-1-1',
   lessonId: 'c10-1-1',
   title: 'States of Matter and the Particle Model, Part 1: The Particle Model',
+  style: 'paper',
   thumbnailTitle: 'The Particle Model',
   thumbnail: 'st',
   summary:
@@ -12,17 +13,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter and the Particle Model · Part 1', title: 'The Particle Model', subtitle: 'Solids, liquids and gases' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The particle model', md: 'A glass of iced water on a warm day.', question: 'Why does it get wet outside, then slowly empty?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['drops outside', '·', 'water gone in days']] },
+      ],
       lines: [
-        { say: 'Leave a glass of iced water on a table on a warm day. Within minutes, droplets cover the outside of the glass, and in a few days the water is gone.', show: 'title' },
-        { say: 'One idea explains both: everything is made of tiny particles that are always moving. This is the particle model.' },
-        { say: 'In this part, you will use it to describe solids, liquids and gases. Later parts explain their properties, changes of state, and melting and boiling points.' },
+        { say: 'Leave a glass of iced water on a table on a warm day.', show: 'hook' },
+        { say: 'Within minutes, droplets cover the outside of the glass, and in a few days the water inside has gone.', show: 'x' },
+        { say: 'Nobody poured anything in or out. So why does it get wet outside, and then slowly empty?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the particle model, and how it describes solids, liquids and gases.' },
       ],
     },
     {
       chapter: 'The particle model',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the particle model' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Particle model', md: 'All matter is made of **particles** far too small to see: atoms, molecules or ions.' },
         {
           kind: 'bullets',
@@ -35,7 +40,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The particle model says that all matter is made of particles far too small to see: atoms, molecules or ions.', show: 'def' },
+        { say: 'The particle model says that all matter is made of particles far too small to see: atoms, molecules or ions.', show: ['step', 'def'] },
         { say: 'First, the particles are always moving.', show: 'rules.0' },
         { say: 'Second, the particles attract one another, and the forces are stronger the closer they are.', show: 'rules.1' },
         { say: 'Third, the particles themselves never change size, shape or mass. Only their spacing, their arrangement and how fast they move can change.', show: 'rules.2' },
@@ -44,9 +49,9 @@ const video: Explainer = {
     {
       chapter: 'Three states of matter',
       layout: 'center',
-      main: [threeStates('st', 440)],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'three states of matter' }, threeStates('st', 440)],
       lines: [
-        { say: 'The three states of matter are solid, liquid and gas. The same substance can be in any of them: water can be ice, liquid water or steam. Here are the same particles in each state.', show: ['st', 'st.labels'] },
+        { say: 'The three states of matter are solid, liquid and gas. The same substance can be in any of them: water can be ice, liquid water or steam. Here are the same particles in each state.', show: ['step', 'st', 'st.labels'] },
         { say: 'From one state to another, only the arrangement and movement of the particles change.' },
         { say: 'In a solid, the particles are packed closely together, usually in a regular pattern. Strong forces hold each one in place, so they can only vibrate about fixed positions.', focus: 'st.s' },
         { say: 'In a liquid, the particles are still close together and touching, but arranged randomly. The forces are weaker, so they can slide past one another.', focus: 'st.l' },
@@ -56,7 +61,7 @@ const video: Explainer = {
     {
       chapter: 'Naming a state',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'naming a state' },
         { kind: 'text', id: 'q', size: 'md', md: 'In a sample of a substance, the particles are **touching** one another but are **not in any pattern**, and they keep **changing places** with their neighbours. Which state is the substance in?' },
         {
           kind: 'bullets',
@@ -65,7 +70,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Let’s use the model. In a sample, the particles are touching one another but are not in any pattern, and they keep changing places with their neighbours. Which state is the substance in?', show: 'q' },
+        { say: 'Let’s use the model. In a sample, the particles are touching one another but are not in any pattern, and they keep changing places with their neighbours. Which state is the substance in?', show: ['step', 'q'] },
         { say: 'The particles are touching, so it is a solid or a liquid, not a gas.', show: 'steps.0' },
         { say: 'They are not in a pattern, and they change places, so they are not held in fixed positions, as in a solid.', show: 'steps.1' },
         { say: 'So the substance is a liquid.', show: 'steps.2' },
@@ -74,10 +79,10 @@ const video: Explainer = {
     {
       chapter: 'Solid particles still move',
       layout: 'split',
-      left: [followOne('v', 'solid', 40)],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'solid particles still move' }, followOne('v', 'solid', 40)],
       right: [{ kind: 'callout', id: 'oops', tone: 'mistake', title: 'Particles in a solid still move', md: 'A solid stays still, but its particles **vibrate** all the time. They just cannot leave their positions. The particles of every substance are always moving.' }],
       lines: [
-        { say: 'Because a solid stays still, it is tempting to say that its particles do not move.', show: ['oops', 'v'] },
+        { say: 'Because a solid stays still, it is tempting to say that its particles do not move.', show: ['step', 'oops', 'v'] },
         { say: 'In fact, they vibrate all the time. Follow the yellow particle: it shakes back and forth, but it never leaves its position. The particles of every substance are always moving.', show: 'v.trail', focus: 'v.trail' },
       ],
     },
@@ -100,24 +105,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'All matter is made of tiny particles that are always moving and attract one another.',
-            'Only the spacing, arrangement and speed of the particles change, never their size.',
-            '**Solid**: close, regular, vibrating. **Liquid**: close, random, sliding. **Gas**: far apart, fast.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['tiny particles', '→', 'always moving', '·', 'attract'],
+            ['spacing', '·', 'arrangement', '·', 'speed', '→', { text: 'never size', on: true }],
+            ['solid', '→', 'vibrate', '·', 'liquid', '→', 'slide', '·', 'gas', '→', 'fast'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The particle model says that all matter is made of tiny particles that are always moving and attract one another.', show: 'sum.0' },
-        { say: 'Only their spacing, their arrangement and their speed can change, never their size.', show: 'sum.1' },
-        { say: 'Solid particles are close, in a pattern, and vibrate. Liquid particles are close but random, and slide. Gas particles are far apart and fast. In part two, the model explains the properties of each state. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. The particle model says that all matter is made of tiny particles that are always moving and attract one another.', show: ['step', 'recap.0'] },
+        { say: 'Only their spacing, their arrangement and their speed can change, never their size.', show: 'recap.1' },
+        { say: 'Solid particles are close, in a pattern, and vibrate. Liquid particles are close but random, and slide. Gas particles are far apart and fast.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the glass',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the glass', md: 'Moving particles explain both.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['vapour', '→', 'cold glass', '→', 'drops'], ['fast water particles', '→', { text: 'escape the surface', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the glass. The air holds water particles moving as a gas, and when they hit the cold glass they slow down and cling together as drops.', show: ['end', 'ans.0'] },
+        { say: 'Inside, the fastest water particles at the surface keep escaping into the air, so the water slowly evaporates. One idea explains both. In part two, the model explains the properties of each state. See you there!', show: 'ans.1' },
       ],
     },
   ],
