@@ -4307,7 +4307,7 @@
   "c10-2-5": {
     "lessonId": "c10-2-5",
     "title": "Families of Elements, Part 1: The Families",
-    "duration": 237,
+    "duration": 258,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4316,29 +4316,33 @@
       },
       {
         "title": "The families",
-        "t": 29.825
+        "t": 28.469
       },
       {
         "title": "Alkaline earth metals",
-        "t": 81.373
+        "t": 80.017
       },
       {
         "title": "Transition metals",
-        "t": 115.993
+        "t": 114.637
       },
       {
         "title": "Your turn",
-        "t": 172.392
+        "t": 171.636
       },
       {
-        "title": "Summary",
-        "t": 204.534
+        "title": "Recap",
+        "t": 203.778
+      },
+      {
+        "title": "Back to the two metals",
+        "t": 231.554
       }
     ],
     "cues": [
       {
         "id": "c10-2-5:q",
-        "t": 186.211,
+        "t": 185.455,
         "prompt": "Which family of elements is described here: colourless gases that exist as single atoms and hardly ever react, because their outer shells are full?",
         "choices": [
           "The noble gases",
@@ -4468,7 +4472,7 @@
   "c10-2-5-d": {
     "lessonId": "c10-2-5",
     "title": "Families of Elements, Part 4: Displacement and the Noble Gases",
-    "duration": 241,
+    "duration": 269,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4477,29 +4481,33 @@
       },
       {
         "title": "Displacement reactions",
-        "t": 24.441
+        "t": 30.06
       },
       {
         "title": "Predicting displacement",
-        "t": 76.884
+        "t": 83.104
       },
       {
         "title": "The noble gases",
-        "t": 119.457
+        "t": 125.677
       },
       {
         "title": "Your turn",
-        "t": 172.308
+        "t": 178.528
       },
       {
-        "title": "Summary",
-        "t": 208.6
+        "title": "Recap",
+        "t": 214.82
+      },
+      {
+        "title": "Back to the bromide",
+        "t": 241.656
       }
     ],
     "cues": [
       {
         "id": "c10-2-5-d:q",
-        "t": 183.34,
+        "t": 189.56,
         "prompt": "Iodine solution is added to a colourless solution of potassium chloride. Does a reaction happen? (In group $17$, from the top down: fluorine, chlorine, bromine, iodine.)",
         "choices": [
           "Yes: iodine displaces the chloride ions, and chlorine forms.",
@@ -4515,7 +4523,7 @@
   "c10-3-1": {
     "lessonId": "c10-3-1",
     "title": "Ions, Part 1: Why Atoms Form Ions",
-    "duration": 244,
+    "duration": 263,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4524,33 +4532,37 @@
       },
       {
         "title": "Full outer shells",
-        "t": 29.278
+        "t": 28.004
       },
       {
         "title": "Sodium loses an electron",
-        "t": 67.399
+        "t": 66.125
       },
       {
         "title": "Chlorine gains an electron",
-        "t": 109.586
+        "t": 108.312
       },
       {
         "title": "What an ion is",
-        "t": 147.589
+        "t": 146.315
       },
       {
         "title": "Your turn",
-        "t": 170.562
+        "t": 169.288
       },
       {
-        "title": "Summary",
-        "t": 209.198
+        "title": "Recap",
+        "t": 207.924
+      },
+      {
+        "title": "Back to the salt",
+        "t": 236.757
       }
     ],
     "cues": [
       {
         "id": "c10-3-1:q",
-        "t": 186.016,
+        "t": 184.742,
         "prompt": "Why does an atom of magnesium (atomic number $12$, electron arrangement 2,8,2) form the ion $\\ce{Mg^2+}$?",
         "choices": [
           "It gains 2 electrons, filling its outer shell.",
@@ -4566,7 +4578,7 @@
   "c10-3-1-b": {
     "lessonId": "c10-3-1",
     "title": "Ions, Part 2: Charges from the Group",
-    "duration": 243,
+    "duration": 276,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4575,29 +4587,33 @@
       },
       {
         "title": "Metals lose, non-metals gain",
-        "t": 21.145
+        "t": 29.229
       },
       {
         "title": "The group gives the charge",
-        "t": 62.987
+        "t": 71.071
       },
       {
         "title": "Predicting an ion",
-        "t": 124.074
+        "t": 132.158
       },
       {
         "title": "Your turn",
-        "t": 169.49
+        "t": 177.574
       },
       {
-        "title": "Summary",
-        "t": 205.077
+        "title": "Recap",
+        "t": 213.161
+      },
+      {
+        "title": "Back to the two elements",
+        "t": 247.477
       }
     ],
     "cues": [
       {
         "id": "c10-3-1-b:q",
-        "t": 178.538,
+        "t": 186.622,
         "prompt": "Phosphorus is a non-metal in group $15$. Which ion does it form?",
         "choices": [
           "$\\ce{P^5+}$",
@@ -4613,7 +4629,7 @@
   "c10-3-1-c": {
     "lessonId": "c10-3-1",
     "title": "Ions, Part 3: Writing and Naming Ions",
-    "duration": 218,
+    "duration": 251,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4622,29 +4638,33 @@
       },
       {
         "title": "Writing the charge",
-        "t": 22.962
+        "t": 31.456
       },
       {
         "title": "Naming ions",
-        "t": 69.223
+        "t": 77.717
       },
       {
         "title": "From the atomic number",
-        "t": 102.072
+        "t": 110.566
       },
       {
         "title": "Your turn",
-        "t": 137.87
+        "t": 146.364
       },
       {
-        "title": "Summary",
-        "t": 177.146
+        "title": "Recap",
+        "t": 185.64
+      },
+      {
+        "title": "Back to the two ions",
+        "t": 221.67
       }
     ],
     "cues": [
       {
         "id": "c10-3-1-c:q",
-        "t": 148.292,
+        "t": 156.786,
         "prompt": "Nitrogen has atomic number $7$. Which ion does it form, and what is the ion called?",
         "choices": [
           "$\\ce{N^3-}$, the nitride ion",
@@ -4660,7 +4680,7 @@
   "c10-3-1-d": {
     "lessonId": "c10-3-1",
     "title": "Ions, Part 4: Counting Electrons in Ions",
-    "duration": 235,
+    "duration": 272,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4669,33 +4689,37 @@
       },
       {
         "title": "Two rules",
-        "t": 19.146
+        "t": 30.076
       },
       {
         "title": "A positive ion",
-        "t": 48.019
+        "t": 58.949
       },
       {
         "title": "A negative ion",
-        "t": 82.745
+        "t": 93.675
       },
       {
         "title": "Same arrangement, different ions",
-        "t": 112.137
+        "t": 123.067
       },
       {
         "title": "Your turn",
-        "t": 158.651
+        "t": 169.581
       },
       {
-        "title": "Summary",
-        "t": 194.776
+        "title": "Recap",
+        "t": 205.706
+      },
+      {
+        "title": "Back to aluminium",
+        "t": 237.578
       }
     ],
     "cues": [
       {
         "id": "c10-3-1-d:q",
-        "t": 170.065,
+        "t": 180.995,
         "prompt": "How many electrons are in the ion $\\ce{Ca^2+}$? (The atomic number of calcium is $20$.)",
         "choices": [
           "$22$",
@@ -4711,7 +4735,7 @@
   "c10-3-2": {
     "lessonId": "c10-3-2",
     "title": "Ionic Compounds: Names and Formulas, Part 1: Electron Transfer and the Ionic Bond",
-    "duration": 287,
+    "duration": 311,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4720,33 +4744,37 @@
       },
       {
         "title": "An electron changes hands",
-        "t": 27.427
+        "t": 32.269
       },
       {
         "title": "A dot-and-cross diagram",
-        "t": 60.588
+        "t": 65.43
       },
       {
         "title": "The ionic bond",
-        "t": 104.076
+        "t": 108.918
       },
       {
         "title": "Magnesium chloride",
-        "t": 168.562
+        "t": 173.404
       },
       {
         "title": "Your turn",
-        "t": 213.665
+        "t": 218.507
       },
       {
-        "title": "Summary",
-        "t": 248.777
+        "title": "Recap",
+        "t": 253.619
+      },
+      {
+        "title": "Back to magnesium",
+        "t": 286.422
       }
     ],
     "cues": [
       {
         "id": "c10-3-2:q",
-        "t": 224.123,
+        "t": 228.965,
         "prompt": "Magnesium (2,8,2) reacts with oxygen (2,6). What happens to the electrons?",
         "choices": [
           "Each oxygen atom gives 2 electrons to a magnesium atom.",
@@ -4762,7 +4790,7 @@
   "c10-3-2-b": {
     "lessonId": "c10-3-2",
     "title": "Ionic Compounds: Names and Formulas, Part 2: Writing Formulas",
-    "duration": 284,
+    "duration": 314,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4771,37 +4799,41 @@
       },
       {
         "title": "Aluminium meets oxygen",
-        "t": 23.236
+        "t": 32.735
       },
       {
         "title": "Four steps",
-        "t": 60.9
+        "t": 70.399
       },
       {
         "title": "Aluminium oxide",
-        "t": 107.507
+        "t": 117.006
       },
       {
         "title": "Magnesium nitride",
-        "t": 149.304
+        "t": 158.803
       },
       {
         "title": "The fewest ions",
-        "t": 175.32
+        "t": 184.819
       },
       {
         "title": "Your turn",
-        "t": 210.787
+        "t": 220.286
       },
       {
-        "title": "Summary",
-        "t": 251.322
+        "title": "Recap",
+        "t": 260.821
+      },
+      {
+        "title": "Back to aluminium oxide",
+        "t": 289.359
       }
     ],
     "cues": [
       {
         "id": "c10-3-2-b:q",
-        "t": 221.938,
+        "t": 231.437,
         "prompt": "Write the formula of calcium nitride. (Calcium is in group $2$, and nitrogen is in group $15$.)",
         "choices": [
           "$\\ce{Ca2N3}$",
@@ -4817,7 +4849,7 @@
   "c10-3-2-c": {
     "lessonId": "c10-3-2",
     "title": "Ionic Compounds: Names and Formulas, Part 3: Naming Ionic Compounds",
-    "duration": 235,
+    "duration": 269,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4826,37 +4858,41 @@
       },
       {
         "title": "Magnesium meets oxygen",
-        "t": 20.011
+        "t": 32.649
       },
       {
         "title": "The metal, then the non-metal",
-        "t": 44.343
+        "t": 56.981
       },
       {
         "title": "The non-metal ions",
-        "t": 70.788
+        "t": 83.425
       },
       {
         "title": "Naming from a formula",
-        "t": 109.498
+        "t": 122.135
       },
       {
         "title": "No counting words",
-        "t": 137.975
+        "t": 150.612
       },
       {
         "title": "Your turn",
-        "t": 175.154
+        "t": 187.791
       },
       {
-        "title": "Summary",
-        "t": 203.633
+        "title": "Recap",
+        "t": 216.27
+      },
+      {
+        "title": "Back to lithium nitride",
+        "t": 242.818
       }
     ],
     "cues": [
       {
         "id": "c10-3-2-c:q",
-        "t": 181.893,
+        "t": 194.53,
         "prompt": "Name the compound $\\ce{CaBr2}$.",
         "choices": [
           "calcium bromide",
@@ -4872,7 +4908,7 @@
   "c10-3-2-d": {
     "lessonId": "c10-3-2",
     "title": "Ionic Compounds: Names and Formulas, Part 4: Polyatomic Ions",
-    "duration": 304,
+    "duration": 344,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4881,37 +4917,41 @@
       },
       {
         "title": "Ions that stay whole",
-        "t": 19.313
+        "t": 35.717
       },
       {
         "title": "A group with one charge",
-        "t": 55.709
+        "t": 72.113
       },
       {
         "title": "Five common ions",
-        "t": 83.19
+        "t": 99.594
       },
       {
         "title": "Names and brackets",
-        "t": 138.974
+        "t": 155.378
       },
       {
         "title": "Keep the ion whole",
-        "t": 198.22
+        "t": 214.624
       },
       {
         "title": "Your turn",
-        "t": 231.103
+        "t": 247.507
       },
       {
-        "title": "Summary",
-        "t": 267.351
+        "title": "Recap",
+        "t": 283.755
+      },
+      {
+        "title": "Back to chalk",
+        "t": 311.823
       }
     ],
     "cues": [
       {
         "id": "c10-3-2-d:q",
-        "t": 244.206,
+        "t": 260.61,
         "prompt": "Which is the formula of magnesium nitrate? (Magnesium is in group $2$, and the nitrate ion is $\\ce{NO3-}$.)",
         "choices": [
           "$\\ce{MgNO3}$",
@@ -4927,7 +4967,7 @@
   "c10-3-3": {
     "lessonId": "c10-3-3",
     "title": "Covalent Bonds and Molecular Names, Part 1: Ionic, Covalent or Metallic?",
-    "duration": 255,
+    "duration": 280,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4936,33 +4976,37 @@
       },
       {
         "title": "Sharing electrons",
-        "t": 30.255
+        "t": 31.982
       },
       {
         "title": "Three kinds of bonding",
-        "t": 81.803
+        "t": 83.531
       },
       {
         "title": "Which kind of bonding?",
-        "t": 124.398
+        "t": 126.725
       },
       {
         "title": "Ammonium compounds",
-        "t": 159.602
+        "t": 161.929
       },
       {
         "title": "Your turn",
-        "t": 185.651
+        "t": 187.978
       },
       {
-        "title": "Summary",
-        "t": 220.408
+        "title": "Recap",
+        "t": 222.735
+      },
+      {
+        "title": "Back to the molecules",
+        "t": 250.618
       }
     ],
     "cues": [
       {
         "id": "c10-3-3:q",
-        "t": 193.61,
+        "t": 195.937,
         "prompt": "Which of these substances is held together by covalent bonds?",
         "choices": [
           "$\\ce{KBr}$ (potassium bromide)",
@@ -4978,7 +5022,7 @@
   "c10-3-3-b": {
     "lessonId": "c10-3-3",
     "title": "Covalent Bonds and Molecular Names, Part 2: Sharing Electrons",
-    "duration": 229,
+    "duration": 263,
     "voice": "af_heart",
     "chapters": [
       {
@@ -4987,33 +5031,37 @@
       },
       {
         "title": "Hydrogen",
-        "t": 20.329
+        "t": 31.302
       },
       {
         "title": "Hydrogen chloride",
-        "t": 64.811
+        "t": 75.784
       },
       {
         "title": "Water",
-        "t": 98.498
+        "t": 109.471
       },
       {
         "title": "How many bonds?",
-        "t": 127.829
+        "t": 138.802
       },
       {
         "title": "Your turn",
-        "t": 162.918
+        "t": 173.891
       },
       {
-        "title": "Summary",
-        "t": 196.707
+        "title": "Recap",
+        "t": 207.68
+      },
+      {
+        "title": "Back to water",
+        "t": 235.35
       }
     ],
     "cues": [
       {
         "id": "c10-3-3-b:q",
-        "t": 172.236,
+        "t": 183.209,
         "prompt": "How many shared pairs of electrons (covalent bonds) are in a molecule of ammonia, $\\ce{NH3}$?",
         "choices": [
           "$3$",
@@ -5029,7 +5077,7 @@
   "c10-3-3-c": {
     "lessonId": "c10-3-3",
     "title": "Covalent Bonds and Molecular Names, Part 3: Double and Triple Bonds",
-    "duration": 220,
+    "duration": 252,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5038,33 +5086,37 @@
       },
       {
         "title": "Oxygen and nitrogen",
-        "t": 21.804
+        "t": 30.081
       },
       {
         "title": "Carbon dioxide",
-        "t": 62.48
+        "t": 70.757
       },
       {
         "title": "Pairs and electrons",
-        "t": 99.52
+        "t": 107.797
       },
       {
         "title": "The diatomic elements",
-        "t": 135.952
+        "t": 144.229
       },
       {
         "title": "Your turn",
-        "t": 155.369
+        "t": 163.646
       },
       {
-        "title": "Summary",
-        "t": 187.697
+        "title": "Recap",
+        "t": 195.974
+      },
+      {
+        "title": "Back to nitrogen",
+        "t": 223.4
       }
     ],
     "cues": [
       {
         "id": "c10-3-3-c:q",
-        "t": 164.055,
+        "t": 172.332,
         "prompt": "How many electrons are shared between the atoms (bonding electrons) in a molecule of nitrogen, $\\ce{N2}$?",
         "choices": [
           "$3$",
@@ -5080,7 +5132,7 @@
   "c10-3-3-d": {
     "lessonId": "c10-3-3",
     "title": "Covalent Bonds and Molecular Names, Part 4: Naming Molecular Compounds",
-    "duration": 300,
+    "duration": 330,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5089,41 +5141,45 @@
       },
       {
         "title": "One oxygen or two",
-        "t": 24.005
+        "t": 32.116
       },
       {
         "title": "Counting prefixes",
-        "t": 55.594
+        "t": 63.705
       },
       {
         "title": "Three rules",
-        "t": 83.921
+        "t": 92.032
       },
       {
         "title": "More names",
-        "t": 134.58
+        "t": 142.69
       },
       {
         "title": "From a name to a formula",
-        "t": 167.09
+        "t": 175.2
       },
       {
         "title": "Check the elements first",
-        "t": 208.404
+        "t": 217.114
       },
       {
         "title": "Your turn",
-        "t": 236.042
+        "t": 244.752
       },
       {
-        "title": "Summary",
-        "t": 265.695
+        "title": "Recap",
+        "t": 274.405
+      },
+      {
+        "title": "Back to the two gases",
+        "t": 301.93
       }
     ],
     "cues": [
       {
         "id": "c10-3-3-d:q",
-        "t": 242.946,
+        "t": 251.656,
         "prompt": "Name the molecular compound $\\ce{N2O3}$.",
         "choices": [
           "nitrogen trioxide",
@@ -5139,7 +5195,7 @@
   "c10-3-4": {
     "lessonId": "c10-3-4",
     "title": "Bonding and Properties, Part 1: Ionic Compounds",
-    "duration": 315,
+    "duration": 346,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5148,41 +5204,45 @@
       },
       {
         "title": "Two questions",
-        "t": 32.245
+        "t": 38.67
       },
       {
         "title": "High melting points",
-        "t": 84.445
+        "t": 90.87
       },
       {
         "title": "Conducting electricity",
-        "t": 123.155
+        "t": 129.58
       },
       {
         "title": "Molten salt, up close",
-        "t": 150.011
+        "t": 156.436
       },
       {
         "title": "Dissolving, up close",
-        "t": 188.477
+        "t": 194.902
       },
       {
         "title": "Soluble but brittle",
-        "t": 208.278
+        "t": 214.703
       },
       {
         "title": "Your turn",
-        "t": 242.94
+        "t": 249.365
       },
       {
-        "title": "Summary",
-        "t": 279.193
+        "title": "Recap",
+        "t": 285.618
+      },
+      {
+        "title": "Back to the salt",
+        "t": 315.096
       }
     ],
     "cues": [
       {
         "id": "c10-3-4:q",
-        "t": 253.619,
+        "t": 260.044,
         "prompt": "Why does solid sodium chloride not conduct electricity, while molten sodium chloride does?",
         "choices": [
           "In the solid its ions are held in place; in the liquid they are free to move and carry the current.",
@@ -5198,7 +5258,7 @@
   "c10-3-4-b": {
     "lessonId": "c10-3-4",
     "title": "Bonding and Properties, Part 2: Molecules and Giant Networks",
-    "duration": 310,
+    "duration": 338,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5207,41 +5267,45 @@
       },
       {
         "title": "Simple molecular substances",
-        "t": 20.747
+        "t": 25.094
       },
       {
         "title": "Low melting points",
-        "t": 43.109
+        "t": 47.456
       },
       {
         "title": "Water boiling, up close",
-        "t": 90.21
+        "t": 95.157
       },
       {
         "title": "Conducting and dissolving",
-        "t": 110.502
+        "t": 115.449
       },
       {
         "title": "Giant covalent structures",
-        "t": 145.479
+        "t": 150.426
       },
       {
         "title": "Melting, up close",
-        "t": 205.684
+        "t": 210.631
       },
       {
         "title": "Your turn",
-        "t": 235.59
+        "t": 240.537
       },
       {
-        "title": "Summary",
-        "t": 274.097
+        "title": "Recap",
+        "t": 279.044
+      },
+      {
+        "title": "Back to wax and diamond",
+        "t": 310.727
       }
     ],
     "cues": [
       {
         "id": "c10-3-4-b:q",
-        "t": 243.563,
+        "t": 248.51,
         "prompt": "Why does diamond have a much higher melting point than iodine?",
         "choices": [
           "Diamond has ionic bonds, which are stronger.",
@@ -5257,7 +5321,7 @@
   "c10-3-4-c": {
     "lessonId": "c10-3-4",
     "title": "Bonding and Properties, Part 3: Graphite and Metals",
-    "duration": 270,
+    "duration": 297,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5266,37 +5330,41 @@
       },
       {
         "title": "Graphite",
-        "t": 25.986
+        "t": 30.34
       },
       {
         "title": "Metallic bonding",
-        "t": 54.976
+        "t": 59.33
       },
       {
         "title": "Properties of metals",
-        "t": 78.697
+        "t": 83.051
       },
       {
         "title": "Malleable, up close",
-        "t": 133.295
+        "t": 137.649
       },
       {
         "title": "All four structures",
-        "t": 152.303
+        "t": 156.657
       },
       {
         "title": "Your turn",
-        "t": 196.336
+        "t": 200.69
       },
       {
-        "title": "Summary",
-        "t": 233.024
+        "title": "Recap",
+        "t": 237.378
+      },
+      {
+        "title": "Back to graphite",
+        "t": 269.322
       }
     ],
     "cues": [
       {
         "id": "c10-3-4-c:q",
-        "t": 204.954,
+        "t": 209.308,
         "prompt": "Why can a metal be hammered into shape, while an ionic crystal shatters?",
         "choices": [
           "Metal atoms are softer than ions.",
@@ -5312,7 +5380,7 @@
   "c10-3-4-d": {
     "lessonId": "c10-3-4",
     "title": "Bonding and Properties, Part 4: Identifying a Structure",
-    "duration": 258,
+    "duration": 283,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5321,37 +5389,41 @@
       },
       {
         "title": "Three questions",
-        "t": 22.234
+        "t": 25.315
       },
       {
         "title": "One substance",
-        "t": 54.362
+        "t": 57.443
       },
       {
         "title": "Four substances",
-        "t": 95.287
+        "t": 98.368
       },
       {
         "title": "Melting points, up close",
-        "t": 135.395
+        "t": 138.476
       },
       {
         "title": "Conductivity first",
-        "t": 155.925
+        "t": 159.006
       },
       {
         "title": "Your turn",
-        "t": 181.9
+        "t": 184.981
       },
       {
-        "title": "Summary",
-        "t": 226.225
+        "title": "Recap",
+        "t": 229.306
+      },
+      {
+        "title": "Back to the white solid",
+        "t": 257.729
       }
     ],
     "cues": [
       {
         "id": "c10-3-4-d:q",
-        "t": 200.715,
+        "t": 203.796,
         "prompt": "A substance melts at $770$ °C. It does not conduct electricity as a solid, but it does when molten, and it dissolves in water to give a solution that conducts. What kind of structure does it most likely have?",
         "choices": [
           "metallic",
@@ -5367,7 +5439,7 @@
   "c10-4-1": {
     "lessonId": "c10-4-1",
     "title": "Word Equations and Conservation of Mass, Part 1: Reactants, Products and Word Equations",
-    "duration": 281,
+    "duration": 301,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5376,37 +5448,41 @@
       },
       {
         "title": "Reactants and products",
-        "t": 27.22
+        "t": 25.329
       },
       {
         "title": "Word equations",
-        "t": 68.4
+        "t": 66.509
       },
       {
         "title": "A reaction up close",
-        "t": 92.621
+        "t": 90.73
       },
       {
         "title": "Zinc in acid",
-        "t": 127.83
+        "t": 125.939
       },
       {
         "title": "Heat and catalysts",
-        "t": 175.67
+        "t": 173.779
       },
       {
         "title": "Your turn",
-        "t": 214.977
+        "t": 213.086
       },
       {
-        "title": "Summary",
-        "t": 253.496
+        "title": "Recap",
+        "t": 251.605
+      },
+      {
+        "title": "Back to the match",
+        "t": 273.852
       }
     ],
     "cues": [
       {
         "id": "c10-4-1:q",
-        "t": 230.436,
+        "t": 228.545,
         "prompt": "An iron nail is placed in copper(II) sulfate solution. A coating of copper forms on the nail, and iron(II) sulfate forms in the solution. Which word equation describes the reaction?",
         "choices": [
           "iron(II) sulfate + copper → iron + copper(II) sulfate",
@@ -5422,7 +5498,7 @@
   "c10-4-1-b": {
     "lessonId": "c10-4-1",
     "title": "Word Equations and Conservation of Mass, Part 2: Identifying the Products",
-    "duration": 233,
+    "duration": 262,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5431,29 +5507,33 @@
       },
       {
         "title": "Four tests",
-        "t": 22.242
+        "t": 27.048
       },
       {
         "title": "Marble chips in acid",
-        "t": 67.055
+        "t": 71.861
       },
       {
         "title": "A water plant in light",
-        "t": 119.446
+        "t": 124.252
       },
       {
         "title": "Your turn",
-        "t": 160.151
+        "t": 164.957
       },
       {
-        "title": "Summary",
-        "t": 203.42
+        "title": "Recap",
+        "t": 208.226
+      },
+      {
+        "title": "Back to the marble",
+        "t": 231.181
       }
     ],
     "cues": [
       {
         "id": "c10-4-1-b:q",
-        "t": 177.381,
+        "t": 182.187,
         "prompt": "A small piece of sodium is placed on water. Sodium hydroxide forms and dissolves, and the gas given off burns with a squeaky pop. Which word equation describes the reaction?",
         "choices": [
           "sodium + water → sodium hydroxide + hydrogen",
@@ -5469,7 +5549,7 @@
   "c10-4-1-c": {
     "lessonId": "c10-4-1",
     "title": "Word Equations and Conservation of Mass, Part 3: The Law of Conservation of Mass",
-    "duration": 307,
+    "duration": 342,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5478,37 +5558,41 @@
       },
       {
         "title": "Atoms are rearranged",
-        "t": 24.237
+        "t": 36.498
       },
       {
         "title": "Every atom counted",
-        "t": 54.31
+        "t": 66.571
       },
       {
         "title": "The law",
-        "t": 92.416
+        "t": 104.677
       },
       {
         "title": "A missing mass",
-        "t": 113.033
+        "t": 125.294
       },
       {
         "title": "One reactant left over",
-        "t": 174.552
+        "t": 186.813
       },
       {
         "title": "Your turn",
-        "t": 225.25
+        "t": 238.111
       },
       {
-        "title": "Summary",
-        "t": 277.564
+        "title": "Recap",
+        "t": 290.425
+      },
+      {
+        "title": "Back to the magnesium",
+        "t": 314.721
       }
     ],
     "cues": [
       {
         "id": "c10-4-1-c:q",
-        "t": 247.654,
+        "t": 260.515,
         "prompt": "In a stoppered flask, silver nitrate and $1.17\\ \\text{g}$ of sodium chloride react completely, forming $2.87\\ \\text{g}$ of silver chloride and $1.70\\ \\text{g}$ of sodium nitrate. What mass of silver nitrate reacted?",
         "choices": [
           "$5.74\\ \\text{g}$",
@@ -5524,7 +5608,7 @@
   "c10-4-1-d": {
     "lessonId": "c10-4-1",
     "title": "Word Equations and Conservation of Mass, Part 4: Open and Closed Containers",
-    "duration": 265,
+    "duration": 290,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5533,33 +5617,37 @@
       },
       {
         "title": "Closed and open systems",
-        "t": 22.779
+        "t": 25.212
       },
       {
         "title": "Marble chips on a balance",
-        "t": 65.757
+        "t": 68.19
       },
       {
         "title": "Heating magnesium",
-        "t": 115.074
+        "t": 117.507
       },
       {
         "title": "Mass is never destroyed",
-        "t": 164.939
+        "t": 167.372
       },
       {
         "title": "Your turn",
-        "t": 187.379
+        "t": 189.812
       },
       {
-        "title": "Summary",
-        "t": 233.292
+        "title": "Recap",
+        "t": 235.725
+      },
+      {
+        "title": "Back to the balance",
+        "t": 261.911
       }
     ],
     "cues": [
       {
         "id": "c10-4-1-d:q",
-        "t": 209.204,
+        "t": 211.637,
         "prompt": "Copper powder in an open dish is heated in air until it has all turned into black copper(II) oxide. The dish and its contents have a mass of $32.40\\ \\text{g}$ at the start and $32.72\\ \\text{g}$ at the end. Which statement is correct?",
         "choices": [
           "$0.32\\ \\text{g}$ of copper was made by the heating.",
@@ -5575,7 +5663,7 @@
   "c10-4-2": {
     "lessonId": "c10-4-2",
     "title": "Balancing Equations, Part 1: Counting Atoms",
-    "duration": 285,
+    "duration": 305,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5584,37 +5672,41 @@
       },
       {
         "title": "Counting atoms, up close",
-        "t": 32.258
+        "t": 31.521
       },
       {
         "title": "Subscripts and coefficients",
-        "t": 61.555
+        "t": 60.818
       },
       {
         "title": "Four rules",
-        "t": 101.663
+        "t": 100.926
       },
       {
         "title": "Brackets and a coefficient",
-        "t": 145.788
+        "t": 145.051
       },
       {
         "title": "More examples",
-        "t": 181.097
+        "t": 180.36
       },
       {
         "title": "Your turn",
-        "t": 226.95
+        "t": 226.213
       },
       {
-        "title": "Summary",
-        "t": 260.688
+        "title": "Recap",
+        "t": 259.951
+      },
+      {
+        "title": "Back to the formula",
+        "t": 279.572
       }
     ],
     "cues": [
       {
         "id": "c10-4-2:q",
-        "t": 235.957,
+        "t": 235.22,
         "prompt": "How many oxygen atoms are shown by $\\ce{3Mg(NO3)2}$?",
         "choices": [
           "$6$",
@@ -5630,7 +5722,7 @@
   "c10-4-2-b": {
     "lessonId": "c10-4-2",
     "title": "Balancing Equations, Part 2: Balancing Step by Step",
-    "duration": 279,
+    "duration": 312,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5639,41 +5731,45 @@
       },
       {
         "title": "Making ammonia, up close",
-        "t": 20.935
+        "t": 32.425
       },
       {
         "title": "Counting both sides",
-        "t": 51.159
+        "t": 62.649
       },
       {
         "title": "Four steps",
-        "t": 79.179
+        "t": 90.669
       },
       {
         "title": "Hydrogen and oxygen",
-        "t": 116.481
+        "t": 127.971
       },
       {
         "title": "Making ammonia",
-        "t": 154.202
+        "t": 165.692
       },
       {
         "title": "Never change subscripts",
-        "t": 185.392
+        "t": 196.882
       },
       {
         "title": "Your turn",
-        "t": 210.125
+        "t": 221.615
       },
       {
-        "title": "Summary",
-        "t": 249.303
+        "title": "Recap",
+        "t": 260.793
+      },
+      {
+        "title": "Back to ammonia",
+        "t": 285.526
       }
     ],
     "cues": [
       {
         "id": "c10-4-2-b:q",
-        "t": 222.576,
+        "t": 234.066,
         "prompt": "Which is the balanced equation for $\\ce{Na + Cl2 -> NaCl}$, with the smallest whole-number coefficients?",
         "choices": [
           "$\\ce{Na + Cl2 -> NaCl2}$",
@@ -5689,7 +5785,7 @@
   "c10-4-2-c": {
     "lessonId": "c10-4-2",
     "title": "Balancing Equations, Part 3: State Symbols",
-    "duration": 268,
+    "duration": 298,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5698,37 +5794,41 @@
       },
       {
         "title": "Solid, liquid, gas and aqueous",
-        "t": 21.44
+        "t": 30.467
       },
       {
         "title": "Four state symbols",
-        "t": 54.63
+        "t": 63.657
       },
       {
         "title": "Liquid or aqueous?",
-        "t": 90.445
+        "t": 99.472
       },
       {
         "title": "Sodium and water",
-        "t": 116.752
+        "t": 125.779
       },
       {
         "title": "Adding the states",
-        "t": 168.377
+        "t": 177.404
       },
       {
         "title": "Your turn",
-        "t": 196.647
+        "t": 205.674
       },
       {
-        "title": "Summary",
-        "t": 237.716
+        "title": "Recap",
+        "t": 246.743
+      },
+      {
+        "title": "Back to the zinc",
+        "t": 270.274
       }
     ],
     "cues": [
       {
         "id": "c10-4-2-c:q",
-        "t": 215.034,
+        "t": 224.061,
         "prompt": "In $\\ce{CuSO4(aq) + 2NaOH(aq) -> Cu(OH)2 + Na2SO4(aq)}$, the copper(II) hydroxide forms as a pale blue precipitate. Which state symbol goes after $\\ce{Cu(OH)2}$?",
         "choices": [
           "(s)",
@@ -5744,7 +5844,7 @@
   "c10-4-2-d": {
     "lessonId": "c10-4-2",
     "title": "Balancing Equations, Part 4: Fuels and Polyatomic Ions",
-    "duration": 263,
+    "duration": 293,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5753,33 +5853,37 @@
       },
       {
         "title": "A fuel burning, up close",
-        "t": 24.166
+        "t": 29.56
       },
       {
         "title": "Burning propane",
-        "t": 53.6
+        "t": 58.994
       },
       {
         "title": "Keep ions together",
-        "t": 94.479
+        "t": 99.873
       },
       {
         "title": "Double everything",
-        "t": 149.92
+        "t": 155.914
       },
       {
         "title": "Your turn",
-        "t": 188.885
+        "t": 194.879
       },
       {
-        "title": "Summary",
-        "t": 232.753
+        "title": "Recap",
+        "t": 238.747
+      },
+      {
+        "title": "Back to the propane",
+        "t": 265.505
       }
     ],
     "cues": [
       {
         "id": "c10-4-2-d:q",
-        "t": 204.561,
+        "t": 210.555,
         "prompt": "Butane burns completely: $\\ce{C4H10 + O2 -> CO2 + H2O}$. Which coefficients, in order, balance the equation with the smallest whole numbers?",
         "choices": [
           "$1,\\ 9,\\ 4,\\ 5$",
@@ -5795,7 +5899,7 @@
   "c10-4-3": {
     "lessonId": "c10-4-3",
     "title": "Types of Reactions, Part 1: Five Types of Reactions",
-    "duration": 286,
+    "duration": 314,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5804,37 +5908,41 @@
       },
       {
         "title": "Elements and compounds",
-        "t": 27.099
+        "t": 34.292
       },
       {
         "title": "Four patterns",
-        "t": 47.676
+        "t": 54.869
       },
       {
         "title": "Examples of each",
-        "t": 91.375
+        "t": 98.568
       },
       {
         "title": "Synthesis, up close",
-        "t": 146.181
+        "t": 153.374
       },
       {
         "title": "Name the type",
-        "t": 175.914
+        "t": 183.107
       },
       {
         "title": "Your turn",
-        "t": 218.953
+        "t": 226.146
       },
       {
-        "title": "Summary",
-        "t": 253.798
+        "title": "Recap",
+        "t": 260.991
+      },
+      {
+        "title": "Back to the two reactions",
+        "t": 288.365
       }
     ],
     "cues": [
       {
         "id": "c10-4-3:q",
-        "t": 230.891,
+        "t": 238.084,
         "prompt": "What type of reaction is $\\ce{CaCl2 + Na2CO3 -> CaCO3 + 2NaCl}$?",
         "choices": [
           "Double displacement",
@@ -5850,7 +5958,7 @@
   "c10-4-3-b": {
     "lessonId": "c10-4-3",
     "title": "Types of Reactions, Part 2: Predicting the Type, and Burning",
-    "duration": 255,
+    "duration": 289,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5859,33 +5967,37 @@
       },
       {
         "title": "The reactants decide",
-        "t": 17.222
+        "t": 31.996
       },
       {
         "title": "Element and compound",
-        "t": 49.354
+        "t": 64.128
       },
       {
         "title": "Products of burning",
-        "t": 94.76
+        "t": 110.134
       },
       {
         "title": "Burning, up close",
-        "t": 157.08
+        "t": 172.453
       },
       {
         "title": "Your turn",
-        "t": 190.413
+        "t": 205.786
       },
       {
-        "title": "Summary",
-        "t": 225.557
+        "title": "Recap",
+        "t": 240.93
+      },
+      {
+        "title": "Back to the propane",
+        "t": 264.264
       }
     ],
     "cues": [
       {
         "id": "c10-4-3-b:q",
-        "t": 203.252,
+        "t": 218.625,
         "prompt": "A reaction has the reactants propane, $\\ce{C3H8}$, and oxygen, $\\ce{O2}$. Before you see the products, what type of reaction is it?",
         "choices": [
           "Single displacement",
@@ -5901,7 +6013,7 @@
   "c10-4-3-c": {
     "lessonId": "c10-4-3",
     "title": "Types of Reactions, Part 3: Displacement and Reactivity",
-    "duration": 289,
+    "duration": 313,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5910,41 +6022,45 @@
       },
       {
         "title": "A reactivity series",
-        "t": 20.933
+        "t": 26.615
       },
       {
         "title": "Zinc, then silver",
-        "t": 60.454
+        "t": 66.136
       },
       {
         "title": "Displacement, up close",
-        "t": 95.179
+        "t": 100.861
       },
       {
         "title": "Metals in acid",
-        "t": 128.714
+        "t": 134.396
       },
       {
         "title": "Metals in acid, up close",
-        "t": 169.105
+        "t": 174.787
       },
       {
         "title": "Halogens",
-        "t": 193.803
+        "t": 199.485
       },
       {
         "title": "Your turn",
-        "t": 215.894
+        "t": 221.576
       },
       {
-        "title": "Summary",
-        "t": 258.362
+        "title": "Recap",
+        "t": 264.044
+      },
+      {
+        "title": "Back to the two strips",
+        "t": 289.015
       }
     ],
     "cues": [
       {
         "id": "c10-4-3-c:q",
-        "t": 232.452,
+        "t": 238.134,
         "prompt": "A piece of copper is placed in silver nitrate solution. Use this reactivity order, most reactive first: magnesium, zinc, iron, copper, silver. What forms?",
         "choices": [
           "No reaction happens",
@@ -5960,7 +6076,7 @@
   "c10-4-3-d": {
     "lessonId": "c10-4-3",
     "title": "Types of Reactions, Part 4: Precipitates",
-    "duration": 246,
+    "duration": 280,
     "voice": "af_heart",
     "chapters": [
       {
@@ -5969,33 +6085,37 @@
       },
       {
         "title": "Swap and check",
-        "t": 16.662
+        "t": 29.998
       },
       {
         "title": "Barium chloride and sodium sulfate",
-        "t": 63.061
+        "t": 76.397
       },
       {
         "title": "Barium sulfate, up close",
-        "t": 100.85
+        "t": 114.186
       },
       {
         "title": "The precipitate is new",
-        "t": 133.915
+        "t": 147.251
       },
       {
         "title": "Your turn",
-        "t": 174.612
+        "t": 187.948
       },
       {
-        "title": "Summary",
-        "t": 219.04
+        "title": "Recap",
+        "t": 232.376
+      },
+      {
+        "title": "Back to the white solid",
+        "t": 255.605
       }
     ],
     "cues": [
       {
         "id": "c10-4-3-d:q",
-        "t": 192.504,
+        "t": 205.84,
         "prompt": "Solutions of silver nitrate, $\\ce{AgNO3}$, and potassium bromide, $\\ce{KBr}$, are mixed. All potassium compounds and all nitrates dissolve; most bromides dissolve, but silver bromide does not. What forms?",
         "choices": [
           "A precipitate of potassium nitrate",
@@ -6011,7 +6131,7 @@
   "c10-4-4": {
     "lessonId": "c10-4-4",
     "title": "Energy in Reactions, Part 1: Exothermic and Endothermic",
-    "duration": 314,
+    "duration": 333,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6020,41 +6140,45 @@
       },
       {
         "title": "Energy out, energy in",
-        "t": 27.938
+        "t": 25.804
       },
       {
         "title": "Watching the temperature",
-        "t": 71.379
+        "t": 69.245
       },
       {
         "title": "Everyday examples",
-        "t": 109.061
+        "t": 106.927
       },
       {
         "title": "The sign of the energy change",
-        "t": 136.696
+        "t": 134.562
       },
       {
         "title": "Reading a thermometer",
-        "t": 164.661
+        "t": 162.527
       },
       {
         "title": "Cold is not given out",
-        "t": 216.627
+        "t": 214.493
       },
       {
         "title": "Your turn",
-        "t": 237.267
+        "t": 235.133
       },
       {
-        "title": "Summary",
-        "t": 283.333
+        "title": "Recap",
+        "t": 281.199
+      },
+      {
+        "title": "Back to the packs",
+        "t": 305.482
       }
     ],
     "cues": [
       {
         "id": "c10-4-4:q",
-        "t": 256.201,
+        "t": 254.067,
         "prompt": "Two solutions are mixed in a polystyrene cup. A thermometer reads $22.4^\\circ\\text{C}$ at the start and $17.9^\\circ\\text{C}$ at the end. Find the temperature change and classify the change.",
         "choices": [
           "$+4.5^\\circ\\text{C}$, exothermic",
@@ -6070,7 +6194,7 @@
   "c10-4-4-b": {
     "lessonId": "c10-4-4",
     "title": "Energy in Reactions, Part 2: Bonds and Energy Level Diagrams",
-    "duration": 305,
+    "duration": 338,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6079,37 +6203,41 @@
       },
       {
         "title": "Breaking and making bonds",
-        "t": 20.71
+        "t": 26.145
       },
       {
         "title": "Watching bonds break and form",
-        "t": 66.038
+        "t": 71.473
       },
       {
         "title": "Bonds broken and made",
-        "t": 105.921
+        "t": 111.356
       },
       {
         "title": "Energy level diagrams",
-        "t": 139.53
+        "t": 144.965
       },
       {
         "title": "Endothermic diagrams",
-        "t": 196.506
+        "t": 201.941
       },
       {
         "title": "Your turn",
-        "t": 230.434
+        "t": 235.869
       },
       {
-        "title": "Summary",
-        "t": 275.193
+        "title": "Recap",
+        "t": 280.628
+      },
+      {
+        "title": "Back to the two reactions",
+        "t": 305.056
       }
     ],
     "cues": [
       {
         "id": "c10-4-4-b:q",
-        "t": 248.308,
+        "t": 253.743,
         "prompt": "In a reaction, breaking the bonds of the reactants takes in $945\\ \\text{kJ}$, and making the bonds of the products gives out $780\\ \\text{kJ}$. Find the energy change and classify the reaction.",
         "choices": [
           "$-165\\ \\text{kJ}$, exothermic",
@@ -6125,7 +6253,7 @@
   "c10-4-4-c": {
     "lessonId": "c10-4-4",
     "title": "Energy in Reactions, Part 3: Reading Energy Diagrams and Catalysts",
-    "duration": 269,
+    "duration": 296,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6134,37 +6262,41 @@
       },
       {
         "title": "Reading a diagram",
-        "t": 21.72
+        "t": 25.951
       },
       {
         "title": "Measure from the reactants",
-        "t": 63.63
+        "t": 67.861
       },
       {
         "title": "Catalysts",
-        "t": 86.625
+        "t": 90.856
       },
       {
         "title": "A catalyst at work",
-        "t": 117.093
+        "t": 121.324
       },
       {
         "title": "The effect of a catalyst",
-        "t": 155.883
+        "t": 160.114
       },
       {
         "title": "Your turn",
-        "t": 191.806
+        "t": 196.037
       },
       {
-        "title": "Summary",
-        "t": 242.787
+        "title": "Recap",
+        "t": 247.018
+      },
+      {
+        "title": "Back to the peroxide",
+        "t": 269.42
       }
     ],
     "cues": [
       {
         "id": "c10-4-4-c:q",
-        "t": 214.159,
+        "t": 218.39,
         "prompt": "The reactants are at $200\\ \\text{kJ}$ and the products at $140\\ \\text{kJ}$. Without a catalyst the hump reaches $320\\ \\text{kJ}$; with one, $260\\ \\text{kJ}$. What is the activation energy with the catalyst, and what happens to the energy change?",
         "choices": [
           "$60\\ \\text{kJ}$; it stays the same",
@@ -6180,7 +6312,7 @@
   "c10-4-5": {
     "lessonId": "c10-4-5",
     "title": "Rates of Reaction, Part 1: Measuring the Rate",
-    "duration": 245,
+    "duration": 259,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6189,33 +6321,37 @@
       },
       {
         "title": "Rate of reaction",
-        "t": 30.301
+        "t": 27.474
       },
       {
         "title": "Mean rate",
-        "t": 76.292
+        "t": 73.465
       },
       {
         "title": "Hydrogen in a gas syringe",
-        "t": 101.29
+        "t": 98.463
       },
       {
         "title": "How long will it take?",
-        "t": 132.317
+        "t": 129.49
       },
       {
         "title": "Your turn",
-        "t": 165.874
+        "t": 163.047
       },
       {
-        "title": "Summary",
-        "t": 212.769
+        "title": "Recap",
+        "t": 209.942
+      },
+      {
+        "title": "Back to the syringe",
+        "t": 236.162
       }
     ],
     "cues": [
       {
         "id": "c10-4-5:q",
-        "t": 187.905,
+        "t": 185.078,
         "prompt": "Marble chips react with hydrochloric acid in an open flask on a balance. As carbon dioxide escapes, the mass reading falls by $0.90\\ \\text{g}$ in $60\\ \\text{s}$. What is the mean rate of reaction, as mass lost per second?",
         "choices": [
           "$66.7\\ \\text{g/s}$",
@@ -6231,7 +6367,7 @@
   "c10-4-5-b": {
     "lessonId": "c10-4-5",
     "title": "Rates of Reaction, Part 2: Reading Rates from Data",
-    "duration": 235,
+    "duration": 263,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6240,29 +6376,33 @@
       },
       {
         "title": "Watching a reaction slow down",
-        "t": 19.039
+        "t": 26.088
       },
       {
         "title": "Fastest at the start",
-        "t": 52.226
+        "t": 59.275
       },
       {
         "title": "Reading a table",
-        "t": 86.981
+        "t": 94.03
       },
       {
         "title": "Your turn",
-        "t": 150.042
+        "t": 157.091
       },
       {
-        "title": "Summary",
-        "t": 203.904
+        "title": "Recap",
+        "t": 210.953
+      },
+      {
+        "title": "Back to the syringe",
+        "t": 236.491
       }
     ],
     "cues": [
       {
         "id": "c10-4-5-b:q",
-        "t": 172.354,
+        "t": 179.403,
         "prompt": "Zinc reacts with dilute acid, and hydrogen is collected. The total volume is $72\\ \\text{cm}^3$ at $60\\ \\text{s}$ and $93\\ \\text{cm}^3$ at $120\\ \\text{s}$. What is the mean rate between $60\\ \\text{s}$ and $120\\ \\text{s}$?",
         "choices": [
           "$0.35\\ \\text{cm}^3\\text{/s}$",
@@ -6278,7 +6418,7 @@
   "c10-4-5-c": {
     "lessonId": "c10-4-5",
     "title": "Rates of Reaction, Part 3: Collision Theory",
-    "duration": 279,
+    "duration": 297,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6287,37 +6427,41 @@
       },
       {
         "title": "Collisions",
-        "t": 24.697
+        "t": 24.132
       },
       {
         "title": "Concentration and pressure",
-        "t": 75.324
+        "t": 74.76
       },
       {
         "title": "Cold and hot",
-        "t": 110.944
+        "t": 110.38
       },
       {
         "title": "Temperature and catalysts",
-        "t": 133.678
+        "t": 133.114
       },
       {
         "title": "Five factors",
-        "t": 178.656
+        "t": 178.092
       },
       {
         "title": "Your turn",
-        "t": 208.938
+        "t": 208.374
       },
       {
-        "title": "Summary",
-        "t": 247.823
+        "title": "Recap",
+        "t": 247.259
+      },
+      {
+        "title": "Back to the fridge",
+        "t": 273.386
       }
     ],
     "cues": [
       {
         "id": "c10-4-5-c:q",
-        "t": 221.27,
+        "t": 220.706,
         "prompt": "Which change makes the particles collide more often **and** makes more of their collisions have at least the activation energy?",
         "choices": [
           "Increasing the concentration of a solution",
@@ -6333,7 +6477,7 @@
   "c10-4-5-d": {
     "lessonId": "c10-4-5",
     "title": "Rates of Reaction, Part 4: Surface Area and Comparing Experiments",
-    "duration": 264,
+    "duration": 290,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6342,37 +6486,41 @@
       },
       {
         "title": "Surface area",
-        "t": 23.197
+        "t": 24.206
       },
       {
         "title": "Lump or pieces, side by side",
-        "t": 57.538
+        "t": 58.547
       },
       {
         "title": "Powder or lumps?",
-        "t": 85.118
+        "t": 86.127
       },
       {
         "title": "Hotter particles are not bigger",
-        "t": 123.949
+        "t": 124.958
       },
       {
         "title": "Which is fastest?",
-        "t": 147.756
+        "t": 148.765
       },
       {
         "title": "Your turn",
-        "t": 197.276
+        "t": 198.885
       },
       {
-        "title": "Summary",
-        "t": 231.995
+        "title": "Recap",
+        "t": 233.604
+      },
+      {
+        "title": "Back to the log",
+        "t": 262.377
       }
     ],
     "cues": [
       {
         "id": "c10-4-5-d:q",
-        "t": 209.537,
+        "t": 211.146,
         "prompt": "Four experiments use the same mass of marble and the same volume of hydrochloric acid. Which has the fastest rate at the start?",
         "choices": [
           "lumps, $2.0\\ \\text{mol/L}$ acid, $40^\\circ\\text{C}$",
@@ -6388,7 +6536,7 @@
   "c10-5-1": {
     "lessonId": "c10-5-1",
     "title": "The Mole and Molar Mass, Part 1: Counting with the Mole",
-    "duration": 306,
+    "duration": 324,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6397,37 +6545,41 @@
       },
       {
         "title": "Atoms react one by one",
-        "t": 34.224
+        "t": 28.898
       },
       {
         "title": "Counting in bundles",
-        "t": 66.352
+        "t": 61.026
       },
       {
         "title": "Atoms, molecules and formula units",
-        "t": 110.791
+        "t": 105.465
       },
       {
         "title": "Moles to particles",
-        "t": 147.505
+        "t": 142.779
       },
       {
         "title": "Moles to molecules",
-        "t": 182.173
+        "t": 177.447
       },
       {
         "title": "Your turn",
-        "t": 236.685
+        "t": 231.959
       },
       {
-        "title": "Summary",
-        "t": 268.764
+        "title": "Recap",
+        "t": 264.038
+      },
+      {
+        "title": "Back to the drop",
+        "t": 293.96
       }
     ],
     "cues": [
       {
         "id": "c10-5-1:q",
-        "t": 243.242,
+        "t": 238.516,
         "prompt": "How many atoms are in $3.0\\ \\text{mol}$ of iron, $\\ce{Fe}$? One mole holds $6.02 \\times 10^{23}$ particles.",
         "choices": [
           "$2.01 \\times 10^{23}$",
@@ -6443,7 +6595,7 @@
   "c10-5-1-b": {
     "lessonId": "c10-5-1",
     "title": "The Mole and Molar Mass, Part 2: Particles to Moles, Atoms in Molecules",
-    "duration": 298,
+    "duration": 336,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6452,41 +6604,45 @@
       },
       {
         "title": "Splitting water, up close",
-        "t": 19.099
+        "t": 30.018
       },
       {
         "title": "Particles to moles",
-        "t": 47.834
+        "t": 58.753
       },
       {
         "title": "On a calculator",
-        "t": 90.094
+        "t": 101.013
       },
       {
         "title": "Atoms inside molecules",
-        "t": 124.488
+        "t": 135.407
       },
       {
         "title": "Hydrogen atoms in water",
-        "t": 152.996
+        "t": 163.915
       },
       {
         "title": "Molecules or atoms?",
-        "t": 197.21
+        "t": 208.129
       },
       {
         "title": "Your turn",
-        "t": 231.172
+        "t": 242.091
       },
       {
-        "title": "Summary",
-        "t": 267.172
+        "title": "Recap",
+        "t": 278.091
+      },
+      {
+        "title": "Back to the water",
+        "t": 303.587
       }
     ],
     "cues": [
       {
         "id": "c10-5-1-b:q",
-        "t": 241.829,
+        "t": 252.748,
         "prompt": "How many atoms in total are in $0.5\\ \\text{mol}$ of carbon dioxide, $\\ce{CO2}$? One mole holds $6.02 \\times 10^{23}$ particles.",
         "choices": [
           "$3.01 \\times 10^{23}$",
@@ -6502,7 +6658,7 @@
   "c10-5-1-c": {
     "lessonId": "c10-5-1",
     "title": "The Mole and Molar Mass, Part 3: Molar Mass",
-    "duration": 281,
+    "duration": 314,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6511,37 +6667,41 @@
       },
       {
         "title": "The mass of a molecule",
-        "t": 20.667
+        "t": 29.502
       },
       {
         "title": "Molar mass",
-        "t": 48.776
+        "t": 57.611
       },
       {
         "title": "Water",
-        "t": 104.391
+        "t": 113.827
       },
       {
         "title": "Carbon dioxide",
-        "t": 140.312
+        "t": 149.748
       },
       {
         "title": "Sulfuric acid",
-        "t": 170.051
+        "t": 179.487
       },
       {
         "title": "Your turn",
-        "t": 210.691
+        "t": 220.127
       },
       {
-        "title": "Summary",
-        "t": 249.2
+        "title": "Recap",
+        "t": 258.636
+      },
+      {
+        "title": "Back to the two moles",
+        "t": 284.369
       }
     ],
     "cues": [
       {
         "id": "c10-5-1-c:q",
-        "t": 220.356,
+        "t": 229.792,
         "prompt": "What is the molar mass of ammonia, $\\ce{NH3}$, to the nearest tenth? Use N $14.0\\ \\text{g/mol}$ and H $1.0\\ \\text{g/mol}$.",
         "choices": [
           "$17.0\\ \\text{g/mol}$",
@@ -6557,7 +6717,7 @@
   "c10-5-1-d": {
     "lessonId": "c10-5-1",
     "title": "The Mole and Molar Mass, Part 4: Brackets in Formulas",
-    "duration": 287,
+    "duration": 324,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6566,37 +6726,41 @@
       },
       {
         "title": "A bracket, up close",
-        "t": 20.88
+        "t": 28.698
       },
       {
         "title": "Reading a bracket",
-        "t": 48.456
+        "t": 56.274
       },
       {
         "title": "Calcium hydroxide",
-        "t": 86.692
+        "t": 94.51
       },
       {
         "title": "Ammonium sulfate",
-        "t": 128.371
+        "t": 136.189
       },
       {
         "title": "The bracket multiplies everything",
-        "t": 175.099
+        "t": 182.917
       },
       {
         "title": "Your turn",
-        "t": 208.528
+        "t": 216.346
       },
       {
-        "title": "Summary",
-        "t": 246.41
+        "title": "Recap",
+        "t": 254.228
+      },
+      {
+        "title": "Back to the fertilizer",
+        "t": 293.154
       }
     ],
     "cues": [
       {
         "id": "c10-5-1-d:q",
-        "t": 218.631,
+        "t": 226.449,
         "prompt": "What is the molar mass of magnesium hydroxide, $\\ce{Mg(OH)2}$, to the nearest tenth? Use Mg $24.3\\ \\text{g/mol}$, O $16.0\\ \\text{g/mol}$ and H $1.0\\ \\text{g/mol}$.",
         "choices": [
           "$41.3\\ \\text{g/mol}$",
@@ -6612,7 +6776,7 @@
   "c10-5-2": {
     "lessonId": "c10-5-2",
     "title": "Moles, Mass and Particles, Part 1: Mass and Moles",
-    "duration": 254,
+    "duration": 268,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6621,37 +6785,41 @@
       },
       {
         "title": "One water molecule, up close",
-        "t": 30.612
+        "t": 25.909
       },
       {
         "title": "Amount of substance",
-        "t": 57.265
+        "t": 52.562
       },
       {
         "title": "Mass to moles",
-        "t": 91.163
+        "t": 86.46
       },
       {
         "title": "Moles to mass",
-        "t": 125.309
+        "t": 120.607
       },
       {
         "title": "Let the units decide",
-        "t": 156.131
+        "t": 151.429
       },
       {
         "title": "Your turn",
-        "t": 188.29
+        "t": 183.588
       },
       {
-        "title": "Summary",
-        "t": 226.801
+        "title": "Recap",
+        "t": 222.099
+      },
+      {
+        "title": "Back to the water",
+        "t": 241.582
       }
     ],
     "cues": [
       {
         "id": "c10-5-2:q",
-        "t": 201.786,
+        "t": 197.084,
         "prompt": "How many moles are in $88.0\\ \\text{g}$ of carbon dioxide, $\\ce{CO2}$? The molar mass of carbon dioxide is $44.0\\ \\text{g/mol}$.",
         "choices": [
           "$0.50\\ \\text{mol}$",
@@ -6667,7 +6835,7 @@
   "c10-5-2-b": {
     "lessonId": "c10-5-2",
     "title": "Moles, Mass and Particles, Part 2: From Mass to Particles",
-    "duration": 253,
+    "duration": 285,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6676,33 +6844,37 @@
       },
       {
         "title": "One methane molecule, up close",
-        "t": 17.504
+        "t": 26.368
       },
       {
         "title": "Molar mass first",
-        "t": 46.569
+        "t": 55.433
       },
       {
         "title": "Mass to particles",
-        "t": 91.1
+        "t": 99.964
       },
       {
         "title": "Go through moles",
-        "t": 144.221
+        "t": 153.085
       },
       {
         "title": "Your turn",
-        "t": 174.82
+        "t": 183.684
       },
       {
-        "title": "Summary",
-        "t": 216.891
+        "title": "Recap",
+        "t": 225.755
+      },
+      {
+        "title": "Back to the methane",
+        "t": 256.978
       }
     ],
     "cues": [
       {
         "id": "c10-5-2-b:q",
-        "t": 187.416,
+        "t": 196.28,
         "prompt": "How many atoms are in $5.4\\ \\text{g}$ of aluminium, $\\ce{Al}$? Use the molar mass Al $27.0\\ \\text{g/mol}$, and $6.02 \\times 10^{23}$ particles per mole.",
         "choices": [
           "$1.20 \\times 10^{23}$",
@@ -6718,7 +6890,7 @@
   "c10-5-2-c": {
     "lessonId": "c10-5-2",
     "title": "Moles, Mass and Particles, Part 3: Mole Ratios",
-    "duration": 257,
+    "duration": 291,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6727,37 +6899,41 @@
       },
       {
         "title": "Counting molecules in a reaction",
-        "t": 18.766
+        "t": 32.18
       },
       {
         "title": "Coefficients count moles",
-        "t": 47.243
+        "t": 60.657
       },
       {
         "title": "The mole ratio",
-        "t": 84.63
+        "t": 98.644
       },
       {
         "title": "Making ammonia",
-        "t": 110.466
+        "t": 124.48
       },
       {
         "title": "Burning magnesium",
-        "t": 140.97
+        "t": 154.984
       },
       {
         "title": "Your turn",
-        "t": 185.051
+        "t": 199.065
       },
       {
-        "title": "Summary",
-        "t": 222.659
+        "title": "Recap",
+        "t": 236.673
+      },
+      {
+        "title": "Back to the factory",
+        "t": 265.433
       }
     ],
     "cues": [
       {
         "id": "c10-5-2-c:q",
-        "t": 200.862,
+        "t": 214.876,
         "prompt": "Methane burns in oxygen: $\\ce{CH4 + 2O2 -> CO2 + 2H2O}$. How many moles of $\\ce{O2}$ react with $3\\ \\text{mol}$ of $\\ce{CH4}$?",
         "choices": [
           "$1.5\\ \\text{mol}$",
@@ -6773,7 +6949,7 @@
   "c10-5-2-d": {
     "lessonId": "c10-5-2",
     "title": "Moles, Mass and Particles, Part 4: From Mass to Mass",
-    "duration": 255,
+    "duration": 293,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6782,33 +6958,37 @@
       },
       {
         "title": "Burning magnesium, up close",
-        "t": 19.539
+        "t": 30.719
       },
       {
         "title": "Three steps",
-        "t": 49.412
+        "t": 60.592
       },
       {
         "title": "Magnesium oxide from magnesium",
-        "t": 79.209
+        "t": 90.389
       },
       {
         "title": "Check with the conservation of mass",
-        "t": 135.359
+        "t": 146.54
       },
       {
         "title": "Your turn",
-        "t": 176.328
+        "t": 187.509
       },
       {
-        "title": "Summary",
-        "t": 221.478
+        "title": "Recap",
+        "t": 232.659
+      },
+      {
+        "title": "Back to the magnesium",
+        "t": 259.221
       }
     ],
     "cues": [
       {
         "id": "c10-5-2-d:q",
-        "t": 191.334,
+        "t": 202.515,
         "prompt": "Hydrogen burns in oxygen to make water: $\\ce{2H2 + O2 -> 2H2O}$. What mass of $\\ce{H2O}$ forms from $4.0\\ \\text{g}$ of $\\ce{H2}$? The molar masses are $\\ce{H2}$ $2.0\\ \\text{g/mol}$ and $\\ce{H2O}$ $18.0\\ \\text{g/mol}$.",
         "choices": [
           "$4.0\\ \\text{g}$",
@@ -6824,7 +7004,7 @@
   "c10-5-3": {
     "lessonId": "c10-5-3",
     "title": "Acids, Bases and the pH Scale, Part 1: Acids and Bases",
-    "duration": 251,
+    "duration": 278,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6833,37 +7013,41 @@
       },
       {
         "title": "Acids",
-        "t": 26.502
+        "t": 30.201
       },
       {
         "title": "An acid, up close",
-        "t": 54.954
+        "t": 58.653
       },
       {
         "title": "Bases and alkalis",
-        "t": 79.054
+        "t": 82.753
       },
       {
         "title": "Everyday acids and bases",
-        "t": 114.448
+        "t": 118.147
       },
       {
         "title": "Never taste or touch",
-        "t": 154.974
+        "t": 159.273
       },
       {
         "title": "Your turn",
-        "t": 178.844
+        "t": 183.143
       },
       {
-        "title": "Summary",
-        "t": 214.165
+        "title": "Recap",
+        "t": 218.464
+      },
+      {
+        "title": "Back to the kitchen",
+        "t": 247.844
       }
     ],
     "cues": [
       {
         "id": "c10-5-3:q",
-        "t": 190.203,
+        "t": 194.502,
         "prompt": "Potassium hydroxide dissolves in water, forming hydroxide ions, $\\ce{OH-}$. What kind of substance is it?",
         "choices": [
           "An acid",
@@ -6879,7 +7063,7 @@
   "c10-5-3-b": {
     "lessonId": "c10-5-3",
     "title": "Acids, Bases and the pH Scale, Part 2: The pH Scale",
-    "duration": 280,
+    "duration": 310,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6888,41 +7072,45 @@
       },
       {
         "title": "The pH scale",
-        "t": 18.881
+        "t": 27.677
       },
       {
         "title": "Acidic, neutral or basic?",
-        "t": 62.229
+        "t": 71.025
       },
       {
         "title": "Putting solutions in order",
-        "t": 83.091
+        "t": 91.887
       },
       {
         "title": "Ten times for every step",
-        "t": 113.451
+        "t": 122.247
       },
       {
         "title": "Comparing two acids",
-        "t": 150.231
+        "t": 159.027
       },
       {
         "title": "Adding water, up close",
-        "t": 195.279
+        "t": 204.075
       },
       {
         "title": "Your turn",
-        "t": 220.853
+        "t": 229.649
       },
       {
-        "title": "Summary",
-        "t": 253.105
+        "title": "Recap",
+        "t": 261.901
+      },
+      {
+        "title": "Back to the lemon",
+        "t": 284.762
       }
     ],
     "cues": [
       {
         "id": "c10-5-3-b:q",
-        "t": 233.848,
+        "t": 242.644,
         "prompt": "Solution X has a pH of 3, and solution Y has a pH of 5. How many times more acidic is solution X than solution Y? Each change of 1 pH unit is a tenfold change in acidity.",
         "choices": [
           "$2$ times",
@@ -6938,7 +7126,7 @@
   "c10-5-3-c": {
     "lessonId": "c10-5-3",
     "title": "Acids, Bases and the pH Scale, Part 3: Indicators",
-    "duration": 238,
+    "duration": 264,
     "voice": "af_heart",
     "chapters": [
       {
@@ -6947,37 +7135,41 @@
       },
       {
         "title": "Litmus",
-        "t": 24.114
+        "t": 26.84
       },
       {
         "title": "Phenolphthalein",
-        "t": 46.403
+        "t": 49.129
       },
       {
         "title": "Phenolphthalein, up close",
-        "t": 68.404
+        "t": 71.13
       },
       {
         "title": "Universal indicator",
-        "t": 103.223
+        "t": 105.949
       },
       {
         "title": "Predicting colours",
-        "t": 142.133
+        "t": 144.859
       },
       {
         "title": "Your turn",
-        "t": 171.429
+        "t": 174.155
       },
       {
-        "title": "Summary",
-        "t": 205.029
+        "title": "Recap",
+        "t": 207.755
+      },
+      {
+        "title": "Back to the solution",
+        "t": 235.595
       }
     ],
     "cues": [
       {
         "id": "c10-5-3-c:q",
-        "t": 181.815,
+        "t": 184.541,
         "prompt": "What colour is phenolphthalein when a few drops are added to a solution with a pH of 7?",
         "choices": [
           "Red",
@@ -6993,7 +7185,7 @@
   "c10-5-3-d": {
     "lessonId": "c10-5-3",
     "title": "Acids, Bases and the pH Scale, Part 4: Using Two Indicators",
-    "duration": 229,
+    "duration": 263,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7002,33 +7194,37 @@
       },
       {
         "title": "Colourless does not mean acidic",
-        "t": 18.656
+        "t": 29.765
       },
       {
         "title": "Water or acid, up close",
-        "t": 46.48
+        "t": 57.589
       },
       {
         "title": "Colour-change ranges",
-        "t": 89.013
+        "t": 100.122
       },
       {
         "title": "Two clues",
-        "t": 126.824
+        "t": 138.533
       },
       {
         "title": "Your turn",
-        "t": 161.288
+        "t": 172.997
       },
       {
-        "title": "Summary",
-        "t": 196.552
+        "title": "Recap",
+        "t": 208.261
+      },
+      {
+        "title": "Back to the solution",
+        "t": 234.663
       }
     ],
     "cues": [
       {
         "id": "c10-5-3-d:q",
-        "t": 171.959,
+        "t": 183.668,
         "prompt": "Bromothymol blue is yellow below pH 6.0 and blue above 7.6. Phenolphthalein is colourless below pH 8.2 and pink above 10.0. In a solution, bromothymol blue is blue and phenolphthalein is colourless. What is its pH?",
         "choices": [
           "pH between 7.6 and 8.2",
@@ -7044,7 +7240,7 @@
   "c10-5-4": {
     "lessonId": "c10-5-4",
     "title": "Neutralization, Part 1: Acids Meet Bases",
-    "duration": 249,
+    "duration": 273,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7053,33 +7249,37 @@
       },
       {
         "title": "Neutralization",
-        "t": 23.905
+        "t": 24.881
       },
       {
         "title": "Where the water comes from",
-        "t": 53.422
+        "t": 54.398
       },
       {
         "title": "Neutralization up close",
-        "t": 92.591
+        "t": 93.566
       },
       {
         "title": "Hydrochloric acid and sodium hydroxide",
-        "t": 140.353
+        "t": 141.328
       },
       {
         "title": "Your turn",
-        "t": 177.722
+        "t": 178.697
       },
       {
-        "title": "Summary",
-        "t": 211.871
+        "title": "Recap",
+        "t": 212.846
+      },
+      {
+        "title": "Back to the three things",
+        "t": 244.04
       }
     ],
     "cues": [
       {
         "id": "c10-5-4:q",
-        "t": 187.21,
+        "t": 188.185,
         "prompt": "Hydrochloric acid reacts with potassium hydroxide. What are the products?",
         "choices": [
           "Potassium chloride and water",
@@ -7095,7 +7295,7 @@
   "c10-5-4-b": {
     "lessonId": "c10-5-4",
     "title": "Neutralization, Part 2: Naming Salts",
-    "duration": 240,
+    "duration": 277,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7104,37 +7304,41 @@
       },
       {
         "title": "Two-part names",
-        "t": 17.893
+        "t": 30.001
       },
       {
         "title": "Where the two parts come from",
-        "t": 51.35
+        "t": 63.458
       },
       {
         "title": "Sulfuric acid and magnesium oxide",
-        "t": 84.711
+        "t": 96.819
       },
       {
         "title": "Working backwards",
-        "t": 119.525
+        "t": 131.633
       },
       {
         "title": "Chloride, not chlorine",
-        "t": 148.86
+        "t": 160.968
       },
       {
         "title": "Your turn",
-        "t": 176.055
+        "t": 188.163
       },
       {
-        "title": "Summary",
-        "t": 207.722
+        "title": "Recap",
+        "t": 219.83
+      },
+      {
+        "title": "Back to the salt",
+        "t": 248.093
       }
     ],
     "cues": [
       {
         "id": "c10-5-4-b:q",
-        "t": 185.438,
+        "t": 197.546,
         "prompt": "Which salt forms when sulfuric acid reacts with potassium hydroxide?",
         "choices": [
           "Potassium sulfur",
@@ -7150,7 +7354,7 @@
   "c10-5-4-c": {
     "lessonId": "c10-5-4",
     "title": "Neutralization, Part 3: Formulas of Salts",
-    "duration": 257,
+    "duration": 288,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7159,33 +7363,37 @@
       },
       {
         "title": "A salt crystal forming",
-        "t": 22.927
+        "t": 30.162
       },
       {
         "title": "Ions in salts",
-        "t": 68.198
+        "t": 75.433
       },
       {
         "title": "Calcium nitrate",
-        "t": 97.699
+        "t": 104.934
       },
       {
         "title": "Sodium sulfate",
-        "t": 139.409
+        "t": 146.645
       },
       {
         "title": "Your turn",
-        "t": 181.055
+        "t": 188.291
       },
       {
-        "title": "Summary",
-        "t": 215.555
+        "title": "Recap",
+        "t": 222.791
+      },
+      {
+        "title": "Back to calcium nitrate",
+        "t": 256.249
       }
     ],
     "cues": [
       {
         "id": "c10-5-4-c:q",
-        "t": 191.19,
+        "t": 198.426,
         "prompt": "Potassium hydroxide reacts with sulfuric acid. What is the formula of the salt? The ions are potassium, $\\ce{K+}$, and sulfate, $\\ce{SO4^2-}$.",
         "choices": [
           "$\\ce{KSO4}$",
@@ -7201,7 +7409,7 @@
   "c10-5-4-d": {
     "lessonId": "c10-5-4",
     "title": "Neutralization, Part 4: Carbonates and Neutralizing Safely",
-    "duration": 283,
+    "duration": 316,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7210,37 +7418,41 @@
       },
       {
         "title": "A carbonate fizzing",
-        "t": 22.223
+        "t": 29.875
       },
       {
         "title": "Acids and metal carbonates",
-        "t": 45.315
+        "t": 52.967
       },
       {
         "title": "Calcium carbonate and hydrochloric acid",
-        "t": 81.187
+        "t": 88.839
       },
       {
         "title": "Making a neutral solution",
-        "t": 117.349
+        "t": 125.001
       },
       {
         "title": "Spills and splashes",
-        "t": 175.805
+        "t": 183.457
       },
       {
         "title": "Your turn",
-        "t": 214.003
+        "t": 221.655
       },
       {
-        "title": "Summary",
-        "t": 248.241
+        "title": "Recap",
+        "t": 255.893
+      },
+      {
+        "title": "Back to the chalk",
+        "t": 285.258
       }
     ],
     "cues": [
       {
         "id": "c10-5-4-d:q",
-        "t": 226.515,
+        "t": 234.167,
         "prompt": "A little dilute hydrochloric acid is spilled on the bench. After telling the teacher, what is the safest way to deal with it?",
         "choices": [
           "Pour concentrated sodium hydroxide on it.",
@@ -7256,7 +7468,7 @@
   "c20-1-1": {
     "lessonId": "c20-1-1",
     "title": "Atoms, Ions and the Periodic Table, Part 1: Inside an Atom",
-    "duration": 260,
+    "duration": 288,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7265,33 +7477,37 @@
       },
       {
         "title": "Three particles",
-        "t": 25.312
+        "t": 30.909
       },
       {
         "title": "Atomic number and mass number",
-        "t": 66.151
+        "t": 71.748
       },
       {
         "title": "Isotopes",
-        "t": 102.416
+        "t": 108.013
       },
       {
         "title": "Counting particles",
-        "t": 147.003
+        "t": 152.6
       },
       {
         "title": "Your turn",
-        "t": 192.205
+        "t": 197.802
       },
       {
-        "title": "Summary",
-        "t": 225.99
+        "title": "Recap",
+        "t": 231.587
+      },
+      {
+        "title": "Back to chlorine",
+        "t": 259.311
       }
     ],
     "cues": [
       {
         "id": "c20-1-1:q",
-        "t": 203.146,
+        "t": 208.743,
         "prompt": "How many neutrons are in an atom of $\\ce{^{63}_{29}Cu}$?",
         "choices": [
           "$29$",
@@ -7362,7 +7578,7 @@
   "c20-1-1-c": {
     "lessonId": "c20-1-1",
     "title": "Atoms, Ions and the Periodic Table, Part 3: How Atoms Become Ions",
-    "duration": 260,
+    "duration": 284,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7371,33 +7587,37 @@
       },
       {
         "title": "A stable octet",
-        "t": 23.041
+        "t": 24.609
       },
       {
         "title": "Metals lose electrons",
-        "t": 65.563
+        "t": 67.131
       },
       {
         "title": "Non-metals gain electrons",
-        "t": 105.233
+        "t": 106.801
       },
       {
         "title": "The charge from the group",
-        "t": 144.041
+        "t": 145.609
       },
       {
         "title": "Your turn",
-        "t": 185.872
+        "t": 187.44
       },
       {
-        "title": "Summary",
-        "t": 217.081
+        "title": "Recap",
+        "t": 218.649
+      },
+      {
+        "title": "Back to the three elements",
+        "t": 257.115
       }
     ],
     "cues": [
       {
         "id": "c20-1-1-c:q",
-        "t": 194.238,
+        "t": 195.806,
         "prompt": "Barium is a metal in group $2$. Which ion does barium form?",
         "choices": [
           "$\\ce{Ba^2+}$",
@@ -7413,7 +7633,7 @@
   "c20-1-1-d": {
     "lessonId": "c20-1-1",
     "title": "Atoms, Ions and the Periodic Table, Part 4: Naming Ions and Counting Electrons",
-    "duration": 258,
+    "duration": 288,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7422,33 +7642,37 @@
       },
       {
         "title": "Predicting two ions",
-        "t": 21.44
+        "t": 28.466
       },
       {
         "title": "Names and charges",
-        "t": 68.213
+        "t": 75.239
       },
       {
         "title": "Counting electrons in an ion",
-        "t": 109.289
+        "t": 116.315
       },
       {
         "title": "A negative charge adds electrons",
-        "t": 151.687
+        "t": 158.713
       },
       {
         "title": "Your turn",
-        "t": 180.123
+        "t": 187.149
       },
       {
-        "title": "Summary",
-        "t": 216.895
+        "title": "Recap",
+        "t": 223.921
+      },
+      {
+        "title": "Back to the two ions",
+        "t": 258.238
       }
     ],
     "cues": [
       {
         "id": "c20-1-1-d:q",
-        "t": 191.558,
+        "t": 198.584,
         "prompt": "How many electrons does the ion $\\ce{N^3-}$ have? (Nitrogen, atomic number $7$.)",
         "choices": [
           "$4$",
@@ -7464,7 +7688,7 @@
   "c20-1-2": {
     "lessonId": "c20-1-2",
     "title": "Ionic Compounds, Part 1: Ionic Bonds and Formulas",
-    "duration": 290,
+    "duration": 315,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7473,37 +7697,41 @@
       },
       {
         "title": "Electron transfer",
-        "t": 24.441
+        "t": 26.243
       },
       {
         "title": "Electron transfer, up close",
-        "t": 65.726
+        "t": 67.528
       },
       {
         "title": "A crystal lattice",
-        "t": 94.367
+        "t": 96.169
       },
       {
         "title": "Writing formulas",
-        "t": 140.686
+        "t": 142.488
       },
       {
         "title": "Use the fewest ions",
-        "t": 189.938
+        "t": 191.74
       },
       {
         "title": "Your turn",
-        "t": 218.524
+        "t": 220.326
       },
       {
-        "title": "Summary",
-        "t": 252.916
+        "title": "Recap",
+        "t": 254.718
+      },
+      {
+        "title": "Back to the salt",
+        "t": 286.85
       }
     ],
     "cues": [
       {
         "id": "c20-1-2:q",
-        "t": 231.108,
+        "t": 232.91,
         "prompt": "Calcium forms $\\ce{Ca^2+}$ and nitrogen forms the nitride ion, $\\ce{N^3-}$. What is the formula of calcium nitride?",
         "choices": [
           "$\\ce{CaN}$",
@@ -7519,7 +7747,7 @@
   "c20-1-2-b": {
     "lessonId": "c20-1-2",
     "title": "Ionic Compounds, Part 2: Polyatomic Ions",
-    "duration": 279,
+    "duration": 309,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7528,37 +7756,41 @@
       },
       {
         "title": "Ions made of several atoms",
-        "t": 21.87
+        "t": 27.343
       },
       {
         "title": "Some common ones",
-        "t": 54.285
+        "t": 59.758
       },
       {
         "title": "Patterns in the names",
-        "t": 78.309
+        "t": 83.782
       },
       {
         "title": "Calcium hydroxide, up close",
-        "t": 122.05
+        "t": 127.522
       },
       {
         "title": "Brackets for more than one",
-        "t": 153.306
+        "t": 158.778
       },
       {
         "title": "Your turn",
-        "t": 207.465
+        "t": 212.937
       },
       {
-        "title": "Summary",
-        "t": 242.179
+        "title": "Recap",
+        "t": 247.651
+      },
+      {
+        "title": "Back to baking soda",
+        "t": 280.583
       }
     ],
     "cues": [
       {
         "id": "c20-1-2-b:q",
-        "t": 219.696,
+        "t": 225.168,
         "prompt": "Aluminium forms $\\ce{Al^3+}$, and sulfate is $\\ce{SO4^2-}$. What is the formula of aluminium sulfate?",
         "choices": [
           "$\\ce{Al2(SO4)3}$",
@@ -7574,7 +7806,7 @@
   "c20-1-2-c": {
     "lessonId": "c20-1-2",
     "title": "Ionic Compounds, Part 3: Naming and Roman Numerals",
-    "duration": 275,
+    "duration": 308,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7583,37 +7815,41 @@
       },
       {
         "title": "Cation first, then anion",
-        "t": 19.965
+        "t": 28.807
       },
       {
         "title": "Metals with more than one charge",
-        "t": 62.453
+        "t": 71.295
       },
       {
         "title": "Finding the charge",
-        "t": 106.026
+        "t": 114.867
       },
       {
         "title": "Iron(II) and iron(III), up close",
-        "t": 144.052
+        "t": 153.493
       },
       {
         "title": "A charge, not a count",
-        "t": 179.332
+        "t": 188.773
       },
       {
         "title": "Your turn",
-        "t": 213.184
+        "t": 222.625
       },
       {
-        "title": "Summary",
-        "t": 245.253
+        "title": "Recap",
+        "t": 254.694
+      },
+      {
+        "title": "Back to the two oxides",
+        "t": 279.384
       }
     ],
     "cues": [
       {
         "id": "c20-1-2-c:q",
-        "t": 223.623,
+        "t": 233.064,
         "prompt": "Name the compound $\\ce{SnO2}$. Include the charge of the metal ion as a Roman numeral.",
         "choices": [
           "tin oxide",
@@ -7629,7 +7865,7 @@
   "c20-1-2-d": {
     "lessonId": "c20-1-2",
     "title": "Ionic Compounds, Part 4: Properties of Ionic Compounds",
-    "duration": 306,
+    "duration": 336,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7638,45 +7874,49 @@
       },
       {
         "title": "High melting points",
-        "t": 24.263
+        "t": 29.764
       },
       {
         "title": "Hard but brittle",
-        "t": 57.98
+        "t": 63.481
       },
       {
         "title": "Conducting electricity",
-        "t": 87.372
+        "t": 93.473
       },
       {
         "title": "Molten salt, up close",
-        "t": 110.107
+        "t": 116.208
       },
       {
         "title": "Dissolving, up close",
-        "t": 147.499
+        "t": 153.6
       },
       {
         "title": "Ionic, molecular or metal?",
-        "t": 167.042
+        "t": 173.143
       },
       {
         "title": "Which kind of substance?",
-        "t": 202.998
+        "t": 209.099
       },
       {
         "title": "Your turn",
-        "t": 236.381
+        "t": 242.482
       },
       {
-        "title": "Summary",
-        "t": 267.552
+        "title": "Recap",
+        "t": 273.653
+      },
+      {
+        "title": "Back to the salt",
+        "t": 305.527
       }
     ],
     "cues": [
       {
         "id": "c20-1-2-d:q",
-        "t": 246.299,
+        "t": 252.4,
         "prompt": "Potassium bromide, $\\ce{KBr}$, is an ionic compound. Which property would you expect it to have?",
         "choices": [
           "It conducts electricity as a solid.",
@@ -7692,7 +7932,7 @@
   "c20-1-3": {
     "lessonId": "c20-1-3",
     "title": "Molecular Compounds and Acids, Part 1: Covalent Bonds and Molecules",
-    "duration": 250,
+    "duration": 266,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7701,33 +7941,37 @@
       },
       {
         "title": "Sharing electrons, up close",
-        "t": 31.666
+        "t": 27.12
       },
       {
         "title": "Sharing electrons",
-        "t": 61.638
+        "t": 57.092
       },
       {
         "title": "Molecules",
-        "t": 98.085
+        "t": 94.139
       },
       {
         "title": "Elements made of molecules",
-        "t": 136.949
+        "t": 133.003
       },
       {
         "title": "Your turn",
-        "t": 181.635
+        "t": 177.689
       },
       {
-        "title": "Summary",
-        "t": 215.685
+        "title": "Recap",
+        "t": 211.739
+      },
+      {
+        "title": "Back to water",
+        "t": 240.512
       }
     ],
     "cues": [
       {
         "id": "c20-1-3:q",
-        "t": 190.101,
+        "t": 186.155,
         "prompt": "Which formula shows the element bromine, as it exists on its own?",
         "choices": [
           "$\\ce{Br2}$",
@@ -7743,7 +7987,7 @@
   "c20-1-3-b": {
     "lessonId": "c20-1-3",
     "title": "Molecular Compounds and Acids, Part 2: Naming with Prefixes",
-    "duration": 269,
+    "duration": 299,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7752,37 +7996,41 @@
       },
       {
         "title": "Two nitrogen oxides",
-        "t": 18.49
+        "t": 26.448
       },
       {
         "title": "Prefixes count atoms",
-        "t": 50.545
+        "t": 58.503
       },
       {
         "title": "Three rules",
-        "t": 88.797
+        "t": 96.755
       },
       {
         "title": "More examples",
-        "t": 138.697
+        "t": 146.655
       },
       {
         "title": "Molecular names only",
-        "t": 174.488
+        "t": 182.446
       },
       {
         "title": "Your turn",
-        "t": 202.512
+        "t": 210.47
       },
       {
-        "title": "Summary",
-        "t": 235.266
+        "title": "Recap",
+        "t": 243.224
+      },
+      {
+        "title": "Back to the four oxides",
+        "t": 269.28
       }
     ],
     "cues": [
       {
         "id": "c20-1-3-b:q",
-        "t": 209.95,
+        "t": 217.908,
         "prompt": "Name the molecular compound $\\ce{Cl2O7}$.",
         "choices": [
           "chlorine heptaoxide",
@@ -7798,7 +8046,7 @@
   "c20-1-3-c": {
     "lessonId": "c20-1-3",
     "title": "Molecular Compounds and Acids, Part 3: Formulas and Common Names",
-    "duration": 241,
+    "duration": 267,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7807,37 +8055,41 @@
       },
       {
         "title": "Ammonia, atom by atom",
-        "t": 19.672
+        "t": 25.238
       },
       {
         "title": "From name to formula",
-        "t": 45.876
+        "t": 51.442
       },
       {
         "title": "Never simplify",
-        "t": 84.636
+        "t": 90.202
       },
       {
         "title": "Common names",
-        "t": 116.294
+        "t": 121.86
       },
       {
         "title": "Alcohols and ozone",
-        "t": 158.34
+        "t": 163.906
       },
       {
         "title": "Your turn",
-        "t": 187.322
+        "t": 192.888
       },
       {
-        "title": "Summary",
-        "t": 216.273
+        "title": "Recap",
+        "t": 221.839
+      },
+      {
+        "title": "Back to the name",
+        "t": 243.757
       }
     ],
     "cues": [
       {
         "id": "c20-1-3-c:q",
-        "t": 194.837,
+        "t": 200.403,
         "prompt": "What is the formula of tetraphosphorus trisulfide?",
         "choices": [
           "$\\ce{P3S4}$",
@@ -7853,7 +8105,7 @@
   "c20-1-3-d": {
     "lessonId": "c20-1-3",
     "title": "Molecular Compounds and Acids, Part 4: Naming Acids",
-    "duration": 281,
+    "duration": 315,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7862,37 +8114,41 @@
       },
       {
         "title": "An acid in water, up close",
-        "t": 18.835
+        "t": 31.042
       },
       {
         "title": "What is an acid?",
-        "t": 47.634
+        "t": 59.841
       },
       {
         "title": "Classical names",
-        "t": 88.369
+        "t": 100.576
       },
       {
         "title": "Two examples",
-        "t": 133.817
+        "t": 146.024
       },
       {
         "title": "IUPAC names",
-        "t": 170.347
+        "t": 182.554
       },
       {
         "title": "Your turn",
-        "t": 212.532
+        "t": 224.739
       },
       {
-        "title": "Summary",
-        "t": 246.867
+        "title": "Recap",
+        "t": 259.074
+      },
+      {
+        "title": "Back to the stomach acid",
+        "t": 285.745
       }
     ],
     "cues": [
       {
         "id": "c20-1-3-d:q",
-        "t": 219.895,
+        "t": 232.102,
         "prompt": "What is the classical name of $\\ce{HNO2(aq)}$?",
         "choices": [
           "nitric acid",
@@ -7908,7 +8164,7 @@
   "c20-1-4": {
     "lessonId": "c20-1-4",
     "title": "Electronegativity and Bond Types, Part 1: Electronegativity",
-    "duration": 262,
+    "duration": 287,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7917,33 +8173,37 @@
       },
       {
         "title": "A tug-of-war",
-        "t": 28.773
+        "t": 30.257
       },
       {
         "title": "The values",
-        "t": 70.848
+        "t": 72.332
       },
       {
         "title": "Trends in the table",
-        "t": 103.201
+        "t": 104.685
       },
       {
         "title": "Using the trends",
-        "t": 156.428
+        "t": 157.912
       },
       {
         "title": "Your turn",
-        "t": 192.731
+        "t": 194.215
       },
       {
-        "title": "Summary",
-        "t": 227.615
+        "title": "Recap",
+        "t": 229.099
+      },
+      {
+        "title": "Back to the tug-of-war",
+        "t": 258.227
       }
     ],
     "cues": [
       {
         "id": "c20-1-4:q",
-        "t": 206.866,
+        "t": 208.35,
         "prompt": "Using only the trends in the periodic table, which list puts fluorine, chlorine and bromine (all in group 17) in order of **increasing** electronegativity?",
         "choices": [
           "F, Cl, Br",
@@ -7959,7 +8219,7 @@
   "c20-1-4-b": {
     "lessonId": "c20-1-4",
     "title": "Electronegativity and Bond Types, Part 2: The Difference and Bond Types",
-    "duration": 255,
+    "duration": 284,
     "voice": "af_heart",
     "chapters": [
       {
@@ -7968,33 +8228,37 @@
       },
       {
         "title": "The electronegativity difference",
-        "t": 22.758
+        "t": 26.98
       },
       {
         "title": "Three kinds of bond",
-        "t": 71.186
+        "t": 75.408
       },
       {
         "title": "The rule",
-        "t": 114.146
+        "t": 118.368
       },
       {
         "title": "Two non-polar bonds",
-        "t": 152.702
+        "t": 156.924
       },
       {
         "title": "Your turn",
-        "t": 183.835
+        "t": 188.057
       },
       {
-        "title": "Summary",
-        "t": 217.851
+        "title": "Recap",
+        "t": 222.073
+      },
+      {
+        "title": "Back to the two chlorides",
+        "t": 253.574
       }
     ],
     "cues": [
       {
         "id": "c20-1-4-b:q",
-        "t": 196.848,
+        "t": 201.07,
         "prompt": "Find $\\Delta\\text{EN}$ for the N–H bond and classify it (N $3.0$, H $2.2$). Rule: below $0.5$ non-polar covalent, $0.5$ up to $1.7$ polar covalent, $1.7$ or more ionic.",
         "choices": [
           "$5.2$; ionic",
@@ -8010,7 +8274,7 @@
   "c20-1-4-c": {
     "lessonId": "c20-1-4",
     "title": "Electronegativity and Bond Types, Part 3: Partial Charges and the Continuum",
-    "duration": 248,
+    "duration": 283,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8019,33 +8283,37 @@
       },
       {
         "title": "Partial charges",
-        "t": 21.396
+        "t": 32.807
       },
       {
         "title": "The O–H bond",
-        "t": 62.941
+        "t": 74.352
       },
       {
         "title": "Where the delta minus goes",
-        "t": 101.276
+        "t": 112.687
       },
       {
         "title": "A continuum, not three boxes",
-        "t": 122.848
+        "t": 134.259
       },
       {
         "title": "Your turn",
-        "t": 183.113
+        "t": 194.524
       },
       {
-        "title": "Summary",
-        "t": 218.4
+        "title": "Recap",
+        "t": 229.811
+      },
+      {
+        "title": "Back to the O–H bond",
+        "t": 254.05
       }
     ],
     "cues": [
       {
         "id": "c20-1-4-c:q",
-        "t": 194.701,
+        "t": 206.112,
         "prompt": "Which shows the C–Cl bond correctly? (C $2.6$, Cl $3.2$; a difference from $0.5$ up to $1.7$ is polar covalent.)",
         "choices": [
           "$\\overset{\\delta+}{\\text{C}}\\text{–}\\overset{\\delta-}{\\text{Cl}}$",
@@ -8061,7 +8329,7 @@
   "c20-1-5": {
     "lessonId": "c20-1-5",
     "title": "Lewis Structures, Part 1: Counting Valence Electrons",
-    "duration": 255,
+    "duration": 269,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8070,37 +8338,41 @@
       },
       {
         "title": "Valence electrons from the group",
-        "t": 34.578
+        "t": 27.245
       },
       {
         "title": "Valence electrons, up close",
-        "t": 66.648
+        "t": 59.315
       },
       {
         "title": "Adding up a molecule",
-        "t": 89.409
+        "t": 82.076
       },
       {
         "title": "Ions: add or subtract",
-        "t": 121.559
+        "t": 114.226
       },
       {
         "title": "Getting the charge backwards",
-        "t": 161.366
+        "t": 154.033
       },
       {
         "title": "Your turn",
-        "t": 188.035
+        "t": 180.702
       },
       {
-        "title": "Summary",
-        "t": 223.635
+        "title": "Recap",
+        "t": 216.302
+      },
+      {
+        "title": "Back to water",
+        "t": 244.152
       }
     ],
     "cues": [
       {
         "id": "c20-1-5:q",
-        "t": 201.723,
+        "t": 194.39,
         "prompt": "How many valence electrons are in the sulfate ion, $\\ce{SO4^2-}$? (S and O are both in group 16.)",
         "choices": [
           "$28$",
@@ -8116,7 +8388,7 @@
   "c20-1-5-b": {
     "lessonId": "c20-1-5",
     "title": "Lewis Structures, Part 2: Bonding Pairs and Lone Pairs",
-    "duration": 238,
+    "duration": 267,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8125,33 +8397,37 @@
       },
       {
         "title": "Lewis structures",
-        "t": 20.75
+        "t": 28.061
       },
       {
         "title": "Water, up close",
-        "t": 64.12
+        "t": 71.431
       },
       {
         "title": "The octet rule",
-        "t": 87.077
+        "t": 94.388
       },
       {
         "title": "Why water is H₂O",
-        "t": 126.093
+        "t": 133.404
       },
       {
         "title": "Your turn",
-        "t": 161.552
+        "t": 168.863
       },
       {
-        "title": "Summary",
-        "t": 205.718
+        "title": "Recap",
+        "t": 213.029
+      },
+      {
+        "title": "Back to water",
+        "t": 240.366
       }
     ],
     "cues": [
       {
         "id": "c20-1-5-b:q",
-        "t": 180.269,
+        "t": 187.58,
         "prompt": "Hydrogen sulfide, $\\ce{H2S}$, has 8 valence electrons. In its Lewis structure, the sulfur atom forms a single bond with each hydrogen atom. How many bonding pairs and lone pairs does it have in all?",
         "choices": [
           "2 bonding pairs and 2 lone pairs",
@@ -8167,7 +8443,7 @@
   "c20-1-5-c": {
     "lessonId": "c20-1-5",
     "title": "Lewis Structures, Part 3: Drawing a Lewis Structure",
-    "duration": 278,
+    "duration": 319,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8176,37 +8452,41 @@
       },
       {
         "title": "Six steps",
-        "t": 16.68
+        "t": 30.72
       },
       {
         "title": "Phosphorus trichloride",
-        "t": 65.683
+        "t": 79.723
       },
       {
         "title": "More molecules",
-        "t": 124.555
+        "t": 138.595
       },
       {
         "title": "Ammonia, up close",
-        "t": 151.96
+        "t": 166
       },
       {
         "title": "Ions in brackets",
-        "t": 175.424
+        "t": 189.464
       },
       {
         "title": "Your turn",
-        "t": 204.679
+        "t": 219.319
       },
       {
-        "title": "Summary",
-        "t": 243.776
+        "title": "Recap",
+        "t": 258.416
+      },
+      {
+        "title": "Back to PCl₃",
+        "t": 286.462
       }
     ],
     "cues": [
       {
         "id": "c20-1-5-c:q",
-        "t": 219.187,
+        "t": 233.827,
         "prompt": "Chloroform, $\\ce{CHCl3}$, has carbon as its central atom, with single bonds only. (Valence electrons: C 4, H 1, Cl 7.) How many lone pairs are in its Lewis structure, in all?",
         "choices": [
           "$12$",
@@ -8222,7 +8502,7 @@
   "c20-1-5-d": {
     "lessonId": "c20-1-5",
     "title": "Lewis Structures, Part 4: Double and Triple Bonds",
-    "duration": 278,
+    "duration": 313,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8231,41 +8511,45 @@
       },
       {
         "title": "Carbon dioxide",
-        "t": 17.752
+        "t": 29.446
       },
       {
         "title": "Hydrogen cyanide",
-        "t": 62.021
+        "t": 73.715
       },
       {
         "title": "A double bond is two pairs",
-        "t": 108.659
+        "t": 120.353
       },
       {
         "title": "Double and triple bonds, up close",
-        "t": 134.723
+        "t": 146.417
       },
       {
         "title": "Molecules of two atoms",
-        "t": 157.806
+        "t": 169.5
       },
       {
         "title": "An exception: boron trifluoride",
-        "t": 186.879
+        "t": 199.173
       },
       {
         "title": "Your turn",
-        "t": 211.077
+        "t": 223.371
       },
       {
-        "title": "Summary",
-        "t": 247.923
+        "title": "Recap",
+        "t": 260.217
+      },
+      {
+        "title": "Back to carbon dioxide",
+        "t": 287.093
       }
     ],
     "cues": [
       {
         "id": "c20-1-5-d:q",
-        "t": 223.937,
+        "t": 236.231,
         "prompt": "Carbon disulfide, $\\ce{CS2}$, has carbon as its central atom. (Valence electrons: C 4, S 6.) How many bonding pairs and lone pairs are in its Lewis structure?",
         "choices": [
           "2 bonding pairs and 6 lone pairs",
@@ -8281,7 +8565,7 @@
   "c20-1-6": {
     "lessonId": "c20-1-6",
     "title": "Shapes of Molecules, Part 1: Electron Groups",
-    "duration": 257,
+    "duration": 271,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8290,33 +8574,37 @@
       },
       {
         "title": "VSEPR theory",
-        "t": 37.647
+        "t": 28.378
       },
       {
         "title": "Groups spreading out",
-        "t": 76.29
+        "t": 67.622
       },
       {
         "title": "Counting electron groups",
-        "t": 101.489
+        "t": 92.821
       },
       {
         "title": "A double bond is one group",
-        "t": 136.212
+        "t": 127.544
       },
       {
         "title": "Your turn",
-        "t": 179.428
+        "t": 170.76
       },
       {
-        "title": "Summary",
-        "t": 220.954
+        "title": "Recap",
+        "t": 212.286
+      },
+      {
+        "title": "Back to the flat drawing",
+        "t": 242.67
       }
     ],
     "cues": [
       {
         "id": "c20-1-6:q",
-        "t": 199.68,
+        "t": 191.012,
         "prompt": "The Lewis structure of hydrogen cyanide is $\\ce{H-C#N}$, with one lone pair on nitrogen and none on carbon. How many electron groups are around the central carbon atom?",
         "choices": [
           "$4$",
@@ -8332,7 +8620,7 @@
   "c20-1-6-b": {
     "lessonId": "c20-1-6",
     "title": "Shapes of Molecules, Part 2: Shapes With No Lone Pairs",
-    "duration": 268,
+    "duration": 304,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8341,41 +8629,45 @@
       },
       {
         "title": "Spreading out",
-        "t": 19.52
+        "t": 30.171
       },
       {
         "title": "Two groups: linear",
-        "t": 42.418
+        "t": 53.069
       },
       {
         "title": "Three groups: trigonal planar",
-        "t": 70.886
+        "t": 81.537
       },
       {
         "title": "Four groups: tetrahedral",
-        "t": 95.034
+        "t": 105.684
       },
       {
         "title": "Methanal",
-        "t": 137.625
+        "t": 148.275
       },
       {
         "title": "Two more rules",
-        "t": 171.155
+        "t": 181.805
       },
       {
         "title": "Your turn",
-        "t": 202.224
+        "t": 212.874
       },
       {
-        "title": "Summary",
-        "t": 236.268
+        "title": "Recap",
+        "t": 246.918
+      },
+      {
+        "title": "Back to the three molecules",
+        "t": 273.862
       }
     ],
     "cues": [
       {
         "id": "c20-1-6-b:q",
-        "t": 213.952,
+        "t": 224.602,
         "prompt": "In silane, $\\ce{SiH4}$, the central silicon atom has 4 bonded atoms and no lone pairs. About what is the bond angle?",
         "choices": [
           "$90^\\circ$",
@@ -8391,7 +8683,7 @@
   "c20-1-6-c": {
     "lessonId": "c20-1-6",
     "title": "Shapes of Molecules, Part 3: Lone Pairs Change the Shape",
-    "duration": 270,
+    "duration": 300,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8400,37 +8692,41 @@
       },
       {
         "title": "Lone pairs, up close",
-        "t": 20.685
+        "t": 24.149
       },
       {
         "title": "Ammonia: trigonal pyramidal",
-        "t": 49.647
+        "t": 53.111
       },
       {
         "title": "Water: V-shaped",
-        "t": 89.437
+        "t": 92.901
       },
       {
         "title": "Lone pairs squeeze the angles",
-        "t": 110.549
+        "t": 114.013
       },
       {
         "title": "Four steps",
-        "t": 155.55
+        "t": 159.014
       },
       {
         "title": "Your turn",
-        "t": 196.858
+        "t": 200.322
       },
       {
-        "title": "Summary",
-        "t": 232.584
+        "title": "Recap",
+        "t": 236.048
+      },
+      {
+        "title": "Back to the three molecules",
+        "t": 268.692
       }
     ],
     "cues": [
       {
         "id": "c20-1-6-c:q",
-        "t": 210.528,
+        "t": 213.992,
         "prompt": "In hydrogen sulfide, $\\ce{H2S}$, the central sulfur atom has 2 bonded atoms and 2 lone pairs. What is the shape of the molecule?",
         "choices": [
           "V-shaped (bent)",
@@ -8446,7 +8742,7 @@
   "c20-1-7": {
     "lessonId": "c20-1-7",
     "title": "Polar and Non-polar Molecules, Part 1: Polar Bonds and Dipoles",
-    "duration": 243,
+    "duration": 255,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8455,33 +8751,37 @@
       },
       {
         "title": "Polar bonds",
-        "t": 36.444
+        "t": 25.242
       },
       {
         "title": "Dipoles and polar molecules",
-        "t": 73.951
+        "t": 62.749
       },
       {
         "title": "Two atoms, up close",
-        "t": 114.508
+        "t": 103.906
       },
       {
         "title": "Molecules of two atoms",
-        "t": 138.79
+        "t": 128.188
       },
       {
         "title": "Your turn",
-        "t": 170.987
+        "t": 160.985
       },
       {
-        "title": "Summary",
-        "t": 207.191
+        "title": "Recap",
+        "t": 197.189
+      },
+      {
+        "title": "Back to the stream",
+        "t": 226.103
       }
     ],
     "cues": [
       {
         "id": "c20-1-7:q",
-        "t": 180.202,
+        "t": 170.2,
         "prompt": "Which of these molecules is polar? (Electronegativities: H $2.2$, Br $3.0$, O $3.4$.)",
         "choices": [
           "$\\ce{Br2}$",
@@ -8497,7 +8797,7 @@
   "c20-1-7-b": {
     "lessonId": "c20-1-7",
     "title": "Polar and Non-polar Molecules, Part 2: Shape Decides",
-    "duration": 304,
+    "duration": 335,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8506,37 +8806,41 @@
       },
       {
         "title": "Carbon dioxide",
-        "t": 18.036
+        "t": 25.293
       },
       {
         "title": "Water",
-        "t": 73.579
+        "t": 80.836
       },
       {
         "title": "Both molecules, up close",
-        "t": 117.105
+        "t": 124.362
       },
       {
         "title": "Symmetry",
-        "t": 158.284
+        "t": 165.541
       },
       {
         "title": "Three outer atoms, two shapes",
-        "t": 193.776
+        "t": 201.033
       },
       {
         "title": "Your turn",
-        "t": 230.381
+        "t": 237.638
       },
       {
-        "title": "Summary",
-        "t": 269.735
+        "title": "Recap",
+        "t": 276.992
+      },
+      {
+        "title": "Back to the two molecules",
+        "t": 305.43
       }
     ],
     "cues": [
       {
         "id": "c20-1-7-b:q",
-        "t": 243.994,
+        "t": 251.251,
         "prompt": "Phosphorus trichloride, $\\ce{PCl3}$, is trigonal pyramidal (P $2.2$, Cl $3.2$). Is it polar or non-polar, and why?",
         "choices": [
           "Polar: its pulls lean the same way, so they do not cancel.",
@@ -8552,7 +8856,7 @@
   "c20-1-7-c": {
     "lessonId": "c20-1-7",
     "title": "Polar and Non-polar Molecules, Part 3: Same Shape, Different Outer Atoms",
-    "duration": 247,
+    "duration": 279,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8561,33 +8865,37 @@
       },
       {
         "title": "Four tetrahedral molecules",
-        "t": 19.113
+        "t": 26.787
       },
       {
         "title": "Chloroform and carbon tetrachloride, up close",
-        "t": 62.067
+        "t": 69.741
       },
       {
         "title": "Chloroform",
-        "t": 91.964
+        "t": 99.638
       },
       {
         "title": "Linear and flat, but polar",
-        "t": 138.462
+        "t": 146.136
       },
       {
         "title": "Your turn",
-        "t": 178.784
+        "t": 187.058
       },
       {
-        "title": "Summary",
-        "t": 216.177
+        "title": "Recap",
+        "t": 224.451
+      },
+      {
+        "title": "Back to chloroform",
+        "t": 247.2
       }
     ],
     "cues": [
       {
         "id": "c20-1-7-c:q",
-        "t": 188.718,
+        "t": 196.992,
         "prompt": "Carbon tetrafluoride, $\\ce{CF4}$, and fluoromethane, $\\ce{CH3F}$, are both tetrahedral. (Electronegativities: H $2.2$, C $2.6$, F $4.0$.) Which of them is polar?",
         "choices": [
           "Both are polar.",
@@ -8603,7 +8911,7 @@
   "c20-1-7-d": {
     "lessonId": "c20-1-7",
     "title": "Polar and Non-polar Molecules, Part 4: Testing for Polar Molecules",
-    "duration": 272,
+    "duration": 299,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8612,37 +8920,41 @@
       },
       {
         "title": "Three questions",
-        "t": 18.697
+        "t": 23.174
       },
       {
         "title": "The stream test",
-        "t": 61.291
+        "t": 65.768
       },
       {
         "title": "The stream test, up close",
-        "t": 107.934
+        "t": 112.412
       },
       {
         "title": "Predicting the stream test",
-        "t": 138.188
+        "t": 142.666
       },
       {
         "title": "Like dissolves like",
-        "t": 176.046
+        "t": 180.524
       },
       {
         "title": "Your turn",
-        "t": 201.528
+        "t": 206.006
       },
       {
-        "title": "Summary",
-        "t": 239.994
+        "title": "Recap",
+        "t": 244.472
+      },
+      {
+        "title": "Back to the two liquids",
+        "t": 269.312
       }
     ],
     "cues": [
       {
         "id": "c20-1-7-d:q",
-        "t": 215.866,
+        "t": 220.344,
         "prompt": "A charged rod is held near thin streams of two liquids: phosphorus trichloride, $\\ce{PCl3}$ (trigonal pyramidal), and carbon tetrachloride, $\\ce{CCl4}$ (tetrahedral). Both have polar bonds. Which stream bends towards the rod?",
         "choices": [
           "Only the $\\ce{CCl4}$ stream",
@@ -8658,7 +8970,7 @@
   "c20-1-8": {
     "lessonId": "c20-1-8",
     "title": "Intermolecular Forces, Part 1: Forces Between Molecules",
-    "duration": 202,
+    "duration": 216,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8667,29 +8979,33 @@
       },
       {
         "title": "Inside and between",
-        "t": 41.694
+        "t": 32.693
       },
       {
         "title": "What boiling overcomes",
-        "t": 70.305
+        "t": 61.304
       },
       {
         "title": "Boiling point",
-        "t": 110.729
+        "t": 101.728
       },
       {
         "title": "Your turn",
-        "t": 141.584
+        "t": 132.583
       },
       {
-        "title": "Summary",
-        "t": 172.128
+        "title": "Recap",
+        "t": 163.127
+      },
+      {
+        "title": "Back to the two molecules",
+        "t": 188.374
       }
     ],
     "cues": [
       {
         "id": "c20-1-8:q",
-        "t": 148.566,
+        "t": 139.565,
         "prompt": "When liquid bromine, $\\ce{Br2}$, boils, what is overcome?",
         "choices": [
           "The covalent bonds inside the $\\ce{Br2}$ molecules",
@@ -8705,7 +9021,7 @@
   "c20-1-8-b": {
     "lessonId": "c20-1-8",
     "title": "Intermolecular Forces, Part 2: London and Dipole–Dipole Forces",
-    "duration": 273,
+    "duration": 304,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8714,37 +9030,41 @@
       },
       {
         "title": "Flickering dipoles",
-        "t": 22.103
+        "t": 26.578
       },
       {
         "title": "More electrons, stronger forces",
-        "t": 66.268
+        "t": 70.743
       },
       {
         "title": "Three halogens at room temperature",
-        "t": 113.481
+        "t": 118.556
       },
       {
         "title": "Dipole–dipole forces",
-        "t": 151.627
+        "t": 156.702
       },
       {
         "title": "Same electrons, different polarity",
-        "t": 180.899
+        "t": 185.974
       },
       {
         "title": "Your turn",
-        "t": 214.112
+        "t": 219.187
       },
       {
-        "title": "Summary",
-        "t": 247.065
+        "title": "Recap",
+        "t": 252.14
+      },
+      {
+        "title": "Back to iodine",
+        "t": 272.557
       }
     ],
     "cues": [
       {
         "id": "c20-1-8-b:q",
-        "t": 222.316,
+        "t": 227.391,
         "prompt": "Which has the higher boiling point, propane, $\\ce{C3H8}$, or methane, $\\ce{CH4}$, and why? (Atomic numbers: H 1, C 6.)",
         "choices": [
           "$\\ce{CH4}$: more electrons, so stronger London forces",
@@ -8760,7 +9080,7 @@
   "c20-1-8-c": {
     "lessonId": "c20-1-8",
     "title": "Intermolecular Forces, Part 3: Hydrogen Bonds",
-    "duration": 257,
+    "duration": 286,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8769,37 +9089,41 @@
       },
       {
         "title": "Hydrogen on N, O or F",
-        "t": 20.734
+        "t": 24.202
       },
       {
         "title": "Water and hydrogen sulfide",
-        "t": 61.959
+        "t": 65.427
       },
       {
         "title": "Up to four per water molecule",
-        "t": 93.395
+        "t": 96.863
       },
       {
         "title": "Not every hydrogen",
-        "t": 125.294
+        "t": 128.763
       },
       {
         "title": "The forces add up",
-        "t": 153.799
+        "t": 157.268
       },
       {
         "title": "Your turn",
-        "t": 191.355
+        "t": 195.424
       },
       {
-        "title": "Summary",
-        "t": 225.25
+        "title": "Recap",
+        "t": 229.319
+      },
+      {
+        "title": "Back to water",
+        "t": 256.732
       }
     ],
     "cues": [
       {
         "id": "c20-1-8-c:q",
-        "t": 200.92,
+        "t": 204.989,
         "prompt": "Which intermolecular forces act between molecules of methanol, $\\ce{CH3OH}$? (It is polar.)",
         "choices": [
           "London dispersion forces, dipole–dipole forces and hydrogen bonds",
@@ -8815,7 +9139,7 @@
   "c20-1-8-d": {
     "lessonId": "c20-1-8",
     "title": "Intermolecular Forces, Part 4: Comparing Boiling Points",
-    "duration": 297,
+    "duration": 329,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8824,41 +9148,45 @@
       },
       {
         "title": "Why water boils so high",
-        "t": 21.127
+        "t": 29.299
       },
       {
         "title": "Three questions in order",
-        "t": 67.594
+        "t": 75.766
       },
       {
         "title": "Pairs of substances",
-        "t": 105.88
+        "t": 114.052
       },
       {
         "title": "Methanol and ethane",
-        "t": 139.223
+        "t": 147.395
       },
       {
         "title": "Heating them side by side",
-        "t": 178.293
+        "t": 187.065
       },
       {
         "title": "Size still matters",
-        "t": 210.815
+        "t": 219.587
       },
       {
         "title": "Your turn",
-        "t": 232.748
+        "t": 241.52
       },
       {
-        "title": "Summary",
-        "t": 268.461
+        "title": "Recap",
+        "t": 277.233
+      },
+      {
+        "title": "Back to water",
+        "t": 298.812
       }
     ],
     "cues": [
       {
         "id": "c20-1-8-d:q",
-        "t": 242.683,
+        "t": 251.455,
         "prompt": "Which has the higher boiling point, $\\ce{HF}$ or $\\ce{HBr}$, and why? (Atomic numbers: H 1, F 9, Br 35.)",
         "choices": [
           "$\\ce{HBr}$: more electrons, so stronger London forces",
@@ -8874,7 +9202,7 @@
   "c20-2-1": {
     "lessonId": "c20-2-1",
     "title": "Gases and the Kinetic Molecular Theory, Part 1: The Properties of Gases",
-    "duration": 269,
+    "duration": 289,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8883,29 +9211,33 @@
       },
       {
         "title": "Four properties",
-        "t": 34.746
+        "t": 32.051
       },
       {
         "title": "A picture of a gas",
-        "t": 106.638
+        "t": 103.943
       },
       {
         "title": "Five ideas",
-        "t": 146.726
+        "t": 144.631
       },
       {
         "title": "Your turn",
-        "t": 207.685
+        "t": 205.59
       },
       {
-        "title": "Summary",
-        "t": 235.704
+        "title": "Recap",
+        "t": 233.609
+      },
+      {
+        "title": "Back to the perfume",
+        "t": 258.668
       }
     ],
     "cues": [
       {
         "id": "c20-2-1:q",
-        "t": 213.947,
+        "t": 211.852,
         "prompt": "Which property is shared by **every** gas?",
         "choices": [
           "It keeps its own volume.",
@@ -8921,7 +9253,7 @@
   "c20-2-1-b": {
     "lessonId": "c20-2-1",
     "title": "Gases and the Kinetic Molecular Theory, Part 2: Inside the Theory",
-    "duration": 266,
+    "duration": 286,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8930,37 +9262,41 @@
       },
       {
         "title": "Kinetic energy",
-        "t": 28.486
+        "t": 26.479
       },
       {
         "title": "Elastic collisions",
-        "t": 50.595
+        "t": 48.588
       },
       {
         "title": "An ideal gas",
-        "t": 95.557
+        "t": 93.55
       },
       {
         "title": "Mostly empty space",
-        "t": 118.928
+        "t": 116.921
       },
       {
         "title": "Misreading the theory",
-        "t": 165.146
+        "t": 163.139
       },
       {
         "title": "Your turn",
-        "t": 193.84
+        "t": 191.833
       },
       {
-        "title": "Summary",
-        "t": 226.435
+        "title": "Recap",
+        "t": 224.428
+      },
+      {
+        "title": "Back to the ball",
+        "t": 257.63
       }
     ],
     "cues": [
       {
         "id": "c20-2-1-b:q",
-        "t": 202.844,
+        "t": 200.837,
         "prompt": "Which statement is part of the kinetic molecular theory of an ideal gas?",
         "choices": [
           "Gas particles slow down a little every time they hit the walls, until they stop.",
@@ -8976,7 +9312,7 @@
   "c20-2-1-c": {
     "lessonId": "c20-2-1",
     "title": "Gases and the Kinetic Molecular Theory, Part 3: Explaining How Gases Behave",
-    "duration": 267,
+    "duration": 295,
     "voice": "af_heart",
     "chapters": [
       {
@@ -8985,33 +9321,37 @@
       },
       {
         "title": "Why a gas exerts pressure",
-        "t": 20.661
+        "t": 27.495
       },
       {
         "title": "Compressing a gas",
-        "t": 51.611
+        "t": 58.445
       },
       {
         "title": "Hotter and colder",
-        "t": 98.333
+        "t": 105.168
       },
       {
         "title": "Diffusion",
-        "t": 148.014
+        "t": 154.849
       },
       {
         "title": "Your turn",
-        "t": 196.365
+        "t": 203.2
       },
       {
-        "title": "Summary",
-        "t": 231.038
+        "title": "Recap",
+        "t": 237.873
+      },
+      {
+        "title": "Back to the can",
+        "t": 266.941
       }
     ],
     "cues": [
       {
         "id": "c20-2-1-c:q",
-        "t": 207.926,
+        "t": 214.761,
         "prompt": "Use the kinetic molecular theory. Why can a gas be compressed much more easily than a liquid or a solid?",
         "choices": [
           "Its particles are far apart, with mostly empty space between them.",
@@ -9027,7 +9367,7 @@
   "c20-2-1-d": {
     "lessonId": "c20-2-1",
     "title": "Gases and the Kinetic Molecular Theory, Part 4: Mass, Speed and Real Gases",
-    "duration": 296,
+    "duration": 326,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9036,33 +9376,37 @@
       },
       {
         "title": "Average kinetic energy",
-        "t": 20.486
+        "t": 26.538
       },
       {
         "title": "How much faster?",
-        "t": 85.783
+        "t": 91.835
       },
       {
         "title": "A ring in a tube",
-        "t": 141.752
+        "t": 147.804
       },
       {
         "title": "Real gases",
-        "t": 190.365
+        "t": 196.417
       },
       {
         "title": "Your turn",
-        "t": 238.665
+        "t": 244.717
       },
       {
-        "title": "Summary",
-        "t": 267.869
+        "title": "Recap",
+        "t": 273.921
+      },
+      {
+        "title": "Back to the air",
+        "t": 299.415
       }
     ],
     "cues": [
       {
         "id": "c20-2-1-d:q",
-        "t": 247.416,
+        "t": 253.468,
         "prompt": "Real gases behave most like an ideal gas under which conditions?",
         "choices": [
           "Low temperature and high pressure",
@@ -9078,7 +9422,7 @@
   "c20-2-2": {
     "lessonId": "c20-2-2",
     "title": "Pressure and Temperature, Part 1: What Is Pressure?",
-    "duration": 248,
+    "duration": 268,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9087,29 +9431,33 @@
       },
       {
         "title": "Force and area",
-        "t": 27.401
+        "t": 24.565
       },
       {
         "title": "A box on the floor",
-        "t": 73.555
+        "t": 71.319
       },
       {
         "title": "Pressure in a gas",
-        "t": 112.007
+        "t": 109.771
       },
       {
         "title": "Your turn",
-        "t": 176.36
+        "t": 174.124
       },
       {
-        "title": "Summary",
-        "t": 216.394
+        "title": "Recap",
+        "t": 214.158
+      },
+      {
+        "title": "Back to the bottle",
+        "t": 238.829
       }
     ],
     "cues": [
       {
         "id": "c20-2-2:q",
-        "t": 192.556,
+        "t": 190.32,
         "prompt": "A crate pushes down on the floor with a force of $600\\ \\text{N}$, spread over an area of $0.25\\ \\text{m}^2$. What pressure does it exert, in kilopascals?",
         "choices": [
           "$0.24\\ \\text{kPa}$",
@@ -9125,7 +9473,7 @@
   "c20-2-2-b": {
     "lessonId": "c20-2-2",
     "title": "Pressure and Temperature, Part 2: Atmospheric Pressure and the Barometer",
-    "duration": 255,
+    "duration": 286,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9134,29 +9482,33 @@
       },
       {
         "title": "The pressure of the air",
-        "t": 20.014
+        "t": 26.077
       },
       {
         "title": "The barometer",
-        "t": 79.352
+        "t": 85.415
       },
       {
         "title": "Three units of pressure",
-        "t": 141.967
+        "t": 148.03
       },
       {
         "title": "Your turn",
-        "t": 182.835
+        "t": 188.898
       },
       {
-        "title": "Summary",
-        "t": 218.834
+        "title": "Recap",
+        "t": 224.897
+      },
+      {
+        "title": "Back to the air",
+        "t": 255.237
       }
     ],
     "cues": [
       {
         "id": "c20-2-2-b:q",
-        "t": 195.095,
+        "t": 201.158,
         "prompt": "A mercury barometer is carried from sea level to the top of a high mountain. What happens to the height of its mercury column?",
         "choices": [
           "It falls, because there is less air above pressing down.",
@@ -9172,7 +9524,7 @@
   "c20-2-2-c": {
     "lessonId": "c20-2-2",
     "title": "Pressure and Temperature, Part 3: Converting Pressure Units",
-    "duration": 326,
+    "duration": 365,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9181,37 +9533,41 @@
       },
       {
         "title": "One pressure, many units",
-        "t": 20.741
+        "t": 32.238
       },
       {
         "title": "Conversion factors",
-        "t": 58.614
+        "t": 70.111
       },
       {
         "title": "Atmospheres and kilopascals",
-        "t": 97.834
+        "t": 109.331
       },
       {
         "title": "Millimetres of mercury",
-        "t": 153.709
+        "t": 165.206
       },
       {
         "title": "Is the answer sensible?",
-        "t": 207.89
+        "t": 219.387
       },
       {
         "title": "Your turn",
-        "t": 257.802
+        "t": 269.299
       },
       {
-        "title": "Summary",
-        "t": 295.615
+        "title": "Recap",
+        "t": 307.112
+      },
+      {
+        "title": "Back to the pressure",
+        "t": 331.448
       }
     ],
     "cues": [
       {
         "id": "c20-2-2-c:q",
-        "t": 268.051,
+        "t": 279.548,
         "prompt": "Convert $2.25\\ \\text{atm}$ to millimetres of mercury, to the nearest whole number. Use $1\\ \\text{atm} = 101.325\\ \\text{kPa} = 760\\ \\text{mm Hg}$.",
         "choices": [
           "$228\\ \\text{mm Hg}$",
@@ -9227,7 +9583,7 @@
   "c20-2-2-d": {
     "lessonId": "c20-2-2",
     "title": "Pressure and Temperature, Part 4: Absolute Zero and the Kelvin Scale",
-    "duration": 319,
+    "duration": 351,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9236,33 +9592,37 @@
       },
       {
         "title": "Absolute zero",
-        "t": 22.664
+        "t": 29.731
       },
       {
         "title": "The Kelvin scale",
-        "t": 63.818
+        "t": 70.885
       },
       {
         "title": "Converting temperatures",
-        "t": 122.947
+        "t": 130.014
       },
       {
         "title": "Why gas laws use kelvins",
-        "t": 178.712
+        "t": 185.779
       },
       {
         "title": "Your turn",
-        "t": 249.15
+        "t": 256.817
       },
       {
-        "title": "Summary",
-        "t": 280.458
+        "title": "Recap",
+        "t": 288.125
+      },
+      {
+        "title": "Back to the gas",
+        "t": 322.844
       }
     ],
     "cues": [
       {
         "id": "c20-2-2-d:q",
-        "t": 256.388,
+        "t": 264.055,
         "prompt": "Convert $200\\ \\text{K}$ to degrees Celsius. Use $T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$.",
         "choices": [
           "$473.15^\\circ\\text{C}$",
@@ -9278,7 +9638,7 @@
   "c20-2-3": {
     "lessonId": "c20-2-3",
     "title": "Boyle's Law, Part 1: Pressure and Volume",
-    "duration": 272,
+    "duration": 291,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9287,29 +9647,33 @@
       },
       {
         "title": "Measuring pressure and volume",
-        "t": 28.458
+        "t": 25.064
       },
       {
         "title": "The graph",
-        "t": 106.293
+        "t": 102.899
       },
       {
         "title": "Boyle’s law",
-        "t": 147.178
+        "t": 143.784
       },
       {
         "title": "Your turn",
-        "t": 198.119
+        "t": 194.725
       },
       {
-        "title": "Summary",
-        "t": 239.622
+        "title": "Recap",
+        "t": 236.228
+      },
+      {
+        "title": "Back to the syringe",
+        "t": 262.299
       }
     ],
     "cues": [
       {
         "id": "c20-2-3:q",
-        "t": 213.356,
+        "t": 209.962,
         "prompt": "A gas has a volume of $6.0\\ \\text{L}$. The pressure on it is **tripled**, while the temperature and the amount of gas stay the same. What is its new volume?",
         "choices": [
           "$18\\ \\text{L}$",
@@ -9325,7 +9689,7 @@
   "c20-2-3-b": {
     "lessonId": "c20-2-3",
     "title": "Boyle's Law, Part 2: Why Squeezing Raises the Pressure",
-    "duration": 216,
+    "duration": 238,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9334,29 +9698,33 @@
       },
       {
         "title": "More often, not harder",
-        "t": 23.772
+        "t": 26.116
       },
       {
         "title": "Squeezing does not speed them up",
-        "t": 79.109
+        "t": 81.453
       },
       {
         "title": "Pumps and breathing",
-        "t": 101.728
+        "t": 104.072
       },
       {
         "title": "Your turn",
-        "t": 146.56
+        "t": 148.903
       },
       {
-        "title": "Summary",
-        "t": 185.983
+        "title": "Recap",
+        "t": 188.326
+      },
+      {
+        "title": "Back to the syringe",
+        "t": 213.004
       }
     ],
     "cues": [
       {
         "id": "c20-2-3-b:q",
-        "t": 159.829,
+        "t": 162.172,
         "prompt": "A gas is squeezed into half its volume at constant temperature, and its pressure doubles. According to the kinetic molecular theory, why?",
         "choices": [
           "Its particles move twice as fast.",
@@ -9372,7 +9740,7 @@
   "c20-2-3-c": {
     "lessonId": "c20-2-3",
     "title": "Boyle's Law, Part 3: Finding a New Volume",
-    "duration": 285,
+    "duration": 313,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9381,33 +9749,37 @@
       },
       {
         "title": "Five steps",
-        "t": 25.42
+        "t": 31.726
       },
       {
         "title": "Doubling the pressure",
-        "t": 79.472
+        "t": 85.778
       },
       {
         "title": "Any change in pressure",
-        "t": 135.979
+        "t": 142.285
       },
       {
         "title": "Pressures the wrong way up",
-        "t": 175.017
+        "t": 181.323
       },
       {
         "title": "Your turn",
-        "t": 216.308
+        "t": 222.614
       },
       {
-        "title": "Summary",
-        "t": 260.485
+        "title": "Recap",
+        "t": 266.791
+      },
+      {
+        "title": "Back to the gas",
+        "t": 287.252
       }
     ],
     "cues": [
       {
         "id": "c20-2-3-c:q",
-        "t": 237.058,
+        "t": 243.364,
         "prompt": "A gas in a syringe sealed at the tip has a volume of $7.2\\ \\text{L}$ at $130\\ \\text{kPa}$. The pressure changes to $310\\ \\text{kPa}$ while the temperature stays the same. What is the new volume, to the nearest hundredth?",
         "choices": [
           "$17.17\\ \\text{L}$",
@@ -9423,7 +9795,7 @@
   "c20-2-3-d": {
     "lessonId": "c20-2-3",
     "title": "Boyle's Law, Part 4: Finding a New Pressure",
-    "duration": 224,
+    "duration": 262,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9432,29 +9804,33 @@
       },
       {
         "title": "Solving for the pressure",
-        "t": 16.839
+        "t": 29.744
       },
       {
         "title": "Rounding and units",
-        "t": 81.478
+        "t": 94.383
       },
       {
         "title": "When the law applies",
-        "t": 128.96
+        "t": 141.865
       },
       {
         "title": "Your turn",
-        "t": 153.666
+        "t": 166.571
       },
       {
-        "title": "Summary",
-        "t": 195.855
+        "title": "Recap",
+        "t": 208.76
+      },
+      {
+        "title": "Back to the air",
+        "t": 233.226
       }
     ],
     "cues": [
       {
         "id": "c20-2-3-d:q",
-        "t": 171.268,
+        "t": 184.173,
         "prompt": "A gas in a gas syringe is at $150\\ \\text{kPa}$ with a volume of $9.6\\ \\text{L}$. At the same temperature, what pressure would make its volume $4.0\\ \\text{L}$? Give the pressure to the nearest whole number.",
         "choices": [
           "$360\\ \\text{kPa}$",
@@ -9470,7 +9846,7 @@
   "c20-2-4": {
     "lessonId": "c20-2-4",
     "title": "Charles's Law and Gay-Lussac's Law, Part 1: Volume and Temperature",
-    "duration": 251,
+    "duration": 274,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9479,33 +9855,37 @@
       },
       {
         "title": "Heating at constant pressure",
-        "t": 25.095
+        "t": 24.489
       },
       {
         "title": "Back to absolute zero",
-        "t": 50.697
+        "t": 50.091
       },
       {
         "title": "Charles’s law",
-        "t": 108.351
+        "t": 107.745
       },
       {
         "title": "Why a hotter gas takes more room",
-        "t": 151.284
+        "t": 151.278
       },
       {
         "title": "Your turn",
-        "t": 185.855
+        "t": 185.849
       },
       {
-        "title": "Summary",
-        "t": 220.93
+        "title": "Recap",
+        "t": 220.924
+      },
+      {
+        "title": "Back to the balloon",
+        "t": 246.704
       }
     ],
     "cues": [
       {
         "id": "c20-2-4:q",
-        "t": 197.13,
+        "t": 197.124,
         "prompt": "At constant pressure, the **Kelvin** temperature of a fixed amount of gas is tripled. What happens to its volume?",
         "choices": [
           "It triples.",
@@ -9521,7 +9901,7 @@
   "c20-2-4-b": {
     "lessonId": "c20-2-4",
     "title": "Charles's Law and Gay-Lussac's Law, Part 2: Using Charles's Law",
-    "duration": 256,
+    "duration": 291,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9530,29 +9910,33 @@
       },
       {
         "title": "Kelvin temperatures",
-        "t": 23.265
+        "t": 30.961
       },
       {
         "title": "Celsius temperatures",
-        "t": 86.918
+        "t": 94.614
       },
       {
         "title": "Using degrees Celsius",
-        "t": 142.749
+        "t": 150.445
       },
       {
         "title": "Your turn",
-        "t": 178.789
+        "t": 186.485
       },
       {
-        "title": "Summary",
-        "t": 223.79
+        "title": "Recap",
+        "t": 231.486
+      },
+      {
+        "title": "Back to the air",
+        "t": 256.808
       }
     ],
     "cues": [
       {
         "id": "c20-2-4-b:q",
-        "t": 196.377,
+        "t": 204.073,
         "prompt": "A gas has a volume of $5.00\\ \\text{L}$ at $15^\\circ\\text{C}$. The pressure stays the same. What is its volume at $75^\\circ\\text{C}$, to the nearest hundredth? Use $T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$.",
         "choices": [
           "$25.00\\ \\text{L}$",
@@ -9568,7 +9952,7 @@
   "c20-2-4-c": {
     "lessonId": "c20-2-4",
     "title": "Charles's Law and Gay-Lussac's Law, Part 3: Gay-Lussac's Law",
-    "duration": 279,
+    "duration": 313,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9577,33 +9961,37 @@
       },
       {
         "title": "Heating at constant volume",
-        "t": 23.069
+        "t": 30.578
       },
       {
         "title": "Gay-Lussac’s law",
-        "t": 62.431
+        "t": 69.94
       },
       {
         "title": "A heated aerosol can",
-        "t": 101.769
+        "t": 109.278
       },
       {
         "title": "Never heat a sealed container",
-        "t": 162.38
+        "t": 169.889
       },
       {
         "title": "Your turn",
-        "t": 200.195
+        "t": 207.704
       },
       {
-        "title": "Summary",
-        "t": 246.704
+        "title": "Recap",
+        "t": 254.213
+      },
+      {
+        "title": "Back to the can",
+        "t": 279.844
       }
     ],
     "cues": [
       {
         "id": "c20-2-4-c:q",
-        "t": 216.057,
+        "t": 223.566,
         "prompt": "The gas in a rigid sealed flask is at $120\\ \\text{kPa}$ and $10^\\circ\\text{C}$. What is its pressure at $90^\\circ\\text{C}$, to the nearest whole number? Use $T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$.",
         "choices": [
           "$1080\\ \\text{kPa}$",
@@ -9619,7 +10007,7 @@
   "c20-2-4-d": {
     "lessonId": "c20-2-4",
     "title": "Charles's Law and Gay-Lussac's Law, Part 4: Finding a Temperature",
-    "duration": 281,
+    "duration": 315,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9628,29 +10016,33 @@
       },
       {
         "title": "With Charles’s law",
-        "t": 21.741
+        "t": 28.999
       },
       {
         "title": "With Gay-Lussac’s law",
-        "t": 94.812
+        "t": 102.07
       },
       {
         "title": "Does it make sense?",
-        "t": 155.763
+        "t": 163.021
       },
       {
         "title": "Your turn",
-        "t": 194.102
+        "t": 201.36
       },
       {
-        "title": "Summary",
-        "t": 245.293
+        "title": "Recap",
+        "t": 252.551
+      },
+      {
+        "title": "Back to the gas",
+        "t": 282.55
       }
     ],
     "cues": [
       {
         "id": "c20-2-4-d:q",
-        "t": 214.14,
+        "t": 221.398,
         "prompt": "A gas has a volume of $2.00\\ \\text{L}$ at $27^\\circ\\text{C}$. At the same pressure, at what temperature in degrees Celsius will its volume be $2.50\\ \\text{L}$? Round to the nearest degree. Use $T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$.",
         "choices": [
           "$34^\\circ\\text{C}$",
@@ -9666,7 +10058,7 @@
   "c20-2-5": {
     "lessonId": "c20-2-5",
     "title": "The Combined Gas Law, Part 1: Three Laws in One",
-    "duration": 222,
+    "duration": 241,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9675,29 +10067,33 @@
       },
       {
         "title": "Three laws so far",
-        "t": 33.706
+        "t": 25.863
       },
       {
         "title": "The combined gas law",
-        "t": 72.84
+        "t": 64.997
       },
       {
         "title": "Cancelling to the other laws",
-        "t": 115.905
+        "t": 108.062
       },
       {
         "title": "Your turn",
-        "t": 163.019
+        "t": 155.776
       },
       {
-        "title": "Summary",
-        "t": 195.293
+        "title": "Recap",
+        "t": 188.05
+      },
+      {
+        "title": "Back to the balloon",
+        "t": 208.635
       }
     ],
     "cues": [
       {
         "id": "c20-2-5:q",
-        "t": 175.501,
+        "t": 168.258,
         "prompt": "A fixed amount of gas is heated in a sealed rigid container, so its **volume** stays the same. Which law is left when the volume cancels from $\\dfrac{P_1V_1}{T_1} = \\dfrac{P_2V_2}{T_2}$?",
         "choices": [
           "$P_1V_1 = P_2V_2$",
@@ -9713,7 +10109,7 @@
   "c20-2-5-b": {
     "lessonId": "c20-2-5",
     "title": "The Combined Gas Law, Part 2: Finding a New Volume",
-    "duration": 245,
+    "duration": 289,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9722,33 +10118,37 @@
       },
       {
         "title": "Solving for one quantity",
-        "t": 18.242
+        "t": 37.465
       },
       {
         "title": "The right way up",
-        "t": 40.751
+        "t": 59.974
       },
       {
         "title": "Kelvin temperatures",
-        "t": 69.295
+        "t": 88.517
       },
       {
         "title": "Celsius temperatures",
-        "t": 115.541
+        "t": 134.763
       },
       {
         "title": "Your turn",
-        "t": 175.955
+        "t": 195.177
       },
       {
-        "title": "Summary",
-        "t": 217.347
+        "title": "Recap",
+        "t": 236.569
+      },
+      {
+        "title": "Back to the gas",
+        "t": 259.212
       }
     ],
     "cues": [
       {
         "id": "c20-2-5-b:q",
-        "t": 194.842,
+        "t": 214.064,
         "prompt": "A gas occupies $4.0\\ \\text{L}$ at $200\\ \\text{kPa}$ and $27^\\circ\\text{C}$. What volume does it occupy at $100\\ \\text{kPa}$ and $127^\\circ\\text{C}$, to the nearest hundredth? Use $T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$.",
         "choices": [
           "$10.67\\ \\text{L}$",
@@ -9764,7 +10164,7 @@
   "c20-2-5-c": {
     "lessonId": "c20-2-5",
     "title": "The Combined Gas Law, Part 3: A New Pressure or Temperature",
-    "duration": 229,
+    "duration": 273,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9773,25 +10173,29 @@
       },
       {
         "title": "A new pressure",
-        "t": 16.981
+        "t": 37.032
       },
       {
         "title": "A new temperature",
-        "t": 84.612
+        "t": 104.663
       },
       {
         "title": "Your turn",
-        "t": 149.615
+        "t": 169.666
       },
       {
-        "title": "Summary",
-        "t": 192.982
+        "title": "Recap",
+        "t": 213.032
+      },
+      {
+        "title": "Back to the gas",
+        "t": 242.865
       }
     ],
     "cues": [
       {
         "id": "c20-2-5-c:q",
-        "t": 169.152,
+        "t": 189.203,
         "prompt": "A gas occupies $2.0\\ \\text{L}$ at $100\\ \\text{kPa}$ and $27^\\circ\\text{C}$. At what temperature in degrees Celsius will it occupy $3.0\\ \\text{L}$ at $120\\ \\text{kPa}$? Round to the nearest degree. Use $T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$.",
         "choices": [
           "$540^\\circ\\text{C}$",
@@ -9807,7 +10211,7 @@
   "c20-2-5-d": {
     "lessonId": "c20-2-5",
     "title": "The Combined Gas Law, Part 4: Predicting Changes",
-    "duration": 253,
+    "duration": 290,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9816,33 +10220,37 @@
       },
       {
         "title": "Changes by factors",
-        "t": 17.018
+        "t": 30.546
       },
       {
         "title": "Two changes at once",
-        "t": 72.952
+        "t": 86.48
       },
       {
         "title": "The weather balloon",
-        "t": 105.184
+        "t": 118.712
       },
       {
         "title": "The Celsius trap",
-        "t": 139.225
+        "t": 152.753
       },
       {
         "title": "Your turn",
-        "t": 190.998
+        "t": 204.526
       },
       {
-        "title": "Summary",
-        "t": 224.944
+        "title": "Recap",
+        "t": 238.472
+      },
+      {
+        "title": "Back to the weather balloon",
+        "t": 261.709
       }
     ],
     "cues": [
       {
         "id": "c20-2-5-d:q",
-        "t": 204.135,
+        "t": 217.663,
         "prompt": "The pressure of a gas is **tripled** and its Kelvin temperature is **doubled**. The amount of gas stays the same. What happens to its volume?",
         "choices": [
           "It is multiplied by $6$.",
@@ -9909,7 +10317,7 @@
   "c20-2-6-b": {
     "lessonId": "c20-2-6",
     "title": "Avogadro's Law and Molar Volume, Part 2: More or Less Gas",
-    "duration": 213,
+    "duration": 244,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9918,29 +10326,33 @@
       },
       {
         "title": "A smaller amount",
-        "t": 21.113
+        "t": 31.924
       },
       {
         "title": "How much gas to add",
-        "t": 75.638
+        "t": 86.449
       },
       {
         "title": "The total is not the amount added",
-        "t": 117.466
+        "t": 128.277
       },
       {
         "title": "Your turn",
-        "t": 146.355
+        "t": 157.166
       },
       {
-        "title": "Summary",
-        "t": 187.145
+        "title": "Recap",
+        "t": 197.956
+      },
+      {
+        "title": "Back to the balloon",
+        "t": 218.83
       }
     ],
     "cues": [
       {
         "id": "c20-2-6-b:q",
-        "t": 163.07,
+        "t": 173.881,
         "prompt": "A flexible container holds $0.50\\ \\text{mol}$ of gas in $12.0\\ \\text{L}$. How many moles of gas must be added to make its volume $18.0\\ \\text{L}$ at the same temperature and pressure? Give the answer to the nearest hundredth.",
         "choices": [
           "$0.75\\ \\text{mol}$",
@@ -9956,7 +10368,7 @@
   "c20-2-6-c": {
     "lessonId": "c20-2-6",
     "title": "Avogadro's Law and Molar Volume, Part 3: Moles and Molar Volume",
-    "duration": 247,
+    "duration": 282,
     "voice": "af_heart",
     "chapters": [
       {
@@ -9965,33 +10377,37 @@
       },
       {
         "title": "The mole",
-        "t": 13.34
+        "t": 27.188
       },
       {
         "title": "From mass to moles",
-        "t": 45.283
+        "t": 59.131
       },
       {
         "title": "Molar volume",
-        "t": 88.985
+        "t": 102.833
       },
       {
         "title": "Same volume, different masses",
-        "t": 151.327
+        "t": 165.175
       },
       {
         "title": "Your turn",
-        "t": 178.958
+        "t": 192.806
       },
       {
-        "title": "Summary",
-        "t": 213.391
+        "title": "Recap",
+        "t": 227.239
+      },
+      {
+        "title": "Back to the two gases",
+        "t": 257.296
       }
     ],
     "cues": [
       {
         "id": "c20-2-6-c:q",
-        "t": 188.334,
+        "t": 202.182,
         "prompt": "What are the mass and the volume of $1.00\\ \\text{mol}$ of nitrogen gas, $\\ce{N2}$, at STP? Use the molar mass N $14.01\\ \\text{g/mol}$. At STP ($0^\\circ\\text{C}$ and $101.325\\ \\text{kPa}$), the molar volume of a gas is $22.4\\ \\text{L/mol}$.",
         "choices": [
           "$28.02\\ \\text{g}$ and $22.4\\ \\text{L}$",
