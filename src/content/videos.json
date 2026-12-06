@@ -2,7 +2,7 @@
   "c7-1-1": {
     "lessonId": "c7-1-1",
     "title": "Working Safely in the Lab",
-    "duration": 215,
+    "duration": 249,
     "voice": "af_heart",
     "chapters": [
       {
@@ -11,29 +11,33 @@
       },
       {
         "title": "Hazard symbols",
-        "t": 21.118
+        "t": 35.638
       },
       {
         "title": "Rules for working safely",
-        "t": 70.34
+        "t": 84.86
       },
       {
         "title": "Wafting, up close",
-        "t": 117.493
+        "t": 132.013
       },
       {
         "title": "Your turn",
-        "t": 154.39
+        "t": 168.91
       },
       {
-        "title": "Summary",
-        "t": 182.794
+        "title": "Recap",
+        "t": 197.314
+      },
+      {
+        "title": "Back to the bottle",
+        "t": 226.842
       }
     ],
     "cues": [
       {
         "id": "c7-1-1:q",
-        "t": 162.981,
+        "t": 177.501,
         "prompt": "A bottle’s label shows a flame sitting on top of a circle. What does it warn?",
         "choices": [
           "The substance catches fire very easily by itself.",
@@ -49,7 +53,7 @@
   "c7-1-2": {
     "lessonId": "c7-1-2",
     "title": "What Is Matter?",
-    "duration": 245,
+    "duration": 277,
     "voice": "af_heart",
     "chapters": [
       {
@@ -58,33 +62,37 @@
       },
       {
         "title": "The test for matter",
-        "t": 19.167
+        "t": 26.202
       },
       {
         "title": "Gases, up close",
-        "t": 66.24
+        "t": 73.275
       },
       {
         "title": "Properties",
-        "t": 109.105
+        "t": 116.14
       },
       {
         "title": "Using properties as clues",
-        "t": 153.403
+        "t": 160.438
       },
       {
         "title": "Your turn",
-        "t": 187.277
+        "t": 194.312
       },
       {
-        "title": "Summary",
-        "t": 212.375
+        "title": "Recap",
+        "t": 219.41
+      },
+      {
+        "title": "Back to the balloon",
+        "t": 249.389
       }
     ],
     "cues": [
       {
         "id": "c7-1-2:q",
-        "t": 192.723,
+        "t": 199.758,
         "prompt": "Which of these is NOT matter?",
         "choices": [
           "The steam from a kettle",
@@ -100,7 +108,7 @@
   "c7-1-3": {
     "lessonId": "c7-1-3",
     "title": "Measuring Mass and Volume",
-    "duration": 239,
+    "duration": 276,
     "voice": "af_heart",
     "chapters": [
       {
@@ -109,33 +117,37 @@
       },
       {
         "title": "Reading a measuring cylinder",
-        "t": 22.72
+        "t": 37.862
       },
       {
         "title": "Volume by displacement",
-        "t": 63.909
+        "t": 79.051
       },
       {
         "title": "Displacement, up close",
-        "t": 101.094
+        "t": 116.236
       },
       {
         "title": "Changing units",
-        "t": 140.657
+        "t": 155.799
       },
       {
         "title": "Your turn",
-        "t": 175.811
+        "t": 190.953
       },
       {
-        "title": "Summary",
-        "t": 206.686
+        "title": "Recap",
+        "t": 221.828
+      },
+      {
+        "title": "Back to the key",
+        "t": 249.79
       }
     ],
     "cues": [
       {
         "id": "c7-1-3:q",
-        "t": 189.242,
+        "t": 204.384,
         "prompt": "A measuring cylinder holds 60 mL of water. A key is dropped in and the level rises to 67 mL. What is the volume of the key?",
         "choices": [
           "7 cm³",
@@ -151,7 +163,7 @@
   "c7-1-4": {
     "lessonId": "c7-1-4",
     "title": "Density",
-    "duration": 295,
+    "duration": 320,
     "voice": "af_heart",
     "chapters": [
       {
@@ -160,37 +172,41 @@
       },
       {
         "title": "What density is",
-        "t": 22.454
+        "t": 22.947
       },
       {
         "title": "Identifying a substance",
-        "t": 58.487
+        "t": 58.98
       },
       {
         "title": "Floating and sinking",
-        "t": 97.695
+        "t": 98.188
       },
       {
         "title": "Floating, up close",
-        "t": 148.027
+        "t": 148.52
       },
       {
         "title": "Layers, up close",
-        "t": 194.184
+        "t": 194.677
       },
       {
         "title": "Your turn",
-        "t": 229.468
+        "t": 229.961
       },
       {
-        "title": "Summary",
-        "t": 261.902
+        "title": "Recap",
+        "t": 262.395
+      },
+      {
+        "title": "Back to the riddle",
+        "t": 289.607
       }
     ],
     "cues": [
       {
         "id": "c7-1-4:q",
-        "t": 242.052,
+        "t": 242.545,
         "prompt": "A stone has a mass of 60 g and a volume of 24 cm³. What is its density, and does it float in water?",
         "choices": [
           "0.4 g/cm³, so it floats",
@@ -206,7 +222,7 @@
   "c7-2-1": {
     "lessonId": "c7-2-1",
     "title": "Solids, Liquids and Gases",
-    "duration": 257,
+    "duration": 287,
     "voice": "af_heart",
     "chapters": [
       {
@@ -215,37 +231,41 @@
       },
       {
         "title": "The particle model",
-        "t": 24.446
+        "t": 32.694
       },
       {
         "title": "Solids",
-        "t": 58.967
+        "t": 67.215
       },
       {
         "title": "Liquids",
-        "t": 91.072
+        "t": 99.32
       },
       {
         "title": "Gases",
-        "t": 123.276
+        "t": 131.524
       },
       {
         "title": "Squashing",
-        "t": 154.459
+        "t": 162.707
       },
       {
         "title": "Your turn",
-        "t": 193.433
+        "t": 201.681
       },
       {
-        "title": "Summary",
-        "t": 221.58
+        "title": "Recap",
+        "t": 229.828
+      },
+      {
+        "title": "Back to the water",
+        "t": 258.717
       }
     ],
     "cues": [
       {
         "id": "c7-2-1:q",
-        "t": 201.749,
+        "t": 209.997,
         "prompt": "Why can the air in a sealed syringe be pushed in, but water cannot?",
         "choices": [
           "Air particles shrink when they are pushed, but water particles cannot.",
@@ -261,7 +281,7 @@
   "c7-2-2": {
     "lessonId": "c7-2-2",
     "title": "Changes of State",
-    "duration": 270,
+    "duration": 298,
     "voice": "af_heart",
     "chapters": [
       {
@@ -270,29 +290,33 @@
       },
       {
         "title": "Melting and boiling",
-        "t": 21.482
+        "t": 29.175
       },
       {
         "title": "Water on a cold can",
-        "t": 116.072
+        "t": 123.765
       },
       {
         "title": "Melting and boiling points",
-        "t": 160.858
+        "t": 168.551
       },
       {
         "title": "Your turn",
-        "t": 209.298
+        "t": 216.991
       },
       {
-        "title": "Summary",
-        "t": 240
+        "title": "Recap",
+        "t": 247.693
+      },
+      {
+        "title": "Back to the can",
+        "t": 273.815
       }
     ],
     "cues": [
       {
         "id": "c7-2-2:q",
-        "t": 223.079,
+        "t": 230.772,
         "prompt": "Oxygen melts at −218 °C and boils at −183 °C. What state is oxygen in at −200 °C?",
         "choices": [
           "A liquid",
@@ -308,7 +332,7 @@
   "c7-2-3": {
     "lessonId": "c7-2-3",
     "title": "Temperature and Heat",
-    "duration": 290,
+    "duration": 321,
     "voice": "af_heart",
     "chapters": [
       {
@@ -317,41 +341,45 @@
       },
       {
         "title": "Temperature",
-        "t": 16.136
+        "t": 24.757
       },
       {
         "title": "The Celsius scale",
-        "t": 51.036
+        "t": 59.657
       },
       {
         "title": "Heat",
-        "t": 79.952
+        "t": 89.173
       },
       {
         "title": "Cold does not flow",
-        "t": 125.182
+        "t": 134.403
       },
       {
         "title": "Conduction",
-        "t": 159.032
+        "t": 168.253
       },
       {
         "title": "Convection and radiation",
-        "t": 205.733
+        "t": 214.954
       },
       {
         "title": "Your turn",
-        "t": 234.163
+        "t": 243.384
       },
       {
-        "title": "Summary",
-        "t": 261.075
+        "title": "Recap",
+        "t": 270.296
+      },
+      {
+        "title": "Back to the spoons",
+        "t": 292.739
       }
     ],
     "cues": [
       {
         "id": "c7-2-3:q",
-        "t": 241.528,
+        "t": 250.749,
         "prompt": "How does the Sun’s heat reach Earth across empty space?",
         "choices": [
           "By conduction",
@@ -367,7 +395,7 @@
   "c7-2-4": {
     "lessonId": "c7-2-4",
     "title": "Expansion and Diffusion",
-    "duration": 269,
+    "duration": 304,
     "voice": "af_heart",
     "chapters": [
       {
@@ -376,37 +404,41 @@
       },
       {
         "title": "Expansion and contraction",
-        "t": 19.893
+        "t": 30.936
       },
       {
         "title": "The particles do not grow",
-        "t": 74.077
+        "t": 85.12
       },
       {
         "title": "Expansion in everyday life",
-        "t": 95.827
+        "t": 106.87
       },
       {
         "title": "Diffusion",
-        "t": 132.925
+        "t": 143.968
       },
       {
         "title": "How fast is diffusion?",
-        "t": 177.449
+        "t": 188.492
       },
       {
         "title": "Your turn",
-        "t": 207.365
+        "t": 218.408
       },
       {
-        "title": "Summary",
-        "t": 238.005
+        "title": "Recap",
+        "t": 249.048
+      },
+      {
+        "title": "Back to the bridge",
+        "t": 276.488
       }
     ],
     "cues": [
       {
         "id": "c7-2-4:q",
-        "t": 219.311,
+        "t": 230.354,
         "prompt": "A tea bag is put into hot water and another into cold water. In which cup does the colour spread faster, and why?",
         "choices": [
           "The cold water, because its particles are closer together.",
@@ -422,7 +454,7 @@
   "c7-3-1": {
     "lessonId": "c7-3-1",
     "title": "Pure Substances and Mixtures",
-    "duration": 197,
+    "duration": 229,
     "voice": "af_heart",
     "chapters": [
       {
@@ -431,29 +463,33 @@
       },
       {
         "title": "Pure or mixture?",
-        "t": 17.85
+        "t": 25.386
       },
       {
         "title": "A test for purity",
-        "t": 70.776
+        "t": 78.312
       },
       {
         "title": "Four kinds of mixture",
-        "t": 101.145
+        "t": 108.681
       },
       {
         "title": "Your turn",
-        "t": 139.314
+        "t": 146.85
       },
       {
-        "title": "Summary",
-        "t": 166.374
+        "title": "Recap",
+        "t": 173.91
+      },
+      {
+        "title": "Back to the juice",
+        "t": 201.228
       }
     ],
     "cues": [
       {
         "id": "c7-3-1:q",
-        "t": 149.233,
+        "t": 156.769,
         "prompt": "A mixture looks cloudy, but even after a week nothing has settled. What kind of mixture is it?",
         "choices": [
           "A colloid",
@@ -469,7 +505,7 @@
   "c7-3-2": {
     "lessonId": "c7-3-2",
     "title": "Solutions and Concentration",
-    "duration": 270,
+    "duration": 304,
     "voice": "af_heart",
     "chapters": [
       {
@@ -478,37 +514,41 @@
       },
       {
         "title": "Dissolving",
-        "t": 19.734
+        "t": 29.332
       },
       {
         "title": "Solute, solvent and solution",
-        "t": 58.877
+        "t": 68.475
       },
       {
         "title": "Mass is conserved",
-        "t": 104.287
+        "t": 113.885
       },
       {
         "title": "Concentration",
-        "t": 135.575
+        "t": 145.173
       },
       {
         "title": "Concentrated and dilute",
-        "t": 173.848
+        "t": 183.446
       },
       {
         "title": "Your turn",
-        "t": 206.875
+        "t": 216.473
       },
       {
-        "title": "Summary",
-        "t": 237.714
+        "title": "Recap",
+        "t": 247.312
+      },
+      {
+        "title": "Back to the sugar",
+        "t": 275.729
       }
     ],
     "cues": [
       {
         "id": "c7-3-2:q",
-        "t": 218.26,
+        "t": 227.858,
         "prompt": "10 g of sugar is dissolved to make 500 mL of solution. What is the concentration?",
         "choices": [
           "5 g/L",
@@ -524,7 +564,7 @@
   "c7-3-3": {
     "lessonId": "c7-3-3",
     "title": "Solubility",
-    "duration": 223,
+    "duration": 252,
     "voice": "af_heart",
     "chapters": [
       {
@@ -533,33 +573,37 @@
       },
       {
         "title": "Solubility",
-        "t": 20.81
+        "t": 25.94
       },
       {
         "title": "Using the table",
-        "t": 50.189
+        "t": 55.319
       },
       {
         "title": "Saturated or unsaturated?",
-        "t": 86.131
+        "t": 91.262
       },
       {
         "title": "Insoluble is not saturated",
-        "t": 134.27
+        "t": 139.401
       },
       {
         "title": "Your turn",
-        "t": 160.569
+        "t": 165.7
       },
       {
-        "title": "Summary",
-        "t": 191.98
+        "title": "Recap",
+        "t": 197.111
+      },
+      {
+        "title": "Back to the tea",
+        "t": 223.977
       }
     ],
     "cues": [
       {
         "id": "c7-3-3:q",
-        "t": 173.76,
+        "t": 178.891,
         "prompt": "At 20 °C, 36 g of salt dissolves in 100 g of water. 30 g of salt is stirred into 100 g of water at 20 °C. Which is true?",
         "choices": [
           "The solution is saturated, and 6 g stays as solid.",
@@ -575,7 +619,7 @@
   "c7-3-4": {
     "lessonId": "c7-3-4",
     "title": "How Fast Things Dissolve",
-    "duration": 249,
+    "duration": 281,
     "voice": "af_heart",
     "chapters": [
       {
@@ -584,37 +628,41 @@
       },
       {
         "title": "Stirring",
-        "t": 17.256
+        "t": 26.311
       },
       {
         "title": "Heating",
-        "t": 53.341
+        "t": 62.996
       },
       {
         "title": "Three ways to dissolve faster",
-        "t": 79.38
+        "t": 89.035
       },
       {
         "title": "Fair tests",
-        "t": 119.5
+        "t": 129.155
       },
       {
         "title": "Designing a test",
-        "t": 147.689
+        "t": 157.344
       },
       {
         "title": "Your turn",
-        "t": 189.316
+        "t": 198.971
       },
       {
-        "title": "Summary",
-        "t": 220.147
+        "title": "Recap",
+        "t": 229.802
+      },
+      {
+        "title": "Back to the tea",
+        "t": 256.322
       }
     ],
     "cues": [
       {
         "id": "c7-3-4:q",
-        "t": 200.76,
+        "t": 210.415,
         "prompt": "A student times how long sugar takes to dissolve with and without stirring. What is the dependent variable?",
         "choices": [
           "Whether the water is stirred",
@@ -630,7 +678,7 @@
   "c7-4-1": {
     "lessonId": "c7-4-1",
     "title": "Sieving, Magnets and Filtering",
-    "duration": 234,
+    "duration": 270,
     "voice": "af_heart",
     "chapters": [
       {
@@ -639,33 +687,37 @@
       },
       {
         "title": "Sieving",
-        "t": 21.728
+        "t": 33.632
       },
       {
         "title": "Magnets",
-        "t": 52.518
+        "t": 64.422
       },
       {
         "title": "Filtration",
-        "t": 84.804
+        "t": 96.708
       },
       {
         "title": "What a filter cannot do",
-        "t": 128.319
+        "t": 140.223
       },
       {
         "title": "Your turn",
-        "t": 174.441
+        "t": 186.345
       },
       {
-        "title": "Summary",
-        "t": 201.94
+        "title": "Recap",
+        "t": 213.844
+      },
+      {
+        "title": "Back to the jar",
+        "t": 242.581
       }
     ],
     "cues": [
       {
         "id": "c7-4-1:q",
-        "t": 181.387,
+        "t": 193.291,
         "prompt": "Which mixture can be separated by filtration?",
         "choices": [
           "Sugar dissolved in water",
@@ -681,7 +733,7 @@
   "c7-4-2": {
     "lessonId": "c7-4-2",
     "title": "Evaporation and Distillation",
-    "duration": 229,
+    "duration": 256,
     "voice": "af_heart",
     "chapters": [
       {
@@ -690,29 +742,33 @@
       },
       {
         "title": "Evaporation",
-        "t": 21.33
+        "t": 27.15
       },
       {
         "title": "How much solid?",
-        "t": 101.081
+        "t": 106.901
       },
       {
         "title": "Distillation",
-        "t": 122.018
+        "t": 127.838
       },
       {
         "title": "Your turn",
-        "t": 170.487
+        "t": 176.307
       },
       {
-        "title": "Summary",
-        "t": 196.121
+        "title": "Recap",
+        "t": 201.941
+      },
+      {
+        "title": "Back to the sea water",
+        "t": 231.8
       }
     ],
     "cues": [
       {
         "id": "c7-4-2:q",
-        "t": 178.631,
+        "t": 184.451,
         "prompt": "Salt water is distilled. What is collected in the beaker at the end?",
         "choices": [
           "Pure water",
@@ -728,7 +784,7 @@
   "c7-4-3": {
     "lessonId": "c7-4-3",
     "title": "Chromatography and Choosing a Method",
-    "duration": 208,
+    "duration": 238,
     "voice": "af_heart",
     "chapters": [
       {
@@ -737,29 +793,33 @@
       },
       {
         "title": "Paper chromatography",
-        "t": 23.01
+        "t": 30.893
       },
       {
         "title": "Reading a chromatogram",
-        "t": 74.551
+        "t": 82.434
       },
       {
         "title": "Choosing a method",
-        "t": 105.829
+        "t": 113.712
       },
       {
         "title": "Your turn",
-        "t": 148.197
+        "t": 156.08
       },
       {
-        "title": "Summary",
-        "t": 177.28
+        "title": "Recap",
+        "t": 185.163
+      },
+      {
+        "title": "Back to the note",
+        "t": 212.892
       }
     ],
     "cues": [
       {
         "id": "c7-4-3:q",
-        "t": 157.738,
+        "t": 165.621,
         "prompt": "You want to keep both the salt and the water from salt water. Which method should you use?",
         "choices": [
           "Evaporation",
@@ -775,7 +835,7 @@
   "c8-1-1": {
     "lessonId": "c8-1-1",
     "title": "Atoms and Elements",
-    "duration": 234,
+    "duration": 266,
     "voice": "af_heart",
     "chapters": [
       {
@@ -784,29 +844,33 @@
       },
       {
         "title": "Atoms and elements",
-        "t": 24.509
+        "t": 30.487
       },
       {
         "title": "Elements, up close",
-        "t": 90.818
+        "t": 96.796
       },
       {
         "title": "Chemical symbols",
-        "t": 126.023
+        "t": 132.001
       },
       {
         "title": "Your turn",
-        "t": 174.445
+        "t": 180.423
       },
       {
-        "title": "Summary",
-        "t": 203.928
+        "title": "Recap",
+        "t": 209.906
+      },
+      {
+        "title": "Back to the atoms",
+        "t": 235.625
       }
     ],
     "cues": [
       {
         "id": "c8-1-1:q",
-        "t": 182.776,
+        "t": 188.754,
         "prompt": "Which of these is written correctly as the symbol for a single element?",
         "choices": [
           "CL",
@@ -822,7 +886,7 @@
   "c8-1-2": {
     "lessonId": "c8-1-2",
     "title": "Compounds and Molecules",
-    "duration": 291,
+    "duration": 316,
     "voice": "af_heart",
     "chapters": [
       {
@@ -831,37 +895,41 @@
       },
       {
         "title": "Compounds and molecules",
-        "t": 22.702
+        "t": 26.104
       },
       {
         "title": "Atoms and molecules up close",
-        "t": 40.968
+        "t": 44.37
       },
       {
         "title": "New properties",
-        "t": 88.771
+        "t": 92.173
       },
       {
         "title": "Making a compound",
-        "t": 119.29
+        "t": 122.692
       },
       {
         "title": "Particle diagrams",
-        "t": 163.154
+        "t": 166.556
       },
       {
         "title": "Your turn",
-        "t": 224.379
+        "t": 227.781
       },
       {
-        "title": "Summary",
-        "t": 257.354
+        "title": "Recap",
+        "t": 260.756
+      },
+      {
+        "title": "Back to the salt",
+        "t": 291.169
       }
     ],
     "cues": [
       {
         "id": "c8-1-2:q",
-        "t": 237.268,
+        "t": 240.67,
         "prompt": "A box holds identical particles. Each is one carbon atom joined to two oxygen atoms. What does it show?",
         "choices": [
           "a compound",
@@ -877,7 +945,7 @@
   "c8-1-3": {
     "lessonId": "c8-1-3",
     "title": "Elements, Compounds and Mixtures",
-    "duration": 218,
+    "duration": 245,
     "voice": "af_heart",
     "chapters": [
       {
@@ -886,29 +954,33 @@
       },
       {
         "title": "Three kinds of matter",
-        "t": 25.686
+        "t": 27.607
       },
       {
         "title": "Compounds and mixtures compared",
-        "t": 65.579
+        "t": 67.5
       },
       {
         "title": "A magnet, up close",
-        "t": 117.078
+        "t": 118.999
       },
       {
         "title": "Your turn",
-        "t": 153.826
+        "t": 155.747
       },
       {
-        "title": "Summary",
-        "t": 185.574
+        "title": "Recap",
+        "t": 187.495
+      },
+      {
+        "title": "Back to the magnet",
+        "t": 216.76
       }
     ],
     "cues": [
       {
         "id": "c8-1-3:q",
-        "t": 164.352,
+        "t": 166.273,
         "prompt": "A grey-and-yellow powder is tested with a magnet, and grey specks are pulled out. What is the powder?",
         "choices": [
           "a compound of iron and sulfur",
@@ -924,7 +996,7 @@
   "c8-1-4": {
     "lessonId": "c8-1-4",
     "title": "Chemical Formulas",
-    "duration": 204,
+    "duration": 240,
     "voice": "af_heart",
     "chapters": [
       {
@@ -933,29 +1005,33 @@
       },
       {
         "title": "Atoms joining, up close",
-        "t": 19.571
+        "t": 35.487
       },
       {
         "title": "What a formula tells you",
-        "t": 51.019
+        "t": 66.935
       },
       {
         "title": "Counting atoms",
-        "t": 101.86
+        "t": 117.776
       },
       {
         "title": "Your turn",
-        "t": 145.99
+        "t": 161.906
       },
       {
-        "title": "Summary",
-        "t": 172.942
+        "title": "Recap",
+        "t": 188.858
+      },
+      {
+        "title": "Back to the formula",
+        "t": 214.957
       }
     ],
     "cues": [
       {
         "id": "c8-1-4:q",
-        "t": 154.971,
+        "t": 170.887,
         "prompt": "How many hydrogen atoms does the formula $\\ce{Ca(OH)2}$ show?",
         "choices": [
           "1",
@@ -971,7 +1047,7 @@
   "c8-2-1": {
     "lessonId": "c8-2-1",
     "title": "Organizing the Elements",
-    "duration": 209,
+    "duration": 240,
     "voice": "af_heart",
     "chapters": [
       {
@@ -980,29 +1056,33 @@
       },
       {
         "title": "Groups and periods",
-        "t": 21.131
+        "t": 30.078
       },
       {
         "title": "Period two, up close",
-        "t": 75.985
+        "t": 84.932
       },
       {
         "title": "Mendeleev’s table",
-        "t": 110.621
+        "t": 119.568
       },
       {
         "title": "Your turn",
-        "t": 150.873
+        "t": 159.82
       },
       {
-        "title": "Summary",
-        "t": 181.024
+        "title": "Recap",
+        "t": 189.971
+      },
+      {
+        "title": "Back to the gap",
+        "t": 214.673
       }
     ],
     "cues": [
       {
         "id": "c8-2-1:q",
-        "t": 159.17,
+        "t": 168.117,
         "prompt": "In which period and group is the element with atomic number 12?",
         "choices": [
           "period 3, group 2",
@@ -1018,7 +1098,7 @@
   "c8-2-2": {
     "lessonId": "c8-2-2",
     "title": "Metals and Non-metals",
-    "duration": 204,
+    "duration": 234,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1027,29 +1107,33 @@
       },
       {
         "title": "Properties",
-        "t": 22.204
+        "t": 30.898
       },
       {
         "title": "Hitting, up close",
-        "t": 71.552
+        "t": 80.246
       },
       {
         "title": "Using the table",
-        "t": 102.378
+        "t": 111.072
       },
       {
         "title": "Your turn",
-        "t": 141.364
+        "t": 150.058
       },
       {
-        "title": "Summary",
-        "t": 172.63
+        "title": "Recap",
+        "t": 181.324
+      },
+      {
+        "title": "Back to silicon",
+        "t": 208.985
       }
     ],
     "cues": [
       {
         "id": "c8-2-2:q",
-        "t": 153.304,
+        "t": 161.998,
         "prompt": "An element is a yellow solid that shatters when hit and does not conduct electricity. What is it most likely to be?",
         "choices": [
           "a metal",
@@ -1065,7 +1149,7 @@
   "c8-2-3": {
     "lessonId": "c8-2-3",
     "title": "Families of Elements",
-    "duration": 195,
+    "duration": 222,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1074,29 +1158,33 @@
       },
       {
         "title": "Group 1: the alkali metals",
-        "t": 23.759
+        "t": 27.344
       },
       {
         "title": "Group 1, up close",
-        "t": 58.665
+        "t": 62.25
       },
       {
         "title": "Halogens and noble gases",
-        "t": 92.854
+        "t": 96.439
       },
       {
         "title": "Your turn",
-        "t": 133.245
+        "t": 136.83
       },
       {
-        "title": "Summary",
-        "t": 162.476
+        "title": "Recap",
+        "t": 166.061
+      },
+      {
+        "title": "Back to the two elements",
+        "t": 194.863
       }
     ],
     "cues": [
       {
         "id": "c8-2-3:q",
-        "t": 143.855,
+        "t": 147.44,
         "prompt": "Helium and hydrogen are both less dense than air. Why are party balloons filled with helium?",
         "choices": [
           "helium is a metal",
@@ -1112,7 +1200,7 @@
   "c8-2-4": {
     "lessonId": "c8-2-4",
     "title": "Patterns in the Periodic Table",
-    "duration": 210,
+    "duration": 240,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1121,29 +1209,33 @@
       },
       {
         "title": "Trends",
-        "t": 22.655
+        "t": 32.705
       },
       {
         "title": "Melting, up close",
-        "t": 72.487
+        "t": 82.537
       },
       {
         "title": "Elements at work",
-        "t": 107.831
+        "t": 117.881
       },
       {
         "title": "Your turn",
-        "t": 151.714
+        "t": 161.764
       },
       {
-        "title": "Summary",
-        "t": 179.744
+        "title": "Recap",
+        "t": 189.794
+      },
+      {
+        "title": "Back to rubidium",
+        "t": 215.301
       }
     ],
     "cues": [
       {
         "id": "c8-2-4:q",
-        "t": 162.178,
+        "t": 172.228,
         "prompt": "Fluorine is at the top of group 17 and iodine is lower down. Which is more reactive?",
         "choices": [
           "iodine, because reactivity rises down every group",
@@ -1159,7 +1251,7 @@
   "c8-3-1": {
     "lessonId": "c8-3-1",
     "title": "Physical and Chemical Changes",
-    "duration": 229,
+    "duration": 259,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1168,29 +1260,33 @@
       },
       {
         "title": "Two kinds of change",
-        "t": 19.712
+        "t": 24.426
       },
       {
         "title": "Up close",
-        "t": 70.436
+        "t": 75.15
       },
       {
         "title": "Can it be reversed?",
-        "t": 131.029
+        "t": 135.743
       },
       {
         "title": "Your turn",
-        "t": 169.724
+        "t": 174.438
       },
       {
-        "title": "Summary",
-        "t": 197.307
+        "title": "Recap",
+        "t": 202.021
+      },
+      {
+        "title": "Back to the ice and the paper",
+        "t": 230.327
       }
     ],
     "cues": [
       {
         "id": "c8-3-1:q",
-        "t": 175.817,
+        "t": 180.531,
         "prompt": "Which of these is a chemical change?",
         "choices": [
           "butter melting",
@@ -1206,7 +1302,7 @@
   "c8-3-2": {
     "lessonId": "c8-3-2",
     "title": "Signs of a Chemical Reaction",
-    "duration": 198,
+    "duration": 230,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1215,25 +1311,29 @@
       },
       {
         "title": "Signs of a reaction",
-        "t": 18.177
+        "t": 26.303
       },
       {
         "title": "Reactants and products",
-        "t": 96.319
+        "t": 104.445
       },
       {
         "title": "Your turn",
-        "t": 133.979
+        "t": 142.105
       },
       {
-        "title": "Summary",
-        "t": 169.108
+        "title": "Recap",
+        "t": 177.234
+      },
+      {
+        "title": "Back to the kettle",
+        "t": 202.422
       }
     ],
     "cues": [
       {
         "id": "c8-3-2:q",
-        "t": 148.286,
+        "t": 156.412,
         "prompt": "Limestone, calcium carbonate, is heated and breaks down into calcium oxide and carbon dioxide. What is the reactant?",
         "choices": [
           "calcium oxide",
@@ -1249,7 +1349,7 @@
   "c8-3-3": {
     "lessonId": "c8-3-3",
     "title": "Word Equations",
-    "duration": 203,
+    "duration": 238,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1258,29 +1358,33 @@
       },
       {
         "title": "A reaction, up close",
-        "t": 19.29
+        "t": 28.4
       },
       {
         "title": "Word equations",
-        "t": 49.044
+        "t": 58.154
       },
       {
         "title": "Naming compounds",
-        "t": 107.061
+        "t": 116.171
       },
       {
         "title": "Your turn",
-        "t": 144.825
+        "t": 153.935
       },
       {
-        "title": "Summary",
-        "t": 173.84
+        "title": "Recap",
+        "t": 182.95
+      },
+      {
+        "title": "Back to the magnesium",
+        "t": 209.254
       }
     ],
     "cues": [
       {
         "id": "c8-3-3:q",
-        "t": 153.202,
+        "t": 162.312,
         "prompt": "Calcium reacts with chlorine. Which is the correct word equation?",
         "choices": [
           "calcium + chlorine → calcium chloride",
@@ -1296,7 +1400,7 @@
   "c8-4-1": {
     "lessonId": "c8-4-1",
     "title": "Burning",
-    "duration": 240,
+    "duration": 272,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1305,33 +1409,37 @@
       },
       {
         "title": "Combustion",
-        "t": 21.5
+        "t": 28.58
       },
       {
         "title": "Burning up close",
-        "t": 72.01
+        "t": 79.09
       },
       {
         "title": "The fire triangle",
-        "t": 113.199
+        "t": 120.279
       },
       {
         "title": "Putting fires out",
-        "t": 150.232
+        "t": 157.312
       },
       {
         "title": "Your turn",
-        "t": 177.908
+        "t": 184.988
       },
       {
-        "title": "Summary",
-        "t": 208.057
+        "title": "Recap",
+        "t": 215.137
+      },
+      {
+        "title": "Back to the pan",
+        "t": 242.998
       }
     ],
     "cues": [
       {
         "id": "c8-4-1:q",
-        "t": 191.043,
+        "t": 198.123,
         "prompt": "Firefighters cut a wide strip of trees out of a forest, ahead of a wildfire. Which side of the fire triangle does this remove?",
         "choices": [
           "heat",
@@ -1347,7 +1455,7 @@
   "c8-4-2": {
     "lessonId": "c8-4-2",
     "title": "Rusting and Corrosion",
-    "duration": 216,
+    "duration": 247,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1356,29 +1464,33 @@
       },
       {
         "title": "What makes iron rust",
-        "t": 21.217
+        "t": 29.339
       },
       {
         "title": "Rusting up close",
-        "t": 82.447
+        "t": 90.569
       },
       {
         "title": "Stopping rust",
-        "t": 125.816
+        "t": 133.938
       },
       {
         "title": "Your turn",
-        "t": 155.623
+        "t": 163.745
       },
       {
-        "title": "Summary",
-        "t": 181.675
+        "title": "Recap",
+        "t": 189.797
+      },
+      {
+        "title": "Back to the nails",
+        "t": 219.804
       }
     ],
     "cues": [
       {
         "id": "c8-4-2:q",
-        "t": 162.91,
+        "t": 171.032,
         "prompt": "Why is a bicycle chain oiled rather than painted?",
         "choices": [
           "oil adds zinc to the chain",
@@ -1394,7 +1506,7 @@
   "c8-4-3": {
     "lessonId": "c8-4-3",
     "title": "Metals and Alloys",
-    "duration": 192,
+    "duration": 224,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1403,29 +1515,33 @@
       },
       {
         "title": "Choosing a metal",
-        "t": 24.055
+        "t": 31.504
       },
       {
         "title": "Alloys",
-        "t": 65.936
+        "t": 73.385
       },
       {
         "title": "Layers, up close",
-        "t": 95.326
+        "t": 102.775
       },
       {
         "title": "Your turn",
-        "t": 132.227
+        "t": 139.676
       },
       {
-        "title": "Summary",
-        "t": 158.511
+        "title": "Recap",
+        "t": 165.96
+      },
+      {
+        "title": "Back to the ring",
+        "t": 195.996
       }
     ],
     "cues": [
       {
         "id": "c8-4-3:q",
-        "t": 139.332,
+        "t": 146.781,
         "prompt": "Why is an alloy usually harder than the pure metal?",
         "choices": [
           "atoms of a different size stop the layers sliding",
@@ -1441,7 +1557,7 @@
   "c8-4-4": {
     "lessonId": "c8-4-4",
     "title": "Polymers, Ceramics and Composites",
-    "duration": 214,
+    "duration": 247,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1450,29 +1566,33 @@
       },
       {
         "title": "Three kinds of material",
-        "t": 20.342
+        "t": 29.375
       },
       {
         "title": "Polymers and ceramics, up close",
-        "t": 84.34
+        "t": 93.373
       },
       {
         "title": "Choosing a material",
-        "t": 126.199
+        "t": 135.232
       },
       {
         "title": "Your turn",
-        "t": 155.192
+        "t": 164.225
       },
       {
-        "title": "Summary",
-        "t": 185.68
+        "title": "Recap",
+        "t": 194.713
+      },
+      {
+        "title": "Back to the kettle",
+        "t": 220.137
       }
     ],
     "cues": [
       {
         "id": "c8-4-4:q",
-        "t": 163.125,
+        "t": 172.158,
         "prompt": "Which material is best for the covering of electrical wires?",
         "choices": [
           "copper",
@@ -1488,7 +1608,7 @@
   "c9-1-1": {
     "lessonId": "c9-1-1",
     "title": "Inside the Atom",
-    "duration": 267,
+    "duration": 305,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1497,29 +1617,33 @@
       },
       {
         "title": "Three particles",
-        "t": 20.407
+        "t": 36.415
       },
       {
         "title": "How the model changed",
-        "t": 68.09
+        "t": 84.097
       },
       {
         "title": "The gold foil, up close",
-        "t": 133.498
+        "t": 149.505
       },
       {
         "title": "Your turn",
-        "t": 197.739
+        "t": 213.746
       },
       {
-        "title": "Summary",
-        "t": 229.576
+        "title": "Recap",
+        "t": 245.583
+      },
+      {
+        "title": "Back to the gold foil",
+        "t": 279.093
       }
     ],
     "cues": [
       {
         "id": "c9-1-1:q",
-        "t": 207.15,
+        "t": 223.157,
         "prompt": "In the gold foil experiment, what did the few alpha particles that bounced back show?",
         "choices": [
           "electrons are negative",
@@ -1535,7 +1659,7 @@
   "c9-1-2": {
     "lessonId": "c9-1-2",
     "title": "Atomic Number, Mass Number and Isotopes",
-    "duration": 207,
+    "duration": 239,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1544,29 +1668,33 @@
       },
       {
         "title": "Two nuclei, up close",
-        "t": 20.695
+        "t": 29.944
       },
       {
         "title": "Two numbers",
-        "t": 48.387
+        "t": 57.636
       },
       {
         "title": "Isotopes",
-        "t": 95.593
+        "t": 104.842
       },
       {
         "title": "Your turn",
-        "t": 145.396
+        "t": 154.645
       },
       {
-        "title": "Summary",
-        "t": 174.168
+        "title": "Recap",
+        "t": 183.417
+      },
+      {
+        "title": "Back to carbon",
+        "t": 212.326
       }
     ],
     "cues": [
       {
         "id": "c9-1-2:q",
-        "t": 156.591,
+        "t": 165.84,
         "prompt": "Potassium has atomic number 19 and mass number 39. How many neutrons are in the atom?",
         "choices": [
           "19",
@@ -1582,7 +1710,7 @@
   "c9-1-3": {
     "lessonId": "c9-1-3",
     "title": "Electron Arrangements",
-    "duration": 195,
+    "duration": 229,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1591,29 +1719,33 @@
       },
       {
         "title": "Filling the shells",
-        "t": 20.385
+        "t": 29.685
       },
       {
         "title": "More arrangements",
-        "t": 57.222
+        "t": 66.522
       },
       {
         "title": "Shells and the periodic table",
-        "t": 82.122
+        "t": 91.422
       },
       {
         "title": "Your turn",
-        "t": 133.388
+        "t": 142.688
       },
       {
-        "title": "Summary",
-        "t": 161.08
+        "title": "Recap",
+        "t": 170.38
+      },
+      {
+        "title": "Back to the elements",
+        "t": 199.327
       }
     ],
     "cues": [
       {
         "id": "c9-1-3:q",
-        "t": 142.85,
+        "t": 152.15,
         "prompt": "An element has the arrangement 2, 8, 6. Which group and period is it in?",
         "choices": [
           "group 16, period 3",
@@ -1629,7 +1761,7 @@
   "c9-1-4": {
     "lessonId": "c9-1-4",
     "title": "Ions",
-    "duration": 181,
+    "duration": 212,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1638,25 +1770,29 @@
       },
       {
         "title": "How ions form",
-        "t": 20
+        "t": 26.375
       },
       {
         "title": "Charges from the group",
-        "t": 63.237
+        "t": 69.612
       },
       {
         "title": "Your turn",
-        "t": 118.854
+        "t": 125.229
       },
       {
-        "title": "Summary",
-        "t": 148.469
+        "title": "Recap",
+        "t": 154.844
+      },
+      {
+        "title": "Back to the salt",
+        "t": 182.092
       }
     ],
     "cues": [
       {
         "id": "c9-1-4:q",
-        "t": 129.936,
+        "t": 136.311,
         "prompt": "Magnesium has atomic number 12. How many electrons are in a $\\text{Mg}^{2+}$ ion?",
         "choices": [
           "12",
@@ -1672,7 +1808,7 @@
   "c9-2-1": {
     "lessonId": "c9-2-1",
     "title": "Ionic and Covalent Bonding",
-    "duration": 198,
+    "duration": 229,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1681,29 +1817,33 @@
       },
       {
         "title": "Ionic bonding",
-        "t": 22.746
+        "t": 24.673
       },
       {
         "title": "Covalent bonding",
-        "t": 54.369
+        "t": 56.296
       },
       {
         "title": "Bonding and properties",
-        "t": 84.542
+        "t": 86.469
       },
       {
         "title": "Your turn",
-        "t": 131.282
+        "t": 133.209
       },
       {
-        "title": "Summary",
-        "t": 165.33
+        "title": "Recap",
+        "t": 167.257
+      },
+      {
+        "title": "Back to salt and ice",
+        "t": 195.908
       }
     ],
     "cues": [
       {
         "id": "c9-2-1:q",
-        "t": 144.642,
+        "t": 146.569,
         "prompt": "A white solid melts at 770 °C, and its solution conducts electricity. What kind of bonding does it have?",
         "choices": [
           "covalent",
@@ -1719,7 +1859,7 @@
   "c9-2-2": {
     "lessonId": "c9-2-2",
     "title": "Formulas of Ionic Compounds",
-    "duration": 230,
+    "duration": 265,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1728,29 +1868,33 @@
       },
       {
         "title": "Magnesium meets chlorine",
-        "t": 20.151
+        "t": 30.165
       },
       {
         "title": "Balancing the charges",
-        "t": 56.737
+        "t": 66.751
       },
       {
         "title": "Polyatomic ions",
-        "t": 116.609
+        "t": 126.623
       },
       {
         "title": "Your turn",
-        "t": 164.748
+        "t": 174.762
       },
       {
-        "title": "Summary",
-        "t": 197.192
+        "title": "Recap",
+        "t": 207.206
+      },
+      {
+        "title": "Back to calcium chloride",
+        "t": 236.336
       }
     ],
     "cues": [
       {
         "id": "c9-2-2:q",
-        "t": 175.501,
+        "t": 185.515,
         "prompt": "What is the formula of magnesium nitrate, made of $\\text{Mg}^{2+}$ and $\\ce{NO3-}$ ions?",
         "choices": [
           "$\\ce{MgNO3}$",
@@ -1766,7 +1910,7 @@
   "c9-2-3": {
     "lessonId": "c9-2-3",
     "title": "Naming Compounds",
-    "duration": 195,
+    "duration": 226,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1775,29 +1919,33 @@
       },
       {
         "title": "Sodium meets chlorine",
-        "t": 18.166
+        "t": 28.118
       },
       {
         "title": "Naming ionic compounds",
-        "t": 43.89
+        "t": 53.842
       },
       {
         "title": "Naming covalent compounds",
-        "t": 96.11
+        "t": 106.062
       },
       {
         "title": "Your turn",
-        "t": 138.474
+        "t": 148.427
       },
       {
-        "title": "Summary",
-        "t": 161.908
+        "title": "Recap",
+        "t": 171.861
+      },
+      {
+        "title": "Back to the two gases",
+        "t": 201.163
       }
     ],
     "cues": [
       {
         "id": "c9-2-3:q",
-        "t": 145.62,
+        "t": 155.573,
         "prompt": "What is the formula of dinitrogen monoxide?",
         "choices": [
           "$\\ce{N2O}$",
@@ -1813,7 +1961,7 @@
   "c9-2-4": {
     "lessonId": "c9-2-4",
     "title": "Relative Formula Mass",
-    "duration": 207,
+    "duration": 251,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1822,29 +1970,33 @@
       },
       {
         "title": "Adding up the masses",
-        "t": 18.041
+        "t": 34.766
       },
       {
         "title": "Relative formula mass",
-        "t": 49.002
+        "t": 65.727
       },
       {
         "title": "Percentage by mass",
-        "t": 112.082
+        "t": 128.807
       },
       {
         "title": "Your turn",
-        "t": 150.645
+        "t": 167.37
       },
       {
-        "title": "Summary",
-        "t": 179.822
+        "title": "Recap",
+        "t": 196.547
+      },
+      {
+        "title": "Back to water",
+        "t": 219.761
       }
     ],
     "cues": [
       {
         "id": "c9-2-4:q",
-        "t": 164.07,
+        "t": 180.795,
         "prompt": "Find $M_r$ of magnesium oxide, MgO. ($A_r$: Mg = 24, O = 16.)",
         "choices": [
           "24",
@@ -1860,7 +2012,7 @@
   "c9-3-1": {
     "lessonId": "c9-3-1",
     "title": "Conservation of Mass",
-    "duration": 241,
+    "duration": 276,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1869,37 +2021,41 @@
       },
       {
         "title": "The law",
-        "t": 21.349
+        "t": 27.489
       },
       {
         "title": "Counting atoms",
-        "t": 42.932
+        "t": 49.072
       },
       {
         "title": "Using the law",
-        "t": 79.175
+        "t": 85.315
       },
       {
         "title": "Open and closed systems",
-        "t": 105.078
+        "t": 111.218
       },
       {
         "title": "Balance readings",
-        "t": 136.786
+        "t": 142.926
       },
       {
         "title": "Your turn",
-        "t": 170.917
+        "t": 177.057
       },
       {
-        "title": "Summary",
-        "t": 209.44
+        "title": "Recap",
+        "t": 215.58
+      },
+      {
+        "title": "Back to the log",
+        "t": 242.544
       }
     ],
     "cues": [
       {
         "id": "c9-3-1:q",
-        "t": 187.23,
+        "t": 193.37,
         "prompt": "A tablet fizzes in water in an open cup. The reading falls from 152.4 g to 151.6 g. What has happened?",
         "choices": [
           "0.8 g of mass was destroyed",
@@ -1915,7 +2071,7 @@
   "c9-3-2": {
     "lessonId": "c9-3-2",
     "title": "Balancing Equations",
-    "duration": 201,
+    "duration": 231,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1924,29 +2080,33 @@
       },
       {
         "title": "Hydrogen burning, up close",
-        "t": 24.958
+        "t": 30.084
       },
       {
         "title": "Counting atoms",
-        "t": 54.065
+        "t": 59.191
       },
       {
         "title": "Balancing",
-        "t": 89.13
+        "t": 94.256
       },
       {
         "title": "Your turn",
-        "t": 141.397
+        "t": 146.523
       },
       {
-        "title": "Summary",
-        "t": 173.683
+        "title": "Recap",
+        "t": 178.809
+      },
+      {
+        "title": "Back to hydrogen",
+        "t": 202.589
       }
     ],
     "cues": [
       {
         "id": "c9-3-2:q",
-        "t": 149.979,
+        "t": 155.105,
         "prompt": "Which is the balanced equation for magnesium burning: $\\ce{Mg + O2 -> MgO}$?",
         "choices": [
           "$\\ce{Mg + O2 -> MgO2}$",
@@ -1962,7 +2122,7 @@
   "c9-3-3": {
     "lessonId": "c9-3-3",
     "title": "Types of Reaction",
-    "duration": 224,
+    "duration": 255,
     "voice": "af_heart",
     "chapters": [
       {
@@ -1971,29 +2131,33 @@
       },
       {
         "title": "Four types",
-        "t": 22.063
+        "t": 29.094
       },
       {
         "title": "The reactivity series",
-        "t": 72.431
+        "t": 79.462
       },
       {
         "title": "Displacement, up close",
-        "t": 119.269
+        "t": 126.3
       },
       {
         "title": "Your turn",
-        "t": 161.331
+        "t": 168.362
       },
       {
-        "title": "Summary",
-        "t": 190.184
+        "title": "Recap",
+        "t": 197.215
+      },
+      {
+        "title": "Back to the nail",
+        "t": 227.93
       }
     ],
     "cues": [
       {
         "id": "c9-3-3:q",
-        "t": 166.734,
+        "t": 173.765,
         "prompt": "Which of these will react?",
         "choices": [
           "copper + zinc sulfate",
@@ -2009,7 +2173,7 @@
   "c9-3-4": {
     "lessonId": "c9-3-4",
     "title": "Rates of Reaction",
-    "duration": 257,
+    "duration": 294,
     "voice": "af_heart",
     "chapters": [
       {
@@ -2018,41 +2182,45 @@
       },
       {
         "title": "What changes the rate",
-        "t": 16.872
+        "t": 31.536
       },
       {
         "title": "Collision theory",
-        "t": 66.438
+        "t": 81.102
       },
       {
         "title": "Temperature",
-        "t": 82.927
+        "t": 97.591
       },
       {
         "title": "Concentration",
-        "t": 110.419
+        "t": 125.083
       },
       {
         "title": "Surface area",
-        "t": 133.05
+        "t": 147.714
       },
       {
         "title": "Catalysts",
-        "t": 162.077
+        "t": 176.741
       },
       {
         "title": "Your turn",
-        "t": 188.694
+        "t": 203.358
       },
       {
-        "title": "Summary",
-        "t": 226.319
+        "title": "Recap",
+        "t": 240.983
+      },
+      {
+        "title": "Back to the milk",
+        "t": 269.566
       }
     ],
     "cues": [
       {
         "id": "c9-3-4:q",
-        "t": 206.535,
+        "t": 221.199,
         "prompt": "Why does powdered marble react with acid faster than a single lump?",
         "choices": [
           "the powder has a larger surface area",
@@ -2068,7 +2236,7 @@
   "c9-4-1": {
     "lessonId": "c9-4-1",
     "title": "Acids, Bases and Indicators",
-    "duration": 222,
+    "duration": 256,
     "voice": "af_heart",
     "chapters": [
       {
@@ -2077,29 +2245,33 @@
       },
       {
         "title": "Acids, bases and alkalis",
-        "t": 21.636
+        "t": 33.401
       },
       {
         "title": "An acid in water, up close",
-        "t": 80.108
+        "t": 91.873
       },
       {
         "title": "Indicators",
-        "t": 118.849
+        "t": 130.614
       },
       {
         "title": "Your turn",
-        "t": 158.602
+        "t": 170.367
       },
       {
-        "title": "Summary",
-        "t": 186.214
+        "title": "Recap",
+        "t": 197.979
+      },
+      {
+        "title": "Back to the cabbage",
+        "t": 229.78
       }
     ],
     "cues": [
       {
         "id": "c9-4-1:q",
-        "t": 167.725,
+        "t": 179.49,
         "prompt": "A solution turns red litmus blue and phenolphthalein pink. What is it?",
         "choices": [
           "an acid",
@@ -2115,7 +2287,7 @@
   "c9-4-2": {
     "lessonId": "c9-4-2",
     "title": "The pH Scale",
-    "duration": 213,
+    "duration": 240,
     "voice": "af_heart",
     "chapters": [
       {
@@ -2124,29 +2296,33 @@
       },
       {
         "title": "The pH scale",
-        "t": 20.416
+        "t": 28.386
       },
       {
         "title": "Comparing pH",
-        "t": 76.389
+        "t": 84.359
       },
       {
         "title": "Ten times, up close",
-        "t": 116.131
+        "t": 124.101
       },
       {
         "title": "Your turn",
-        "t": 153.146
+        "t": 161.116
       },
       {
-        "title": "Summary",
-        "t": 182.843
+        "title": "Recap",
+        "t": 190.813
+      },
+      {
+        "title": "Back to the lemon",
+        "t": 216.006
       }
     ],
     "cues": [
       {
         "id": "c9-4-2:q",
-        "t": 163.046,
+        "t": 171.016,
         "prompt": "How many times more acidic is a solution of pH 3 than one of pH 6?",
         "choices": [
           "3 times",
@@ -2162,7 +2338,7 @@
   "c9-4-3": {
     "lessonId": "c9-4-3",
     "title": "Neutralization",
-    "duration": 219,
+    "duration": 253,
     "voice": "af_heart",
     "chapters": [
       {
@@ -2171,29 +2347,33 @@
       },
       {
         "title": "Neutralization",
-        "t": 21.207
+        "t": 29.634
       },
       {
         "title": "Neutralization up close",
-        "t": 70.037
+        "t": 78.463
       },
       {
         "title": "Everyday neutralization",
-        "t": 124.35
+        "t": 132.776
       },
       {
         "title": "Your turn",
-        "t": 162.866
+        "t": 171.292
       },
       {
-        "title": "Summary",
-        "t": 189.866
+        "title": "Recap",
+        "t": 198.292
+      },
+      {
+        "title": "Back to the stings",
+        "t": 224.697
       }
     ],
     "cues": [
       {
         "id": "c9-4-3:q",
-        "t": 172.268,
+        "t": 180.694,
         "prompt": "Which salt is made when nitric acid neutralizes potassium hydroxide?",
         "choices": [
           "potassium chloride",
@@ -120130,7 +120310,7 @@
   "mx-2-2": {
     "lessonId": "mx-2-2",
     "title": "Calculating with Scientific Notation",
-    "duration": 313,
+    "duration": 362,
     "voice": "af_heart",
     "chapters": [
       {
@@ -120139,37 +120319,41 @@
       },
       {
         "title": "Multiplying",
-        "t": 20.347
+        "t": 35.478
       },
       {
         "title": "Adjusting the coefficient",
-        "t": 55.351
+        "t": 70.482
       },
       {
         "title": "Dividing",
-        "t": 95.179
+        "t": 110.31
       },
       {
         "title": "Adding and subtracting",
-        "t": 135.516
+        "t": 150.647
       },
       {
         "title": "Watch out",
-        "t": 190.069
+        "t": 205.8
       },
       {
         "title": "Your turn",
-        "t": 229.514
+        "t": 245.245
       },
       {
-        "title": "Summary",
-        "t": 276.909
+        "title": "Recap",
+        "t": 292.64
+      },
+      {
+        "title": "Back to the sunlight",
+        "t": 323.765
       }
     ],
     "cues": [
       {
         "id": "mx-2-2:q",
-        "t": 242.848,
+        "t": 258.579,
         "prompt": "Find $(5 \\times 10^{7})(3 \\times 10^{-2})$ in scientific notation.",
         "choices": [
           "$1.5 \\times 10^{6}$",
@@ -120185,7 +120369,7 @@
   "mx-2-3": {
     "lessonId": "mx-2-3",
     "title": "Linear and Exponential Growth",
-    "duration": 313,
+    "duration": 341,
     "voice": "af_heart",
     "chapters": [
       {
@@ -120194,37 +120378,41 @@
       },
       {
         "title": "Two kinds of growth",
-        "t": 26.395
+        "t": 26.148
       },
       {
         "title": "Which kind of growth?",
-        "t": 56.767
+        "t": 56.52
       },
       {
         "title": "The graphs",
-        "t": 105.378
+        "t": 105.131
       },
       {
         "title": "Exponential growth always wins",
-        "t": 141.589
+        "t": 141.342
       },
       {
         "title": "When does it overtake?",
-        "t": 184.379
+        "t": 184.132
       },
       {
         "title": "Your turn",
-        "t": 234
+        "t": 233.753
       },
       {
-        "title": "Summary",
-        "t": 277.76
+        "title": "Recap",
+        "t": 277.513
+      },
+      {
+        "title": "Back to the clubs",
+        "t": 307.752
       }
     ],
     "cues": [
       {
         "id": "mx-2-3:q",
-        "t": 247.77,
+        "t": 247.523,
         "prompt": "A table gives $y = 4, 12, 36, 108$ for $x = 0, 1, 2, 3$. Which kind of growth is it?",
         "choices": [
           "Linear, with common difference $8$",
@@ -122171,7 +122359,7 @@
   "mx-12-2": {
     "lessonId": "mx-12-2",
     "title": "The Constant Acceleration Formulae",
-    "duration": 336,
+    "duration": 373,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122180,37 +122368,41 @@
       },
       {
         "title": "The five quantities",
-        "t": 19.516
+        "t": 29.365
       },
       {
         "title": "The formulas",
-        "t": 73.091
+        "t": 82.94
       },
       {
         "title": "Choosing the formula",
-        "t": 118.998
+        "t": 128.847
       },
       {
         "title": "Slowing down",
-        "t": 165.969
+        "t": 175.818
       },
       {
         "title": "Two vehicles",
-        "t": 209.687
+        "t": 219.536
       },
       {
         "title": "Your turn",
-        "t": 262.246
+        "t": 272.095
       },
       {
-        "title": "Summary",
-        "t": 300.617
+        "title": "Recap",
+        "t": 310.466
+      },
+      {
+        "title": "Back to the car",
+        "t": 339.368
       }
     ],
     "cues": [
       {
         "id": "mx-12-2:q",
-        "t": 275.732,
+        "t": 285.581,
         "prompt": "A train speeds up steadily from $10$ m/s to $30$ m/s over $400$ m. Find its acceleration.",
         "choices": [
           "$0.05$ m/s²",
@@ -122226,7 +122418,7 @@
   "mx-12-3": {
     "lessonId": "mx-12-3",
     "title": "Vertical Motion Under Gravity",
-    "duration": 259,
+    "duration": 296,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122235,29 +122427,33 @@
       },
       {
         "title": "Free fall",
-        "t": 24.339
+        "t": 32.999
       },
       {
         "title": "The greatest height",
-        "t": 63.983
+        "t": 72.643
       },
       {
         "title": "From a cliff",
-        "t": 123.494
+        "t": 132.155
       },
       {
         "title": "Your turn",
-        "t": 187.634
+        "t": 196.295
       },
       {
-        "title": "Summary",
-        "t": 221.333
+        "title": "Recap",
+        "t": 229.994
+      },
+      {
+        "title": "Back to the ball",
+        "t": 260.5
       }
     ],
     "cues": [
       {
         "id": "mx-12-3:q",
-        "t": 196.788,
+        "t": 205.449,
         "prompt": "A stone is dropped from rest and falls for $2$ s. How far does it fall? Take $g = 9.8$ m/s².",
         "choices": [
           "$9.8$ m",
@@ -122273,7 +122469,7 @@
   "mx-12-4": {
     "lessonId": "mx-12-4",
     "title": "Forces and Newton’s Laws",
-    "duration": 296,
+    "duration": 336,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122282,33 +122478,37 @@
       },
       {
         "title": "Newton’s three laws",
-        "t": 24.178
+        "t": 32.937
       },
       {
         "title": "A car on a level road",
-        "t": 74.362
+        "t": 83.121
       },
       {
         "title": "Forces as vectors",
-        "t": 119.773
+        "t": 128.532
       },
       {
         "title": "In a lift",
-        "t": 160.392
+        "t": 169.151
       },
       {
         "title": "Your turn",
-        "t": 220.948
+        "t": 229.707
       },
       {
-        "title": "Summary",
-        "t": 260.877
+        "title": "Recap",
+        "t": 269.636
+      },
+      {
+        "title": "Back to the lift",
+        "t": 298.228
       }
     ],
     "cues": [
       {
         "id": "mx-12-4:q",
-        "t": 236.803,
+        "t": 245.562,
         "prompt": "A box of mass $5$ kg is pulled along the floor by a horizontal force of $20$ N against a resistance of $5$ N. Find its acceleration.",
         "choices": [
           "$3$ m/s²",
@@ -122324,7 +122524,7 @@
   "mx-12-5": {
     "lessonId": "mx-12-5",
     "title": "Connected Particles and Pulleys",
-    "duration": 258,
+    "duration": 300,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122333,29 +122533,33 @@
       },
       {
         "title": "Connected particles",
-        "t": 24.085
+        "t": 33.614
       },
       {
         "title": "A car and a trailer",
-        "t": 60.571
+        "t": 70.1
       },
       {
         "title": "Pulleys",
-        "t": 122.428
+        "t": 131.957
       },
       {
         "title": "Your turn",
-        "t": 185.542
+        "t": 195.071
       },
       {
-        "title": "Summary",
-        "t": 222.766
+        "title": "Recap",
+        "t": 232.295
+      },
+      {
+        "title": "Back to the tow bar",
+        "t": 262.502
       }
     ],
     "cues": [
       {
         "id": "mx-12-5:q",
-        "t": 198.843,
+        "t": 208.372,
         "prompt": "Particles of mass $4$ kg and $6$ kg hang over a smooth pulley and are released from rest. Find the acceleration. Take $g = 9.8$ m/s².",
         "choices": [
           "$9.8$ m/s²",
@@ -122371,7 +122575,7 @@
   "mx-13-1": {
     "lessonId": "mx-13-1",
     "title": "Resolving Forces and Equilibrium",
-    "duration": 237,
+    "duration": 276,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122380,29 +122584,33 @@
       },
       {
         "title": "Resolving a force",
-        "t": 24.659
+        "t": 34.327
       },
       {
         "title": "The resultant",
-        "t": 62.691
+        "t": 72.359
       },
       {
         "title": "Equilibrium",
-        "t": 101.807
+        "t": 111.474
       },
       {
         "title": "Your turn",
-        "t": 172.315
+        "t": 182.582
       },
       {
-        "title": "Summary",
-        "t": 206.283
+        "title": "Recap",
+        "t": 216.55
+      },
+      {
+        "title": "Back to the sign",
+        "t": 242.805
       }
     ],
     "cues": [
       {
         "id": "mx-13-1:q",
-        "t": 183.703,
+        "t": 193.97,
         "prompt": "A force of $10$ N acts at $60^\\circ$ above the horizontal. Find its horizontal component.",
         "choices": [
           "$8.66$ N",
@@ -122418,7 +122626,7 @@
   "mx-13-2": {
     "lessonId": "mx-13-2",
     "title": "Friction",
-    "duration": 258,
+    "duration": 297,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122427,29 +122635,33 @@
       },
       {
         "title": "The friction law",
-        "t": 20.321
+        "t": 24.94
       },
       {
         "title": "Does it move?",
-        "t": 58.769
+        "t": 63.388
       },
       {
         "title": "A pull at an angle",
-        "t": 112.428
+        "t": 117.047
       },
       {
         "title": "Your turn",
-        "t": 185.132
+        "t": 189.751
       },
       {
-        "title": "Summary",
-        "t": 224.114
+        "title": "Recap",
+        "t": 228.733
+      },
+      {
+        "title": "Back to the box",
+        "t": 259.031
       }
     ],
     "cues": [
       {
         "id": "mx-13-2:q",
-        "t": 200.044,
+        "t": 204.663,
         "prompt": "A box of mass $5$ kg rests on rough horizontal ground with $\\mu = 0.4$. What horizontal force puts it on the point of moving?",
         "choices": [
           "$2$ N",
@@ -122465,7 +122677,7 @@
   "mx-13-3": {
     "lessonId": "mx-13-3",
     "title": "Inclined Planes",
-    "duration": 264,
+    "duration": 308,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122474,29 +122686,33 @@
       },
       {
         "title": "Resolving on a slope",
-        "t": 21.851
+        "t": 33.367
       },
       {
         "title": "Smooth and rough slopes",
-        "t": 60.058
+        "t": 71.574
       },
       {
         "title": "A slope and a pulley",
-        "t": 134.521
+        "t": 146.037
       },
       {
         "title": "Your turn",
-        "t": 196.548
+        "t": 208.064
       },
       {
-        "title": "Summary",
-        "t": 231.972
+        "title": "Recap",
+        "t": 243.488
+      },
+      {
+        "title": "Back to the block",
+        "t": 271.493
       }
     ],
     "cues": [
       {
         "id": "mx-13-3:q",
-        "t": 207.634,
+        "t": 219.15,
         "prompt": "A particle slides down a smooth slope at $20^\\circ$ to the horizontal. Find its acceleration. Take $g = 9.8$ m/s².",
         "choices": [
           "$3.35$ m/s²",
@@ -122563,7 +122779,7 @@
   "mx-13-5": {
     "lessonId": "mx-13-5",
     "title": "Kinematics in Two Dimensions",
-    "duration": 271,
+    "duration": 305,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122572,29 +122788,33 @@
       },
       {
         "title": "Vectors for motion",
-        "t": 28.317
+        "t": 29.979
       },
       {
         "title": "Constant acceleration",
-        "t": 70.538
+        "t": 72.2
       },
       {
         "title": "Using calculus",
-        "t": 138.066
+        "t": 139.728
       },
       {
         "title": "Your turn",
-        "t": 201.978
+        "t": 203.64
       },
       {
-        "title": "Summary",
-        "t": 237.263
+        "title": "Recap",
+        "t": 238.925
+      },
+      {
+        "title": "Back to the drone",
+        "t": 268.025
       }
     ],
     "cues": [
       {
         "id": "mx-13-5:q",
-        "t": 213.842,
+        "t": 215.504,
         "prompt": "A particle has velocity $\\mathbf{v} = 3t^2\\mathbf{i} + 4\\mathbf{j}$ m/s. Find its acceleration when $t = 2$.",
         "choices": [
           "$12\\mathbf{i} + 4\\mathbf{j}$",
@@ -122610,7 +122830,7 @@
   "mx-13-6": {
     "lessonId": "mx-13-6",
     "title": "Moments",
-    "duration": 255,
+    "duration": 287,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122619,29 +122839,33 @@
       },
       {
         "title": "The moment of a force",
-        "t": 24.385
+        "t": 25.672
       },
       {
         "title": "A beam in equilibrium",
-        "t": 80.299
+        "t": 81.586
       },
       {
         "title": "On the point of tilting",
-        "t": 147.053
+        "t": 148.34
       },
       {
         "title": "Your turn",
-        "t": 178.464
+        "t": 179.751
       },
       {
-        "title": "Summary",
-        "t": 216.387
+        "title": "Recap",
+        "t": 217.674
+      },
+      {
+        "title": "Back to the door",
+        "t": 250.138
       }
     ],
     "cues": [
       {
         "id": "mx-13-6:q",
-        "t": 193.111,
+        "t": 194.398,
         "prompt": "A uniform rod $2$ m long with weight $30$ N is pivoted at one end and held horizontal. Find the moment of its weight about the pivot.",
         "choices": [
           "$60$ N m",
@@ -122657,7 +122881,7 @@
   "mx-14-1": {
     "lessonId": "mx-14-1",
     "title": "Sampling Methods",
-    "duration": 242,
+    "duration": 277,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122666,29 +122890,33 @@
       },
       {
         "title": "Populations and samples",
-        "t": 25.718
+        "t": 32.851
       },
       {
         "title": "Five methods",
-        "t": 50.389
+        "t": 57.522
       },
       {
         "title": "A stratified sample",
-        "t": 116.086
+        "t": 123.219
       },
       {
         "title": "Your turn",
-        "t": 172.122
+        "t": 179.255
       },
       {
-        "title": "Summary",
-        "t": 206.3
+        "title": "Recap",
+        "t": 213.433
+      },
+      {
+        "title": "Back to the timetable",
+        "t": 242.37
       }
     ],
     "cues": [
       {
         "id": "mx-14-1:q",
-        "t": 184.961,
+        "t": 192.094,
         "prompt": "A club has $90$ adults and $60$ children. A stratified sample of $20$ members is taken. How many children are in it?",
         "choices": [
           "$8$",
@@ -122704,7 +122932,7 @@
   "mx-14-2": {
     "lessonId": "mx-14-2",
     "title": "Variance, Standard Deviation and Coding",
-    "duration": 228,
+    "duration": 274,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122713,29 +122941,33 @@
       },
       {
         "title": "Variance and standard deviation",
-        "t": 21.473
+        "t": 39.094
       },
       {
         "title": "From the totals",
-        "t": 61.527
+        "t": 79.148
       },
       {
         "title": "Coding",
-        "t": 105.773
+        "t": 123.394
       },
       {
         "title": "Your turn",
-        "t": 162.961
+        "t": 180.582
       },
       {
-        "title": "Summary",
-        "t": 196.777
+        "title": "Recap",
+        "t": 214.398
+      },
+      {
+        "title": "Back to the totals",
+        "t": 240.626
       }
     ],
     "cues": [
       {
         "id": "mx-14-2:q",
-        "t": 174.674,
+        "t": 192.295,
         "prompt": "For $8$ values, $\\sum x = 40$ and $\\sum x^2 = 232$. Find the variance.",
         "choices": [
           "$2$",
@@ -122751,7 +122983,7 @@
   "mx-14-3": {
     "lessonId": "mx-14-3",
     "title": "Outliers and Cleaning Data",
-    "duration": 219,
+    "duration": 250,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122760,29 +122992,33 @@
       },
       {
         "title": "Finding outliers",
-        "t": 28.493
+        "t": 27.308
       },
       {
         "title": "The 1.5 × IQR rule",
-        "t": 60.901
+        "t": 59.716
       },
       {
         "title": "Cleaning data",
-        "t": 101.658
+        "t": 100.473
       },
       {
         "title": "Your turn",
-        "t": 152.556
+        "t": 151.372
       },
       {
-        "title": "Summary",
-        "t": 187.762
+        "title": "Recap",
+        "t": 186.578
+      },
+      {
+        "title": "Back to the height",
+        "t": 213.63
       }
     ],
     "cues": [
       {
         "id": "mx-14-3:q",
-        "t": 167.488,
+        "t": 166.304,
         "prompt": "A data set has $Q_1 = 18$ and $Q_3 = 26$. Using the $1.5 \\times \\text{IQR}$ rule, which value is an outlier?",
         "choices": [
           "$35$",
@@ -122798,7 +123034,7 @@
   "mx-14-4": {
     "lessonId": "mx-14-4",
     "title": "Discrete Random Variables",
-    "duration": 207,
+    "duration": 235,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122807,25 +123043,29 @@
       },
       {
         "title": "Probability distributions",
-        "t": 25.776
+        "t": 27.985
       },
       {
         "title": "Probability functions",
-        "t": 87.939
+        "t": 90.148
       },
       {
         "title": "Your turn",
-        "t": 137.304
+        "t": 139.513
       },
       {
-        "title": "Summary",
-        "t": 173.714
+        "title": "Recap",
+        "t": 175.923
+      },
+      {
+        "title": "Back to the coins",
+        "t": 202.915
       }
     ],
     "cues": [
       {
         "id": "mx-14-4:q",
-        "t": 150.278,
+        "t": 152.487,
         "prompt": "$P(X = x) = k(x + 1)$ for $x = 0, 1, 2, 3$. Find $k$.",
         "choices": [
           "$\\tfrac{1}{6}$",
@@ -122841,7 +123081,7 @@
   "mx-14-5": {
     "lessonId": "mx-14-5",
     "title": "The Binomial Distribution",
-    "duration": 248,
+    "duration": 279,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122850,29 +123090,33 @@
       },
       {
         "title": "When it applies",
-        "t": 24.772
+        "t": 28.822
       },
       {
         "title": "An exact probability",
-        "t": 73.108
+        "t": 77.158
       },
       {
         "title": "Cumulative probabilities",
-        "t": 122.999
+        "t": 127.05
       },
       {
         "title": "Your turn",
-        "t": 176.136
+        "t": 180.187
       },
       {
-        "title": "Summary",
-        "t": 211.366
+        "title": "Recap",
+        "t": 215.417
+      },
+      {
+        "title": "Back to the free throws",
+        "t": 246.315
       }
     ],
     "cues": [
       {
         "id": "mx-14-5:q",
-        "t": 186.202,
+        "t": 190.253,
         "prompt": "$X \\sim \\mathrm{B}(5, 0.5)$. Find $P(X = 5)$.",
         "choices": [
           "$0.03125$",
@@ -122888,7 +123132,7 @@
   "mx-14-6": {
     "lessonId": "mx-14-6",
     "title": "Hypothesis Testing with the Binomial Distribution",
-    "duration": 259,
+    "duration": 292,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122897,29 +123141,33 @@
       },
       {
         "title": "The language of testing",
-        "t": 23.267
+        "t": 26.264
       },
       {
         "title": "Carrying out the test",
-        "t": 84.277
+        "t": 87.274
       },
       {
         "title": "The critical region",
-        "t": 143.833
+        "t": 146.83
       },
       {
         "title": "Your turn",
-        "t": 183.87
+        "t": 186.867
       },
       {
-        "title": "Summary",
-        "t": 226.306
+        "title": "Recap",
+        "t": 229.303
+      },
+      {
+        "title": "Back to the coin",
+        "t": 258.653
       }
     ],
     "cues": [
       {
         "id": "mx-14-6:q",
-        "t": 200.614,
+        "t": 203.611,
         "prompt": "A test of $H_0$: $p = 0.4$ against $H_1$: $p > 0.4$ at the $5\\%$ level gives a p-value of $0.08$. What is the conclusion?",
         "choices": [
           "Reject $H_0$: there is evidence that $p > 0.4$",
@@ -122935,7 +123183,7 @@
   "mx-15-1": {
     "lessonId": "mx-15-1",
     "title": "Correlation and the Product Moment Correlation Coefficient",
-    "duration": 238,
+    "duration": 283,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122944,29 +123192,33 @@
       },
       {
         "title": "Measuring correlation",
-        "t": 19.313
+        "t": 31.508
       },
       {
         "title": "Finding r",
-        "t": 63.298
+        "t": 75.493
       },
       {
         "title": "Testing for correlation",
-        "t": 103.018
+        "t": 115.213
       },
       {
         "title": "Your turn",
-        "t": 162.136
+        "t": 174.331
       },
       {
-        "title": "Summary",
-        "t": 204.7
+        "title": "Recap",
+        "t": 216.895
+      },
+      {
+        "title": "Back to revision",
+        "t": 245.127
       }
     ],
     "cues": [
       {
         "id": "mx-15-1:q",
-        "t": 180.944,
+        "t": 193.139,
         "prompt": "For $12$ pairs, $r = -0.45$. Testing $H_1$: $\\rho < 0$ at the $5\\%$ level, the critical value is $-0.4973$. What is the conclusion?",
         "choices": [
           "Reject $H_0$: evidence of negative correlation",
@@ -122982,7 +123234,7 @@
   "mx-15-2": {
     "lessonId": "mx-15-2",
     "title": "The Inverse Normal Distribution",
-    "duration": 220,
+    "duration": 262,
     "voice": "af_heart",
     "chapters": [
       {
@@ -122991,25 +123243,29 @@
       },
       {
         "title": "From a probability to a value",
-        "t": 25.242
+        "t": 38.668
       },
       {
         "title": "Finding μ or σ",
-        "t": 88.03
+        "t": 101.456
       },
       {
         "title": "Your turn",
-        "t": 147.55
+        "t": 160.976
       },
       {
-        "title": "Summary",
-        "t": 189.29
+        "title": "Recap",
+        "t": 202.716
+      },
+      {
+        "title": "Back to the tallest ten percent",
+        "t": 226.805
       }
     ],
     "cues": [
       {
         "id": "mx-15-2:q",
-        "t": 162.66,
+        "t": 176.086,
         "prompt": "$X \\sim \\mathrm{N}(60, 5^2)$. Find $a$ such that $P(X < a) = 0.95$.",
         "choices": [
           "$51.8$",
@@ -123025,7 +123281,7 @@
   "mx-15-3": {
     "lessonId": "mx-15-3",
     "title": "The Normal Approximation to the Binomial",
-    "duration": 205,
+    "duration": 245,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123034,25 +123290,29 @@
       },
       {
         "title": "Setting up",
-        "t": 28.24
+        "t": 33.599
       },
       {
         "title": "The continuity correction",
-        "t": 76.031
+        "t": 81.39
       },
       {
         "title": "Your turn",
-        "t": 130.425
+        "t": 135.784
       },
       {
-        "title": "Summary",
-        "t": 169.302
+        "title": "Recap",
+        "t": 174.661
+      },
+      {
+        "title": "Back to the coin",
+        "t": 205.481
       }
     ],
     "cues": [
       {
         "id": "mx-15-3:q",
-        "t": 147.691,
+        "t": 153.05,
         "prompt": "$X \\sim \\mathrm{B}(50, 0.5)$ is approximated by $Y \\sim \\mathrm{N}(25, 12.5)$. Which probability approximates $P(X \\ge 30)$?",
         "choices": [
           "$P(Y > 29.5)$",
@@ -123068,7 +123328,7 @@
   "mx-15-4": {
     "lessonId": "mx-15-4",
     "title": "Hypothesis Testing for the Mean of a Normal Distribution",
-    "duration": 245,
+    "duration": 291,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123077,29 +123337,33 @@
       },
       {
         "title": "The sample mean",
-        "t": 25.544
+        "t": 35.228
       },
       {
         "title": "Testing a mean",
-        "t": 74.196
+        "t": 83.88
       },
       {
         "title": "Two tails",
-        "t": 125.863
+        "t": 135.547
       },
       {
         "title": "Your turn",
-        "t": 174.673
+        "t": 184.357
       },
       {
-        "title": "Summary",
-        "t": 208.445
+        "title": "Recap",
+        "t": 218.129
+      },
+      {
+        "title": "Back to the flour",
+        "t": 246.908
       }
     ],
     "cues": [
       {
         "id": "mx-15-4:q",
-        "t": 189.733,
+        "t": 199.417,
         "prompt": "$X \\sim \\mathrm{N}(80, 10^2)$. A random sample of $25$ is taken. Find the standard deviation of the sample mean $\\bar{X}$.",
         "choices": [
           "$0.4$",
@@ -123115,7 +123379,7 @@
   "mx-16-1": {
     "lessonId": "mx-16-1",
     "title": "Proof by Exhaustion",
-    "duration": 220,
+    "duration": 253,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123124,29 +123388,33 @@
       },
       {
         "title": "Cases that cover everything",
-        "t": 24.08
+        "t": 33.036
       },
       {
         "title": "Two cases",
-        "t": 57.358
+        "t": 66.314
       },
       {
         "title": "Counterexamples",
-        "t": 114.756
+        "t": 123.712
       },
       {
         "title": "Your turn",
-        "t": 156.71
+        "t": 165.666
       },
       {
-        "title": "Summary",
-        "t": 190.667
+        "title": "Recap",
+        "t": 199.623
+      },
+      {
+        "title": "Back to n² + n",
+        "t": 223.613
       }
     ],
     "cues": [
       {
         "id": "mx-16-1:q",
-        "t": 170.036,
+        "t": 178.992,
         "prompt": "Which value of $n$ is a counterexample to “$2^n + 1$ is prime for every positive integer $n$”?",
         "choices": [
           "$n = 1$",
@@ -123162,7 +123430,7 @@
   "mx-16-2": {
     "lessonId": "mx-16-2",
     "title": "The Area of a Triangle",
-    "duration": 194,
+    "duration": 230,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123171,25 +123439,29 @@
       },
       {
         "title": "Area = ½ab sin C",
-        "t": 20.076
+        "t": 31.784
       },
       {
         "title": "Two possible angles",
-        "t": 75.295
+        "t": 87.003
       },
       {
         "title": "Your turn",
-        "t": 127.399
+        "t": 139.107
       },
       {
-        "title": "Summary",
-        "t": 160.476
+        "title": "Recap",
+        "t": 172.184
+      },
+      {
+        "title": "Back to the triangle",
+        "t": 199.894
       }
     ],
     "cues": [
       {
         "id": "mx-16-2:q",
-        "t": 140.117,
+        "t": 151.825,
         "prompt": "A triangle has sides $6$ cm and $10$ cm with an angle of $30^\\circ$ between them. Find its area.",
         "choices": [
           "$30$ cm²",
@@ -123205,7 +123477,7 @@
   "mx-16-3": {
     "lessonId": "mx-16-3",
     "title": "Logarithmic Graphs",
-    "duration": 204,
+    "duration": 248,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123214,25 +123486,29 @@
       },
       {
         "title": "A power law",
-        "t": 22.055
+        "t": 32.579
       },
       {
         "title": "Exponential models",
-        "t": 76.427
+        "t": 86.951
       },
       {
         "title": "Your turn",
-        "t": 138.826
+        "t": 149.35
       },
       {
-        "title": "Summary",
-        "t": 174.727
+        "title": "Recap",
+        "t": 185.251
+      },
+      {
+        "title": "Back to the curves",
+        "t": 209.8
       }
     ],
     "cues": [
       {
         "id": "mx-16-3:q",
-        "t": 154.253,
+        "t": 164.777,
         "prompt": "For $y = kb^x$, the graph of $\\log y$ against $x$ is a straight line with gradient $0.3$ and intercept $0.5$. Find $b$.",
         "choices": [
           "$2.00$",
@@ -123248,7 +123524,7 @@
   "mx-17-1": {
     "lessonId": "mx-17-1",
     "title": "Proof by Contradiction",
-    "duration": 232,
+    "duration": 278,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123257,29 +123533,33 @@
       },
       {
         "title": "How it works",
-        "t": 21.083
+        "t": 31.54
       },
       {
         "title": "Root 2 is irrational",
-        "t": 63.479
+        "t": 73.936
       },
       {
         "title": "Infinitely many primes",
-        "t": 112.782
+        "t": 123.239
       },
       {
         "title": "Your turn",
-        "t": 167.231
+        "t": 177.688
       },
       {
-        "title": "Summary",
-        "t": 197.648
+        "title": "Recap",
+        "t": 208.105
+      },
+      {
+        "title": "Back to root two",
+        "t": 236.998
       }
     ],
     "cues": [
       {
         "id": "mx-17-1:q",
-        "t": 177.117,
+        "t": 187.574,
         "prompt": "To prove “there is no largest even number” by contradiction, what do you assume first?",
         "choices": [
           "Every even number is large",
@@ -123295,7 +123575,7 @@
   "mx-17-2": {
     "lessonId": "mx-17-2",
     "title": "Partial Fractions",
-    "duration": 224,
+    "duration": 276,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123304,29 +123584,33 @@
       },
       {
         "title": "Splitting a fraction",
-        "t": 26.37
+        "t": 36.207
       },
       {
         "title": "Finding the constants",
-        "t": 62.071
+        "t": 71.908
       },
       {
         "title": "Improper fractions",
-        "t": 117.235
+        "t": 127.072
       },
       {
         "title": "Your turn",
-        "t": 151.452
+        "t": 161.289
       },
       {
-        "title": "Summary",
-        "t": 195.014
+        "title": "Recap",
+        "t": 204.851
+      },
+      {
+        "title": "Back to the fraction",
+        "t": 229.587
       }
     ],
     "cues": [
       {
         "id": "mx-17-2:q",
-        "t": 167.748,
+        "t": 177.585,
         "prompt": "$\\dfrac{3x + 5}{(x + 1)(x + 3)} \\equiv \\dfrac{A}{x + 1} + \\dfrac{B}{x + 3}$. Find $A$.",
         "choices": [
           "$2$",
@@ -123342,7 +123626,7 @@
   "mx-17-3": {
     "lessonId": "mx-17-3",
     "title": "Sigma Notation and Recurrence Relations",
-    "duration": 220,
+    "duration": 261,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123351,29 +123635,33 @@
       },
       {
         "title": "Sigma notation",
-        "t": 21.281
+        "t": 33.979
       },
       {
         "title": "Recurrence relations",
-        "t": 84.058
+        "t": 96.756
       },
       {
         "title": "Periodic sequences",
-        "t": 122.797
+        "t": 135.495
       },
       {
         "title": "Your turn",
-        "t": 156.254
+        "t": 168.952
       },
       {
-        "title": "Summary",
-        "t": 187.24
+        "title": "Recap",
+        "t": 199.938
+      },
+      {
+        "title": "Back to the sum",
+        "t": 228.216
       }
     ],
     "cues": [
       {
         "id": "mx-17-3:q",
-        "t": 164.717,
+        "t": 177.415,
         "prompt": "Find $\\displaystyle\\sum_{r = 1}^{10} (2r + 1)$.",
         "choices": [
           "$110$",
@@ -123389,7 +123677,7 @@
   "mx-17-4": {
     "lessonId": "mx-17-4",
     "title": "The Binomial Expansion for Any Rational n",
-    "duration": 227,
+    "duration": 270,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123398,29 +123686,33 @@
       },
       {
         "title": "The general expansion",
-        "t": 24.782
+        "t": 37.863
       },
       {
         "title": "A square root",
-        "t": 65.942
+        "t": 79.023
       },
       {
         "title": "Other first terms",
-        "t": 113.966
+        "t": 127.047
       },
       {
         "title": "Your turn",
-        "t": 162.413
+        "t": 175.494
       },
       {
-        "title": "Summary",
-        "t": 197.111
+        "title": "Recap",
+        "t": 210.192
+      },
+      {
+        "title": "Back to the square root",
+        "t": 235.288
       }
     ],
     "cues": [
       {
         "id": "mx-17-4:q",
-        "t": 172.6,
+        "t": 185.681,
         "prompt": "Find the first two terms of the expansion of $(1 - x)^{-1}$.",
         "choices": [
           "$1 + x$",
@@ -123436,7 +123728,7 @@
   "mx-17-5": {
     "lessonId": "mx-17-5",
     "title": "Vectors in Three Dimensions",
-    "duration": 215,
+    "duration": 243,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123445,29 +123737,33 @@
       },
       {
         "title": "Vectors in 3D",
-        "t": 24.103
+        "t": 28.852
       },
       {
         "title": "Distance and direction",
-        "t": 71.756
+        "t": 76.505
       },
       {
         "title": "Geometry in 3D",
-        "t": 117.876
+        "t": 122.625
       },
       {
         "title": "Your turn",
-        "t": 147.012
+        "t": 151.761
       },
       {
-        "title": "Summary",
-        "t": 180.061
+        "title": "Recap",
+        "t": 184.81
+      },
+      {
+        "title": "Back to the drone",
+        "t": 213.356
       }
     ],
     "cues": [
       {
         "id": "mx-17-5:q",
-        "t": 155.559,
+        "t": 160.308,
         "prompt": "Find $|4\\mathbf{i} - 4\\mathbf{j} + 7\\mathbf{k}|$.",
         "choices": [
           "$7$",
@@ -123483,7 +123779,7 @@
   "mx-18-1": {
     "lessonId": "mx-18-1",
     "title": "Small-Angle Approximations",
-    "duration": 210,
+    "duration": 256,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123492,25 +123788,29 @@
       },
       {
         "title": "The approximations",
-        "t": 26.48
+        "t": 38.548
       },
       {
         "title": "Using them",
-        "t": 89.415
+        "t": 101.483
       },
       {
         "title": "Your turn",
-        "t": 143.276
+        "t": 155.344
       },
       {
-        "title": "Summary",
-        "t": 177.082
+        "title": "Recap",
+        "t": 189.15
+      },
+      {
+        "title": "Back to small angles",
+        "t": 214.066
       }
     ],
     "cues": [
       {
         "id": "mx-18-1:q",
-        "t": 152.739,
+        "t": 164.807,
         "prompt": "For small $\\theta$ in radians, which is the approximation for $\\cos 4\\theta$?",
         "choices": [
           "$1 - 2\\theta^2$",
@@ -123526,7 +123826,7 @@
   "mx-18-2": {
     "lessonId": "mx-18-2",
     "title": "Reciprocal and Inverse Trigonometric Functions",
-    "duration": 240,
+    "duration": 280,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123535,29 +123835,33 @@
       },
       {
         "title": "Sec, cosec and cot",
-        "t": 21.527
+        "t": 34.006
       },
       {
         "title": "Solving with sec",
-        "t": 73.73
+        "t": 86.209
       },
       {
         "title": "Inverse functions",
-        "t": 110.49
+        "t": 122.969
       },
       {
         "title": "Your turn",
-        "t": 172.167
+        "t": 184.646
       },
       {
-        "title": "Summary",
-        "t": 205.535
+        "title": "Recap",
+        "t": 218.014
+      },
+      {
+        "title": "Back to sec θ = 2",
+        "t": 246.76
       }
     ],
     "cues": [
       {
         "id": "mx-18-2:q",
-        "t": 182.508,
+        "t": 194.987,
         "prompt": "Solve $\\operatorname{cosec} x = 2$ for $0^\\circ \\le x < 360^\\circ$.",
         "choices": [
           "$60^\\circ$ and $300^\\circ$",
@@ -123573,7 +123877,7 @@
   "mx-18-3": {
     "lessonId": "mx-18-3",
     "title": "R sin(θ ± α)",
-    "duration": 247,
+    "duration": 290,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123582,29 +123886,33 @@
       },
       {
         "title": "One wave",
-        "t": 23.162
+        "t": 33.159
       },
       {
         "title": "Finding R and α",
-        "t": 51.783
+        "t": 61.78
       },
       {
         "title": "Solving an equation",
-        "t": 108.223
+        "t": 118.22
       },
       {
         "title": "Your turn",
-        "t": 178.677
+        "t": 188.674
       },
       {
-        "title": "Summary",
-        "t": 211.413
+        "title": "Recap",
+        "t": 221.41
+      },
+      {
+        "title": "Back to the wave",
+        "t": 249.118
       }
     ],
     "cues": [
       {
         "id": "mx-18-3:q",
-        "t": 187.371,
+        "t": 197.368,
         "prompt": "Find the greatest value of $5\\sin\\theta + 12\\cos\\theta$.",
         "choices": [
           "$13$",
@@ -123620,7 +123928,7 @@
   "mx-19-1": {
     "lessonId": "mx-19-1",
     "title": "Parametric Differentiation and First Principles",
-    "duration": 217,
+    "duration": 257,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123629,25 +123937,29 @@
       },
       {
         "title": "Parametric differentiation",
-        "t": 23.873
+        "t": 36.47
       },
       {
         "title": "Sine from first principles",
-        "t": 88.021
+        "t": 100.618
       },
       {
         "title": "Your turn",
-        "t": 152.193
+        "t": 164.79
       },
       {
-        "title": "Summary",
-        "t": 186.193
+        "title": "Recap",
+        "t": 198.79
+      },
+      {
+        "title": "Back to the curve",
+        "t": 224.487
       }
     ],
     "cues": [
       {
         "id": "mx-19-1:q",
-        "t": 163.804,
+        "t": 176.401,
         "prompt": "A curve has $x = 2t$ and $y = t^2$. Find $\\dfrac{dy}{dx}$ in terms of $t$.",
         "choices": [
           "$2t$",
@@ -123663,7 +123975,7 @@
   "mx-19-2": {
     "lessonId": "mx-19-2",
     "title": "Locating Roots and the Newton–Raphson Method",
-    "duration": 195,
+    "duration": 241,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123672,25 +123984,29 @@
       },
       {
         "title": "Change of sign",
-        "t": 19.159
+        "t": 32.851
       },
       {
         "title": "Newton–Raphson",
-        "t": 69.88
+        "t": 83.572
       },
       {
         "title": "Your turn",
-        "t": 131.109
+        "t": 144.801
       },
       {
-        "title": "Summary",
-        "t": 169.072
+        "title": "Recap",
+        "t": 182.764
+      },
+      {
+        "title": "Back to the root",
+        "t": 203.099
       }
     ],
     "cues": [
       {
         "id": "mx-19-2:q",
-        "t": 143.971,
+        "t": 157.663,
         "prompt": "Use one step of the Newton–Raphson method on $f(x) = x^2 - 3$, starting from $x_0 = 2$. Find $x_1$.",
         "choices": [
           "$2.25$",
@@ -123706,7 +124022,7 @@
   "mx-19-3": {
     "lessonId": "mx-19-3",
     "title": "The Trapezium Rule",
-    "duration": 216,
+    "duration": 254,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123715,29 +124031,33 @@
       },
       {
         "title": "The rule",
-        "t": 23.633
+        "t": 33.089
       },
       {
         "title": "Four strips",
-        "t": 66.964
+        "t": 76.42
       },
       {
         "title": "Over or under?",
-        "t": 116.122
+        "t": 125.578
       },
       {
         "title": "Your turn",
-        "t": 156.123
+        "t": 165.579
       },
       {
-        "title": "Summary",
-        "t": 190.399
+        "title": "Recap",
+        "t": 199.855
+      },
+      {
+        "title": "Back to the area",
+        "t": 220.316
       }
     ],
     "cues": [
       {
         "id": "mx-19-3:q",
-        "t": 167.931,
+        "t": 177.387,
         "prompt": "Two strips of width $h = 1$ have $y$-values $2$, $3$ and $6$. Use the trapezium rule to estimate the area.",
         "choices": [
           "$11$",
@@ -123753,7 +124073,7 @@
   "mx-19-4": {
     "lessonId": "mx-19-4",
     "title": "Integration by Parts",
-    "duration": 197,
+    "duration": 232,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123762,25 +124082,29 @@
       },
       {
         "title": "The formula",
-        "t": 21.083
+        "t": 25.589
       },
       {
         "title": "Logs and limits",
-        "t": 75.467
+        "t": 79.973
       },
       {
         "title": "Your turn",
-        "t": 132.317
+        "t": 136.823
       },
       {
-        "title": "Summary",
-        "t": 168.836
+        "title": "Recap",
+        "t": 173.342
+      },
+      {
+        "title": "Back to the product",
+        "t": 195.572
       }
     ],
     "cues": [
       {
         "id": "mx-19-4:q",
-        "t": 138.607,
+        "t": 143.113,
         "prompt": "Find $\\displaystyle\\int x\\cos x\\,dx$.",
         "choices": [
           "$x\\sin x + \\cos x + C$",
@@ -123796,7 +124120,7 @@
   "mx-19-5": {
     "lessonId": "mx-19-5",
     "title": "Integrating with Partial Fractions",
-    "duration": 198,
+    "duration": 234,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123805,25 +124129,29 @@
       },
       {
         "title": "Linear fractions",
-        "t": 22.892
+        "t": 33.826
       },
       {
         "title": "A worked example",
-        "t": 66.69
+        "t": 77.623
       },
       {
         "title": "Your turn",
-        "t": 136.011
+        "t": 146.945
       },
       {
-        "title": "Summary",
-        "t": 170.071
+        "title": "Recap",
+        "t": 181.005
+      },
+      {
+        "title": "Back to the integral",
+        "t": 202.384
       }
     ],
     "cues": [
       {
         "id": "mx-19-5:q",
-        "t": 143.466,
+        "t": 154.4,
         "prompt": "Find $\\displaystyle\\int \\frac{4}{2x + 1}\\,dx$.",
         "choices": [
           "$4\\ln|2x + 1| + C$",
@@ -123839,7 +124167,7 @@
   "mx-19-6": {
     "lessonId": "mx-19-6",
     "title": "Separable Differential Equations",
-    "duration": 215,
+    "duration": 260,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123848,25 +124176,29 @@
       },
       {
         "title": "Separating the variables",
-        "t": 23.779
+        "t": 35.368
       },
       {
         "title": "Modelling growth",
-        "t": 89.62
+        "t": 101.209
       },
       {
         "title": "Your turn",
-        "t": 153.367
+        "t": 164.956
       },
       {
-        "title": "Summary",
-        "t": 189.199
+        "title": "Recap",
+        "t": 200.788
+      },
+      {
+        "title": "Back to the population",
+        "t": 227.42
       }
     ],
     "cues": [
       {
         "id": "mx-19-6:q",
-        "t": 163.399,
+        "t": 174.988,
         "prompt": "Solve $\\dfrac{dy}{dx} = y$, given that $y = 5$ when $x = 0$.",
         "choices": [
           "$y = e^x + 5$",
@@ -123882,7 +124214,7 @@
   "mx-20-1": {
     "lessonId": "mx-20-1",
     "title": "Absolute Value and Opposites",
-    "duration": 228,
+    "duration": 264,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123891,33 +124223,37 @@
       },
       {
         "title": "Opposites",
-        "t": 23.008
+        "t": 32.005
       },
       {
         "title": "Absolute value",
-        "t": 50.481
+        "t": 59.478
       },
       {
         "title": "Calculating with absolute value",
-        "t": 99.859
+        "t": 108.856
       },
       {
         "title": "Ordering negative numbers",
-        "t": 132.158
+        "t": 141.155
       },
       {
         "title": "Your turn",
-        "t": 161.812
+        "t": 170.809
       },
       {
-        "title": "Summary",
-        "t": 193.778
+        "title": "Recap",
+        "t": 202.775
+      },
+      {
+        "title": "Back to the temperatures",
+        "t": 231.847
       }
     ],
     "cues": [
       {
         "id": "mx-20-1:q",
-        "t": 172.73,
+        "t": 181.727,
         "prompt": "Evaluate $|4 - 9| - |{-3}|$.",
         "choices": [
           "$8$",
@@ -123933,7 +124269,7 @@
   "mx-20-2": {
     "lessonId": "mx-20-2",
     "title": "Perfect Cubes and Cube Roots",
-    "duration": 216,
+    "duration": 247,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123942,33 +124278,37 @@
       },
       {
         "title": "Perfect cubes",
-        "t": 19.733
+        "t": 29.137
       },
       {
         "title": "A common mistake",
-        "t": 53.977
+        "t": 63.381
       },
       {
         "title": "Cube roots",
-        "t": 81.869
+        "t": 91.273
       },
       {
         "title": "Cubes and volume",
-        "t": 119.031
+        "t": 128.435
       },
       {
         "title": "Your turn",
-        "t": 152.461
+        "t": 161.865
       },
       {
-        "title": "Summary",
-        "t": 186.637
+        "title": "Recap",
+        "t": 196.041
+      },
+      {
+        "title": "Back to the box",
+        "t": 219.942
       }
     ],
     "cues": [
       {
         "id": "mx-20-2:q",
-        "t": 163.864,
+        "t": 173.268,
         "prompt": "A cube has a volume of $125$ cm³. What is the area of one of its faces?",
         "choices": [
           "$25$ cm²",
@@ -123984,7 +124324,7 @@
   "mx-20-3": {
     "lessonId": "mx-20-3",
     "title": "The Constant of Proportionality",
-    "duration": 236,
+    "duration": 268,
     "voice": "af_heart",
     "chapters": [
       {
@@ -123993,33 +124333,37 @@
       },
       {
         "title": "Proportional relationships",
-        "t": 25.745
+        "t": 32.915
       },
       {
         "title": "Finding k from one pair",
-        "t": 59.533
+        "t": 66.703
       },
       {
         "title": "Tables and graphs",
-        "t": 86.789
+        "t": 93.959
       },
       {
         "title": "Proportional or not?",
-        "t": 133.414
+        "t": 140.584
       },
       {
         "title": "Your turn",
-        "t": 166.879
+        "t": 174.049
       },
       {
-        "title": "Summary",
-        "t": 201.75
+        "title": "Recap",
+        "t": 208.92
+      },
+      {
+        "title": "Back to the tank",
+        "t": 237.853
       }
     ],
     "cues": [
       {
         "id": "mx-20-3:q",
-        "t": 181.951,
+        "t": 189.121,
         "prompt": "The mass $m$ grams of a wire is proportional to its length $L$ cm. A piece $12$ cm long has a mass of $30$ g. What is the mass of a piece $20$ cm long?",
         "choices": [
           "$38$ g",
@@ -124035,7 +124379,7 @@
   "mx-20-4": {
     "lessonId": "mx-20-4",
     "title": "Sets of Real Numbers and Set-Builder Notation",
-    "duration": 244,
+    "duration": 287,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124044,33 +124388,37 @@
       },
       {
         "title": "Sets and subsets",
-        "t": 23.59
+        "t": 35.015
       },
       {
         "title": "The real number system",
-        "t": 55.116
+        "t": 66.541
       },
       {
         "title": "Classifying a number",
-        "t": 98.844
+        "t": 110.269
       },
       {
         "title": "Set-builder notation",
-        "t": 138.865
+        "t": 150.29
       },
       {
         "title": "Your turn",
-        "t": 178.96
+        "t": 190.385
       },
       {
-        "title": "Summary",
-        "t": 211.203
+        "title": "Recap",
+        "t": 222.628
+      },
+      {
+        "title": "Back to the four numbers",
+        "t": 251.026
       }
     ],
     "cues": [
       {
         "id": "mx-20-4:q",
-        "t": 191.946,
+        "t": 203.371,
         "prompt": "Which set is the same as $\\{x \\mid x \\le 4,\\ x \\in \\mathbb{N}\\}$?",
         "choices": [
           "$\\{0, 1, 2, 3, 4\\}$",
@@ -124086,7 +124434,7 @@
   "mx-21-1": {
     "lessonId": "mx-21-1",
     "title": "Geometric Objects and Their Notation",
-    "duration": 263,
+    "duration": 295,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124095,33 +124443,37 @@
       },
       {
         "title": "Lines, rays and segments",
-        "t": 26.32
+        "t": 33.96
       },
       {
         "title": "Angles",
-        "t": 70.89
+        "t": 78.53
       },
       {
         "title": "Parallel and perpendicular",
-        "t": 98.843
+        "t": 106.483
       },
       {
         "title": "Angles where lines intersect",
-        "t": 134.746
+        "t": 142.386
       },
       {
         "title": "Your turn",
-        "t": 188.794
+        "t": 196.434
       },
       {
-        "title": "Summary",
-        "t": 226.527
+        "title": "Recap",
+        "t": 234.167
+      },
+      {
+        "title": "Back to the symbols",
+        "t": 265.405
       }
     ],
     "cues": [
       {
         "id": "mx-21-1:q",
-        "t": 202.65,
+        "t": 210.29,
         "prompt": "Lines $PQ$ and $RS$ intersect at $T$, and $\\angle PTR = 48^\\circ$. What is the measure of $\\angle PTS$?",
         "choices": [
           "$48^\\circ$",
@@ -124137,7 +124489,7 @@
   "mx-21-2": {
     "lessonId": "mx-21-2",
     "title": "Dilations on the Cartesian Plane",
-    "duration": 259,
+    "duration": 289,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124146,33 +124498,37 @@
       },
       {
         "title": "What a dilation is",
-        "t": 22.404
+        "t": 32.427
       },
       {
         "title": "Centre at the origin",
-        "t": 67.464
+        "t": 77.487
       },
       {
         "title": "Another centre",
-        "t": 99.686
+        "t": 109.709
       },
       {
         "title": "Lengths and areas",
-        "t": 146.835
+        "t": 156.858
       },
       {
         "title": "Your turn",
-        "t": 187.46
+        "t": 197.483
       },
       {
-        "title": "Summary",
-        "t": 227.024
+        "title": "Recap",
+        "t": 237.047
+      },
+      {
+        "title": "Back to the photo",
+        "t": 266.91
       }
     ],
     "cues": [
       {
         "id": "mx-21-2:q",
-        "t": 204.972,
+        "t": 214.995,
         "prompt": "A dilation with centre $(0, 0)$ maps $P(2, 5)$ to $P^\\prime(6, 15)$. What is the scale factor?",
         "choices": [
           "$4$",
@@ -124188,7 +124544,7 @@
   "mx-22-1": {
     "lessonId": "mx-22-1",
     "title": "Relations and Functions",
-    "duration": 212,
+    "duration": 244,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124197,33 +124553,37 @@
       },
       {
         "title": "Relations and functions",
-        "t": 24.106
+        "t": 29.795
       },
       {
         "title": "Testing a relation",
-        "t": 55.517
+        "t": 61.206
       },
       {
         "title": "The vertical line test",
-        "t": 87.552
+        "t": 93.241
       },
       {
         "title": "Inputs and outputs",
-        "t": 119.659
+        "t": 125.348
       },
       {
         "title": "Your turn",
-        "t": 152.813
+        "t": 158.502
       },
       {
-        "title": "Summary",
-        "t": 180.983
+        "title": "Recap",
+        "t": 186.672
+      },
+      {
+        "title": "Back to the vending machine",
+        "t": 212.124
       }
     ],
     "cues": [
       {
         "id": "mx-22-1:q",
-        "t": 159.551,
+        "t": 165.24,
         "prompt": "Which relation is **not** a function?",
         "choices": [
           "$\\{(1, 2),\\ (2, 2),\\ (3, 2)\\}$",
@@ -124239,7 +124599,7 @@
   "mx-22-2": {
     "lessonId": "mx-22-2",
     "title": "Domain and Range",
-    "duration": 231,
+    "duration": 263,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124248,33 +124608,37 @@
       },
       {
         "title": "Domain and range",
-        "t": 21.32
+        "t": 27.783
       },
       {
         "title": "From ordered pairs",
-        "t": 43.99
+        "t": 50.453
       },
       {
         "title": "Discrete and continuous",
-        "t": 78.166
+        "t": 84.629
       },
       {
         "title": "Domain and range in context",
-        "t": 129.934
+        "t": 136.397
       },
       {
         "title": "Your turn",
-        "t": 173.201
+        "t": 179.664
       },
       {
-        "title": "Summary",
-        "t": 200.415
+        "title": "Recap",
+        "t": 206.878
+      },
+      {
+        "title": "Back to the bicycles",
+        "t": 232.319
       }
     ],
     "cues": [
       {
         "id": "mx-22-2:q",
-        "t": 178.999,
+        "t": 185.462,
         "prompt": "What is the range of the function $\\{(-2, 4),\\ (0, 0),\\ (2, 4),\\ (3, 9)\\}$?",
         "choices": [
           "$\\{0, 4, 9\\}$",
@@ -124290,7 +124654,7 @@
   "mx-22-3": {
     "lessonId": "mx-22-3",
     "title": "Simple Quadratic Equations",
-    "duration": 223,
+    "duration": 249,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124299,33 +124663,37 @@
       },
       {
         "title": "Quadratic equations",
-        "t": 23.07
+        "t": 28.02
       },
       {
         "title": "Two solutions",
-        "t": 42.376
+        "t": 47.326
       },
       {
         "title": "How many solutions?",
-        "t": 85.388
+        "t": 90.338
       },
       {
         "title": "Rearranging first",
-        "t": 111.966
+        "t": 116.916
       },
       {
         "title": "Your turn",
-        "t": 160.625
+        "t": 165.575
       },
       {
-        "title": "Summary",
-        "t": 192.839
+        "title": "Recap",
+        "t": 197.789
+      },
+      {
+        "title": "Back to the garden",
+        "t": 226.267
       }
     ],
     "cues": [
       {
         "id": "mx-22-3:q",
-        "t": 167.865,
+        "t": 172.815,
         "prompt": "Solve $x^2 + 36 = 0$.",
         "choices": [
           "$x = 6$ or $x = -6$",
@@ -124341,7 +124709,7 @@
   "mx-23-1": {
     "lessonId": "mx-23-1",
     "title": "Number Bases",
-    "duration": 240,
+    "duration": 271,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124350,33 +124718,37 @@
       },
       {
         "title": "What a base is",
-        "t": 20.714
+        "t": 30.684
       },
       {
         "title": "To base ten",
-        "t": 59.116
+        "t": 69.086
       },
       {
         "title": "From base ten",
-        "t": 86.104
+        "t": 96.074
       },
       {
         "title": "Adding in base two",
-        "t": 133.857
+        "t": 143.827
       },
       {
         "title": "Your turn",
-        "t": 175.622
+        "t": 185.592
       },
       {
-        "title": "Summary",
-        "t": 206.287
+        "title": "Recap",
+        "t": 216.257
+      },
+      {
+        "title": "Back to the binary number",
+        "t": 247.964
       }
     ],
     "cues": [
       {
         "id": "mx-23-1:q",
-        "t": 181.448,
+        "t": 191.418,
         "prompt": "Write $23$ in base two.",
         "choices": [
           "$11101_{\\text{two}}$",
@@ -124392,7 +124764,7 @@
   "mx-23-2": {
     "lessonId": "mx-23-2",
     "title": "Modular Arithmetic",
-    "duration": 233,
+    "duration": 265,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124401,33 +124773,37 @@
       },
       {
         "title": "Congruence",
-        "t": 20.925
+        "t": 27.759
       },
       {
         "title": "Reducing",
-        "t": 53.198
+        "t": 60.032
       },
       {
         "title": "Days of the week",
-        "t": 89.262
+        "t": 96.096
       },
       {
         "title": "Adding and multiplying",
-        "t": 118.081
+        "t": 124.915
       },
       {
         "title": "Your turn",
-        "t": 164.312
+        "t": 171.146
       },
       {
-        "title": "Summary",
-        "t": 198.284
+        "title": "Recap",
+        "t": 205.118
+      },
+      {
+        "title": "Back to the clock",
+        "t": 238.327
       }
     ],
     "cues": [
       {
         "id": "mx-23-2:q",
-        "t": 173.352,
+        "t": 180.186,
         "prompt": "It is $9$ o’clock. What time will it be on a $12$-hour clock in $40$ hours?",
         "choices": [
           "$7$ o’clock",
@@ -124443,7 +124819,7 @@
   "mx-23-3": {
     "lessonId": "mx-23-3",
     "title": "Truth Tables",
-    "duration": 206,
+    "duration": 245,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124452,33 +124828,37 @@
       },
       {
         "title": "Statements",
-        "t": 18.09
+        "t": 29.543
       },
       {
         "title": "If–then",
-        "t": 53.547
+        "t": 65
       },
       {
         "title": "Inside out",
-        "t": 82.359
+        "t": 93.812
       },
       {
         "title": "Equivalence",
-        "t": 104.331
+        "t": 115.784
       },
       {
         "title": "Your turn",
-        "t": 143.056
+        "t": 154.509
       },
       {
-        "title": "Summary",
-        "t": 175.505
+        "title": "Recap",
+        "t": 186.958
+      },
+      {
+        "title": "Back to the match",
+        "t": 215.764
       }
     ],
     "cues": [
       {
         "id": "mx-23-3:q",
-        "t": 150.57,
+        "t": 162.023,
         "prompt": "$p$ is false and $q$ is true. Which statement is false?",
         "choices": [
           "$p \\vee q$",
@@ -124494,7 +124874,7 @@
   "mx-24-1": {
     "lessonId": "mx-24-1",
     "title": "Changing the Subject of a Formula",
-    "duration": 200,
+    "duration": 241,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124503,33 +124883,37 @@
       },
       {
         "title": "The subject",
-        "t": 19.765
+        "t": 32.095
       },
       {
         "title": "Substituting",
-        "t": 54.612
+        "t": 66.942
       },
       {
         "title": "Fractions and brackets",
-        "t": 74.745
+        "t": 87.075
       },
       {
         "title": "Squares and repeats",
-        "t": 110.968
+        "t": 123.297
       },
       {
         "title": "Your turn",
-        "t": 143.107
+        "t": 155.436
       },
       {
-        "title": "Summary",
-        "t": 169.03
+        "title": "Recap",
+        "t": 181.359
+      },
+      {
+        "title": "Back to the formula",
+        "t": 210.627
       }
     ],
     "cues": [
       {
         "id": "mx-24-1:q",
-        "t": 149.368,
+        "t": 161.697,
         "prompt": "Make $t$ the subject of $s = \\dfrac{(u + v)t}{2}$.",
         "choices": [
           "$t = \\dfrac{s}{2(u + v)}$",
@@ -124545,7 +124929,7 @@
   "mx-24-2": {
     "lessonId": "mx-24-2",
     "title": "Joint and Partial Variation",
-    "duration": 207,
+    "duration": 240,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124554,29 +124938,33 @@
       },
       {
         "title": "Joint variation",
-        "t": 20.89
+        "t": 30.548
       },
       {
         "title": "Directly and inversely",
-        "t": 57.946
+        "t": 67.604
       },
       {
         "title": "Partial variation",
-        "t": 87.164
+        "t": 96.821
       },
       {
         "title": "Your turn",
-        "t": 140.53
+        "t": 150.187
       },
       {
-        "title": "Summary",
-        "t": 170.588
+        "title": "Recap",
+        "t": 180.245
+      },
+      {
+        "title": "Back to the taxi",
+        "t": 214.917
       }
     ],
     "cues": [
       {
         "id": "mx-24-2:q",
-        "t": 150.242,
+        "t": 159.899,
         "prompt": "$P$ varies jointly as $m$ and $n$, and $P = 24$ when $m = 2$, $n = 3$. Find $P$ when $m = 5$, $n = 2$.",
         "choices": [
           "$40$",
@@ -124592,7 +124980,7 @@
   "mx-24-3": {
     "lessonId": "mx-24-3",
     "title": "Linear Programming",
-    "duration": 206,
+    "duration": 243,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124601,29 +124989,33 @@
       },
       {
         "title": "Constraints",
-        "t": 19.51
+        "t": 28.757
       },
       {
         "title": "The feasible region",
-        "t": 55.549
+        "t": 64.796
       },
       {
         "title": "Test the corners",
-        "t": 97.977
+        "t": 107.224
       },
       {
         "title": "Your turn",
-        "t": 140.782
+        "t": 150.029
       },
       {
-        "title": "Summary",
-        "t": 171.892
+        "title": "Recap",
+        "t": 181.139
+      },
+      {
+        "title": "Back to the carpenter",
+        "t": 213.46
       }
     ],
     "cues": [
       {
         "id": "mx-24-3:q",
-        "t": 150.278,
+        "t": 159.525,
         "prompt": "For the same region, find the greatest value of $Q = x + 4y$.",
         "choices": [
           "$10$",
@@ -124639,7 +125031,7 @@
   "mx-25-1": {
     "lessonId": "mx-25-1",
     "title": "Segments of a Circle",
-    "duration": 237,
+    "duration": 284,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124648,29 +125040,33 @@
       },
       {
         "title": "What a segment is",
-        "t": 18.327
+        "t": 30.32
       },
       {
         "title": "Finding the area",
-        "t": 60.659
+        "t": 72.652
       },
       {
         "title": "Chord and perimeter",
-        "t": 113.707
+        "t": 125.7
       },
       {
         "title": "Your turn",
-        "t": 169.102
+        "t": 181.095
       },
       {
-        "title": "Summary",
-        "t": 209.868
+        "title": "Recap",
+        "t": 221.861
+      },
+      {
+        "title": "Back to the pizza",
+        "t": 247.875
       }
     ],
     "cues": [
       {
         "id": "mx-25-1:q",
-        "t": 181.953,
+        "t": 193.946,
         "prompt": "A chord subtends $90°$ at the centre of a circle of radius $8$ cm. Find the area of the minor segment.",
         "choices": [
           "$50.27$ cm²",
@@ -124686,7 +125082,7 @@
   "mx-25-2": {
     "lessonId": "mx-25-2",
     "title": "Frustums",
-    "duration": 235,
+    "duration": 284,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124695,29 +125091,33 @@
       },
       {
         "title": "What a frustum is",
-        "t": 17.416
+        "t": 27.939
       },
       {
         "title": "Finding the volume",
-        "t": 55.906
+        "t": 66.429
       },
       {
         "title": "Surface area",
-        "t": 116.707
+        "t": 127.23
       },
       {
         "title": "Your turn",
-        "t": 166.224
+        "t": 176.747
       },
       {
-        "title": "Summary",
-        "t": 203.859
+        "title": "Recap",
+        "t": 214.382
+      },
+      {
+        "title": "Back to the cup",
+        "t": 244.134
       }
     ],
     "cues": [
       {
         "id": "mx-25-2:q",
-        "t": 179.512,
+        "t": 190.035,
         "prompt": "A frustum has end radii $7$ cm and $4$ cm and slant height $5$ cm. Find its curved surface area.",
         "choices": [
           "$47.12$ cm²",
@@ -124733,7 +125133,7 @@
   "mx-25-3": {
     "lessonId": "mx-25-3",
     "title": "Heron’s Formula",
-    "duration": 183,
+    "duration": 224,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124742,29 +125142,33 @@
       },
       {
         "title": "The formula",
-        "t": 18.961
+        "t": 31.758
       },
       {
         "title": "A whole-number answer",
-        "t": 33.805
+        "t": 46.602
       },
       {
         "title": "Heights and plots",
-        "t": 71.326
+        "t": 84.123
       },
       {
         "title": "Your turn",
-        "t": 117.844
+        "t": 130.641
       },
       {
-        "title": "Summary",
-        "t": 154.771
+        "title": "Recap",
+        "t": 167.568
+      },
+      {
+        "title": "Back to the field",
+        "t": 193.926
       }
     ],
     "cues": [
       {
         "id": "mx-25-3:q",
-        "t": 127.142,
+        "t": 139.939,
         "prompt": "A field has sides $8$ m, $11$ m and $13$ m. Find its area.",
         "choices": [
           "$43.82$ m²",
@@ -124780,7 +125184,7 @@
   "mx-25-4": {
     "lessonId": "mx-25-4",
     "title": "Cyclic Quadrilaterals and the Alternate Segment Theorem",
-    "duration": 249,
+    "duration": 281,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124789,29 +125193,33 @@
       },
       {
         "title": "Cyclic quadrilaterals",
-        "t": 23.734
+        "t": 30.022
       },
       {
         "title": "Exterior angles and algebra",
-        "t": 70.498
+        "t": 76.786
       },
       {
         "title": "The alternate segment theorem",
-        "t": 119.778
+        "t": 126.066
       },
       {
         "title": "Your turn",
-        "t": 180.136
+        "t": 186.424
       },
       {
-        "title": "Summary",
-        "t": 221.585
+        "title": "Recap",
+        "t": 227.873
+      },
+      {
+        "title": "Back to the quadrilateral",
+        "t": 253.928
       }
     ],
     "cues": [
       {
         "id": "mx-25-4:q",
-        "t": 195.199,
+        "t": 201.487,
         "prompt": "In a cyclic quadrilateral $PQRS$, $Q = (4x - 5)°$ and $S = (x + 35)°$. Find angle $Q$.",
         "choices": [
           "$30°$",
@@ -124827,7 +125235,7 @@
   "mx-25-5": {
     "lessonId": "mx-25-5",
     "title": "Intersecting Chords and Common Tangents",
-    "duration": 250,
+    "duration": 285,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124836,29 +125244,33 @@
       },
       {
         "title": "Intersecting chords",
-        "t": 24.178
+        "t": 35.418
       },
       {
         "title": "From a point outside",
-        "t": 60.458
+        "t": 71.698
       },
       {
         "title": "Common tangents",
-        "t": 117.102
+        "t": 128.342
       },
       {
         "title": "Your turn",
-        "t": 184.219
+        "t": 195.459
       },
       {
-        "title": "Summary",
-        "t": 221.112
+        "title": "Recap",
+        "t": 232.352
+      },
+      {
+        "title": "Back to the chords",
+        "t": 259.772
       }
     ],
     "cues": [
       {
         "id": "mx-25-5:q",
-        "t": 198.855,
+        "t": 210.095,
         "prompt": "From $P$, a tangent touches a circle at $T$ with $PT = 6$ cm, and a secant meets it at $A$ and $B$ with $PA = 3$ cm. Find $AB$.",
         "choices": [
           "$12$ cm",
@@ -124874,7 +125286,7 @@
   "mx-25-6": {
     "lessonId": "mx-25-6",
     "title": "Longitude and Latitude",
-    "duration": 254,
+    "duration": 298,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124883,33 +125295,37 @@
       },
       {
         "title": "Two angles",
-        "t": 16.559
+        "t": 33.975
       },
       {
         "title": "Along a meridian",
-        "t": 55.44
+        "t": 72.856
       },
       {
         "title": "Along a parallel",
-        "t": 107.954
+        "t": 125.37
       },
       {
         "title": "Longitude and time",
-        "t": 155.279
+        "t": 172.695
       },
       {
         "title": "Your turn",
-        "t": 180.838
+        "t": 198.254
       },
       {
-        "title": "Summary",
-        "t": 212.67
+        "title": "Recap",
+        "t": 230.086
+      },
+      {
+        "title": "Back to the ports",
+        "t": 270.274
       }
     ],
     "cues": [
       {
         "id": "mx-25-6:q",
-        "t": 189.321,
+        "t": 206.737,
         "prompt": "Find the radius of the parallel of latitude $60°$N. Take $R = 6400$ km.",
         "choices": [
           "$3200$ km",
@@ -124925,7 +125341,7 @@
   "mx-26-1": {
     "lessonId": "mx-26-1",
     "title": "Nominal and Effective Interest Rates",
-    "duration": 243,
+    "duration": 278,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124934,33 +125350,37 @@
       },
       {
         "title": "Two kinds of rate",
-        "t": 20.507
+        "t": 26.831
       },
       {
         "title": "Finding the effective rate",
-        "t": 62.567
+        "t": 68.891
       },
       {
         "title": "Back to nominal",
-        "t": 110.542
+        "t": 116.866
       },
       {
         "title": "Compound interest",
-        "t": 140.188
+        "t": 146.512
       },
       {
         "title": "Your turn",
-        "t": 173.947
+        "t": 180.271
       },
       {
-        "title": "Summary",
-        "t": 210.963
+        "title": "Recap",
+        "t": 217.287
+      },
+      {
+        "title": "Back to the banks",
+        "t": 247.782
       }
     ],
     "cues": [
       {
         "id": "mx-26-1:q",
-        "t": 184.289,
+        "t": 190.613,
         "prompt": "Find the effective rate for a nominal rate of $6\\%$ per year, compounded half-yearly.",
         "choices": [
           "$6.00\\%$",
@@ -124976,7 +125396,7 @@
   "mx-26-2": {
     "lessonId": "mx-26-2",
     "title": "Annuities and Sinking Funds",
-    "duration": 237,
+    "duration": 273,
     "voice": "af_heart",
     "chapters": [
       {
@@ -124985,33 +125405,37 @@
       },
       {
         "title": "Annuities",
-        "t": 25.546
+        "t": 31.472
       },
       {
         "title": "Yearly and monthly",
-        "t": 56.489
+        "t": 62.414
       },
       {
         "title": "Match the periods",
-        "t": 100.473
+        "t": 106.398
       },
       {
         "title": "Sinking funds",
-        "t": 124.657
+        "t": 130.582
       },
       {
         "title": "Your turn",
-        "t": 166.837
+        "t": 172.762
       },
       {
-        "title": "Summary",
-        "t": 207.214
+        "title": "Recap",
+        "t": 213.139
+      },
+      {
+        "title": "Back to the savings",
+        "t": 241.686
       }
     ],
     "cues": [
       {
         "id": "mx-26-2:q",
-        "t": 178.787,
+        "t": 184.712,
         "prompt": "\\$500 is paid at the end of every year for $3$ years at $4\\%$ per year. Find the future value.",
         "choices": [
           "\\$1,500.00",
@@ -125027,7 +125451,7 @@
   "mx-26-3": {
     "lessonId": "mx-26-3",
     "title": "Present Value and Loans",
-    "duration": 229,
+    "duration": 269,
     "voice": "af_heart",
     "chapters": [
       {
@@ -125036,33 +125460,37 @@
       },
       {
         "title": "Present value",
-        "t": 22.405
+        "t": 33.128
       },
       {
         "title": "A fund that pays out",
-        "t": 55.91
+        "t": 66.633
       },
       {
         "title": "A loan",
-        "t": 83.155
+        "t": 93.878
       },
       {
         "title": "Total interest",
-        "t": 131.346
+        "t": 142.069
       },
       {
         "title": "Your turn",
-        "t": 159.011
+        "t": 169.734
       },
       {
-        "title": "Summary",
-        "t": 203.073
+        "title": "Recap",
+        "t": 213.796
+      },
+      {
+        "title": "Back to the loan",
+        "t": 238.741
       }
     ],
     "cues": [
       {
         "id": "mx-26-3:q",
-        "t": 172.134,
+        "t": 182.857,
         "prompt": "A fund pays \\$2,000 at the end of every year for $3$ years and earns $5\\%$ per year. How much must it hold now?",
         "choices": [
           "\\$6,000.00",
