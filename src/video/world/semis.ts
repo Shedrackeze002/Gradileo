@@ -464,14 +464,39 @@ function trailer(tr: WorldTruck, t: Truck) {
   t.group.add(g);
 }
 
+/**
+ * Turns, scales and moves a loaded model into the truck's frame (+x forward, front bumper at
+ * x = 0, wheels on y = 0, middle on z = 0).
+ */
+function placeModel(scene: THREE.Object3D, spec: ModelSpec) {
+  const turn = new THREE.Group();
+  turn.add(scene);
+  turn.rotation.y = spec.yaw;
+  turn.scale.setScalar(spec.scale);
+  const root = new THREE.Group();
+  root.add(turn);
+  root.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(root);
+  turn.position.set(-box.max.x, -box.min.y, -(box.min.z + box.max.z) / 2);
+  root.updateMatrixWorld(true);
+  return root;
+}
+
+/** A wheel part: low, short and round enough (in metres, in the truck's frame). */
+function isWheel(b: THREE.Box3) {
+  const h = b.max.y - b.min.y;
+  const cy = (b.min.y + b.max.y) / 2;
+  return h > 0.27 && h < 1.15 && cy > 0.35 && cy < 0.7 && b.min.y < 0.45 && b.max.x - b.min.x < 1.15;
+}
+
 /** A detailed tractor from a model file, set in the truck's frame and painted in its tone. */
 function modelTractor(src: THREE.Group, spec: ModelSpec, tr: WorldTruck, t: Truck) {
-  const copy = src.clone(true);
-  copy.updateMatrixWorld(true);
-  copy.traverse((o) => {
+  src.updateMatrixWorld(true);
+  src.traverse((o) => {
     const m = o as THREE.Mesh;
     if (!m.isMesh) return;
-    if (spec.hide?.some((h) => h.test(m.name) || (Array.isArray(m.material) ? false : h.test(m.material.name)))) return;
+    const names = (Array.isArray(m.material) ? m.material : [m.material]).map((x) => x.name);
+    if (spec.hide?.some((h) => h.test(m.name) || names.some((n) => h.test(n)))) return;
     const geo = m.geometry.clone().applyMatrix4(m.matrixWorld);
     const mats = (Array.isArray(m.material) ? m.material : [m.material]).map((mat) => {
       const c = mat.clone() as THREE.MeshStandardMaterial;
@@ -488,6 +513,21 @@ function modelTractor(src: THREE.Group, spec: ModelSpec, tr: WorldTruck, t: Truc
     });
     const mesh = new THREE.Mesh(geo, mats.length === 1 ? mats[0] : mats);
     mesh.castShadow = mesh.receiveShadow = true;
+    geo.computeBoundingBox();
+    const b = geo.boundingBox!;
+    if (spec.spin && isWheel(b)) {
+      // a wheel part rolls about its own axle, so it hangs from a pivot at its middle
+      const mid = b.getCenter(new THREE.Vector3());
+      geo.translate(-mid.x, -mid.y, -mid.z);
+      const pivot = new THREE.Group();
+      pivot.position.copy(mid);
+      pivot.userData.x = mid.x;
+      pivot.add(mesh);
+      t.tractor.add(pivot);
+      t.wheels.push(pivot);
+      if (mid.x > -CRUSH_ZONE) t.front.push(pivot);
+      return;
+    }
     mesh.userData.orig = (geo.attributes.position.array as Float32Array).slice();
     t.tractor.add(mesh);
     t.deformables.push(mesh);
@@ -539,7 +579,7 @@ function deform(t: Truck, c: number, seed: number) {
   }
   const squeeze = (x: number) => (x > -CRUSH_ZONE ? -CRUSH_ZONE + ((x + CRUSH_ZONE) / CRUSH_ZONE) * (CRUSH_ZONE - c) : x);
   for (const f of t.front) {
-    f.position.x = squeeze(-1.3);
+    f.position.x = squeeze(f.userData.x ?? -1.3);
     f.rotation.y = (f.position.z > 0 ? 1 : -1) * c * 0.12;
   }
   for (const l of t.lamps) l.emissiveIntensity = c > 0.25 ? 0 : 2.2;
@@ -719,10 +759,7 @@ export function prepareWorld(): Promise<void> {
         const res = await fetch(spec.url, { method: 'HEAD' });
         if (!res.ok) throw new Error(`${spec.url}: ${res.status}`);
         const g = await loader.loadAsync(spec.url);
-        const root = new THREE.Group();
-        root.add(g.scene);
-        spec.place(root);
-        world.models.set(name, root);
+        world.models.set(name, placeModel(g.scene, spec));
       } catch {
         world.models.set(name, null);
       }
