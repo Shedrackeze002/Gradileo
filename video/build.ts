@@ -190,7 +190,9 @@ async function main() {
   const server = await createServer({ root: ROOT, configFile: path.join(ROOT, 'vite.config.ts'), logLevel: 'error', server: { port: 5199, strictPort: false, hmr: false, watch: null, fs: { allow } } });
   await server.listen();
   const base = server.resolvedUrls?.local[0] ?? 'http://localhost:5199/';
-  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  // WebGL for 3D worlds (src/video/world/) runs on the CPU in a headless browser without a GPU.
+  const gl = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH, args: gl } : { args: gl });
   try {
     for (const id of ids) {
       const x = ((await import(findScript(id))) as { default: Explainer }).default;

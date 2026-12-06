@@ -1,176 +1,143 @@
-import type { Explainer, MotionBody, MotionEl, MotionPhase } from '@/video/script.ts';
-import { collision } from '@/video/motion.ts';
+import type { Explainer, WorldCam, WorldEl, WorldShot, WorldTruck } from '@/video/script.ts';
 
 // Lesson 1.3, part 4, made for the same viewer as p30-1-3-c, a truck driver who asked for two
 // EMPTY semis meeting head on at 65 mph each (a reply on the exam question video about a truck
 // hitting a car, December 2026). It is a general physics model with round numbers, not a
 // reconstruction of any real crash, and the video says so at the start and the end.
 //
-// Each empty rig is taken as 15,000 kg (about 33,000 lb) at 29 m/s (65 mph). Everything is worked
-// out from the forces (src/video/motion.ts): the force between the trucks rises from zero to a
-// peak and falls back (`pulse`), the cabs press 2.9 m into each other, so at a closing speed of
-// 58 m/s the crash lasts 0.1 s, the average force on each truck is 4,350,000 N and the peak
-// 8,700,000 N. Equal masses give equal changes in velocity, a total momentum of zero leaves the
-// wreck at rest, and all 12.6 MJ of kinetic energy goes into the wreckage.
+// The crash is shown in a realistic 3D world (src/video/world/), with the physics worked out from
+// the forces (src/video/world/crash.ts). Each empty rig is taken as 15,000 kg (about 33,000 lb) at
+// 29 m/s (65 mph). The force between the trucks rises from zero to a peak and falls back while the
+// cabs press 2.9 m into each other, so at a closing speed of 58 m/s the crash lasts 0.1 s, the
+// average force on each truck is 4,350,000 N and the peak 8,700,000 N. Equal masses give equal
+// changes in velocity, a total momentum of zero leaves the wreck at rest, and all 12.6 MJ of
+// kinetic energy goes into the wreckage.
 
 const V = 29;
 const EMPTY = 15000;
 const LOADED = 36000;
 const SQUEEZE = 2.9;
-const SLOW = 25;
+/** Slow motion: one second of the crash takes 25 seconds of video. */
+const SLOW = 1 / 25;
+/** The near lane of the road (the world's lanes are at z = -1.8 and z = +1.8). */
+const Z = -1.8;
 
-const semi = (id: string, side: -1 | 1, x: number, label: string, tone: 'adj' | 'opp', mass = EMPTY, lane?: number): MotionBody => ({
+const truck = (id: string, v: number, over: Partial<WorldTruck> = {}): WorldTruck => ({
   id,
-  shape: 'truck',
-  mass,
-  label,
-  x,
-  v: -side * V,
-  width: 14,
-  tone,
-  ...(lane === undefined ? {} : { lane }),
+  label: `Truck ${id}`,
+  mass: EMPTY,
+  v,
+  model: id === 'A' ? 'classic' : 'modern',
+  tone: id === 'A' ? 'adj' : 'opp',
+  trailer: 'EMPTY · 15,000 kg',
+  ...over,
 });
+const cam = (at: WorldCam['at'], look: WorldCam['look'], fov = 32): WorldCam => ({ at, look, fov });
 
-/** Two empty semis 70 m apart on a 100 m stretch of road: at 65 mph each they meet in 1.2 s. */
-const truckA = semi('A', -1, 8, 'Truck A', 'adj');
-const truckB = semi('B', 1, 92, 'Truck B', 'opp');
-const [approach, rise, fall, after] = collision(truckA, truckB, {
-  type: 'stick',
-  after: 1.2,
-  slow: SLOW,
-  squeeze: SQUEEZE,
-  pulse: true,
-  note: 'Slow motion',
-  names: ['B on A', 'A on B'],
-});
-/** The moment of the hardest push, half way through the crash, held still with its forces. */
-const peak: MotionPhase = { dur: 1.2, freeze: true, forces: fall.forces };
+/** Side on to the point where the trucks meet, close enough to see the fronts crush. */
+const SIDE = cam([0, 3.6, 21], [0, 2.6, Z], 30);
+const SIDE_IN = cam([0.5, 3.4, 18], [0, 2.5, Z], 30);
+/** High and wide, with room under the trucks for the bars. */
+const HIGH = cam([-4, 11, 36], [0, -1.2, Z], 34);
 
-/**
- * The crash alone, from the instant the bumpers touch, with the force on truck B drawn against
- * time as it acts: the graph starts at contact, so its time axis is the crash's 100 ms.
- */
-const [gRise, gFall, gAfter] = collision(semi('A', -1, 43, 'Truck A', 'adj'), semi('B', 1, 57, 'Truck B', 'opp'), {
-  type: 'stick',
-  after: 0.04,
-  slow: SLOW,
-  squeeze: SQUEEZE,
-  pulse: true,
-  note: 'Slow motion',
-  names: ['B on A', 'A on B'],
-});
-const graphed: MotionEl = {
-  kind: 'motion',
-  id: 'sim',
-  span: [0, 100],
-  height: 560,
-  lanes: [{ surface: 'smooth', label: 'Each truck: 15,000 kg' }],
-  bodies: [semi('A', -1, 43, 'Truck A', 'adj'), semi('B', 1, 57, 'Truck B', 'opp')],
-  forceScale: 1.9e-5,
-  velocityScale: 5,
-  graph: { of: ['B'], y: 'impulse', seconds: 0.12, max: 9000000, force: 'A on B', ms: true },
-  clips: { all: { reset: true, phases: [gRise, gFall, { ...gAfter, slow: SLOW, note: 'Slow motion' }] } },
-};
-
-interface CrashOptions {
-  height: number;
-  bars?: boolean;
-  energy?: boolean;
-}
+/** The crash from 20 ms before the bumpers touch (start a clip there): slow motion through it, then real time as the wreck settles. */
+const crashShots = (camA: WorldCam, camB: WorldCam): WorldShot[] => [
+  { dur: 0.5, speed: SLOW, cam: camA, camTo: camA },
+  { dur: 3, speed: SLOW, cam: camA, camTo: camB },
+  { dur: 1.2, speed: SLOW, speedTo: 1, cam: camB },
+  { dur: 1.5, cam: camB },
+];
+/** Real time for `real` seconds, then half a second slowing into slow motion, reaching 20 ms before contact. */
+const RAMP = 0.5;
+const runUp = (real: number) => -0.02 - real - (RAMP * (1 + SLOW)) / 2;
+const intoSlow = (real: number, c: WorldCam, c2: WorldCam = c): WorldShot[] => [
+  { dur: real, cam: c, camTo: c2 },
+  { dur: RAMP, speedTo: SLOW, cam: c2 },
+];
 
 /** The two empty semis on one road, with every clip a scene can need. */
-function crash({ height, bars, energy }: CrashOptions): MotionEl {
+function crash(height: number, extra: Partial<WorldEl> = {}): WorldEl {
   return {
-    kind: 'motion',
+    kind: 'world',
     id: 'sim',
-    span: [0, 100],
+    scene: 'semis',
+    trucks: [truck('A', V), truck('B', -V)],
+    squeeze: SQUEEZE,
     height,
-    lanes: [{ surface: 'smooth', label: 'Each truck: 15,000 kg' }],
-    bodies: [truckA, truckB],
-    forceScale: 1.9e-5,
-    velocityScale: 5,
-    ...(bars ? { momentumMax: 435000, momentumMin: -435000 } : {}),
-    ...(energy ? { energy: { of: ['A', 'B'], max: 7000000, bars: ['kinetic' as const], system: ['kinetic' as const, 'lost' as const], labels: { A: 'Truck A', B: 'Truck B' } } } : {}),
-    poster: 'pair',
+    momentumMax: 500000,
+    energyMax: 7000000,
     clips: {
-      // At full speed, most of the way to the crash.
-      come: { reset: true, phases: [{ dur: 1.05 }] },
+      // Following truck A down the road, with truck B coming the other way.
+      come: { from: -5.5, phases: [{ dur: 4.2, follow: 'A', cam: cam([-34, 8, 10], [50, 0.5, Z], 26), camTo: cam([-28, 6.5, 9], [50, 1, Z], 26) }] },
       // At full speed up to the crash, then held still at the moment of contact.
-      meet: { reset: true, phases: [approach, { dur: 1, freeze: true }] },
-      // Up to the crash, through the rising half in slow motion, then held at the peak.
-      pair: { reset: true, phases: [approach, rise, peak] },
-      all: { reset: true, phases: [approach, rise, fall, after] },
+      meet: { from: -1.2, phases: [{ dur: 1.2, cam: SIDE }, { dur: 1, speed: 0, cam: SIDE }] },
+      // From the touch, through the rising half in slow motion, then held at the peak.
+      pair: { from: -0.02, phases: [{ dur: 0.5, speed: SLOW, cam: SIDE }, { dur: 1.25, speed: SLOW, cam: SIDE, camTo: SIDE_IN }, { dur: 1.6, speed: 0, cam: SIDE_IN, camTo: cam([7, 6.5, 15], [0, 2.8, Z], 30) }] },
+      all: { from: -0.02, phases: crashShots(SIDE, SIDE_IN) },
+      // From above, before and through the crash, with room for the bars.
+      high: { from: -2.6, phases: [{ dur: 2.2, cam: HIGH }, { dur: 0.6, speed: 0, cam: HIGH }] },
+      hit: { from: runUp(0.8), phases: [...intoSlow(0.8, HIGH), ...crashShots(HIGH, HIGH)] },
     },
+    poster: ['meet', 0],
+    thumb: ['pair', 2.9],
+    ...extra,
   };
 }
 
-/** The gap of 290 m that two trucks at 65 mph each close in five seconds. */
-const far: MotionEl = {
-  kind: 'motion',
+/** The gap of 290 m that two trucks at 65 mph each close in five seconds, seen from high above. */
+const far: WorldEl = {
+  ...crash(330),
   id: 'far',
-  span: [0, 324],
-  height: 300,
-  lanes: [{ surface: 'smooth' }],
-  bodies: [semi('A', -1, 10, 'A', 'adj'), semi('B', 1, 314, 'B', 'opp')],
-  velocityScale: 2.4,
-  clips: { close: { reset: true, phases: [{ dur: 5 }, { dur: 1, freeze: true }] } },
+  clips: { close: { from: -5, phases: [{ dur: 5, follow: 'A', cam: cam([-34, 10, 11], [70, 0, Z], 30), camTo: cam([-30, 9, 13], [40, 0.5, Z], 32) }, { dur: 1, speed: 0, follow: 'A', cam: cam([-30, 9, 13], [40, 0.5, Z], 32) }] } },
+  poster: ['close', 0],
 };
 
 /** Truck A brakes at 4 m/s² for the last two seconds (29 to 21 m/s); truck B does not. */
 const BRAKE = 4;
-const brakingA: MotionBody = semi('A', -1, 8, 'Braking', 'adj');
-const steadyB: MotionBody = semi('B', 1, 130, 'Not braking', 'opp');
-const atContactA: MotionBody = { ...brakingA, x: brakingA.x + V * 2 - (BRAKE * 2 * 2) / 2, v: V - BRAKE * 2 };
-const atContactB: MotionBody = { ...steadyB, x: steadyB.x - V * 2 };
-// They touch just as the braking ends, so the collision has no approach: [touch, after].
-const [braceTouch, braceAfter] = collision(atContactA, atContactB, { type: 'stick', after: 1.2, slow: SLOW, squeeze: 2.5, note: 'Slow motion', hidden: true });
-const braking: MotionEl = {
-  kind: 'motion',
+const braking: WorldEl = {
+  kind: 'world',
   id: 'sim',
-  span: [0, 140],
-  height: 440,
-  lanes: [{ surface: 'smooth', label: 'Each truck: 15,000 kg' }],
-  bodies: [brakingA, steadyB],
-  forceScale: 1e-3,
-  velocityScale: 4,
+  scene: 'semis',
+  trucks: [truck('A', V, { label: 'Truck A', trailer: 'BRAKING', brake: { decel: BRAKE, seconds: 2 } }), truck('B', -V, { trailer: 'NOT BRAKING' })],
+  squeeze: 2.5,
+  height: 400,
   clips: {
     go: {
-      reset: true,
+      from: runUp(2.6),
       phases: [
-        { dur: 2, forces: [{ on: 'A', name: 'Brakes', n: -EMPTY * BRAKE, resist: true, tone: 'bad' }] },
-        braceTouch,
-        braceAfter,
+        { dur: 2.6, cam: cam([-40, 9, 46], [-24, 0.5, Z], 36), camTo: cam([-14, 6, 34], [-4, 1, Z], 34) },
+        { dur: RAMP, speedTo: SLOW, cam: cam([-14, 6, 34], [-4, 1, Z], 34), camTo: cam([-6, 4.5, 26], [0, 2, Z], 32) },
+        { dur: 3.5, speed: SLOW, cam: cam([-6, 4.5, 26], [0, 2, Z], 32) },
+        { dur: 1, speed: SLOW, speedTo: 1, cam: cam([-6, 4.5, 26], [0, 2, Z], 32) },
+        { dur: 2, cam: cam([-6, 4.5, 26], [0, 2, Z], 32), camTo: cam([-8, 5, 28], [-2, 1.6, Z], 32) },
       ],
     },
   },
+  poster: ['go', 0],
 };
 
-/** The same crash with two empty trucks and two loaded ones, side by side: equal touch times. */
-const pairs: Array<[MotionBody, MotionBody]> = [
-  [semi('eA', -1, 8, 'Empty', 'adj', EMPTY, 0), semi('eB', 1, 92, 'Empty', 'opp', EMPTY, 0)],
-  [semi('lA', -1, 8, 'Loaded', 'adj', LOADED, 1), semi('lB', 1, 92, 'Loaded', 'opp', LOADED, 1)],
-];
-const bothPhases = (): MotionPhase[] => {
-  const each = pairs.map(([a, b]) => collision(a, b, { type: 'stick', after: 1, slow: SLOW, squeeze: SQUEEZE, pulse: true, note: 'Slow motion', names: ['', ''] }));
-  return each[0].map((ph, i) => ({ ...ph, forces: each.flatMap((phases) => phases[i].forces ?? []) }));
-};
-const [bApproach, bRise] = bothPhases();
-const both: MotionEl = {
-  kind: 'motion',
+/** High over the near side of the road, to see both lanes. */
+const TWO = cam([8, 22, 24], [0, 1, 0], 36);
+const TWO_IN = cam([6, 20, 21], [0, 1.5, 0], 36);
+
+/** Two empty trucks in the near lane and two loaded ones in the far lane, meeting at the same moment. */
+const both: WorldEl = {
+  kind: 'world',
   id: 'sim',
-  span: [0, 100],
-  height: 540,
-  lanes: [
-    { surface: 'smooth', label: 'Empty: 15,000 kg each' },
-    { surface: 'smooth', label: 'Loaded: 36,000 kg each' },
+  scene: 'semis',
+  trucks: [
+    truck('A', V, { id: 'lA', label: 'Loaded', mass: LOADED, trailer: 'LOADED · 36,000 kg', tone: 'good' }),
+    truck('B', -V, { id: 'lB', label: 'Loaded', mass: LOADED, trailer: 'LOADED · 36,000 kg', tone: 'theta' }),
+    truck('A', V, { id: 'eA', label: 'Empty', lane: 1, trailer: 'EMPTY · 15,000 kg' }),
+    truck('B', -V, { id: 'eB', label: 'Empty', lane: 1, trailer: 'EMPTY · 15,000 kg' }),
   ],
-  bodies: pairs.flat(),
-  forceScale: 0.95e-5,
-  velocityScale: 4,
+  squeeze: SQUEEZE,
+  height: 500,
   clips: {
-    pair: { reset: true, phases: [bApproach, bRise, { dur: 1.2, freeze: true, forces: bothPhases()[2].forces }] },
-    all: { reset: true, phases: bothPhases() },
+    pair: { from: runUp(0.6), phases: [...intoSlow(0.6, TWO), { dur: 0.5, speed: SLOW, cam: TWO }, { dur: 1.25, speed: SLOW, cam: TWO }, { dur: 1.6, speed: 0, cam: TWO, camTo: TWO_IN }] },
+    all: { from: -0.02, phases: crashShots(TWO, TWO_IN) },
   },
+  poster: ['pair', 0],
 };
 
 const video: Explainer = {
@@ -187,12 +154,12 @@ const video: Explainer = {
       layout: 'center',
       main: [
         { kind: 'headline', id: 'hook', kicker: 'Semi against semi', md: 'Two empty semis meet head on at 65 mph.', question: 'What happens to each truck?' },
-        crash({ height: 235 }),
+        crash(250),
         { kind: 'cards', id: 'note', size: 'md', rows: [[{ text: 'General physics, not a reconstruction of any real crash' }]] },
       ],
       lines: [
         { say: 'A truck driver who watches this channel asked us for a video of two empty semis meeting head on, each one going sixty-five miles an hour. So that is what we will build, with real physics.', show: 'hook' },
-        { say: 'Each rig, tractor and empty trailer together, has a mass of about 15,000 kilograms, which is about thirty-three thousand pounds. Sixty-five miles an hour is about twenty-nine metres per second.', show: ['sim', 'sim.velocity'], play: 'sim.come', playDelay: 3 },
+        { say: 'Each rig, tractor and empty trailer together, has a mass of about 15,000 kilograms, which is about thirty-three thousand pounds. Sixty-five miles an hour is about twenty-nine metres per second.', show: ['sim', 'sim.velocity'], play: 'sim.come', playDelay: 1 },
         { say: 'What happens to each truck in the crash, how hard does each one get stopped, and where does all that energy go?', show: 'hook.question' },
         { say: 'One thing before we start. We use round numbers and a simple model, so this is general physics, and not a reconstruction of any real crash.', show: 'note.0' },
       ],
@@ -207,7 +174,7 @@ const video: Explainer = {
       ],
       lines: [
         { say: 'Start before the crash. Each truck covers twenty-nine metres every second, towards the other one, so the gap between them closes at fifty-eight metres per second. That is like one truck standing still and the other coming at it at a hundred and thirty miles an hour.', show: ['step', 'far', 'far.velocity', 'gap.0'] },
-        { say: 'Here the two trucks start 290 metres apart, about three football fields. Watch the clock.', show: ['far.clock', 'gap.1'], play: 'far.close', playDelay: 2.5 },
+        { say: 'Here the two trucks start 290 metres apart, about three football fields. Watch the clock, which counts down to the moment they meet.', show: ['far.clock', 'gap.1'], play: 'far.close', playDelay: 3.5 },
         { say: 'Five seconds, and the whole gap is gone. A driver who spots the other truck late may have only a second or two to do anything at all.' },
       ],
     },
@@ -216,11 +183,11 @@ const video: Explainer = {
       layout: 'center',
       main: [
         { kind: 'step', id: 'step', n: 2, label: 'the forces' },
-        crash({ height: 360 }),
+        crash(400),
         { kind: 'math', id: 'm', size: 'md', lines: ['F_{\\text{A on B}} = -F_{\\text{B on A}} \\quad \\text{at every instant}'] },
       ],
       lines: [
-        { say: 'Here are the trucks at the moment their bumpers touch. At that instant, neither one is pushing yet.', show: ['step', 'sim', 'sim.velocity'], play: 'sim.meet', playDelay: 0.5 },
+        { say: 'Here are the trucks at the moment their bumpers touch. At that instant, neither one is pushing yet.', show: ['step', 'sim', 'sim.velocity', 'sim.forces'], play: 'sim.meet', playDelay: 0.5 },
         { say: 'Now we play the first twentieth of a second, twenty-five times slower. As the fronts crush, the push between them grows, and we stop at its peak.', play: 'sim.pair', playDelay: 2.5 },
         { say: 'Truck A pushes on truck B, and truck B pushes back on truck A. At the peak, each push is about 8,700,000 newtons.', focus: 'sim.B' },
         { say: 'Newton\'s third law says these two forces are always equal in size and opposite in direction, and that is true at every instant of the crash, while they grow and while they fade.', show: 'm' },
@@ -231,10 +198,10 @@ const video: Explainer = {
       layout: 'center',
       main: [
         { kind: 'step', id: 'step', n: 3, label: 'the crash in slow motion' },
-        graphed,
+        crash(470),
       ],
       lines: [
-        { say: 'Now the whole crash, from the instant the bumpers touch, slowed down twenty-five times. The graph above the road draws the force on truck B as it acts, in milliseconds.', show: ['step', 'sim', 'sim.velocity', 'sim.graph'] },
+        { say: 'Now the whole crash, from the instant the bumpers touch, slowed down twenty-five times. The graph in the corner draws the force on truck B as it acts, in milliseconds.', show: ['step', 'sim', 'sim.velocity', 'sim.forces', 'sim.graph', 'sim.clock'] },
         { say: 'Watch the arrows grow as the cabs crumple into each other, peak half way through, and shrink to nothing as both trucks come to a stop.', play: 'sim.all', playDelay: 1.5 },
         { say: 'The whole crash is over in a tenth of a second, while the two fronts crush 2.9 metres into each other between them.', focus: 'sim.graph' },
         { say: 'The area under the graph is the impulse, the push multiplied by the time it lasts. It is what changes each truck\'s momentum.' },
@@ -245,7 +212,7 @@ const video: Explainer = {
       layout: 'center',
       main: [
         { kind: 'step', id: 'step', n: 4, label: 'speeds and momentum' },
-        crash({ height: 400, bars: true }),
+        crash(400),
         {
           kind: 'cards',
           id: 'dv',
@@ -257,8 +224,8 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Momentum is mass times velocity, and the bars under the road show it. Truck A has 15,000 times twenty-nine, which is 435,000 kilogram metres per second. Truck B has just as much the other way.', show: ['step', 'sim', 'sim.velocity', 'sim.bars'], play: 'sim.come', playDelay: 4 },
-        { say: 'So the total is zero. The forces in a crash are inside the pair of trucks, so the total momentum does not change, and it is still zero afterwards.', show: 'sim.total', play: 'sim.all', playDelay: 4 },
+        { say: 'Momentum is mass times velocity, and the bars show it. Truck A has 15,000 times twenty-nine, which is 435,000 kilogram metres per second. Truck B has just as much the other way.', show: ['step', 'sim', 'sim.velocity', 'sim.bars'], play: 'sim.high', playDelay: 4 },
+        { say: 'So the total is zero. The forces in a crash are inside the pair of trucks, so the total momentum does not change, and it is still zero afterwards.', show: 'sim.total', play: 'sim.hit', playDelay: 4 },
         { say: 'A wreck with no momentum is not moving, so it stops dead, right where they met.', focus: 'sim.total' },
         { say: 'Both trucks got the same force for the same time, and they have the same mass, so each one\'s velocity changed by exactly twenty-nine metres per second.', show: ['dv.0', 'dv.1'] },
         { say: 'This means each truck stops just as it would if it drove into a solid wall at sixty-five. A head-on crash between equal trucks is not like hitting a wall at a hundred and thirty, even though the closing speed is a hundred and thirty.' },
@@ -291,12 +258,12 @@ const video: Explainer = {
       layout: 'center',
       main: [
         { kind: 'step', id: 'step', n: 6, label: 'where the energy goes' },
-        crash({ height: 440, energy: true }),
+        crash(440),
         { kind: 'math', id: 'ke', size: 'md', lines: ['E_k = \\tfrac{1}{2} m v^2 = \\tfrac{1}{2} \\times 15{,}000 \\times 29^2 \\approx 6.3\\ \\text{MJ each}'] },
       ],
       lines: [
         { say: 'Momentum tells us how the trucks move. Energy tells us how much damage there is to do. Kinetic energy is a half times mass times velocity squared.', show: ['step', 'sim', 'sim.energy', 'ke'] },
-        { say: 'Each truck carries about 6.3 million joules, so the pair carries about 12.6 million. Watch the bars as they hit.', show: 'sim.total', play: 'sim.all', playDelay: 2.5 },
+        { say: 'Each truck carries about 6.3 million joules, so the pair carries about 12.6 million. Watch the bars as they hit.', show: 'sim.total', play: 'sim.hit', playDelay: 2.5 },
         { say: 'Every joule of it is gone, because the wreck ends at rest. It goes into crushing steel, tearing metal, heat and sound, all in a tenth of a second.', focus: 'sim.total' },
         { say: 'Because the speed is squared, sixty-five miles an hour carries more than three and a half times the energy of thirty-four miles an hour. Dropping each truck off a building fourteen storeys high would give it the same energy.' },
       ],
@@ -306,8 +273,8 @@ const video: Explainer = {
       layout: 'center',
       main: [{ kind: 'step', id: 'step', n: 7, label: 'empty against loaded' }, both],
       lines: [
-        { say: 'Now put two empty trucks on one road and two loaded trucks, of 36,000 kilograms each, on another, all at sixty-five, and let the fronts crush the same distance.', show: ['step', 'sim', 'sim.velocity'], play: 'sim.pair', playDelay: 4 },
-        { say: 'Look at the forces at the peak. The loaded trucks push on each other far harder, 2.4 times as hard, because there is 2.4 times the momentum to stop in the same time.', focus: 'sim.lA' },
+        { say: 'Now put two empty trucks in one lane and two loaded trucks, of 36,000 kilograms each, in the other, all at sixty-five, and let the fronts crush the same distance.', show: ['step', 'sim', 'sim.labels', 'sim.forces'], play: 'sim.pair', playDelay: 4 },
+        { say: 'Look at the forces at the peak. The loaded trucks push on each other far harder, 2.4 times as hard, because there is 2.4 times the momentum to stop in the same time.' },
         { say: 'Now let both crashes finish. Every truck still changes its velocity by twenty-nine metres per second, loaded or empty.', play: 'sim.all', playDelay: 1.5 },
       ],
     },
@@ -348,9 +315,9 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'What if one driver gets on the brakes? Say truck A brakes hard for the last two seconds, slowing at four metres per second squared, while truck B keeps coming at twenty-nine.', show: ['step', 'sim', 'sim.velocity'], play: 'sim.go', playDelay: 4.5 },
+        { say: 'What if one driver gets on the brakes? Say truck A brakes hard for the last two seconds, slowing at four metres per second squared, while truck B keeps coming at twenty-nine.', show: ['step', 'sim', 'sim.velocity', 'sim.forces'], play: 'sim.go', playDelay: 4.5 },
         { say: 'Truck A hits at twenty-one metres per second instead of twenty-nine. Because energy goes with the speed squared, that takes away almost half of its kinetic energy.', show: 'brk.0' },
-        { say: 'The wreck now moves off slowly, four metres per second, in the direction truck B was going. With equal masses, the two trucks still share the change in velocity equally: twenty-five metres per second each instead of twenty-nine.', show: 'brk.1' },
+        { say: 'The wreck now moves off at four metres per second, in the direction truck B was going, before it skids to a stop. With equal masses, the two trucks still share the change in velocity equally: twenty-five metres per second each instead of twenty-nine.', show: 'brk.1' },
         { say: 'So a second or two of braking helps both trucks, not only the one that brakes.' },
       ],
     },
