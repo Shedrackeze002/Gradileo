@@ -85,6 +85,7 @@ const video: Explainer = {
   id: 'p20-4-6-b',
   lessonId: 'p20-4-6',
   title: 'Standing Waves, Part 2: Resonance and Air Columns',
+  style: 'paper',
   thumbnailTitle: 'Resonance',
   thumbnail: 'instep',
   summary:
@@ -92,18 +93,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Oscillations and Waves', title: 'Resonance', subtitle: 'Natural frequencies and air columns' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Resonance', md: 'A singer can shatter a wine glass with one note.', question: 'Why only that one note?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['the right note', '→', 'the glass shakes', '→', 'it breaks']] },
+      ],
       lines: [
-        { say: 'A singer holds one note, and a wine glass shatters. A child on a swing goes higher and higher, with only gentle pushes.', show: 'title' },
-        { say: 'Both are examples of resonance. This lesson explains it, and then uses it to measure the speed of sound.' },
+        { say: 'Tap a thin wine glass with a spoon, and it rings with a clear, pure note.', show: 'hook' },
+        { say: 'A singer who sings exactly that note, loudly enough and for long enough, can make the glass shake so hard that it shatters.', show: 'x' },
+        { say: 'Why does it take that one note, and not any other?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know the answer, and you will use the same idea to measure the speed of sound with a tube of air.' },
       ],
     },
     {
       chapter: 'Natural frequency',
       layout: 'center',
-      main: [own],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'natural frequency' }, own],
       lines: [
-        { say: 'Pull this block to one side, let go, and leave it alone. It oscillates at a rate of its own.', show: ['own', 'own.count', 'own.clock'], play: 'own.go', playDelay: 4 },
+        { say: 'Pull this block to one side, let go, and leave it alone. It oscillates at a rate of its own.', show: ['step', 'own', 'own.count', 'own.clock'], play: 'own.go', playDelay: 4 },
         { say: 'Four oscillations in four seconds: one each second. That is the natural frequency of this block and spring, one hertz. Every object that can vibrate has one or more natural frequencies.' },
       ],
     },
@@ -111,10 +117,10 @@ const video: Explainer = {
       chapter: 'Resonance',
       layout: 'split',
       leftWidth: 544,
-      left: [instep],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'resonance' }, instep],
       right: [offstep],
       lines: [
-        { say: 'Now start from rest, and give the block small pushes. On the left, one push each second, in step with its natural frequency. On the right, the same pushes, but one every 0.7 seconds.', show: ['instep', 'offstep'] },
+        { say: 'Now start from rest, and give the block small pushes. On the left, one push each second, in step with its natural frequency. On the right, the same pushes, but one every 0.7 seconds.', show: ['step', 'instep', 'offstep'] },
         { say: 'Watch what each set of pushes builds up.', show: ['instep.clock', 'offstep.clock'], play: ['instep.go', 'offstep.go'], playDelay: 1 },
         { say: 'On the left, every push arrives in step with the motion, so the energy adds up, and the oscillation grows large. This is resonance: the large vibration that builds up when an object is driven at one of its natural frequencies.' },
         { say: 'On the right, the pushes work against the motion about as often as with it, and the oscillation stays small.' },
@@ -125,10 +131,10 @@ const video: Explainer = {
       chapter: 'Air columns',
       layout: 'split',
       leftWidth: 640,
-      left: [columns],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'air columns' }, columns],
       right: [{ kind: 'math', id: 'l', size: 'md', lines: ['L_1 = \\dfrac{\\lambda}{4}', 'L_2 = \\dfrac{3\\lambda}{4}', 'L_3 = \\dfrac{5\\lambda}{4}'] }],
       lines: [
-        { say: 'The air in a tube has natural frequencies too. Hold a vibrating tuning fork over a tube that is closed at the other end, and for certain lengths of air column the sound becomes much louder. The air is resonating.', show: 'columns', play: 'columns.go' },
+        { say: 'The air in a tube has natural frequencies too. Hold a vibrating tuning fork over a tube that is closed at the other end, and for certain lengths of air column the sound becomes much louder. The air is resonating.', show: ['step', 'columns'], play: 'columns.go' },
         { say: 'It holds a standing wave. There must be a node at the closed end, where the air cannot move, and an antinode at the open end, where it is free.', show: 'columns.nodes' },
         { say: 'The shortest column that fits is a quarter of a wavelength long. The next is three quarters of a wavelength, and the next is five quarters.', show: ['l.0', 'l.1', 'l.2'], play: 'columns.on' },
         { say: 'So the lengths that resonate are half a wavelength apart.' },
@@ -137,18 +143,18 @@ const video: Explainer = {
     {
       chapter: 'The shortest column',
       layout: 'center',
-      main: [shortest, { kind: 'math', id: 's', size: 'md', lines: ['\\lambda = \\dfrac{v}{f} = \\dfrac{340}{512} = \\thc{0.6641\\ \\text{m}} \\qquad L = \\dfrac{\\lambda}{4} = \\dfrac{0.6641}{4} = \\good{0.166\\ \\text{m}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the shortest column' }, shortest, { kind: 'math', id: 's', size: 'md', lines: ['\\lambda = \\dfrac{v}{f} = \\dfrac{340}{512} = \\thc{0.6641\\ \\text{m}} \\qquad L = \\dfrac{\\lambda}{4} = \\dfrac{0.6641}{4} = \\good{0.166\\ \\text{m}}'] }],
       lines: [
-        { say: 'The speed of sound in the air is 340 metres per second. A tuning fork of frequency 512 hertz is held over a tube that is closed at the bottom by water. What is the shortest air column that resonates?', show: ['shortest', 'shortest.nodes'], play: 'shortest.go' },
+        { say: 'The speed of sound in the air is 340 metres per second. A tuning fork of frequency 512 hertz is held over a tube that is closed at the bottom by water. What is the shortest air column that resonates?', show: ['step', 'shortest', 'shortest.nodes'], play: 'shortest.go' },
         { say: 'First the wavelength: 340 over 512, which is 0.6641 metres. The shortest column is a quarter of that: 0.166 metres, or 16.6 centimetres.', show: ['s.0', 'shortest.length'] },
       ],
     },
     {
       chapter: 'Measuring the speed of sound',
       layout: 'center',
-      main: [measured, { kind: 'math', id: 'm', size: 'md', lines: ['\\dfrac{\\lambda}{2} = 58.3 - 18.9 = 39.4\\ \\text{cm} \\qquad \\lambda = \\thc{0.788\\ \\text{m}}', 'v = f\\lambda = 440 \\times 0.788 = \\good{347\\ \\text{m/s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'measuring the speed of sound' }, measured, { kind: 'math', id: 'm', size: 'md', lines: ['\\dfrac{\\lambda}{2} = 58.3 - 18.9 = 39.4\\ \\text{cm} \\qquad \\lambda = \\thc{0.788\\ \\text{m}}', 'v = f\\lambda = 440 \\times 0.788 = \\good{347\\ \\text{m/s}}'] }],
       lines: [
-        { say: 'This gives a neat way to measure the speed of sound. A fork of 440 hertz is held over a tube whose air column can be changed. The sound is loudest when the column is 18.9 centimetres long, and loudest again at 58.3 centimetres.', show: ['measured', 'measured.nodes', 'measured.length'], play: 'measured.go' },
+        { say: 'This gives a neat way to measure the speed of sound. A fork of 440 hertz is held over a tube whose air column can be changed. The sound is loudest when the column is 18.9 centimetres long, and loudest again at 58.3 centimetres.', show: ['step', 'measured', 'measured.nodes', 'measured.length'], play: 'measured.go' },
         { say: 'Look at the open ends. The real antinode sits a little outside the tube, so one length alone gives a slightly wrong wavelength. The difference between two resonant lengths does not have that problem.' },
         { say: 'The two lengths differ by half a wavelength: 39.4 centimetres. So the wavelength is 0.788 metres, and the speed is 440 times 0.788, which is 347 metres per second.', show: ['m.0', 'm.1'] },
         { say: 'Remember that the gap between two resonances is half a wavelength, not a quarter. Double the gap to find the wavelength.' },
@@ -173,26 +179,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Resonance**: driving at a natural frequency builds a large vibration',
-            'A tube closed at one end: **node** at the closed end, **antinode** at the open end',
-            'Resonant lengths: $\\dfrac{\\lambda}{4}$, $\\dfrac{3\\lambda}{4}$, $\\dfrac{5\\lambda}{4}$, half a wavelength apart',
-            'Double the gap between two resonances for $\\lambda$; then $v = f\\lambda$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'resonance', on: true }, '→', 'driven at a natural f'],
+            ['closed tube', '→', 'node at the closed end'],
+            ['resonant lengths', '→', 'λ/4, 3λ/4, 5λ/4'],
+            ['speed of sound', '=', 'f × 2 × gap'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Resonance is the large vibration that builds up when an object is driven at one of its natural frequencies.', show: 'sum.0' },
-        { say: 'The air in a tube closed at one end has a node at the closed end, and an antinode at the open end.', show: 'sum.1' },
-        { say: 'The lengths that resonate are a quarter, three quarters and five quarters of a wavelength: half a wavelength apart.', show: 'sum.2' },
-        { say: 'And to measure the speed of sound, double the gap between two resonances for the wavelength, and multiply by the frequency.', show: 'sum.3' },
+        { say: 'So, to recap. Resonance is the large vibration that builds up when an object is driven at one of its natural frequencies.', show: ['step', 'recap.0'] },
+        { say: 'The air in a tube closed at one end has a node at the closed end, and an antinode at the open end.', show: 'recap.1' },
+        { say: 'The lengths that resonate are a quarter, three quarters and five quarters of a wavelength: half a wavelength apart.', show: 'recap.2' },
+        { say: 'And to measure the speed of sound, double the gap between two resonances for the wavelength, and multiply by the frequency.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the glass',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the glass', md: 'The note matches the glass’s natural frequency.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['singer’s f', '=', 'natural f'], ['each push on time', '→', { text: 'the shaking grows', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the wine glass. The note it rings with when you tap it is its natural frequency.', show: ['end', 'ans.0'] },
+        { say: 'When the singer’s note matches it, each push of the sound arrives just in time to add to the glass’s vibration, like pushing a swing at the right moment, so the shaking grows and grows.', show: 'ans.1' },
+        { say: 'A note even a little off pushes at the wrong moments, and the vibration never builds up. It takes a very loud and very steady note, but it has been done, and filmed.' },
       ],
     },
   ],

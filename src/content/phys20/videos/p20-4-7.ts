@@ -119,6 +119,7 @@ const video: Explainer = {
   id: 'p20-4-7',
   lessonId: 'p20-4-7',
   title: 'The Doppler Effect',
+  style: 'paper',
   thumbnailTitle: 'Doppler Effect',
   thumbnail: 'fast',
   summary:
@@ -126,18 +127,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Oscillations and Waves', title: 'The Doppler Effect', subtitle: 'Why a siren drops as it passes' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The Doppler Effect', md: 'An ambulance siren drops in pitch as it passes you.', question: 'Does the siren really change its note?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['approaching', '→', 'higher'], ['moving away', '→', 'lower']] },
+      ],
       lines: [
-        { say: 'Stand by a road as an ambulance goes past with its siren on. The note is high as the ambulance comes towards you, and it drops suddenly as it passes.', show: 'title' },
-        { say: 'The siren has not changed. What has changed is how often its waves reach your ear.' },
+        { say: 'An ambulance races towards you with its siren on. As it passes, the note suddenly drops.', show: 'hook' },
+        { say: 'High as it approaches, low as it moves away.', show: 'x' },
+        { say: 'Does the siren really change its note?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know what really happens to the waves, and why the note drops at the very moment the ambulance passes.' },
       ],
     },
     {
       chapter: 'A source at rest',
       layout: 'center',
-      main: [still],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a source at rest' }, still],
       lines: [
-        { say: 'Look down on a source of waves from above. It sends out one crest every period, and while it stands still, the crests spread out as evenly spaced circles.', show: 'still', play: 'still.go' },
+        { say: 'Look down on a source of waves from above. It sends out one crest every period, and while it stands still, the crests spread out as evenly spaced circles.', show: ['step', 'still'], play: 'still.go' },
         { say: 'The crests are the same distance apart in every direction: one wavelength.', show: 'still.wavelength' },
         { say: 'So listeners on either side receive the crests equally often. Both hear the true frequency of the source.', hide: 'still.wavelength', show: 'still.heard', play: 'still.on' },
       ],
@@ -145,9 +151,9 @@ const video: Explainer = {
     {
       chapter: 'A source that moves',
       layout: 'center',
-      main: [moving],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a source that moves' }, moving],
       lines: [
-        { say: 'Now let the source move to the right, and watch its first three crests.', show: ['moving', 'moving.velocity'], play: 'moving.start', playDelay: 2.5 },
+        { say: 'Now let the source move to the right, and watch its first three crests.', show: ['step', 'moving', 'moving.velocity'], play: 'moving.start', playDelay: 2.5 },
         { say: 'Each crest is still a circle. But its centre is the place where the source was when it sent that crest, and before it sends the next one, the source has moved forward a little.', show: 'moving.centres' },
         { say: 'Watch the pattern that builds up.', play: 'moving.on' },
         { say: 'In front of the source the crests are squeezed together, so the wavelength there is shorter. Behind it they are stretched apart, so the wavelength is longer.', hide: 'moving.centres', show: 'moving.wavelength' },
@@ -156,9 +162,9 @@ const video: Explainer = {
     {
       chapter: 'What a listener receives',
       layout: 'center',
-      main: [counted],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'what a listener receives' }, counted],
       lines: [
-        { say: 'Put one listener in front of the source, and another behind it, and count the crests that reach each of them in the same four seconds.', show: ['counted', 'counted.velocity', 'counted.count', 'counted.clock'], play: 'counted.go', playDelay: 5 },
+        { say: 'Put one listener in front of the source, and another behind it, and count the crests that reach each of them in the same four seconds.', show: ['step', 'counted', 'counted.velocity', 'counted.count', 'counted.clock'], play: 'counted.go', playDelay: 5 },
         { say: 'Twelve crests reach the listener in front, and only six reach the listener behind. The crests travel at the same speed as before, because that speed is set by the air, not by the motion of the source. But in front they are closer together, so they arrive more often.' },
         { say: 'The number of crests that arrive each second is the frequency received. So the listener in front receives a higher frequency than the source gives out, and the listener behind receives a lower one.', hide: ['counted.count', 'counted.clock'], show: 'counted.heard', play: 'counted.on' },
         { say: 'This is the Doppler effect: the change in the frequency received when a source of waves and an observer move towards each other, or away from each other.' },
@@ -167,9 +173,9 @@ const video: Explainer = {
     {
       chapter: 'As the source passes',
       layout: 'center',
-      main: [passing],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'as the source passes' }, passing],
       lines: [
-        { say: 'Here is the whole event, for a listener beside the road. While the source approaches, the note is raised, and it is steady.', show: ['passing', 'passing.heard'], play: 'passing.in' },
+        { say: 'Here is the whole event, for a listener beside the road. While the source approaches, the note is raised, and it is steady.', show: ['step', 'passing', 'passing.heard'], play: 'passing.in' },
         { say: 'As the source goes past, the note drops.', play: 'passing.pass' },
         { say: 'And while the source moves away, the note is lowered, and steady again.', play: 'passing.away' },
         { say: 'So do not say that the pitch rises as the source comes nearer. The sound gets louder, but the pitch stays at one raised note, and it changes at the moment the source passes.', play: 'passing.off' },
@@ -178,9 +184,9 @@ const video: Explainer = {
     {
       chapter: 'A listener who moves',
       layout: 'center',
-      main: [walker],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'a listener who moves' }, walker],
       lines: [
-        { say: 'The source does not have to be the one that moves. Here the source stands still, one listener stands still, and another walks towards the source.', show: ['walker', 'walker.count', 'walker.clock'], play: 'walker.go', playDelay: 4 },
+        { say: 'The source does not have to be the one that moves. Here the source stands still, one listener stands still, and another walks towards the source.', show: ['step', 'walker', 'walker.count', 'walker.clock'], play: 'walker.go', playDelay: 4 },
         { say: 'In the same six seconds, twelve crests reach the listener who stands still, and the listener who walks meets seventeen. Moving towards a source also raises the frequency received.' },
         { say: 'What matters is whether the distance between the source and the observer is shrinking or growing. Closer together means a higher frequency, and farther apart means a lower one.', hide: ['walker.count', 'walker.clock'], play: 'walker.back' },
         { say: 'With no change in the distance, there is no change in the note. A driver hears the true note of the horn of their own car.' },
@@ -190,10 +196,10 @@ const video: Explainer = {
       chapter: 'As fast as the waves',
       layout: 'split',
       leftWidth: 544,
-      left: [fast],
+      left: [{ kind: 'step', id: 'step', n: 6, label: 'as fast as the waves' }, fast],
       right: [boom],
       lines: [
-        { say: 'What if the source moves almost as fast as its own waves? In front, the crests can hardly get ahead of it, and they pile up.', show: ['fast', 'fast.velocity'], play: 'fast.go' },
+        { say: 'What if the source moves almost as fast as its own waves? In front, the crests can hardly get ahead of it, and they pile up.', show: ['step', 'fast', 'fast.velocity'], play: 'fast.go' },
         { say: 'And a source that is faster than its waves leaves its own crests behind. They overlap along two lines that trail back from the source, and there they add up to one strong pulse, called a shock wave.', show: ['boom', 'boom.velocity'], play: 'boom.go', playDelay: 1 },
         { say: 'For an aircraft that flies faster than sound, the shock wave reaches the ground as a sonic boom.' },
       ],
@@ -217,26 +223,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Doppler effect**: the frequency received changes when a source and an observer move closer or apart',
-            'Closer together: a **higher** frequency. Farther apart: a **lower** one',
-            'In front of a moving source the wavelength is **shorter**; the speed of the waves does not change',
-            'The note is steady as a source approaches, and drops as it **passes**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['Doppler effect', '→', 'a change in the f received'],
+            ['closer', '→', 'higher', '·', 'apart', '→', 'lower'],
+            ['in front', '→', 'shorter λ', '·', 'speed unchanged'],
+            [{ text: 'as it passes', on: true }, '→', 'the note drops'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. The Doppler effect is the change in the frequency received when a source and an observer move towards each other or away from each other.', show: 'sum.0' },
-        { say: 'Moving closer together raises the frequency received, and moving apart lowers it.', show: 'sum.1' },
-        { say: 'In front of a moving source the wavelength is shorter, and behind it the wavelength is longer. The speed of the waves does not change.', show: 'sum.2' },
-        { say: 'And the note is steady while a source approaches. It drops at the moment the source passes.', show: 'sum.3' },
+        { say: 'So, to recap. The Doppler effect is the change in the frequency received when a source and an observer move towards each other or away from each other.', show: ['step', 'recap.0'] },
+        { say: 'Moving closer together raises the frequency received, and moving apart lowers it.', show: 'recap.1' },
+        { say: 'In front of a moving source the wavelength is shorter, and behind it the wavelength is longer. The speed of the waves does not change.', show: 'recap.2' },
+        { say: 'And the note is steady while a source approaches. It drops at the moment the source passes.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the siren',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the siren', md: 'The siren never changes. The waves you receive do.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['approaching', '→', 'waves bunch up', '→', 'higher f'], ['first test', '→', { text: 'trumpets on a train', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the siren. It plays the same note the whole time. But while it approaches, each wave starts a little closer to you, so the waves arrive bunched up, and you hear a higher note.', show: ['end', 'ans.0'] },
+        { say: 'The idea was tested in eighteen forty-five in the Netherlands. Christoph Buys Ballot put trumpet players on an open railway carriage, and musicians with perfect pitch stood beside the track.', show: 'ans.1' },
+        { say: 'As the train came towards them they heard the note higher, and as it went away, lower, just as Christian Doppler had predicted three years before.' },
       ],
     },
   ],

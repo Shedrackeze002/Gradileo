@@ -127117,7 +127117,7 @@
   "p20-1-1": {
     "lessonId": "p20-1-1",
     "title": "Scalars, Vectors and Displacement",
-    "duration": 236,
+    "duration": 277,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127126,33 +127126,37 @@
       },
       {
         "title": "Scalars and vectors",
-        "t": 19.101
+        "t": 32.602
       },
       {
         "title": "Position and displacement",
-        "t": 47.889
+        "t": 61.39
       },
       {
         "title": "Distance and displacement",
-        "t": 97.651
+        "t": 111.152
       },
       {
         "title": "A missing displacement",
-        "t": 136.103
+        "t": 149.604
       },
       {
         "title": "Your turn",
-        "t": 171.435
+        "t": 184.936
       },
       {
-        "title": "Summary",
-        "t": 204.884
+        "title": "Recap",
+        "t": 218.385
+      },
+      {
+        "title": "Back to the walk",
+        "t": 248.781
       }
     ],
     "cues": [
       {
         "id": "p20-1-1:q",
-        "t": 181.595,
+        "t": 195.096,
         "prompt": "A dog runs 90 m east and then 60 m west. What is its displacement?",
         "choices": [
           "$30\\ \\text{m [E]}$",
@@ -127168,7 +127172,7 @@
   "p20-1-2": {
     "lessonId": "p20-1-2",
     "title": "Uniform Motion and Position-Time Graphs",
-    "duration": 250,
+    "duration": 288,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127177,29 +127181,33 @@
       },
       {
         "title": "Uniform motion",
-        "t": 20.489
+        "t": 30.699
       },
       {
         "title": "Position-time graphs",
-        "t": 70.338
+        "t": 80.548
       },
       {
         "title": "Average velocity from the graph",
-        "t": 130.823
+        "t": 141.033
       },
       {
         "title": "Your turn",
-        "t": 182.354
+        "t": 192.564
       },
       {
-        "title": "Summary",
-        "t": 219.917
+        "title": "Recap",
+        "t": 230.127
+      },
+      {
+        "title": "Back to the car",
+        "t": 259.261
       }
     ],
     "cues": [
       {
         "id": "p20-1-2:q",
-        "t": 196.164,
+        "t": 206.374,
         "prompt": "On a position-time graph, a straight line falls from 20 m at $t = 2\\ \\text{s}$ to 5 m at $t = 7\\ \\text{s}$. What is the velocity?",
         "choices": [
           "$3\\ \\text{m/s}$",
@@ -127215,7 +127223,7 @@
   "p20-1-3": {
     "lessonId": "p20-1-3",
     "title": "Acceleration and Velocity-Time Graphs",
-    "duration": 257,
+    "duration": 302,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127224,33 +127232,37 @@
       },
       {
         "title": "Acceleration",
-        "t": 19.261
+        "t": 31.882
       },
       {
         "title": "Turning round",
-        "t": 49.802
+        "t": 62.423
       },
       {
         "title": "Slope and area",
-        "t": 96.514
+        "t": 109.135
       },
       {
         "title": "Below the time axis",
-        "t": 152.308
+        "t": 164.929
       },
       {
         "title": "Your turn",
-        "t": 189.661
+        "t": 202.282
       },
       {
-        "title": "Summary",
-        "t": 226.456
+        "title": "Recap",
+        "t": 239.077
+      },
+      {
+        "title": "Back to the ball",
+        "t": 269.571
       }
     ],
     "cues": [
       {
         "id": "p20-1-3:q",
-        "t": 202.676,
+        "t": 215.297,
         "prompt": "A car's velocity changes from 20 m/s to 8 m/s in 4 s. What is its acceleration?",
         "choices": [
           "$3\\ \\text{m/s}^2$",
@@ -127266,7 +127278,7 @@
   "p20-1-4": {
     "lessonId": "p20-1-4",
     "title": "The Equations of Motion",
-    "duration": 246,
+    "duration": 292,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127275,33 +127287,37 @@
       },
       {
         "title": "The five quantities",
-        "t": 19.194
+        "t": 32.491
       },
       {
         "title": "From the velocity-time graph",
-        "t": 40.758
+        "t": 54.055
       },
       {
         "title": "The four equations",
-        "t": 87.538
+        "t": 100.835
       },
       {
         "title": "A stopping distance",
-        "t": 115.133
+        "t": 128.43
       },
       {
         "title": "Your turn",
-        "t": 176.575
+        "t": 189.873
       },
       {
-        "title": "Summary",
-        "t": 217.53
+        "title": "Recap",
+        "t": 230.828
+      },
+      {
+        "title": "Back to the runway",
+        "t": 258.4
       }
     ],
     "cues": [
       {
         "id": "p20-1-4:q",
-        "t": 188.517,
+        "t": 201.815,
         "prompt": "A train starts from rest and accelerates at $2\\ \\text{m/s}^2$ for 5 s. How far does it travel?",
         "choices": [
           "$10\\ \\text{m}$",
@@ -127317,7 +127333,7 @@
   "p20-1-5": {
     "lessonId": "p20-1-5",
     "title": "Free Fall",
-    "duration": 253,
+    "duration": 303,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127326,29 +127342,33 @@
       },
       {
         "title": "The acceleration due to gravity",
-        "t": 21.587
+        "t": 34.471
       },
       {
         "title": "Dropped from rest",
-        "t": 63.09
+        "t": 75.974
       },
       {
         "title": "Thrown straight up",
-        "t": 110.694
+        "t": 123.578
       },
       {
         "title": "Your turn",
-        "t": 177.068
+        "t": 189.952
       },
       {
-        "title": "Summary",
-        "t": 218.964
+        "title": "Recap",
+        "t": 231.848
+      },
+      {
+        "title": "A hammer and a feather on the Moon",
+        "t": 265.859
       }
     ],
     "cues": [
       {
         "id": "p20-1-5:q",
-        "t": 190.504,
+        "t": 203.388,
         "prompt": "A stone is dropped from rest. Use $g = 9.81\\ \\text{m/s}^2$. How far has it fallen after 2 s?",
         "choices": [
           "$19.6\\ \\text{m}$",
@@ -127364,7 +127384,7 @@
   "p20-1-6": {
     "lessonId": "p20-1-6",
     "title": "Vectors in Two Dimensions",
-    "duration": 267,
+    "duration": 321,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127373,33 +127393,37 @@
       },
       {
         "title": "The components of a vector",
-        "t": 21.441
+        "t": 42.178
       },
       {
         "title": "A negative component",
-        "t": 68.14
+        "t": 88.877
       },
       {
         "title": "Adding at right angles",
-        "t": 96.813
+        "t": 117.55
       },
       {
         "title": "Adding at any angle",
-        "t": 144.266
+        "t": 165.003
       },
       {
         "title": "Your turn",
-        "t": 191.051
+        "t": 211.788
       },
       {
-        "title": "Summary",
-        "t": 229.31
+        "title": "Recap",
+        "t": 250.047
+      },
+      {
+        "title": "Back to the ferry",
+        "t": 287.117
       }
     ],
     "cues": [
       {
         "id": "p20-1-6:q",
-        "t": 203.238,
+        "t": 223.975,
         "prompt": "A hiker walks 5 km east and then 12 km north. What is the size of the resultant displacement?",
         "choices": [
           "$17\\ \\text{km}$",
@@ -127415,7 +127439,7 @@
   "p20-1-7": {
     "lessonId": "p20-1-7",
     "title": "Relative Velocity, Part 1: Along One Line",
-    "duration": 269,
+    "duration": 308,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127424,29 +127448,33 @@
       },
       {
         "title": "Carried by the current",
-        "t": 23.538
+        "t": 34.84
       },
       {
         "title": "Downstream and upstream",
-        "t": 87.217
+        "t": 98.518
       },
       {
         "title": "Seen from a moving object",
-        "t": 145.129
+        "t": 156.43
       },
       {
         "title": "Your turn",
-        "t": 194.28
+        "t": 205.581
       },
       {
-        "title": "Summary",
-        "t": 233.601
+        "title": "Recap",
+        "t": 244.902
+      },
+      {
+        "title": "Back to the train",
+        "t": 280.323
       }
     ],
     "cues": [
       {
         "id": "p20-1-7:q",
-        "t": 212.053,
+        "t": 223.354,
         "prompt": "A boat moves at 6 m/s relative to the water in a river that flows at 2 m/s. How long does it take to travel 120 m upstream, measured along the bank?",
         "choices": [
           "$15\\ \\text{s}$",
@@ -127462,7 +127490,7 @@
   "p20-1-7-b": {
     "lessonId": "p20-1-7",
     "title": "Relative Velocity, Part 2: Crossing a Current",
-    "duration": 284,
+    "duration": 322,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127471,29 +127499,33 @@
       },
       {
         "title": "Pointing straight across",
-        "t": 21.979
+        "t": 31.198
       },
       {
         "title": "Landing directly opposite",
-        "t": 103.643
+        "t": 112.862
       },
       {
         "title": "Which way is faster?",
-        "t": 161.274
+        "t": 170.493
       },
       {
         "title": "Your turn",
-        "t": 209.008
+        "t": 218.227
       },
       {
-        "title": "Summary",
-        "t": 248.608
+        "title": "Recap",
+        "t": 257.827
+      },
+      {
+        "title": "Back to the river",
+        "t": 292.492
       }
     ],
     "cues": [
       {
         "id": "p20-1-7-b:q",
-        "t": 226.114,
+        "t": 235.333,
         "prompt": "A river is 60 m wide and flows at 2 m/s. A boat points straight across and moves at 4 m/s relative to the water. How far downstream does it land?",
         "choices": [
           "$15\\ \\text{m}$",
@@ -127509,7 +127541,7 @@
   "p20-1-8": {
     "lessonId": "p20-1-8",
     "title": "Projectile Motion, Part 1: Launched Horizontally",
-    "duration": 314,
+    "duration": 355,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127518,33 +127550,37 @@
       },
       {
         "title": "Dropped and thrown",
-        "t": 17.753
+        "t": 29.986
       },
       {
         "title": "Horizontal and vertical",
-        "t": 52.057
+        "t": 64.29
       },
       {
         "title": "Time of flight and range",
-        "t": 121.088
+        "t": 133.321
       },
       {
         "title": "The landing velocity",
-        "t": 192.38
+        "t": 204.613
       },
       {
         "title": "Your turn",
-        "t": 237.228
+        "t": 249.461
       },
       {
-        "title": "Summary",
-        "t": 277.306
+        "title": "Recap",
+        "t": 289.539
+      },
+      {
+        "title": "Back to the coins",
+        "t": 326.179
       }
     ],
     "cues": [
       {
         "id": "p20-1-8:q",
-        "t": 251.794,
+        "t": 264.027,
         "prompt": "A ball rolls off a table at 3 m/s and lands 0.40 s later. How far from the foot of the table does it land?",
         "choices": [
           "$0.78\\ \\text{m}$",
@@ -127560,7 +127596,7 @@
   "p20-1-8-b": {
     "lessonId": "p20-1-8",
     "title": "Projectile Motion, Part 2: Launched at an Angle",
-    "duration": 273,
+    "duration": 319,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127569,33 +127605,37 @@
       },
       {
         "title": "Splitting the launch velocity",
-        "t": 20.54
+        "t": 33.435
       },
       {
         "title": "Up, over and down",
-        "t": 64.271
+        "t": 77.166
       },
       {
         "title": "Time, height and range",
-        "t": 106.259
+        "t": 119.154
       },
       {
         "title": "Checking the answer",
-        "t": 166.52
+        "t": 179.415
       },
       {
         "title": "Your turn",
-        "t": 190.479
+        "t": 203.374
       },
       {
-        "title": "Summary",
-        "t": 235.778
+        "title": "Recap",
+        "t": 248.673
+      },
+      {
+        "title": "The best angle",
+        "t": 284.93
       }
     ],
     "cues": [
       {
         "id": "p20-1-8-b:q",
-        "t": 207.68,
+        "t": 220.575,
         "prompt": "A ball is thrown from level ground with a vertical velocity of 14.7 m/s and a horizontal velocity of 10 m/s. Use $g = 9.81\\ \\text{m/s}^2$. How long is it in the air?",
         "choices": [
           "$3.0\\ \\text{s}$",
@@ -127611,7 +127651,7 @@
   "p20-2-1": {
     "lessonId": "p20-2-1",
     "title": "Forces and Free-Body Diagrams",
-    "duration": 305,
+    "duration": 344,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127620,33 +127660,37 @@
       },
       {
         "title": "Four forces",
-        "t": 22.201
+        "t": 36.726
       },
       {
         "title": "Finding the normal force",
-        "t": 86.181
+        "t": 100.706
       },
       {
         "title": "Net force",
-        "t": 141.791
+        "t": 156.316
       },
       {
         "title": "A steady velocity",
-        "t": 184.805
+        "t": 199.33
       },
       {
         "title": "Your turn",
-        "t": 217.106
+        "t": 231.631
       },
       {
-        "title": "Summary",
-        "t": 267.887
+        "title": "Recap",
+        "t": 282.412
+      },
+      {
+        "title": "Back to the book",
+        "t": 319.107
       }
     ],
     "cues": [
       {
         "id": "p20-2-1:q",
-        "t": 236.857,
+        "t": 251.382,
         "prompt": "A 15 kg box rests on a level floor. A rope pulls straight up on it with 40 N, which is not enough to lift it. Use $g = 9.81\\ \\text{m/s}^2$. What is the normal force on the box?",
         "choices": [
           "$187.2\\ \\text{N}$",
@@ -127662,7 +127706,7 @@
   "p20-2-2": {
     "lessonId": "p20-2-2",
     "title": "Newton’s Laws of Motion",
-    "duration": 316,
+    "duration": 366,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127671,33 +127715,37 @@
       },
       {
         "title": "The first law",
-        "t": 24.229
+        "t": 32.172
       },
       {
         "title": "The second law",
-        "t": 60.557
+        "t": 68.5
       },
       {
         "title": "The third law",
-        "t": 103.245
+        "t": 111.188
       },
       {
         "title": "In a lift",
-        "t": 144.543
+        "t": 152.486
       },
       {
         "title": "Your turn",
-        "t": 227.701
+        "t": 235.644
       },
       {
-        "title": "Summary",
-        "t": 281.048
+        "title": "Recap",
+        "t": 288.991
+      },
+      {
+        "title": "Back to the lift",
+        "t": 323.677
       }
     ],
     "cues": [
       {
         "id": "p20-2-2:q",
-        "t": 245.952,
+        "t": 253.895,
         "prompt": "A cable pulls upwards with a force of 1500 N on a 130 kg load. Use $g = 9.81\\ \\text{m/s}^2$. What is the acceleration of the load?",
         "choices": [
           "$11.5\\ \\text{m/s}^2$",
@@ -127713,7 +127761,7 @@
   "p20-2-3": {
     "lessonId": "p20-2-3",
     "title": "Static and Kinetic Friction",
-    "duration": 280,
+    "duration": 318,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127722,29 +127770,33 @@
       },
       {
         "title": "Static friction",
-        "t": 18.415
+        "t": 28.066
       },
       {
         "title": "Kinetic friction",
-        "t": 90.409
+        "t": 100.06
       },
       {
         "title": "Sliding to a stop",
-        "t": 151.828
+        "t": 161.48
       },
       {
         "title": "Your turn",
-        "t": 193.262
+        "t": 203.514
       },
       {
-        "title": "Summary",
-        "t": 241.231
+        "title": "Recap",
+        "t": 251.483
+      },
+      {
+        "title": "Back to the wardrobe",
+        "t": 289.208
       }
     ],
     "cues": [
       {
         "id": "p20-2-3:q",
-        "t": 212.742,
+        "t": 222.994,
         "prompt": "A 25 kg crate rests on a level floor. The coefficient of static friction is 0.4. Use $g = 9.81\\ \\text{m/s}^2$. What is the greatest static friction on the crate?",
         "choices": [
           "$98.1\\ \\text{N}$",
@@ -127760,7 +127812,7 @@
   "p20-2-4": {
     "lessonId": "p20-2-4",
     "title": "Forces on an Inclined Plane",
-    "duration": 280,
+    "duration": 325,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127769,33 +127821,37 @@
       },
       {
         "title": "Splitting the weight",
-        "t": 17.429
+        "t": 27.279
       },
       {
         "title": "A steeper ramp",
-        "t": 84.03
+        "t": 93.881
       },
       {
         "title": "Sliding without friction",
-        "t": 130.118
+        "t": 139.969
       },
       {
         "title": "Sliding with friction",
-        "t": 161.989
+        "t": 171.84
       },
       {
         "title": "Your turn",
-        "t": 203.428
+        "t": 213.279
       },
       {
-        "title": "Summary",
-        "t": 246.665
+        "title": "Recap",
+        "t": 256.516
+      },
+      {
+        "title": "Back to the two slopes",
+        "t": 289.387
       }
     ],
     "cues": [
       {
         "id": "p20-2-4:q",
-        "t": 219.815,
+        "t": 229.666,
         "prompt": "A block slides down a frictionless ramp inclined at 20° to the horizontal. Use $g = 9.81\\ \\text{m/s}^2$. What is its acceleration?",
         "choices": [
           "$9.22\\ \\text{m/s}^2$",
@@ -127811,7 +127867,7 @@
   "p20-2-5": {
     "lessonId": "p20-2-5",
     "title": "Connected Objects and Tension",
-    "duration": 306,
+    "duration": 347,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127820,29 +127876,33 @@
       },
       {
         "title": "Two blocks and a string",
-        "t": 25.981
+        "t": 35.887
       },
       {
         "title": "Over a pulley",
-        "t": 95.677
+        "t": 105.583
       },
       {
         "title": "Two hanging masses",
-        "t": 162.038
+        "t": 171.944
       },
       {
         "title": "Your turn",
-        "t": 225.332
+        "t": 235.238
       },
       {
-        "title": "Summary",
-        "t": 273.345
+        "title": "Recap",
+        "t": 283.251
+      },
+      {
+        "title": "Back to the train",
+        "t": 315.331
       }
     ],
     "cues": [
       {
         "id": "p20-2-5:q",
-        "t": 244.356,
+        "t": 254.262,
         "prompt": "A 4 kg block on a frictionless table is joined over a pulley to a hanging 1 kg mass. Use $g = 9.81\\ \\text{m/s}^2$. What is the acceleration of the masses?",
         "choices": [
           "$9.81\\ \\text{m/s}^2$",
@@ -127858,7 +127918,7 @@
   "p20-2-6": {
     "lessonId": "p20-2-6",
     "title": "Forces in Two Dimensions",
-    "duration": 362,
+    "duration": 401,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127867,37 +127927,41 @@
       },
       {
         "title": "A force at an angle",
-        "t": 25.085
+        "t": 34.896
       },
       {
         "title": "One direction at a time",
-        "t": 58.993
+        "t": 68.805
       },
       {
         "title": "With friction",
-        "t": 111.762
+        "t": 121.574
       },
       {
         "title": "Two forces at right angles",
-        "t": 156.914
+        "t": 166.726
       },
       {
         "title": "Equilibrium",
-        "t": 209.141
+        "t": 218.953
       },
       {
         "title": "Your turn",
-        "t": 278.08
+        "t": 287.892
       },
       {
-        "title": "Summary",
-        "t": 322.85
+        "title": "Recap",
+        "t": 332.662
+      },
+      {
+        "title": "Back to the sled",
+        "t": 371.155
       }
     ],
     "cues": [
       {
         "id": "p20-2-6:q",
-        "t": 293.143,
+        "t": 302.955,
         "prompt": "Two forces act on a 5 kg puck on frictionless ice: 6 N east and 8 N north. What is the size of its acceleration?",
         "choices": [
           "$2.8\\ \\text{m/s}^2$",
@@ -127913,7 +127977,7 @@
   "p20-2-7": {
     "lessonId": "p20-2-7",
     "title": "Universal Gravitation",
-    "duration": 295,
+    "duration": 343,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127922,33 +127986,37 @@
       },
       {
         "title": "The law of gravitation",
-        "t": 22.072
+        "t": 33.049
       },
       {
         "title": "A planet and a satellite",
-        "t": 81.983
+        "t": 92.96
       },
       {
         "title": "The inverse square law",
-        "t": 145.447
+        "t": 156.424
       },
       {
         "title": "Changing a mass as well",
-        "t": 183.73
+        "t": 194.707
       },
       {
         "title": "Your turn",
-        "t": 221.275
+        "t": 232.252
       },
       {
-        "title": "Summary",
-        "t": 260.513
+        "title": "Recap",
+        "t": 271.49
+      },
+      {
+        "title": "Weighing the Earth",
+        "t": 305.138
       }
     ],
     "cues": [
       {
         "id": "p20-2-7:q",
-        "t": 236.213,
+        "t": 247.19,
         "prompt": "The gravitational force between two objects is 80 N. The distance between their centres is doubled, and the masses stay the same. What is the force now?",
         "choices": [
           "$20\\ \\text{N}$",
@@ -127964,7 +128032,7 @@
   "p20-2-8": {
     "lessonId": "p20-2-8",
     "title": "Gravitational Field Strength",
-    "duration": 328,
+    "duration": 372,
     "voice": "af_heart",
     "chapters": [
       {
@@ -127973,29 +128041,33 @@
       },
       {
         "title": "The force on each kilogram",
-        "t": 24.432
+        "t": 32.102
       },
       {
         "title": "Where g comes from",
-        "t": 95.315
+        "t": 102.985
       },
       {
         "title": "Field strength and distance",
-        "t": 168.205
+        "t": 175.875
       },
       {
         "title": "Your turn",
-        "t": 249.452
+        "t": 257.122
       },
       {
-        "title": "Summary",
-        "t": 292.007
+        "title": "Recap",
+        "t": 299.677
+      },
+      {
+        "title": "Back to 9.81",
+        "t": 334.765
       }
     ],
     "cues": [
       {
         "id": "p20-2-8:q",
-        "t": 265.038,
+        "t": 272.708,
         "prompt": "At the surface of a planet, the gravitational field strength is 12 N/kg. What is the field strength at a height of one planet radius above the surface?",
         "choices": [
           "$6\\ \\text{N/kg}$",
@@ -128011,7 +128083,7 @@
   "p20-3-1": {
     "lessonId": "p20-3-1",
     "title": "Uniform Circular Motion",
-    "duration": 357,
+    "duration": 393,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128020,41 +128092,45 @@
       },
       {
         "title": "Period and frequency",
-        "t": 20.607
+        "t": 30.758
       },
       {
         "title": "The speed of a rider",
-        "t": 77.728
+        "t": 87.879
       },
       {
         "title": "Same period, different speeds",
-        "t": 105.942
+        "t": 116.093
       },
       {
         "title": "The velocity keeps turning",
-        "t": 136.697
+        "t": 146.847
       },
       {
         "title": "The size of the acceleration",
-        "t": 200.224
+        "t": 210.374
       },
       {
         "title": "From the period",
-        "t": 249.085
+        "t": 259.235
       },
       {
         "title": "Your turn",
-        "t": 279.365
+        "t": 289.515
       },
       {
-        "title": "Summary",
-        "t": 318.447
+        "title": "Recap",
+        "t": 328.597
+      },
+      {
+        "title": "Back to the carousel",
+        "t": 362.957
       }
     ],
     "cues": [
       {
         "id": "p20-3-1:q",
-        "t": 294.282,
+        "t": 304.432,
         "prompt": "A cyclist rides at a steady 6 m/s round a circular track of radius 12 m. What is the centripetal acceleration of the cyclist?",
         "choices": [
           "$0.5\\ \\text{m/s}^2$",
@@ -128070,7 +128146,7 @@
   "p20-3-2": {
     "lessonId": "p20-3-2",
     "title": "Centripetal Force",
-    "duration": 308,
+    "duration": 349,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128079,33 +128155,37 @@
       },
       {
         "title": "A force towards the centre",
-        "t": 21.805
+        "t": 30.652
       },
       {
         "title": "When the string breaks",
-        "t": 76.953
+        "t": 85.8
       },
       {
         "title": "A car on a bend",
-        "t": 122.374
+        "t": 131.221
       },
       {
         "title": "Which force does the job?",
-        "t": 206.788
+        "t": 215.635
       },
       {
         "title": "Your turn",
-        "t": 232.584
+        "t": 241.431
       },
       {
-        "title": "Summary",
-        "t": 274.621
+        "title": "Recap",
+        "t": 283.468
+      },
+      {
+        "title": "Back to the ball",
+        "t": 316.131
       }
     ],
     "cues": [
       {
         "id": "p20-3-2:q",
-        "t": 248.911,
+        "t": 257.758,
         "prompt": "A 2 kg puck on a string moves in a horizontal circle of radius 0.5 m on a frictionless table, at a steady 3 m/s. What is the tension in the string?",
         "choices": [
           "$12\\ \\text{N}$",
@@ -128121,7 +128201,7 @@
   "p20-3-2-b": {
     "lessonId": "p20-3-2",
     "title": "Centripetal Force, Part 2: Vertical Circles",
-    "duration": 308,
+    "duration": 352,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128130,29 +128210,33 @@
       },
       {
         "title": "A circle that stands upright",
-        "t": 25.144
+        "t": 35.528
       },
       {
         "title": "At the top and at the bottom",
-        "t": 72.094
+        "t": 82.478
       },
       {
         "title": "The slowest speed at the top",
-        "t": 163.456
+        "t": 173.84
       },
       {
         "title": "Your turn",
-        "t": 231.165
+        "t": 241.549
       },
       {
-        "title": "Summary",
-        "t": 274.48
+        "title": "Recap",
+        "t": 284.864
+      },
+      {
+        "title": "Back to the loop",
+        "t": 317.629
       }
     ],
     "cues": [
       {
         "id": "p20-3-2-b:q",
-        "t": 247.538,
+        "t": 257.922,
         "prompt": "A 2 kg ball on a string is whirled in a vertical circle of radius 0.5 m. It passes the lowest point at 4 m/s. Use $g = 9.81\\ \\text{N/kg}$. What is the tension in the string at the lowest point?",
         "choices": [
           "$83.6\\ \\text{N}$",
@@ -128168,7 +128252,7 @@
   "p20-3-3": {
     "lessonId": "p20-3-3",
     "title": "Orbits and Satellites",
-    "duration": 307,
+    "duration": 360,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128177,33 +128261,37 @@
       },
       {
         "title": "Newton’s cannon",
-        "t": 15.252
+        "t": 31.435
       },
       {
         "title": "Gravity is the centripetal force",
-        "t": 73.575
+        "t": 89.758
       },
       {
         "title": "One speed for each orbit",
-        "t": 141.491
+        "t": 157.674
       },
       {
         "title": "A height above the surface",
-        "t": 184.939
+        "t": 201.122
       },
       {
         "title": "Your turn",
-        "t": 236.825
+        "t": 253.008
       },
       {
-        "title": "Summary",
-        "t": 274.084
+        "title": "Recap",
+        "t": 290.268
+      },
+      {
+        "title": "Back to the space station",
+        "t": 322.919
       }
     ],
     "cues": [
       {
         "id": "p20-3-3:q",
-        "t": 250.436,
+        "t": 266.619,
         "prompt": "Two satellites are in the same circular orbit round a planet. Satellite A has twice the mass of satellite B. How do their speeds compare?",
         "choices": [
           "A is twice as fast as B",
@@ -128219,7 +128307,7 @@
   "p20-3-3-b": {
     "lessonId": "p20-3-3",
     "title": "Orbits and Satellites, Part 2: Kepler’s Third Law",
-    "duration": 295,
+    "duration": 344,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128228,29 +128316,33 @@
       },
       {
         "title": "The period of a satellite",
-        "t": 16.444
+        "t": 27.049
       },
       {
         "title": "Farther out, much longer",
-        "t": 69.332
+        "t": 79.937
       },
       {
         "title": "Kepler’s third law",
-        "t": 114.86
+        "t": 125.465
       },
       {
         "title": "Your turn",
-        "t": 212.64
+        "t": 223.245
       },
       {
-        "title": "Summary",
-        "t": 262.415
+        "title": "Recap",
+        "t": 273.02
+      },
+      {
+        "title": "Back to the Moon",
+        "t": 305.013
       }
     ],
     "cues": [
       {
         "id": "p20-3-3-b:q",
-        "t": 230.49,
+        "t": 241.095,
         "prompt": "Two satellites orbit the same planet. Satellite A has a period of 2 hours. The radius of satellite B’s orbit is 9 times the radius of A’s. What is the period of satellite B?",
         "choices": [
           "$18\\ \\text{h}$",
@@ -128266,7 +128358,7 @@
   "p20-3-4": {
     "lessonId": "p20-3-4",
     "title": "Work",
-    "duration": 302,
+    "duration": 348,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128275,33 +128367,37 @@
       },
       {
         "title": "Force times displacement",
-        "t": 18.507
+        "t": 29.903
       },
       {
         "title": "A force at an angle",
-        "t": 56.863
+        "t": 68.259
       },
       {
         "title": "Positive, negative and zero",
-        "t": 113.788
+        "t": 125.184
       },
       {
         "title": "A force that does no work",
-        "t": 190.947
+        "t": 202.343
       },
       {
         "title": "Your turn",
-        "t": 225.939
+        "t": 237.335
       },
       {
-        "title": "Summary",
-        "t": 268.62
+        "title": "Recap",
+        "t": 280.016
+      },
+      {
+        "title": "Back to the bag",
+        "t": 312.948
       }
     ],
     "cues": [
       {
         "id": "p20-3-4:q",
-        "t": 242.02,
+        "t": 253.416,
         "prompt": "A rope pulls a box along level ground with a force of 50 N, at $60^\\circ$ above the horizontal. How much work does the rope do as the box moves 8 m?",
         "choices": [
           "$400\\ \\text{J}$",
@@ -128317,7 +128413,7 @@
   "p20-3-4-b": {
     "lessonId": "p20-3-4",
     "title": "Work, Part 2: Force-Displacement Graphs",
-    "duration": 285,
+    "duration": 328,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128326,33 +128422,37 @@
       },
       {
         "title": "A steady force",
-        "t": 20.394
+        "t": 29.843
       },
       {
         "title": "A force that changes",
-        "t": 66.23
+        "t": 75.679
       },
       {
         "title": "Three parts, and the average force",
-        "t": 110.988
+        "t": 120.437
       },
       {
         "title": "A spring gives a triangle",
-        "t": 177.162
+        "t": 186.611
       },
       {
         "title": "Your turn",
-        "t": 210.114
+        "t": 219.563
       },
       {
-        "title": "Summary",
-        "t": 256.504
+        "title": "Recap",
+        "t": 265.953
+      },
+      {
+        "title": "Back to the bow",
+        "t": 293.439
       }
     ],
     "cues": [
       {
         "id": "p20-3-4-b:q",
-        "t": 227.259,
+        "t": 236.708,
         "prompt": "A force on a cart, in the direction of its motion, is a steady 20 N for the first 3 m. It then falls steadily to zero over the next 2 m. How much work does the force do over the whole 5 m?",
         "choices": [
           "$100\\ \\text{J}$",
@@ -128368,7 +128468,7 @@
   "p20-3-5": {
     "lessonId": "p20-3-5",
     "title": "Kinetic and Potential Energy",
-    "duration": 306,
+    "duration": 347,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128377,33 +128477,37 @@
       },
       {
         "title": "Kinetic energy",
-        "t": 21.981
+        "t": 25.065
       },
       {
         "title": "The work-energy theorem",
-        "t": 68.149
+        "t": 71.233
       },
       {
         "title": "Twice the speed, four times the energy",
-        "t": 124.491
+        "t": 127.575
       },
       {
         "title": "Gravitational potential energy",
-        "t": 180.832
+        "t": 183.916
       },
       {
         "title": "Your turn",
-        "t": 232.121
+        "t": 235.205
       },
       {
-        "title": "Summary",
-        "t": 272.919
+        "title": "Recap",
+        "t": 276.003
+      },
+      {
+        "title": "Back to the hammer",
+        "t": 308.981
       }
     ],
     "cues": [
       {
         "id": "p20-3-5:q",
-        "t": 247.525,
+        "t": 250.609,
         "prompt": "A 2 kg ball is moving at 3 m/s. A net force then does 16 J of work on it, in the direction of its motion. What is its speed afterwards?",
         "choices": [
           "$5\\ \\text{m/s}$",
@@ -128419,7 +128523,7 @@
   "p20-3-5-b": {
     "lessonId": "p20-3-5",
     "title": "Kinetic and Potential Energy, Part 2: Springs and Elastic Energy",
-    "duration": 309,
+    "duration": 355,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128428,33 +128532,37 @@
       },
       {
         "title": "Hooke’s law",
-        "t": 14.59
+        "t": 25.714
       },
       {
         "title": "The energy in a spring",
-        "t": 75.049
+        "t": 86.173
       },
       {
         "title": "A compressed spring",
-        "t": 129.385
+        "t": 140.508
       },
       {
         "title": "Measuring a spring constant",
-        "t": 176.655
+        "t": 187.778
       },
       {
         "title": "Your turn",
-        "t": 237.225
+        "t": 248.348
       },
       {
-        "title": "Summary",
-        "t": 278.583
+        "title": "Recap",
+        "t": 289.706
+      },
+      {
+        "title": "Back to the scale",
+        "t": 319.252
       }
     ],
     "cues": [
       {
         "id": "p20-3-5-b:q",
-        "t": 251.137,
+        "t": 262.26,
         "prompt": "A spring with a spring constant of 200 N/m is stretched by 10 cm. How much elastic potential energy does it store?",
         "choices": [
           "$10\\,000\\ \\text{J}$",
@@ -128470,7 +128578,7 @@
   "p20-3-6": {
     "lessonId": "p20-3-6",
     "title": "Conservation of Mechanical Energy",
-    "duration": 342,
+    "duration": 386,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128479,37 +128587,41 @@
       },
       {
         "title": "A fall from rest",
-        "t": 19.316
+        "t": 29.462
       },
       {
         "title": "A roller coaster",
-        "t": 79.444
+        "t": 89.59
       },
       {
         "title": "Coasting uphill",
-        "t": 141.426
+        "t": 151.572
       },
       {
         "title": "A spring launcher",
-        "t": 187.102
+        "t": 197.248
       },
       {
         "title": "Up a hill",
-        "t": 232.611
+        "t": 242.757
       },
       {
         "title": "Your turn",
-        "t": 264.57
+        "t": 274.715
       },
       {
-        "title": "Summary",
-        "t": 310.273
+        "title": "Recap",
+        "t": 320.418
+      },
+      {
+        "title": "Back to the slides",
+        "t": 352.129
       }
     ],
     "cues": [
       {
         "id": "p20-3-6:q",
-        "t": 277.109,
+        "t": 287.254,
         "prompt": "A ball is dropped from rest, 5 m above the ground. Ignore air resistance and use $g = 9.81\\ \\text{m/s}^2$. With what speed does it reach the ground?",
         "choices": [
           "$49.1\\ \\text{m/s}$",
@@ -128525,7 +128637,7 @@
   "p20-3-6-b": {
     "lessonId": "p20-3-6",
     "title": "Conservation of Mechanical Energy, Part 2: When Friction Takes a Share",
-    "duration": 318,
+    "duration": 354,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128534,33 +128646,37 @@
       },
       {
         "title": "Friction makes thermal energy",
-        "t": 19.027
+        "t": 25.934
       },
       {
         "title": "Energy lost on a slide",
-        "t": 66.458
+        "t": 73.365
       },
       {
         "title": "The speed at the bottom",
-        "t": 118.415
+        "t": 125.322
       },
       {
         "title": "The force of friction",
-        "t": 168.762
+        "t": 175.669
       },
       {
         "title": "Your turn",
-        "t": 239.563
+        "t": 246.47
       },
       {
-        "title": "Summary",
-        "t": 286.862
+        "title": "Recap",
+        "t": 293.769
+      },
+      {
+        "title": "Back to the slide",
+        "t": 324.098
       }
     ],
     "cues": [
       {
         "id": "p20-3-6-b:q",
-        "t": 257.938,
+        "t": 264.845,
         "prompt": "A 2 kg block slides from rest down a rough slope, dropping through a height of 5 m, and reaches the bottom at 8 m/s. Use $g = 9.81\\ \\text{m/s}^2$. How much mechanical energy is changed into thermal energy?",
         "choices": [
           "$34.1\\ \\text{J}$",
@@ -128576,7 +128692,7 @@
   "p20-3-7": {
     "lessonId": "p20-3-7",
     "title": "Power",
-    "duration": 306,
+    "duration": 338,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128585,37 +128701,41 @@
       },
       {
         "title": "The rate of doing work",
-        "t": 17.591
+        "t": 23.744
       },
       {
         "title": "Climbing stairs",
-        "t": 76.571
+        "t": 82.724
       },
       {
         "title": "Force times speed",
-        "t": 116.208
+        "t": 122.36
       },
       {
         "title": "How fast can a motor lift?",
-        "t": 163.023
+        "t": 169.175
       },
       {
         "title": "The kilowatt-hour",
-        "t": 211.018
+        "t": 217.17
       },
       {
         "title": "Your turn",
-        "t": 236.212
+        "t": 242.364
       },
       {
-        "title": "Summary",
-        "t": 281.744
+        "title": "Recap",
+        "t": 287.896
+      },
+      {
+        "title": "Back to the cranes",
+        "t": 312.048
       }
     ],
     "cues": [
       {
         "id": "p20-3-7:q",
-        "t": 250.149,
+        "t": 256.301,
         "prompt": "A motor lifts a 50 kg crate through 6 m in 4 s, at a steady speed. Use $g = 9.81\\ \\text{m/s}^2$. What power does the motor develop against gravity?",
         "choices": [
           "$2943\\ \\text{W}$",
@@ -128631,7 +128751,7 @@
   "p20-3-7-b": {
     "lessonId": "p20-3-7",
     "title": "Power, Part 2: Efficiency",
-    "duration": 345,
+    "duration": 389,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128640,33 +128760,37 @@
       },
       {
         "title": "Useful and wasted energy",
-        "t": 20.231
+        "t": 29.36
       },
       {
         "title": "A hoist",
-        "t": 83.722
+        "t": 92.851
       },
       {
         "title": "Efficiency as a decimal",
-        "t": 131.261
+        "t": 140.39
       },
       {
         "title": "The energy a fuel must supply",
-        "t": 188.477
+        "t": 197.606
       },
       {
         "title": "Your turn",
-        "t": 263.42
+        "t": 272.549
       },
       {
-        "title": "Summary",
-        "t": 310.459
+        "title": "Recap",
+        "t": 319.588
+      },
+      {
+        "title": "Back to the car",
+        "t": 353.749
       }
     ],
     "cues": [
       {
         "id": "p20-3-7-b:q",
-        "t": 277.525,
+        "t": 286.654,
         "prompt": "A motor takes in 500 J of electrical energy and lifts a 4 kg load through 10 m. Use $g = 9.81\\ \\text{m/s}^2$. What is the efficiency of the motor?",
         "choices": [
           "$127.4\\%$",
@@ -128682,7 +128806,7 @@
   "p20-4-1": {
     "lessonId": "p20-4-1",
     "title": "Simple Harmonic Motion",
-    "duration": 301,
+    "duration": 343,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128691,33 +128815,37 @@
       },
       {
         "title": "An oscillation",
-        "t": 18.236
+        "t": 28.57
       },
       {
         "title": "Period and frequency",
-        "t": 82.242
+        "t": 92.576
       },
       {
         "title": "The displacement-time graph",
-        "t": 140.787
+        "t": 151.121
       },
       {
         "title": "Four amplitudes",
-        "t": 186.85
+        "t": 197.184
       },
       {
         "title": "Your turn",
-        "t": 233.31
+        "t": 243.644
       },
       {
-        "title": "Summary",
-        "t": 270.765
+        "title": "Recap",
+        "t": 281.099
+      },
+      {
+        "title": "Back to the swing",
+        "t": 310.529
       }
     ],
     "cues": [
       {
         "id": "p20-4-1:q",
-        "t": 246.775,
+        "t": 257.109,
         "prompt": "A mass on a spring oscillates with an amplitude of 2 cm and a frequency of 5 Hz. How far does it travel in 4 s?",
         "choices": [
           "$160\\ \\text{cm}$",
@@ -128733,7 +128861,7 @@
   "p20-4-1-b": {
     "lessonId": "p20-4-1",
     "title": "Simple Harmonic Motion, Part 2: The Restoring Force",
-    "duration": 304,
+    "duration": 353,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128742,33 +128870,37 @@
       },
       {
         "title": "The restoring force",
-        "t": 14.356
+        "t": 30.845
       },
       {
         "title": "Simple harmonic motion",
-        "t": 52.882
+        "t": 69.371
       },
       {
         "title": "The size of the force",
-        "t": 120.282
+        "t": 136.771
       },
       {
         "title": "From an acceleration to a position",
-        "t": 172.625
+        "t": 189.114
       },
       {
         "title": "Your turn",
-        "t": 227.364
+        "t": 243.853
       },
       {
-        "title": "Summary",
-        "t": 272.9
+        "title": "Recap",
+        "t": 289.389
+      },
+      {
+        "title": "Back to the ruler",
+        "t": 320.388
       }
     ],
     "cues": [
       {
         "id": "p20-4-1-b:q",
-        "t": 244.992,
+        "t": 261.481,
         "prompt": "A 0.2 kg mass on a spring with a spring constant of 40 N/m is 5 cm from its equilibrium position. What is the size of its acceleration?",
         "choices": [
           "$1000\\ \\text{m/s}^2$",
@@ -128784,7 +128916,7 @@
   "p20-4-2": {
     "lessonId": "p20-4-2",
     "title": "The Mass on a Spring",
-    "duration": 301,
+    "duration": 342,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128793,37 +128925,41 @@
       },
       {
         "title": "A stiffer spring",
-        "t": 16.183
+        "t": 24.207
       },
       {
         "title": "A larger mass",
-        "t": 45.131
+        "t": 53.155
       },
       {
         "title": "The period",
-        "t": 73.578
+        "t": 81.602
       },
       {
         "title": "The amplitude does not matter",
-        "t": 130.039
+        "t": 138.063
       },
       {
         "title": "A spring constant from a timing",
-        "t": 163.148
+        "t": 171.172
       },
       {
         "title": "Your turn",
-        "t": 224.635
+        "t": 232.659
       },
       {
-        "title": "Summary",
-        "t": 271.913
+        "title": "Recap",
+        "t": 279.937
+      },
+      {
+        "title": "Back to the car",
+        "t": 308.532
       }
     ],
     "cues": [
       {
         "id": "p20-4-2:q",
-        "t": 236.916,
+        "t": 244.94,
         "prompt": "A 100 g mass oscillates on a spring with a spring constant of 40 N/m. What is its period?",
         "choices": [
           "$3.14\\ \\text{s}$",
@@ -128839,7 +128975,7 @@
   "p20-4-2-b": {
     "lessonId": "p20-4-2",
     "title": "The Mass on a Spring, Part 2: Energy in an Oscillation",
-    "duration": 309,
+    "duration": 349,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128848,37 +128984,41 @@
       },
       {
         "title": "The energy swaps",
-        "t": 17.046
+        "t": 26.305
       },
       {
         "title": "The total energy",
-        "t": 66.76
+        "t": 76.019
       },
       {
         "title": "The greatest speed",
-        "t": 109.12
+        "t": 118.379
       },
       {
         "title": "Part of the way out",
-        "t": 138.492
+        "t": 147.751
       },
       {
         "title": "Twice the amplitude",
-        "t": 193.556
+        "t": 202.815
       },
       {
         "title": "Your turn",
-        "t": 226.489
+        "t": 235.748
       },
       {
-        "title": "Summary",
-        "t": 278.248
+        "title": "Recap",
+        "t": 287.507
+      },
+      {
+        "title": "Back to the spring",
+        "t": 317.752
       }
     ],
     "cues": [
       {
         "id": "p20-4-2-b:q",
-        "t": 242.817,
+        "t": 252.076,
         "prompt": "A 0.2 kg mass oscillates on a spring with a spring constant of 80 N/m, with an amplitude of 5 cm, on a frictionless surface. What is its greatest speed?",
         "choices": [
           "$0.10\\ \\text{m/s}$",
@@ -128894,7 +129034,7 @@
   "p20-4-3": {
     "lessonId": "p20-4-3",
     "title": "The Pendulum",
-    "duration": 324,
+    "duration": 365,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128903,41 +129043,45 @@
       },
       {
         "title": "What pulls the bob back",
-        "t": 19.506
+        "t": 25.147
       },
       {
         "title": "The length",
-        "t": 66.95
+        "t": 72.591
       },
       {
         "title": "The mass of the bob",
-        "t": 99.505
+        "t": 105.146
       },
       {
         "title": "The width of the swing",
-        "t": 130.115
+        "t": 135.756
       },
       {
         "title": "The period",
-        "t": 155.669
+        "t": 161.31
       },
       {
         "title": "On the Moon",
-        "t": 214.66
+        "t": 220.301
       },
       {
         "title": "Your turn",
-        "t": 250.668
+        "t": 256.309
       },
       {
-        "title": "Summary",
-        "t": 298.195
+        "title": "Recap",
+        "t": 303.836
+      },
+      {
+        "title": "Back to the clock",
+        "t": 329.262
       }
     ],
     "cues": [
       {
         "id": "p20-4-3:q",
-        "t": 264.511,
+        "t": 270.152,
         "prompt": "A simple pendulum is 0.5 m long. Use $g = 9.81\\ \\text{m/s}^2$. What is its period?",
         "choices": [
           "$1.42\\ \\text{s}$",
@@ -128953,7 +129097,7 @@
   "p20-4-3-b": {
     "lessonId": "p20-4-3",
     "title": "The Pendulum, Part 2: Measuring g",
-    "duration": 300,
+    "duration": 352,
     "voice": "af_heart",
     "chapters": [
       {
@@ -128962,33 +129106,37 @@
       },
       {
         "title": "A complete swing",
-        "t": 17.361
+        "t": 27.371
       },
       {
         "title": "The length for a chosen period",
-        "t": 48.332
+        "t": 58.342
       },
       {
         "title": "Gravity on another world",
-        "t": 95.495
+        "t": 105.505
       },
       {
         "title": "An experiment",
-        "t": 150.715
+        "t": 160.725
       },
       {
         "title": "Your turn",
-        "t": 225.165
+        "t": 235.175
       },
       {
-        "title": "Summary",
-        "t": 273.181
+        "title": "Recap",
+        "t": 283.191
+      },
+      {
+        "title": "Back to the pendulum",
+        "t": 309.551
       }
     ],
     "cues": [
       {
         "id": "p20-4-3-b:q",
-        "t": 240.868,
+        "t": 250.878,
         "prompt": "On a planet, a simple pendulum 0.5 m long makes 10 complete swings in 22.2 s. What is the acceleration due to gravity there?",
         "choices": [
           "$8.9\\ \\text{m/s}^2$",
@@ -129004,7 +129152,7 @@
   "p20-4-4": {
     "lessonId": "p20-4-4",
     "title": "Wave Properties",
-    "duration": 285,
+    "duration": 334,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129013,37 +129161,41 @@
       },
       {
         "title": "What a wave is",
-        "t": 16.399
+        "t": 28.084
       },
       {
         "title": "Two kinds of wave",
-        "t": 51.622
+        "t": 63.307
       },
       {
         "title": "Amplitude and wavelength",
-        "t": 100.898
+        "t": 112.583
       },
       {
         "title": "Period and frequency",
-        "t": 141.238
+        "t": 152.923
       },
       {
         "title": "A length, or a time?",
-        "t": 185.52
+        "t": 197.205
       },
       {
         "title": "Your turn",
-        "t": 219.263
+        "t": 230.948
       },
       {
-        "title": "Summary",
-        "t": 251.522
+        "title": "Recap",
+        "t": 263.207
+      },
+      {
+        "title": "Back to the stadium",
+        "t": 296.696
       }
     ],
     "cues": [
       {
         "id": "p20-4-4:q",
-        "t": 228.751,
+        "t": 240.436,
         "prompt": "20 complete waves pass a point in 8 s. What is the period of the waves?",
         "choices": [
           "$2.5\\ \\text{s}$",
@@ -129059,7 +129211,7 @@
   "p20-4-4-b": {
     "lessonId": "p20-4-4",
     "title": "Wave Properties, Part 2: The Universal Wave Equation",
-    "duration": 293,
+    "duration": 340,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129068,37 +129220,41 @@
       },
       {
         "title": "One wavelength in each period",
-        "t": 15.434
+        "t": 28.721
       },
       {
         "title": "The wavelength of a sound",
-        "t": 70.121
+        "t": 83.408
       },
       {
         "title": "Waves at a pier",
-        "t": 103.572
+        "t": 116.858
       },
       {
         "title": "Who decides what",
-        "t": 139.786
+        "t": 153.072
       },
       {
         "title": "Into a heavier rope",
-        "t": 179.713
+        "t": 192.999
       },
       {
         "title": "Your turn",
-        "t": 230.878
+        "t": 244.164
       },
       {
-        "title": "Summary",
-        "t": 265.347
+        "title": "Recap",
+        "t": 278.633
+      },
+      {
+        "title": "Back to the notes",
+        "t": 305.767
       }
     ],
     "cues": [
       {
         "id": "p20-4-4-b:q",
-        "t": 242.639,
+        "t": 255.925,
         "prompt": "A wave travels along a spring at 12 m/s with a frequency of 8 Hz. What is its wavelength?",
         "choices": [
           "$96\\ \\text{m}$",
@@ -129114,7 +129270,7 @@
   "p20-4-5": {
     "lessonId": "p20-4-5",
     "title": "Reflection and Echoes",
-    "duration": 305,
+    "duration": 357,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129123,41 +129279,45 @@
       },
       {
         "title": "A fixed end",
-        "t": 18.884
+        "t": 31.313
       },
       {
         "title": "A free end",
-        "t": 53.858
+        "t": 66.287
       },
       {
         "title": "A join",
-        "t": 89.458
+        "t": 101.887
       },
       {
         "title": "Echoes",
-        "t": 122.433
+        "t": 134.862
       },
       {
         "title": "The time for an echo",
-        "t": 164.077
+        "t": 176.506
       },
       {
         "title": "Echo sounding",
-        "t": 199.403
+        "t": 211.832
       },
       {
         "title": "Your turn",
-        "t": 239.747
+        "t": 252.176
       },
       {
-        "title": "Summary",
-        "t": 278.897
+        "title": "Recap",
+        "t": 291.326
+      },
+      {
+        "title": "Back to the bats",
+        "t": 317.292
       }
     ],
     "cues": [
       {
         "id": "p20-4-5:q",
-        "t": 255.781,
+        "t": 268.21,
         "prompt": "A student shouts towards a cliff and hears the echo 2.4 s later. The speed of sound in the air is 340 m/s. How far away is the cliff?",
         "choices": [
           "$408\\ \\text{m}$",
@@ -129173,7 +129333,7 @@
   "p20-4-5-b": {
     "lessonId": "p20-4-5",
     "title": "Reflection and Echoes, Part 2: Superposition and Interference",
-    "duration": 341,
+    "duration": 389,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129182,33 +129342,37 @@
       },
       {
         "title": "Two crests",
-        "t": 16.331
+        "t": 26.649
       },
       {
         "title": "A crest and a trough",
-        "t": 70.126
+        "t": 80.444
       },
       {
         "title": "Do waves that cancel disappear?",
-        "t": 115.151
+        "t": 125.469
       },
       {
         "title": "Two speakers",
-        "t": 153.687
+        "t": 164.005
       },
       {
         "title": "Your turn",
-        "t": 259.306
+        "t": 269.624
       },
       {
-        "title": "Summary",
-        "t": 307.9
+        "title": "Recap",
+        "t": 318.218
+      },
+      {
+        "title": "Back to the headphones",
+        "t": 352.548
       }
     ],
     "cues": [
       {
         "id": "p20-4-5-b:q",
-        "t": 277.96,
+        "t": 288.278,
         "prompt": "Two speakers vibrate in step and give out sound of wavelength 0.8 m. A listener is 5.0 m from one speaker and 6.2 m from the other. What does the listener hear?",
         "choices": [
           "A loud sound: the path difference is 1.5 wavelengths",
@@ -129224,7 +129388,7 @@
   "p20-4-6": {
     "lessonId": "p20-4-6",
     "title": "Standing Waves",
-    "duration": 300,
+    "duration": 341,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129233,37 +129397,41 @@
       },
       {
         "title": "A wave meets its reflection",
-        "t": 20.707
+        "t": 23.178
       },
       {
         "title": "What fits on a string",
-        "t": 69.424
+        "t": 71.895
       },
       {
         "title": "The spacing of the nodes",
-        "t": 118.459
+        "t": 120.929
       },
       {
         "title": "The frequency of a harmonic",
-        "t": 146.719
+        "t": 149.189
       },
       {
         "title": "The speed of the waves",
-        "t": 191.13
+        "t": 193.6
       },
       {
         "title": "Your turn",
-        "t": 230.299
+        "t": 232.769
       },
       {
-        "title": "Summary",
-        "t": 271.695
+        "title": "Recap",
+        "t": 274.165
+      },
+      {
+        "title": "Back to the guitar",
+        "t": 302.001
       }
     ],
     "cues": [
       {
         "id": "p20-4-6:q",
-        "t": 245.375,
+        "t": 247.845,
         "prompt": "A string 1.2 m long is fixed at both ends, and waves travel along it at 90 m/s. At what frequency does it vibrate with 2 loops?",
         "choices": [
           "$37.5\\ \\text{Hz}$",
@@ -129279,7 +129447,7 @@
   "p20-4-6-b": {
     "lessonId": "p20-4-6",
     "title": "Standing Waves, Part 2: Resonance and Air Columns",
-    "duration": 342,
+    "duration": 387,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129288,37 +129456,41 @@
       },
       {
         "title": "Natural frequency",
-        "t": 19.275
+        "t": 30.243
       },
       {
         "title": "Resonance",
-        "t": 44.058
+        "t": 55.026
       },
       {
         "title": "Air columns",
-        "t": 110.832
+        "t": 121.8
       },
       {
         "title": "The shortest column",
-        "t": 154.379
+        "t": 165.347
       },
       {
         "title": "Measuring the speed of sound",
-        "t": 190.682
+        "t": 201.65
       },
       {
         "title": "Your turn",
-        "t": 253.275
+        "t": 264.243
       },
       {
-        "title": "Summary",
-        "t": 304.284
+        "title": "Recap",
+        "t": 315.252
+      },
+      {
+        "title": "Back to the glass",
+        "t": 353.061
       }
     ],
     "cues": [
       {
         "id": "p20-4-6-b:q",
-        "t": 272.455,
+        "t": 283.423,
         "prompt": "A tuning fork of frequency 256 Hz is held over a tube that is closed at one end. The speed of sound in the air is 340 m/s. What is the shortest air column that resonates?",
         "choices": [
           "$133\\ \\text{cm}$",
@@ -129334,7 +129506,7 @@
   "p20-4-7": {
     "lessonId": "p20-4-7",
     "title": "The Doppler Effect",
-    "duration": 332,
+    "duration": 378,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129343,41 +129515,45 @@
       },
       {
         "title": "A source at rest",
-        "t": 20.027
+        "t": 26.48
       },
       {
         "title": "A source that moves",
-        "t": 48.22
+        "t": 54.673
       },
       {
         "title": "What a listener receives",
-        "t": 85.39
+        "t": 91.843
       },
       {
         "title": "As the source passes",
-        "t": 140.644
+        "t": 147.097
       },
       {
         "title": "A listener who moves",
-        "t": 172.595
+        "t": 179.048
       },
       {
         "title": "As fast as the waves",
-        "t": 218.698
+        "t": 225.151
       },
       {
         "title": "Your turn",
-        "t": 251.945
+        "t": 258.398
       },
       {
-        "title": "Summary",
-        "t": 293.59
+        "title": "Recap",
+        "t": 300.043
+      },
+      {
+        "title": "Back to the siren",
+        "t": 337.513
       }
     ],
     "cues": [
       {
         "id": "p20-4-7:q",
-        "t": 267.404,
+        "t": 273.857,
         "prompt": "A train sounds a horn of 400 Hz as it moves at a steady speed towards a person, passes, and moves away. What does the person hear?",
         "choices": [
           "Steady and above 400 Hz, then steady and below",
@@ -129393,7 +129569,7 @@
   "p20-4-7-b": {
     "lessonId": "p20-4-7",
     "title": "The Doppler Effect, Part 2: Doppler Calculations",
-    "duration": 404,
+    "duration": 449,
     "voice": "af_heart",
     "chapters": [
       {
@@ -129402,41 +129578,45 @@
       },
       {
         "title": "Where the formula comes from",
-        "t": 21.293
+        "t": 27.84
       },
       {
         "title": "Approaching, or moving away",
-        "t": 81.117
+        "t": 87.664
       },
       {
         "title": "An approaching siren",
-        "t": 132.286
+        "t": 138.833
       },
       {
         "title": "The siren moving away",
-        "t": 180.233
+        "t": 186.78
       },
       {
         "title": "The speed of a source",
-        "t": 227.984
+        "t": 234.531
       },
       {
         "title": "Using the Doppler effect",
-        "t": 282.976
+        "t": 289.523
       },
       {
         "title": "Your turn",
-        "t": 319.332
+        "t": 325.879
       },
       {
-        "title": "Summary",
-        "t": 369.711
+        "title": "Recap",
+        "t": 376.258
+      },
+      {
+        "title": "Back to the radar",
+        "t": 410.436
       }
     ],
     "cues": [
       {
         "id": "p20-4-7-b:q",
-        "t": 338.275,
+        "t": 344.822,
         "prompt": "The speed of sound in the air is 340 m/s. A train sounds a whistle of frequency 800 Hz as it moves at 20 m/s directly away from a person. What frequency does the person hear?",
         "choices": [
           "$850\\ \\text{Hz}$",
