@@ -76,6 +76,8 @@ function Graph({ el, state, opacity, box, tone }: { el: MotionEl; state: MotionS
   const tStep = el.graph.ms ? niceStep(seconds * 1000) / 1000 : seconds > 12 ? axisStep(seconds) : swing && seconds <= 1.5 ? 0.25 : swing && seconds <= 4 ? 0.5 : 1;
   const values: number[] = [];
   for (let v = Math.ceil(min / vStep - 1e-9) * vStep; v <= max + 1e-9; v += vStep) values.push(Math.round(v * 1e6) / 1e6 + 0);
+  // A crash between trucks pushes with millions of newtons: its axis is numbered in meganewtons.
+  const mega = push && Math.max(Math.abs(min), max) >= 1e6 ? 1e6 : 1;
   return (
     <g opacity={opacity}>
       <rect x={gx0 - 64} y={gy0 - 30} width={gx1 - gx0 + 98} height={gy1 - gy0 + 82} rx={16} fill={P.panel} stroke={P.panelLine} />
@@ -83,7 +85,7 @@ function Graph({ el, state, opacity, box, tone }: { el: MotionEl; state: MotionS
         <g key={`gv${v}`}>
           <line x1={gx0} y1={gy(v)} x2={gx1} y2={gy(v)} stroke={INK3} strokeWidth={1} opacity={v === 0 ? 0 : 0.28} />
           <text x={gx0 - 10} y={gy(v)} fill={INK3} fontSize={15} textAnchor="end" dominantBaseline="central" style={{ fontFamily: FONT }}>
-            {String(v).replace('-', '−')}
+            {String(Math.round((v / mega) * 1e6) / 1e6).replace('-', '−')}
           </text>
         </g>
       ))}
@@ -100,7 +102,7 @@ function Graph({ el, state, opacity, box, tone }: { el: MotionEl; state: MotionS
       <line x1={gx0} y1={gy(0)} x2={gx1 + 8} y2={gy(0)} stroke={INK2} strokeWidth={2} />
       {min < 0 && <line x1={gx0} y1={gy1} x2={gx1} y2={gy1} stroke={INK3} strokeWidth={1} opacity={0.28} />}
       <text x={gx0 - 46} y={(gy0 + gy1) / 2} fill={push ? TONES.opp : far ? INK : VELOCITY} fontSize={16} fontWeight={600} textAnchor="middle" transform={`rotate(-90 ${gx0 - 46} ${(gy0 + gy1) / 2})`} style={{ fontFamily: FONT }}>
-        {push ? 'force (N)' : what === 'distance' ? 'distance (m)' : what === 'position' ? 'position (m)' : swing ? `displacement (${el.cm ? 'cm' : 'm'})` : el.speedWord ? 'speed (m/s)' : 'velocity (m/s)'}
+        {push ? `force (${mega > 1 ? 'MN' : 'N'})` : what === 'distance' ? 'distance (m)' : what === 'position' ? 'position (m)' : swing ? `displacement (${el.cm ? 'cm' : 'm'})` : el.speedWord ? 'speed (m/s)' : 'velocity (m/s)'}
       </text>
       <text x={(gx0 + gx1) / 2} y={gy1 + 40} fill={INK2} fontSize={16} fontWeight={600} textAnchor="middle" style={{ fontFamily: FONT }}>
         {el.graph.ms ? 'time (ms)' : 'time (s)'}
@@ -117,7 +119,7 @@ function Graph({ el, state, opacity, box, tone }: { el: MotionEl; state: MotionS
             <circle cx={gx(last[0])} cy={gy(last[1])} r={7} fill={c} stroke={P.page} strokeWidth={2} />
             {push && (
               <text x={gx1} y={gy0 - 8} fill={INK} fontSize={19} fontWeight={700} textAnchor="end" style={{ fontFamily: FONT }}>
-                {`${el.graph!.area ?? 'Impulse'} = area = ${areaOf(pts).toFixed(1).replace('-', '−')} N·s`}
+                {`${el.graph!.area ?? 'Impulse'} = area = ${live(areaOf(pts))} N·s`}
               </text>
             )}
           </g>

@@ -740,4 +740,29 @@ describe('motion: two semis meet head on', () => {
     expect(end.bodies.a.v).toBeCloseTo(5, 6);
     expect(end.bodies.b.v).toBeCloseTo(5, 6);
   });
+
+  it('stops two empty semis at 29 m/s dead in 0.1 s with a force that rises and falls (p30-1-3-d)', () => {
+    const a = semi('a', 15000, 8, 29);
+    const b = semi('b', 15000, 92, -29);
+    const phases = collision(a, b, { type: 'stick', after: 1, squeeze: 2.9, pulse: true });
+    expect(phases).toHaveLength(4);
+    const [, rise, fall] = phases;
+    expect(rise.dur + fall.dur).toBeCloseTo(0.1, 9);
+    // The peak is twice the steady force of 4,350,000 N, and the pair stays equal and opposite.
+    expect(rise.forces![0].to).toBeCloseTo(-8700000, 3);
+    expect(rise.forces![1].to).toBeCloseTo(8700000, 3);
+    expect(fall.forces![1].n).toBeCloseTo(8700000, 3);
+    expect(fall.forces![1].to).toBe(0);
+    const e = el({ span: [0, 100], bodies: [a, b], clips: { hit: { phases } } });
+    expect(checkMotion(e)).toEqual([]);
+    const touching = phases[0].dur;
+    // Half way through, the first half of the triangle has given half the impulse: 14.5 m/s each.
+    const mid = motionAt(e, [['hit', touching + 0.05]]);
+    expect(mid.bodies.a.v).toBeCloseTo(14.5, 3);
+    const end = motionAt(e, [['hit', touching + 0.1]]);
+    expect(end.bodies.a.v).toBeCloseTo(0, 3);
+    expect(end.bodies.b.v).toBeCloseTo(0, 3);
+    // The cabs have pressed 2.9 m into each other, the same as with a steady force.
+    expect(end.bodies.b.x - end.bodies.a.x).toBeCloseTo(14 - 2.9, 2);
+  });
 });

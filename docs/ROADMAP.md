@@ -463,6 +463,12 @@ items ship or decisions change.
      in the project's shared folder. A scheduled check runs it every three hours, logs each new
      comment in the viewer-requests log and drafts a reply with links to matching videos for the
      owner; nothing is posted on YouTube without the owner's yes.
+   - Built (5 and 6 December 2026, the owner's rule that a viewer asking for a new comparison gets
+     a new video): two Physics 12 videos for a truck driver's requests, `p30-1-3-c` (semi against
+     semi, loaded and empty) and `p30-1-3-d` (two empty semis head on at 65 mph each, with the
+     crash force rising and falling as `collision(…, { pulse: true })` and a force-time graph in
+     meganewtons). Both say on screen that they are general physics, not a reconstruction of any
+     real crash.
    - To do, when the first non-maths videos go up (after the maths): change the channel
      description so it covers every subject. Lead with a line that stays true as subjects are
      added ("Gradileo explainer videos for Grades 5 to 12", then what each video does and how it
