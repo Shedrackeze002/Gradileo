@@ -64,6 +64,7 @@ const video: Explainer = {
   id: 'p20-2-8',
   lessonId: 'p20-2-8',
   title: 'Gravitational Field Strength',
+  style: 'paper',
   thumbnailTitle: 'Field Strength',
   thumbnail: 'space',
   summary:
@@ -71,22 +72,27 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Dynamics', title: 'Gravitational Field Strength', subtitle: 'Where the 9.81 comes from' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Gravitational Field Strength', md: 'Everyone learns that g is 9.81.', question: 'But where does that number come from?' },
+        { kind: 'art', id: 'art', height: 190, items: [{ draw: 'earth', label: 'g = 9.81 N/kg' }, { draw: 'moon', label: 'g = 1.62 N/kg', size: 0.7 }] },
+      ],
       lines: [
-        { say: 'An astronaut on the Moon can leap in a suit that could hardly be lifted on Earth. The mass of the astronaut has not changed, and neither has the mass of the suit.', show: 'title' },
-        { say: 'What has changed is the pull of the world underfoot. This lesson gives that pull a number, and shows where the familiar 9.81 comes from.' },
+        { say: 'Every physics student learns that g, on Earth, is 9.81.', show: ['hook', 'art.0'] },
+        { say: 'On the Moon, it is only about 1.62, which is why an astronaut can leap in a suit that could hardly be lifted on Earth.', show: 'art.1' },
+        { say: 'But where does the number 9.81 actually come from?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know what g measures, how it changes with distance, and you will work out 9.81 for yourself.' },
       ],
     },
     {
       chapter: 'The force on each kilogram',
       layout: 'split',
       leftWidth: 500,
-      left: [rover('earth', 'On Earth', 9.81), rover('mars', 'On Mars', 3.71)],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'the force on each kilogram' }, rover('earth', 'On Earth', 9.81), rover('mars', 'On Mars', 3.71)],
       right: [
         { kind: 'math', id: 'def', size: 'md', lines: ['\\thc{g = \\dfrac{F_g}{m}}', '\\dfrac{490.5}{50} = \\hyp{9.81\\ \\text{N/kg}}', '\\dfrac{185.5}{50} = \\hyp{3.71\\ \\text{N/kg}}'] },
       ],
       lines: [
-        { say: 'Here is a rover of fifty kilograms on Earth. Its weight is 490.5 newtons.', show: ['earth', 'earth.weight'] },
+        { say: 'Here is a rover of fifty kilograms on Earth. Its weight is 490.5 newtons.', show: ['step', 'earth', 'earth.weight'] },
         { say: 'Send the same rover to Mars. Nothing has been taken away from it, so its mass is still fifty kilograms. But its weight is only 185.5 newtons.', show: ['mars', 'mars.weight'] },
         { say: 'The gravitational field strength, g, is the force of gravity on each kilogram: the weight divided by the mass. On Earth, that is 490.5 over fifty, which is 9.81 newtons per kilogram.', show: ['def.0', 'def.1'], focus: 'earth.rover' },
         { say: 'On Mars, it is 185.5 over fifty: only 3.71 newtons per kilogram. Mass is the same everywhere. Weight changes whenever g changes.', show: 'def.2', focus: 'mars.rover' },
@@ -97,7 +103,7 @@ const video: Explainer = {
       chapter: 'Where g comes from',
       layout: 'split',
       leftWidth: 520,
-      left: [field],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'where g comes from' }, field],
       right: [
         {
           kind: 'math',
@@ -107,7 +113,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A mass changes the space around it. Any other mass placed there feels a force, towards it. We say that the Earth is surrounded by a gravitational field. The arrows show which way it points, and how strong it is.', show: ['space', 'space.field'] },
+        { say: 'A mass changes the space around it. Any other mass placed there feels a force, towards it. We say that the Earth is surrounded by a gravitational field. The arrows show which way it points, and how strong it is.', show: ['step', 'space', 'space.field'] },
         { say: 'To find g, put the law of universal gravitation into the definition. The force on a mass m is G, big M, m, over r squared. Divide by m, and the m cancels.', show: 'why.0' },
         { say: 'So g is G times the mass of the planet, over r squared. It does not depend on the object at all. It depends only on the planet, and on how far you are from its centre.', show: 'why.1', focus: 'space.earth' },
         { say: 'At the surface of the Earth, r is the radius of the Earth: 6.37 times ten to the six metres. The mass of the Earth is 5.97 times ten to the twenty-four kilograms.', show: ['why.2', 'space.distance'] },
@@ -117,9 +123,9 @@ const video: Explainer = {
     {
       chapter: 'Field strength and distance',
       layout: 'center',
-      main: [climb, { kind: 'math', id: 'quarter', size: 'md', lines: ['g = \\dfrac{9.81}{2^2} = \\good{2.45\\ \\text{N/kg}} \\qquad F_g = 500 \\times 2.4525 = \\hyp{1226.3\\ \\text{N}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'field strength and distance' }, climb, { kind: 'math', id: 'quarter', size: 'md', lines: ['g = \\dfrac{9.81}{2^2} = \\good{2.45\\ \\text{N/kg}} \\qquad F_g = 500 \\times 2.4525 = \\hyp{1226.3\\ \\text{N}}'] }],
       lines: [
-        { say: 'Because g is G M over r squared, it follows the inverse square law. It is strongest at the surface, and it falls away as you move out. Here is a satellite of five hundred kilograms, still on the ground, where it weighs 4,905 newtons.', show: ['space', 'space.field', 'space.g', 'space.force', 'space.distance'] },
+        { say: 'Because g is G M over r squared, it follows the inverse square law. It is strongest at the surface, and it falls away as you move out. Here is a satellite of five hundred kilograms, still on the ground, where it weighs 4,905 newtons.', show: ['step', 'space', 'space.field', 'space.g', 'space.force', 'space.distance'] },
         { say: 'Lift it four hundred kilometres, to where many crewed spacecraft orbit. That is a small step away from the centre of the Earth, and g is still 8.69 newtons per kilogram: almost ninety percent of its value on the ground.', play: 'space.low', playDelay: 1 },
         { say: 'So astronauts in orbit do not float because gravity has vanished. They float because they and their spacecraft are falling together, around the Earth.', focus: 'space.sat' },
         { say: 'Now carry the satellite out to one Earth radius above the surface. Careful: that is two radii from the centre. The distance from the centre has doubled, so g is divided by four.', play: 'space.far', playDelay: 1 },
@@ -145,26 +151,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Field strength is the force on each kilogram: $g = \\dfrac{F_g}{m}$, in N/kg',
-            '**Mass** is the same everywhere; **weight** $F_g = mg$ changes with $g$',
-            'Around a planet: $g = \\dfrac{GM}{r^2}$, with $r$ measured from its **centre**',
-            'At twice the distance from the centre, $g$ is **one quarter** as large',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'g', on: true }, '=', 'force on each kilogram', '→', 'N/kg'],
+            ['mass', '→', 'the same everywhere', '·', 'weight', '=', 'mg'],
+            ['g', '=', 'G M', '÷', 'r²', '·', 'r from the centre'],
+            ['2 × distance', '→', '¼ of g'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. The gravitational field strength is the force of gravity on each kilogram, in newtons per kilogram.', show: 'sum.0' },
-        { say: 'Mass is the same everywhere. Weight is m g, and it changes whenever g changes.', show: 'sum.1' },
-        { say: 'Around a planet, g is G M over r squared, with r measured from the centre of the planet.', show: 'sum.2' },
-        { say: 'And g follows the inverse square law. At twice the distance from the centre, it is one quarter as large.', show: 'sum.3' },
+        { say: 'So, to recap. The gravitational field strength is the force of gravity on each kilogram, in newtons per kilogram.', show: ['step', 'recap.0'] },
+        { say: 'Mass is the same everywhere. Weight is m g, and it changes whenever g changes.', show: 'recap.1' },
+        { say: 'Around a planet, g is G M over r squared, with r measured from the centre of the planet.', show: 'recap.2' },
+        { say: 'And g follows the inverse square law. At twice the distance from the centre, it is one quarter as large.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to 9.81',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to 9.81', md: 'The mass and the size of the Earth.' },
+        { kind: 'math', id: 'g', size: 'md', lines: ['g = \\dfrac{GM}{r^2} = \\dfrac{6.67 \\times 10^{-11} \\times 5.97 \\times 10^{24}}{(6.37 \\times 10^{6})^2} \\approx \\good{9.81\\ \\text{N/kg}}'] },
+      ],
+      lines: [
+        { say: 'Now back to 9.81. The Earth has a mass of about 5.97 times ten to the twenty-four kilograms, and you stand about 6.37 million metres from its centre.', show: 'end' },
+        { say: 'Put those into g equals G M over r squared, and you get about 9.81 newtons per kilogram.', show: 'g' },
+        { say: 'So 9.81 is not a rule of nature on its own. It comes from how massive the Earth is, and how far its surface is from its centre.' },
       ],
     },
   ],

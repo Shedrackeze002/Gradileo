@@ -78,6 +78,7 @@ const video: Explainer = {
   id: 'p20-3-5-b',
   lessonId: 'p20-3-5',
   title: 'Kinetic and Potential Energy, Part 2: Springs and Elastic Energy',
+  style: 'paper',
   thumbnailTitle: 'Springs and Elastic Energy',
   thumbnail: 'hooke',
   summary:
@@ -85,18 +86,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Work and Energy', title: 'Springs and Elastic Energy', subtitle: 'Hooke’s law, and the energy in a spring' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Springs and Elastic Energy', md: 'A bathroom scale has a spring inside.', question: 'How does a spring turn your weight into a number?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['heavier', '→', 'squashed further']] },
+      ],
       lines: [
-        { say: 'Pull on a spring, and it pulls back. The more you stretch it, the harder it pulls.', show: 'title' },
-        { say: 'This lesson finds the force of a spring, and the energy that a stretched or squeezed spring stores.' },
+        { say: 'Step on an old bathroom scale, and the pointer swings round to your mass.', show: 'hook' },
+        { say: 'Inside, there is a spring, and a heavier person squashes it further.', show: 'x' },
+        { say: 'How does a spring turn your weight into a number?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know the simple rule that springs follow, and how much energy a stretched or squashed spring stores.' },
       ],
     },
     {
       chapter: 'Hooke’s law',
       layout: 'center',
-      main: [hooke, { kind: 'math', id: 'h', size: 'md', lines: ['\\brand{F = kx}', 'F = 250 \\times 0.1 = \\opp{25\\ \\text{N}} \\qquad F = 250 \\times 0.2 = \\opp{50\\ \\text{N}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'Hooke’s law' }, hooke, { kind: 'math', id: 'h', size: 'md', lines: ['\\brand{F = kx}', 'F = 250 \\times 0.1 = \\opp{25\\ \\text{N}} \\qquad F = 250 \\times 0.2 = \\opp{50\\ \\text{N}}'] }],
       lines: [
-        { say: 'Here is a spring, fixed to a wall, with a block on its end. Pull the block with 25 newtons, and the spring stretches until its own force balances the pull.', show: ['hooke', 'hooke.extension'], play: 'hooke.one', playDelay: 4 },
+        { say: 'Here is a spring, fixed to a wall, with a block on its end. Pull the block with 25 newtons, and the spring stretches until its own force balances the pull.', show: ['step', 'hooke', 'hooke.extension'], play: 'hooke.one', playDelay: 4 },
         { say: 'It has stretched by 0.1 metres. Now double the pull, to fifty newtons. The extension doubles too: 0.2 metres.', play: 'hooke.two', playDelay: 3 },
         { say: 'This is Hooke’s law. The force needed to stretch or compress a spring is proportional to the change in its length: F equals k x.', show: 'h.0' },
         { say: 'x is the extension, measured from the natural length of the spring, in metres. k is the spring constant, in newtons per metre. A stiff spring has a large k.' },
@@ -107,10 +113,10 @@ const video: Explainer = {
       chapter: 'The energy in a spring',
       layout: 'split',
       leftWidth: 640,
-      left: [store],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'the energy in a spring' }, store],
       right: [{ kind: 'math', id: 's', size: 'md', lines: ['W = \\tfrac{1}{2} \\times x \\times kx', '\\brand{E_e = \\tfrac{1}{2}kx^2}', 'E_e = \\tfrac{1}{2} \\times 250 \\times 0.1^2', 'E_e = \\brand{1.25\\ \\text{J}}'] }],
       lines: [
-        { say: 'How much energy does a stretched spring store? Stretch this one slowly, and watch the graph of the force against the extension.', show: ['store', 'store.graph'], play: 'store.stretch', playDelay: 3 },
+        { say: 'How much energy does a stretched spring store? Stretch this one slowly, and watch the graph of the force against the extension.', show: ['step', 'store', 'store.graph'], play: 'store.stretch', playDelay: 3 },
         { say: 'The force is not steady. It rises from zero to k x. So the graph is a straight line from the origin, and the work done is the area of the triangle under it.' },
         { say: 'The base of the triangle is x, and its height is k x. So the work is one half, times x, times k x.', show: 's.0' },
         { say: 'That work is stored in the spring as elastic potential energy: one half k x squared.', show: 's.1' },
@@ -120,12 +126,12 @@ const video: Explainer = {
     {
       chapter: 'A compressed spring',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a compressed spring' },
         launch,
         { kind: 'math', id: 'c', size: 'md', lines: ['x = 5\\ \\text{cm} = 0.05\\ \\text{m} \\qquad E_e = \\tfrac{1}{2} \\times 400 \\times 0.05^2 = \\brand{0.5\\ \\text{J}}', '\\bad{\\tfrac{1}{2} \\times 400 \\times 5^2 = 5000\\ \\text{J}} \\quad \\text{is wrong: } x \\text{ must be in metres}'] },
       ],
       lines: [
-        { say: 'A spring stores energy when it is compressed, too. This spring has a spring constant of 400 newtons per metre, and it is held compressed by five centimetres.', show: ['launch', 'launch.extension', 'launch.energy'], play: 'launch.ready' },
+        { say: 'A spring stores energy when it is compressed, too. This spring has a spring constant of 400 newtons per metre, and it is held compressed by five centimetres.', show: ['step', 'launch', 'launch.extension', 'launch.energy'], play: 'launch.ready' },
         { say: 'Change the units first: five centimetres is 0.05 metres. Then one half, times 400, times 0.05 squared, is 0.5 joules.', show: 'c.0' },
         { say: 'Now let go. The spring gives that energy to the block, as kinetic energy.', show: 'launch.velocity', play: 'launch.go' },
         { say: 'Do not leave the compression in centimetres. Using five gives 5,000 joules, which is ten thousand times too large, because the extension is squared.', show: 'c.1' },
@@ -135,10 +141,10 @@ const video: Explainer = {
       chapter: 'Measuring a spring constant',
       layout: 'split',
       leftWidth: 500,
-      left: [hang],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'measuring a spring constant' }, hang],
       right: [{ kind: 'math', id: 'm', size: 'md', lines: ['\\thc{kx = mg}', 'mg = 1.5 \\times 9.81 = \\hyp{14.715\\ \\text{N}}', 'k = \\dfrac{14.715}{0.125} = \\brand{117.7\\ \\text{N/m}}', 'E_e = \\tfrac{1}{2} \\times 117.7 \\times 0.125^2', 'E_e = \\brand{0.920\\ \\text{J}}'] }],
       lines: [
-        { say: 'A hanging mass gives a simple way to measure a spring constant. Here a mass of 1.5 kilograms is hooked onto a spring at its natural length.', show: ['hang', 'hang.extension'] },
+        { say: 'A hanging mass gives a simple way to measure a spring constant. Here a mass of 1.5 kilograms is hooked onto a spring at its natural length.', show: ['step', 'hang', 'hang.extension'] },
         { say: 'Let the mass down. The spring stretches until its upward force balances the weight.', play: 'hang.down' },
         { say: 'At rest, k x equals m g. The weight is 1.5 times 9.81, which is 14.715 newtons. And the spring is now 0.125 metres longer than before.', show: ['m.0', 'm.1'] },
         { say: 'So the spring constant is 14.715 over 0.125: that is 117.7 newtons per metre.', show: 'm.2' },
@@ -164,26 +170,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Hooke’s law: $F = kx$, with $x$ in metres and $k$ in newtons per metre',
-            'The work done in stretching a spring is the **triangle** under its force graph',
-            'Elastic potential energy: $E_e = \\tfrac{1}{2}kx^2$, for a stretch or a compression',
-            'A mass hanging at rest on a spring: $kx = mg$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'F = k x', on: true }, '→', 'x in metres'],
+            ['work to stretch', '=', 'triangle under the graph'],
+            ['Ee', '=', '½ k x²'],
+            ['hanging at rest', '→', 'k x = m g'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Hooke’s law says that F equals k x, with x in metres and k in newtons per metre.', show: 'sum.0' },
-        { say: 'The work done in stretching a spring is the triangle under its force graph.', show: 'sum.1' },
-        { say: 'So the elastic potential energy is one half k x squared, for a stretch or a compression.', show: 'sum.2' },
-        { say: 'And for a mass hanging at rest on a spring, k x equals m g.', show: 'sum.3' },
+        { say: 'So, to recap. Hooke’s law says that F equals k x, with x in metres and k in newtons per metre.', show: ['step', 'recap.0'] },
+        { say: 'The work done in stretching a spring is the triangle under its force graph.', show: 'recap.1' },
+        { say: 'So the elastic potential energy is one half k x squared, for a stretch or a compression.', show: 'recap.2' },
+        { say: 'And for a mass hanging at rest on a spring, k x equals m g.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the scale',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the scale', md: 'The spring squashes until k x equals your weight.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['k x', '=', 'm g'], ['twice the weight', '→', { text: 'twice the squash', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the scale. When you stand still on it, the spring squashes until its push up, k x, matches your weight, m g.', show: ['end', 'ans.0'] },
+        { say: 'Twice the weight gives twice the squash, because the force of a spring is proportional to how far it is squashed. So the pointer can be marked evenly, in kilograms.', show: 'ans.1' },
+        { say: 'Many newer scales use a small metal strip that bends a tiny amount instead of a coil spring, but the idea is the same: measure how far something bends under your weight.' },
       ],
     },
   ],

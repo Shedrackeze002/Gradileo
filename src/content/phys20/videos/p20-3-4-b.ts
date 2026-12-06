@@ -80,6 +80,7 @@ const video: Explainer = {
   id: 'p20-3-4-b',
   lessonId: 'p20-3-4',
   title: 'Work, Part 2: Force-Displacement Graphs',
+  style: 'paper',
   thumbnailTitle: 'Force-Displacement Graphs',
   thumbnail: 'first',
   summary:
@@ -87,20 +88,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Work and Energy', title: 'Force-Displacement Graphs', subtitle: 'Work when the force changes' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Force-Displacement Graphs', md: 'An archer’s bow pulls harder the further it is drawn.', question: 'How much work goes into drawing it?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['further back', '→', 'harder pull']] },
+      ],
       lines: [
-        { say: 'Work is force times displacement. But that only works for a steady force, and many forces are not steady.', show: 'title' },
-        { say: 'The pull of a spring grows as it stretches. The push of an engine falls as a car speeds up. For forces like these, you need a graph.' },
+        { say: 'An archer draws a bow. At first the string is easy to pull, but it gets harder and harder the further it goes back.', show: 'hook' },
+        { say: 'So the force is not one steady value.', show: 'x' },
+        { say: 'How can we find the work done, when the force keeps changing?', show: 'hook.question' },
+        { say: 'F times d works only for a steady force. By the end of this video, you will be able to find the work for a force that changes, straight from a graph.' },
       ],
     },
     {
       chapter: 'A steady force',
       layout: 'split',
       leftWidth: 640,
-      left: [steady],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'a steady force' }, steady],
       right: [{ kind: 'math', id: 's', size: 'md', lines: ['W = Fd', 'W = 30 \\times 6 = \\opp{180\\ \\text{J}}', '\\thc{W = \\text{area under the graph}}'] }],
       lines: [
-        { say: 'Start with a steady force. A cart is pushed with 30 newtons. The graph above the track shows the force against the displacement, and for a steady force it is a level line.', show: ['steady', 'steady.graph'], play: 'steady.ready' },
+        { say: 'Start with a steady force. A cart is pushed with 30 newtons. The graph above the track shows the force against the displacement, and for a steady force it is a level line.', show: ['step', 'steady', 'steady.graph'], play: 'steady.ready' },
         { say: 'Watch the graph as the cart moves six metres. The shaded area under the line grows with every metre.', play: 'steady.go' },
         { say: 'The work is F times d: 30 times six, which is 180 joules. And that is the area of the shaded rectangle. Its height is the force, and its width is the displacement.', show: ['s.0', 's.1'] },
         { say: 'This idea holds for a graph of any shape. The work done by a force is the area under its force-displacement graph.', show: 's.2' },
@@ -110,10 +116,10 @@ const video: Explainer = {
       chapter: 'A force that changes',
       layout: 'split',
       leftWidth: 640,
-      left: [first],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'a force that changes' }, first],
       right: [{ kind: 'math', id: 'f', size: 'md', lines: ['40 \\times 4 = 160\\ \\text{J}', '\\tfrac{1}{2} \\times 4 \\times 40 = 80\\ \\text{J}', 'W = 160 + 80 = \\opp{240\\ \\text{J}}'] }],
       lines: [
-        { say: 'Here is a force that changes. It is a steady forty newtons for the first four metres. Then it falls steadily to zero over the next four.', show: ['first', 'first.graph'], play: 'first.ready' },
+        { say: 'Here is a force that changes. It is a steady forty newtons for the first four metres. Then it falls steadily to zero over the next four.', show: ['step', 'first', 'first.graph'], play: 'first.ready' },
         { say: 'Over the first four metres, the area is a rectangle: forty times four, which is 160 joules.', show: 'f.0', play: 'first.level' },
         { say: 'Now the force fades. Watch the arrow on the cart shrink as the point slides down the graph.', play: 'first.falls' },
         { say: 'This part of the area is a triangle. Half its base times its height is one half, times four, times forty: 80 joules.', show: 'f.1' },
@@ -124,7 +130,7 @@ const video: Explainer = {
       chapter: 'Three parts, and the average force',
       layout: 'split',
       leftWidth: 640,
-      left: [second],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'three parts, and the average force' }, second],
       right: [
         {
           kind: 'math',
@@ -134,7 +140,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'This force rises, stays steady, and then falls to zero. Split the area into three simple shapes.', show: ['second', 'second.graph'], play: 'second.ready' },
+        { say: 'This force rises, stays steady, and then falls to zero. Split the area into three simple shapes.', show: ['step', 'second', 'second.graph'], play: 'second.ready' },
         { say: 'From zero to two metres, the area is a trapezoid. Half the sum of the two sides, times the width: one half, times eighty, times two, is 80 joules.', show: 't.0', play: 'second.rises' },
         { say: 'From two to six metres, it is a rectangle: sixty times four is 240 joules.', show: 't.1', play: 'second.level' },
         { say: 'From six to ten metres, it is a triangle: one half, times four, times sixty, is 120 joules.', show: 't.2', play: 'second.falls' },
@@ -146,10 +152,10 @@ const video: Explainer = {
       chapter: 'A spring gives a triangle',
       layout: 'split',
       leftWidth: 640,
-      left: [spring],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'a spring gives a triangle' }, spring],
       right: [{ kind: 'math', id: 'k', size: 'md', lines: ['W = \\tfrac{1}{2} \\times \\text{base} \\times \\text{height}', 'W = \\tfrac{1}{2} \\times 0.2 \\times 50 = \\opp{5\\ \\text{J}}'] }],
       lines: [
-        { say: 'One shape matters more than any other. Stretch a spring slowly, and the pull you need starts at zero and grows steadily.', show: ['spring', 'spring.graph'] },
+        { say: 'One shape matters more than any other. Stretch a spring slowly, and the pull you need starts at zero and grows steadily.', show: ['step', 'spring', 'spring.graph'] },
         { say: 'Watch the graph. It is a straight line from the origin, so the area under it is a triangle.', play: 'spring.stretch' },
         { say: 'The work done is half the base times the height: one half, times 0.2 metres, times fifty newtons, is five joules. That work is now stored in the spring, and it is where the next lesson begins.', show: ['k.0', 'k.1'] },
       ],
@@ -173,26 +179,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The work done by a force is the **area under its force-displacement graph**',
-            'Split the area into rectangles, triangles and trapezoids, and add them',
-            'Average force $=$ work $\\div$ displacement',
-            'A force that rises steadily from zero, like the pull on a spring, gives a **triangle**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'work', on: true }, '=', 'area under the graph'],
+            ['rectangles', '+', 'triangles', '+', 'trapezoids'],
+            ['average force', '=', 'work ÷ displacement'],
+            ['spring', '→', 'a triangle'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. The work done by a force is the area under its force-displacement graph.', show: 'sum.0' },
-        { say: 'Split the area into rectangles, triangles and trapezoids, and add them.', show: 'sum.1' },
-        { say: 'The average force is the work divided by the displacement.', show: 'sum.2' },
-        { say: 'And a force that rises steadily from zero, like the pull on a spring, gives a triangle.', show: 'sum.3' },
+        { say: 'So, to recap. The work done by a force is the area under its force-displacement graph.', show: ['step', 'recap.0'] },
+        { say: 'Split the area into rectangles, triangles and trapezoids, and add them.', show: 'recap.1' },
+        { say: 'The average force is the work divided by the displacement.', show: 'recap.2' },
+        { say: 'And a force that rises steadily from zero, like the pull on a spring, gives a triangle.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the bow',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the bow', md: 'The work is the area under the graph.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['force rises from zero', '→', 'a triangle'], ['work', '=', '½', '×', 'F × d']] },
+      ],
+      lines: [
+        { say: 'Now back to the bow. If the pull rises steadily from zero as the string goes back, the graph is a straight line, and the area under it is a triangle.', show: ['end', 'ans.0'] },
+        { say: 'So the work is one half of the final force, times the distance the string was drawn. Real bows do not rise in a perfectly straight line, but the area under the graph still gives the work.', show: 'ans.1' },
+        { say: 'That work is stored in the bent bow, and when the archer lets go, most of it goes into the arrow.' },
       ],
     },
   ],

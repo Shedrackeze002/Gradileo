@@ -88,24 +88,30 @@ const video: Explainer = {
   id: 'p20-4-5',
   lessonId: 'p20-4-5',
   title: 'Reflection and Echoes',
+  style: 'paper',
   thumbnail: 'fixed',
   summary:
     'What does a wave do when it reaches the end of its medium? Watch a pulse come back upside down from a fixed end, the same way up from a free end, and split in two at a join with a heavier rope. Then use d = vt ÷ 2 to find distances and times from echoes.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Oscillations and Waves', title: 'Reflection and Echoes', subtitle: 'When a wave meets a barrier' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Reflection and Echoes', md: 'Bats hunt moths in total darkness.', question: 'How do they find a moth they cannot see?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['a click', '→', 'an echo', '→', 'a moth']] },
+      ],
       lines: [
-        { say: 'Shout towards a cliff, and a moment later the cliff shouts back. The sound did not stop at the rock. It turned round.', show: 'title' },
-        { say: 'This lesson is about what a wave does when it reaches the end of its medium, and how to measure distances with an echo.' },
+        { say: 'On a summer night, bats catch moths in the dark, often far too dark to see anything.', show: 'hook' },
+        { say: 'They swoop and turn and snatch insects out of the air, without bumping into trees or each other.', show: 'x' },
+        { say: 'How do they find a moth that they cannot see?', show: 'hook.question' },
+        { say: 'The answer is about what happens when a wave meets something in its way. By the end of this video, you will know how waves reflect, and how to turn an echo into a distance.' },
       ],
     },
     {
       chapter: 'A fixed end',
       layout: 'center',
-      main: [fixed],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a fixed end' }, fixed],
       lines: [
-        { say: 'Send a single pulse along a rope that is tied to a wall. This pulse is a crest: the rope is lifted above its rest position.', show: 'fixed', play: 'fixed.in', playDelay: 3 },
+        { say: 'Send a single pulse along a rope that is tied to a wall. This pulse is a crest: the rope is lifted above its rest position.', show: ['step', 'fixed'], play: 'fixed.in', playDelay: 3 },
         { say: "Stop it as the crest arrives. The rope pulls up on the wall. So, by Newton's third law, the wall pulls down on the rope.", show: 'fixed.pull' },
         { say: 'That downward pull sends a pulse back along the rope. Look at which way up it is.', hide: 'fixed.pull', play: 'fixed.turn' },
         { say: 'The crest came back as a trough. This is reflection, and at a fixed end, a pulse is reflected inverted.', play: 'fixed.back' },
@@ -114,9 +120,9 @@ const video: Explainer = {
     {
       chapter: 'A free end',
       layout: 'center',
-      main: [ends],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a free end' }, ends],
       lines: [
-        { say: 'Now let the end of the rope move. The lower rope ends in a ring, which slides freely up and down a pole. Send the same crest along both ropes.', show: 'ends', play: 'ends.in', playDelay: 7 },
+        { say: 'Now let the end of the rope move. The lower rope ends in a ring, which slides freely up and down a pole. Send the same crest along both ropes.', show: ['step', 'ends'], play: 'ends.in', playDelay: 7 },
         { say: 'Nothing holds the free end down. The crest flicks it upwards, to twice the height of the pulse.', show: 'ends.sum' },
         { say: 'And that upward flick sends back a crest. At a free end, a pulse is reflected the same way up.', hide: 'ends.sum', play: 'ends.back' },
         { say: 'Both pulses come back at the same speed as before, because they are still in the same rope.' },
@@ -125,9 +131,9 @@ const video: Explainer = {
     {
       chapter: 'A join',
       layout: 'center',
-      main: [join],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a join' }, join],
       lines: [
-        { say: 'Most barriers are neither fixed nor free. Tie the light rope to a heavier one, where a pulse travels at only half the speed.', show: ['join', 'join.speed'], play: 'join.in', playDelay: 4 },
+        { say: 'Most barriers are neither fixed nor free. Tie the light rope to a heavier one, where a pulse travels at only half the speed.', show: ['step', 'join', 'join.speed'], play: 'join.in', playDelay: 4 },
         { say: 'At the join, both things happen at once. Part of the pulse goes on into the heavy rope, and part of it is reflected.', play: 'join.on' },
         { say: 'The reflected part is inverted, because the heavy rope acts partly like a fixed end. Here, a crest of three centimetres sends on a crest of two, and sends back a trough of one.', show: 'join.heights' },
       ],
@@ -135,9 +141,9 @@ const video: Explainer = {
     {
       chapter: 'Echoes',
       layout: 'center',
-      main: [cliff, { kind: 'math', id: 'e', size: 'md', lines: ['vt = 340 \\times 1.5 = \\thc{510\\ \\text{m}}\\ \\text{(there and back)}', '\\brand{d = \\dfrac{vt}{2}} = \\dfrac{510}{2} = \\good{255\\ \\text{m}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'echoes' }, cliff, { kind: 'math', id: 'e', size: 'md', lines: ['vt = 340 \\times 1.5 = \\thc{510\\ \\text{m}}\\ \\text{(there and back)}', '\\brand{d = \\dfrac{vt}{2}} = \\dfrac{510}{2} = \\good{255\\ \\text{m}}'] }],
       lines: [
-        { say: 'An echo is a reflected sound. A hiker shouts towards a cliff, and hears the echo 1.5 seconds later. How far away is the cliff?', show: ['cliff', 'cliff.front', 'cliff.clock'], play: 'cliff.go', playDelay: 6 },
+        { say: 'An echo is a reflected sound. A hiker shouts towards a cliff, and hears the echo 1.5 seconds later. How far away is the cliff?', show: ['step', 'cliff', 'cliff.front', 'cliff.clock'], play: 'cliff.go', playDelay: 6 },
         { say: 'Sound travels at 340 metres per second in the air. So in 1.5 seconds it travelled 340 times 1.5, which is 510 metres.', show: 'e.0' },
         { say: 'But that is the distance there and back. The cliff is half as far away: 255 metres. For an echo, the distance is the speed times the time, over two.', show: 'e.1' },
       ],
@@ -145,9 +151,9 @@ const video: Explainer = {
     {
       chapter: 'The time for an echo',
       layout: 'center',
-      main: [wall, { kind: 'math', id: 't', size: 'md', lines: ['2 \\times 85 = \\thc{170\\ \\text{m}} \\qquad t = \\dfrac{170}{340} = \\good{0.50\\ \\text{s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the time for an echo' }, wall, { kind: 'math', id: 't', size: 'md', lines: ['2 \\times 85 = \\thc{170\\ \\text{m}} \\qquad t = \\dfrac{170}{340} = \\good{0.50\\ \\text{s}}'] }],
       lines: [
-        { say: 'Now the other way round. A student claps, 85 metres from a large wall. How long is it before the echo comes back?', show: 'wall' },
+        { say: 'Now the other way round. A student claps, 85 metres from a large wall. How long is it before the echo comes back?', show: ['step', 'wall'] },
         { say: 'The sound has to go there and back: two times 85 is 170 metres. The time is that distance over the speed: 170 over 340, which is 0.50 seconds.', show: 't.0' },
         { say: 'Check it against the clap itself.', show: ['wall.front', 'wall.clock'], play: 'wall.go', playDelay: 1 },
       ],
@@ -155,9 +161,9 @@ const video: Explainer = {
     {
       chapter: 'Echo sounding',
       layout: 'center',
-      main: [sea, { kind: 'math', id: 's', size: 'md', lines: ['80\\ \\text{ms} = 0.080\\ \\text{s} \\qquad vt = 1500 \\times 0.080 = \\thc{120\\ \\text{m}}', 'd = \\dfrac{vt}{2} = \\dfrac{120}{2} = \\good{60\\ \\text{m}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'echo sounding' }, sea, { kind: 'math', id: 's', size: 'md', lines: ['80\\ \\text{ms} = 0.080\\ \\text{s} \\qquad vt = 1500 \\times 0.080 = \\thc{120\\ \\text{m}}', 'd = \\dfrac{vt}{2} = \\dfrac{120}{2} = \\good{60\\ \\text{m}}'] }],
       lines: [
-        { say: 'Ships measure the depth of the sea in the same way. A pulse of sound is sent straight down, and its echo from the sea bed returns 80 milliseconds later.', show: ['sea', 'sea.front', 'sea.clock'], play: 'sea.go', playDelay: 7 },
+        { say: 'Ships measure the depth of the sea in the same way. A pulse of sound is sent straight down, and its echo from the sea bed returns 80 milliseconds later.', show: ['step', 'sea', 'sea.front', 'sea.clock'], play: 'sea.go', playDelay: 7 },
         { say: 'First change the units: 80 milliseconds is 0.080 seconds. Sound travels at 1,500 metres per second in sea water, so the pulse travelled 120 metres, down and back.', show: 's.0' },
         { say: 'Halve it: the sea is 60 metres deep. Forgetting to halve is the commonest mistake with echoes.', show: 's.1' },
       ],
@@ -181,26 +187,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'At a **fixed end**, a pulse is reflected **inverted**',
-            'At a **free end**, it is reflected **the same way up**',
-            'At a join, part of the pulse goes on and part is reflected',
-            'Echo: $d = \\dfrac{vt}{2}$, because the sound goes there **and back**',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['fixed end', '→', 'reflected inverted'],
+            ['free end', '→', 'same way up'],
+            ['a join', '→', 'part on', '·', 'part back'],
+            [{ text: 'echo', on: true }, '→', 'd = v t ÷ 2'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. At a fixed end, a pulse is reflected inverted.', show: 'sum.0' },
-        { say: 'At a free end, it is reflected the same way up.', show: 'sum.1' },
-        { say: 'At a join, part of the pulse goes on, and part is reflected.', show: 'sum.2' },
-        { say: 'And for an echo, the distance is the speed times the time, over two, because the sound goes there and back.', show: 'sum.3' },
+        { say: 'So, to recap. At a fixed end, a pulse is reflected inverted.', show: ['step', 'recap.0'] },
+        { say: 'At a free end, it is reflected the same way up.', show: 'recap.1' },
+        { say: 'At a join, part of the pulse goes on, and part is reflected.', show: 'recap.2' },
+        { say: 'And for an echo, the distance is the speed times the time, over two, because the sound goes there and back.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the bats',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the bats', md: 'They listen for echoes.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['distance', '=', 'v t ÷ 2'], ['echo after 0.01 s', '→', { text: 'about 1.7 m', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the bats. A bat sends out short, high-pitched calls, and listens for the echoes that bounce back from anything in front of it.', show: ['end', 'ans.0'] },
+        { say: 'The time for the echo gives the distance: the speed of sound times the time, over two. An echo that comes back after a hundredth of a second means the moth is about one point seven metres away.', show: 'ans.1' },
+        { say: 'The bat calls faster and faster as it closes in, sometimes up to two hundred calls a second just before the catch. This way of finding things is called echolocation.' },
       ],
     },
   ],
