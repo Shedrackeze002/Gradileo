@@ -18624,7 +18624,7 @@
   "c30-3-5": {
     "lessonId": "c30-3-5",
     "title": "Addition, Substitution and Elimination, Part 1: Addition Reactions",
-    "duration": 298,
+    "duration": 299,
     "voice": "af_heart",
     "chapters": [
       {
@@ -18633,37 +18633,41 @@
       },
       {
         "title": "What addition is",
-        "t": 44.492
+        "t": 28.064
       },
       {
         "title": "Ethene and bromine",
-        "t": 73.916
+        "t": 57.488
       },
       {
         "title": "Addition, up close",
-        "t": 118.118
+        "t": 101.69
       },
       {
         "title": "Four small molecules",
-        "t": 149.719
+        "t": 133.291
       },
       {
         "title": "The bromine water test",
-        "t": 200.259
+        "t": 183.831
       },
       {
         "title": "Your turn",
-        "t": 225.528
+        "t": 209.1
       },
       {
-        "title": "Summary",
-        "t": 258.296
+        "title": "Recap",
+        "t": 241.868
+      },
+      {
+        "title": "Back to the margarine",
+        "t": 275.3
       }
     ],
     "cues": [
       {
         "id": "c30-3-5:q",
-        "t": 233.606,
+        "t": 217.178,
         "prompt": "Propene, $\\ce{CH2=CH-CH3}$, reacts with chlorine, $\\ce{Cl2}$. Which is the organic product?",
         "choices": [
           "$\\ce{CH3-CCl2-CH3}$",
@@ -18679,7 +18683,7 @@
   "c30-3-5-b": {
     "lessonId": "c30-3-5",
     "title": "Addition, Substitution and Elimination, Part 2: Where the Hydrogen Goes",
-    "duration": 316,
+    "duration": 334,
     "voice": "af_heart",
     "chapters": [
       {
@@ -18688,41 +18692,45 @@
       },
       {
         "title": "Two possible products",
-        "t": 25.431
+        "t": 25.673
       },
       {
         "title": "The rule",
-        "t": 71.648
+        "t": 71.89
       },
       {
         "title": "The rule, up close",
-        "t": 109.504
+        "t": 109.746
       },
       {
         "title": "Water, and alike carbons",
-        "t": 139.347
+        "t": 139.589
       },
       {
         "title": "Alkynes add twice",
-        "t": 178.112
+        "t": 178.954
       },
       {
         "title": "Adding twice, up close",
-        "t": 204.107
+        "t": 204.949
       },
       {
         "title": "Your turn",
-        "t": 241.623
+        "t": 242.465
       },
       {
-        "title": "Summary",
-        "t": 278.886
+        "title": "Recap",
+        "t": 279.728
+      },
+      {
+        "title": "Back to propene",
+        "t": 311.852
       }
     ],
     "cues": [
       {
         "id": "c30-3-5-b:q",
-        "t": 256.129,
+        "t": 256.971,
         "prompt": "But-1-ene, $\\ce{CH2=CH-CH2-CH3}$, reacts with hydrogen bromide. When the two carbons of the double bond differ, the hydrogen atom adds to the carbon that already has more hydrogen atoms. Name the organic product.",
         "choices": [
           "1-bromobutane",
@@ -18738,7 +18746,7 @@
   "c30-3-5-c": {
     "lessonId": "c30-3-5",
     "title": "Addition, Substitution and Elimination, Part 3: Substitution and Elimination",
-    "duration": 331,
+    "duration": 347,
     "voice": "af_heart",
     "chapters": [
       {
@@ -18747,41 +18755,45 @@
       },
       {
         "title": "Substitution",
-        "t": 22.097
+        "t": 19.734
       },
       {
         "title": "Substitution, up close",
-        "t": 71.441
+        "t": 69.078
       },
       {
         "title": "Haloalkanes and benzene",
-        "t": 105.141
+        "t": 102.778
       },
       {
         "title": "Elimination",
-        "t": 137.617
+        "t": 135.254
       },
       {
         "title": "Elimination, up close",
-        "t": 177.421
+        "t": 175.058
       },
       {
         "title": "Substitution or elimination?",
-        "t": 201.562
+        "t": 199.199
       },
       {
         "title": "Your turn",
-        "t": 244.791
+        "t": 242.428
       },
       {
-        "title": "Summary",
-        "t": 283.433
+        "title": "Recap",
+        "t": 281.07
+      },
+      {
+        "title": "Back to methane",
+        "t": 323.202
       }
     ],
     "cues": [
       {
         "id": "c30-3-5-c:q",
-        "t": 259.052,
+        "t": 256.689,
         "prompt": "1-Bromobutane, $\\ce{CH3-CH2-CH2-CH2Br}$, is heated with hydroxide ions dissolved in ethanol. What type of reaction happens, and what is the organic product?",
         "choices": [
           "Elimination; but-1-ene",
@@ -18797,7 +18809,7 @@
   "c30-3-5-d": {
     "lessonId": "c30-3-5",
     "title": "Addition, Substitution and Elimination, Part 4: Telling Them Apart and Predicting Products",
-    "duration": 315,
+    "duration": 329,
     "voice": "af_heart",
     "chapters": [
       {
@@ -18806,37 +18818,41 @@
       },
       {
         "title": "Count, then look at the bonds",
-        "t": 23.139
+        "t": 23.61
       },
       {
         "title": "All three, up close",
-        "t": 64.314
+        "t": 64.785
       },
       {
         "title": "Classify three reactions",
-        "t": 114.995
+        "t": 115.466
       },
       {
         "title": "Predicting a product",
-        "t": 155.631
+        "t": 156.102
       },
       {
         "title": "Working backwards",
-        "t": 203.372
+        "t": 203.843
       },
       {
         "title": "Your turn",
-        "t": 237.758
+        "t": 238.229
       },
       {
-        "title": "Summary",
-        "t": 272.077
+        "title": "Recap",
+        "t": 272.548
+      },
+      {
+        "title": "Back to the three kinds",
+        "t": 309.626
       }
     ],
     "cues": [
       {
         "id": "c30-3-5-d:q",
-        "t": 246.818,
+        "t": 247.289,
         "prompt": "Which reactants form 1,2-dibromobutane, $\\ce{CH2Br-CHBr-CH2-CH3}$, in an addition reaction?",
         "choices": [
           "But-2-ene and bromine",
@@ -18852,7 +18868,7 @@
   "c30-3-6": {
     "lessonId": "c30-3-6",
     "title": "Esterification and Polymerisation, Part 1: Esterification",
-    "duration": 249,
+    "duration": 262,
     "voice": "af_heart",
     "chapters": [
       {
@@ -18861,37 +18877,41 @@
       },
       {
         "title": "Esterification",
-        "t": 25.663
+        "t": 23.273
       },
       {
         "title": "Which atoms leave",
-        "t": 53.418
+        "t": 51.028
       },
       {
         "title": "The ester",
-        "t": 84.094
+        "t": 81.704
       },
       {
         "title": "Esterification, up close",
-        "t": 112.18
+        "t": 109.79
       },
       {
         "title": "In the laboratory",
-        "t": 140.2
+        "t": 137.81
       },
       {
         "title": "Your turn",
-        "t": 175.959
+        "t": 173.569
       },
       {
-        "title": "Summary",
-        "t": 212.074
+        "title": "Recap",
+        "t": 209.684
+      },
+      {
+        "title": "Back to the banana",
+        "t": 243.725
       }
     ],
     "cues": [
       {
         "id": "c30-3-6:q",
-        "t": 187.851,
+        "t": 185.461,
         "prompt": "Propanoic acid, $\\ce{C3H6O2}$, reacts with ethanol, $\\ce{C2H6O}$, to form an ester and water. What is the molecular formula of the ester?",
         "choices": [
           "$\\ce{C5H12O3}$",
@@ -18907,7 +18927,7 @@
   "c30-3-6-b": {
     "lessonId": "c30-3-6",
     "title": "Esterification and Polymerisation, Part 2: Naming Esters",
-    "duration": 265,
+    "duration": 283,
     "voice": "af_heart",
     "chapters": [
       {
@@ -18916,37 +18936,41 @@
       },
       {
         "title": "Two words",
-        "t": 24.075
+        "t": 24.606
       },
       {
         "title": "Methyl propanoate",
-        "t": 58.972
+        "t": 59.503
       },
       {
         "title": "The order of the words",
-        "t": 92.401
+        "t": 92.932
       },
       {
         "title": "Back to the acid and alcohol",
-        "t": 135.822
+        "t": 136.353
       },
       {
         "title": "Ethyl methanoate, made",
-        "t": 177.539
+        "t": 178.67
       },
       {
         "title": "Your turn",
-        "t": 197.104
+        "t": 198.235
       },
       {
-        "title": "Summary",
-        "t": 229.207
+        "title": "Recap",
+        "t": 230.338
+      },
+      {
+        "title": "Back to the pineapple",
+        "t": 260.901
       }
     ],
     "cues": [
       {
         "id": "c30-3-6-b:q",
-        "t": 206.221,
+        "t": 207.352,
         "prompt": "Which carboxylic acid and which alcohol react to make propyl ethanoate?",
         "choices": [
           "Ethanoic acid and propan‑1‑ol",
@@ -18962,7 +18986,7 @@
   "c30-3-6-c": {
     "lessonId": "c30-3-6",
     "title": "Esterification and Polymerisation, Part 3: Addition Polymers",
-    "duration": 262,
+    "duration": 282,
     "voice": "af_heart",
     "chapters": [
       {
@@ -18971,41 +18995,45 @@
       },
       {
         "title": "Polymers and monomers",
-        "t": 20.054
+        "t": 23.672
       },
       {
         "title": "Poly(ethene)",
-        "t": 40.648
+        "t": 44.266
       },
       {
         "title": "Poly(ethene), up close",
-        "t": 84.941
+        "t": 88.559
       },
       {
         "title": "Common addition polymers",
-        "t": 105.994
+        "t": 109.612
       },
       {
         "title": "Poly(propene)",
-        "t": 136.264
+        "t": 139.882
       },
       {
         "title": "The double bond does not stay",
-        "t": 168.873
+        "t": 172.491
       },
       {
         "title": "Your turn",
-        "t": 194.172
+        "t": 197.79
       },
       {
-        "title": "Summary",
-        "t": 226.929
+        "title": "Recap",
+        "t": 230.547
+      },
+      {
+        "title": "Back to the bag",
+        "t": 260.667
       }
     ],
     "cues": [
       {
         "id": "c30-3-6-c:q",
-        "t": 202.918,
+        "t": 206.536,
         "prompt": "A segment of a polymer chain is $\\ce{-CH2-CHCl-CH2-CHCl-CH2-CHCl-{}}$. Which monomer was it made from?",
         "choices": [
           "$\\ce{CH3-CH2Cl}$",
@@ -19021,7 +19049,7 @@
   "c30-3-6-d": {
     "lessonId": "c30-3-6",
     "title": "Esterification and Polymerisation, Part 4: Condensation Polymers",
-    "duration": 298,
+    "duration": 319,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19030,41 +19058,45 @@
       },
       {
         "title": "Two reacting groups",
-        "t": 17.918
+        "t": 22.392
       },
       {
         "title": "A polyester, up close",
-        "t": 63.315
+        "t": 67.789
       },
       {
         "title": "Polyesters, nylon and nature",
-        "t": 90.203
+        "t": 94.677
       },
       {
         "title": "Finding the monomers",
-        "t": 127.906
+        "t": 132.38
       },
       {
         "title": "Addition or condensation?",
-        "t": 158.098
+        "t": 162.572
       },
       {
         "title": "Counting units",
-        "t": 190.132
+        "t": 194.606
       },
       {
         "title": "Your turn",
-        "t": 224.389
+        "t": 228.863
       },
       {
-        "title": "Summary",
-        "t": 258.69
+        "title": "Recap",
+        "t": 263.164
+      },
+      {
+        "title": "Back to the shirt",
+        "t": 298.715
       }
     ],
     "cues": [
       {
         "id": "c30-3-6-d:q",
-        "t": 237.191,
+        "t": 241.665,
         "prompt": "Hexane-1,6-diamine, $\\ce{H2N-(CH2)6-NH2}$, and hexanedioic acid, $\\ce{HOOC-(CH2)4-COOH}$, link into long chains (nylon). What kind of polymer forms?",
         "choices": [
           "An addition polymer; no other product forms",
@@ -19080,7 +19112,7 @@
   "c30-3-7": {
     "lessonId": "c30-3-7",
     "title": "Fossil Fuels and Combustion, Part 1: Fractional Distillation",
-    "duration": 300,
+    "duration": 320,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19089,37 +19121,41 @@
       },
       {
         "title": "Fossil fuels",
-        "t": 22.807
+        "t": 24.314
       },
       {
         "title": "The fractionating column",
-        "t": 63.033
+        "t": 64.54
       },
       {
         "title": "Small molecules boil first",
-        "t": 124.858
+        "t": 126.365
       },
       {
         "title": "The fractions",
-        "t": 165.753
+        "t": 167.26
       },
       {
         "title": "Where does it collect?",
-        "t": 201.204
+        "t": 202.711
       },
       {
         "title": "Your turn",
-        "t": 237.726
+        "t": 239.233
       },
       {
-        "title": "Summary",
-        "t": 264.421
+        "title": "Recap",
+        "t": 265.928
+      },
+      {
+        "title": "Back to the crude oil",
+        "t": 294.962
       }
     ],
     "cues": [
       {
         "id": "c30-3-7:q",
-        "t": 247.502,
+        "t": 249.009,
         "prompt": "In a fractionating column, where are the fractions with the lowest boiling points collected?",
         "choices": [
           "At the top, where the column is coolest",
@@ -19135,7 +19171,7 @@
   "c30-3-7-b": {
     "lessonId": "c30-3-7",
     "title": "Fossil Fuels and Combustion, Part 2: Cracking",
-    "duration": 232,
+    "duration": 252,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19144,33 +19180,37 @@
       },
       {
         "title": "Cracking",
-        "t": 18.338
+        "t": 21.809
       },
       {
         "title": "Cracking, up close",
-        "t": 58.718
+        "t": 62.189
       },
       {
         "title": "Atoms are conserved",
-        "t": 88.526
+        "t": 91.997
       },
       {
         "title": "A missing product",
-        "t": 120.15
+        "t": 123.621
       },
       {
         "title": "Your turn",
-        "t": 158
+        "t": 161.471
       },
       {
-        "title": "Summary",
-        "t": 195.93
+        "title": "Recap",
+        "t": 199.401
+      },
+      {
+        "title": "Back to the refinery",
+        "t": 230.693
       }
     ],
     "cues": [
       {
         "id": "c30-3-7-b:q",
-        "t": 170.273,
+        "t": 173.744,
         "prompt": "Cracking breaks a large alkane into smaller molecules: $\\ce{C16H34 -> C10H22 + 2X}$. What is the formula of X?",
         "choices": [
           "$\\ce{C6H12}$",
@@ -19186,7 +19226,7 @@
   "c30-3-7-c": {
     "lessonId": "c30-3-7",
     "title": "Fossil Fuels and Combustion, Part 3: Combustion Equations",
-    "duration": 274,
+    "duration": 292,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19195,37 +19235,41 @@
       },
       {
         "title": "Complete and incomplete",
-        "t": 20.597
+        "t": 20.388
       },
       {
         "title": "Complete combustion, up close",
-        "t": 50.335
+        "t": 50.126
       },
       {
         "title": "Burning octane",
-        "t": 71.461
+        "t": 71.252
       },
       {
         "title": "Burning an alcohol",
-        "t": 116.617
+        "t": 116.408
       },
       {
         "title": "Incomplete combustion",
-        "t": 160.044
+        "t": 159.835
       },
       {
         "title": "Your turn",
-        "t": 193.679
+        "t": 193.47
       },
       {
-        "title": "Summary",
-        "t": 240.58
+        "title": "Recap",
+        "t": 240.371
+      },
+      {
+        "title": "Back to the two flames",
+        "t": 267.344
       }
     ],
     "cues": [
       {
         "id": "c30-3-7-c:q",
-        "t": 210.328,
+        "t": 210.119,
         "prompt": "Ethane burns in a limited supply of oxygen, forming only carbon monoxide and water: $\\ce{C2H6 + O2 -> CO + H2O}$. Which coefficients, in order, balance it with the smallest whole numbers?",
         "choices": [
           "$2,\\ 7,\\ 4,\\ 6$",
@@ -19241,7 +19285,7 @@
   "c30-3-7-d": {
     "lessonId": "c30-3-7",
     "title": "Fossil Fuels and Combustion, Part 4: Burning Fossil Fuels and the Environment",
-    "duration": 300,
+    "duration": 323,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19250,33 +19294,37 @@
       },
       {
         "title": "What burning releases",
-        "t": 22.717
+        "t": 25.542
       },
       {
         "title": "From sulfur to acid rain",
-        "t": 81.334
+        "t": 84.159
       },
       {
         "title": "Reducing the damage",
-        "t": 107.998
+        "t": 110.823
       },
       {
         "title": "Carbon dioxide from a fuel",
-        "t": 145.232
+        "t": 148.057
       },
       {
         "title": "Your turn",
-        "t": 213.815
+        "t": 216.64
       },
       {
-        "title": "Summary",
-        "t": 260.511
+        "title": "Recap",
+        "t": 263.336
+      },
+      {
+        "title": "Back to the exhaust",
+        "t": 297.704
       }
     ],
     "cues": [
       {
         "id": "c30-3-7-d:q",
-        "t": 226.719,
+        "t": 229.544,
         "prompt": "Methane burns completely: $\\ce{CH4 + 2O2 -> CO2 + 2H2O}$. What mass of carbon dioxide forms when $100\\ \\text{g}$ of methane burns? Use $M(\\ce{CH4}) = 16.05\\ \\text{g/mol}$ and $M(\\ce{CO2}) = 44.01\\ \\text{g/mol}$.",
         "choices": [
           "$36.5\\ \\text{g}$",
@@ -19292,7 +19340,7 @@
   "c30-4-1": {
     "lessonId": "c30-4-1",
     "title": "Dynamic Equilibrium, Part 1: Reversible Reactions",
-    "duration": 290,
+    "duration": 303,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19301,33 +19349,37 @@
       },
       {
         "title": "Reversible reactions",
-        "t": 32.019
+        "t": 26.248
       },
       {
         "title": "Dynamic equilibrium",
-        "t": 85.88
+        "t": 80.109
       },
       {
         "title": "Inside the tube",
-        "t": 137.995
+        "t": 132.224
       },
       {
         "title": "Three conditions",
-        "t": 179.459
+        "t": 173.688
       },
       {
         "title": "Your turn",
-        "t": 223.681
+        "t": 217.91
       },
       {
-        "title": "Summary",
-        "t": 255.617
+        "title": "Recap",
+        "t": 249.846
+      },
+      {
+        "title": "Back to the bottle",
+        "t": 277.406
       }
     ],
     "cues": [
       {
         "id": "c30-4-1:q",
-        "t": 231.324,
+        "t": 225.553,
         "prompt": "Which of these systems can reach dynamic equilibrium?",
         "choices": [
           "Water evaporating from an open beaker",
@@ -19343,7 +19395,7 @@
   "c30-4-1-b": {
     "lessonId": "c30-4-1",
     "title": "Dynamic Equilibrium, Part 2: Features of Equilibrium",
-    "duration": 283,
+    "duration": 302,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19352,37 +19404,41 @@
       },
       {
         "title": "What is true at equilibrium",
-        "t": 20.179
+        "t": 20.997
       },
       {
         "title": "Evidence that it never stops",
-        "t": 64.606
+        "t": 65.424
       },
       {
         "title": "Three kinds of equilibrium",
-        "t": 103.594
+        "t": 104.412
       },
       {
         "title": "From either side",
-        "t": 144.552
+        "t": 145.37
       },
       {
         "title": "Both sides, up close",
-        "t": 183.209
+        "t": 184.027
       },
       {
         "title": "Your turn",
-        "t": 214.926
+        "t": 215.744
       },
       {
-        "title": "Summary",
-        "t": 247.471
+        "title": "Recap",
+        "t": 248.289
+      },
+      {
+        "title": "Back to the still flask",
+        "t": 277.006
       }
     ],
     "cues": [
       {
         "id": "c30-4-1-b:q",
-        "t": 227.664,
+        "t": 228.482,
         "prompt": "A reversible reaction in a sealed flask at constant temperature has reached dynamic equilibrium. Which statement is true?",
         "choices": [
           "The forward and reverse reactions have stopped.",
@@ -19398,7 +19454,7 @@
   "c30-4-1-c": {
     "lessonId": "c30-4-1",
     "title": "Dynamic Equilibrium, Part 3: Concentration–Time Graphs",
-    "duration": 275,
+    "duration": 295,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19407,33 +19463,37 @@
       },
       {
         "title": "The position of equilibrium",
-        "t": 22.755
+        "t": 25.715
       },
       {
         "title": "What the graph records",
-        "t": 46.708
+        "t": 49.668
       },
       {
         "title": "Reading the graph",
-        "t": 78.545
+        "t": 81.505
       },
       {
         "title": "Finding the equation",
-        "t": 145.221
+        "t": 148.181
       },
       {
         "title": "Your turn",
-        "t": 206.061
+        "t": 209.021
       },
       {
-        "title": "Summary",
-        "t": 241.952
+        "title": "Recap",
+        "t": 244.912
+      },
+      {
+        "title": "Back to the graph",
+        "t": 273.065
       }
     ],
     "cues": [
       {
         "id": "c30-4-1-c:q",
-        "t": 217.119,
+        "t": 220.079,
         "prompt": "Gases A and B react in a sealed flask to form gas C. On a concentration–time graph, $[\\text{A}]$ falls from $0.80$ to $0.50\\ \\text{mol/L}$, $[\\text{B}]$ falls from $0.60$ to $0.50\\ \\text{mol/L}$, and $[\\text{C}]$ rises from $0$ to $0.20\\ \\text{mol/L}$, all levelling off at $40\\ \\text{s}$. Which equation matches?",
         "choices": [
           "$\\ce{5A + 5B <=> 2C}$",
@@ -19449,7 +19509,7 @@
   "c30-4-1-d": {
     "lessonId": "c30-4-1",
     "title": "Dynamic Equilibrium, Part 4: Rate–Time Graphs",
-    "duration": 250,
+    "duration": 267,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19458,33 +19518,37 @@
       },
       {
         "title": "Forward and reverse rates",
-        "t": 20.07
+        "t": 20.712
       },
       {
         "title": "Rates up close",
-        "t": 61.748
+        "t": 62.39
       },
       {
         "title": "Reading a rate graph",
-        "t": 95.928
+        "t": 96.57
       },
       {
         "title": "Two graphs, one story",
-        "t": 136.113
+        "t": 136.755
       },
       {
         "title": "Your turn",
-        "t": 175.961
+        "t": 176.603
       },
       {
-        "title": "Summary",
-        "t": 218.166
+        "title": "Recap",
+        "t": 218.808
+      },
+      {
+        "title": "Back to the flask",
+        "t": 243.079
       }
     ],
     "cues": [
       {
         "id": "c30-4-1-d:q",
-        "t": 193.82,
+        "t": 194.462,
         "prompt": "A sealed flask starts with reactants only. Its forward rate falls from $0.70$ and its reverse rate rises from $0$, until both are $0.25\\ \\text{mol/(L·s)}$ at $30\\ \\text{s}$. Which describes the system at $15\\ \\text{s}$?",
         "choices": [
           "Products are still forming overall: the forward rate is greater.",
@@ -19500,7 +19564,7 @@
   "c30-4-2": {
     "lessonId": "c30-4-2",
     "title": "The Equilibrium Constant, Part 1: The Equilibrium Law",
-    "duration": 292,
+    "duration": 302,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19509,37 +19573,41 @@
       },
       {
         "title": "An equilibrium, up close",
-        "t": 29.211
+        "t": 21.774
       },
       {
         "title": "Three experiments",
-        "t": 68.371
+        "t": 60.934
       },
       {
         "title": "The equilibrium law",
-        "t": 122.066
+        "t": 114.629
       },
       {
         "title": "Writing an expression",
-        "t": 155.736
+        "t": 148.299
       },
       {
         "title": "Powers, not multipliers",
-        "t": 193.221
+        "t": 185.784
       },
       {
         "title": "Your turn",
-        "t": 223.669
+        "t": 216.232
       },
       {
-        "title": "Summary",
-        "t": 260.146
+        "title": "Recap",
+        "t": 252.709
+      },
+      {
+        "title": "Back to the factory",
+        "t": 277.668
       }
     ],
     "cues": [
       {
         "id": "c30-4-2:q",
-        "t": 237.024,
+        "t": 229.587,
         "prompt": "Which is the equilibrium law expression for $\\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$?",
         "choices": [
           "$K_c = \\dfrac{[\\ce{SO3}]^2}{[\\ce{SO2}]^2[\\ce{O2}]}$",
@@ -19555,7 +19623,7 @@
   "c30-4-2-b": {
     "lessonId": "c30-4-2",
     "title": "The Equilibrium Constant, Part 2: Solids, Liquids and the Size of K",
-    "duration": 265,
+    "duration": 285,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19564,33 +19632,37 @@
       },
       {
         "title": "From either side",
-        "t": 23.346
+        "t": 24.69
       },
       {
         "title": "Pure solids and liquids",
-        "t": 58.562
+        "t": 59.906
       },
       {
         "title": "What the size of K tells you",
-        "t": 121.323
+        "t": 123.267
       },
       {
         "title": "Related equations",
-        "t": 145.756
+        "t": 147.7
       },
       {
         "title": "Your turn",
-        "t": 200.221
+        "t": 202.165
       },
       {
-        "title": "Summary",
-        "t": 234.989
+        "title": "Recap",
+        "t": 236.933
+      },
+      {
+        "title": "Back to the limestone",
+        "t": 259.516
       }
     ],
     "cues": [
       {
         "id": "c30-4-2-b:q",
-        "t": 213.028,
+        "t": 214.972,
         "prompt": "Which is the equilibrium law expression for $\\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$?",
         "choices": [
           "$K_c = \\dfrac{[\\ce{CO}][\\ce{H2}]}{[\\ce{C}][\\ce{H2O}]}$",
@@ -19606,7 +19678,7 @@
   "c30-4-2-c": {
     "lessonId": "c30-4-2",
     "title": "The Equilibrium Constant, Part 3: Calculating K with ICE Tables",
-    "duration": 305,
+    "duration": 324,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19615,37 +19687,41 @@
       },
       {
         "title": "Initial, change, equilibrium",
-        "t": 19.827
+        "t": 22.172
       },
       {
         "title": "K from equilibrium concentrations",
-        "t": 56.422
+        "t": 58.767
       },
       {
         "title": "ICE tables",
-        "t": 94.188
+        "t": 96.533
       },
       {
         "title": "Setting up the table",
-        "t": 125.038
+        "t": 127.383
       },
       {
         "title": "Solving for K",
-        "t": 178.009
+        "t": 180.354
       },
       {
         "title": "Your turn",
-        "t": 226.931
+        "t": 229.276
       },
       {
-        "title": "Summary",
-        "t": 274.985
+        "title": "Recap",
+        "t": 277.33
+      },
+      {
+        "title": "Back to the mixture",
+        "t": 301.333
       }
     ],
     "cues": [
       {
         "id": "c30-4-2-c:q",
-        "t": 245.454,
+        "t": 247.799,
         "prompt": "A sealed flask starts with $0.200\\ \\text{mol/L}$ each of $\\ce{H2}$ and $\\ce{I2}$: $\\ce{H2(g) + I2(g) <=> 2HI(g)}$. At equilibrium, $[\\ce{HI}] = 0.300\\ \\text{mol/L}$. What is $K_c$, to three significant figures?",
         "choices": [
           "$2.25$",
@@ -19661,7 +19737,7 @@
   "c30-4-2-d": {
     "lessonId": "c30-4-2",
     "title": "The Equilibrium Constant, Part 4: Working Backwards from K",
-    "duration": 293,
+    "duration": 310,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19670,33 +19746,37 @@
       },
       {
         "title": "Back to the same K",
-        "t": 20.656
+        "t": 20.98
       },
       {
         "title": "A perfect square",
-        "t": 58.716
+        "t": 59.04
       },
       {
         "title": "Taking square roots",
-        "t": 101.288
+        "t": 101.612
       },
       {
         "title": "A very small K",
-        "t": 135.172
+        "t": 135.496
       },
       {
         "title": "Your turn",
-        "t": 213.568
+        "t": 214.492
       },
       {
-        "title": "Summary",
-        "t": 261.368
+        "title": "Recap",
+        "t": 262.292
+      },
+      {
+        "title": "Back to the flask",
+        "t": 287.175
       }
     ],
     "cues": [
       {
         "id": "c30-4-2-d:q",
-        "t": 230.889,
+        "t": 231.813,
         "prompt": "$0.200\\ \\text{mol/L}$ each of $\\ce{H2}$ and $\\ce{Br2}$ are put into an empty flask at a temperature where $K_c = 16.0$ for $\\ce{H2(g) + Br2(g) <=> 2HBr(g)}$. What is the equilibrium concentration of $\\ce{HBr}$, to three significant figures?",
         "choices": [
           "$0.133\\ \\text{mol/L}$",
@@ -19712,7 +19792,7 @@
   "c30-4-3": {
     "lessonId": "c30-4-3",
     "title": "Le Châtelier's Principle, Part 1: Stress and Shift",
-    "duration": 259,
+    "duration": 266,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19721,33 +19801,37 @@
       },
       {
         "title": "Le Châtelier's principle",
-        "t": 35.036
+        "t": 26.893
       },
       {
         "title": "Changing a concentration",
-        "t": 89.731
+        "t": 81.588
       },
       {
         "title": "Adding a product, up close",
-        "t": 116.076
+        "t": 107.933
       },
       {
         "title": "Removing a product",
-        "t": 158.77
+        "t": 150.627
       },
       {
         "title": "Your turn",
-        "t": 193.806
+        "t": 185.663
       },
       {
-        "title": "Summary",
-        "t": 231.946
+        "title": "Recap",
+        "t": 223.803
+      },
+      {
+        "title": "Back to the cobalt paper",
+        "t": 244.567
       }
     ],
     "cues": [
       {
         "id": "c30-4-3:q",
-        "t": 211.423,
+        "t": 203.28,
         "prompt": "The system $\\ce{PCl5(g) <=> PCl3(g) + Cl2(g)}$ is at equilibrium. More chlorine is added at constant volume. How does the equilibrium respond, and what happens to $[\\ce{PCl5}]$?",
         "choices": [
           "Shifts right; $[\\ce{PCl5}]$ decreases.",
@@ -19763,7 +19847,7 @@
   "c30-4-3-b": {
     "lessonId": "c30-4-3",
     "title": "Le Châtelier's Principle, Part 2: Reading a Shift",
-    "duration": 268,
+    "duration": 286,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19772,33 +19856,37 @@
       },
       {
         "title": "Adding hydrogen",
-        "t": 20.295
+        "t": 22.217
       },
       {
         "title": "Adding a reactant, up close",
-        "t": 71.338
+        "t": 73.26
       },
       {
         "title": "The reaction quotient",
-        "t": 112.976
+        "t": 114.898
       },
       {
         "title": "A colour change",
-        "t": 164.325
+        "t": 166.847
       },
       {
         "title": "Your turn",
-        "t": 200.968
+        "t": 203.49
       },
       {
-        "title": "Summary",
-        "t": 236.752
+        "title": "Recap",
+        "t": 239.274
+      },
+      {
+        "title": "Back to the graph",
+        "t": 265.617
       }
     ],
     "cues": [
       {
         "id": "c30-4-3-b:q",
-        "t": 216.202,
+        "t": 218.724,
         "prompt": "The system $\\ce{Fe^3+(aq) + SCN^-(aq) <=> FeSCN^2+(aq)}$ is at equilibrium; the red colour comes from $\\ce{FeSCN^2+}$. Sodium hydroxide solution is added, which removes $\\ce{Fe^3+}$ ions as solid iron(III) hydroxide. What happens?",
         "choices": [
           "Shifts left; the red colour gets paler.",
@@ -19814,7 +19902,7 @@
   "c30-4-3-c": {
     "lessonId": "c30-4-3",
     "title": "Le Châtelier's Principle, Part 3: Volume and Pressure",
-    "duration": 254,
+    "duration": 274,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19823,33 +19911,37 @@
       },
       {
         "title": "Count the gas molecules",
-        "t": 21.478
+        "t": 22.643
       },
       {
         "title": "Squeezing a brown gas",
-        "t": 74.456
+        "t": 75.621
       },
       {
         "title": "Squeezing, up close",
-        "t": 110.786
+        "t": 111.951
       },
       {
         "title": "Changes that cause no shift",
-        "t": 151.656
+        "t": 152.821
       },
       {
         "title": "Your turn",
-        "t": 185.234
+        "t": 186.399
       },
       {
-        "title": "Summary",
-        "t": 222.74
+        "title": "Recap",
+        "t": 223.905
+      },
+      {
+        "title": "Back to the syringe",
+        "t": 251.521
       }
     ],
     "cues": [
       {
         "id": "c30-4-3-c:q",
-        "t": 199.29,
+        "t": 200.455,
         "prompt": "The system $\\ce{C(s) + H2O(g) <=> CO(g) + H2(g)}$ is at equilibrium in a closed container. The volume of the container is decreased. How does the equilibrium respond?",
         "choices": [
           "Shifts right, towards the side with more gas molecules.",
@@ -19865,7 +19957,7 @@
   "c30-4-3-d": {
     "lessonId": "c30-4-3",
     "title": "Le Châtelier's Principle, Part 4: Temperature, K and Catalysts",
-    "duration": 331,
+    "duration": 349,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19874,37 +19966,41 @@
       },
       {
         "title": "Energy as a reactant or product",
-        "t": 26.32
+        "t": 24.799
       },
       {
         "title": "Heating, up close",
-        "t": 90.346
+        "t": 89.425
       },
       {
         "title": "Cooling, up close",
-        "t": 130.13
+        "t": 129.209
       },
       {
         "title": "Temperature changes K",
-        "t": 170.103
+        "t": 169.182
       },
       {
         "title": "Catalysts",
-        "t": 208.453
+        "t": 208.132
       },
       {
         "title": "Your turn",
-        "t": 248.867
+        "t": 248.546
       },
       {
-        "title": "Summary",
-        "t": 294.993
+        "title": "Recap",
+        "t": 294.672
+      },
+      {
+        "title": "Back to the brown gas",
+        "t": 324.001
       }
     ],
     "cues": [
       {
         "id": "c30-4-3-d:q",
-        "t": 268.846,
+        "t": 268.525,
         "prompt": "For $\\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$, $K_c$ is $2.5 \\times 10^{3}$ at $300^\\circ\\text{C}$ and $34$ at $500^\\circ\\text{C}$ (values for this question). Is the forward reaction exothermic or endothermic?",
         "choices": [
           "Endothermic: $K_c$ falls as the temperature rises.",
@@ -19920,7 +20016,7 @@
   "c30-4-4": {
     "lessonId": "c30-4-4",
     "title": "Brønsted–Lowry Acids and Bases, Part 1: Proton Donors and Acceptors",
-    "duration": 271,
+    "duration": 282,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19929,37 +20025,41 @@
       },
       {
         "title": "A hydrogen ion is a proton",
-        "t": 33.535
+        "t": 27.835
       },
       {
         "title": "Donors and acceptors",
-        "t": 80.54
+        "t": 74.84
       },
       {
         "title": "A proton changes hands, up close",
-        "t": 119.576
+        "t": 113.876
       },
       {
         "title": "The hydronium ion",
-        "t": 149.862
+        "t": 144.162
       },
       {
         "title": "Ammonia in water",
-        "t": 174.945
+        "t": 169.245
       },
       {
         "title": "Your turn",
-        "t": 208.232
+        "t": 202.532
       },
       {
-        "title": "Summary",
-        "t": 242.441
+        "title": "Recap",
+        "t": 236.741
+      },
+      {
+        "title": "Back to the white smoke",
+        "t": 258.898
       }
     ],
     "cues": [
       {
         "id": "c30-4-4:q",
-        "t": 218.762,
+        "t": 213.062,
         "prompt": "In the reaction $\\ce{HNO2(aq) + NH3(aq) <=> NO2^-(aq) + NH4^+(aq)}$, which particle is the Brønsted–Lowry base?",
         "choices": [
           "$\\ce{HNO2}$",
@@ -19975,7 +20075,7 @@
   "c30-4-4-b": {
     "lessonId": "c30-4-4",
     "title": "Brønsted–Lowry Acids and Bases, Part 2: Conjugate Acid–Base Pairs",
-    "duration": 256,
+    "duration": 277,
     "voice": "af_heart",
     "chapters": [
       {
@@ -19984,33 +20084,37 @@
       },
       {
         "title": "Conjugate pairs",
-        "t": 18.944
+        "t": 22.437
       },
       {
         "title": "Labelling a reaction",
-        "t": 74.443
+        "t": 77.936
       },
       {
         "title": "The white smoke, up close",
-        "t": 120.737
+        "t": 124.23
       },
       {
         "title": "The white smoke",
-        "t": 146.478
+        "t": 149.971
       },
       {
         "title": "Your turn",
-        "t": 190.595
+        "t": 194.088
       },
       {
-        "title": "Summary",
-        "t": 225.569
+        "title": "Recap",
+        "t": 229.062
+      },
+      {
+        "title": "Back to hydrogen fluoride",
+        "t": 254.833
       }
     ],
     "cues": [
       {
         "id": "c30-4-4-b:q",
-        "t": 203.057,
+        "t": 206.55,
         "prompt": "Which is a conjugate acid–base pair in the reaction $\\ce{HSO4^-(aq) + CH3COO^-(aq) <=> SO4^2-(aq) + CH3COOH(aq)}$?",
         "choices": [
           "$\\ce{HSO4-}$ and $\\ce{CH3COO-}$",
@@ -20026,7 +20130,7 @@
   "c30-4-4-c": {
     "lessonId": "c30-4-4",
     "title": "Brønsted–Lowry Acids and Bases, Part 3: Writing Conjugates",
-    "duration": 245,
+    "duration": 264,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20035,37 +20139,41 @@
       },
       {
         "title": "Conjugate bases",
-        "t": 22.502
+        "t": 22.666
       },
       {
         "title": "Conjugate acids",
-        "t": 56.607
+        "t": 56.771
       },
       {
         "title": "Conjugates, up close",
-        "t": 84.641
+        "t": 84.804
       },
       {
         "title": "A table of conjugates",
-        "t": 109.133
+        "t": 109.296
       },
       {
         "title": "Two conjugates",
-        "t": 148.888
+        "t": 149.051
       },
       {
         "title": "Your turn",
-        "t": 184.064
+        "t": 184.227
       },
       {
-        "title": "Summary",
-        "t": 218.191
+        "title": "Recap",
+        "t": 218.354
+      },
+      {
+        "title": "Back to the two steps",
+        "t": 237.766
       }
     ],
     "cues": [
       {
         "id": "c30-4-4-c:q",
-        "t": 193.777,
+        "t": 193.94,
         "prompt": "What is the conjugate acid of the sulfate ion, $\\ce{SO4^2-}$?",
         "choices": [
           "$\\ce{HSO4-}$",
@@ -20081,7 +20189,7 @@
   "c30-4-4-d": {
     "lessonId": "c30-4-4",
     "title": "Brønsted–Lowry Acids and Bases, Part 4: Amphiprotic Particles",
-    "duration": 246,
+    "duration": 267,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20090,37 +20198,41 @@
       },
       {
         "title": "Water goes both ways",
-        "t": 20.951
+        "t": 24.98
       },
       {
         "title": "Water and water, up close",
-        "t": 57.736
+        "t": 61.765
       },
       {
         "title": "Two conjugates",
-        "t": 80.649
+        "t": 84.678
       },
       {
         "title": "One ion, two roles",
-        "t": 120.804
+        "t": 124.833
       },
       {
         "title": "Baking soda",
-        "t": 153.305
+        "t": 157.334
       },
       {
         "title": "Your turn",
-        "t": 174.534
+        "t": 178.563
       },
       {
-        "title": "Summary",
-        "t": 214.476
+        "title": "Recap",
+        "t": 218.505
+      },
+      {
+        "title": "Back to baking soda",
+        "t": 244.244
       }
     ],
     "cues": [
       {
         "id": "c30-4-4-d:q",
-        "t": 187.993,
+        "t": 192.022,
         "prompt": "The hydrogen sulfite ion, $\\ce{HSO3-}$, is amphiprotic. What are its conjugate acid and its conjugate base?",
         "choices": [
           "Conjugate acid $\\ce{SO3^2-}$; conjugate base $\\ce{H2SO3}$",
@@ -20136,7 +20248,7 @@
   "c30-4-5": {
     "lessonId": "c30-4-5",
     "title": "Predicting Acid–Base Reactions, Part 1: Reading the Table",
-    "duration": 262,
+    "duration": 270,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20145,33 +20257,37 @@
       },
       {
         "title": "A proton changes hands",
-        "t": 32.545
+        "t": 20.846
       },
       {
         "title": "A table of acid strengths",
-        "t": 55.281
+        "t": 43.582
       },
       {
         "title": "The two ends",
-        "t": 113.693
+        "t": 101.994
       },
       {
         "title": "Comparing strengths",
-        "t": 150.277
+        "t": 138.579
       },
       {
         "title": "Your turn",
-        "t": 193.261
+        "t": 181.562
       },
       {
-        "title": "Summary",
-        "t": 223.618
+        "title": "Recap",
+        "t": 211.919
+      },
+      {
+        "title": "Back to the two sodium compounds",
+        "t": 244.335
       }
     ],
     "cues": [
       {
         "id": "c30-4-5:q",
-        "t": 203.191,
+        "t": 191.492,
         "prompt": "Use these $K_a$ values at $25^\\circ\\text{C}$: $\\ce{HNO2}$, $5.6 \\times 10^{-4}$; $\\ce{CH3COOH}$, $1.8 \\times 10^{-5}$; $\\ce{HClO}$, $4.0 \\times 10^{-8}$; $\\ce{NH4+}$, $5.6 \\times 10^{-10}$. Which of their conjugate bases is the **weakest** base?",
         "choices": [
           "$\\ce{NH3}$",
@@ -20187,7 +20303,7 @@
   "c30-4-5-b": {
     "lessonId": "c30-4-5",
     "title": "Predicting Acid–Base Reactions, Part 2: The Strongest Acid and Base",
-    "duration": 244,
+    "duration": 263,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20196,33 +20312,37 @@
       },
       {
         "title": "Strongest acid meets strongest base",
-        "t": 18.695
+        "t": 21.371
       },
       {
         "title": "Listing the particles",
-        "t": 41.804
+        "t": 44.48
       },
       {
         "title": "Vinegar and baking soda",
-        "t": 85.577
+        "t": 88.253
       },
       {
         "title": "Two common slips",
-        "t": 147.571
+        "t": 150.247
       },
       {
         "title": "Your turn",
-        "t": 174.674
+        "t": 177.35
       },
       {
-        "title": "Summary",
-        "t": 211.367
+        "title": "Recap",
+        "t": 214.043
+      },
+      {
+        "title": "Back to vinegar and baking soda",
+        "t": 240.855
       }
     ],
     "cues": [
       {
         "id": "c30-4-5-b:q",
-        "t": 186.043,
+        "t": 188.719,
         "prompt": "Solutions of hydrochloric acid and ammonia, $\\ce{NH3}$, are mixed. List the particles in the two solutions. Which of them is the strongest acid?",
         "choices": [
           "$\\ce{HCl}$",
@@ -20238,7 +20358,7 @@
   "c30-4-5-c": {
     "lessonId": "c30-4-5",
     "title": "Predicting Acid–Base Reactions, Part 3: Which Side Is Favoured?",
-    "duration": 262,
+    "duration": 287,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20247,37 +20367,41 @@
       },
       {
         "title": "Which side wins?",
-        "t": 16.287
+        "t": 20.953
       },
       {
         "title": "Writing the reaction",
-        "t": 39.461
+        "t": 44.127
       },
       {
         "title": "Downhill",
-        "t": 69.53
+        "t": 74.196
       },
       {
         "title": "A reaction that hardly goes",
-        "t": 111.571
+        "t": 116.237
       },
       {
         "title": "A strong acid",
-        "t": 153.641
+        "t": 158.307
       },
       {
         "title": "Your turn",
-        "t": 193.532
+        "t": 198.198
       },
       {
-        "title": "Summary",
-        "t": 225.127
+        "title": "Recap",
+        "t": 229.793
+      },
+      {
+        "title": "Back to the fizz",
+        "t": 259.819
       }
     ],
     "cues": [
       {
         "id": "c30-4-5-c:q",
-        "t": 203.543,
+        "t": 208.209,
         "prompt": "Hydrocyanic acid and sodium acetate react: $\\ce{HCN + CH3COO- <=> CN- + CH3COOH}$. At $25^\\circ\\text{C}$, $K_a$ is $6.2 \\times 10^{-10}$ for $\\ce{HCN}$ and $1.8 \\times 10^{-5}$ for $\\ce{CH3COOH}$. Which side is favoured?",
         "choices": [
           "Products: $\\ce{HCN}$ is the stronger acid.",
@@ -20293,7 +20417,7 @@
   "c30-4-6": {
     "lessonId": "c30-4-6",
     "title": "Ka and Kb, Part 1: The Ionisation Constants",
-    "duration": 287,
+    "duration": 297,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20302,41 +20426,45 @@
       },
       {
         "title": "A weak acid, up close",
-        "t": 36.207
+        "t": 25.95
       },
       {
         "title": "The acid ionisation constant",
-        "t": 61.483
+        "t": 51.226
       },
       {
         "title": "Nitrous acid",
-        "t": 108.969
+        "t": 98.712
       },
       {
         "title": "The base ionisation constant",
-        "t": 132.764
+        "t": 122.507
       },
       {
         "title": "Ammonia and cyanide",
-        "t": 170.279
+        "t": 160.022
       },
       {
         "title": "Hydroxide, not hydronium",
-        "t": 201.715
+        "t": 191.458
       },
       {
         "title": "Your turn",
-        "t": 219.668
+        "t": 209.411
       },
       {
-        "title": "Summary",
-        "t": 253.929
+        "title": "Recap",
+        "t": 243.672
+      },
+      {
+        "title": "Back to vinegar",
+        "t": 271.579
       }
     ],
     "cues": [
       {
         "id": "c30-4-6:q",
-        "t": 229.382,
+        "t": 219.125,
         "prompt": "Which is the base ionisation constant expression, $K_b$, for the fluoride ion, $\\ce{F-}$, acting as a base in water?",
         "choices": [
           "$K_b = \\dfrac{[\\ce{HF}][\\ce{OH-}]}{[\\ce{F-}]}$",
@@ -20352,7 +20480,7 @@
   "c30-4-6-b": {
     "lessonId": "c30-4-6",
     "title": "Ka and Kb, Part 2: The Link Through Water",
-    "duration": 256,
+    "duration": 272,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20361,41 +20489,45 @@
       },
       {
         "title": "Water with itself",
-        "t": 21.383
+        "t": 22.141
       },
       {
         "title": "The ion product of water",
-        "t": 42.692
+        "t": 43.45
       },
       {
         "title": "Ka times Kb",
-        "t": 75.938
+        "t": 76.696
       },
       {
         "title": "Three conjugate pairs",
-        "t": 107.159
+        "t": 107.917
       },
       {
         "title": "The fluoride ion",
-        "t": 132.489
+        "t": 133.247
       },
       {
         "title": "The ammonium ion",
-        "t": 161.732
+        "t": 162.49
       },
       {
         "title": "Your turn",
-        "t": 185.154
+        "t": 185.912
       },
       {
-        "title": "Summary",
-        "t": 223.072
+        "title": "Recap",
+        "t": 223.83
+      },
+      {
+        "title": "Back to fluoride",
+        "t": 251.021
       }
     ],
     "cues": [
       {
         "id": "c30-4-6-b:q",
-        "t": 197.462,
+        "t": 198.22,
         "prompt": "At $25^\\circ\\text{C}$, $K_a$ for nitrous acid, $\\ce{HNO2}$, is $5.6 \\times 10^{-4}$, and $K_w = 1.0 \\times 10^{-14}$. What is $K_b$ for the nitrite ion, $\\ce{NO2-}$?",
         "choices": [
           "$5.6 \\times 10^{-18}$",
@@ -20411,7 +20543,7 @@
   "c30-4-6-c": {
     "lessonId": "c30-4-6",
     "title": "Ka and Kb, Part 3: Comparing Acids and Bases",
-    "duration": 270,
+    "duration": 289,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20420,41 +20552,45 @@
       },
       {
         "title": "Strong and weak, side by side",
-        "t": 20.305
+        "t": 21.944
       },
       {
         "title": "Comparing with Ka",
-        "t": 50.261
+        "t": 51.9
       },
       {
         "title": "The strongest conjugate base",
-        "t": 78.73
+        "t": 80.369
       },
       {
         "title": "pKa",
-        "t": 108.259
+        "t": 109.898
       },
       {
         "title": "Amphiprotic ions",
-        "t": 138.741
+        "t": 140.38
       },
       {
         "title": "Which Ka?",
-        "t": 179.126
+        "t": 180.765
       },
       {
         "title": "Your turn",
-        "t": 193.402
+        "t": 195.041
       },
       {
-        "title": "Summary",
-        "t": 232.611
+        "title": "Recap",
+        "t": 234.25
+      },
+      {
+        "title": "Back to baking soda",
+        "t": 265.125
       }
     ],
     "cues": [
       {
         "id": "c30-4-6-c:q",
-        "t": 204.86,
+        "t": 206.499,
         "prompt": "At $25^\\circ\\text{C}$, $K_a$ for $\\ce{H3PO4}$ is $6.9 \\times 10^{-3}$ and $K_a$ for $\\ce{H2PO4-}$ is $6.2 \\times 10^{-8}$; $K_w = 1.0 \\times 10^{-14}$. Is a solution of sodium dihydrogen phosphate, $\\ce{NaH2PO4}$, acidic or basic?",
         "choices": [
           "Basic, because its $K_b$ is greater than its $K_a$.",
@@ -20470,7 +20606,7 @@
   "c30-4-7": {
     "lessonId": "c30-4-7",
     "title": "pH of Weak Acids and Bases, Part 1: The pH of a Weak Acid",
-    "duration": 250,
+    "duration": 264,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20479,33 +20615,37 @@
       },
       {
         "title": "Only a few ionise",
-        "t": 34.418
+        "t": 29.099
       },
       {
         "title": "Setting up",
-        "t": 66.864
+        "t": 61.545
       },
       {
         "title": "The approximation",
-        "t": 108.632
+        "t": 103.313
       },
       {
         "title": "Acetic acid",
-        "t": 138.815
+        "t": 133.496
       },
       {
         "title": "Your turn",
-        "t": 185.717
+        "t": 180.398
       },
       {
-        "title": "Summary",
-        "t": 219.029
+        "title": "Recap",
+        "t": 213.71
+      },
+      {
+        "title": "Back to vinegar",
+        "t": 239.677
       }
     ],
     "cues": [
       {
         "id": "c30-4-7:q",
-        "t": 198.024,
+        "t": 192.705,
         "prompt": "What is the pH of a $0.200\\ \\text{mol/L}$ solution of benzoic acid, $\\ce{C6H5COOH}$, to two decimal places? At $25^\\circ\\text{C}$, $K_a = 6.3 \\times 10^{-5}$. Use the approximation; $\\text{pH} = -\\log[\\ce{H3O+}]$.",
         "choices": [
           "$4.90$",
@@ -20521,7 +20661,7 @@
   "c30-4-7-b": {
     "lessonId": "c30-4-7",
     "title": "pH of Weak Acids and Bases, Part 2: Weak Bases and Salts",
-    "duration": 238,
+    "duration": 263,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20530,37 +20670,41 @@
       },
       {
         "title": "A weak base, up close",
-        "t": 17.293
+        "t": 21.281
       },
       {
         "title": "Weak bases",
-        "t": 39.586
+        "t": 43.574
       },
       {
         "title": "Ammonia",
-        "t": 67.645
+        "t": 71.633
       },
       {
         "title": "Salts",
-        "t": 111.253
+        "t": 115.241
       },
       {
         "title": "Sodium acetate",
-        "t": 137.417
+        "t": 141.405
       },
       {
         "title": "Your turn",
-        "t": 173.682
+        "t": 177.67
       },
       {
-        "title": "Summary",
-        "t": 207.116
+        "title": "Recap",
+        "t": 211.104
+      },
+      {
+        "title": "Back to sodium acetate",
+        "t": 235.603
       }
     ],
     "cues": [
       {
         "id": "c30-4-7-b:q",
-        "t": 183.68,
+        "t": 187.668,
         "prompt": "What is the pH of a $0.250\\ \\text{mol/L}$ solution of ammonium chloride, $\\ce{NH4Cl}$, to two decimal places? At $25^\\circ\\text{C}$, $K_b$ for ammonia is $1.8 \\times 10^{-5}$ and $K_w = 1.0 \\times 10^{-14}$. Use the approximation.",
         "choices": [
           "$4.93$",
@@ -20576,7 +20720,7 @@
   "c30-4-7-c": {
     "lessonId": "c30-4-7",
     "title": "pH of Weak Acids and Bases, Part 3: When the Approximation Fails",
-    "duration": 230,
+    "duration": 251,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20585,33 +20729,37 @@
       },
       {
         "title": "Hydrofluoric acid, up close",
-        "t": 16.968
+        "t": 20.634
       },
       {
         "title": "Too much ionises",
-        "t": 42.882
+        "t": 46.548
       },
       {
         "title": "The quadratic",
-        "t": 83.039
+        "t": 87.305
       },
       {
         "title": "Hydrofluoric acid",
-        "t": 109.047
+        "t": 113.313
       },
       {
         "title": "Your turn",
-        "t": 160.279
+        "t": 164.545
       },
       {
-        "title": "Summary",
-        "t": 204.2
+        "title": "Recap",
+        "t": 208.466
+      },
+      {
+        "title": "Back to hydrofluoric acid",
+        "t": 228.732
       }
     ],
     "cues": [
       {
         "id": "c30-4-7-c:q",
-        "t": 177.302,
+        "t": 181.568,
         "prompt": "What is the pH of a $0.0200\\ \\text{mol/L}$ solution of nitrous acid, $\\ce{HNO2}$, to two decimal places? At $25^\\circ\\text{C}$, $K_a = 5.6 \\times 10^{-4}$. The acid ionises too much for the approximation, so solve the quadratic.",
         "choices": [
           "$2.48$",
@@ -20627,7 +20775,7 @@
   "c30-4-7-d": {
     "lessonId": "c30-4-7",
     "title": "pH of Weak Acids and Bases, Part 4: Ka from a Measured pH",
-    "duration": 264,
+    "duration": 286,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20636,37 +20784,41 @@
       },
       {
         "title": "Diluting a weak acid",
-        "t": 19.755
+        "t": 24.201
       },
       {
         "title": "Percent ionisation",
-        "t": 43.641
+        "t": 48.087
       },
       {
         "title": "Methanoic acid",
-        "t": 70.243
+        "t": 74.689
       },
       {
         "title": "Diluting raises it",
-        "t": 123.53
+        "t": 127.976
       },
       {
         "title": "Working backwards",
-        "t": 161.357
+        "t": 165.803
       },
       {
         "title": "Your turn",
-        "t": 194.26
+        "t": 198.706
       },
       {
-        "title": "Summary",
-        "t": 234.995
+        "title": "Recap",
+        "t": 239.441
+      },
+      {
+        "title": "Back to the meter",
+        "t": 263.63
       }
     ],
     "cues": [
       {
         "id": "c30-4-7-d:q",
-        "t": 209.098,
+        "t": 213.544,
         "prompt": "A $0.0500\\ \\text{mol/L}$ solution of benzoic acid has a pH of 2.76 at $25^\\circ\\text{C}$. What is the percent ionisation of the acid, to three significant figures? Percent ionisation $= \\dfrac{[\\ce{H3O+}]_{eq}}{c_{\\text{initial}}} \\times 100\\%$.",
         "choices": [
           "$0.174\\%$",
@@ -20682,7 +20834,7 @@
   "c30-4-8": {
     "lessonId": "c30-4-8",
     "title": "Buffers and Titration Curves, Part 1: How a Buffer Works",
-    "duration": 327,
+    "duration": 334,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20691,41 +20843,45 @@
       },
       {
         "title": "What a buffer is",
-        "t": 32.021
+        "t": 22.39
       },
       {
         "title": "Spotting a buffer",
-        "t": 57.735
+        "t": 48.104
       },
       {
         "title": "How it works",
-        "t": 96.748
+        "t": 87.117
       },
       {
         "title": "Base into a buffer, up close",
-        "t": 144.412
+        "t": 134.781
       },
       {
         "title": "Not a wall",
-        "t": 197.72
+        "t": 188.089
       },
       {
         "title": "Using up a buffer",
-        "t": 223.684
+        "t": 214.053
       },
       {
         "title": "Your turn",
-        "t": 266.65
+        "t": 257.019
       },
       {
-        "title": "Summary",
-        "t": 298.016
+        "title": "Recap",
+        "t": 288.385
+      },
+      {
+        "title": "Back to your blood",
+        "t": 312.362
       }
     ],
     "cues": [
       {
         "id": "c30-4-8:q",
-        "t": 275.812,
+        "t": 266.181,
         "prompt": "Each solution contains equal amounts of the two substances. Which solution is a buffer?",
         "choices": [
           "Hydrochloric acid and sodium chloride",
@@ -20741,7 +20897,7 @@
   "c30-4-8-b": {
     "lessonId": "c30-4-8",
     "title": "Buffers and Titration Curves, Part 2: The pH of a Buffer",
-    "duration": 255,
+    "duration": 276,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20750,33 +20906,37 @@
       },
       {
         "title": "The buffer equation",
-        "t": 15.088
+        "t": 20.479
       },
       {
         "title": "How well a buffer resists",
-        "t": 42.81
+        "t": 48.201
       },
       {
         "title": "Resisting, up close",
-        "t": 110.532
+        "t": 115.923
       },
       {
         "title": "Choosing a buffer",
-        "t": 152.397
+        "t": 157.788
       },
       {
         "title": "Your turn",
-        "t": 180.508
+        "t": 185.899
       },
       {
-        "title": "Summary",
-        "t": 221.141
+        "title": "Recap",
+        "t": 226.532
+      },
+      {
+        "title": "Back to the buffer",
+        "t": 256.582
       }
     ],
     "cues": [
       {
         "id": "c30-4-8-b:q",
-        "t": 195.581,
+        "t": 200.972,
         "prompt": "A buffer contains $0.20\\ \\text{mol/L}$ acetic acid and $0.10\\ \\text{mol/L}$ sodium acetate. At $25^\\circ\\text{C}$, $K_a = 1.8 \\times 10^{-5}$. What is its pH, to two decimal places? Use $[\\ce{H3O+}] = K_a \\times \\dfrac{[\\text{acid}]}{[\\text{conjugate base}]}$.",
         "choices": [
           "$4.44$",
@@ -20792,7 +20952,7 @@
   "c30-4-8-c": {
     "lessonId": "c30-4-8",
     "title": "Buffers and Titration Curves, Part 3: Reading Titration Curves",
-    "duration": 290,
+    "duration": 317,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20801,37 +20961,41 @@
       },
       {
         "title": "A titration curve",
-        "t": 14.859
+        "t": 24.692
       },
       {
         "title": "A weak acid",
-        "t": 55.931
+        "t": 65.764
       },
       {
         "title": "Inside the flask",
-        "t": 100.669
+        "t": 110.502
       },
       {
         "title": "A weak base",
-        "t": 147.411
+        "t": 157.244
       },
       {
         "title": "Reading the curve",
-        "t": 174.543
+        "t": 184.376
       },
       {
         "title": "Your turn",
-        "t": 221.634
+        "t": 231.467
       },
       {
-        "title": "Summary",
-        "t": 262.144
+        "title": "Recap",
+        "t": 271.977
+      },
+      {
+        "title": "Back to the curve",
+        "t": 296.615
       }
     ],
     "cues": [
       {
         "id": "c30-4-8-c:q",
-        "t": 236.341,
+        "t": 246.174,
         "prompt": "$25.00\\ \\text{mL}$ of acetic acid is titrated with $0.150\\ \\text{mol/L}$ sodium hydroxide. The steep part of the curve is centred on $20.0\\ \\text{mL}$. One mole of $\\ce{NaOH}$ reacts with one mole of $\\ce{CH3COOH}$. What is the concentration of the acetic acid?",
         "choices": [
           "$0.188\\ \\text{mol/L}$",
@@ -20847,7 +21011,7 @@
   "c30-4-8-d": {
     "lessonId": "c30-4-8",
     "title": "Buffers and Titration Curves, Part 4: Indicators and Polyprotic Acids",
-    "duration": 292,
+    "duration": 315,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20856,37 +21020,41 @@
       },
       {
         "title": "Choosing an indicator",
-        "t": 17.471
+        "t": 24.214
       },
       {
         "title": "The endpoint, up close",
-        "t": 42.87
+        "t": 49.613
       },
       {
         "title": "One for each titration",
-        "t": 85.689
+        "t": 92.432
       },
       {
         "title": "Polyprotic acids",
-        "t": 132.154
+        "t": 138.897
       },
       {
         "title": "A polyprotic titration",
-        "t": 183.263
+        "t": 190.006
       },
       {
         "title": "Your turn",
-        "t": 227.856
+        "t": 234.599
       },
       {
-        "title": "Summary",
-        "t": 265.881
+        "title": "Recap",
+        "t": 272.624
+      },
+      {
+        "title": "Back to the classroom titration",
+        "t": 294.12
       }
     ],
     "cues": [
       {
         "id": "c30-4-8-d:q",
-        "t": 242.773,
+        "t": 249.516,
         "prompt": "Hydrazine, a weak base, is titrated with hydrochloric acid. The middle of the steep drop is at pH 4.7. Which indicator should be used? Choose the one whose colour-change range includes the pH at the equivalence point.",
         "choices": [
           "Methyl orange, 3.2 to 4.4",
@@ -20965,7 +21133,7 @@
   "cx-1-2": {
     "lessonId": "cx-1-2",
     "title": "Extracting Metals from Their Ores",
-    "duration": 298,
+    "duration": 318,
     "voice": "af_heart",
     "chapters": [
       {
@@ -20974,41 +21142,45 @@
       },
       {
         "title": "Ores and extraction",
-        "t": 23.044
+        "t": 25.302
       },
       {
         "title": "Choosing the method",
-        "t": 50.993
+        "t": 53.251
       },
       {
         "title": "Why not electrolysis for everything?",
-        "t": 93.308
+        "t": 95.566
       },
       {
         "title": "Copper from poor ores",
-        "t": 134.9
+        "t": 137.758
       },
       {
         "title": "Getting the copper out",
-        "t": 165.58
+        "t": 168.438
       },
       {
         "title": "How much metal is in an ore?",
-        "t": 198.33
+        "t": 201.188
       },
       {
         "title": "Your turn",
-        "t": 236.673
+        "t": 239.531
       },
       {
-        "title": "Summary",
-        "t": 265.352
+        "title": "Recap",
+        "t": 268.21
+      },
+      {
+        "title": "Back to the rock",
+        "t": 300.75
       }
     ],
     "cues": [
       {
         "id": "cx-1-2:q",
-        "t": 246.04,
+        "t": 248.898,
         "prompt": "Magnesium is above carbon in the reactivity series. How is it extracted?",
         "choices": [
           "Electrolysis of its molten compound",
@@ -21024,7 +21196,7 @@
   "cx-1-3": {
     "lessonId": "cx-1-3",
     "title": "Making Soluble Salts",
-    "duration": 271,
+    "duration": 291,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21033,37 +21205,41 @@
       },
       {
         "title": "Naming a salt",
-        "t": 25.218
+        "t": 25.622
       },
       {
         "title": "Four ways to make a salt",
-        "t": 58.423
+        "t": 58.827
       },
       {
         "title": "The balanced equation",
-        "t": 94.162
+        "t": 94.566
       },
       {
         "title": "Making the crystals",
-        "t": 121.051
+        "t": 121.455
       },
       {
         "title": "Crystals, up close",
-        "t": 178.163
+        "t": 178.566
       },
       {
         "title": "Your turn",
-        "t": 210.442
+        "t": 210.845
       },
       {
-        "title": "Summary",
-        "t": 242.822
+        "title": "Recap",
+        "t": 243.225
+      },
+      {
+        "title": "Back to the blue crystals",
+        "t": 272.077
       }
     ],
     "cues": [
       {
         "id": "cx-1-3:q",
-        "t": 221.405,
+        "t": 221.808,
         "prompt": "A student stops adding copper(II) oxide while the liquid is still acidic. What is wrong with the crystals?",
         "choices": [
           "They contain unreacted copper(II) oxide",
@@ -21079,7 +21255,7 @@
   "cx-1-4": {
     "lessonId": "cx-1-4",
     "title": "Electrolysis of Solutions and Half Equations",
-    "duration": 331,
+    "duration": 349,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21088,41 +21264,45 @@
       },
       {
         "title": "Electrolysis",
-        "t": 24.786
+        "t": 25.182
       },
       {
         "title": "Electrolysis of a solution",
-        "t": 66.378
+        "t": 66.774
       },
       {
         "title": "Two solutions",
-        "t": 103.368
+        "t": 104.364
       },
       {
         "title": "Sodium chloride solution, up close",
-        "t": 148.33
+        "t": 149.326
       },
       {
         "title": "Copper(II) sulfate solution, up close",
-        "t": 188.77
+        "t": 189.766
       },
       {
         "title": "Half equations",
-        "t": 225.208
+        "t": 226.204
       },
       {
         "title": "Your turn",
-        "t": 266.875
+        "t": 267.871
       },
       {
-        "title": "Summary",
-        "t": 298.984
+        "title": "Recap",
+        "t": 299.98
+      },
+      {
+        "title": "Back to the salty water",
+        "t": 332.233
       }
     ],
     "cues": [
       {
         "id": "cx-1-4:q",
-        "t": 279.743,
+        "t": 280.739,
         "prompt": "How many electrons balance this half equation? $\\ce{Al^3+ + n e- -> Al}$",
         "choices": [
           "1",
@@ -21472,7 +21652,7 @@
   "cx-4-3": {
     "lessonId": "cx-4-3",
     "title": "Potable Water and Waste Water",
-    "duration": 225,
+    "duration": 242,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21481,41 +21661,45 @@
       },
       {
         "title": "Potable water",
-        "t": 17.622
+        "t": 20.736
       },
       {
         "title": "From fresh water",
-        "t": 36.952
+        "t": 40.066
       },
       {
         "title": "From sea water",
-        "t": 60.502
+        "t": 63.616
       },
       {
         "title": "Distillation, up close",
-        "t": 90.842
+        "t": 93.956
       },
       {
         "title": "Treating waste water",
-        "t": 121.117
+        "t": 124.231
       },
       {
         "title": "A common mistake",
-        "t": 152.081
+        "t": 155.195
       },
       {
         "title": "Your turn",
-        "t": 167.269
+        "t": 170.383
       },
       {
-        "title": "Summary",
-        "t": 197.453
+        "title": "Recap",
+        "t": 200.567
+      },
+      {
+        "title": "Back to the tap",
+        "t": 228.04
       }
     ],
     "cues": [
       {
         "id": "cx-4-3:q",
-        "t": 175.751,
+        "t": 178.865,
         "prompt": "Which source of potable water usually needs the **most** energy to treat?",
         "choices": [
           "Sea water",
@@ -21531,7 +21715,7 @@
   "cx-4-4": {
     "lessonId": "cx-4-4",
     "title": "Life Cycle Assessments and Recycling",
-    "duration": 220,
+    "duration": 241,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21540,37 +21724,41 @@
       },
       {
         "title": "The four stages",
-        "t": 20.844
+        "t": 22.605
       },
       {
         "title": "Comparing for each use",
-        "t": 48.743
+        "t": 50.504
       },
       {
         "title": "Reduce, reuse, recycle",
-        "t": 84.852
+        "t": 86.613
       },
       {
         "title": "Recycling a metal, up close",
-        "t": 115.06
+        "t": 116.821
       },
       {
         "title": "A common mistake",
-        "t": 141.049
+        "t": 142.81
       },
       {
         "title": "Your turn",
-        "t": 153.985
+        "t": 155.746
       },
       {
-        "title": "Summary",
-        "t": 191.678
+        "title": "Recap",
+        "t": 193.439
+      },
+      {
+        "title": "Back to the two bags",
+        "t": 222.259
       }
     ],
     "cues": [
       {
         "id": "cx-4-4:q",
-        "t": 168.886,
+        "t": 170.647,
         "prompt": "Making 1 tonne of a metal from ore takes 200 GJ. From recycled metal it takes 10 GJ. What percentage of the energy does recycling save?",
         "choices": [
           "5%",
@@ -22536,7 +22724,7 @@
   "cx-10-1": {
     "lessonId": "cx-10-1",
     "title": "Born–Haber Cycles and Lattice Enthalpies",
-    "duration": 233,
+    "duration": 249,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22545,37 +22733,41 @@
       },
       {
         "title": "Ions forming, up close",
-        "t": 25.894
+        "t": 24.507
       },
       {
         "title": "The steps",
-        "t": 57.53
+        "t": 56.143
       },
       {
         "title": "Calculating",
-        "t": 90.599
+        "t": 89.212
       },
       {
         "title": "Size, charge and dissolving",
-        "t": 124.189
+        "t": 122.802
       },
       {
         "title": "A common mistake",
-        "t": 161.417
+        "t": 160.03
       },
       {
         "title": "Your turn",
-        "t": 177.171
+        "t": 175.784
       },
       {
-        "title": "Summary",
-        "t": 203.975
+        "title": "Recap",
+        "t": 202.588
+      },
+      {
+        "title": "Back to the salt",
+        "t": 232.264
       }
     ],
     "cues": [
       {
         "id": "cx-10-1:q",
-        "t": 185.814,
+        "t": 184.427,
         "prompt": "Which compound has the most exothermic lattice formation enthalpy?",
         "choices": [
           "NaCl",
@@ -22591,7 +22783,7 @@
   "cx-10-2": {
     "lessonId": "cx-10-2",
     "title": "Entropy and Gibbs Free Energy",
-    "duration": 227,
+    "duration": 243,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22600,37 +22792,41 @@
       },
       {
         "title": "Spreading out by itself",
-        "t": 24.098
+        "t": 21.439
       },
       {
         "title": "Entropy",
-        "t": 56.115
+        "t": 53.456
       },
       {
         "title": "Calculating ΔS",
-        "t": 79.796
+        "t": 77.137
       },
       {
         "title": "Feasibility",
-        "t": 105.421
+        "t": 102.761
       },
       {
         "title": "A common mistake",
-        "t": 141.616
+        "t": 138.957
       },
       {
         "title": "Your turn",
-        "t": 158.234
+        "t": 155.575
       },
       {
-        "title": "Summary",
-        "t": 196.721
+        "title": "Recap",
+        "t": 194.062
+      },
+      {
+        "title": "Back to the ice",
+        "t": 224.478
       }
     ],
     "cues": [
       {
         "id": "cx-10-2:q",
-        "t": 174.482,
+        "t": 171.823,
         "prompt": "A reaction has $\\Delta H = -50$ kJ mol⁻¹ and $\\Delta S = -100$ J K⁻¹ mol⁻¹. What is $\\Delta G$ at 300 K?",
         "choices": [
           "+29 950 kJ mol⁻¹",
@@ -22646,7 +22842,7 @@
   "cx-10-3": {
     "lessonId": "cx-10-3",
     "title": "Rate Equations and the Arrhenius Equation",
-    "duration": 253,
+    "duration": 267,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22655,41 +22851,45 @@
       },
       {
         "title": "Orders of reaction",
-        "t": 24.487
+        "t": 23.819
       },
       {
         "title": "Doubling a concentration, up close",
-        "t": 50.441
+        "t": 49.773
       },
       {
         "title": "Finding k",
-        "t": 81.648
+        "t": 80.98
       },
       {
         "title": "The Arrhenius equation",
-        "t": 110.519
+        "t": 109.851
       },
       {
         "title": "Temperature, up close",
-        "t": 138.854
+        "t": 138.786
       },
       {
         "title": "A common mistake",
-        "t": 171.583
+        "t": 171.515
       },
       {
         "title": "Your turn",
-        "t": 183.261
+        "t": 183.193
       },
       {
-        "title": "Summary",
-        "t": 220.647
+        "title": "Recap",
+        "t": 220.579
+      },
+      {
+        "title": "Back to the doubled reactant",
+        "t": 253.389
       }
     ],
     "cues": [
       {
         "id": "cx-10-3:q",
-        "t": 199.567,
+        "t": 199.499,
         "prompt": "A graph of ln k against 1/T has a gradient of −6000 K. With R = 8.31 J K⁻¹ mol⁻¹, what is the activation energy?",
         "choices": [
           "49.9 kJ mol⁻¹",
@@ -22705,7 +22905,7 @@
   "cx-10-4": {
     "lessonId": "cx-10-4",
     "title": "The Equilibrium Constant Kp",
-    "duration": 207,
+    "duration": 224,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22714,33 +22914,37 @@
       },
       {
         "title": "An equilibrium of gases",
-        "t": 24.732
+        "t": 25.139
       },
       {
         "title": "Partial pressures",
-        "t": 57.975
+        "t": 58.382
       },
       {
         "title": "Calculating Kp",
-        "t": 76.784
+        "t": 77.791
       },
       {
         "title": "What changes Kp?",
-        "t": 116.498
+        "t": 117.505
       },
       {
         "title": "Your turn",
-        "t": 146.311
+        "t": 147.318
       },
       {
-        "title": "Summary",
-        "t": 185.379
+        "title": "Recap",
+        "t": 186.386
+      },
+      {
+        "title": "Back to the Haber process",
+        "t": 208.607
       }
     ],
     "cues": [
       {
         "id": "cx-10-4:q",
-        "t": 162.634,
+        "t": 163.641,
         "prompt": "An equilibrium mixture has 1.0 mol of nitrogen, 3.0 mol of hydrogen and 1.0 mol of ammonia at 200 kPa. What is the partial pressure of hydrogen?",
         "choices": [
           "600 kPa",
@@ -22756,7 +22960,7 @@
   "cx-11-1": {
     "lessonId": "cx-11-1",
     "title": "Period 3 Elements and Their Oxides",
-    "duration": 194,
+    "duration": 212,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22765,37 +22969,41 @@
       },
       {
         "title": "With water and oxygen",
-        "t": 24.039
+        "t": 23.286
       },
       {
         "title": "Structure and pH",
-        "t": 52.218
+        "t": 51.465
       },
       {
         "title": "An ionic oxide in water",
-        "t": 83.859
+        "t": 83.106
       },
       {
         "title": "Amphoteric aluminium oxide",
-        "t": 104.357
+        "t": 103.604
       },
       {
         "title": "A common mistake",
-        "t": 129.316
+        "t": 128.563
       },
       {
         "title": "Your turn",
-        "t": 142.79
+        "t": 142.037
       },
       {
-        "title": "Summary",
-        "t": 167.153
+        "title": "Recap",
+        "t": 166.4
+      },
+      {
+        "title": "Back to the period",
+        "t": 193.547
       }
     ],
     "cues": [
       {
         "id": "cx-11-1:q",
-        "t": 153.427,
+        "t": 152.674,
         "prompt": "Which Period 3 oxide reacts with both hydrochloric acid and sodium hydroxide?",
         "choices": [
           "Magnesium oxide",
@@ -22811,7 +23019,7 @@
   "cx-11-2": {
     "lessonId": "cx-11-2",
     "title": "Transition Metals: Complex Ions, Colour and Catalysts",
-    "duration": 211,
+    "duration": 227,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22820,37 +23028,41 @@
       },
       {
         "title": "Ligands",
-        "t": 26.507
+        "t": 25.999
       },
       {
         "title": "Six ligands, up close",
-        "t": 48.774
+        "t": 48.266
       },
       {
         "title": "Shapes",
-        "t": 70.847
+        "t": 70.339
       },
       {
         "title": "Colour",
-        "t": 95.888
+        "t": 95.381
       },
       {
         "title": "Catalysts",
-        "t": 127.91
+        "t": 127.403
       },
       {
         "title": "Your turn",
-        "t": 154.437
+        "t": 153.93
       },
       {
-        "title": "Summary",
-        "t": 183.41
+        "title": "Recap",
+        "t": 182.903
+      },
+      {
+        "title": "Back to the copper solution",
+        "t": 210.513
       }
     ],
     "cues": [
       {
         "id": "cx-11-2:q",
-        "t": 165.171,
+        "t": 164.664,
         "prompt": "What is the oxidation state of cobalt in $\\ce{[CoCl4]^2-}$, and what is its shape?",
         "choices": [
           "+4, octahedral",
@@ -22866,7 +23078,7 @@
   "cx-11-3": {
     "lessonId": "cx-11-3",
     "title": "Reactions of Metal Ions in Aqueous Solution",
-    "duration": 220,
+    "duration": 233,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22875,33 +23087,37 @@
       },
       {
         "title": "Acidic aqua ions",
-        "t": 27.025
+        "t": 25.387
       },
       {
         "title": "Test-tube reactions",
-        "t": 51.949
+        "t": 50.311
       },
       {
         "title": "Copper(II) hydroxide, up close",
-        "t": 101.479
+        "t": 100.441
       },
       {
         "title": "The chelate effect",
-        "t": 123.324
+        "t": 122.286
       },
       {
         "title": "Your turn",
-        "t": 155.162
+        "t": 154.724
       },
       {
-        "title": "Summary",
-        "t": 189.394
+        "title": "Recap",
+        "t": 188.956
+      },
+      {
+        "title": "Back to the precipitate",
+        "t": 219.832
       }
     ],
     "cues": [
       {
         "id": "cx-11-3:q",
-        "t": 170.273,
+        "t": 169.835,
         "prompt": "A colourless solution gives a white precipitate with sodium hydroxide, which dissolves in excess. It fizzes with sodium carbonate. Which ion is it?",
         "choices": [
           "$\\ce{Al^3+}$",
@@ -22917,7 +23133,7 @@
   "cx-12-1": {
     "lessonId": "cx-12-1",
     "title": "Optical Isomerism",
-    "duration": 180,
+    "duration": 195,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22926,33 +23142,37 @@
       },
       {
         "title": "Chiral centres",
-        "t": 24.631
+        "t": 24.752
       },
       {
         "title": "Building a chiral centre",
-        "t": 50.671
+        "t": 50.792
       },
       {
         "title": "Enantiomers",
-        "t": 75.852
+        "t": 75.973
       },
       {
         "title": "Why a racemate forms",
-        "t": 104.61
+        "t": 104.731
       },
       {
         "title": "Your turn",
-        "t": 132.021
+        "t": 132.142
       },
       {
-        "title": "Summary",
-        "t": 155.07
+        "title": "Recap",
+        "t": 155.191
+      },
+      {
+        "title": "Back to your hands",
+        "t": 180.336
       }
     ],
     "cues": [
       {
         "id": "cx-12-1:q",
-        "t": 138.867,
+        "t": 138.988,
         "prompt": "Which of these molecules has a chiral centre?",
         "choices": [
           "Propan-2-ol, $\\ce{CH3CH(OH)CH3}$",
@@ -22968,7 +23188,7 @@
   "cx-12-2": {
     "lessonId": "cx-12-2",
     "title": "Aldehydes and Ketones",
-    "duration": 183,
+    "duration": 201,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22977,33 +23197,37 @@
       },
       {
         "title": "Telling them apart",
-        "t": 23.349
+        "t": 22.24
       },
       {
         "title": "Reduction",
-        "t": 40.734
+        "t": 39.625
       },
       {
         "title": "The mechanism, up close",
-        "t": 74.079
+        "t": 73.57
       },
       {
         "title": "Hydroxynitriles",
-        "t": 96.833
+        "t": 96.324
       },
       {
         "title": "Your turn",
-        "t": 127.968
+        "t": 127.459
       },
       {
-        "title": "Summary",
-        "t": 152.693
+        "title": "Recap",
+        "t": 152.184
+      },
+      {
+        "title": "Back to the C=O group",
+        "t": 183.338
       }
     ],
     "cues": [
       {
         "id": "cx-12-2:q",
-        "t": 136.872,
+        "t": 136.363,
         "prompt": "What forms when butanone, $\\ce{CH3COCH2CH3}$, is reduced with $\\ce{NaBH4}$?",
         "choices": [
           "Butan-1-ol",
@@ -23019,7 +23243,7 @@
   "cx-12-3": {
     "lessonId": "cx-12-3",
     "title": "Carboxylic Acid Derivatives and Acylation",
-    "duration": 189,
+    "duration": 212,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23028,33 +23252,37 @@
       },
       {
         "title": "Esters",
-        "t": 19.089
+        "t": 24.016
       },
       {
         "title": "Acylation",
-        "t": 61.085
+        "t": 66.012
       },
       {
         "title": "Acylation, up close",
-        "t": 102.679
+        "t": 108.206
       },
       {
         "title": "A common mistake",
-        "t": 121.326
+        "t": 126.853
       },
       {
         "title": "Your turn",
-        "t": 134.754
+        "t": 140.281
       },
       {
-        "title": "Summary",
-        "t": 162.62
+        "title": "Recap",
+        "t": 168.147
+      },
+      {
+        "title": "Back to aspirin",
+        "t": 195.386
       }
     ],
     "cues": [
       {
         "id": "cx-12-3:q",
-        "t": 145.791,
+        "t": 151.318,
         "prompt": "Methyl propanoate is heated under reflux with sodium hydroxide solution. Which products form?",
         "choices": [
           "Propanoic acid and methanol",
@@ -23070,7 +23298,7 @@
   "cx-12-4": {
     "lessonId": "cx-12-4",
     "title": "Benzene and Electrophilic Substitution",
-    "duration": 212,
+    "duration": 230,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23079,33 +23307,37 @@
       },
       {
         "title": "The evidence",
-        "t": 23.446
+        "t": 22.64
       },
       {
         "title": "Nitration",
-        "t": 65.13
+        "t": 64.924
       },
       {
         "title": "Nitration, up close",
-        "t": 95.896
+        "t": 96.289
       },
       {
         "title": "Friedel–Crafts acylation",
-        "t": 142.417
+        "t": 142.81
       },
       {
         "title": "Your turn",
-        "t": 159.181
+        "t": 159.574
       },
       {
-        "title": "Summary",
-        "t": 182.053
+        "title": "Recap",
+        "t": 182.446
+      },
+      {
+        "title": "Back to the bromine water",
+        "t": 213.045
       }
     ],
     "cues": [
       {
         "id": "cx-12-4:q",
-        "t": 166.618,
+        "t": 167.011,
         "prompt": "What is the electrophile in the nitration of benzene?",
         "choices": [
           "$\\ce{NO2+}$",
@@ -23121,7 +23353,7 @@
   "cx-12-5": {
     "lessonId": "cx-12-5",
     "title": "Amines",
-    "duration": 175,
+    "duration": 196,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23130,33 +23362,37 @@
       },
       {
         "title": "Classifying amines",
-        "t": 19.122
+        "t": 22.791
       },
       {
         "title": "Base strength",
-        "t": 41.147
+        "t": 44.816
       },
       {
         "title": "A lone pair takes a proton",
-        "t": 70.493
+        "t": 74.162
       },
       {
         "title": "Making amines",
-        "t": 91.53
+        "t": 95.199
       },
       {
         "title": "Your turn",
-        "t": 124.569
+        "t": 128.238
       },
       {
-        "title": "Summary",
-        "t": 147.763
+        "title": "Recap",
+        "t": 151.432
+      },
+      {
+        "title": "Back to the amines",
+        "t": 178.566
       }
     ],
     "cues": [
       {
         "id": "cx-12-5:q",
-        "t": 130.083,
+        "t": 133.752,
         "prompt": "Which is the strongest base?",
         "choices": [
           "Phenylamine",
@@ -23172,7 +23408,7 @@
   "cx-12-6": {
     "lessonId": "cx-12-6",
     "title": "Amino Acids, Proteins and DNA",
-    "duration": 219,
+    "duration": 240,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23181,33 +23417,37 @@
       },
       {
         "title": "Amino acids",
-        "t": 22.44
+        "t": 25.147
       },
       {
         "title": "Proteins",
-        "t": 57.69
+        "t": 60.997
       },
       {
         "title": "A peptide link, up close",
-        "t": 98.295
+        "t": 101.602
       },
       {
         "title": "DNA and cisplatin",
-        "t": 121.801
+        "t": 125.108
       },
       {
         "title": "Your turn",
-        "t": 158.54
+        "t": 161.847
       },
       {
-        "title": "Summary",
-        "t": 186.809
+        "title": "Recap",
+        "t": 190.116
+      },
+      {
+        "title": "Back to the body",
+        "t": 222.608
       }
     ],
     "cues": [
       {
         "id": "cx-12-6:q",
-        "t": 169.769,
+        "t": 173.076,
         "prompt": "One DNA strand reads ATGC. How many hydrogen bonds hold it to its partner strand?",
         "choices": [
           "8",
@@ -23223,7 +23463,7 @@
   "cx-12-7": {
     "lessonId": "cx-12-7",
     "title": "Organic Synthesis",
-    "duration": 192,
+    "duration": 211,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23232,33 +23472,37 @@
       },
       {
         "title": "Key conversions",
-        "t": 19.994
+        "t": 22.578
       },
       {
         "title": "Three kinds of step",
-        "t": 56.569
+        "t": 59.753
       },
       {
         "title": "Fewer steps",
-        "t": 91.369
+        "t": 94.553
       },
       {
         "title": "Working backwards",
-        "t": 113.763
+        "t": 116.947
       },
       {
         "title": "Your turn",
-        "t": 145.535
+        "t": 148.719
       },
       {
-        "title": "Summary",
-        "t": 170.744
+        "title": "Recap",
+        "t": 173.928
+      },
+      {
+        "title": "Back to the route",
+        "t": 195.798
       }
     ],
     "cues": [
       {
         "id": "cx-12-7:q",
-        "t": 152.737,
+        "t": 155.921,
         "prompt": "Which two steps make propylamine, $\\ce{CH3CH2CH2NH2}$, from bromoethane?",
         "choices": [
           "Excess ammonia, then KCN",
@@ -23274,7 +23518,7 @@
   "cx-12-8": {
     "lessonId": "cx-12-8",
     "title": "NMR Spectroscopy and Chromatography",
-    "duration": 218,
+    "duration": 239,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23283,33 +23527,37 @@
       },
       {
         "title": "NMR basics",
-        "t": 25.946
+        "t": 28.115
       },
       {
         "title": "Proton NMR",
-        "t": 63.458
+        "t": 65.627
       },
       {
         "title": "Chromatography",
-        "t": 99.85
+        "t": 102.619
       },
       {
         "title": "Chromatography, up close",
-        "t": 141.006
+        "t": 144.375
       },
       {
         "title": "Your turn",
-        "t": 162.839
+        "t": 166.208
       },
       {
-        "title": "Summary",
-        "t": 189.385
+        "title": "Recap",
+        "t": 192.754
+      },
+      {
+        "title": "Back to the spectrometer",
+        "t": 221.476
       }
     ],
     "cues": [
       {
         "id": "cx-12-8:q",
-        "t": 171.587,
+        "t": 174.956,
         "prompt": "How many peaks are there in the ¹H NMR spectrum of propanone, $\\ce{CH3COCH3}$?",
         "choices": [
           "1",
@@ -23325,7 +23573,7 @@
   "cx-13-1": {
     "lessonId": "cx-13-1",
     "title": "Measurement and the Scientific Method",
-    "duration": 266,
+    "duration": 284,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23334,33 +23582,37 @@
       },
       {
         "title": "An experiment tests an idea",
-        "t": 22.966
+        "t": 25.655
       },
       {
         "title": "SI units",
-        "t": 70.889
+        "t": 73.578
       },
       {
         "title": "Significant figures",
-        "t": 98.576
+        "t": 101.265
       },
       {
         "title": "Accuracy and precision",
-        "t": 156.33
+        "t": 159.018
       },
       {
         "title": "Your turn",
-        "t": 198.128
+        "t": 200.816
       },
       {
-        "title": "Summary",
-        "t": 229.696
+        "title": "Recap",
+        "t": 232.384
+      },
+      {
+        "title": "Back to the reading",
+        "t": 269.636
       }
     ],
     "cues": [
       {
         "id": "cx-13-1:q",
-        "t": 207.902,
+        "t": 210.59,
         "prompt": "How many significant figures are there in $0.02050$?",
         "choices": [
           "2",
@@ -23376,7 +23628,7 @@
   "cx-13-2": {
     "lessonId": "cx-13-2",
     "title": "The Laws of Chemical Combination",
-    "duration": 257,
+    "duration": 272,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23385,37 +23637,41 @@
       },
       {
         "title": "Every atom is kept",
-        "t": 22.517
+        "t": 20.95
       },
       {
         "title": "Mass and composition",
-        "t": 55.753
+        "t": 54.186
       },
       {
         "title": "Multiple proportions",
-        "t": 103.293
+        "t": 101.726
       },
       {
         "title": "Combining volumes",
-        "t": 138.34
+        "t": 136.773
       },
       {
         "title": "A common mistake",
-        "t": 170.29
+        "t": 168.723
       },
       {
         "title": "Your turn",
-        "t": 186.63
+        "t": 185.063
       },
       {
-        "title": "Summary",
-        "t": 222.311
+        "title": "Recap",
+        "t": 220.744
+      },
+      {
+        "title": "Back to the scales",
+        "t": 256.167
       }
     ],
     "cues": [
       {
         "id": "cx-13-2:q",
-        "t": 202.787,
+        "t": 201.22,
         "prompt": "Methane burns: $\\ce{CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l)}$. What volume of oxygen reacts with $30\\ \\text{cm}^3$ of methane?",
         "choices": [
           "$15\\ \\text{cm}^3$",
@@ -23431,7 +23687,7 @@
   "cx-13-3": {
     "lessonId": "cx-13-3",
     "title": "Orbitals and the Rules for Filling Them",
-    "duration": 229,
+    "duration": 248,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23440,33 +23696,37 @@
       },
       {
         "title": "Filling from the inside",
-        "t": 20.354
+        "t": 22.838
       },
       {
         "title": "Sub-levels and orbitals",
-        "t": 52.243
+        "t": 54.727
       },
       {
         "title": "Three rules",
-        "t": 86.557
+        "t": 89.041
       },
       {
         "title": "The configuration of iron",
-        "t": 122.16
+        "t": 124.644
       },
       {
         "title": "Your turn",
-        "t": 166.062
+        "t": 168.546
       },
       {
-        "title": "Summary",
-        "t": 194.419
+        "title": "Recap",
+        "t": 196.903
+      },
+      {
+        "title": "Back to iron",
+        "t": 231.677
       }
     ],
     "cues": [
       {
         "id": "cx-13-3:q",
-        "t": 176.64,
+        "t": 179.124,
         "prompt": "A phosphorus atom ends in $3p^3$. How many unpaired electrons does it have?",
         "choices": [
           "3",
@@ -23482,7 +23742,7 @@
   "cx-13-4": {
     "lessonId": "cx-13-4",
     "title": "Hybridisation, Sigma and Pi Bonds",
-    "duration": 239,
+    "duration": 259,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23491,37 +23751,41 @@
       },
       {
         "title": "Regions spread out",
-        "t": 22.319
+        "t": 24.958
       },
       {
         "title": "Counting regions",
-        "t": 54.67
+        "t": 57.309
       },
       {
         "title": "Sigma and pi bonds",
-        "t": 99.048
+        "t": 101.687
       },
       {
         "title": "A pi bond stops rotation",
-        "t": 131.858
+        "t": 134.497
       },
       {
         "title": "A common mistake",
-        "t": 153.631
+        "t": 156.27
       },
       {
         "title": "Your turn",
-        "t": 169.192
+        "t": 171.831
       },
       {
-        "title": "Summary",
-        "t": 200.845
+        "title": "Recap",
+        "t": 203.484
+      },
+      {
+        "title": "Back to methane",
+        "t": 242.063
       }
     ],
     "cues": [
       {
         "id": "cx-13-4:q",
-        "t": 178.739,
+        "t": 181.378,
         "prompt": "What is the hybridisation of carbon in methanal, $\\ce{H2C=O}$?",
         "choices": [
           "sp",
@@ -23537,7 +23801,7 @@
   "cx-14-1": {
     "lessonId": "cx-14-1",
     "title": "Graham’s Law and Dalton’s Law of Partial Pressures",
-    "duration": 248,
+    "duration": 267,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23546,37 +23810,41 @@
       },
       {
         "title": "Light gases move faster",
-        "t": 23.325
+        "t": 24.048
       },
       {
         "title": "Graham’s law",
-        "t": 51.765
+        "t": 52.488
       },
       {
         "title": "The white ring",
-        "t": 91.671
+        "t": 92.393
       },
       {
         "title": "Dalton’s law",
-        "t": 132.702
+        "t": 133.424
       },
       {
         "title": "A common mistake",
-        "t": 161.564
+        "t": 162.286
       },
       {
         "title": "Your turn",
-        "t": 182.692
+        "t": 183.414
       },
       {
-        "title": "Summary",
-        "t": 214.597
+        "title": "Recap",
+        "t": 215.319
+      },
+      {
+        "title": "Back to the white ring",
+        "t": 249.379
       }
     ],
     "cues": [
       {
         "id": "cx-14-1:q",
-        "t": 194.473,
+        "t": 195.195,
         "prompt": "How many times faster does helium ($M = 4$) diffuse than methane ($M = 16$)?",
         "choices": [
           "4 times",
@@ -23592,7 +23860,7 @@
   "cx-14-2": {
     "lessonId": "cx-14-2",
     "title": "Vapour Pressure, Boiling and Brownian Motion",
-    "duration": 238,
+    "duration": 254,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23601,33 +23869,37 @@
       },
       {
         "title": "Vapour above a liquid",
-        "t": 20.606
+        "t": 20.89
       },
       {
         "title": "When a liquid boils",
-        "t": 57.386
+        "t": 57.67
       },
       {
         "title": "Brownian motion",
-        "t": 101.336
+        "t": 101.62
       },
       {
         "title": "Kinds of solid",
-        "t": 139.054
+        "t": 139.338
       },
       {
         "title": "Your turn",
-        "t": 176.784
+        "t": 177.068
       },
       {
-        "title": "Summary",
-        "t": 211.295
+        "title": "Recap",
+        "t": 211.579
+      },
+      {
+        "title": "Back to the pot",
+        "t": 238.479
       }
     ],
     "cues": [
       {
         "id": "cx-14-2:q",
-        "t": 190.293,
+        "t": 190.577,
         "prompt": "The pressure above some water is $47.4\\ \\text{kPa}$. Water’s vapour pressure is $31.2\\ \\text{kPa}$ at 70 °C, $47.4\\ \\text{kPa}$ at 80 °C and $70.1\\ \\text{kPa}$ at 90 °C. At what temperature does the water boil?",
         "choices": [
           "70 °C",
@@ -23643,7 +23915,7 @@
   "cx-14-3": {
     "lessonId": "cx-14-3",
     "title": "Preparing and Collecting Gases",
-    "duration": 225,
+    "duration": 243,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23652,33 +23924,37 @@
       },
       {
         "title": "Hydrogen from zinc",
-        "t": 21.135
+        "t": 22.219
       },
       {
         "title": "Oxygen from hydrogen peroxide",
-        "t": 45.696
+        "t": 46.78
       },
       {
         "title": "The common preparations",
-        "t": 67.422
+        "t": 68.506
       },
       {
         "title": "Collecting and drying",
-        "t": 102.899
+        "t": 103.983
       },
       {
         "title": "Your turn",
-        "t": 154.821
+        "t": 155.905
       },
       {
-        "title": "Summary",
-        "t": 187.827
+        "title": "Recap",
+        "t": 188.911
+      },
+      {
+        "title": "Back to ammonia",
+        "t": 226.315
       }
     ],
     "cues": [
       {
         "id": "cx-14-3:q",
-        "t": 168.413,
+        "t": 169.497,
         "prompt": "Hydrogen chloride ($M_r = 36.5$) is very soluble in water. How is it collected?",
         "choices": [
           "By downward delivery",
@@ -23694,7 +23970,7 @@
   "cx-15-1": {
     "lessonId": "cx-15-1",
     "title": "Standard Solutions",
-    "duration": 272,
+    "duration": 289,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23703,37 +23979,41 @@
       },
       {
         "title": "Making a solution",
-        "t": 24.739
+        "t": 24.85
       },
       {
         "title": "A standard solution",
-        "t": 46.484
+        "t": 46.595
       },
       {
         "title": "A worked example",
-        "t": 82.681
+        "t": 82.792
       },
       {
         "title": "Diluting a stock solution",
-        "t": 130.156
+        "t": 130.267
       },
       {
         "title": "Concentrated reagents",
-        "t": 165.99
+        "t": 166.101
       },
       {
         "title": "Your turn",
-        "t": 203.891
+        "t": 204.002
       },
       {
-        "title": "Summary",
-        "t": 238.772
+        "title": "Recap",
+        "t": 238.883
+      },
+      {
+        "title": "Back to the standard solution",
+        "t": 272.418
       }
     ],
     "cues": [
       {
         "id": "cx-15-1:q",
-        "t": 218.22,
+        "t": 218.331,
         "prompt": "What volume of $2.0\\ \\text{mol dm}^{-3}$ acid is made up to $250\\ \\text{cm}^3$ to give $0.20\\ \\text{mol dm}^{-3}$ acid?",
         "choices": [
           "$2.5\\ \\text{cm}^3$",
@@ -23749,7 +24029,7 @@
   "cx-15-2": {
     "lessonId": "cx-15-2",
     "title": "Types of Salts and Salt Hydrolysis",
-    "duration": 275,
+    "duration": 296,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23758,41 +24038,45 @@
       },
       {
         "title": "An ammonium salt forms",
-        "t": 24.18
+        "t": 24.588
       },
       {
         "title": "The salt meets water",
-        "t": 44.416
+        "t": 44.824
       },
       {
         "title": "Predicting the pH",
-        "t": 73.246
+        "t": 73.654
       },
       {
         "title": "Types of salts",
-        "t": 107.413
+        "t": 107.821
       },
       {
         "title": "Water of crystallisation",
-        "t": 143.076
+        "t": 143.484
       },
       {
         "title": "Salts and water from the air",
-        "t": 180.474
+        "t": 180.882
       },
       {
         "title": "Your turn",
-        "t": 205.995
+        "t": 206.403
       },
       {
-        "title": "Summary",
-        "t": 238.417
+        "title": "Recap",
+        "t": 238.825
+      },
+      {
+        "title": "Back to the three salts",
+        "t": 275.846
       }
     ],
     "cues": [
       {
         "id": "cx-15-2:q",
-        "t": 217.431,
+        "t": 217.839,
         "prompt": "What is the pH of a solution of potassium ethanoate, the salt of a weak acid and a strong base?",
         "choices": [
           "Exactly 7",
@@ -23808,7 +24092,7 @@
   "cx-15-3": {
     "lessonId": "cx-15-3",
     "title": "Solubility Curves and Solubility Calculations",
-    "duration": 254,
+    "duration": 272,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23817,33 +24101,37 @@
       },
       {
         "title": "A saturated solution",
-        "t": 19.33
+        "t": 22.847
       },
       {
         "title": "Warming dissolves more",
-        "t": 51.788
+        "t": 55.305
       },
       {
         "title": "Solubility in numbers",
-        "t": 85.89
+        "t": 89.407
       },
       {
         "title": "Crystals on cooling",
-        "t": 128.357
+        "t": 131.874
       },
       {
         "title": "Your turn",
-        "t": 175.797
+        "t": 179.314
       },
       {
-        "title": "Summary",
-        "t": 217.365
+        "title": "Recap",
+        "t": 220.882
+      },
+      {
+        "title": "Back to the tea",
+        "t": 258.213
       }
     ],
     "cues": [
       {
         "id": "cx-15-3:q",
-        "t": 194.874,
+        "t": 198.391,
         "prompt": "Potassium nitrate in $100\\ \\text{g}$ of water, saturated at 40 °C (64 g per 100 g), is cooled to 0 °C (13 g per 100 g). What mass of crystals forms?",
         "choices": [
           "$51\\ \\text{g}$",
@@ -23859,7 +24147,7 @@
   "cx-15-4": {
     "lessonId": "cx-15-4",
     "title": "The Solubility Product",
-    "duration": 277,
+    "duration": 297,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23868,37 +24156,41 @@
       },
       {
         "title": "A precipitate forms",
-        "t": 20.926
+        "t": 23.299
       },
       {
         "title": "The expression",
-        "t": 51.594
+        "t": 53.967
       },
       {
         "title": "Molar solubility",
-        "t": 91.881
+        "t": 94.254
       },
       {
         "title": "Will it precipitate?",
-        "t": 130.515
+        "t": 132.888
       },
       {
         "title": "Common ions and pH",
-        "t": 162.135
+        "t": 164.508
       },
       {
         "title": "Your turn",
-        "t": 204.813
+        "t": 207.186
       },
       {
-        "title": "Summary",
-        "t": 240.275
+        "title": "Recap",
+        "t": 242.648
+      },
+      {
+        "title": "Back to silver chloride",
+        "t": 279.302
       }
     ],
     "cues": [
       {
         "id": "cx-15-4:q",
-        "t": 217.367,
+        "t": 219.74,
         "prompt": "$K_{sp}$ for silver bromide is $5.0 \\times 10^{-13}$. What is its molar solubility?",
         "choices": [
           "$2.5 \\times 10^{-13}\\ \\text{mol dm}^{-3}$",
@@ -23914,7 +24206,7 @@
   "cx-16-1": {
     "lessonId": "cx-16-1",
     "title": "Qualitative Analysis: Cations, Anions and Gases",
-    "duration": 239,
+    "duration": 252,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23923,33 +24215,37 @@
       },
       {
         "title": "Precipitates up close",
-        "t": 22.78
+        "t": 20.942
       },
       {
         "title": "Cations",
-        "t": 52.698
+        "t": 50.86
       },
       {
         "title": "Anions",
-        "t": 104.564
+        "t": 102.726
       },
       {
         "title": "Gases",
-        "t": 139.3
+        "t": 137.462
       },
       {
         "title": "Your turn",
-        "t": 164.693
+        "t": 162.855
       },
       {
-        "title": "Summary",
-        "t": 203.737
+        "title": "Recap",
+        "t": 201.899
+      },
+      {
+        "title": "Back to solution X",
+        "t": 237.804
       }
     ],
     "cues": [
       {
         "id": "cx-16-1:q",
-        "t": 182.036,
+        "t": 180.198,
         "prompt": "A solution gives a white precipitate with NaOH(aq) that dissolves in excess, and a white precipitate with NH₃(aq) that also dissolves in excess. Which cation is present?",
         "choices": [
           "$\\ce{Al^3+}$",
@@ -23965,7 +24261,7 @@
   "cx-16-2": {
     "lessonId": "cx-16-2",
     "title": "Back Titrations and Double Indicator Titrations",
-    "duration": 267,
+    "duration": 285,
     "voice": "af_heart",
     "chapters": [
       {
@@ -23974,33 +24270,37 @@
       },
       {
         "title": "Step one: excess acid",
-        "t": 21.868
+        "t": 22.568
       },
       {
         "title": "Step two: titrate what is left",
-        "t": 43.736
+        "t": 44.436
       },
       {
         "title": "The purity of limestone",
-        "t": 80.396
+        "t": 81.096
       },
       {
         "title": "Double indicator titrations",
-        "t": 136.657
+        "t": 137.358
       },
       {
         "title": "Your turn",
-        "t": 185.06
+        "t": 185.761
       },
       {
-        "title": "Summary",
-        "t": 230.518
+        "title": "Recap",
+        "t": 231.219
+      },
+      {
+        "title": "Back to the limestone",
+        "t": 268.446
       }
     ],
     "cues": [
       {
         "id": "cx-16-2:q",
-        "t": 206.368,
+        "t": 207.069,
         "prompt": "$40.0\\ \\text{cm}^3$ of $0.500\\ \\text{mol dm}^{-3}$ HCl is added to a base. The excess acid needs $15.0\\ \\text{cm}^3$ of $0.500\\ \\text{mol dm}^{-3}$ NaOH. How many moles of HCl reacted with the base?",
         "choices": [
           "$0.0200$",
@@ -24016,7 +24316,7 @@
   "cx-17-1": {
     "lessonId": "cx-17-1",
     "title": "Hydrogen, Oxygen and the Classes of Oxides",
-    "duration": 230,
+    "duration": 246,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24025,37 +24325,41 @@
       },
       {
         "title": "Hydrogen burns",
-        "t": 20.994
+        "t": 22.544
       },
       {
         "title": "Hydrogen",
-        "t": 41.431
+        "t": 42.981
       },
       {
         "title": "Oxygen",
-        "t": 81.886
+        "t": 83.436
       },
       {
         "title": "A basic oxide in water",
-        "t": 105.001
+        "t": 106.551
       },
       {
         "title": "Four classes of oxide",
-        "t": 128.805
+        "t": 130.355
       },
       {
         "title": "Your turn",
-        "t": 165.366
+        "t": 166.916
       },
       {
-        "title": "Summary",
-        "t": 197.185
+        "title": "Recap",
+        "t": 198.735
+      },
+      {
+        "title": "Back to water",
+        "t": 232.328
       }
     ],
     "cues": [
       {
         "id": "cx-17-1:q",
-        "t": 175.752,
+        "t": 177.302,
         "prompt": "Which oxide reacts with both hydrochloric acid and sodium hydroxide solution?",
         "choices": [
           "$\\ce{CaO}$",
@@ -24071,7 +24375,7 @@
   "cx-17-2": {
     "lessonId": "cx-17-2",
     "title": "Water: Hardness and Treatment",
-    "duration": 228,
+    "duration": 247,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24080,37 +24384,41 @@
       },
       {
         "title": "What makes water hard",
-        "t": 19.195
+        "t": 21.301
       },
       {
         "title": "Washing soda",
-        "t": 61.63
+        "t": 63.736
       },
       {
         "title": "Removing hardness",
-        "t": 91.866
+        "t": 93.972
       },
       {
         "title": "The soap test",
-        "t": 110.814
+        "t": 112.92
       },
       {
         "title": "Water for a town",
-        "t": 141.993
+        "t": 144.099
       },
       {
         "title": "Your turn",
-        "t": 165.964
+        "t": 168.07
       },
       {
-        "title": "Summary",
-        "t": 200.521
+        "title": "Recap",
+        "t": 202.627
+      },
+      {
+        "title": "Back to the kettle",
+        "t": 230.146
       }
     ],
     "cues": [
       {
         "id": "cx-17-2:q",
-        "t": 180.642,
+        "t": 182.748,
         "prompt": "Water Y needs 9 cm³ of soap solution, both before and after boiling. Distilled water needs 1 cm³. What hardness does Y have?",
         "choices": [
           "Temporary only",
@@ -24126,7 +24434,7 @@
   "cx-17-3": {
     "lessonId": "cx-17-3",
     "title": "Nitrogen, Ammonia and Nitric Acid",
-    "duration": 227,
+    "duration": 247,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24135,37 +24443,41 @@
       },
       {
         "title": "The Haber process",
-        "t": 20.94
+        "t": 22.293
       },
       {
         "title": "Ammonia is alkaline",
-        "t": 51.413
+        "t": 52.766
       },
       {
         "title": "Ammonia and fertilisers",
-        "t": 78.636
+        "t": 79.989
       },
       {
         "title": "Nitric acid",
-        "t": 107.165
+        "t": 108.518
       },
       {
         "title": "Heating nitrates",
-        "t": 137.837
+        "t": 139.19
       },
       {
         "title": "Your turn",
-        "t": 165.31
+        "t": 166.663
       },
       {
-        "title": "Summary",
-        "t": 195.622
+        "title": "Recap",
+        "t": 196.975
+      },
+      {
+        "title": "Back to the air",
+        "t": 228.875
       }
     ],
     "cues": [
       {
         "id": "cx-17-3:q",
-        "t": 176.776,
+        "t": 178.129,
         "prompt": "What is the percentage by mass of nitrogen in urea, $\\ce{CO(NH2)2}$ ($M = 60$, N = 14)?",
         "choices": [
           "46.7%",
@@ -24181,7 +24493,7 @@
   "cx-17-4": {
     "lessonId": "cx-17-4",
     "title": "Sulfur, Sulfur Dioxide and Sulfuric Acid",
-    "duration": 265,
+    "duration": 285,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24190,37 +24502,41 @@
       },
       {
         "title": "Allotropes of sulfur",
-        "t": 23.237
+        "t": 25.952
       },
       {
         "title": "Burning sulfur",
-        "t": 49.361
+        "t": 52.076
       },
       {
         "title": "Sulfur dioxide",
-        "t": 76.931
+        "t": 79.646
       },
       {
         "title": "The Contact process",
-        "t": 113.098
+        "t": 115.813
       },
       {
         "title": "How sulfuric acid acts",
-        "t": 159.649
+        "t": 162.364
       },
       {
         "title": "Your turn",
-        "t": 189.294
+        "t": 192.009
       },
       {
-        "title": "Summary",
-        "t": 223.845
+        "title": "Recap",
+        "t": 226.56
+      },
+      {
+        "title": "Back to the acid",
+        "t": 267.785
       }
     ],
     "cues": [
       {
         "id": "cx-17-4:q",
-        "t": 203.519,
+        "t": 206.234,
         "prompt": "Each sulfur atom ends up in one molecule of $\\ce{H2SO4}$. What mass of sulfuric acid can be made from 16 kg of sulfur? (S = 32, $\\ce{H2SO4}$ = 98)",
         "choices": [
           "32.0 kg",
@@ -24236,7 +24552,7 @@
   "cx-17-5": {
     "lessonId": "cx-17-5",
     "title": "Carbon: Coal, Fuel Gases and the Oxides of Carbon",
-    "duration": 243,
+    "duration": 262,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24245,37 +24561,41 @@
       },
       {
         "title": "Coal and coke",
-        "t": 20.207
+        "t": 24.734
       },
       {
         "title": "Water gas",
-        "t": 48.385
+        "t": 52.912
       },
       {
         "title": "The oxides of carbon",
-        "t": 83.875
+        "t": 88.402
       },
       {
         "title": "Carbon monoxide reduces iron oxide",
-        "t": 121.766
+        "t": 126.293
       },
       {
         "title": "Heating carbonates",
-        "t": 142.092
+        "t": 146.619
       },
       {
         "title": "Your turn",
-        "t": 169.256
+        "t": 173.783
       },
       {
-        "title": "Summary",
-        "t": 207.984
+        "title": "Recap",
+        "t": 212.511
+      },
+      {
+        "title": "Back to the blast furnace",
+        "t": 247.992
       }
     ],
     "cues": [
       {
         "id": "cx-17-5:q",
-        "t": 183.115,
+        "t": 187.642,
         "prompt": "What volume of $\\ce{CO2}$, at room temperature and pressure, forms when 5.0 g of $\\ce{CaCO3}$ ($M = 100$) decomposes completely? (1 mol of gas = 24 dm³)",
         "choices": [
           "2.4 dm³",
@@ -24291,7 +24611,7 @@
   "cx-18-1": {
     "lessonId": "cx-18-1",
     "title": "Extracting Aluminium, Iron and Tin",
-    "duration": 268,
+    "duration": 289,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24300,37 +24620,41 @@
       },
       {
         "title": "Choosing a method",
-        "t": 21.539
+        "t": 24.511
       },
       {
         "title": "Electrolysis of alumina",
-        "t": 47.604
+        "t": 50.576
       },
       {
         "title": "Aluminium from a charge",
-        "t": 87.225
+        "t": 90.197
       },
       {
         "title": "The blast furnace",
-        "t": 129.524
+        "t": 132.496
       },
       {
         "title": "Tin, and masses in extraction",
-        "t": 171.375
+        "t": 174.347
       },
       {
         "title": "Your turn",
-        "t": 201.176
+        "t": 204.148
       },
       {
-        "title": "Summary",
-        "t": 233.571
+        "title": "Recap",
+        "t": 236.543
+      },
+      {
+        "title": "Back to aluminium",
+        "t": 271.636
       }
     ],
     "cues": [
       {
         "id": "cx-18-1:q",
-        "t": 210.66,
+        "t": 213.632,
         "prompt": "What mass of iron can be extracted from 80 kg of $\\ce{Fe2O3}$? (Fe = 56, O = 16)",
         "choices": [
           "112 kg",
@@ -24346,7 +24670,7 @@
   "cx-18-2": {
     "lessonId": "cx-18-2",
     "title": "Sodium, Calcium, Copper, Iron and Aluminium Compounds",
-    "duration": 279,
+    "duration": 299,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24355,37 +24679,41 @@
       },
       {
         "title": "Sodium in water",
-        "t": 23.537
+        "t": 27.45
       },
       {
         "title": "Sodium compounds",
-        "t": 53.439
+        "t": 57.352
       },
       {
         "title": "Lime from limestone",
-        "t": 83.407
+        "t": 87.32
       },
       {
         "title": "Water of crystallisation",
-        "t": 114.078
+        "t": 117.991
       },
       {
         "title": "Iron and aluminium",
-        "t": 166.18
+        "t": 170.093
       },
       {
         "title": "Your turn",
-        "t": 202.819
+        "t": 206.732
       },
       {
-        "title": "Summary",
-        "t": 245.834
+        "title": "Recap",
+        "t": 249.747
+      },
+      {
+        "title": "Back to the limestone",
+        "t": 283.804
       }
     ],
     "cues": [
       {
         "id": "cx-18-2:q",
-        "t": 219.471,
+        "t": 223.384,
         "prompt": "2.46 g of hydrated magnesium sulfate, $\\ce{MgSO4} \\cdot x\\,\\ce{H2O}$, leaves 1.20 g of the anhydrous salt ($M = 120$) on heating. What is $x$? ($\\ce{H2O}$ = 18)",
         "choices": [
           "5",
@@ -24401,7 +24729,7 @@
   "cx-18-3": {
     "lessonId": "cx-18-3",
     "title": "The Chemical Industry and Fermentation",
-    "duration": 228,
+    "duration": 252,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24410,33 +24738,37 @@
       },
       {
         "title": "Heavy and fine chemicals",
-        "t": 26.472
+        "t": 31.853
       },
       {
         "title": "Siting a chemical plant",
-        "t": 49.653
+        "t": 55.034
       },
       {
         "title": "Fermentation up close",
-        "t": 87.872
+        "t": 93.253
       },
       {
         "title": "Fermentation in food",
-        "t": 118.652
+        "t": 124.033
       },
       {
         "title": "Your turn",
-        "t": 159.083
+        "t": 164.464
       },
       {
-        "title": "Summary",
-        "t": 192.205
+        "title": "Recap",
+        "t": 197.586
+      },
+      {
+        "title": "Back to the kitchen",
+        "t": 234.133
       }
     ],
     "cues": [
       {
         "id": "cx-18-3:q",
-        "t": 167.687,
+        "t": 173.068,
         "prompt": "What mass of ethanol ($M = 46$) can be made from 45 g of glucose ($M = 180$)?",
         "choices": [
           "46.0 g",
@@ -24452,7 +24784,7 @@
   "cx-18-4": {
     "lessonId": "cx-18-4",
     "title": "Mining, Ores and Cement",
-    "duration": 242,
+    "duration": 263,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24461,37 +24793,41 @@
       },
       {
         "title": "Ores and mining",
-        "t": 21.421
+        "t": 25.295
       },
       {
         "title": "Concentrating the ore",
-        "t": 52.304
+        "t": 56.178
       },
       {
         "title": "Processing the ores",
-        "t": 79.101
+        "t": 82.975
       },
       {
         "title": "Mining and the environment",
-        "t": 103.592
+        "t": 107.466
       },
       {
         "title": "Making cement",
-        "t": 131.945
+        "t": 135.819
       },
       {
         "title": "Your turn",
-        "t": 175.404
+        "t": 179.278
       },
       {
-        "title": "Summary",
-        "t": 207.866
+        "title": "Recap",
+        "t": 211.74
+      },
+      {
+        "title": "Back to the cement",
+        "t": 246.22
       }
     ],
     "cues": [
       {
         "id": "cx-18-4:q",
-        "t": 186.537,
+        "t": 190.411,
         "prompt": "What mass of carbon dioxide is released when 25 tonnes of limestone is fully decomposed? ($\\ce{CaCO3}$ = 100, $\\ce{CO2}$ = 44)",
         "choices": [
           "11.0 tonnes",
@@ -24507,7 +24843,7 @@
   "cx-18-5": {
     "lessonId": "cx-18-5",
     "title": "Silicon, Silica and Thermal Stability",
-    "duration": 251,
+    "duration": 271,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24516,37 +24852,41 @@
       },
       {
         "title": "Two very different oxides",
-        "t": 25.073
+        "t": 24.987
       },
       {
         "title": "Silicon and its uses",
-        "t": 61.505
+        "t": 61.419
       },
       {
         "title": "Polarising power",
-        "t": 92.001
+        "t": 91.915
       },
       {
         "title": "Heating two carbonates",
-        "t": 115.539
+        "t": 115.453
       },
       {
         "title": "The trends",
-        "t": 141.487
+        "t": 141.401
       },
       {
         "title": "Your turn",
-        "t": 179.763
+        "t": 179.677
       },
       {
-        "title": "Summary",
-        "t": 217.643
+        "title": "Recap",
+        "t": 217.557
+      },
+      {
+        "title": "Back to the sand",
+        "t": 251.242
       }
     ],
     "cues": [
       {
         "id": "cx-18-5:q",
-        "t": 192.199,
+        "t": 192.113,
         "prompt": "Which carbonate decomposes at the lowest temperature?",
         "choices": [
           "$\\ce{BaCO3}$",
@@ -24562,7 +24902,7 @@
   "cx-18-6": {
     "lessonId": "cx-18-6",
     "title": "Lewis Acids and Coordination Compounds",
-    "duration": 258,
+    "duration": 276,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24571,37 +24911,41 @@
       },
       {
         "title": "A dative bond",
-        "t": 26.472
+        "t": 26.642
       },
       {
         "title": "Lewis acids and bases",
-        "t": 58.774
+        "t": 58.944
       },
       {
         "title": "A complex ion forms",
-        "t": 89.136
+        "t": 89.306
       },
       {
         "title": "Coordination number and shape",
-        "t": 116.165
+        "t": 116.335
       },
       {
         "title": "Naming complex ions",
-        "t": 140.834
+        "t": 141.004
       },
       {
         "title": "Your turn",
-        "t": 185.445
+        "t": 185.615
       },
       {
-        "title": "Summary",
-        "t": 221.284
+        "title": "Recap",
+        "t": 221.454
+      },
+      {
+        "title": "Back to boron trifluoride",
+        "t": 258.797
       }
     ],
     "cues": [
       {
         "id": "cx-18-6:q",
-        "t": 199.06,
+        "t": 199.23,
         "prompt": "What is the oxidation state of cobalt in $\\ce{[CoCl4]^2-}$, and the coordination number?",
         "choices": [
           "+2, 4",
@@ -24617,7 +24961,7 @@
   "cx-19-1": {
     "lessonId": "cx-19-1",
     "title": "Alkynes and Ethyne",
-    "duration": 232,
+    "duration": 249,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24626,37 +24970,41 @@
       },
       {
         "title": "Naming alkynes",
-        "t": 22.425
+        "t": 21.989
       },
       {
         "title": "Making ethyne",
-        "t": 52.292
+        "t": 51.856
       },
       {
         "title": "Adding hydrogen twice",
-        "t": 85.771
+        "t": 85.335
       },
       {
         "title": "Other additions",
-        "t": 118.826
+        "t": 118.39
       },
       {
         "title": "Telling them apart",
-        "t": 137.01
+        "t": 136.574
       },
       {
         "title": "Your turn",
-        "t": 163.095
+        "t": 162.659
       },
       {
-        "title": "Summary",
-        "t": 198.957
+        "title": "Recap",
+        "t": 198.521
+      },
+      {
+        "title": "Back to the torch",
+        "t": 231.819
       }
     ],
     "cues": [
       {
         "id": "cx-19-1:q",
-        "t": 176.889,
+        "t": 176.453,
         "prompt": "Which compound gives a white precipitate with ammoniacal silver nitrate?",
         "choices": [
           "But-2-yne",
@@ -24672,7 +25020,7 @@
   "cx-19-2": {
     "lessonId": "cx-19-2",
     "title": "Petrol, Octane Number and Petrochemicals",
-    "duration": 232,
+    "duration": 251,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24681,37 +25029,41 @@
       },
       {
         "title": "Knocking and the octane number",
-        "t": 19.334
+        "t": 22.858
       },
       {
         "title": "Branching the chain",
-        "t": 54.385
+        "t": 57.909
       },
       {
         "title": "Cracking",
-        "t": 88.338
+        "t": 91.862
       },
       {
         "title": "Reforming and additives",
-        "t": 113.051
+        "t": 116.575
       },
       {
         "title": "Petrochemicals",
-        "t": 146.152
+        "t": 149.676
       },
       {
         "title": "Your turn",
-        "t": 168.528
+        "t": 172.052
       },
       {
-        "title": "Summary",
-        "t": 195.59
+        "title": "Recap",
+        "t": 199.114
+      },
+      {
+        "title": "Back to the engine",
+        "t": 236.172
       }
     ],
     "cues": [
       {
         "id": "cx-19-2:q",
-        "t": 176.018,
+        "t": 179.542,
         "prompt": "Which of these $\\ce{C8H18}$ isomers has the highest octane number?",
         "choices": [
           "Octane",
@@ -24727,7 +25079,7 @@
   "cx-19-3": {
     "lessonId": "cx-19-3",
     "title": "Fats, Oils, Soaps and Detergents",
-    "duration": 242,
+    "duration": 259,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24736,37 +25088,41 @@
       },
       {
         "title": "Fats and oils",
-        "t": 23.167
+        "t": 23.126
       },
       {
         "title": "Hardening and going rancid",
-        "t": 48.86
+        "t": 48.819
       },
       {
         "title": "Saponification",
-        "t": 74.98
+        "t": 74.939
       },
       {
         "title": "How soap cleans",
-        "t": 115.909
+        "t": 115.868
       },
       {
         "title": "Soaps and soapless detergents",
-        "t": 147.933
+        "t": 147.892
       },
       {
         "title": "Your turn",
-        "t": 175.394
+        "t": 175.353
       },
       {
-        "title": "Summary",
-        "t": 210.032
+        "title": "Recap",
+        "t": 209.991
+      },
+      {
+        "title": "Back to black soap",
+        "t": 242.854
       }
     ],
     "cues": [
       {
         "id": "cx-19-3:q",
-        "t": 186.558,
+        "t": 186.517,
         "prompt": "What mass of sodium hydroxide ($M = 40$) is needed to saponify 89 g of glyceryl tristearate ($M = 890$)?",
         "choices": [
           "4.00 g",
@@ -24782,7 +25138,7 @@
   "cx-19-4": {
     "lessonId": "cx-19-4",
     "title": "Carbohydrates and Food Tests",
-    "duration": 241,
+    "duration": 257,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24791,37 +25147,41 @@
       },
       {
         "title": "Classifying carbohydrates",
-        "t": 25.62
+        "t": 24.413
       },
       {
         "title": "Breaking starch down",
-        "t": 54.446
+        "t": 53.239
       },
       {
         "title": "Hydrolysis",
-        "t": 79.338
+        "t": 78.131
       },
       {
         "title": "Food tests",
-        "t": 112.388
+        "t": 111.181
       },
       {
         "title": "Sucrose is not reducing",
-        "t": 141.399
+        "t": 140.192
       },
       {
         "title": "Your turn",
-        "t": 170.947
+        "t": 169.74
       },
       {
-        "title": "Summary",
-        "t": 207.701
+        "title": "Recap",
+        "t": 206.494
+      },
+      {
+        "title": "Back to the yam",
+        "t": 240.503
       }
     ],
     "cues": [
       {
         "id": "cx-19-4:q",
-        "t": 186.538,
+        "t": 185.331,
         "prompt": "A food gives no change with Benedict’s solution, but brick red after boiling with dilute HCl and neutralising. It also stays brown with iodine. What does it contain?",
         "choices": [
           "Glucose",
@@ -24837,7 +25197,7 @@
   "cx-19-5": {
     "lessonId": "cx-19-5",
     "title": "Purifying and Analysing Organic Compounds",
-    "duration": 281,
+    "duration": 296,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24846,37 +25206,41 @@
       },
       {
         "title": "Distillation up close",
-        "t": 20.979
+        "t": 20.711
       },
       {
         "title": "Choosing a method",
-        "t": 44.156
+        "t": 43.888
       },
       {
         "title": "Chromatography and purity",
-        "t": 80.675
+        "t": 80.407
       },
       {
         "title": "Detecting the elements",
-        "t": 108.825
+        "t": 108.557
       },
       {
         "title": "Combustion analysis",
-        "t": 153.655
+        "t": 153.987
       },
       {
         "title": "Your turn",
-        "t": 205.888
+        "t": 206.22
       },
       {
-        "title": "Summary",
-        "t": 243.856
+        "title": "Recap",
+        "t": 244.188
+      },
+      {
+        "title": "Back to the compound",
+        "t": 281.413
       }
     ],
     "cues": [
       {
         "id": "cx-19-5:q",
-        "t": 222.217,
+        "t": 222.549,
         "prompt": "A hydrocarbon burns to give 0.880 g of $\\ce{CO2}$ and 0.540 g of water. What is its empirical formula?",
         "choices": [
           "$\\ce{CH2}$",
@@ -24892,7 +25256,7 @@
   "cx-19-6": {
     "lessonId": "cx-19-6",
     "title": "Bond Fission and Electronic Effects",
-    "duration": 271,
+    "duration": 292,
     "voice": "af_heart",
     "chapters": [
       {
@@ -24901,37 +25265,41 @@
       },
       {
         "title": "Two ways to break a bond",
-        "t": 23.556
+        "t": 25.928
       },
       {
         "title": "Kinds of reagent",
-        "t": 60.61
+        "t": 62.982
       },
       {
         "title": "A nucleophile attacks",
-        "t": 87.919
+        "t": 90.291
       },
       {
         "title": "The inductive effect",
-        "t": 119.078
+        "t": 121.45
       },
       {
         "title": "The mesomeric effect",
-        "t": 163.936
+        "t": 166.308
       },
       {
         "title": "Your turn",
-        "t": 201.936
+        "t": 204.308
       },
       {
-        "title": "Summary",
-        "t": 236.154
+        "title": "Recap",
+        "t": 238.526
+      },
+      {
+        "title": "Back to chloroethanoic acid",
+        "t": 273.647
       }
     ],
     "cues": [
       {
         "id": "cx-19-6:q",
-        "t": 213.031,
+        "t": 215.403,
         "prompt": "Which is the strongest acid?",
         "choices": [
           "$\\ce{CH3COOH}$",
