@@ -57,7 +57,7 @@ const video: Explainer = {
       layout: 'center',
       main: [{ kind: 'step', id: 'step', n: 2, label: 'four patterns' }, patterns],
       lines: [
-        { show: 'step', say: 'In a synthesis, two or more reactants combine into a single product. "A" plus B gives "A" B.', caption: 'In a synthesis, two or more reactants combine into a single product. A + B → AB.', show: rowParts(0) },
+        { say: 'In a synthesis, two or more reactants combine into a single product. "A" plus B gives "A" B.', caption: 'In a synthesis, two or more reactants combine into a single product. A + B → AB.', show: rowParts(0) },
         { say: 'A decomposition is the reverse. One reactant breaks down into two or more simpler products, usually when it is heated or when electricity passes through it.', caption: 'A decomposition is the reverse. One reactant breaks down into two or more simpler products, usually when it is heated or when electricity passes through it: AB → A + B.', show: rowParts(1) },
         { say: 'In a single displacement, an element takes the place of another element in a compound. "A" pushes B out, and takes its partner, C.', caption: 'In a single displacement, an element takes the place of another element in a compound. A pushes B out, and takes its partner, C.', show: rowParts(2) },
         { say: 'In a double displacement, two compounds, usually dissolved in water, swap partners. "A" goes with D, and C goes with B.', caption: 'In a double displacement, two compounds, usually dissolved in water, swap partners. A goes with D, and C goes with B.', show: rowParts(3) },

@@ -120,7 +120,7 @@ const video: Explainer = {
       layout: 'center',
       main: [{ kind: 'step', id: 'step', n: 4, label: 'rings' }, rings, { kind: 'text', id: 'note', size: 'md', align: 'center', md: '**Aromatic**: a benzene ring, with six electrons shared around the ring.' }],
       lines: [
-        { show: 'step', say: 'Carbon atoms can also join into a ring. In these line formulas, each corner is a carbon atom, and the hydrogens are left out.', show: CA },
+        { say: 'Carbon atoms can also join into a ring. In these line formulas, each corner is a carbon atom, and the hydrogens are left out.', show: CA },
         { say: 'A ring with only single bonds is a cycloalkane, like cyclohexane. A ring with a double bond is a cycloalkene, like cyclohexene.', show: CE, focus: 'r.ce-k1-k2' },
         { say: 'Benzene, C six H six, is a special ring. Instead of three separate double bonds, its six carbons share six electrons evenly around the whole ring, drawn as a circle.', caption: 'Benzene, C₆H₆, is a special ring. Instead of three separate double bonds, its six carbons share six electrons evenly around the whole ring, drawn as a circle.', show: [...BZ, 'r.bz-ring'], focus: 'r.bz-ring' },
         { say: 'Compounds with a benzene ring are called aromatic, because many of the first ones found had strong smells. The ring is very stable, and does not react the way an alkene does.', show: 'note' },

@@ -49,7 +49,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { show: 'step', say: 'Look at an unbranched alkane, butane. Every carbon carries two hydrogen atoms, one above it and one below.', show: ALL, focus: PAIRS },
+        { say: 'Look at an unbranched alkane, butane. Every carbon carries two hydrogen atoms, one above it and one below.', show: ALL, focus: PAIRS },
         { say: 'So n carbons carry two n hydrogens, and the two ends carry one more each.', show: ['m.0', 'm.1'], focus: ENDS },
         { say: 'That makes two n plus two hydrogens. The general formula of the alkanes is C n H two n plus two.', caption: 'That makes 2n + 2 hydrogens. The general formula of the alkanes is CₙH₂ₙ₊₂.', show: 'm.2', focus: 'm.2' },
         { say: 'For butane, n is four. Two times four, plus two, is ten: C four H ten.', caption: 'For butane, n is 4. 2 × 4 + 2 = 10: C₄H₁₀.', show: 'm.3', focus: 'm.3' },

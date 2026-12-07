@@ -84,7 +84,7 @@ const video: Explainer = {
       left: [{ kind: 'step', id: 'step', n: 4, label: 'hydrogen and oxygen' }, burn()],
       right: [{ kind: 'math', id: 'm', size: 'lg', align: 'left', lines: ['\\ce{H2 + O2 -> 2H2O}', '\\ce{2H2 + O2 -> 2H2O}', '\\text{H: } 4 = 4 \\quad \\text{O: } 2 = 2'] }],
       lines: [
-        { show: 'step', say: 'Back to hydrogen and oxygen. Oxygen has two atoms on the left and one on the right.', show: unbalanced, focus: ['h.o2', 'h.w1'] },
+        { say: 'Back to hydrogen and oxygen. Oxygen has two atoms on the left and one on the right.', show: unbalanced, focus: ['h.o2', 'h.w1'] },
         { say: 'Write a two in front of the water. Two water molecules hold two oxygen atoms, so oxygen matches.', show: ['m.0', 'h.w2'], focus: ['m.0', 'h.w1', 'h.w2'] },
         { say: 'Count again. Now hydrogen is two on the left and four on the right. Write a two in front of the hydrogen as well.', show: ['m.1', 'h.h2'], focus: ['m.1', 'h.h1', 'h.h2'] },
         { say: 'Check: hydrogen, four equals four, and oxygen, two equals two. The balanced equation is two H two plus O two gives two H two O.', caption: 'Check: hydrogen, four equals four, and oxygen, two equals two. The balanced equation is 2H₂ + O₂ → 2H₂O.', show: 'm.2', focus: ['m.1', 'm.2'] },

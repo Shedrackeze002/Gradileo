@@ -100,7 +100,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\opp{350 - 250 = 100\\ \\text{kJ}}', '\\good{100 - 250 = -150\\ \\text{kJ}}'] },
       ],
       lines: [
-        { show: 'step', say: 'An energy level diagram shows the energy of the reactants and the products as the reaction goes from left to right.', show: parts('ex') },
+        { say: 'An energy level diagram shows the energy of the reactants and the products as the reaction goes from left to right.', show: parts('ex') },
         { say: 'Even an exothermic reaction does not start by itself: a match must be struck before it burns. The reactants first have to climb an energy hill, the hump.' },
         { say: 'The activation energy is the smallest energy that particles must have when they collide for the reaction to happen: the height of the hump above the reactants, the orange arrow. Here, 350 minus 250, or 100 kilojoules.', show: ['def', 'ex.ea', 'm.0'], focus: ['ex.ea', 'm.0'] },
         { say: 'The products are lower than the reactants, so the reaction is exothermic. The energy change, the green arrow, is products minus reactants: 100 minus 250, or negative 150 kilojoules.', show: ['ex.dh', 'm.1'], focus: ['ex.dh', 'm.1'] },
@@ -113,7 +113,7 @@ const video: Explainer = {
       left: [{ kind: 'step', id: 'step', n: 5, label: 'endothermic diagrams' }, endo],
       right: [{ kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\opp{\\text{activation energy}}', '\\opp{350 - 100 = 250\\ \\text{kJ}}', '\\bad{\\text{energy change}}', '\\bad{250 - 100 = +150\\ \\text{kJ}}'] }],
       lines: [
-        { show: 'step', say: 'In an endothermic reaction, the products are higher than the reactants. Energy has been taken in from the surroundings.', show: parts('en') },
+        { say: 'In an endothermic reaction, the products are higher than the reactants. Energy has been taken in from the surroundings.', show: parts('en') },
         { say: 'Here the reactants are at 100 kilojoules and the top of the hump at 350, so the activation energy is 250 kilojoules.', show: ['en.ea', 'm.0', 'm.1'], focus: ['en.ea', 'm.1'] },
         { say: 'The products are at 250 kilojoules, so the energy change is 250 minus 100: positive 150 kilojoules.', show: ['en.dh', 'm.2', 'm.3'], focus: ['en.dh', 'm.3'] },
       ],
