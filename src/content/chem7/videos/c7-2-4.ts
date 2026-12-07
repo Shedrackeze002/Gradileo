@@ -45,11 +45,11 @@ const video: Explainer = {
       layout: 'center',
       main: [
         { kind: 'headline', id: 'hook', kicker: 'Expansion and diffusion', md: 'A long bridge is built with small gaps between its sections.', question: 'Why leave gaps in a bridge?' },
-        { kind: 'cards', id: 'x', size: 'md', rows: [['bridge', '→', 'gaps between sections']] },
+        { kind: 'cards', id: 'hx', size: 'md', rows: [['bridge', '→', 'gaps between sections']] },
       ],
       lines: [
         { say: 'Long bridges are built with small gaps between their sections, and power lines sag lower on a hot day.', show: 'hook' },
-        { say: 'A smell also spreads across a room in a few minutes, with no one moving the air.', show: 'x' },
+        { say: 'A smell also spreads across a room in a few minutes, with no one moving the air.', show: 'hx' },
         { say: 'Gaps look like a mistake in something so strong. So why leave gaps in a bridge?', show: 'hook.question' },
         { say: 'By the end of this video, you will be able to explain these with two ideas from the particle model, expansion and diffusion.' },
       ],

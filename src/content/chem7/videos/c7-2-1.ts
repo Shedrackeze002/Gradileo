@@ -52,11 +52,11 @@ const video: Explainer = {
       layout: 'center',
       main: [
         { kind: 'headline', id: 'hook', kicker: 'Solids, liquids and gases', md: 'Ice keeps its shape. Water spreads. Steam fills the kitchen.', question: 'Why does the same water behave so differently?' },
-        { kind: 'cards', id: 'x', size: 'md', rows: [['ice', '·', 'water', '·', 'steam']] },
+        { kind: 'cards', id: 'hx', size: 'md', rows: [['ice', '·', 'water', '·', 'steam']] },
       ],
       lines: [
         { say: 'Ice keeps its shape on a plate, water spreads across the table, and steam from a kettle fills the whole kitchen.', show: 'hook' },
-        { say: 'All three are the same substance, water.', show: 'x' },
+        { say: 'All three are the same substance, water.', show: 'hx' },
         { say: 'Nothing new has been added or taken away. So why does the same water behave so differently?', show: 'hook.question' },
         { say: 'By the end of this video, you will have seen the particles inside a solid, a liquid and a gas, and how the way they move explains everything each state does.' },
       ],
