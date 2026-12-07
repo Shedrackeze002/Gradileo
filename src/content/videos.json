@@ -21318,7 +21318,7 @@
   "cx-2-1": {
     "lessonId": "cx-2-1",
     "title": "Purity, Formulations and Tests for Gases",
-    "duration": 264,
+    "duration": 278,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21327,37 +21327,41 @@
       },
       {
         "title": "Pure substances",
-        "t": 25.223
+        "t": 25.16
       },
       {
         "title": "Melting points and purity",
-        "t": 61.009
+        "t": 60.946
       },
       {
         "title": "Formulations",
-        "t": 102.643
+        "t": 102.58
       },
       {
         "title": "Tests for four gases",
-        "t": 131.466
+        "t": 131.403
       },
       {
         "title": "The squeaky pop, up close",
-        "t": 173.688
+        "t": 173.625
       },
       {
         "title": "Your turn",
-        "t": 195.904
+        "t": 195.841
       },
       {
-        "title": "Summary",
-        "t": 228.394
+        "title": "Recap",
+        "t": 228.331
+      },
+      {
+        "title": "Back to the orange juice",
+        "t": 264.218
       }
     ],
     "cues": [
       {
         "id": "cx-2-1:q",
-        "t": 206.729,
+        "t": 206.666,
         "prompt": "Magnesium ribbon fizzes in dilute hydrochloric acid. Which test identifies the gas?",
         "choices": [
           "A glowing splint relights",
@@ -21373,7 +21377,7 @@
   "cx-2-2": {
     "lessonId": "cx-2-2",
     "title": "Identifying Ions: Flame Tests and Precipitates",
-    "duration": 285,
+    "duration": 299,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21382,37 +21386,41 @@
       },
       {
         "title": "Flame tests",
-        "t": 24.319
+        "t": 21.843
       },
       {
         "title": "Precipitates with sodium hydroxide",
-        "t": 56.47
+        "t": 53.994
       },
       {
         "title": "Copper(II) hydroxide, up close",
-        "t": 109.911
+        "t": 107.435
       },
       {
         "title": "Tests for negative ions",
-        "t": 142.415
+        "t": 139.939
       },
       {
         "title": "A common mistake",
-        "t": 176.645
+        "t": 174.169
       },
       {
         "title": "Your turn",
-        "t": 207.205
+        "t": 204.729
       },
       {
-        "title": "Summary",
-        "t": 246.668
+        "title": "Recap",
+        "t": 244.192
+      },
+      {
+        "title": "Back to the powder",
+        "t": 282.603
       }
     ],
     "cues": [
       {
         "id": "cx-2-2:q",
-        "t": 222.256,
+        "t": 219.78,
         "prompt": "A white solid gives a yellow flame. Its solution, with dilute hydrochloric acid and then barium chloride, gives a white precipitate. What is it?",
         "choices": [
           "Potassium sulfate",
@@ -21428,7 +21436,7 @@
   "cx-3-1": {
     "lessonId": "cx-3-1",
     "title": "Empirical and Molecular Formulae",
-    "duration": 285,
+    "duration": 306,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21437,41 +21445,45 @@
       },
       {
         "title": "Ethene, atom by atom",
-        "t": 24.077
+        "t": 27.081
       },
       {
         "title": "Two kinds of formula",
-        "t": 54.511
+        "t": 57.515
       },
       {
         "title": "From masses to a formula",
-        "t": 85.3
+        "t": 88.304
       },
       {
         "title": "A worked example",
-        "t": 112.385
+        "t": 115.389
       },
       {
         "title": "A common mistake",
-        "t": 157.332
+        "t": 160.336
       },
       {
         "title": "The molecular formula",
-        "t": 176.093
+        "t": 179.097
       },
       {
         "title": "Your turn",
-        "t": 213.604
+        "t": 216.608
       },
       {
-        "title": "Summary",
-        "t": 251.673
+        "title": "Recap",
+        "t": 254.677
+      },
+      {
+        "title": "Back to the two compounds",
+        "t": 288.465
       }
     ],
     "cues": [
       {
         "id": "cx-3-1:q",
-        "t": 227.086,
+        "t": 230.09,
         "prompt": "A compound contains $4.8\\ \\text{g}$ of magnesium and $3.2\\ \\text{g}$ of oxygen. What is its empirical formula? (Mg = 24, O = 16)",
         "choices": [
           "$\\ce{Mg2O}$",
@@ -21487,7 +21499,7 @@
   "cx-3-2": {
     "lessonId": "cx-3-2",
     "title": "Atom Economy",
-    "duration": 260,
+    "duration": 278,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21496,37 +21508,41 @@
       },
       {
         "title": "Where the atoms end up",
-        "t": 21.189
+        "t": 22.015
       },
       {
         "title": "What atom economy measures",
-        "t": 55.965
+        "t": 56.791
       },
       {
         "title": "Calculating it",
-        "t": 90.85
+        "t": 91.676
       },
       {
         "title": "A common mistake",
-        "t": 131.023
+        "t": 131.849
       },
       {
         "title": "Atom economy and yield",
-        "t": 146.377
+        "t": 147.203
       },
       {
         "title": "Your turn",
-        "t": 184.761
+        "t": 185.587
       },
       {
-        "title": "Summary",
-        "t": 225.684
+        "title": "Recap",
+        "t": 226.51
+      },
+      {
+        "title": "Back to the factory",
+        "t": 260.848
       }
     ],
     "cues": [
       {
         "id": "cx-3-2:q",
-        "t": 204.86,
+        "t": 205.686,
         "prompt": "In $\\ce{2PbO + C -> 2Pb + CO2}$ the reactants total 458 and the lead totals 414. What is the atom economy for making lead?",
         "choices": [
           "90.4%",
@@ -21542,7 +21558,7 @@
   "cx-4-1": {
     "lessonId": "cx-4-1",
     "title": "The Earth’s Atmosphere",
-    "duration": 220,
+    "duration": 239,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21551,37 +21567,41 @@
       },
       {
         "title": "The air today",
-        "t": 20.677
+        "t": 24.734
       },
       {
         "title": "Air, up close",
-        "t": 49.339
+        "t": 53.396
       },
       {
         "title": "The early atmosphere",
-        "t": 70.666
+        "t": 74.723
       },
       {
         "title": "Where the carbon dioxide went",
-        "t": 110.732
+        "t": 114.789
       },
       {
         "title": "A common mistake",
-        "t": 141.196
+        "t": 145.253
       },
       {
         "title": "Your turn",
-        "t": 156.749
+        "t": 160.806
       },
       {
-        "title": "Summary",
-        "t": 188.837
+        "title": "Recap",
+        "t": 192.894
+      },
+      {
+        "title": "Back to your breath",
+        "t": 224.581
       }
     ],
     "cues": [
       {
         "id": "cx-4-1:q",
-        "t": 166.325,
+        "t": 170.382,
         "prompt": "A room holds $50\\ \\text{m}^3$ of air. About how much of it is oxygen?",
         "choices": [
           "$39\\ \\text{m}^3$",
@@ -21597,7 +21617,7 @@
   "cx-4-2": {
     "lessonId": "cx-4-2",
     "title": "Greenhouse Gases and Air Pollution",
-    "duration": 241,
+    "duration": 258,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21606,37 +21626,41 @@
       },
       {
         "title": "The greenhouse effect",
-        "t": 22.705
+        "t": 25.954
       },
       {
         "title": "Climate change and carbon footprints",
-        "t": 49.74
+        "t": 52.989
       },
       {
         "title": "Pollutants from burning fuels",
-        "t": 96.503
+        "t": 100.352
       },
       {
         "title": "From sulfur to acid rain",
-        "t": 142.081
+        "t": 145.93
       },
       {
         "title": "A common mistake",
-        "t": 165.722
+        "t": 169.571
       },
       {
         "title": "Your turn",
-        "t": 178.873
+        "t": 182.722
       },
       {
-        "title": "Summary",
-        "t": 212.004
+        "title": "Recap",
+        "t": 215.853
+      },
+      {
+        "title": "Back to the warming Earth",
+        "t": 245.412
       }
     ],
     "cues": [
       {
         "id": "cx-4-2:q",
-        "t": 190.026,
+        "t": 193.875,
         "prompt": "A gas heater burns in a room with poor ventilation. Which harmful gas is it most likely to produce?",
         "choices": [
           "Sulfur dioxide",
@@ -21774,7 +21798,7 @@
   "cx-5-1": {
     "lessonId": "cx-5-1",
     "title": "The Development of the Atom and the Periodic Table",
-    "duration": 239,
+    "duration": 258,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21783,33 +21807,37 @@
       },
       {
         "title": "Models of the atom",
-        "t": 21.496
+        "t": 23.482
       },
       {
         "title": "Alpha particle scattering",
-        "t": 65.577
+        "t": 67.563
       },
       {
         "title": "The experiment, up close",
-        "t": 100.38
+        "t": 102.366
       },
       {
         "title": "Mendeleev’s periodic table",
-        "t": 135.841
+        "t": 137.827
       },
       {
         "title": "Your turn",
-        "t": 178.842
+        "t": 180.828
       },
       {
-        "title": "Summary",
-        "t": 210.049
+        "title": "Recap",
+        "t": 212.035
+      },
+      {
+        "title": "Back to the atom",
+        "t": 241.565
       }
     ],
     "cues": [
       {
         "id": "cx-5-1:q",
-        "t": 190.07,
+        "t": 192.056,
         "prompt": "In the scattering experiment, a very few alpha particles bounced back from the gold foil. What did this show?",
         "choices": [
           "Most of the atom is empty space",
@@ -21825,7 +21853,7 @@
   "cx-5-2": {
     "lessonId": "cx-5-2",
     "title": "Transition Metals",
-    "duration": 224,
+    "duration": 240,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21834,37 +21862,41 @@
       },
       {
         "title": "Comparing the metals",
-        "t": 23.392
+        "t": 21.101
       },
       {
         "title": "Their compounds",
-        "t": 56.432
+        "t": 54.141
       },
       {
         "title": "Iron(II) and iron(III), up close",
-        "t": 87.777
+        "t": 85.486
       },
       {
         "title": "Roman numerals",
-        "t": 117.849
+        "t": 115.558
       },
       {
         "title": "A common mistake",
-        "t": 140.421
+        "t": 138.13
       },
       {
         "title": "Your turn",
-        "t": 158.044
+        "t": 155.753
       },
       {
-        "title": "Summary",
-        "t": 195.725
+        "title": "Recap",
+        "t": 193.434
+      },
+      {
+        "title": "Back to the bridge",
+        "t": 222.27
       }
     ],
     "cues": [
       {
         "id": "cx-5-2:q",
-        "t": 175.68,
+        "t": 173.389,
         "prompt": "A metal melts at 1455 °C, has a density of 8.9 g/cm³ and does not react with cold water. Which is it most likely to be?",
         "choices": [
           "Sodium",
@@ -21880,7 +21912,7 @@
   "cx-5-3": {
     "lessonId": "cx-5-3",
     "title": "Forms of Carbon and Nanoparticles",
-    "duration": 210,
+    "duration": 226,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21889,33 +21921,37 @@
       },
       {
         "title": "Diamond and graphite",
-        "t": 20.174
+        "t": 20.147
       },
       {
         "title": "Graphene and fullerenes",
-        "t": 62.632
+        "t": 62.605
       },
       {
         "title": "Graphene, up close",
-        "t": 94.594
+        "t": 94.567
       },
       {
         "title": "Nanoparticles",
-        "t": 113.553
+        "t": 113.526
       },
       {
         "title": "Your turn",
-        "t": 152.223
+        "t": 152.196
       },
       {
-        "title": "Summary",
-        "t": 180.126
+        "title": "Recap",
+        "t": 180.099
+      },
+      {
+        "title": "Back to the pencil",
+        "t": 209.835
       }
     ],
     "cues": [
       {
         "id": "cx-5-3:q",
-        "t": 158.664,
+        "t": 158.637,
         "prompt": "Why does graphite conduct electricity?",
         "choices": [
           "Each carbon has one delocalised electron that can move",
@@ -21931,7 +21967,7 @@
   "cx-6-1": {
     "lessonId": "cx-6-1",
     "title": "Corrosion, Alloys and Materials",
-    "duration": 219,
+    "duration": 237,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21940,33 +21976,37 @@
       },
       {
         "title": "Rusting",
-        "t": 21.738
+        "t": 24.317
       },
       {
         "title": "Preventing rust",
-        "t": 47.682
+        "t": 50.261
       },
       {
         "title": "Alloys",
-        "t": 82.827
+        "t": 85.406
       },
       {
         "title": "Alloys, up close",
-        "t": 137.625
+        "t": 140.204
       },
       {
         "title": "Your turn",
-        "t": 157.958
+        "t": 160.537
       },
       {
-        "title": "Summary",
-        "t": 193.536
+        "title": "Recap",
+        "t": 196.115
+      },
+      {
+        "title": "Back to the bike",
+        "t": 222.247
       }
     ],
     "cues": [
       {
         "id": "cx-6-1:q",
-        "t": 171.603,
+        "t": 174.182,
         "prompt": "Order of reactivity: magnesium, zinc, iron, tin, copper. Which metal could give **sacrificial protection** to an iron pipe?",
         "choices": [
           "Copper",
@@ -21982,7 +22022,7 @@
   "cx-6-2": {
     "lessonId": "cx-6-2",
     "title": "The Haber Process and Fertilisers",
-    "duration": 231,
+    "duration": 242,
     "voice": "af_heart",
     "chapters": [
       {
@@ -21991,33 +22031,37 @@
       },
       {
         "title": "The Haber process",
-        "t": 26.298
+        "t": 22.35
       },
       {
         "title": "The reaction, up close",
-        "t": 68.968
+        "t": 65.02
       },
       {
         "title": "Compromise conditions",
-        "t": 101.268
+        "t": 97.32
       },
       {
         "title": "NPK fertilisers",
-        "t": 138.316
+        "t": 134.368
       },
       {
         "title": "Your turn",
-        "t": 171.45
+        "t": 167.502
       },
       {
-        "title": "Summary",
-        "t": 200.358
+        "title": "Recap",
+        "t": 196.41
+      },
+      {
+        "title": "Back to the farmer’s field",
+        "t": 227.086
       }
     ],
     "cues": [
       {
         "id": "cx-6-2:q",
-        "t": 181.285,
+        "t": 177.337,
         "prompt": "Why is the Haber process **not** run at a low temperature, which would give a higher yield?",
         "choices": [
           "The catalyst would melt",
@@ -22033,7 +22077,7 @@
   "cx-6-3": {
     "lessonId": "cx-6-3",
     "title": "Hydrogen Fuel Cells and Batteries",
-    "duration": 226,
+    "duration": 241,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22042,37 +22086,41 @@
       },
       {
         "title": "Cells and batteries",
-        "t": 20.839
+        "t": 21.208
       },
       {
         "title": "Hydrogen fuel cells",
-        "t": 51.345
+        "t": 51.714
       },
       {
         "title": "The half equations",
-        "t": 70.76
+        "t": 71.129
       },
       {
         "title": "Inside the fuel cell, up close",
-        "t": 103.324
+        "t": 103.693
       },
       {
         "title": "Fuel cell or battery?",
-        "t": 141.712
+        "t": 142.081
       },
       {
         "title": "Your turn",
-        "t": 166.418
+        "t": 166.787
       },
       {
-        "title": "Summary",
-        "t": 197.246
+        "title": "Recap",
+        "t": 197.615
+      },
+      {
+        "title": "Back to the bus",
+        "t": 226.371
       }
     ],
     "cues": [
       {
         "id": "cx-6-3:q",
-        "t": 176.042,
+        "t": 176.411,
         "prompt": "In a hydrogen fuel cell, what happens to the hydrogen at the negative electrode?",
         "choices": [
           "It is reduced: it gains electrons",
@@ -22088,7 +22136,7 @@
   "cx-7-1": {
     "lessonId": "cx-7-1",
     "title": "Time of Flight Mass Spectrometry",
-    "duration": 251,
+    "duration": 270,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22097,37 +22145,41 @@
       },
       {
         "title": "The four stages",
-        "t": 20.119
+        "t": 21.34
       },
       {
         "title": "Making the ions",
-        "t": 65.381
+        "t": 67.202
       },
       {
         "title": "The race, up close",
-        "t": 101.83
+        "t": 103.651
       },
       {
         "title": "Relative atomic mass",
-        "t": 139.808
+        "t": 141.629
       },
       {
         "title": "A common mistake",
-        "t": 174.415
+        "t": 176.836
       },
       {
         "title": "Your turn",
-        "t": 187.206
+        "t": 189.627
       },
       {
-        "title": "Summary",
-        "t": 218.675
+        "title": "Recap",
+        "t": 221.096
+      },
+      {
+        "title": "Back to chlorine",
+        "t": 253.556
       }
     ],
     "cues": [
       {
         "id": "cx-7-1:q",
-        "t": 199.916,
+        "t": 202.337,
         "prompt": "Chlorine’s mass spectrum has peaks at 35 and 37, with heights 3 and 1. What is its relative atomic mass?",
         "choices": [
           "36.0",
@@ -22143,7 +22195,7 @@
   "cx-7-2": {
     "lessonId": "cx-7-2",
     "title": "Electron Configurations and Ionisation Energies",
-    "duration": 229,
+    "duration": 246,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22152,37 +22204,41 @@
       },
       {
         "title": "Sub-shells",
-        "t": 24.062
+        "t": 23.883
       },
       {
         "title": "The d-block",
-        "t": 51.099
+        "t": 50.92
       },
       {
         "title": "Ionisation energies",
-        "t": 78.355
+        "t": 78.176
       },
       {
         "title": "Down a group, up close",
-        "t": 120.295
+        "t": 120.716
       },
       {
         "title": "A common mistake",
-        "t": 146.362
+        "t": 146.783
       },
       {
         "title": "Your turn",
-        "t": 160.227
+        "t": 160.648
       },
       {
-        "title": "Summary",
-        "t": 200.19
+        "title": "Recap",
+        "t": 200.611
+      },
+      {
+        "title": "Back to iron",
+        "t": 229.913
       }
     ],
     "cues": [
       {
         "id": "cx-7-2:q",
-        "t": 183.277,
+        "t": 183.698,
         "prompt": "The first five ionisation energies of an element, in kJ mol⁻¹, are 578, 1817, 2745, 11 577 and 14 842. Which group is it in?",
         "choices": [
           "Group 1",
@@ -22198,7 +22254,7 @@
   "cx-7-3": {
     "lessonId": "cx-7-3",
     "title": "Dative Covalent Bonds",
-    "duration": 205,
+    "duration": 223,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22207,37 +22263,41 @@
       },
       {
         "title": "What a dative bond is",
-        "t": 21.069
+        "t": 21.671
       },
       {
         "title": "Ammonium, up close",
-        "t": 57.406
+        "t": 58.008
       },
       {
         "title": "More examples",
-        "t": 77.987
+        "t": 78.589
       },
       {
         "title": "Shapes",
-        "t": 111.501
+        "t": 112.103
       },
       {
         "title": "A common mistake",
-        "t": 142.629
+        "t": 143.831
       },
       {
         "title": "Your turn",
-        "t": 156.523
+        "t": 157.725
       },
       {
-        "title": "Summary",
-        "t": 180.858
+        "title": "Recap",
+        "t": 182.06
+      },
+      {
+        "title": "Back to the ammonium ion",
+        "t": 206.181
       }
     ],
     "cues": [
       {
         "id": "cx-7-3:q",
-        "t": 162.935,
+        "t": 164.137,
         "prompt": "What is the shape of the oxonium ion, $\\ce{H3O+}$?",
         "choices": [
           "Trigonal pyramidal",
@@ -22253,7 +22313,7 @@
   "cx-7-4": {
     "lessonId": "cx-7-4",
     "title": "The Maxwell–Boltzmann Distribution",
-    "duration": 236,
+    "duration": 253,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22262,37 +22322,41 @@
       },
       {
         "title": "Reading the curve",
-        "t": 23.171
+        "t": 23.509
       },
       {
         "title": "Activation energy",
-        "t": 56.171
+        "t": 57.109
       },
       {
         "title": "The spread, up close",
-        "t": 74.341
+        "t": 75.279
       },
       {
         "title": "Temperature and catalysts",
-        "t": 122.863
+        "t": 123.801
       },
       {
         "title": "A common mistake",
-        "t": 166.897
+        "t": 167.835
       },
       {
         "title": "Your turn",
-        "t": 180.006
+        "t": 180.944
       },
       {
-        "title": "Summary",
-        "t": 206.179
+        "title": "Recap",
+        "t": 207.117
+      },
+      {
+        "title": "Back to the fast few",
+        "t": 237.028
       }
     ],
     "cues": [
       {
         "id": "cx-7-4:q",
-        "t": 188.891,
+        "t": 189.829,
         "prompt": "How does a catalyst change the Maxwell–Boltzmann distribution for a reaction?",
         "choices": [
           "It moves the peak to the right",
@@ -22308,7 +22372,7 @@
   "cx-8-1": {
     "lessonId": "cx-8-1",
     "title": "Periodicity: Trends Across Period 3",
-    "duration": 203,
+    "duration": 220,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22317,33 +22381,37 @@
       },
       {
         "title": "Radius and ionisation energy",
-        "t": 26.276
+        "t": 24.96
       },
       {
         "title": "Melting points",
-        "t": 64.461
+        "t": 63.145
       },
       {
         "title": "Melting side by side",
-        "t": 114.951
+        "t": 114.235
       },
       {
         "title": "A common mistake",
-        "t": 134.658
+        "t": 133.942
       },
       {
         "title": "Your turn",
-        "t": 149.958
+        "t": 149.242
       },
       {
-        "title": "Summary",
-        "t": 174.906
+        "title": "Recap",
+        "t": 174.19
+      },
+      {
+        "title": "Back to Period three",
+        "t": 202.188
       }
     ],
     "cues": [
       {
         "id": "cx-8-1:q",
-        "t": 158.158,
+        "t": 157.442,
         "prompt": "Which Period 3 element has the highest melting point, and why?",
         "choices": [
           "Aluminium: it has the most delocalised electrons",
@@ -22359,7 +22427,7 @@
   "cx-8-2": {
     "lessonId": "cx-8-2",
     "title": "Group 2, the Alkaline Earth Metals",
-    "duration": 189,
+    "duration": 211,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22368,33 +22436,37 @@
       },
       {
         "title": "Trends and reactions",
-        "t": 19.335
+        "t": 25.354
       },
       {
         "title": "Solubility and uses",
-        "t": 55.232
+        "t": 61.251
       },
       {
         "title": "The sulfate test",
-        "t": 94.246
+        "t": 100.264
       },
       {
         "title": "The sulfate test, up close",
-        "t": 113.074
+        "t": 119.092
       },
       {
         "title": "Your turn",
-        "t": 136.466
+        "t": 142.484
       },
       {
-        "title": "Summary",
-        "t": 160.778
+        "title": "Recap",
+        "t": 166.796
+      },
+      {
+        "title": "Back to the barium meal",
+        "t": 195.834
       }
     ],
     "cues": [
       {
         "id": "cx-8-2:q",
-        "t": 144.131,
+        "t": 150.149,
         "prompt": "Which Group 2 compound is the least soluble in water?",
         "choices": [
           "Magnesium sulfate",
@@ -22410,7 +22482,7 @@
   "cx-8-3": {
     "lessonId": "cx-8-3",
     "title": "Group 7, the Halogens",
-    "duration": 216,
+    "duration": 232,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22419,37 +22491,41 @@
       },
       {
         "title": "Trends and displacement",
-        "t": 23.947
+        "t": 21.143
       },
       {
         "title": "Chlorine in water",
-        "t": 53.595
+        "t": 50.791
       },
       {
         "title": "Testing for halides",
-        "t": 83.897
+        "t": 81.093
       },
       {
         "title": "Silver chloride, up close",
-        "t": 121.567
+        "t": 119.363
       },
       {
         "title": "A common mistake",
-        "t": 145.398
+        "t": 143.194
       },
       {
         "title": "Your turn",
-        "t": 160.299
+        "t": 158.095
       },
       {
-        "title": "Summary",
-        "t": 187.938
+        "title": "Recap",
+        "t": 185.734
+      },
+      {
+        "title": "Back to the drinking water",
+        "t": 214.7
       }
     ],
     "cues": [
       {
         "id": "cx-8-3:q",
-        "t": 169.636,
+        "t": 167.432,
         "prompt": "Bromine water is added to potassium iodide solution. What happens?",
         "choices": [
           "Iodine forms and the solution turns brown",
@@ -22465,7 +22541,7 @@
   "cx-9-1": {
     "lessonId": "cx-9-1",
     "title": "Reaction Mechanisms with Curly Arrows",
-    "duration": 249,
+    "duration": 267,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22474,37 +22550,41 @@
       },
       {
         "title": "The cast",
-        "t": 19.381
+        "t": 21.768
       },
       {
         "title": "Four mechanisms",
-        "t": 49.522
+        "t": 51.909
       },
       {
         "title": "Nucleophilic substitution, up close",
-        "t": 99.886
+        "t": 102.273
       },
       {
         "title": "Electrophilic addition, up close",
-        "t": 134.105
+        "t": 136.492
       },
       {
         "title": "The major product",
-        "t": 170.23
+        "t": 172.617
       },
       {
         "title": "Your turn",
-        "t": 192.785
+        "t": 195.172
       },
       {
-        "title": "Summary",
-        "t": 221.897
+        "title": "Recap",
+        "t": 224.284
+      },
+      {
+        "title": "Back to the equation",
+        "t": 251.832
       }
     ],
     "cues": [
       {
         "id": "cx-9-1:q",
-        "t": 204.297,
+        "t": 206.684,
         "prompt": "1-bromopropane is heated with potassium hydroxide dissolved in ethanol. What is the mechanism?",
         "choices": [
           "Nucleophilic substitution",
@@ -22520,7 +22600,7 @@
   "cx-9-2": {
     "lessonId": "cx-9-2",
     "title": "Halogenoalkanes and Ozone Depletion",
-    "duration": 197,
+    "duration": 214,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22529,33 +22609,37 @@
       },
       {
         "title": "Substitution and elimination",
-        "t": 27.506
+        "t": 26.056
       },
       {
         "title": "Substitution, up close",
-        "t": 58.18
+        "t": 56.73
       },
       {
         "title": "Which reacts fastest?",
-        "t": 80.429
+        "t": 78.979
       },
       {
         "title": "CFCs and ozone",
-        "t": 100.785
+        "t": 99.335
       },
       {
         "title": "Your turn",
-        "t": 142.473
+        "t": 141.023
       },
       {
-        "title": "Summary",
-        "t": 168.082
+        "title": "Recap",
+        "t": 166.632
+      },
+      {
+        "title": "Back to the ozone layer",
+        "t": 196.421
       }
     ],
     "cues": [
       {
         "id": "cx-9-2:q",
-        "t": 151.009,
+        "t": 149.559,
         "prompt": "Which halogenoalkane reacts fastest with aqueous silver nitrate?",
         "choices": [
           "1-chlorobutane",
@@ -22571,7 +22655,7 @@
   "cx-9-3": {
     "lessonId": "cx-9-3",
     "title": "E–Z Isomerism",
-    "duration": 188,
+    "duration": 206,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22580,33 +22664,37 @@
       },
       {
         "title": "Restricted rotation",
-        "t": 22.67
+        "t": 22.635
       },
       {
         "title": "Turning about a bond",
-        "t": 60.39
+        "t": 60.355
       },
       {
         "title": "Priority rules",
-        "t": 85.653
+        "t": 85.618
       },
       {
         "title": "A common mistake",
-        "t": 115.499
+        "t": 115.464
       },
       {
         "title": "Your turn",
-        "t": 129.415
+        "t": 129.38
       },
       {
-        "title": "Summary",
-        "t": 161.509
+        "title": "Recap",
+        "t": 161.474
+      },
+      {
+        "title": "Back to the two compounds",
+        "t": 187.792
       }
     ],
     "cues": [
       {
         "id": "cx-9-3:q",
-        "t": 144.732,
+        "t": 144.697,
         "prompt": "Carbon 1 carries Br and H; carbon 2 carries Cl and $\\ce{CH3}$. The Br and the Cl are on the same side. Which isomer is it?",
         "choices": [
           "The E isomer",
@@ -22622,7 +22710,7 @@
   "cx-9-4": {
     "lessonId": "cx-9-4",
     "title": "Alcohols: Production, Oxidation and Elimination",
-    "duration": 180,
+    "duration": 194,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22631,33 +22719,37 @@
       },
       {
         "title": "Making ethanol",
-        "t": 24.824
+        "t": 23.157
       },
       {
         "title": "Oxidation",
-        "t": 56.937
+        "t": 55.27
       },
       {
         "title": "Elimination",
-        "t": 89.216
+        "t": 88.149
       },
       {
         "title": "Elimination, up close",
-        "t": 107.682
+        "t": 106.615
       },
       {
         "title": "Your turn",
-        "t": 122.865
+        "t": 121.798
       },
       {
-        "title": "Summary",
-        "t": 150.083
+        "title": "Recap",
+        "t": 149.016
+      },
+      {
+        "title": "Back to the ethanol",
+        "t": 178.79
       }
     ],
     "cues": [
       {
         "id": "cx-9-4:q",
-        "t": 132.551,
+        "t": 131.484,
         "prompt": "Butan-2-ol is warmed with acidified potassium dichromate(VI). What forms?",
         "choices": [
           "Butanone, a ketone",
@@ -22673,7 +22765,7 @@
   "cx-9-5": {
     "lessonId": "cx-9-5",
     "title": "Organic Analysis",
-    "duration": 202,
+    "duration": 218,
     "voice": "af_heart",
     "chapters": [
       {
@@ -22682,33 +22774,37 @@
       },
       {
         "title": "Test-tube reactions",
-        "t": 23.99
+        "t": 24.064
       },
       {
         "title": "Bromine water, up close",
-        "t": 55.553
+        "t": 55.627
       },
       {
         "title": "Infrared spectra",
-        "t": 71.897
+        "t": 71.971
       },
       {
         "title": "Precise masses",
-        "t": 113.118
+        "t": 113.792
       },
       {
         "title": "Your turn",
-        "t": 142.138
+        "t": 142.812
       },
       {
-        "title": "Summary",
-        "t": 173.408
+        "title": "Recap",
+        "t": 174.082
+      },
+      {
+        "title": "Back to the liquid",
+        "t": 203.035
       }
     ],
     "cues": [
       {
         "id": "cx-9-5:q",
-        "t": 156.308,
+        "t": 156.982,
         "prompt": "An infrared spectrum has a very broad dip from 2500 to 3000 cm⁻¹ and a sharp dip at 1710 cm⁻¹. What is the compound?",
         "choices": [
           "An alcohol",
@@ -25315,7 +25411,7 @@
   "cx-20-1": {
     "lessonId": "cx-20-1",
     "title": "Elemental Analysis and Purity",
-    "duration": 218,
+    "duration": 237,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25324,37 +25420,41 @@
       },
       {
         "title": "Following the atoms",
-        "t": 21.594
+        "t": 23.774
       },
       {
         "title": "Mass percent",
-        "t": 51.451
+        "t": 53.631
       },
       {
         "title": "Definite proportions",
-        "t": 78.601
+        "t": 80.781
       },
       {
         "title": "Finding the purity",
-        "t": 106.704
+        "t": 108.884
       },
       {
         "title": "A common mistake",
-        "t": 140.18
+        "t": 142.36
       },
       {
         "title": "Your turn",
-        "t": 157.502
+        "t": 159.682
       },
       {
-        "title": "Summary",
-        "t": 187.839
+        "title": "Recap",
+        "t": 190.019
+      },
+      {
+        "title": "Back to the powder",
+        "t": 220.841
       }
     ],
     "cues": [
       {
         "id": "cx-20-1:q",
-        "t": 168.432,
+        "t": 170.612,
         "prompt": "What is the mass percent of oxygen in water, $\\ce{H2O}$? (H = 1, O = 16)",
         "choices": [
           "16.0%",
@@ -25370,7 +25470,7 @@
   "cx-20-2": {
     "lessonId": "cx-20-2",
     "title": "Coulomb’s Law and Photoelectron Spectroscopy",
-    "duration": 224,
+    "duration": 242,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25379,33 +25479,37 @@
       },
       {
         "title": "Coulomb’s law",
-        "t": 24.82
+        "t": 24.849
       },
       {
         "title": "Down a group, up close",
-        "t": 50.348
+        "t": 50.377
       },
       {
         "title": "Knocking electrons out",
-        "t": 86.371
+        "t": 86.4
       },
       {
         "title": "Reading a spectrum",
-        "t": 126.009
+        "t": 126.038
       },
       {
         "title": "Your turn",
-        "t": 164.572
+        "t": 164.601
       },
       {
-        "title": "Summary",
-        "t": 194.571
+        "title": "Recap",
+        "t": 194.6
+      },
+      {
+        "title": "Back to the spectrum",
+        "t": 224.807
       }
     ],
     "cues": [
       {
         "id": "cx-20-2:q",
-        "t": 177.421,
+        "t": 177.45,
         "prompt": "How many peaks does the photoelectron spectrum of magnesium ($1s^2\\,2s^2\\,2p^6\\,3s^2$) have?",
         "choices": [
           "2",
@@ -25421,7 +25525,7 @@
   "cx-20-3": {
     "lessonId": "cx-20-3",
     "title": "Bond Energy Curves, Ionic Solids and Alloys",
-    "duration": 242,
+    "duration": 259,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25430,33 +25534,37 @@
       },
       {
         "title": "Two atoms meet",
-        "t": 23.744
+        "t": 24.368
       },
       {
         "title": "The potential energy curve",
-        "t": 53.078
+        "t": 53.702
       },
       {
         "title": "Ionic solids",
-        "t": 86.903
+        "t": 87.527
       },
       {
         "title": "Metals and alloys, up close",
-        "t": 129.835
+        "t": 130.459
       },
       {
         "title": "Your turn",
-        "t": 174.425
+        "t": 175.049
       },
       {
-        "title": "Summary",
-        "t": 206.659
+        "title": "Recap",
+        "t": 207.283
+      },
+      {
+        "title": "Back to the two atoms",
+        "t": 242.942
       }
     ],
     "cues": [
       {
         "id": "cx-20-3:q",
-        "t": 185.279,
+        "t": 185.903,
         "prompt": "Which ionic solid should have the highest melting point? (The ions are of similar sizes.)",
         "choices": [
           "$\\ce{CaO}$",
@@ -25472,7 +25580,7 @@
   "cx-20-4": {
     "lessonId": "cx-20-4",
     "title": "Resonance and Formal Charge",
-    "duration": 214,
+    "duration": 230,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25481,33 +25589,37 @@
       },
       {
         "title": "Formal charge",
-        "t": 23.688
+        "t": 23.618
       },
       {
         "title": "The best structure",
-        "t": 61.302
+        "t": 61.232
       },
       {
         "title": "Ozone, up close",
-        "t": 80.296
+        "t": 80.226
       },
       {
         "title": "Resonance",
-        "t": 114.3
+        "t": 114.23
       },
       {
         "title": "Your turn",
-        "t": 148.301
+        "t": 148.231
       },
       {
-        "title": "Summary",
-        "t": 182.743
+        "title": "Recap",
+        "t": 182.673
+      },
+      {
+        "title": "Back to ozone",
+        "t": 214.626
       }
     ],
     "cues": [
       {
         "id": "cx-20-4:q",
-        "t": 162.299,
+        "t": 162.229,
         "prompt": "What is the formal charge on a nitrogen atom with four bonds and no lone pairs, as in the ammonium ion? (N has 5 valence electrons.)",
         "choices": [
           "−1",
@@ -25523,7 +25635,7 @@
   "cx-21-1": {
     "lessonId": "cx-21-1",
     "title": "Photons and Spectroscopy",
-    "duration": 236,
+    "duration": 252,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25532,33 +25644,37 @@
       },
       {
         "title": "Photons",
-        "t": 25.62
+        "t": 23.906
       },
       {
         "title": "The energy of a photon",
-        "t": 62.12
+        "t": 60.406
       },
       {
         "title": "Taking in a photon",
-        "t": 97.294
+        "t": 95.58
       },
       {
         "title": "Regions of the spectrum",
-        "t": 141.719
+        "t": 140.005
       },
       {
         "title": "Your turn",
-        "t": 177.545
+        "t": 175.831
       },
       {
-        "title": "Summary",
-        "t": 203.735
+        "title": "Recap",
+        "t": 202.021
+      },
+      {
+        "title": "Back to the three kinds",
+        "t": 234.411
       }
     ],
     "cues": [
       {
         "id": "cx-21-1:q",
-        "t": 186.094,
+        "t": 184.38,
         "prompt": "A molecule absorbs infrared radiation. What happens to it?",
         "choices": [
           "An electron moves to a higher level",
@@ -25574,7 +25690,7 @@
   "cx-21-2": {
     "lessonId": "cx-21-2",
     "title": "The Beer–Lambert Law",
-    "duration": 234,
+    "duration": 249,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25583,37 +25699,41 @@
       },
       {
         "title": "The Beer–Lambert law",
-        "t": 24.307
+        "t": 23.154
       },
       {
         "title": "Diluting a standard, up close",
-        "t": 55.142
+        "t": 53.989
       },
       {
         "title": "Finding a concentration",
-        "t": 89.807
+        "t": 88.654
       },
       {
         "title": "Calibration graphs",
-        "t": 118.664
+        "t": 117.511
       },
       {
         "title": "A common mistake",
-        "t": 155.013
+        "t": 153.86
       },
       {
         "title": "Your turn",
-        "t": 172.164
+        "t": 171.011
       },
       {
-        "title": "Summary",
-        "t": 204.808
+        "title": "Recap",
+        "t": 203.655
+      },
+      {
+        "title": "Back to the tea",
+        "t": 233.574
       }
     ],
     "cues": [
       {
         "id": "cx-21-2:q",
-        "t": 185.69,
+        "t": 184.537,
         "prompt": "A solution has an absorbance of 0.40 in a 1.0 cm cuvette. What is its absorbance in a 2.0 cm cuvette?",
         "choices": [
           "0.80",
@@ -25629,7 +25749,7 @@
   "cx-22-1": {
     "lessonId": "cx-22-1",
     "title": "Integrated Rate Laws and Half-Life",
-    "duration": 222,
+    "duration": 239,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25638,33 +25758,37 @@
       },
       {
         "title": "A first-order reaction, up close",
-        "t": 25.198
+        "t": 25.055
       },
       {
         "title": "The integrated rate laws",
-        "t": 73.515
+        "t": 73.372
       },
       {
         "title": "How much is left?",
-        "t": 97.373
+        "t": 97.23
       },
       {
         "title": "Finding the order",
-        "t": 134.889
+        "t": 134.746
       },
       {
         "title": "Your turn",
-        "t": 165.643
+        "t": 165.5
       },
       {
-        "title": "Summary",
-        "t": 194.646
+        "title": "Recap",
+        "t": 194.503
+      },
+      {
+        "title": "Back to the reactant",
+        "t": 222.578
       }
     ],
     "cues": [
       {
         "id": "cx-22-1:q",
-        "t": 177.718,
+        "t": 177.575,
         "prompt": "A first-order reaction has a half-life of 30 s. What fraction of the reactant is left after 90 s?",
         "choices": [
           "One third",
@@ -25680,7 +25804,7 @@
   "cx-22-2": {
     "lessonId": "cx-22-2",
     "title": "Reaction Mechanisms and Rate Laws",
-    "duration": 257,
+    "duration": 273,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25689,37 +25813,41 @@
       },
       {
         "title": "A mechanism, up close",
-        "t": 22.928
+        "t": 22.537
       },
       {
         "title": "Intermediates and catalysts",
-        "t": 65.068
+        "t": 64.677
       },
       {
         "title": "The slow step decides",
-        "t": 94.933
+        "t": 94.542
       },
       {
         "title": "A fast equilibrium first",
-        "t": 124.335
+        "t": 123.944
       },
       {
         "title": "Catalysts, up close",
-        "t": 155.404
+        "t": 155.013
       },
       {
         "title": "Your turn",
-        "t": 193.204
+        "t": 192.813
       },
       {
-        "title": "Summary",
-        "t": 229.861
+        "title": "Recap",
+        "t": 229.47
+      },
+      {
+        "title": "Back to the mechanism",
+        "t": 256.663
       }
     ],
     "cues": [
       {
         "id": "cx-22-2:q",
-        "t": 208.132,
+        "t": 207.741,
         "prompt": "Step 1: $\\ce{H2O2 + I- -> H2O + IO-}$ (slow). Step 2: $\\ce{H2O2 + IO- -> H2O + O2 + I-}$ (fast). What rate law does this predict?",
         "choices": [
           "$k[\\ce{H2O2}]^2$",
@@ -25735,7 +25863,7 @@
   "cx-22-3": {
     "lessonId": "cx-22-3",
     "title": "Energy of Phase Changes",
-    "duration": 235,
+    "duration": 257,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25744,33 +25872,37 @@
       },
       {
         "title": "A change of state, up close",
-        "t": 22.893
+        "t": 26.712
       },
       {
         "title": "Enthalpies of fusion and vaporisation",
-        "t": 70.012
+        "t": 73.831
       },
       {
         "title": "Reading a heating curve",
-        "t": 101.166
+        "t": 104.985
       },
       {
         "title": "From water to steam",
-        "t": 131.405
+        "t": 135.224
       },
       {
         "title": "Your turn",
-        "t": 169.147
+        "t": 172.966
       },
       {
-        "title": "Summary",
-        "t": 202.854
+        "title": "Recap",
+        "t": 206.673
+      },
+      {
+        "title": "Back to the pan",
+        "t": 238.806
       }
     ],
     "cues": [
       {
         "id": "cx-22-3:q",
-        "t": 183.437,
+        "t": 187.256,
         "prompt": "How much energy is needed to melt 36.0 g of ice at 0 °C? ($\\Delta H_\\text{fus} = 6.01$ kJ/mol, molar mass 18.0 g/mol)",
         "choices": [
           "6.01 kJ",
@@ -25786,7 +25918,7 @@
   "cx-23-1": {
     "lessonId": "cx-23-1",
     "title": "The Reaction Quotient and the Properties of K",
-    "duration": 248,
+    "duration": 262,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25795,37 +25927,41 @@
       },
       {
         "title": "From either side, up close",
-        "t": 25.072
+        "t": 24.155
       },
       {
         "title": "The reaction quotient",
-        "t": 57.758
+        "t": 56.841
       },
       {
         "title": "Which way will it go?",
-        "t": 87.912
+        "t": 86.995
       },
       {
         "title": "Disturbing an equilibrium, up close",
-        "t": 118.647
+        "t": 117.73
       },
       {
         "title": "The properties of K",
-        "t": 157.048
+        "t": 156.131
       },
       {
         "title": "Your turn",
-        "t": 183.019
+        "t": 182.102
       },
       {
-        "title": "Summary",
-        "t": 211.432
+        "title": "Recap",
+        "t": 210.515
+      },
+      {
+        "title": "Back to the mixture",
+        "t": 247.686
       }
     ],
     "cues": [
       {
         "id": "cx-23-1:q",
-        "t": 191.631,
+        "t": 190.714,
         "prompt": "For $\\ce{A <=> B}$, $K = 4.0$. What is $K$ for $\\ce{2B <=> 2A}$?",
         "choices": [
           "$0.0625$",
@@ -25841,7 +25977,7 @@
   "cx-23-2": {
     "lessonId": "cx-23-2",
     "title": "Acid Strength, Structure and pKa",
-    "duration": 254,
+    "duration": 269,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25850,37 +25986,41 @@
       },
       {
         "title": "Strong and weak, up close",
-        "t": 26.312
+        "t": 21.874
       },
       {
         "title": "A proton moves",
-        "t": 64.756
+        "t": 60.318
       },
       {
         "title": "What makes a strong acid",
-        "t": 87.803
+        "t": 83.365
       },
       {
         "title": "pH and pKa",
-        "t": 131.632
+        "t": 127.194
       },
       {
         "title": "Choosing an indicator",
-        "t": 169.394
+        "t": 164.956
       },
       {
         "title": "Your turn",
-        "t": 187.414
+        "t": 182.976
       },
       {
-        "title": "Summary",
-        "t": 218.686
+        "title": "Recap",
+        "t": 214.248
+      },
+      {
+        "title": "Back to the two acids",
+        "t": 250.147
       }
     ],
     "cues": [
       {
         "id": "cx-23-2:q",
-        "t": 200.751,
+        "t": 196.313,
         "prompt": "Benzoic acid has $\\text{p}K_a = 4.20$. In a solution of pH 6.0, which form is present in the larger amount?",
         "choices": [
           "The protonated form",
@@ -25896,7 +26036,7 @@
   "cx-23-3": {
     "lessonId": "cx-23-3",
     "title": "The Henderson–Hasselbalch Equation and Buffer Capacity",
-    "duration": 269,
+    "duration": 290,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25905,37 +26045,41 @@
       },
       {
         "title": "A buffer at work, up close",
-        "t": 20.97
+        "t": 23.821
       },
       {
         "title": "The Henderson–Hasselbalch equation",
-        "t": 58.658
+        "t": 61.509
       },
       {
         "title": "Adding base",
-        "t": 93.388
+        "t": 96.239
       },
       {
         "title": "Using up a buffer, up close",
-        "t": 132.523
+        "t": 135.374
       },
       {
         "title": "Buffer capacity",
-        "t": 175.404
+        "t": 178.254
       },
       {
         "title": "Your turn",
-        "t": 206.036
+        "t": 208.886
       },
       {
-        "title": "Summary",
-        "t": 237.91
+        "title": "Recap",
+        "t": 240.76
+      },
+      {
+        "title": "Back to your blood",
+        "t": 272.093
       }
     ],
     "cues": [
       {
         "id": "cx-23-3:q",
-        "t": 219.673,
+        "t": 222.523,
         "prompt": "A buffer has $[\\text{A}^-] = [\\text{HA}]$ and $\\text{p}K_a = 9.25$. What is its pH?",
         "choices": [
           "4.75",
@@ -25951,7 +26095,7 @@
   "cx-24-1": {
     "lessonId": "cx-24-1",
     "title": "Free Energy and Equilibrium",
-    "duration": 234,
+    "duration": 249,
     "voice": "af_heart",
     "chapters": [
       {
@@ -25960,33 +26104,37 @@
       },
       {
         "title": "Free energy and K",
-        "t": 24.389
+        "t": 22.398
       },
       {
         "title": "Favoured but slow, up close",
-        "t": 65.696
+        "t": 63.705
       },
       {
         "title": "Coupled reactions",
-        "t": 109.258
+        "t": 107.267
       },
       {
         "title": "Dissolving, up close",
-        "t": 140.175
+        "t": 138.184
       },
       {
         "title": "Your turn",
-        "t": 171.037
+        "t": 169.046
       },
       {
-        "title": "Summary",
-        "t": 200.892
+        "title": "Recap",
+        "t": 198.901
+      },
+      {
+        "title": "Back to the link",
+        "t": 232.316
       }
     ],
     "cues": [
       {
         "id": "cx-24-1:q",
-        "t": 182.829,
+        "t": 180.838,
         "prompt": "A reaction has $\\Delta G^\\circ = +20$ kJ/mol at 298 K. What can you say about $K$?",
         "choices": [
           "$K > 1$",
@@ -26002,7 +26150,7 @@
   "cx-24-2": {
     "lessonId": "cx-24-2",
     "title": "Cell Potential, Free Energy and Nonstandard Conditions",
-    "duration": 225,
+    "duration": 247,
     "voice": "af_heart",
     "chapters": [
       {
@@ -26011,33 +26159,37 @@
       },
       {
         "title": "A cell at work, up close",
-        "t": 23.466
+        "t": 28.491
       },
       {
         "title": "Cell potential and free energy",
-        "t": 60.004
+        "t": 65.029
       },
       {
         "title": "Away from standard conditions",
-        "t": 98.087
+        "t": 103.112
       },
       {
         "title": "A common mistake",
-        "t": 136.569
+        "t": 141.594
       },
       {
         "title": "Your turn",
-        "t": 160.681
+        "t": 165.706
       },
       {
-        "title": "Summary",
-        "t": 197.025
+        "title": "Recap",
+        "t": 202.05
+      },
+      {
+        "title": "Back to the flat battery",
+        "t": 230.853
       }
     ],
     "cues": [
       {
         "id": "cx-24-2:q",
-        "t": 176.421,
+        "t": 181.446,
         "prompt": "In a zinc–copper cell, $[\\ce{Cu^2+}]$ is raised to 2.0 mol/L with $[\\ce{Zn^2+}]$ at 1.0 mol/L. How does $E$ compare with $E^\\circ$?",
         "choices": [
           "Greater than $E^\\circ$",
