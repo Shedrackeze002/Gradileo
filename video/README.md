@@ -44,6 +44,12 @@ Options: `--voice af_heart` (a Kokoro voice), `--speed 1`, `--fps 30`, `--no-qa`
 cached by line, so changing one line re-voices only that line. A three-minute video takes a few
 minutes to render on four cores; frames where nothing moves are drawn once and reused.
 
+A video with a 3D `world` (below) is much slower, about 3 seconds for each moving frame, because
+the browser draws WebGL on the CPU. `--parts 3` splits the frames into three parts, renders each
+in a browser of its own at the same time and joins them, so the 10:51 empty semis video
+(p30-1-3-d) took 46 minutes instead of about two hours. Keep each run under the two hours a
+background task may take.
+
 ## Narration
 
 The voice is Kokoro (82M parameters, Apache 2.0), which runs on the CPU, so narration costs
@@ -1233,6 +1239,18 @@ See `src/video/script.ts` for every element and option. In short:
   Maths is not shrunk to fit its column, so a long line in the right column of a split scene can
   run past the edge: narrow `leftWidth`, split the line or use a smaller size. A figure squeezed
   narrower than it would like keeps its text size, so check that its labels still fit their cells.
+
+### 3D worlds
+
+The `world` element (src/video/world/) draws a realistic 3D scene with three.js: a road through
+hills and trees, two semis in each lane and the crash between them, worked out from the forces in
+`crash.ts` (reduced mass, a force that rises and falls, crush, braking before contact, a skid
+after). A clip is a list of shots, each with its own camera, pace (slow motion) and optional
+follow of one truck, and the overlays (speed tags, force arrows and labels, the force graph,
+momentum or energy bars, a clock) are parts revealed like any other element's. The trucks are
+built from simple shapes unless the detailed models in `video/assets/models/` are there; they are
+not in the repository, so see `video/assets/README.md` for where to fetch them. A video that uses
+a model must list the model's `credit` in its `credits`, which go into the YouTube description.
 
 ## Videos about Gradileo itself
 

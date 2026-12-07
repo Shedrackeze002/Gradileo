@@ -3,6 +3,7 @@
  *
  *   npx tsx video/build.ts m10c-2-1 [more ids] [--voice af_heart] [--speed 1] [--fps 30]
  *                                   [--pace old] [--stills] [--quick] [--no-qa] [--thumbnail]
+ *                                   [--parts 3]   (renders in 3 browsers at once, for slow 3D videos)
  *
  * For each video it voices every line (Kokoro, cached in video/.cache), lays out the timeline from
  * the narration, renders every frame of video/stage.html in Chromium, and writes to video/out/<id>/:
@@ -46,7 +47,7 @@ const option = (name: string, fallback: string) => {
   const i = args.indexOf(`--${name}`);
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
-const ids = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--voice', '--speed', '--fps', '--pace', '--at'].includes(args[i - 1])));
+const ids = args.filter((a, i) => !a.startsWith('--') && !(i > 0 && ['--voice', '--speed', '--fps', '--pace', '--at', '--parts'].includes(args[i - 1])));
 // Speed 0.85 gives about 150 to 155 spoken words a minute on plain sentences, a calm teaching pace
 // (Kokoro's speed is not proportional: 1 gave about 175, which felt rushed, and 0.9 only about 165).
 const oldPace = option('pace', 'calm') === 'old';
@@ -108,13 +109,19 @@ const stageUrl = (base: string, x: Explainer) => `${base}video/stage.html${x.sty
 
 const seek = (page: Page, t: number) => page.evaluate((s) => (window as unknown as { __stage: StageApi }).__stage.seek(s), t);
 
-async function renderVideo(page: Page, tl: Timeline, wav: string, file: string) {
-  const frames = Math.ceil(tl.duration * FPS);
+const SOUND = ['-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest'];
+
+/**
+ * Renders frames [from, to) of the video into `file`, with the sound from `wav`; without `wav` the
+ * file is one silent part of a video that `joinParts` puts together.
+ */
+async function renderVideo(page: Page, tl: Timeline, wav: string | null, file: string, from = 0, to = Math.ceil(tl.duration * FPS)) {
+  const frames = to;
   const ff = spawn(
     'ffmpeg',
-    ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', '-i', wav,
+    ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-', ...(wav ? ['-i', wav] : []),
       '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-tune', 'animation', '-pix_fmt', 'yuv420p', '-r', String(FPS), '-g', String(FPS * 2),
-      '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', file],
+      ...(wav ? SOUND : ['-an']), file],
     { stdio: ['pipe', 'inherit', 'inherit'] },
   );
   const done = once(ff, 'close');
@@ -123,7 +130,7 @@ async function renderVideo(page: Page, tl: Timeline, wav: string, file: string) 
   let shots = 0;
   const started = Date.now();
   try {
-    for (let i = 0; i < frames; i++) {
+    for (let i = from; i < frames; i++) {
       const key = await seek(page, i / FPS);
       if (key !== lastKey || !last) {
         // JPEG at high quality: much faster than PNG to capture and decode, and the H.264 encode
@@ -133,7 +140,7 @@ async function renderVideo(page: Page, tl: Timeline, wav: string, file: string) 
         shots++;
       }
       if (!ff.stdin.write(last)) await once(ff.stdin, 'drain');
-      if (i % (FPS * 20) === 0) log(`  frame ${i}/${frames} (${shots} drawn)`);
+      if (i % (FPS * 20) === 0) log(`  frame ${i}/${frames} (${shots} drawn)${from ? ` [part from ${from}]` : ''}`);
     }
   } catch (e) {
     // Never leave a partial video behind.
@@ -145,7 +152,18 @@ async function renderVideo(page: Page, tl: Timeline, wav: string, file: string) 
   ff.stdin.end();
   const [code] = await done;
   if (code !== 0) throw new Error(`ffmpeg failed with code ${code}.`);
-  log(`  ${frames} frames, ${shots} drawn, in ${Math.round((Date.now() - started) / 1000)} s`);
+  log(`  ${frames - from} frames, ${shots} drawn, in ${Math.round((Date.now() - started) / 1000)} s`);
+}
+
+/** Puts the silent parts together, end to end, and adds the sound. */
+async function joinParts(parts: string[], wav: string, file: string) {
+  const list = `${file}.parts.txt`;
+  writeFileSync(list, parts.map((p) => `file '${p}'\n`).join(''));
+  const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', list, '-i', wav, '-c:v', 'copy', ...SOUND, file], { stdio: 'inherit' });
+  const [code] = await once(ff, 'close');
+  rmSync(list, { force: true });
+  for (const p of parts) rmSync(p, { force: true });
+  if (code !== 0) throw new Error(`ffmpeg could not join the parts (code ${code}).`);
 }
 
 async function qa(x: Explainer, tl: Timeline, clips: Record<string, Pcm>, file: string) {
@@ -190,7 +208,10 @@ async function main() {
   const server = await createServer({ root: ROOT, configFile: path.join(ROOT, 'vite.config.ts'), logLevel: 'error', server: { port: 5199, strictPort: false, hmr: false, watch: null, fs: { allow } } });
   await server.listen();
   const base = server.resolvedUrls?.local[0] ?? 'http://localhost:5199/';
-  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+  // WebGL for 3D worlds (src/video/world/) runs on the CPU in a headless browser without a GPU.
+  const gl = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+  const launch = () => chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH, args: gl } : { args: gl });
+  const browser = await launch();
   try {
     for (const id of ids) {
       const x = ((await import(findScript(id))) as { default: Explainer }).default;
@@ -210,19 +231,23 @@ async function main() {
       if (tl.duration < MIN_SECONDS * (flag('quick') ? QUICK_MARGIN : 1)) log(`${id}: WARNING: likely shorter than ${clock(MIN_SECONDS)}; add to the script.`);
       if (tl.duration > LONG_SECONDS) log(`${id}: note: longer than ${clock(LONG_SECONDS)}; fine if the explanation needs it.`);
 
-      const page = await browser.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 });
       const errors: string[] = [];
-      page.on('pageerror', (e) => errors.push(e.message));
-      // A file the stage asked for and did not get (a font, say) changes how every frame looks.
-      page.on('response', (r) => void (r.status() >= 400 && errors.push(`${r.status()} for ${new URL(r.url()).pathname}`)));
-      page.on('requestfailed', (r) => errors.push(`could not load ${new URL(r.url()).pathname}`));
+      const open = async (b: Browser) => {
+        const pg = await b.newPage({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 });
+        pg.on('pageerror', (e) => errors.push(e.message));
+        // A file the stage asked for and did not get (a font, say) changes how every frame looks.
+        pg.on('response', (r) => void (r.status() >= 400 && errors.push(`${r.status()} for ${new URL(r.url()).pathname}`)));
+        pg.on('requestfailed', (r) => errors.push(`could not load ${new URL(r.url()).pathname}`));
+        await pg.goto(stageUrl(base, x));
+        await stage(pg, id, tl);
+        await pg.evaluate(() => document.fonts.ready);
+        return pg;
+      };
       // A frame that failed to draw (a TeX mistake, say) must not end up in a video.
       const sound = () => {
         if (errors.length) throw new Error(`${id}: the stage reported errors:\n${[...new Set(errors)].join('\n')}`);
       };
-      await page.goto(stageUrl(base, x));
-      await stage(page, id, tl);
-      await page.evaluate(() => document.fonts.ready);
+      const page = await open(browser);
       sound();
       if (flag('stills')) {
         rmSync(path.join(dir, 'stills'), { recursive: true, force: true });
@@ -241,7 +266,24 @@ async function main() {
         const wav = path.join(CACHE, `${id}.wav`);
         writeWav(wav, track(tl, clips));
         log(`${id}: rendering at ${FPS} fps`);
-        await renderVideo(page, tl, wav, path.join(dir, `${id}.mp4`));
+        const parts = Math.max(1, Math.floor(Number(option('parts', '1'))));
+        if (parts === 1) await renderVideo(page, tl, wav, path.join(dir, `${id}.mp4`));
+        else {
+          // Slow 3D videos: each part renders in a browser of its own (one CPU core each) at the
+          // same time, then the parts are joined.
+          const frames = Math.ceil(tl.duration * FPS);
+          const cuts = Array.from({ length: parts + 1 }, (_, k) => Math.round((frames * k) / parts));
+          const extra = await Promise.all(Array.from({ length: parts - 1 }, () => launch()));
+          try {
+            const pages = [page, ...(await Promise.all(extra.map(open)))];
+            const files = pages.map((_, k) => path.join(dir, `${id}.part${k}.mp4`));
+            await Promise.all(pages.map((pg, k) => renderVideo(pg, tl, null, files[k], cuts[k], cuts[k + 1])));
+            sound();
+            await joinParts(files, wav, path.join(dir, `${id}.mp4`));
+          } finally {
+            await Promise.all(extra.map((b) => b.close()));
+          }
+        }
         sound();
         const cs = captions(tl.lines);
         writeFileSync(path.join(dir, 'captions.vtt'), toVtt(cs));
