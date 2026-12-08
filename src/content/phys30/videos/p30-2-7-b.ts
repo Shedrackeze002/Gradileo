@@ -110,6 +110,7 @@ const video: Explainer = {
   id: 'p30-2-7-b',
   lessonId: 'p30-2-7',
   title: 'The Magnetic Field of a Current',
+  style: 'paper',
   thumbnailTitle: 'Field of a Current',
   thumbnail: 'wire',
   summary:
@@ -117,18 +118,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'The Magnetic Field of a Current', subtitle: 'Electricity makes magnetism' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The Magnetic Field of a Current', md: 'A compass needle twitches when a nearby wire is switched on.', question: 'How can a current move a magnet?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['current on', '→', { text: 'needle turns', on: true }]] },
+      ],
       lines: [
-        { say: 'In eighteen twenty, Hans Christian Oersted switched on a current in a wire, and noticed that a compass needle beside it turned.', caption: 'In 1820, Hans Christian Oersted switched on a current in a wire, and noticed that a compass needle beside it turned.', show: 'title' },
-        { say: 'A current produces a magnetic field. It was the first sign that electricity and magnetism are two sides of one thing.' },
+        { say: 'In eighteen twenty, Hans Christian Ørsted was giving a lecture with a battery, a wire and a compass on the bench.', caption: 'In 1820, Hans Christian Ørsted was giving a lecture with a battery, a wire and a compass on the bench.', show: 'hook' },
+        { say: 'When he switched on the current, the compass needle swung round. When he switched it off, the needle swung back.', show: 'x' },
+        { say: 'There was no magnet anywhere near. So how can a current move a magnet?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to describe the magnetic field of a current, find its direction, and build an electromagnet.' },
       ],
     },
     {
       chapter: 'A wire and a compass',
       layout: 'center',
-      main: [oersted],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a wire and a compass' }, oersted],
       lines: [
-        { say: 'Here is a long straight wire, seen end-on, with four compasses round it. With no current in the wire, the needles all point north.', show: ['o', 'o.compass'] },
+        { say: 'Here is a long straight wire, seen end-on, with four compasses round it. With no current in the wire, the needles all point north.', show: ['step', 'o', 'o.compass'] },
         { say: 'Now switch on a current that comes straight towards you, out of the page. The needles swing round, and point in a circle round the wire.', play: 'o.on', playDelay: 2.5 },
         { say: 'The field lines of a long straight wire are circles, centred on the wire.', show: 'o.lines' },
         { say: 'Each circle here is twice as far out as the last. The circles are closest together near the wire, where the field is strongest.' },
@@ -137,9 +143,9 @@ const video: Explainer = {
     {
       chapter: 'The right-hand rule',
       layout: 'center',
-      main: [rule, { kind: 'text', id: 'hand', md: 'Right hand: the **thumb** points along the conventional current, and the **fingers** curl with the field.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the right-hand rule' }, rule, { kind: 'text', id: 'hand', md: 'Right hand: the **thumb** points along the conventional current, and the **fingers** curl with the field.' }],
       lines: [
-        { say: 'Which way does the field go round? Use your right hand. Grip the wire with your thumb pointing along the conventional current. Your fingers curl round the wire the way the field points.', show: ['wire', 'wire.compass', 'wire.lines', 'hand'] },
+        { say: 'Which way does the field go round? Use your right hand. Grip the wire with your thumb pointing along the conventional current. Your fingers curl round the wire the way the field points.', show: ['step', 'wire', 'wire.compass', 'wire.lines', 'hand'] },
         { say: 'The dot means that this current comes out of the page, towards you. So your thumb points towards you, and your fingers curl anticlockwise.' },
         { say: 'Reverse the current, and the field circles the other way. The cross means that the current now goes into the page.', play: 'wire.reverse', playDelay: 0.5 },
         { say: 'Take care. The thumb follows the conventional current, from positive to negative. Electrons drift the opposite way.' },
@@ -148,7 +154,7 @@ const video: Explainer = {
     {
       chapter: 'How strong is the field?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'how strong is the field?' },
         strength,
         {
           kind: 'math',
@@ -158,7 +164,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The field is stronger for a larger current, and weaker further from the wire. B equals mu nought times I, divided by two pi r. Mu nought is a constant, called the permeability of free space.', caption: 'The field is stronger for a larger current, and weaker further from the wire. B = μ₀I ÷ 2πr. μ₀ is a constant, called the permeability of free space.', show: ['s', 's.lines', 'm.0'] },
+        { say: 'The field is stronger for a larger current, and weaker further from the wire. B equals mu nought times I, divided by two pi r. Mu nought is a constant, called the permeability of free space.', caption: 'The field is stronger for a larger current, and weaker further from the wire. B = μ₀I ÷ 2πr. μ₀ is a constant, called the permeability of free space.', show: ['step', 's', 's.lines', 'm.0'] },
         { say: 'This wire carries 5 amperes. At the point P, 2.0 centimetres from the wire, the field is 5.0 times ten to the negative five teslas. That is about the same as the field of the Earth.', show: ['s.field', 's.distance', 'm.1'] },
         { say: 'Move twice as far from the wire, and the field is half as strong.', play: 's.out', hide: 'm.1' },
         { say: 'Double the current, and the field doubles.', play: 's.more' },
@@ -167,7 +173,7 @@ const video: Explainer = {
     {
       chapter: 'The solenoid',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the solenoid' },
         solenoid,
         {
           kind: 'math',
@@ -177,7 +183,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'One wire gives a weak field. So wind the wire into a long coil, called a solenoid. Here it is cut through the middle. The current comes out of the page along the top, and goes back in along the bottom.', show: 'sol' },
+        { say: 'One wire gives a weak field. So wind the wire into a long coil, called a solenoid. Here it is cut through the middle. The current comes out of the page along the top, and goes back in along the bottom.', show: ['step', 'sol'] },
         { say: 'The fields of all the turns add. Inside the coil, the field is strong and nearly uniform.', show: 'sol.lines' },
         { say: 'Outside, it looks like the field of a bar magnet, with a north pole at one end and a south pole at the other.', show: 'sol.compass' },
         { say: 'Inside a solenoid, B equals mu nought times N I, divided by L. N is the number of turns, and L is the length of the coil in metres.', caption: 'Inside a solenoid, B = μ₀NI ÷ L. N is the number of turns, and L is the length of the coil in metres.', show: 'n.0' },
@@ -187,9 +193,9 @@ const video: Explainer = {
     {
       chapter: 'The electromagnet',
       layout: 'center',
-      main: [electromagnet, { kind: 'text', id: 'more', md: 'Stronger with a larger **current**, more **turns** for each metre, or an **iron core**.' }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the electromagnet' }, electromagnet, { kind: 'text', id: 'more', md: 'Stronger with a larger **current**, more **turns** for each metre, or an **iron core**.' }],
       lines: [
-        { say: 'Put a core of soft iron inside the solenoid, and you have an electromagnet.', show: 'em' },
+        { say: 'Put a core of soft iron inside the solenoid, and you have an electromagnet.', show: ['step', 'em'] },
         { say: 'Switch on the current. The field of the coil lines up the domains of the iron, and the field becomes hundreds of times stronger.', show: 'em.lines', play: 'em.on', playDelay: 1 },
         { say: 'An electromagnet is made stronger by a larger current, by more turns for each metre, or by the iron core.', show: 'more' },
         { say: 'And unlike a bar magnet, it can be switched off.', play: 'em.off' },
@@ -214,28 +220,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **current** produces a magnetic field',
-            'Round a straight wire the field lines are **circles**: right-hand rule, thumb along the conventional current',
-            'Straight wire: $B = \\dfrac{\\mu_0 I}{2\\pi r}$',
-            'Inside a solenoid: $B = \\dfrac{\\mu_0 N I}{L}$',
-            'A solenoid with an **iron core** is an electromagnet',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['a current', '→', 'a magnetic field'],
+            ['straight wire', '→', 'circles', '·', 'right hand'],
+            ['B', '↑ with I', '·', '↓ with distance'],
+            ['solenoid', '→', 'strong, uniform inside'],
+            ['+ an iron core', '→', { text: 'an electromagnet', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A current produces a magnetic field.', show: 'sum.0' },
-        { say: 'Round a straight wire, the field lines are circles. The right-hand rule gives their direction, with the thumb along the conventional current.', show: 'sum.1' },
-        { say: 'The field of a long straight wire grows with the current, and falls with the distance.', show: 'sum.2' },
-        { say: 'Inside a solenoid, the field is strong and uniform.', show: 'sum.3' },
-        { say: 'And a solenoid with an iron core is an electromagnet.', show: 'sum.4' },
+        { say: 'So, to recap. A current produces a magnetic field.', show: ['step', 'recap.0'] },
+        { say: 'Round a straight wire, the field lines are circles. The right-hand rule gives their direction, with the thumb along the conventional current.', show: 'recap.1' },
+        { say: 'The field of a long straight wire grows with the current, and falls with the distance.', show: 'recap.2' },
+        { say: 'Inside a solenoid, the field is strong and uniform.', show: 'recap.3' },
+        { say: 'And a solenoid with an iron core is an electromagnet.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the compass',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the compass', md: 'A current makes a magnetic field.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['current', '→', 'field in circles'], ['field', '→', { text: 'turns the needle', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to Ørsted’s compass. The current in the wire set up a magnetic field, in circles round the wire.', show: ['end', 'ans.0'] },
+        { say: 'The needle lined up with that field, so it swung round. Switch the current off, and the field disappears, and the Earth’s field takes over again.', show: 'ans.1' },
+        { say: 'It was the first sign that electricity and magnetism are linked. Today, electromagnets built on the same idea lift whole cars in scrapyards.' },
       ],
     },
   ],

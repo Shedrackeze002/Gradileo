@@ -98,6 +98,7 @@ const video: Explainer = {
   id: 'p30-2-3-b',
   lessonId: 'p30-2-3',
   title: 'Field Lines and Adding Fields',
+  style: 'paper',
   thumbnailTitle: 'Electric Field Lines',
   thumbnail: 'two',
   summary:
@@ -105,18 +106,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'Field Lines and Adding Fields', subtitle: 'A map of the electric field' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Field Lines and Adding Fields', md: 'Put a tiny charge between two positive charges.', question: 'Is there a spot where it feels no force at all?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['larger +', '·', { text: 'test charge', on: true }, '·', 'smaller +']] },
+      ],
       lines: [
-        { say: 'An electric field fills the space around a charge. To draw it, we use field lines.', show: 'title' },
-        { say: 'Each line shows the way that a small positive test charge would be pushed.' },
+        { say: 'Two positive charges sit a short distance apart. One is larger than the other.', show: 'hook' },
+        { say: 'A tiny positive test charge, placed between them, is pushed away by both.', show: 'x' },
+        { say: 'Is there a spot between them where the two pushes cancel, and it feels no force at all?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to draw the field around charges, add fields together, and find that spot.' },
       ],
     },
     {
       chapter: 'Field lines',
       layout: 'center',
-      main: [one],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'field lines' }, one],
       lines: [
-        { say: 'Here is a positive charge. It pushes a positive test charge away, so its field lines point away from it, in every direction.', show: ['one', 'one.charge', 'one.lines'] },
+        { say: 'Here is a positive charge. It pushes a positive test charge away, so its field lines point away from it, in every direction.', show: ['step', 'one', 'one.charge', 'one.lines'] },
         { say: 'Now make the charge negative. A negative charge pulls a positive test charge in, so the lines turn round. They point towards it.', play: 'one.flip', playDelay: 1 },
         { say: 'Look at how the lines spread out. Near the charge they are close together, and the field is strong. Far away they are far apart, and the field is weak.', focus: 'one.q' },
       ],
@@ -124,9 +130,9 @@ const video: Explainer = {
     {
       chapter: 'Two charges',
       layout: 'center',
-      main: [two],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'two charges' }, two],
       lines: [
-        { say: 'Put a positive charge and a negative charge side by side. The lines leave the positive charge, and they end on the negative one.', show: ['two', 'two.charge', 'two.lines'] },
+        { say: 'Put a positive charge and a negative charge side by side. The lines leave the positive charge, and they end on the negative one.', show: ['step', 'two', 'two.charge', 'two.lines'] },
         { say: 'Field lines never cross. The field at a point has only one direction, so only one line can pass through it.' },
         { say: 'Now make both charges positive. The lines of one push away from the lines of the other. And half way between the charges, there is a point with no field at all.', play: 'two.like', playDelay: 1 },
       ],
@@ -134,16 +140,16 @@ const video: Explainer = {
     {
       chapter: 'A uniform field',
       layout: 'center',
-      main: [plates],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a uniform field' }, plates],
       lines: [
-        { say: 'Between two large parallel plates with opposite charges, the field lines are straight, parallel and evenly spaced.', show: ['gap', 'gap.lines'] },
+        { say: 'Between two large parallel plates with opposite charges, the field lines are straight, parallel and evenly spaced.', show: ['step', 'gap', 'gap.lines'] },
         { say: 'This is a uniform field. Carry a test charge around between the plates, and the force on it never changes. The field has the same strength and the same direction everywhere.', show: 'gap.force', play: 'gap.tour', playDelay: 3.5 },
       ],
     },
     {
       chapter: 'Adding fields',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'adding fields' },
         sum,
         {
           kind: 'math',
@@ -153,7 +159,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Each charge makes its own field, as if the others were not there. The field at a point is the vector sum of them all.', show: ['pair', 'pair.charge', 'pair.distance'] },
+        { say: 'Each charge makes its own field, as if the others were not there. The field at a point is the vector sum of them all.', show: ['step', 'pair', 'pair.charge', 'pair.distance'] },
         { say: 'Charge "A" is positive 8.0 microcoulombs, and charge B is positive 2.0. The point P is half way between them, 0.30 metres from each. The field of A at P is k Q over r squared: 7.99 times ten to the five newtons per coulomb.', show: 'm.0' },
         { say: 'It points away from A. The field of B is a quarter as large, and it points away from B, the opposite way.', show: 'pair.field' },
         { say: 'So subtract. The net field at P is 5.99 times ten to the five newtons per coulomb, towards B.', show: ['m.1', 'pair.netfield'] },
@@ -163,9 +169,9 @@ const video: Explainer = {
     {
       chapter: 'Where the field is zero',
       layout: 'center',
-      main: [zero, { kind: 'math', id: 'z', size: 'md', lines: ['\\dfrac{k \\times 2.0}{0.30^2} = \\dfrac{k \\times 8.0}{0.60^2}'] }, { kind: 'text', id: 'near', md: 'The point of zero field is **nearer the smaller charge**.' }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'where the field is zero' }, zero, { kind: 'math', id: 'z', size: 'md', lines: ['\\dfrac{k \\times 2.0}{0.30^2} = \\dfrac{k \\times 8.0}{0.60^2}'] }, { kind: 'text', id: 'near', md: 'The point of zero field is **nearer the smaller charge**.' }],
       lines: [
-        { say: 'Between two like charges, there is always one point where the fields cancel. Here "A" is positive 2.0 microcoulombs, B is positive 8.0, and they are 0.90 metres apart.', show: ['pair', 'pair.charge', 'pair.distance', 'pair.field', 'pair.netfield'] },
+        { say: 'Between two like charges, there is always one point where the fields cancel. Here "A" is positive 2.0 microcoulombs, B is positive 8.0, and they are 0.90 metres apart.', show: ['step', 'pair', 'pair.charge', 'pair.distance', 'pair.field', 'pair.netfield'] },
         { say: 'Slide P towards the smaller charge, and watch the two arrows. At 0.30 metres from A, they are equal and opposite. The field there is zero.', play: 'pair.slide', playDelay: 2.5 },
         { say: 'That point is twice as far from B as it is from A. B has four times the charge, and twice the distance divides its field by four.', show: 'z.0' },
         { say: 'So the point of zero field is always nearer the smaller charge.', show: 'near' },
@@ -190,28 +196,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Field lines point **away from positive** charges and **towards negative** ones',
-            'Close lines mean a **strong** field, and lines never **cross**',
-            'Between parallel plates the field is **uniform**: the same everywhere',
-            'The fields of several charges **add as vectors**',
-            'Between two like charges the field is **zero** at one point, nearer the smaller charge',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['lines', '→', 'away from +, towards −'],
+            ['close lines → strong', '·', 'they never cross'],
+            ['parallel plates', '→', 'a uniform field'],
+            ['several charges', '→', 'add as vectors'],
+            ['like charges', '→', { text: 'zero nearer the smaller', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Field lines point away from positive charges, and towards negative ones.', show: 'sum.0' },
-        { say: 'Where the lines are close together the field is strong, and field lines never cross.', show: 'sum.1' },
-        { say: 'Between parallel plates the field is uniform. It is the same everywhere.', show: 'sum.2' },
-        { say: 'The fields of several charges add as vectors.', show: 'sum.3' },
-        { say: 'And between two like charges, the field is zero at one point, which is nearer the smaller charge.', show: 'sum.4' },
+        { say: 'So, to recap. Field lines point away from positive charges, and towards negative ones.', show: ['step', 'recap.0'] },
+        { say: 'Where the lines are close together the field is strong, and field lines never cross.', show: 'recap.1' },
+        { say: 'Between parallel plates the field is uniform. It is the same everywhere.', show: 'recap.2' },
+        { say: 'The fields of several charges add as vectors.', show: 'recap.3' },
+        { say: 'And between two like charges, the field is zero at one point, which is nearer the smaller charge.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the two charges',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two charges', md: 'Yes, nearer the smaller charge.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['the two fields', '→', 'opposite ways between them'], ['equal sizes', '→', { text: 'E = 0', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the two charges. Between them, the field of each one points away from it, so the two fields point in opposite directions.', show: ['end', 'ans.0'] },
+        { say: 'Close to either charge, its own field wins. So somewhere between, the two fields are exactly equal in size, and the net field is zero. A test charge there feels no force.', show: 'ans.1' },
+        { say: 'The smaller charge has a weaker field, so you have to be closer to it for its field to match the larger one. That is why the zero point is nearer the smaller charge.' },
       ],
     },
   ],

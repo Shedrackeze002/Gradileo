@@ -15,7 +15,7 @@ const push: ChargesEl = {
   kind: 'charges',
   id: 'push',
   view: [-0.27, 0.27, -0.06, 0.12],
-  height: 380,
+  height: 330,
   unit: 'e',
   length: CM,
   magnetic: { tesla: -0.5 },
@@ -35,7 +35,7 @@ const way: ChargesEl = {
   kind: 'charges',
   id: 'way',
   view: [-0.22, 0.22, -0.085, 0.085],
-  height: 440,
+  height: 400,
   unit: 'e',
   magnetic: { tesla: -0.5 },
   plain: true,
@@ -80,6 +80,7 @@ const video: Explainer = {
   id: 'p30-2-8',
   lessonId: 'p30-2-8',
   title: 'The Force on a Moving Charge',
+  style: 'paper',
   thumbnailTitle: 'Magnetic Force',
   thumbnail: 'way',
   summary:
@@ -87,16 +88,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'The Force on a Moving Charge', subtitle: 'A push that is always sideways' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The Force on a Moving Charge', md: 'Near the poles, the night sky glows green and red.', question: 'Why do the lights gather near the poles?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['particles from the Sun', '+', 'Earth’s field', '→', { text: 'aurora', on: true }]] },
+      ],
       lines: [
-        { say: 'Hold a magnet near the screen of an old television, and the picture is pulled out of shape. The picture was painted by a beam of electrons, and the magnet pushed the beam sideways.', show: 'title' },
-        { say: 'A magnetic field pushes on a moving charge in a way that no other force does. The push is always at right angles to the motion.' },
+        { say: 'On some nights, the sky near the poles fills with glowing curtains of green and red light. It is called the aurora.', show: 'hook' },
+        { say: 'The light comes from fast charged particles, streaming out from the Sun and crashing into the air high above the ground.', show: 'x' },
+        { say: 'But they arrive from the Sun all over the Earth. So why do the lights gather near the poles?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to work out the force of a magnetic field on a moving charge, and find its direction.' },
       ],
     },
     {
       chapter: 'Only a moving charge',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'only a moving charge' },
         push,
         {
           kind: 'math',
@@ -106,7 +112,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is a magnetic field of 0.50 teslas. The crosses mean that it points into the page, away from you. A field that comes out of the page is drawn with dots.', show: ['push', 'push.magnetic'] },
+        { say: 'Here is a magnetic field of 0.50 teslas. The crosses mean that it points into the page, away from you. A field that comes out of the page is drawn with dots.', show: ['step', 'push', 'push.magnetic'] },
         { say: 'A proton sits in the field, at rest. It feels no magnetic force at all.', show: 'push.charge', focus: 'push.p' },
         { say: 'Now send it across the field. A force appears, at right angles to its velocity, and pushes the proton off its straight path.', show: ['push.velocity', 'push.force', 'push.trail'], play: 'push.go', playDelay: 2 },
         { say: 'The size of the force is the charge, times the speed, times the field strength. F equals q v B.', show: 'm.0' },
@@ -118,9 +124,9 @@ const video: Explainer = {
     {
       chapter: 'Which way?',
       layout: 'center',
-      main: [way, { kind: 'text', id: 'rule', md: 'Flat right hand: **thumb** along the velocity, **fingers** along the field. The **palm** pushes a positive charge. Reverse it for a negative charge.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'which way?' }, way, { kind: 'text', id: 'rule', md: 'Flat right hand: **thumb** along the velocity, **fingers** along the field. The **palm** pushes a positive charge. Reverse it for a negative charge.' }],
       lines: [
-        { say: 'Which way is the force? It is at right angles to the velocity, and to the field. A second rule for the right hand gives the direction.', show: ['way', 'way.magnetic', 'way.charge'] },
+        { say: 'Which way is the force? It is at right angles to the velocity, and to the field. A second rule for the right hand gives the direction.', show: ['step', 'way', 'way.magnetic', 'way.charge'] },
         { say: 'Hold your right hand flat. Point the thumb along the velocity, and the fingers along the magnetic field. The palm pushes in the direction of the force on a positive charge.', show: 'rule' },
         { say: 'Send a positive particle and a negative particle into the same field. For the positive one, the thumb points right, and the fingers point into the page. The palm faces up the screen, so it curves upward.', show: ['way.velocity', 'way.force', 'way.trail'], play: 'way.go', playDelay: 5 },
         { say: 'The negative particle curves the other way. For an electron, or any negative charge, find the direction with the right hand, and then reverse it.', focus: 'way.neg' },
@@ -129,12 +135,12 @@ const video: Explainer = {
     {
       chapter: 'The velocity selector',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the velocity selector' },
         selector,
         { kind: 'math', id: 'v', size: 'md', lines: ['qE = qvB', 'v = \\dfrac{E}{B} = \\dfrac{6.0 \\times 10^{4}}{0.20} = \\thc{3.0 \\times 10^{5}\\ \\text{m/s}}'] },
       ],
       lines: [
-        { say: 'Now put an electric field and a magnetic field in the same space, at right angles to each other. Between these plates the electric field points down the screen, and the magnetic field points into the page.', show: ['sel', 'sel.lines', 'sel.magnetic'] },
+        { say: 'Now put an electric field and a magnetic field in the same space, at right angles to each other. Between these plates the electric field points down the screen, and the magnetic field points into the page.', show: ['step', 'sel', 'sel.lines', 'sel.magnetic'] },
         { say: 'Send in a positive ion. The electric force pulls it down. The magnetic force pushes it up, and that force grows with the speed. A slow ion is pulled down, into the plate.', show: ['sel.force', 'sel.velocity', 'sel.trail'], play: 'sel.slow', playDelay: 6.5 },
         { say: 'A fast ion is pushed up instead, and leaves off the centre line.', play: 'sel.fast', playDelay: 0.5 },
         { say: 'At one speed the two forces balance, and the ion goes straight through. q E equals q v B.', show: 'v.0', play: 'sel.right', playDelay: 0.5 },
@@ -160,28 +166,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A magnetic field pushes only a charge that **moves across** it: $F = qvB$',
-            'The force is at right angles to the velocity and to the field',
-            'Right hand: **thumb** velocity, **fingers** field, **palm** force on a positive charge',
-            'A magnetic force changes the **direction** of a charge, never its speed',
-            'Velocity selector: $qE = qvB$, so $v = \\dfrac{E}{B}$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'F = q v B', on: true }, '→', 'across the field'],
+            ['the force', '⟂', 'v and B'],
+            ['right hand', '→', 'thumb v, fingers B, palm F'],
+            ['magnetic force', '→', 'turns, never speeds up'],
+            ['velocity selector', '→', 'v = E ÷ B'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A magnetic field pushes only on a charge that moves across it, with the force q v B.', show: 'sum.0' },
-        { say: 'The force is at right angles to the velocity, and to the field.', show: 'sum.1' },
-        { say: 'For the direction, use a flat right hand. The thumb is the velocity, the fingers are the field, and the palm pushes a positive charge.', show: 'sum.2' },
-        { say: 'A magnetic force changes the direction of a charge, and never its speed.', show: 'sum.3' },
-        { say: 'And in a velocity selector the electric and magnetic forces balance, so the speed is E divided by B.', show: 'sum.4' },
+        { say: 'So, to recap. A magnetic field pushes only on a charge that moves across it, with the force q v B.', show: ['step', 'recap.0'] },
+        { say: 'The force is at right angles to the velocity, and to the field.', show: 'recap.1' },
+        { say: 'For the direction, use a flat right hand. The thumb is the velocity, the fingers are the field, and the palm pushes a positive charge.', show: 'recap.2' },
+        { say: 'A magnetic force changes the direction of a charge, and never its speed.', show: 'recap.3' },
+        { say: 'And in a velocity selector the electric and magnetic forces balance, so the speed is E divided by B.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the aurora',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the aurora', md: 'The field steers the particles towards the poles.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['across the field', '→', 'pushed sideways'], ['along the field', '→', { text: 'no force', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the aurora. A charged particle moving across the Earth’s magnetic field is pushed sideways, at right angles to its motion, so it cannot cross the field lines easily.', show: ['end', 'ans.0'] },
+        { say: 'But motion along the field lines gets no force at all. So the particles spiral along the lines, and the lines lead down into the atmosphere near the magnetic poles.', show: 'ans.1' },
+        { say: 'That is where they hit the air and make it glow. Over the rest of the Earth, the same field turns most of them away.' },
       ],
     },
   ],

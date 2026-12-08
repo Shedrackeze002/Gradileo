@@ -30,22 +30,28 @@ const video: Explainer = {
   id: 'p30-4-7-b',
   lessonId: 'p30-4-7',
   title: 'Fission and Fusion',
+  style: 'paper',
   thumbnail: 'fi',
   summary:
     'Two ways to release the energy of the nucleus. Watch a neutron split uranium-235 into barium, krypton and 3 more neutrons, see a chain reaction double and then held steady by control rods, send two nuclei of hydrogen together fast enough to fuse into helium, and work out the energy of each reaction from the mass that is lost.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atomic and Nuclear Physics', title: 'Fission and Fusion', subtitle: 'Two ways to release nuclear energy' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Fission and Fusion', md: 'The Sun has shone for about four and a half billion years.', question: 'What fuel could last that long?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['4.6 billion years', '→', { text: 'what fuel?', on: true }]] },
+      ],
       lines: [
-        { say: 'The nuclei of middle mass, near iron, are the most tightly bound. So any change that makes nuclei more like them releases energy.', show: 'title' },
-        { say: 'There are two ways to do it. One splits a very heavy nucleus, and the other joins very light ones.' },
+        { say: 'The Sun has been shining for about four and a half billion years, and it has billions of years still to go.', show: 'hook' },
+        { say: 'If it were a giant ball of burning coal, it would have burnt out within a few thousand years.', show: 'x' },
+        { say: 'So what fuel could keep the Sun shining for so long?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know how fission and fusion release energy, and why both of them work.' },
       ],
     },
     {
       chapter: 'Fission',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'fission' },
         fission,
         {
           kind: 'math',
@@ -55,7 +61,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'This is a nucleus of uranium-235. It has 92 protons and 143 neutrons, and it is one of the heaviest nuclei found in nature.', show: ['fi', 'fi.names'], play: 'fi.a' },
+        { say: 'This is a nucleus of uranium-235. It has 92 protons and 143 neutrons, and it is one of the heaviest nuclei found in nature.', show: ['step', 'fi', 'fi.names'], play: 'fi.a' },
         { say: 'Let a slow neutron run into it. The nucleus absorbs the neutron, becomes unstable, and splits into two smaller nuclei. This splitting is called fission.', play: 'fi.b' },
         { say: 'Here the two pieces are krypton-92 and barium-141, and 3 neutrons fly out as well. The equation balances. There are 236 nucleons before, and 141 plus 92 plus 3 is 236 after.', show: 'fq.0', play: 'fi.c' },
         { say: 'The pieces are more tightly bound than uranium was, so their total mass is less. The mass that is lost is 0.1859 atomic mass units. Times 931.5, that is 173.2 megaelectronvolts, from a single nucleus.', caption: 'The pieces are more tightly bound than uranium was, so their total mass is less. The mass that is lost is 0.1859 u. Times 931.5, that is 173.2 MeV, from a single nucleus.', show: ['fq.1', 'fi.energy'], play: 'fi.d' },
@@ -64,9 +70,9 @@ const video: Explainer = {
     {
       chapter: 'The chain reaction',
       layout: 'center',
-      main: [chain],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the chain reaction' }, chain],
       lines: [
-        { say: 'Those free neutrons matter. Each one can run into another nucleus of uranium, and split it too.', show: 'ch', play: 'ch.a' },
+        { say: 'Those free neutrons matter. Each one can run into another nucleus of uranium, and split it too.', show: ['step', 'ch'], play: 'ch.a' },
         { say: 'Suppose two neutrons from every fission go on to cause another. Watch. One fission becomes 2, then 4, then 8. This is a chain reaction.', show: 'ch.count', play: 'ch.b' },
         { say: 'The rate doubles with every generation, so it grows very quickly, and the energy comes out almost at once. That is what happens in a bomb.', show: 'ch.names', play: 'ch.c' },
       ],
@@ -74,7 +80,7 @@ const video: Explainer = {
     {
       chapter: 'A reactor',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a reactor' },
         reactor,
         {
           kind: 'bullets',
@@ -83,7 +89,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A reactor keeps the chain reaction steady. On average, exactly one neutron from each fission goes on to cause another.', show: ['rc', 'rc.names', 'rc.count'], play: 'rc.a' },
+        { say: 'A reactor keeps the chain reaction steady. On average, exactly one neutron from each fission goes on to cause another.', show: ['step', 'rc', 'rc.names', 'rc.count'], play: 'rc.a' },
         { say: 'It has three main parts. The fuel rods hold the uranium.', show: 'rp.0', play: 'rc.b' },
         { say: 'The moderator slows the neutrons down, because uranium-235 captures slow neutrons much more readily than fast ones.', show: 'rp.1', play: 'rc.c' },
         { say: 'And the control rods absorb neutrons. Pushing them further in slows the reaction, and pulling them out speeds it up.', show: 'rp.2', play: 'rc.d' },
@@ -93,12 +99,12 @@ const video: Explainer = {
     {
       chapter: 'Fusion',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'fusion' },
         fusion,
         { kind: 'math', id: 'uq', size: 'md', lines: ['{}^{2}_{1}\\text{H} + {}^{3}_{1}\\text{H} \\rightarrow {}^{4}_{2}\\text{He} + {}^{1}_{0}\\text{n}', '0.0188 \\times 931.5 = \\thc{17.5\\ \\text{MeV}}'] },
       ],
       lines: [
-        { say: 'Fusion is the opposite. Two small nuclei join to make a larger one. Here are two kinds of hydrogen: hydrogen-2, and hydrogen-3.', show: ['fu', 'fu.names'], play: 'fu.a' },
+        { say: 'Fusion is the opposite. Two small nuclei join to make a larger one. Here are two kinds of hydrogen: hydrogen-2, and hydrogen-3.', show: ['step', 'fu', 'fu.names'], play: 'fu.a' },
         { say: 'But both nuclei are positive, so they repel each other. Send them together slowly, and the repulsion turns them back.', show: 'fu.repel', play: 'fu.b' },
         { say: 'Send them fast enough, and they touch. The strong force joins them into helium-4, and a neutron flies out. That force only reaches about ten to the minus 15 metres, so the nuclei have to come that close.', caption: 'Send them fast enough, and they touch. The strong force joins them into helium-4, and a neutron flies out. That force only reaches about 10⁻¹⁵ m, so the nuclei have to come that close.', show: 'uq.0', play: 'fu.c' },
         { say: 'Moving that fast takes a temperature of millions of degrees, which is found at the centre of a star. The energy of the Sun comes from the fusion of hydrogen into helium.', play: 'fu.d' },
@@ -108,9 +114,9 @@ const video: Explainer = {
     {
       chapter: 'The same reason',
       layout: 'center',
-      main: [curve],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the same reason' }, curve],
       lines: [
-        { say: 'Both reactions release energy for the same reason. Here is the graph of the binding energy for each nucleon, with its peak near iron.', show: ['cw', 'cw.names', 'cw.peak', 'cw.value'], play: 'cw.a' },
+        { say: 'Both reactions release energy for the same reason. Here is the graph of the binding energy for each nucleon, with its peak near iron.', show: ['step', 'cw', 'cw.names', 'cw.peak', 'cw.value'], play: 'cw.a' },
         { say: 'Fission takes a heavy nucleus, on the right, and makes nuclei of middle mass, which are nearer the peak.', show: 'cw.fission', play: 'cw.b' },
         { say: 'Fusion takes the lightest nuclei, and moves them up the steep left side. Either way the products are more tightly bound, so they have less mass, and the difference appears as energy.', show: 'cw.fusion', play: 'cw.c' },
       ],
@@ -118,7 +124,7 @@ const video: Explainer = {
     {
       chapter: 'Which gives more?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'which gives more?' },
         {
           kind: 'table',
           id: 't',
@@ -131,7 +137,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'k', tone: 'key', title: 'Kilogram for kilogram', md: 'Fusion releases several times more energy than fission, and both release **millions of times** more than burning.' },
       ],
       lines: [
-        { say: 'One fission releases about ten times as much energy as one fusion.', show: ['t', 't.0'] },
+        { say: 'One fission releases about ten times as much energy as one fusion.', show: ['step', 't', 't.0'] },
         { say: 'But it also uses about fifty times as much mass of fuel.', show: 't.1' },
         { say: 'So kilogram for kilogram, fusion releases several times more energy than fission. And both release millions of times more than burning.', show: 'k' },
       ],
@@ -155,28 +161,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Fission** splits a large nucleus, and **fusion** joins small nuclei',
-            'Both release energy, because the products have **less mass**',
-            'Each fission frees neutrons, so a **chain reaction** is possible',
-            'A **moderator** slows the neutrons, and **control rods** absorb them',
-            'Fusion needs **millions of degrees**, and it powers the Sun',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['fission → splits', '·', 'fusion → joins'],
+            ['products', '→', 'more tightly bound, less mass'],
+            ['each fission frees neutrons', '→', 'chain reaction'],
+            ['moderator slows', '·', 'control rods absorb'],
+            ['fusion', '→', { text: 'millions of degrees', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Fission splits a large nucleus, and fusion joins small nuclei.', show: 'sum.0' },
-        { say: 'Both release energy, because the products are more tightly bound and have less mass.', show: 'sum.1' },
-        { say: 'Each fission frees neutrons, so a chain reaction is possible.', show: 'sum.2' },
-        { say: 'In a reactor, a moderator slows the neutrons, and control rods absorb them.', show: 'sum.3' },
-        { say: 'And fusion needs millions of degrees, so that nuclei move fast enough to overcome their repulsion. It is the source of the energy of the Sun.', show: 'sum.4' },
+        { say: 'So, to recap. Fission splits a large nucleus, and fusion joins small nuclei.', show: ['step', 'recap.0'] },
+        { say: 'Both release energy, because the products are more tightly bound and have less mass.', show: 'recap.1' },
+        { say: 'Each fission frees neutrons, so a chain reaction is possible.', show: 'recap.2' },
+        { say: 'In a reactor, a moderator slows the neutrons, and control rods absorb them.', show: 'recap.3' },
+        { say: 'And fusion needs millions of degrees, so that nuclei move fast enough to overcome their repulsion. It is the source of the energy of the Sun.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the Sun',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the Sun', md: 'Fusion, turning hydrogen into helium.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['hydrogen', '→', 'helium', '+', 'energy'], ['mass lost', '≈', { text: '4 million tonnes a second', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the Sun. In its core, at about fifteen million degrees, hydrogen nuclei fuse into helium. The helium has less mass than the hydrogen it came from, and the missing mass is given out as energy.', show: ['end', 'ans.0'] },
+        { say: 'Every second, the Sun turns about four million tonnes of mass into energy in this way.', show: 'ans.1' },
+        { say: 'That sounds like a lot, but the Sun is so enormous that, even at that rate, it has used up only a tiny fraction of its mass in four and a half billion years.' },
       ],
     },
   ],

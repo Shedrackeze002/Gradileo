@@ -65,6 +65,7 @@ const video: Explainer = {
   id: 'p30-3-6-b',
   lessonId: 'p30-3-6',
   title: 'The Photoelectric Effect',
+  style: 'paper',
   thumbnailTitle: 'Photoelectric Effect',
   thumbnail: 'ei',
   summary:
@@ -72,18 +73,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electromagnetic Radiation', title: 'The Photoelectric Effect', subtitle: 'One photon frees one electron' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The Photoelectric Effect', md: 'Bright red light frees no electrons from zinc. Dim ultraviolet does.', question: 'Why does the dim lamp win?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['bright red', '→', 'nothing', '·', 'dim UV', '→', 'electrons']] },
+      ],
       lines: [
-        { say: 'Shine light on a clean metal surface, and it can knock electrons right out of the metal. This is the photoelectric effect.', show: 'title' },
-        { say: 'The way it happens could not be explained by waves. Einstein explained it with photons, and it won him the Nobel Prize.' },
+        { say: 'Shine a bright red lamp on a clean zinc plate, and nothing happens, however long you wait.', show: 'hook' },
+        { say: 'Now switch to a dim ultraviolet lamp. Electrons fly off the zinc straight away.', show: 'x' },
+        { say: 'The red lamp delivers far more energy each second. So why does the dim ultraviolet lamp win?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to explain the photoelectric effect, and work out the energy of the electrons it frees.' },
       ],
     },
     {
       chapter: 'What the experiments showed',
       layout: 'center',
-      main: [observe],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'what the experiments showed' }, observe],
       lines: [
-        { say: 'Here is a plate of sodium, with red light shining on it. Photons land on the metal, but no electrons leave.', show: ['ob', 'ob.names', 'ob.values'], play: 'ob.a' },
+        { say: 'Here is a plate of sodium, with red light shining on it. Photons land on the metal, but no electrons leave.', show: ['step', 'ob', 'ob.names', 'ob.values'], play: 'ob.a' },
         { say: 'Make the red light much brighter. Still nothing. Below a certain frequency, called the threshold frequency, no electrons are freed, however bright the light is.', show: 'ob.count', play: 'ob.bright' },
         { say: 'Now change the light to violet, and make it dim. Electrons leave at once, with no delay at all.', play: 'ob.violet' },
         { say: 'Make the violet light brighter. More electrons leave each second, but the fastest ones are no faster than before.', show: 'ob.fastest', play: 'ob.more' },
@@ -93,7 +99,7 @@ const video: Explainer = {
     {
       chapter: 'Why waves fail',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'why waves fail' },
         {
           kind: 'table',
           id: 't',
@@ -106,7 +112,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A brighter wave carries more energy. So a wave should free electrons at any colour, if it is bright enough. It does not.', show: 't.0' },
+        { say: 'A brighter wave carries more energy. So a wave should free electrons at any colour, if it is bright enough. It does not.', show: ['step', 't.0'] },
         { say: 'In dim light, a wave would need time to build up enough energy in an electron. But the electrons leave at once.', show: 't.1' },
         { say: 'And a brighter wave should throw the electrons out faster. Instead there are more of them, at the same speeds. Every prediction of the wave theory is wrong.', show: 't.2' },
       ],
@@ -114,9 +120,9 @@ const video: Explainer = {
     {
       chapter: 'Einstein\'s explanation',
       layout: 'center',
-      main: [einstein, { kind: 'math', id: 'm', size: 'lg', lines: ['E_{k\\,\\text{max}} = hf - W'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'einstein’s explanation' }, einstein, { kind: 'math', id: 'm', size: 'lg', lines: ['E_{k\\,\\text{max}} = hf - W'] }],
       lines: [
-        { say: 'Einstein\'s explanation was simple. Each electron is freed by a single photon, which gives all of its energy, h f, to that one electron.', caption: 'Einstein\'s explanation was simple. Each electron is freed by a single photon, which gives all of its energy, hf, to that one electron.', show: ['ei', 'ei.names', 'ei.values'], play: 'ei.a' },
+        { say: 'Einstein\'s explanation was simple. Each electron is freed by a single photon, which gives all of its energy, h f, to that one electron.', caption: 'Einstein\'s explanation was simple. Each electron is freed by a single photon, which gives all of its energy, hf, to that one electron.', show: ['step', 'ei', 'ei.names', 'ei.values'], play: 'ei.a' },
         { say: 'The electron needs a certain least energy to break away from the metal. This is the work function, W. For sodium, it is 2.36 electronvolts.', caption: 'The electron needs a certain least energy to break away from the metal. This is the work function, W. For sodium, it is 2.36 eV.', show: 'ei.bars', play: 'ei.b' },
         { say: 'Whatever is left over becomes the kinetic energy of the electron. So the greatest kinetic energy is h f minus W.', caption: 'Whatever is left over becomes the kinetic energy of the electron. So the greatest kinetic energy is hf − W.', show: ['m.0', 'ei.fastest'], play: 'ei.c' },
         { say: 'Some electrons lose a little energy on their way out of the metal. So this is the greatest kinetic energy, and the others have less.', play: 'ei.d' },
@@ -125,9 +131,9 @@ const video: Explainer = {
     {
       chapter: 'The threshold',
       layout: 'center',
-      main: [threshold, { kind: 'math', id: 'w', size: 'lg', lines: ['W = hf_0'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the threshold' }, threshold, { kind: 'math', id: 'w', size: 'lg', lines: ['W = hf_0'] }],
       lines: [
-        { say: 'Now slide the light towards red. Each photon brings less energy, so less is left over, and the electrons leave more slowly.', show: ['th', 'th.names', 'th.values', 'th.bars'], play: 'th.a' },
+        { say: 'Now slide the light towards red. Each photon brings less energy, so less is left over, and the electrons leave more slowly.', show: ['step', 'th', 'th.names', 'th.values', 'th.bars'], play: 'th.a' },
         { say: 'When the energy of a photon falls below the work function, no photon can free an electron. More photons do not help, since each electron is freed by one photon alone.', play: 'th.b' },
         { say: 'So the threshold frequency, f zero, is where the photon has just enough energy: W equals h f zero.', caption: 'So the threshold frequency, f₀, is where the photon has just enough energy: W = hf₀.', show: 'w.0', play: 'th.c' },
       ],
@@ -157,7 +163,7 @@ const video: Explainer = {
     {
       chapter: 'The kinetic energy',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the kinetic energy' },
         kinetic,
         {
           kind: 'math',
@@ -167,7 +173,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Violet light with a wavelength of 400 nanometres shines on sodium. What is the greatest kinetic energy of the electrons?', caption: 'Violet light with a wavelength of 400 nm shines on sodium. What is the greatest kinetic energy of the electrons?', show: ['ke', 'ke.names', 'ke.values'], play: 'ke.a' },
+        { say: 'Violet light with a wavelength of 400 nanometres shines on sodium. What is the greatest kinetic energy of the electrons?', caption: 'Violet light with a wavelength of 400 nm shines on sodium. What is the greatest kinetic energy of the electrons?', show: ['step', 'ke', 'ke.names', 'ke.values'], play: 'ke.a' },
         { say: 'One photon has an energy of h c divided by lambda: 4.97 times ten to the negative 19 joules. Divide by 1.60 times ten to the negative 19, and that is 3.11 electronvolts.', caption: 'One photon has an energy of hc ÷ λ: 4.97 × 10⁻¹⁹ J. Divide by 1.60 × 10⁻¹⁹, and that is 3.11 eV.', show: 'k.0', play: 'ke.b' },
         { say: 'Now both energies are in electronvolts, so we can subtract. 3.11 minus 2.36 leaves 0.75 electronvolts.', caption: 'Now both energies are in electronvolts, so we can subtract. 3.11 − 2.36 leaves 0.75 eV.', show: ['k.1', 'ke.bars'], play: 'ke.c' },
         { say: 'Always check the units before you subtract. A photon energy from h f comes out in joules, and a work function is usually given in electronvolts.', caption: 'Always check the units before you subtract. A photon energy from hf comes out in joules, and a work function is usually given in electronvolts.', play: 'ke.d' },
@@ -176,9 +182,9 @@ const video: Explainer = {
     {
       chapter: 'The stopping voltage',
       layout: 'center',
-      main: [tube, { kind: 'math', id: 'v', size: 'md', lines: ['E_{k\\,\\text{max}} = eV_{\\text{stop}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'the stopping voltage' }, tube, { kind: 'math', id: 'v', size: 'md', lines: ['E_{k\\,\\text{max}} = eV_{\\text{stop}}'] }],
       lines: [
-        { say: 'How is that kinetic energy measured? Put the metal in a vacuum tube, facing a collecting plate. The electrons that cross the gap are counted by a meter, as a current.', show: ['tb', 'tb.names', 'tb.values', 'tb.bars', 'tb.meter'], play: 'tb.a' },
+        { say: 'How is that kinetic energy measured? Put the metal in a vacuum tube, facing a collecting plate. The electrons that cross the gap are counted by a meter, as a current.', show: ['step', 'tb', 'tb.names', 'tb.values', 'tb.bars', 'tb.meter'], play: 'tb.a' },
         { say: 'Now make the collecting plate negative, so that it repels the electrons. They slow down as they cross, and the slowest ones turn back. The current falls.', play: 'tb.b' },
         { say: 'Raise the voltage until even the fastest electrons are turned back, and the current falls to zero. This is the stopping voltage.', show: 'tb.fastest', play: 'tb.c' },
         { say: 'The fastest electrons use up all of their kinetic energy in climbing through that voltage. So E k max equals e times V stop. In electronvolts it is simple: electrons with 0.75 electronvolts are stopped by 0.75 volts.', caption: 'The fastest electrons use up all of their kinetic energy in climbing through that voltage. So Ek max = eV stop. In electronvolts it is simple: electrons with 0.75 eV are stopped by 0.75 V.', show: 'v.0', play: 'tb.d' },
@@ -204,9 +210,9 @@ const video: Explainer = {
     {
       chapter: 'The graph',
       layout: 'center',
-      main: [graph],
+      main: [{ kind: 'step', id: 'step', n: 7, label: 'the graph' }, graph],
       lines: [
-        { say: 'Plot the greatest kinetic energy against the frequency of the light. Below the threshold frequency, there are no electrons at all.', show: ['gr', 'gr.names', 'gr.values', 'gr.graph'], play: 'gr.a' },
+        { say: 'Plot the greatest kinetic energy against the frequency of the light. Below the threshold frequency, there are no electrons at all.', show: ['step', 'gr', 'gr.names', 'gr.values', 'gr.graph'], play: 'gr.a' },
         { say: 'Above it, the kinetic energy rises in a straight line, since E k max equals h f minus W.', caption: 'Above it, the kinetic energy rises in a straight line, since Ek max = hf − W.', play: 'gr.b' },
         { say: 'The slope of the line is Planck\'s constant, h, and it is the same for every metal. The line meets the frequency axis at the threshold frequency. And extended back, it meets the energy axis at negative W.', caption: 'The slope of the line is Planck\'s constant, h, and it is the same for every metal. The line meets the frequency axis at the threshold frequency. And extended back, it meets the energy axis at −W.', show: 'gr.slope', play: 'gr.c' },
         { say: 'Robert Millikan spent ten years testing Einstein\'s equation in this way. He expected to prove it wrong, and his measurements matched it exactly.', play: 'gr.d' },
@@ -231,28 +237,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Light frees electrons from a metal only above the **threshold frequency** $f_0$',
-            'One photon frees one electron: $E_{k\\,\\text{max}} = hf - W$, and $W = hf_0$',
-            '**Brighter** light frees more electrons; a **higher frequency** frees faster ones',
-            'The stopping voltage measures the kinetic energy: $E_{k\\,\\text{max}} = eV_{\\text{stop}}$',
-            'A graph of $E_{k\\,\\text{max}}$ against $f$ is a straight line with slope $h$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['only above', '→', 'the threshold frequency'],
+            [{ text: 'Ek max = h f − W', on: true }],
+            ['brighter → more', '·', 'higher f → faster'],
+            ['stopping voltage', '→', 'Ek max'],
+            ['Ek max against f', '→', 'slope h'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Light frees electrons from a metal only above the threshold frequency.', show: 'sum.0' },
-        { say: 'One photon frees one electron, so the greatest kinetic energy is h f minus W, and W equals h f zero.', caption: 'One photon frees one electron, so the greatest kinetic energy is hf − W, and W = hf₀.', show: 'sum.1' },
-        { say: 'Brighter light frees more electrons. A higher frequency frees faster ones.', show: 'sum.2' },
-        { say: 'The stopping voltage measures the greatest kinetic energy.', show: 'sum.3' },
-        { say: 'And a graph of the greatest kinetic energy against frequency is a straight line, with a slope of h.', show: 'sum.4' },
+        { say: 'So, to recap. Light frees electrons from a metal only above the threshold frequency.', show: ['step', 'recap.0'] },
+        { say: 'One photon frees one electron, so the greatest kinetic energy is h f minus W, and W equals h f zero.', caption: 'One photon frees one electron, so the greatest kinetic energy is hf − W, and W = hf₀.', show: 'recap.1' },
+        { say: 'Brighter light frees more electrons. A higher frequency frees faster ones.', show: 'recap.2' },
+        { say: 'The stopping voltage measures the greatest kinetic energy.', show: 'recap.3' },
+        { say: 'And a graph of the greatest kinetic energy against frequency is a straight line, with a slope of h.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the zinc plate',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the zinc plate', md: 'One photon frees one electron.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['red photon', '<', 'W of zinc'], ['UV photon', '>', { text: 'W of zinc', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the zinc plate. An electron can only be freed by a single photon, and that photon must carry at least the work function of the metal.', show: ['end', 'ans.0'] },
+        { say: 'A red photon has too little energy for zinc, so even a flood of red photons frees nothing. An ultraviolet photon has enough, so even a few of them free electrons at once.', show: 'ans.1' },
+        { say: 'Albert Einstein explained this in nineteen oh five, and it was the work that won him the Nobel Prize.', caption: 'Albert Einstein explained this in 1905, and it was the work that won him the Nobel Prize.' },
       ],
     },
   ],

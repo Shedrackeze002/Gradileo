@@ -119,24 +119,32 @@ const video: Explainer = {
   id: 'p30-1-1',
   lessonId: 'p30-1-1',
   title: 'Momentum',
+  style: 'paper',
   thumbnail: 'sim',
   summary:
     'Momentum is mass times velocity, and it has a direction. Watch carts carry it along a track, see why a cart that rolls the other way counts as negative, and find out why a ball that bounces off a wall changes its momentum by more than a lump of clay that sticks.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Momentum and Impulse', title: 'Momentum', subtitle: 'How hard a moving object is to stop' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Momentum', md: 'A truck and a tennis ball, both at 3 m/s.', question: 'Which one would you rather catch?' },
+        { kind: 'art', id: 'art', height: 250, items: [{ draw: 'truck', label: '12,000 kg', size: 1.25 }, { draw: 'ball', label: '0.06 kg', size: 1.25 }] },
+      ],
       lines: [
-        { say: 'A rolling shopping cart is easy to stop. A loaded truck at the same speed is not. And a bullet is far harder to stop than a tossed ball of the same mass.', show: 'title' },
-        { say: 'How hard it is to stop something depends on its mass and its velocity together. Physics puts the two into one quantity: momentum.' },
+        { say: 'Imagine a delivery truck and a tennis ball, both rolling towards you at three metres per second. That is about the speed of a brisk walk.', show: 'hook' },
+        { say: 'The truck has a mass of 12,000 kilograms.', show: 'art.0' },
+        { say: 'The tennis ball has a mass of just sixty grams.', show: 'art.1' },
+        { say: 'Which one would you rather catch?', show: 'hook.question' },
+        { say: 'The ball, of course. But they have exactly the same speed, so speed on its own cannot be what makes the truck so dangerous.' },
+        { say: 'By the end of this video, you will be able to put a number on that difference. That number is called momentum.' },
       ],
     },
     {
       chapter: 'What momentum is',
       layout: 'center',
-      main: [{ kind: 'text', id: 'def', size: 'lg', md: '[[theta:Momentum]] is **mass × velocity**: $p = mv$' }, one],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'mass × velocity' }, { kind: 'text', id: 'def', size: 'lg', md: '[[theta:Momentum]] is **mass × velocity**: $p = mv$' }, one],
       lines: [
-        { say: 'To find the momentum of an object, multiply its mass by its velocity.', show: 'def' },
+        { say: 'To find the momentum of an object, multiply its mass by its velocity.', show: ['step', 'def'] },
         { say: 'This cart has a mass of two kilograms, and it rolls to the right at three metres per second.', show: ['sim', 'sim.velocity'], play: 'sim.roll', playDelay: 1.2 },
         { say: 'Two times three is six. So its momentum is six kilogram metres per second. The bar under the track shows it.', show: 'sim.bars' },
         { say: 'The mass must be in kilograms, so change grams to kilograms first. And an object at rest has no momentum at all, whatever its mass.', focus: 'sim.cart' },
@@ -145,9 +153,9 @@ const video: Explainer = {
     {
       chapter: 'Mass matters',
       layout: 'center',
-      main: [two],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'more mass, more momentum' }, two],
       lines: [
-        { say: 'Here are two carts with the same velocity, three metres per second. The top cart has a mass of one kilogram. The bottom cart has three kilograms.', show: ['sim', 'sim.velocity'], play: 'sim.roll', playDelay: 2 },
+        { say: 'Here are two carts with the same velocity, three metres per second. The top cart has a mass of one kilogram. The bottom cart has three kilograms.', show: ['step', 'sim', 'sim.velocity'], play: 'sim.roll', playDelay: 2 },
         { say: 'They move side by side, but they do not have the same momentum. One times three is three. Three times three is nine.', show: 'sim.bars' },
         { say: 'The heavy cart has three times the momentum, so it takes three times as much to stop it.', focus: 'sim.heavy' },
       ],
@@ -155,9 +163,9 @@ const video: Explainer = {
     {
       chapter: 'Momentum has a direction',
       layout: 'center',
-      main: [opposite, { kind: 'math', id: 'sum', size: 'md', lines: ['p_{\\text{total}} = \\adj{2 \\times 2} + \\opp{3 \\times (-1)} = \\adj{4} + \\opp{(-3)} = +1\\ \\text{kg·m/s}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'signs for directions' }, opposite, { kind: 'math', id: 'sum', size: 'md', lines: ['p_{\\text{total}} = \\adj{2 \\times 2} + \\opp{3 \\times (-1)} = \\adj{4} + \\opp{(-3)} = +1\\ \\text{kg·m/s}'] }],
       lines: [
-        { say: 'Momentum is a vector. It points the same way as the velocity. Along a straight track, we choose one direction as positive. Here, that is to the right.', show: ['sim', 'sim.velocity'] },
+        { say: 'Momentum is a vector. It points the same way as the velocity. Along a straight track, we choose one direction as positive. Here, that is to the right.', show: ['step', 'sim', 'sim.velocity'] },
         { say: 'The blue cart rolls to the right at two metres per second. The orange cart rolls to the left, so its velocity is negative one metre per second.', play: 'sim.roll', playDelay: 0.4 },
         { say: 'Blue has two times two, which is positive four. Orange has three times negative one, which is negative three. Its bar grows to the left of zero.', show: 'sim.bars' },
         { say: 'To find the total momentum of the two carts, add them with their signs. Four plus negative three is positive one.', show: ['sim.total', 'sum'] },
@@ -167,9 +175,9 @@ const video: Explainer = {
     {
       chapter: 'Change in momentum',
       layout: 'center',
-      main: [pushed, { kind: 'math', id: 'dp', size: 'md', lines: ['\\Delta p = mv - mu = m(v - u)', '\\Delta p = 2 \\times (4 - 1) = +6\\ \\text{kg·m/s}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the change in momentum' }, pushed, { kind: 'math', id: 'dp', size: 'md', lines: ['\\Delta p = mv - mu = m(v - u)', '\\Delta p = 2 \\times (4 - 1) = +6\\ \\text{kg·m/s}'] }],
       lines: [
-        { say: 'When the velocity of an object changes, its momentum changes too. This cart of two kilograms rolls at one metre per second, so its momentum is two.', show: ['sim', 'sim.velocity', 'sim.bars'], play: 'sim.coast', playDelay: 6.5 },
+        { say: 'When the velocity of an object changes, its momentum changes too. This cart of two kilograms rolls at one metre per second, so its momentum is two.', show: ['step', 'sim', 'sim.velocity', 'sim.bars'], play: 'sim.coast', playDelay: 6.5 },
         { say: 'Now a push speeds it up. Watch the bar while the push acts.', play: 'sim.push', playDelay: 1.2 },
         { say: 'The cart now moves at four metres per second, and its momentum is eight.', focus: 'sim.cart' },
         { say: 'The change in momentum is the final momentum minus the initial momentum. We write u for the velocity at the start, and v for the velocity at the end.', show: 'dp.0' },
@@ -179,9 +187,9 @@ const video: Explainer = {
     {
       chapter: 'A rebound',
       layout: 'center',
-      main: [rebound, { kind: 'math', id: 'rb', size: 'md', lines: ['u = +4\\ \\text{m/s} \\qquad v = \\bad{-3\\ \\text{m/s}}', '\\Delta p = m(v - u) = 0.5 \\times (\\bad{-3} - 4) = \\bad{-3.5\\ \\text{kg·m/s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'a rebound' }, rebound, { kind: 'math', id: 'rb', size: 'md', lines: ['u = +4\\ \\text{m/s} \\qquad v = \\bad{-3\\ \\text{m/s}}', '\\Delta p = m(v - u) = 0.5 \\times (\\bad{-3} - 4) = \\bad{-3.5\\ \\text{kg·m/s}}'] }],
       lines: [
-        { say: 'The sign matters most when an object turns back. This ball has a mass of half a kilogram. It rolls towards a wall at four metres per second, so its momentum is positive two.', show: ['sim', 'sim.velocity', 'sim.bars'] },
+        { say: 'The sign matters most when an object turns back. This ball has a mass of half a kilogram. It rolls towards a wall at four metres per second, so its momentum is positive two.', show: ['step', 'sim', 'sim.velocity', 'sim.bars'] },
         { say: 'Watch the bar as the ball hits the wall and bounces back.', play: 'sim.go', playDelay: 0.8 },
         { say: 'It comes back at three metres per second. It now moves to the left, so its final velocity is negative three.', show: 'rb.0', focus: 'sim.ball' },
         { say: 'The change in momentum is 0.5, times negative three minus four. That is 0.5 times negative seven, which is negative 3.5.', show: 'rb.1' },
@@ -191,9 +199,9 @@ const video: Explainer = {
     {
       chapter: 'Bounce or stick',
       layout: 'center',
-      main: [bounceOrStick],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'bounce or stick' }, bounceOrStick],
       lines: [
-        { say: 'Here is the same ball beside a lump of clay of the same mass. Both hit the wall at four metres per second. The ball bounces, and the clay sticks.', show: ['sim', 'sim.velocity', 'sim.bars'] },
+        { say: 'Here is the same ball beside a lump of clay of the same mass. Both hit the wall at four metres per second. The ball bounces, and the clay sticks.', show: ['step', 'sim', 'sim.velocity', 'sim.bars'] },
         { say: 'Which one has the greater change in momentum?', play: 'sim.go', playDelay: 0.4 },
         { say: 'The clay went from positive two to zero, a change of negative two. The ball went from positive two to negative 1.5, a change of negative 3.5.', focus: 'sim.clay' },
         { say: 'The ball that bounces has the greater change, because the wall has to stop it, and then throw it back.', focus: 'sim.ball' },
@@ -218,26 +226,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Momentum** = mass × velocity: $p = mv$, in kg·m/s',
-            'Momentum is a **vector**: give each velocity a sign, then add',
-            '**Change in momentum**: $\\Delta p = m(v - u)$',
-            'An object that **rebounds** changes its momentum by more than one that stops',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'p = m v', on: true }, '→', 'kg·m/s'],
+            ['a vector', '→', 'give each velocity a sign'],
+            ['Δp', '=', 'm (v final − v initial)'],
+            ['a rebound', '>', 'a stop'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Momentum is mass times velocity, in kilogram metres per second.', show: 'sum.0' },
-        { say: 'It is a vector. Along a line, give each velocity a sign, and add the momenta with their signs.', show: 'sum.1' },
-        { say: 'The change in momentum is the mass, times the final velocity minus the initial velocity.', show: 'sum.2' },
-        { say: 'And an object that rebounds has a greater change in momentum than one that only stops.', show: 'sum.3' },
+        { say: 'So, to recap. Momentum is mass times velocity, measured in kilogram metres per second.', show: ['step', 'recap.0'] },
+        { say: 'It is a vector. Along a line, give each velocity a sign, and add the momenta with their signs.', show: 'recap.1' },
+        { say: 'The change in momentum is the mass, times the final velocity minus the initial velocity.', show: 'recap.2' },
+        { say: 'And an object that rebounds has a greater change in momentum than one that only stops.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Where the idea came from',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Principia, 1687', md: 'Newton called it the quantity of motion.' },
+        { kind: 'art', id: 'art', height: 200, items: [{ draw: 'apple' }] },
+      ],
+      lines: [
+        { say: 'One last thing. Isaac Newton never called it momentum.', show: 'end' },
+        { say: 'In sixteen eighty-seven, in his book the Principia, he called it the quantity of motion, and he defined it just as we did today: the mass and the velocity, taken together.', caption: 'In 1687, in his book the Principia, he called it the quantity of motion, and he defined it just as we did today: the mass and the velocity, taken together.', show: 'art.0' },
+        { say: 'More than three hundred years later, it still tells you which one to catch. The ball, not the truck.' },
       ],
     },
   ],

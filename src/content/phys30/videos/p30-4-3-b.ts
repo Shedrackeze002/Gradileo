@@ -65,24 +65,30 @@ const video: Explainer = {
   id: 'p30-4-3-b',
   lessonId: 'p30-4-3',
   title: 'Spectra',
+  style: 'paper',
   thumbnail: 'sp',
   summary:
     'A hot solid gives every colour, a glowing gas gives a few bright lines, and white light that has passed through a cool gas shows dark lines at the same wavelengths. See how the energy levels of Bohr\'s atom explain all three, why each element has its own lines, and why only some orbits are allowed.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atomic and Nuclear Physics', title: 'Spectra', subtitle: 'The fingerprints of the elements' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Spectra', md: 'Nobody has ever been to the Sun.', question: 'So how do we know what it is made of?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['sunlight', '→', 'a spectrum', '→', { text: 'its elements', on: true }]] },
+      ],
       lines: [
-        { say: 'A glowing gas does not shine with every colour. It gives out a few sharp colours, and nothing in between. And each element has its own set.', show: 'title' },
-        { say: "Bohr's energy levels explain why. They even tell us what the Sun is made of." },
+        { say: 'The Sun is a hundred and fifty million kilometres away, and far too hot for any probe to land on.', show: 'hook' },
+        { say: 'Yet astronomers can list the elements in it, and even say how much of each there is.', show: 'x' },
+        { say: 'Nobody has ever been there. So how do we know what the Sun is made of?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to read a spectrum, and explain where its bright and dark lines come from.' },
       ],
     },
     {
       chapter: 'Three kinds of spectrum',
       layout: 'center',
-      main: [spectrum],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'three kinds of spectrum' }, spectrum],
       lines: [
-        { say: 'A spectrum is the light of a source, spread out by a prism or a diffraction grating, so that each wavelength falls in a different place.', show: ['sp', 'sp.names'], play: 'sp.a' },
+        { say: 'A spectrum is the light of a source, spread out by a prism or a diffraction grating, so that each wavelength falls in a different place.', show: ['step', 'sp', 'sp.names'], play: 'sp.a' },
         { say: 'A hot solid, such as the filament of a lamp, gives every colour, with no gaps. This is a continuous spectrum.', show: 'sp.axis', play: 'sp.b' },
         { say: 'A glowing gas at low pressure is different. It gives only a few bright lines, of certain colours, on a dark background. This is an emission spectrum. These are the lines of hydrogen.', play: 'sp.c' },
         { say: 'And when white light passes through a cool gas, we see the continuous spectrum again, but crossed by dark lines. This is an absorption spectrum.', play: 'sp.d' },
@@ -92,9 +98,9 @@ const video: Explainer = {
     {
       chapter: 'The bright lines',
       layout: 'center',
-      main: [bright],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the bright lines' }, bright],
       lines: [
-        { say: 'Here is a hydrogen atom in the glowing gas. Collisions, and the electric current, lift its electron to a higher level. It soon drops back, and gives out a photon whose energy is the gap between the two levels.', show: ['em', 'em.names', 'em.energies', 'em.photon'], play: 'em.a' },
+        { say: 'Here is a hydrogen atom in the glowing gas. Collisions, and the electric current, lift its electron to a higher level. It soon drops back, and gives out a photon whose energy is the gap between the two levels.', show: ['step', 'em', 'em.names', 'em.energies', 'em.photon'], play: 'em.a' },
         { say: 'This drop, from level 3 to level 2, gives a photon of 1.89 electron volts. That is red light, with a wavelength of 658 nanometres.', caption: 'This drop, from level 3 to level 2, gives a photon of 1.89 eV. That is red light, with a wavelength of 658 nm.', show: 'em.kept', play: 'em.b' },
         { say: 'From level 4, the photon is blue-green. And from levels 5 and 6, it is violet. Only certain gaps exist, so only certain wavelengths appear. These are the bright lines.', play: 'em.c' },
       ],
@@ -102,7 +108,7 @@ const video: Explainer = {
     {
       chapter: 'The series of hydrogen',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the series of hydrogen' },
         {
           kind: 'table',
           id: 't',
@@ -115,7 +121,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The lines of hydrogen fall into groups, called series, named by the level where the electron ends. The four visible lines all end at level 2. They are the Balmer series.', show: ['t', 't.1'] },
+        { say: 'The lines of hydrogen fall into groups, called series, named by the level where the electron ends. The four visible lines all end at level 2. They are the Balmer series.', show: ['step', 't', 't.1'] },
         { say: 'Jumps down to the ground state are much larger, so they give ultraviolet photons. They are the Lyman series.', show: 't.0' },
         { say: 'And jumps down to level 3 are small, so they give infrared photons. They are the Paschen series.', show: 't.2' },
       ],
@@ -123,9 +129,9 @@ const video: Explainer = {
     {
       chapter: 'The dark lines',
       layout: 'center',
-      main: [dark],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the dark lines' }, dark],
       lines: [
-        { say: 'Now the cool gas, with white light passing through it. White light has photons of every energy. But an atom can absorb a photon only if its energy exactly matches a gap between two of its levels.', show: ['ab', 'ab.names', 'ab.energies', 'ab.photon'], play: 'ab.a' },
+        { say: 'Now the cool gas, with white light passing through it. White light has photons of every energy. But an atom can absorb a photon only if its energy exactly matches a gap between two of its levels.', show: ['step', 'ab', 'ab.names', 'ab.energies', 'ab.photon'], play: 'ab.a' },
         { say: 'A photon with a little less energy passes straight through. So does one with a little more. But a photon of exactly 1.89 electron volts is taken in, and the electron rises.', caption: 'A photon with a little less energy passes straight through. So does one with a little more. But a photon of exactly 1.89 eV is taken in, and the electron rises.', play: 'ab.b' },
         { say: 'The atom soon gives the energy out again, but in any direction. So very little of it carries on along the beam, and that wavelength is left dark.', play: 'ab.c' },
         { say: 'The atom absorbs exactly the energies that it can give out. This is why the dark lines of an element are at the same wavelengths as its bright lines.', play: 'ab.d' },
@@ -134,27 +140,27 @@ const video: Explainer = {
     {
       chapter: 'Fingerprints',
       layout: 'center',
-      main: [star, { kind: 'callout', id: 'fp', tone: 'key', title: 'Reading the stars', md: 'The **dark lines** in the light of the Sun and the stars show which elements are in their outer layers.' }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'fingerprints' }, star, { kind: 'callout', id: 'fp', tone: 'key', title: 'Reading the stars', md: 'The **dark lines** in the light of the Sun and the stars show which elements are in their outer layers.' }],
       lines: [
-        { say: 'Each element has its own set of energy levels, and so its own set of lines, like a fingerprint.', show: ['st', 'st.names', 'st.axis'], play: 'st.a' },
+        { say: 'Each element has its own set of energy levels, and so its own set of lines, like a fingerprint.', show: ['step', 'st', 'st.names', 'st.axis'], play: 'st.a' },
         { say: 'This is how astronomers know what the Sun and the stars are made of. They spread out the light, and read the dark lines in its spectrum.', show: 'fp', play: 'st.b' },
       ],
     },
     {
       chapter: 'Freeing the electron',
       layout: 'center',
-      main: [freed, { kind: 'math', id: 'k1', size: 'md', lines: ['E_k = 15.0 - 13.6 = \\good{1.4\\ \\text{eV}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'freeing the electron' }, freed, { kind: 'math', id: 'k1', size: 'md', lines: ['E_k = 15.0 - 13.6 = \\good{1.4\\ \\text{eV}}'] }],
       lines: [
-        { say: 'One more kind of photon is absorbed. A photon with more than 13.6 electron volts can free the electron from the ground state altogether. The atom is ionized.', caption: 'One more kind of photon is absorbed. A photon with more than 13.6 eV can free the electron from the ground state altogether. The atom is ionized.', show: ['io', 'io.names', 'io.energies', 'io.photon'], play: 'io.a' },
+        { say: 'One more kind of photon is absorbed. A photon with more than 13.6 electron volts can free the electron from the ground state altogether. The atom is ionized.', caption: 'One more kind of photon is absorbed. A photon with more than 13.6 eV can free the electron from the ground state altogether. The atom is ionized.', show: ['step', 'io', 'io.names', 'io.energies', 'io.photon'], play: 'io.a' },
         { say: 'The electron carries off the extra energy as kinetic energy, just as in the photoelectric effect. A photon of 15.0 electron volts leaves it with 1.4.', caption: 'The electron carries off the extra energy as kinetic energy, just as in the photoelectric effect. A photon of 15.0 eV leaves it with 1.4 eV.', show: 'k1', play: 'io.b' },
       ],
     },
     {
       chapter: 'Why the orbits are allowed',
       layout: 'center',
-      main: [wave],
+      main: [{ kind: 'step', id: 'step', n: 7, label: 'why the orbits are allowed' }, wave],
       lines: [
-        { say: "Bohr could not say why only some orbits are allowed. De Broglie's matter waves gave a reason. The electron in an orbit behaves as a wave, bent into a circle.", show: ['wv', 'wv.names'], play: 'wv.a' },
+        { say: "Bohr could not say why only some orbits are allowed. De Broglie's matter waves gave a reason. The electron in an orbit behaves as a wave, bent into a circle.", show: ['step', 'wv', 'wv.names'], play: 'wv.a' },
         { say: 'The wave must join up with itself smoothly. So a whole number of wavelengths must fit round the orbit. Here, three fit. It is a standing wave.', show: 'wv.fits', play: 'wv.b' },
         { say: 'With three and a half wavelengths, the wave comes round out of step with itself, and cancels. No orbit is allowed here.', play: 'wv.c' },
         { say: 'With four, it fits again. That is the next allowed orbit.', play: 'wv.d' },
@@ -163,7 +169,7 @@ const video: Explainer = {
     {
       chapter: 'Where the model falls short',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 8, label: 'where the model falls short' },
         {
           kind: 'bullets',
           id: 'lim',
@@ -175,7 +181,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: "Bohr's model has limits. It gives the right spectrum only for hydrogen, and for ions with a single electron.", show: 'lim.0' },
+        { say: "Bohr's model has limits. It gives the right spectrum only for hydrogen, and for ions with a single electron.", show: ['step', 'lim.0'] },
         { say: 'It cannot explain why some lines are brighter than others.', show: 'lim.1' },
         { say: 'In the nineteen twenties it was replaced by the quantum mechanical model, in which a wave gives the chance of finding the electron at each place. The fixed orbits are gone. But the energy levels, and the photons given out in jumps between them, remain.', caption: 'In the 1920s it was replaced by the quantum mechanical model, in which a wave gives the chance of finding the electron at each place. The fixed orbits are gone. But the energy levels, and the photons given out in jumps between them, remain.', show: 'lim.2' },
       ],
@@ -199,30 +205,44 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A hot solid gives a **continuous** spectrum, and a glowing gas gives **bright lines**',
-            'White light through a cool gas shows **dark lines** at the same wavelengths',
-            'An atom absorbs only a photon that **matches a gap** between its levels, or one that frees the electron',
-            'Each element has its own lines, which show what the **Sun and the stars** are made of',
-            'In hydrogen, jumps to $n = 2$ give the visible lines: the **Balmer series**',
-            'A **whole number** of electron wavelengths fits round an allowed orbit',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['hot solid → continuous', '·', 'glowing gas → lines'],
+            ['through cool gas', '→', 'dark lines'],
+            ['absorbs only', '→', 'a matching photon'],
+            ['each element', '→', 'its own lines'],
+            ['down to level 2', '→', 'Balmer, visible'],
+            ['allowed orbit', '→', 'whole number of λ'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A hot solid gives a continuous spectrum, and a glowing gas gives bright lines.', show: 'sum.0' },
-        { say: 'White light that has passed through a cool gas shows dark lines, at the same wavelengths.', show: 'sum.1' },
-        { say: 'An atom absorbs only a photon that matches a gap between its levels, or one that frees the electron.', show: 'sum.2' },
-        { say: 'Each element has its own lines, which show what the Sun and the stars are made of.', show: 'sum.3' },
-        { say: 'In hydrogen, jumps down to level 2 give the visible lines, the Balmer series.', show: 'sum.4' },
-        { say: 'And a whole number of electron wavelengths fits round an allowed orbit.', show: 'sum.5' },
+        { say: 'So, to recap. A hot solid gives a continuous spectrum, and a glowing gas gives bright lines.', show: ['step', 'recap.0'] },
+        { say: 'White light that has passed through a cool gas shows dark lines, at the same wavelengths.', show: 'recap.1' },
+        { say: 'An atom absorbs only a photon that matches a gap between its levels, or one that frees the electron.', show: 'recap.2' },
+        { say: 'Each element has its own lines, which show what the Sun and the stars are made of.', show: 'recap.3' },
+        { say: 'In hydrogen, jumps down to level 2 give the visible lines, the Balmer series.', show: 'recap.4' },
+        { say: 'And a whole number of electron wavelengths fits round an allowed orbit.', show: 'recap.5' },
+      ],
+    },
+    {
+      chapter: 'Back to the Sun',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the Sun', md: 'Its dark lines are fingerprints.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['dark lines', '→', 'match the elements'], ['1868', '→', { text: 'helium, found in the Sun first', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the Sun. Its light passes through the cooler gas in its outer layers, and each element there absorbs its own wavelengths, leaving dark lines in the spectrum.', show: ['end', 'ans.0'] },
+        { say: 'Each pattern of lines matches one element, like a fingerprint. Hydrogen, sodium, iron and many others can all be picked out.', show: 'ans.1' },
+        { say: 'In eighteen sixty-eight, astronomers found lines in sunlight that matched no known element. They named it helium, after the Greek word for the Sun, and it was not found on Earth until twenty-seven years later.', caption: 'In 1868, astronomers found lines in sunlight that matched no known element. They named it helium, after the Greek word for the Sun, and it was not found on Earth until 27 years later.' },
       ],
     },
   ],

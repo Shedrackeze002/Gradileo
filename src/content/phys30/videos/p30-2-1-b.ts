@@ -97,24 +97,30 @@ const video: Explainer = {
   id: 'p30-2-1-b',
   lessonId: 'p30-2-1',
   title: 'Charging Objects',
+  style: 'paper',
   thumbnail: 'bench',
   summary:
     'There are three ways to charge an object, and in every one only electrons move. Watch fur give electrons to an ebonite rod, a rod pass them to a metal sphere, two spheres share their charge equally, and a sphere charged by induction without being touched.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'Charging Objects', subtitle: 'Friction, contact and induction' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Charging Objects', md: 'Rub a balloon on your hair, and it sticks to the wall.', question: 'Why does it stick to a wall that has no charge?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['charged balloon', '+', 'neutral wall', '→', { text: 'it sticks', on: true }]] },
+      ],
       lines: [
-        { say: 'An object becomes charged when electrons move onto it, or off it. There are three ways to make that happen: friction, contact and induction.', show: 'title' },
-        { say: 'In every one of them, the only thing that moves is electrons.' },
+        { say: 'Rub a balloon on your hair, then hold it against a wall and let go.', show: 'hook' },
+        { say: 'It stays there, stuck to the wall, sometimes for hours.', show: 'x' },
+        { say: 'The balloon is charged, but the wall is not. So why does it stick to a wall that has no charge?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know the three ways to charge an object, and you will be able to explain the balloon.' },
       ],
     },
     {
       chapter: 'Charging by friction',
       layout: 'center',
-      main: [friction],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'friction' }, friction],
       lines: [
-        { say: 'First, friction. Here is an ebonite rod and a piece of fur. Both are neutral: each has as many electrons as positive charges.', show: ['bench', 'bench.charge'] },
+        { say: 'First, friction. Here is an ebonite rod and a piece of fur. Both are neutral: each has as many electrons as positive charges.', show: ['step', 'bench', 'bench.charge'] },
         { say: 'Ebonite holds electrons more strongly than fur does. So when the two are rubbed together, electrons move from the fur to the rod.', play: 'bench.rub', playDelay: 3.5 },
         { say: 'The rod has gained electrons, so it is negative. The fur has lost them, so it is positive by exactly the same amount.', focus: 'bench.rod' },
       ],
@@ -122,9 +128,9 @@ const video: Explainer = {
     {
       chapter: 'Charging by contact',
       layout: 'center',
-      main: [contact, { kind: 'text', id: 'same', md: 'Contact gives the **same sign** as the charged object.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'contact' }, contact, { kind: 'text', id: 'same', md: 'Contact gives the **same sign** as the charged object.' }],
       lines: [
-        { say: 'Second, contact. This metal sphere is neutral, and it stands on an insulating stand. Touch it with the negative rod.', show: ['bench', 'bench.charge'], play: 'bench.touch', playDelay: 5 },
+        { say: 'Second, contact. This metal sphere is neutral, and it stands on an insulating stand. Touch it with the negative rod.', show: ['step', 'bench', 'bench.charge'], play: 'bench.touch', playDelay: 5 },
         { say: 'Some of the extra electrons on the rod pass to the sphere, and spread over it. The sphere is now negative too.', focus: 'bench.ball' },
         { say: 'A positive rod would do the opposite, and draw electrons off the sphere. Either way, the sphere ends with the same sign as the rod.', show: 'same' },
       ],
@@ -132,9 +138,9 @@ const video: Explainer = {
     {
       chapter: 'Sharing a charge',
       layout: 'center',
-      main: [sharing, { kind: 'math', id: 'half', size: 'md', lines: ['\\dfrac{(+12) + (-4)}{2} = \\dfrac{8}{2} = \\bad{+4\\ \\text{nC each}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'sharing a charge' }, sharing, { kind: 'math', id: 'half', size: 'md', lines: ['\\dfrac{(+12) + (-4)}{2} = \\dfrac{8}{2} = \\bad{+4\\ \\text{nC each}}'] }],
       lines: [
-        { say: 'Two identical metal spheres that touch share their total charge equally. One of these has positive twelve nanocoulombs, and the other has negative four.', show: ['bench', 'bench.charge'] },
+        { say: 'Two identical metal spheres that touch share their total charge equally. One of these has positive twelve nanocoulombs, and the other has negative four.', show: ['step', 'bench', 'bench.charge'] },
         { say: 'When they touch, electrons flow from the negative sphere to the positive one, until the two are the same.', play: 'bench.touch' },
         { say: 'Charge is conserved, so the total is still twelve plus negative four, which is eight. Each sphere takes half of it: positive four nanocoulombs.', show: 'half' },
       ],
@@ -142,9 +148,9 @@ const video: Explainer = {
     {
       chapter: 'Charging by induction',
       layout: 'center',
-      main: [inSteps],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'induction' }, inSteps],
       lines: [
-        { say: 'Third, induction. This charges a conductor without touching it. Step one: hold the negative rod near the neutral sphere. The rod repels electrons to the far side.', show: ['bench', 'bench.charge'], play: 'bench.near', playDelay: 6.5 },
+        { say: 'Third, induction. This charges a conductor without touching it. Step one: hold the negative rod near the neutral sphere. The rod repels electrons to the far side.', show: ['step', 'bench', 'bench.charge'], play: 'bench.near', playDelay: 6.5 },
         { say: 'Step two: connect the sphere to the ground. Some electrons escape down the wire, pushed away by the rod.', play: 'bench.ground', playDelay: 1.5 },
         { say: 'Step three: remove the ground connection. The sphere is now short of electrons, and they cannot come back.', play: 'bench.cut', playDelay: 1.5 },
         { say: 'Step four: take the rod away. The sphere is left positive, and its charge spreads out.', play: 'bench.away', playDelay: 1.5 },
@@ -154,9 +160,9 @@ const video: Explainer = {
     {
       chapter: 'The order matters',
       layout: 'center',
-      main: [wrongOrder, { kind: 'callout', id: 'order', tone: 'mistake', title: 'Remove the ground first', md: 'Then take the rod away. In the other order, the sphere ends up **neutral**.' }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the order matters' }, wrongOrder, { kind: 'callout', id: 'order', tone: 'mistake', title: 'Remove the ground first', md: 'Then take the rod away. In the other order, the sphere ends up **neutral**.' }],
       lines: [
-        { say: 'In induction, the order of the last two steps matters. Here the sphere is grounded again, and electrons have left it.', show: ['bench', 'bench.charge'], play: 'bench.start' },
+        { say: 'In induction, the order of the last two steps matters. Here the sphere is grounded again, and electrons have left it.', show: ['step', 'bench', 'bench.charge'], play: 'bench.start' },
         { say: 'This time, take the rod away while the wire is still connected. The electrons simply flow back, and the sphere ends up neutral.', play: 'bench.wrong', playDelay: 3.5 },
         { say: 'So always remove the ground connection first, and then the rod.', show: 'order' },
       ],
@@ -180,28 +186,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Friction**: electrons move between two rubbed materials, so one is positive and the other negative',
-            '**Contact**: the object gets the **same sign** as the charged object',
-            'Identical conductors that touch **share** their total charge equally',
-            '**Induction**: no touching, and the **opposite sign** to the charged object',
-            'In induction, remove the **ground first**, and then the rod',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['friction', '→', 'one +, one −'],
+            ['contact', '→', 'the same sign'],
+            ['identical conductors', '→', 'share equally'],
+            ['induction', '→', { text: 'the opposite sign', on: true }],
+            ['ground off first', '→', 'then the rod'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. Friction moves electrons between two materials, so one becomes positive and the other negative.', show: 'sum.0' },
-        { say: 'Contact gives an object the same sign as the charged object that touches it.', show: 'sum.1' },
-        { say: 'Identical conductors that touch share their total charge equally.', show: 'sum.2' },
-        { say: 'Induction charges a conductor without touching it, and gives it the opposite sign.', show: 'sum.3' },
-        { say: 'And in induction, remove the ground connection first, and then the rod.', show: 'sum.4' },
+        { say: 'So, to recap. Friction moves electrons between two materials, so one becomes positive and the other negative.', show: ['step', 'recap.0'] },
+        { say: 'Contact gives an object the same sign as the charged object that touches it.', show: 'recap.1' },
+        { say: 'Identical conductors that touch share their total charge equally.', show: 'recap.2' },
+        { say: 'Induction charges a conductor without touching it, and gives it the opposite sign.', show: 'recap.3' },
+        { say: 'And in induction, remove the ground connection first, and then the rod.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the balloon',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the balloon', md: 'The balloon pulls the wall’s charges apart.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['− balloon', '→', 'electrons in the wall pushed back'], ['near side +', '→', { text: 'attraction wins', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the balloon. Rubbing gave it extra electrons, so it is negative.', show: ['end', 'ans.0'] },
+        { say: 'Up close, it pushes the electrons in the wall’s molecules a tiny distance away, so the side nearest the balloon becomes slightly positive. That is the same separation of charge we saw in induction.', show: 'ans.1' },
+        { say: 'The positive side is nearer than the negative side, so the attraction is stronger than the repulsion, and the balloon sticks. The wall as a whole is still neutral.' },
       ],
     },
   ],

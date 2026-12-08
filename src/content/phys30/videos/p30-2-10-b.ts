@@ -11,7 +11,7 @@ const rod: InductionEl = {
   kind: 'induction',
   id: 'rod',
   view: [-1.4, 1.4, -0.41, 0.41],
-  height: 330,
+  height: 300,
   tesla: -0.4,
   rails: { id: 'rails', x: [-1, 1.25], y: [-0.25, 0.25], ohms: 2, rod: -0.75 },
   velocityScale: 110 / 6,
@@ -58,6 +58,7 @@ const video: Explainer = {
   id: 'p30-2-10-b',
   lessonId: 'p30-2-10',
   title: 'Moving Conductors and Lenz\'s Law',
+  style: 'paper',
   thumbnailTitle: 'Lenz\'s Law',
   thumbnail: 'rod',
   summary:
@@ -65,21 +66,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'Moving Conductors and Lenz\'s Law', subtitle: 'Which way an induced current flows' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Moving Conductors and Lenz’s Law', md: 'Drop a strong magnet down a copper pipe, and it falls in slow motion.', question: 'Copper is not magnetic. So what holds the magnet back?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['magnet', '+', 'copper pipe', '→', { text: 'slow fall', on: true }]] },
+      ],
       lines: [
-        { say: 'An aircraft in flight has a small voltage between its wingtips. Nothing on board makes it. The wings are a conductor, and they are moving across the magnetic field of the Earth.', show: 'title' },
-        { say: 'A conductor that moves across a magnetic field has an emf induced in it. And a law found by Heinrich Lenz says which way the current flows.' },
+        { say: 'Drop a strong magnet down a copper pipe, and it takes several seconds to come out of the bottom.', show: 'hook' },
+        { say: 'Drop a plain piece of metal of the same size, and it falls straight through in a moment.', show: 'x' },
+        { say: 'Copper is not magnetic. A magnet will not stick to it. So what holds the magnet back?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to work out the emf in a moving conductor, and the force that pushes back on it.' },
       ],
     },
     {
       chapter: 'A rod on rails',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a rod on rails' },
         rod,
         { kind: 'math', id: 'm', size: 'md', lines: ['\\varepsilon = BLv', '\\varepsilon = 0.40 \\times 0.50 \\times 6.0 = \\thc{1.2\\ \\text{V}}', 'I = \\dfrac{\\varepsilon}{R} = \\dfrac{1.2}{2.0} = \\thc{0.60\\ \\text{A}}'] },
       ],
       lines: [
-        { say: 'Here is a metal rod, lying across two rails that are 0.50 metres apart. A resistor joins the rails, and a magnetic field of 0.40 teslas points into the page.', show: ['rod', 'rod.field'] },
+        { say: 'Here is a metal rod, lying across two rails that are 0.50 metres apart. A resistor joins the rails, and a magnetic field of 0.40 teslas points into the page.', show: ['step', 'rod', 'rod.field'] },
         { say: 'Slide the rod to the right. The field pushes on the charges inside the moving rod, as it pushes on any moving charge. Positive charge is driven to one end, and the other end is left negative.', show: ['rod.velocity', 'rod.charge'], play: 'rod.go', playDelay: 0.5 },
         { say: 'So the moving rod acts like a battery. Its emf is the field strength, times the length of the rod, times its speed. Epsilon equals B L v.', caption: 'So the moving rod acts like a battery. Its emf is the field strength, times the length of the rod, times its speed. ε = BLv.', show: ['rod.emf', 'm.0'], play: 'rod.go', playDelay: 1.5 },
         { say: 'This rod moves at 6.0 metres per second, so its emf is 0.40, times 0.50, times 6.0, which is 1.2 volts.', show: 'm.1', play: 'rod.go', playDelay: 0.5 },
@@ -90,9 +96,9 @@ const video: Explainer = {
     {
       chapter: 'Lenz\'s law',
       layout: 'center',
-      main: [lenz, { kind: 'text', id: 'law', md: '**Lenz\'s law:** an induced current flows in the direction that **opposes the change** that causes it.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'lenz’s law' }, lenz, { kind: 'text', id: 'law', md: '**Lenz\'s law:** an induced current flows in the direction that **opposes the change** that causes it.' }],
       lines: [
-        { say: 'Which way does an induced current flow? Lenz\'s law gives the answer. An induced current flows in the direction that opposes the change that causes it.', show: ['lenz', 'lenz.lines', 'law'] },
+        { say: 'Which way does an induced current flow? Lenz\'s law gives the answer. An induced current flows in the direction that opposes the change that causes it.', show: ['step', 'lenz', 'lenz.lines', 'law'] },
         { say: 'Push the north pole of a magnet towards the coil. The induced current makes the near end of the coil a north pole, and it pushes the magnet back.', show: ['lenz.current', 'lenz.poles', 'lenz.force'], play: 'lenz.in', playDelay: 1.5 },
         { say: 'Pull the magnet away, and the current reverses. Now the near end is a south pole, and it pulls the magnet back.', play: 'lenz.out', playDelay: 1 },
         { say: 'Either way, you must do work to move the magnet, and that work becomes the electrical energy. If the current helped the change instead, the magnet would speed up by itself, and energy would come from nothing.' },
@@ -101,9 +107,9 @@ const video: Explainer = {
     {
       chapter: 'The force on the rod',
       layout: 'center',
-      main: [brake, { kind: 'math', id: 'f', size: 'md', lines: ['F = BIL = 0.40 \\times 0.60 \\times 0.50 = \\opp{0.12\\ \\text{N}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the force on the rod' }, brake, { kind: 'math', id: 'f', size: 'md', lines: ['F = BIL = 0.40 \\times 0.60 \\times 0.50 = \\opp{0.12\\ \\text{N}}'] }],
       lines: [
-        { say: 'The rod on the rails obeys the same law. The induced current flows through the rod, and the rod is in a magnetic field, so the field pushes on it. By Lenz\'s law, that force is backwards, against the motion.', show: ['brake', 'brake.field', 'brake.velocity', 'brake.current', 'brake.force'], play: 'brake.go', playDelay: 5.5 },
+        { say: 'The rod on the rails obeys the same law. The induced current flows through the rod, and the rod is in a magnetic field, so the field pushes on it. By Lenz\'s law, that force is backwards, against the motion.', show: ['step', 'brake', 'brake.field', 'brake.velocity', 'brake.current', 'brake.force'], play: 'brake.go', playDelay: 5.5 },
         { say: 'Its size is B I L. That is 0.40, times 0.60, times 0.50, which is 0.12 newtons. To keep the rod moving at a steady speed, you must push it forwards with the same force.', caption: 'Its size is BIL. That is 0.40, times 0.60, times 0.50, which is 0.12 newtons. To keep the rod moving at a steady speed, you must push it forwards with the same force.', show: 'f.0', play: 'brake.go', playDelay: 4 },
         { say: 'Let go, and the rod slows down and stops. Its kinetic energy has become electrical energy, and then heat in the resistor.', play: 'brake.free' },
         { say: 'A strong magnet dropped down a copper pipe falls slowly for the same reason. It induces currents in the pipe, and their fields oppose its fall.' },
@@ -128,28 +134,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A conductor of length $L$ that moves at $v$ across a field $B$ has an emf $\\varepsilon = BLv$',
-            'The emf drives a current round the circuit: $I = \\dfrac{\\varepsilon}{R}$',
-            '**Lenz\'s law**: an induced current opposes the change that causes it',
-            'So the field pushes back on the moving conductor, with $F = BIL$',
-            'The work done against that force becomes the electrical energy',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'ε = B L v', on: true }],
+            ['the emf', '→', 'a current'],
+            ['Lenz', '→', 'opposes the change'],
+            ['the push back', '=', 'B I L'],
+            ['work against it', '→', 'electrical energy'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A conductor that moves across a magnetic field has an emf induced in it, equal to B L v.', caption: 'Here is what to remember. A conductor that moves across a magnetic field has an emf induced in it, equal to BLv.', show: 'sum.0' },
-        { say: 'The emf drives a current round the circuit.', show: 'sum.1' },
-        { say: 'Lenz\'s law says that an induced current opposes the change that causes it.', show: 'sum.2' },
-        { say: 'So the field pushes back on the moving conductor, with the force B I L.', caption: 'So the field pushes back on the moving conductor, with the force BIL.', show: 'sum.3' },
-        { say: 'And the work done against that force becomes the electrical energy.', show: 'sum.4' },
+        { say: 'So, to recap. A conductor that moves across a magnetic field has an emf induced in it, equal to B L v.', caption: 'So, to recap. A conductor that moves across a magnetic field has an emf induced in it, equal to BLv.', show: ['step', 'recap.0'] },
+        { say: 'The emf drives a current round the circuit.', show: 'recap.1' },
+        { say: 'Lenz\'s law says that an induced current opposes the change that causes it.', show: 'recap.2' },
+        { say: 'So the field pushes back on the moving conductor, with the force B I L.', caption: 'So the field pushes back on the moving conductor, with the force BIL.', show: 'recap.3' },
+        { say: 'And the work done against that force becomes the electrical energy.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the copper pipe',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the copper pipe', md: 'Induced currents push back on the magnet.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['falling magnet', '→', 'currents in the copper'], ['Lenz', '→', { text: 'they oppose the fall', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the copper pipe. As the magnet falls, the flux through each ring of copper changes, so currents are induced in the pipe walls.', show: ['end', 'ans.0'] },
+        { say: 'By Lenz’s law, those currents oppose the change that causes them. The currents ahead of the magnet push up on it from below, and the currents behind it pull up on it from above, so it falls slowly.', show: 'ans.1' },
+        { say: 'The magnet’s lost energy does not vanish. It becomes electrical energy in the copper, and then heat, so the pipe gets very slightly warmer.' },
       ],
     },
   ],

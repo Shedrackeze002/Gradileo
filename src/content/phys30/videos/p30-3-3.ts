@@ -98,6 +98,7 @@ const video: Explainer = {
   id: 'p30-3-3',
   lessonId: 'p30-3-3',
   title: "Refraction and Snell's Law",
+  style: 'paper',
   thumbnailTitle: "Snell's Law",
   thumbnail: 'b',
   summary:
@@ -105,18 +106,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electromagnetic Radiation', title: "Refraction and Snell's Law", subtitle: 'Why light bends, and by how much' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Refraction and Snell’s Law', md: 'A straw in a glass of water looks bent at the surface.', question: 'Why does light bend when it crosses into water?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['straight straw', '→', { text: 'looks bent', on: true }]] },
+      ],
       lines: [
-        { say: 'A straw in a glass of water looks broken at the surface. And a swimming pool looks shallower than it really is.', show: 'title' },
-        { say: 'In both cases, light has changed direction as it crossed from one material into another. This bending is called refraction.' },
+        { say: 'Stand a straw in a glass of water, and look at it from the side.', show: 'hook' },
+        { say: 'The straw seems to bend sharply where it meets the water, even though it is perfectly straight.', show: 'x' },
+        { say: 'The straw has not changed. The light from it has. So why does light bend when it crosses into water?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to explain why light bends, and calculate exactly how much.' },
       ],
     },
     {
       chapter: 'The refractive index',
       layout: 'center',
-      main: [slows, { kind: 'math', id: 'n', size: 'md', lines: ['n = \\dfrac{c}{v}', 'v = \\dfrac{c}{n} = \\dfrac{3.00 \\times 10^{8}}{1.33} = \\good{2.26 \\times 10^{8}\\ \\text{m/s}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the refractive index' }, slows, { kind: 'math', id: 'n', size: 'md', lines: ['n = \\dfrac{c}{v}', 'v = \\dfrac{c}{n} = \\dfrac{3.00 \\times 10^{8}}{1.33} = \\good{2.26 \\times 10^{8}\\ \\text{m/s}}'] }],
       lines: [
-        { say: 'Light travels at 300 million metres per second in a vacuum, and almost as fast in air. In glass or in water, it travels more slowly.', show: ['s', 's.fronts'], play: 's.a' },
+        { say: 'Light travels at 300 million metres per second in a vacuum, and almost as fast in air. In glass or in water, it travels more slowly.', show: ['step', 's', 's.fronts'], play: 's.a' },
         { say: 'The refractive index, n, says how much more slowly. It is the speed of light in a vacuum, divided by its speed in the material.', caption: 'The refractive index, n, says how much more slowly. It is the speed of light in a vacuum, c, divided by its speed in the material, v.', show: 'n.0', play: 's.b' },
         { say: 'Water has an index of 1.33. So light in water travels at 3.00 times ten to the eight, divided by 1.33, which is 2.26 times ten to the eight metres per second.', caption: 'Water has an index of 1.33. So light in water travels at 3.00 × 10⁸ ÷ 1.33, which is 2.26 × 10⁸ m/s.', show: 'n.1', play: 's.c' },
         { say: 'The index is never less than one. And the larger it is, the slower the light. It is 1.52 for crown glass, and 2.42 for diamond.', play: 's.d' },
@@ -125,9 +131,9 @@ const video: Explainer = {
     {
       chapter: 'Why light bends',
       layout: 'center',
-      main: [bends],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'why light bends' }, bends],
       lines: [
-        { say: 'Now send the light in at an angle. One end of each wavefront reaches the glass first and slows down, while the other end is still in the air.', show: ['b', 'b.fronts'], play: 'b.a' },
+        { say: 'Now send the light in at an angle. One end of each wavefront reaches the glass first and slows down, while the other end is still in the air.', show: ['step', 'b', 'b.fronts'], play: 'b.a' },
         { say: 'So the wavefront swings round, like a row of marchers who step from a road onto soft sand. And the light travels on in a new direction.', play: 'b.b' },
         { say: 'Draw the normal, at right angles to the surface. Light that slows down bends towards the normal.', show: ['b.normal', 'b.angles'], hide: 'b.fronts', play: 'b.c' },
         { say: 'Turn the ray, and the angle in the glass is always the smaller one. Only a ray along the normal goes straight through.', play: 'b.turn' },
@@ -141,7 +147,7 @@ const video: Explainer = {
     {
       chapter: "Snell's law",
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'snell’s law' },
         crown,
         {
           kind: 'math',
@@ -151,7 +157,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: "Snell's law links the two angles. The refractive index, times the sine of the angle from the normal, is the same on both sides of the boundary.", caption: "Snell's law links the two angles: n₁ sin θ₁ = n₂ sin θ₂. The refractive index, times the sine of the angle from the normal, is the same on both sides of the boundary.", show: ['g', 'g.normal', 'm.0'], play: 'g.a' },
+        { say: "Snell's law links the two angles. The refractive index, times the sine of the angle from the normal, is the same on both sides of the boundary.", caption: "Snell's law links the two angles: n₁ sin θ₁ = n₂ sin θ₂. The refractive index, times the sine of the angle from the normal, is the same on both sides of the boundary.", show: ['step', 'g', 'g.normal', 'm.0'], play: 'g.a' },
         { say: 'A ray in air meets crown glass, of index 1.52, at 40.0 degrees. So 1.00 times the sine of 40.0 degrees equals 1.52 times the sine of the second angle.', caption: 'A ray in air meets crown glass, of index 1.52, at 40.0°. So 1.00 × sin 40.0° = 1.52 × sin θ₂.', show: 'm.1', play: 'g.b' },
         { say: 'The sine of the second angle is 0.6428 over 1.52, which is 0.4229. So the angle of refraction is 25.0 degrees, and that is the angle in the picture.', caption: 'sin θ₂ = 0.6428 ÷ 1.52, which is 0.4229. So the angle of refraction is 25.0°, and that is the angle in the picture.', show: ['m.2', 'g.angles'], play: 'g.c' },
       ],
@@ -159,12 +165,12 @@ const video: Explainer = {
     {
       chapter: 'Finding an index',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'finding an index' },
         plastic,
         { kind: 'math', id: 'p', size: 'md', lines: ['1.00 \\times \\sin 50.0^\\circ = n_2 \\times \\sin 31.0^\\circ', 'n_2 = \\dfrac{\\sin 50.0^\\circ}{\\sin 31.0^\\circ} = \\dfrac{0.7660}{0.5150} = \\good{1.49}'] },
       ],
       lines: [
-        { say: "Snell's law can also find an index. A ray in air meets a clear plastic block at 50.0 degrees, and travels through the plastic at 31.0 degrees.", caption: "Snell's law can also find an index. A ray in air meets a clear plastic block at 50.0°, and travels through the plastic at 31.0°.", show: ['pl', 'pl.normal', 'pl.angles'], play: 'pl.a' },
+        { say: "Snell's law can also find an index. A ray in air meets a clear plastic block at 50.0 degrees, and travels through the plastic at 31.0 degrees.", caption: "Snell's law can also find an index. A ray in air meets a clear plastic block at 50.0°, and travels through the plastic at 31.0°.", show: ['step', 'pl', 'pl.normal', 'pl.angles'], play: 'pl.a' },
         { say: 'Write the law with what we know. 1.00 times the sine of 50.0 degrees equals the unknown index, times the sine of 31.0 degrees.', caption: 'Write the law with what we know: 1.00 × sin 50.0° = n₂ × sin 31.0°.', show: 'p.0', play: 'pl.b' },
         { say: 'So the index is 0.7660 over 0.5150, which is 1.49. That is the index of acrylic.', caption: 'So n₂ = 0.7660 ÷ 0.5150, which is 1.49. That is the index of acrylic.', show: 'p.1', play: 'pl.c' },
       ],
@@ -172,7 +178,7 @@ const video: Explainer = {
     {
       chapter: 'What changes, and what does not',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'what changes, and what does not' },
         orange,
         {
           kind: 'math',
@@ -182,7 +188,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'What happens to the wave itself? Each crest that arrives at the boundary sends one crest on. So the frequency is the same on both sides.', show: ['w', 'w.fronts'], play: 'w.a' },
+        { say: 'What happens to the wave itself? Each crest that arrives at the boundary sends one crest on. So the frequency is the same on both sides.', show: ['step', 'w', 'w.fronts'], play: 'w.a' },
         { say: 'But the light is slower in the glass, so its crests are closer together. The wavelength is shorter.', play: 'w.b' },
         { say: 'Take orange light, with a wavelength of 600 nanometres in air. Its frequency is c over lambda, which is 5.00 times ten to the fourteen hertz. And that does not change in the glass.', caption: 'Take orange light, with a wavelength of 600 nm in air. Its frequency is c ÷ λ, which is 5.00 × 10¹⁴ Hz. And that does not change in the glass.', show: 'f.0', play: 'w.c' },
         { say: 'In glass of index 1.50, the wavelength becomes 600 over 1.50, which is 400 nanometres. The speed and the wavelength change. The frequency, which sets the colour, stays the same.', caption: 'In glass of index 1.50, the wavelength becomes 600 ÷ 1.50, which is 400 nm. The speed and the wavelength change. The frequency, which sets the colour, stays the same.', show: 'f.1', play: 'w.d' },
@@ -191,9 +197,9 @@ const video: Explainer = {
     {
       chapter: 'One trap',
       layout: 'center',
-      main: [skim],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'one trap' }, skim],
       lines: [
-        { say: "One trap. The angles in Snell's law are measured from the normal, not from the surface. This ray is at 30 degrees to the glass.", caption: "One trap. The angles in Snell's law are measured from the normal, not from the surface. This ray is at 30° to the glass.", show: ['t', 't.normal', 't.toSurface'], play: 't.a' },
+        { say: "One trap. The angles in Snell's law are measured from the normal, not from the surface. This ray is at 30 degrees to the glass.", caption: "One trap. The angles in Snell's law are measured from the normal, not from the surface. This ray is at 30° to the glass.", show: ['step', 't', 't.normal', 't.toSurface'], play: 't.a' },
         { say: 'So subtract from 90 first. The angle of incidence is 60 degrees, and that is the angle to use.', caption: 'So subtract from 90° first. The angle of incidence is 60°, and that is the angle to use.', show: 't.angles', play: 't.b' },
       ],
     },
@@ -216,26 +222,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The refractive index: $n = \\tfrac{c}{v}$. A larger index means **slower** light',
-            'Light that slows down bends **towards** the normal; light that speeds up bends **away**',
-            "Snell's law: $n_1 \\sin\\theta_1 = n_2 \\sin\\theta_2$, with both angles from the **normal**",
-            'The **frequency** stays the same; the speed and the wavelength change together',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            [{ text: 'n = c ÷ v', on: true }, '→', 'larger n, slower'],
+            ['slows → towards the normal', '·', 'speeds up → away'],
+            ['n₁ sin θ₁', '=', 'n₂ sin θ₂'],
+            ['f the same', '·', 'v and λ change'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. The refractive index is c over v. A larger index means slower light.', caption: 'Here is what to remember. The refractive index is n = c ÷ v. A larger index means slower light.', show: 'sum.0' },
-        { say: 'Light that slows down bends towards the normal. Light that speeds up bends away from it.', show: 'sum.1' },
-        { say: "Snell's law says that the index times the sine of the angle is the same on both sides, with both angles measured from the normal.", caption: "Snell's law: n₁ sin θ₁ = n₂ sin θ₂, with both angles measured from the normal.", show: 'sum.2' },
-        { say: 'And the frequency of the light stays the same, while its speed and its wavelength change together.', show: 'sum.3' },
+        { say: 'So, to recap. The refractive index is c over v. A larger index means slower light.', caption: 'So, to recap. The refractive index is n = c ÷ v. A larger index means slower light.', show: ['step', 'recap.0'] },
+        { say: 'Light that slows down bends towards the normal. Light that speeds up bends away from it.', show: 'recap.1' },
+        { say: "Snell's law says that the index times the sine of the angle is the same on both sides, with both angles measured from the normal.", caption: "Snell's law: n₁ sin θ₁ = n₂ sin θ₂, with both angles measured from the normal.", show: 'recap.2' },
+        { say: 'And the frequency of the light stays the same, while its speed and its wavelength change together.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the straw',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the straw', md: 'Light changes speed, so it changes direction.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['water', '→', 'light at ¾ speed'], ['eye', '→', { text: 'traces straight back', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the straw. Light travels about three quarters as fast in water as in air, so it changes direction as it leaves the water.', show: ['end', 'ans.0'] },
+        { say: 'Coming out into the air, it speeds up and bends away from the normal.', show: 'ans.1' },
+        { say: 'Your eye assumes light travels in straight lines, so it traces each ray straight back, to a point that is higher than the real straw. The part under water seems lifted, and the straw looks bent.' },
       ],
     },
   ],

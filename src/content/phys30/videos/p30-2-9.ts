@@ -91,24 +91,30 @@ const video: Explainer = {
   id: 'p30-2-9',
   lessonId: 'p30-2-9',
   title: 'The Force on a Wire',
+  style: 'paper',
   thumbnail: 'hand',
   summary:
     'A wire that carries a current across a magnetic field is pushed sideways: the motor effect. See a wire thrown out of the gap of a magnet, find the direction of the force with the right hand and its size with F = BIL, float a wire where BIL = mg, and measure a magnetic field with a magnet on a balance.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forces and Fields', title: 'The Force on a Wire', subtitle: 'The motor effect' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The Force on a Wire', md: 'Inside a loudspeaker, a coil of wire sits next to a magnet.', question: 'How does a current make the speaker move?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['current', '+', 'magnet', '→', { text: 'sound', on: true }]] },
+      ],
       lines: [
-        { say: 'A magnetic field pushes on a moving charge. A current is a stream of moving charges. So a wire that carries a current across a magnetic field is pushed sideways.', show: 'title' },
-        { say: 'This is the motor effect. It turns every electric motor, from the one that buzzes in a phone to the ones that drive a train.' },
+        { say: 'Take apart a loudspeaker, and you find a paper cone, a small coil of wire fixed to it, and a strong magnet.', show: 'hook' },
+        { say: 'The coil is connected to the music player, and nothing else touches the cone.', show: 'x' },
+        { say: 'So how does a current in a wire make the cone move and make sound?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to find the size and the direction of the force on a wire in a magnetic field.' },
       ],
     },
     {
       chapter: 'The motor effect',
       layout: 'center',
-      main: [kick],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the motor effect' }, kick],
       lines: [
-        { say: 'Here are the two poles of a magnet. The field in the gap between them points from the north pole to the south pole.', show: ['kick', 'kick.lines'] },
+        { say: 'Here are the two poles of a magnet. The field in the gap between them points from the north pole to the south pole.', show: ['step', 'kick', 'kick.lines'] },
         { say: 'A wire lies in the gap. We are looking along the wire, so we see its end. With no current in it, nothing happens.', focus: 'kick.w' },
         { say: 'Now switch on a current of 4 amperes, which comes out of the page towards you. The wire is thrown upward, out of the gap.', show: 'kick.force', play: 'kick.on', playDelay: 4.5 },
         { say: 'The force is at right angles to the current, and at right angles to the field. Once the wire has left the field, the force is gone.' },
@@ -117,9 +123,9 @@ const video: Explainer = {
     {
       chapter: 'Which way?',
       layout: 'center',
-      main: [hand, { kind: 'text', id: 'rule', md: 'Flat right hand: **thumb** along the current, **fingers** along the field. The **palm** pushes along the force.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'which way?' }, hand, { kind: 'text', id: 'rule', md: 'Flat right hand: **thumb** along the current, **fingers** along the field. The **palm** pushes along the force.' }],
       lines: [
-        { say: 'Which way is the force? The right-hand rule of the last video still works, because conventional current is the direction in which positive charge moves.', show: ['hand', 'hand.lines'] },
+        { say: 'Which way is the force? The right-hand rule of the last video still works, because conventional current is the direction in which positive charge moves.', show: ['step', 'hand', 'hand.lines'] },
         { say: 'Hold your right hand flat. Point the thumb along the current, and the fingers along the field. The palm pushes in the direction of the force.', show: 'rule' },
         { say: 'Here the wire is held in place. Its current comes out of the page, so the thumb points towards you. The field points right, and so do the fingers. The palm pushes up.', show: 'hand.force' },
         { say: 'Reverse the current, and the force reverses. The same happens if the field is reversed instead. Reverse both, and the force stays as it was.', play: 'hand.reverse' },
@@ -128,7 +134,7 @@ const video: Explainer = {
     {
       chapter: 'How large?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'how large?' },
         size,
         {
           kind: 'math',
@@ -138,7 +144,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'How large is the force? It depends on three things: the strength of the field, the current, and the length of wire that is in the field.', show: ['size', 'size.lines', 'size.force'] },
+        { say: 'How large is the force? It depends on three things: the strength of the field, the current, and the length of wire that is in the field.', show: ['step', 'size', 'size.lines', 'size.force'] },
         { say: 'The force is the field strength, times the current, times the length. F equals B I L.', show: 'm.0' },
         { say: 'Double the current, and the force doubles.', play: 'size.more', wait: 4 },
         { say: 'Here the field is 0.30 teslas, the current is 4.0 amperes, and 0.50 metres of the wire is in the field. So the force is 0.60 newtons.', show: 'm.1' },
@@ -149,12 +155,12 @@ const video: Explainer = {
     {
       chapter: 'A wire that floats',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'a wire that floats' },
         float,
         { kind: 'math', id: 'f', size: 'md', lines: ['BIL = mg', 'I = \\dfrac{mg}{BL} = \\dfrac{0.020 \\times 9.81}{0.40 \\times 0.50} = \\thc{0.98\\ \\text{A}}'] },
       ],
       lines: [
-        { say: 'A wire also has a weight. This one has a mass of 20 grams, and it rests on a support between the poles.', show: ['float', 'float.lines', 'float.weight'] },
+        { say: 'A wire also has a weight. This one has a mass of 20 grams, and it rests on a support between the poles.', show: ['step', 'float', 'float.lines', 'float.weight'] },
         { say: 'Switch on a current, and the magnetic force pushes the wire up. Raise the current, and the force grows, until it is as large as the weight.', show: 'float.force', play: 'float.up', playDelay: 1.5 },
         { say: 'Now the wire floats. The magnetic force balances its weight: B I L equals m g.', show: 'f.0' },
         { say: 'So the current is m g, divided by B L. That is 0.020 times 9.81, divided by 0.40 times 0.50, which is 0.98 amperes.', show: 'f.1' },
@@ -164,12 +170,12 @@ const video: Explainer = {
     {
       chapter: 'Measuring a field',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'measuring a field' },
         balance,
         { kind: 'math', id: 'b', size: 'md', lines: ['F = mg = 0.00102 \\times 9.81 = \\opp{0.0100\\ \\text{N}}', 'B = \\dfrac{F}{IL} = \\dfrac{0.0100}{2.0 \\times 0.10} = \\brand{0.050\\ \\text{T}}'] },
       ],
       lines: [
-        { say: 'The same force can measure a magnetic field. Stand a magnet on a balance, and hold a wire in the gap between its poles. The wire is fixed, so it cannot move.', show: ['bal', 'bal.lines'] },
+        { say: 'The same force can measure a magnetic field. Stand a magnet on a balance, and hold a wire in the gap between its poles. The wire is fixed, so it cannot move.', show: ['step', 'bal', 'bal.lines'] },
         { say: "Switch on a current of 2.0 amperes. The field pushes the wire up. By Newton's third law, the wire pushes the magnet down with an equal force, so the reading rises.", show: 'bal.force', play: 'bal.on', playDelay: 2.5 },
         { say: 'It rises by 1.02 grams. The weight of 1.02 grams is 0.00102 kilograms times 9.81, which is 0.0100 newtons. That is the force.', show: 'b.0' },
         { say: 'Ten centimetres of the wire is in the field. So B is F divided by I L: 0.0100, divided by 2.0 times 0.10. The field is 0.050 teslas.', show: 'b.1' },
@@ -194,28 +200,42 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A wire that carries a current **across** a magnetic field is pushed: the motor effect',
-            '$F = BIL$, where $L$ is the length of wire inside the field',
-            'Right hand: **thumb** current, **fingers** field, **palm** force',
-            'Reverse the current or the field, and the force reverses',
-            'A wire floats when $BIL = mg$',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['current across B', '→', 'a sideways push'],
+            [{ text: 'F = B I L', on: true }],
+            ['right hand', '→', 'thumb I, fingers B, palm F'],
+            ['reverse I or B', '→', 'the force reverses'],
+            ['floating', '→', 'B I L = m g'],
           ],
         },
       ],
       lines: [
-        { say: 'Here is what to remember. A wire that carries a current across a magnetic field is pushed sideways. That is the motor effect.', show: 'sum.0' },
-        { say: 'The force is B I L, where L is the length of wire inside the field.', show: 'sum.1' },
-        { say: 'For the direction, use a flat right hand. The thumb is the current, the fingers are the field, and the palm is the force.', show: 'sum.2' },
-        { say: 'Reverse the current or the field, and the force reverses.', show: 'sum.3' },
-        { say: 'And a wire floats when the magnetic force equals its weight: B I L equals m g.', show: 'sum.4' },
+        { say: 'So, to recap. A wire that carries a current across a magnetic field is pushed sideways. That is the motor effect.', show: ['step', 'recap.0'] },
+        { say: 'The force is B I L, where L is the length of wire inside the field.', show: 'recap.1' },
+        { say: 'For the direction, use a flat right hand. The thumb is the current, the fingers are the field, and the palm is the force.', show: 'recap.2' },
+        { say: 'Reverse the current or the field, and the force reverses.', show: 'recap.3' },
+        { say: 'And a wire floats when the magnetic force equals its weight: B I L equals m g.', show: 'recap.4' },
+      ],
+    },
+    {
+      chapter: 'Back to the loudspeaker',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the loudspeaker', md: 'The current pushes the coil back and forth.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['current one way', '→', 'pushed out'], ['current reversed', '→', { text: 'pulled in', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the loudspeaker. The coil sits in the field of the magnet, so a current in it feels a force, B I L.', show: ['end', 'ans.0'] },
+        { say: 'The music arrives as a current that keeps reversing, hundreds or thousands of times a second. Each time it reverses, the force reverses too, so the coil and the cone are pushed out and pulled back.', show: 'ans.1' },
+        { say: 'The cone pushes on the air in the same rhythm, and that is the sound you hear.' },
       ],
     },
   ],
