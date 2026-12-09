@@ -1,7 +1,7 @@
 /**
- * More English Topics, Units 5 to 7 and 10: the GCSE English Literature set texts. Each text has one
- * lesson with two skills: its characters and plot (who is who, the order of events, who says what),
- * and its quotations, themes and context (the theme a quotation shows, the best reading of it, and
+ * More English Topics, Units 5 to 7 and 10: the GCSE English Literature set texts, and Sophocles’
+ * Antigone in Unit 15. Each text has one lesson with two skills: its characters and plot (who is
+ * who, the order of events, who says what), and its quotations, themes and context (the theme a quotation shows, the best reading of it, and
  * the text's context and the writer's methods). The modern texts of Unit 10 are still in copyright,
  * so their skills ask about key moments told in our own words, and never quote them.
  */
@@ -17,10 +17,14 @@ import { SIGN_OF_FOUR } from './lit/signoffour.ts';
 import { MUCH_ADO } from './lit/muchado.ts';
 import { MERCHANT } from './lit/merchant.ts';
 import { CAESAR } from './lit/caesar.ts';
+import { ANTIGONE } from './lit/antigone.ts';
 import { ANIMAL_FARM, BLOOD_BROTHERS, INSPECTOR, LORD_FLIES } from './lit/modern.ts';
 
-/** Each set text with its key (for skill ids), its lesson, and whether it is a play. */
-export const SET_TEXTS: Array<{ key: string; lessonId: string; text: LitText; play: boolean }> = [
+/**
+ * Each set text with its key (for skill ids), its lesson, and whether it is a play. A text taught
+ * outside Units 5 to 7, such as Antigone in the world literature unit, names its own outcomes.
+ */
+export const SET_TEXTS: Array<{ key: string; lessonId: string; text: LitText; play: boolean; outcomes?: [string, string] }> = [
   { key: 'carol', lessonId: 'ex-5-1', text: CAROL, play: false },
   { key: 'jekyll', lessonId: 'ex-5-2', text: JEKYLL, play: false },
   { key: 'expectations', lessonId: 'ex-5-3', text: EXPECTATIONS, play: false },
@@ -31,12 +35,13 @@ export const SET_TEXTS: Array<{ key: string; lessonId: string; text: LitText; pl
   { key: 'much-ado', lessonId: 'ex-7-1', text: MUCH_ADO, play: true },
   { key: 'merchant', lessonId: 'ex-7-2', text: MERCHANT, play: true },
   { key: 'caesar', lessonId: 'ex-7-3', text: CAESAR, play: true },
+  { key: 'antigone', lessonId: 'ex-15-5', text: ANTIGONE, play: true, outcomes: ['US21', 'US21'] },
 ];
 
 const plain = (title: string) => title.replace(/^The Strange Case of /, '');
 
-export const LITERATURE_SKILLS: SkillDef[] = SET_TEXTS.flatMap(({ key, lessonId, text, play }) => {
-  const [o1, o2] = play ? ['LS1', 'LS2'] : ['LN1', 'LN2'];
+export const LITERATURE_SKILLS: SkillDef[] = SET_TEXTS.flatMap(({ key, lessonId, text, play, outcomes }) => {
+  const [o1, o2] = outcomes ?? (play ? ['LS1', 'LS2'] : ['LN1', 'LN2']);
   const t = plain(text.title);
   return [
     litSkill(text, `ex-${key}-plot`, `${t}: characters and plot`,

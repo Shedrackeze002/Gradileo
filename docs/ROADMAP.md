@@ -469,6 +469,11 @@ items ship or decisions change.
      crash force rising and falling as `collision(…, { pulse: true })` and a force-time graph in
      meganewtons). Both say on screen that they are general physics, not a reconstruction of any
      real crash.
+   - Built (9 December 2026, a viewer's request under the Love and Relationships video): lesson
+     `ex-15-5`, Sophocles' *Antigone*, in More English Topics' world literature unit (filed in US
+     English 9 and 10), with its two skills (`ex-antigone-plot`, `ex-antigone-themes`) and a
+     paper-style video. Quotations come from R. C. Jebb's 1891 translation, which is in the public
+     domain.
    - To do, when the first non-maths videos go up (after the maths): change the channel
      description so it covers every subject. Lead with a line that stays true as subjects are
      added ("Gradileo explainer videos for Grades 5 to 12", then what each video does and how it

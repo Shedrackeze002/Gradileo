@@ -36567,6 +36567,73 @@
       }
     ]
   },
+  "ex-15-5": {
+    "lessonId": "ex-15-5",
+    "title": "Sophocles’ Antigone",
+    "duration": 400,
+    "voice": "af_heart",
+    "chapters": [
+      {
+        "title": "Introduction",
+        "t": 0
+      },
+      {
+        "title": "The story before the play",
+        "t": 42.082
+      },
+      {
+        "title": "The plot",
+        "t": 81.428
+      },
+      {
+        "title": "Two kinds of law",
+        "t": 128.731
+      },
+      {
+        "title": "Loving and ruling",
+        "t": 164.321
+      },
+      {
+        "title": "Pride before the fall",
+        "t": 192.841
+      },
+      {
+        "title": "A Greek tragedy",
+        "t": 231.131
+      },
+      {
+        "title": "A common mistake",
+        "t": 266.544
+      },
+      {
+        "title": "Your turn",
+        "t": 293.927
+      },
+      {
+        "title": "Recap",
+        "t": 327.351
+      },
+      {
+        "title": "Back to Antigone",
+        "t": 354.696
+      }
+    ],
+    "cues": [
+      {
+        "id": "ex-15-5:q",
+        "t": 307.049,
+        "prompt": "Creon claims the city belongs to its ruler. Haemon replies: *“Thou wouldst make a good monarch of a desert.”* What does he mean?",
+        "choices": [
+          "Creon is strong enough to rule anywhere",
+          "Creon should leave Thebes and found a new city",
+          "A king who ignores his people would rule best where there are none",
+          "A drought will soon turn Thebes into a desert"
+        ],
+        "answer": 2,
+        "working": "A desert has no people in it: Haemon mocks his father as a tyrant who listens to no one."
+      }
+    ]
+  },
   "m5-1-1": {
     "lessonId": "m5-1-1",
     "title": "Place Value to Millions and Thousandths, Part 1: Place Value to the Millions",
