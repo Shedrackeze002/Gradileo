@@ -8,6 +8,7 @@ import { QuestionView, SolutionPanel } from './QuestionView.tsx';
 import { RubricGuide, RubricResult } from './Rubric.tsx';
 import { cn } from '@/lib/cn.ts';
 import { SkillsGate } from '@/components/SkillsGate.tsx';
+import { Tabs } from '@/components/ui/Tabs.tsx';
 import { refSkillIds } from '@/lib/useSkills.ts';
 
 type ReviewListProps = {
@@ -40,7 +41,7 @@ function Rows({ items, responses, content, assignmentId, showSolutions = true, r
         // A teacher's mark on an auto-graded question replaces the automatic one.
         const overridden = !manual && typeof resp.manualScore === 'number';
         const result = item && !manual ? gradeItem(item, resp.answers ?? []) : null;
-        return { item, resp, result, manual, overridden };
+        return { item, resp, result, manual, overridden, status: statusOf(resp, result, manual, overridden) };
       }),
     [items, responses, content, assignmentId],
   );
@@ -48,14 +49,51 @@ function Rows({ items, responses, content, assignmentId, showSolutions = true, r
     const pending = rows.findIndex((r) => r.manual && (r.resp.manualScore ?? null) === null);
     return pending >= 0 ? pending : rows.findIndex((r) => r.result && !r.result.correct);
   });
+  const [filter, setFilter] = useState<Filter>('all');
+  const counts = useMemo(() => {
+    const c: Record<Filter | 'partial', number> = { all: 0, incorrect: 0, correct: 0, pending: 0, partial: 0 };
+    for (const r of rows) {
+      if (!r.item) continue;
+      c.all++;
+      c[filterOf(r.status)]++;
+      if (r.status === 'partial') c.partial++;
+    }
+    return c;
+  }, [rows]);
+  const shown = (i: number) => !!rows[i]?.item && (filter === 'all' || filterOf(rows[i].status) === filter);
+  const choose = (f: Filter) => {
+    setFilter(f);
+    // Keep the open question if it is still listed, otherwise open the first one that is.
+    const keep = open !== null && rows[open]?.item && (f === 'all' || filterOf(rows[open].status) === f);
+    if (!keep) setOpen(f === 'all' ? open : rows.findIndex((r) => r.item && filterOf(r.status) === f));
+  };
+  const tabs: Array<{ value: Filter; label: string; count: number }> = [
+    { value: 'all', label: 'All', count: counts.all },
+    { value: 'incorrect', label: 'Incorrect', count: counts.incorrect },
+    { value: 'correct', label: 'Correct', count: counts.correct },
+  ];
+  if (counts.pending > 0) tabs.push({ value: 'pending', label: 'Needs grading', count: counts.pending });
   return (
     <div className="space-y-2">
-      {rows.map(({ item, resp, result, manual, overridden }, i) => {
-        if (!item) return null;
+      {counts.all > 1 && (
+        <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <Tabs value={filter} onChange={choose} items={tabs} />
+          {filter === 'incorrect' && counts.partial > 0 && (
+            <span className="text-xs text-ink-3">
+              Includes {counts.partial} partly correct {counts.partial === 1 ? 'answer' : 'answers'}
+            </span>
+          )}
+        </div>
+      )}
+      {filter !== 'all' && counts[filter] === 0 && (
+        <div className="rounded-2xl border border-dashed border-line px-4 py-6 text-center text-sm text-ink-3">
+          {filter === 'incorrect' ? 'No incorrect answers. Every question is correct.' : filter === 'correct' ? 'No question is fully correct yet.' : 'Nothing needs grading.'}
+        </div>
+      )}
+      {rows.map(({ item, resp, result, manual, overridden, status }, i) => {
+        if (!item || !shown(i)) return null;
         const isOpen = open === i;
         const ms = resp.manualScore;
-        const marked = (m: number) => (m >= 0.999 ? 'right' : m > 0 ? 'partial' : 'wrong');
-        const status = manual ? (ms === undefined || ms === null ? 'pending' : marked(ms)) : overridden ? marked(ms!) : result?.correct ? 'right' : result && result.score > 0 ? 'partial' : 'wrong';
         return (
           <div key={i} className={cn('overflow-hidden rounded-2xl border bg-surface', isOpen ? 'border-line-strong shadow-card' : 'border-line')}>
             <button type="button" onClick={() => setOpen(isOpen ? null : i)} className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-surface-2/60">
@@ -95,6 +133,23 @@ function Rows({ items, responses, content, assignmentId, showSolutions = true, r
       })}
     </div>
   );
+}
+
+type Status = 'right' | 'partial' | 'wrong' | 'pending';
+type Filter = 'all' | 'incorrect' | 'correct' | 'pending';
+
+/** How a question was marked: a teacher's mark wins over the automatic one, and a written answer waits for one. */
+function statusOf(resp: StoredResponse, result: ReturnType<typeof gradeItem> | null, manual: boolean, overridden: boolean): Status {
+  const ms = resp.manualScore;
+  const marked = (m: number): Status => (m >= 0.999 ? 'right' : m > 0 ? 'partial' : 'wrong');
+  if (manual) return ms === undefined || ms === null ? 'pending' : marked(ms);
+  if (overridden) return marked(ms!);
+  return result?.correct ? 'right' : result && result.score > 0 ? 'partial' : 'wrong';
+}
+
+/** The filter a question falls under; a partly correct answer counts as incorrect so it comes up for review. */
+function filterOf(status: Status): Exclude<Filter, 'all'> {
+  return status === 'right' ? 'correct' : status === 'pending' ? 'pending' : 'incorrect';
 }
 
 /** The levels the teacher gave, or, before it is marked (or when marked without the rubric), the rubric itself. */

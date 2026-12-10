@@ -6,7 +6,7 @@
 import type { MoleculesEl, Tone } from '../script.ts';
 import { atomElement, moleculesAt, type MolPlay } from '../molecules.ts';
 import { type ElState } from '../timeline.ts';
-import { TONES } from './tex.ts';
+import { P, PAPER, TONES } from './tex.ts';
 import { INK } from './Triangle.tsx';
 import { chargeText } from './Atoms.tsx';
 
@@ -15,8 +15,8 @@ const SUPER: Record<string, string> = { '1': '¹', '2': '²', '3': '³', '+': '�
 
 /** Each element's colour, close to the usual model-kit colours, and its ball's radius. */
 const LOOK: Record<string, { color: string; r: number }> = {
-  H: { color: '#F4F3FF', r: 0.27 },
-  C: { color: '#A3A9C2', r: 0.38 },
+  H: { color: PAPER ? '#E9E6F2' : '#F4F3FF', r: 0.27 },
+  C: { color: PAPER ? '#5E5A70' : '#A3A9C2', r: 0.38 },
   N: { color: TONES.adj, r: 0.38 },
   O: { color: TONES.bad, r: 0.38 },
   F: { color: TONES.good, r: 0.36 },
@@ -26,7 +26,7 @@ const LOOK: Record<string, { color: string; r: number }> = {
   Na: { color: TONES.brand, r: 0.5 },
   K: { color: TONES.brand, r: 0.55 },
 };
-const STICK = 'rgb(200 197 230)';
+const STICK = PAPER ? 'rgb(120 114 140)' : 'rgb(200 197 230)';
 
 export function atomLook(el: MoleculesEl, name: string): { color: string; r: number } {
   const a = el.atoms[name];
@@ -102,7 +102,7 @@ export function MoleculesView({ el, st, w, h, age, played }: { el: MoleculesEl; 
               {a.el}
             </text>
             {a.charge !== 0 && (
-              <text x={X(a.x) + a.chargeDir[0] * r * 1.35} y={Y(a.y) + a.chargeDir[1] * r * 1.35} fill={a.charge > 0 ? TONES.adj : TONES.bad} opacity={a.chargeOpacity} fontSize={Math.max(22, 0.42 * S)} fontWeight={800} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.85)', strokeWidth: 5 }}>
+              <text x={X(a.x) + a.chargeDir[0] * r * 1.35} y={Y(a.y) + a.chargeDir[1] * r * 1.35} fill={a.charge > 0 ? TONES.adj : TONES.bad} opacity={a.chargeOpacity} fontSize={Math.max(22, 0.42 * S)} fontWeight={800} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, paintOrder: 'stroke', stroke: P.halo, strokeWidth: 5 }}>
                 {[...chargeText(a.charge)].map((c) => SUPER[c] ?? c).join('')}
               </text>
             )}
@@ -125,7 +125,7 @@ export function MoleculesView({ el, st, w, h, age, played }: { el: MoleculesEl; 
         );
       })}
       {f.names.map((n, i) => (
-        <text key={i} x={X(n.x)} y={Y(n.y)} fill={n.tone ? TONES[n.tone] : INK} opacity={n.opacity} fontSize={26} fontWeight={700} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, paintOrder: 'stroke', stroke: 'rgb(13 12 36 / 0.85)', strokeWidth: 5 }}>
+        <text key={i} x={X(n.x)} y={Y(n.y)} fill={n.tone ? TONES[n.tone] : INK} opacity={n.opacity} fontSize={26} fontWeight={700} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: FONT, paintOrder: 'stroke', stroke: P.halo, strokeWidth: 5 }}>
           {n.text}
         </text>
       ))}

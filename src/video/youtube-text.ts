@@ -60,6 +60,8 @@ interface Video {
   tags?: string[];
   /** An exam question video: its source and licence, and the lesson it practises. */
   exam?: ExamSource;
+  /** Credit lines for material made by others (3D models under CC BY, say). */
+  credits?: string[];
 }
 
 export interface YoutubeFields {
@@ -84,6 +86,7 @@ export function youtubeFields(x: Video, chapters: Array<{ title: string; t: numb
     ...question,
     x.summary,
     ...(x.exam ? ['', `Source: ${x.exam.source}. ${x.exam.licence}.${x.exam.url ? ` ${x.exam.url}` : ''}`] : []),
+    ...(x.credits?.length ? ['', ...x.credits] : []),
     ...(unit || course ? ['', ...(unit ? [`Topic: ${unit.title}`] : []), ...(course ? [`Level: ${levelOf(course, grade)}`] : [])] : []),
     ...(chapters ? ['', 'Chapters', ...chapters.map((c) => `${clock(c.t)} ${c.title}`)] : []),
     '',

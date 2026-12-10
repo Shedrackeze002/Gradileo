@@ -40,7 +40,7 @@ export function QuestionView({ item, responses, onChange, result, locked, showAn
     <div className="space-y-5" data-question="">
       {header}
       <div className="flex items-start gap-3">
-        <Markdown md={item.prompt} className="min-w-0 flex-1 text-[1.0625rem] leading-[1.65]" sanitize={item.id.startsWith('custom:')} />
+        <Markdown md={item.prompt} className="min-w-0 flex-1 text-[1.0625rem] leading-[1.65] lg:[.focus-scale_&]:text-[1.25rem]" sanitize={item.id.startsWith('custom:')} />
         {item.calculator && (
           <span className="mt-1 hidden shrink-0 items-center gap-1 rounded-full bg-surface-2 px-2 py-1 text-xs text-ink-3 sm:inline-flex" title="A calculator is appropriate for this question">
             <Calculator className="h-3.5 w-3.5" /> Calculator
@@ -170,7 +170,7 @@ function PartInput({
         <CanvasAnswer text={value} onText={onChange} canvas={canvas} onCanvas={onCanvas} placeholder="Write your answer. Explain your reasoning in full sentences." />
       ) : (
         <textarea
-          className="input min-h-[8.75rem] leading-relaxed"
+          className="input min-h-[8.75rem] leading-relaxed lg:[.focus-scale_&]:text-[1.125rem]"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder="Write your answer. Explain your reasoning in full sentences."
@@ -186,7 +186,7 @@ function PartInput({
         );
       break;
     case 'text':
-      input = <input className="input h-12" value={value} disabled={locked} onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && onEnter?.()} placeholder={part.placeholder ?? 'Your answer'} />;
+      input = <input className="input h-12 lg:[.focus-scale_&]:h-14 lg:[.focus-scale_&]:text-[1.125rem]" value={value} disabled={locked} onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && onEnter?.()} placeholder={part.placeholder ?? 'Your answer'} />;
       break;
     case 'formula':
       input = <FormulaInput value={value} onChange={onChange} disabled={locked} status={status} placeholder={part.placeholder} onEnter={onEnter} autoFocus={autoFocus} />;
@@ -297,7 +297,7 @@ function ChoiceList({
               {showGood ? <Check className="h-3.5 w-3.5" /> : showWrong ? <X className="h-3.5 w-3.5" /> : String.fromCharCode(65 + i)}
             </span>
             <span className="min-w-0 flex-1">
-              {c.md && <Markdown md={c.md} inline className="text-[0.96875rem] leading-relaxed" />}
+              {c.md && <Markdown md={c.md} inline className="text-[0.96875rem] leading-relaxed lg:[.focus-scale_&]:text-[1.125rem]" />}
               {c.figure && <Figure fig={c.figure} compact className="mt-1 border-0 p-0" />}
             </span>
           </button>

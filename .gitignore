@@ -22,3 +22,6 @@ video/.cache/
 # Cloudflare Wrangler state, and the GitHub Pages redirect (scripts/pages-redirect.mjs)
 .wrangler/
 pages-redirect/
+
+# Detailed 3D models for video worlds (CC BY, fetched by hand; see video/assets/README.md)
+video/assets/models/

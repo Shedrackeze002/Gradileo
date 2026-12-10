@@ -45,7 +45,9 @@ export function speechText(say: string): string {
   // "synecdoche" comes out "scenic-dodge" and "litotes" "LIT-oats". Owen's "pararhyme" loses
   // its second "r" ("para-hime"). A news report's "five Ws" comes out "five W-tecas", so it is
   // said "double-yous". "Modulo" comes out "majulo", so it is spelled "mod-yoo-low". The physicist
-  // Michelson comes out "Mitchelson", so the name is spelled with a "k".
+  // Michelson comes out "Mitchelson", so the name is spelled with a "k". The names in Sophocles'
+  // Antigone come out wrong ("Antagon", "He man", "Terezia's", "Adiocals and pollinators",
+  // "Eurydus", "Edapis"), and Jean Anouilh is "Anil", so they are spelled as they sound.
   return words
     .replace(/\bWs\b/g, 'double-yous')
     .replace(/\b([Mm])odulo\b/g, '$1od-yoo-low')
@@ -78,6 +80,15 @@ export function speechText(say: string): string {
     .replace(/\b([Dd])iegetic\b/g, '$1ye-a-jettic')
     .replace(/\bLaertes\b/g, 'Lay-air-teez')
     .replace(/\bFortinbras\b/g, 'Fortin-brass')
+    .replace(/\bAntigone\b/g, 'Ann-tig-uh-nee')
+    .replace(/\bIsmene\b/g, 'Iss-mee-nee')
+    .replace(/\bHaemon\b/g, 'Hee-mon')
+    .replace(/\bTeiresias\b/g, 'Ty-ree-see-us')
+    .replace(/\bEteocles\b/g, 'Eh-tee-oh-kleez')
+    .replace(/\bPolyneices\b/g, 'Polly-nye-seez')
+    .replace(/\bEurydice\b/g, 'Yoo-rid-iss-ee')
+    .replace(/\bOedipus\b/g, 'Ee-dih-pus')
+    .replace(/\bAnouilh\b/g, 'Ah-noo-ee')
     .replace(/\bquietus\b/g, 'kwy-ee-tus')
     .replace(/\bToulmin\b/g, 'Tool-min')
     .replace(/\bHoratian\b/g, 'Horayshan')

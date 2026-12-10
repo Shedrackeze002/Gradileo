@@ -136,7 +136,10 @@ items ship or decisions change.
 - Homework, quiz, exam and practice screens grow with a large display (owner, 29 Nov 2026): on a
   wide monitor the text, answer boxes, buttons, figures and the column itself scale up to twice
   their size (owner approved the larger samples the same day), the question numbers wrap so all
-  of them show, and phones, tablets and laptops keep their usual size.
+  of them show. 5 Dec 2026: a student's exam on a Windows monitor at display scaling (about 1355
+  CSS pixels wide) was still at the normal size, so from 1024 pixels wide the screen now grows
+  sooner (about 20px text on a laptop) and the question, options and answer box are larger; phones
+  and tablets keep their usual size.
 - Adding questions to an assignment with Draft with AI (owner, 29 Nov 2026): when the work
   already has questions, "Add to them" is now the choice it starts on, the AI is shown the
   questions already there and told not to repeat them, and any question it writes that copies
@@ -160,6 +163,11 @@ items ship or decisions change.
   questions, suggested marks, report cards and class analyses then go to that service, billed to
   them, with up to 500 questions a draft and no hourly limits. The key is tested before it is
   saved, stored encrypted in `teacher_ai_keys` and never shown again (only its last characters).
+- Filtering marked work (5 December 2026, the owner's request): the list of questions on a marked
+  attempt, on the teacher's marking page and in the student's own review, has All, Incorrect and
+  Correct tabs with counts (and Needs grading while written answers wait for a mark), so the wrong
+  answers can be reviewed on their own. Partly correct answers count as incorrect, and the question
+  numbers stay as they were.
 
 ## Next, in order
 
@@ -455,6 +463,17 @@ items ship or decisions change.
      in the project's shared folder. A scheduled check runs it every three hours, logs each new
      comment in the viewer-requests log and drafts a reply with links to matching videos for the
      owner; nothing is posted on YouTube without the owner's yes.
+   - Built (5 and 6 December 2026, the owner's rule that a viewer asking for a new comparison gets
+     a new video): two Physics 12 videos for a truck driver's requests, `p30-1-3-c` (semi against
+     semi, loaded and empty) and `p30-1-3-d` (two empty semis head on at 65 mph each, with the
+     crash force rising and falling as `collision(…, { pulse: true })` and a force-time graph in
+     meganewtons). Both say on screen that they are general physics, not a reconstruction of any
+     real crash.
+   - Built (9 December 2026, a viewer's request under the Love and Relationships video): lesson
+     `ex-15-5`, Sophocles' *Antigone*, in More English Topics' world literature unit (filed in US
+     English 9 and 10), with its two skills (`ex-antigone-plot`, `ex-antigone-themes`) and a
+     paper-style video. Quotations come from R. C. Jebb's 1891 translation, which is in the public
+     domain.
    - To do, when the first non-maths videos go up (after the maths): change the channel
      description so it covers every subject. Lead with a line that stays true as subjects are
      added ("Gradileo explainer videos for Grades 5 to 12", then what each video does and how it
@@ -2184,6 +2203,14 @@ items ship or decisions change.
   3. Done: the owner renamed the GitHub repository to Gradileo, and the repository path in the
      code follows. GitHub Pages does not redirect the old project address, so the old
      github.io/EduCore links no longer open; gradileo.com is the only address.
+  4. Built (10 December 2026): deploys without GitHub Actions. GitHub locked Actions on the
+     owner's account over billing on 8 December (it accepts no prepaid card), so Cloudflare Workers
+     Builds now builds and deploys every merge into `main` (`scripts/cloudflare-build.sh`, free
+     up to 3,000 build minutes a month) and then runs `scripts/deploy-backend.mjs`, which applies
+     new migrations and redeploys changed Edge Functions. A database job calls the build's deploy
+     hook every morning so lesson pages pick up new YouTube uploads. The Actions workflows run only
+     by hand now; checks run in the Claude session before each merge. Still by hand without
+     Actions: the tutor voice recordings and the monthly Search Console report.
 - Email: done. admin@gradileo.com forwards to the owner's inbox through Cloudflare Email Routing,
   set up by the *Set up email* workflow (docs/SETUP.md 3.3; gradileo.com's MX and SPF records
   point to Cloudflare). More addresses are a line in `scripts/cloudflare-email.mjs`.

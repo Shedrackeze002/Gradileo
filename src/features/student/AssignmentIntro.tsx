@@ -14,7 +14,7 @@ import { ReviewList } from '@/components/question/ReviewList.tsx';
 import { MasterySwatch } from '@/components/mastery/Mastery.tsx';
 import { dueLabel, fmtDateTime } from '@/lib/dates.ts';
 import { VideoEmbed } from '../lessons/LessonBlocks.tsx';
-import { bestSubmission, heldUntilDue, itemCount, percentTone, resultsVisible } from '../shared/derive.ts';
+import { bestSubmission, heldUntilDue, itemCount, percentTone, shownSubmission } from '../shared/derive.ts';
 import { TypeIcon } from '../shared/TypeIcon.tsx';
 import { cn } from '@/lib/cn.ts';
 
@@ -40,7 +40,8 @@ export default function AssignmentIntro() {
   const attemptsLeft = as.settings.attempts ? as.settings.attempts - used : Infinity;
   const due = dueLabel(as.dueAt);
   const closed = !!as.dueAt && new Date(as.dueAt) < new Date() && !as.allowLate;
-  const visible = resultsVisible(as);
+  // Held results stay hidden until the due date unless the teacher has returned the attempt.
+  const shown = shownSubmission(as, mine);
   const qType = isQuestionType(as.type);
   const lesson = as.content.lessonId ? lessonById(as.content.lessonId) : undefined;
 
@@ -65,10 +66,18 @@ export default function AssignmentIntro() {
         eyebrow={TYPE_LABEL[as.type]}
         title={as.title}
         subtitle={
-          <span className={cn(due.tone === 'overdue' ? 'text-bad-ink' : due.tone === 'urgent' ? 'text-warn-ink' : '')}>
-            {/* "Due today at 3:00 PM · Fri, Nov 13 at 3:00 PM" adds the date; "Due Fri, Nov 13" would only repeat it. */}
-            {as.dueAt && !/today|tomorrow|Overdue|Was due/.test(due.text) ? `Due ${fmtDateTime(as.dueAt)}` : `${due.text}${as.dueAt ? ` · ${fmtDateTime(as.dueAt)}` : ''}`}
-          </span>
+          best ? (
+            // Handed in: the due date is only for reference, so it is never shown as overdue.
+            <span>
+              {as.dueAt ? `${new Date(as.dueAt) < new Date() ? 'Was due' : 'Due'} ${fmtDateTime(as.dueAt)} · ` : ''}
+              {best.late ? 'Submitted late' : 'Submitted'}
+            </span>
+          ) : (
+            <span className={cn(due.tone === 'overdue' ? 'text-bad-ink' : due.tone === 'urgent' ? 'text-warn-ink' : '')}>
+              {/* "Due today at 3:00 PM · Fri, Nov 13 at 3:00 PM" adds the date; "Due Fri, Nov 13" would only repeat it. */}
+              {as.dueAt && !/today|tomorrow|Overdue|Was due/.test(due.text) ? `Due ${fmtDateTime(as.dueAt)}` : `${due.text}${as.dueAt ? ` · ${fmtDateTime(as.dueAt)}` : ''}`}
+            </span>
+          )
         }
       />
 
@@ -142,10 +151,10 @@ export default function AssignmentIntro() {
               <div className="rounded-xl bg-surface-2 p-3">
                 <div className="text-xs text-ink-3">{qType ? 'Your best result' : 'Status'}</div>
                 {qType ? (
-                  visible ? (
+                  shown ? (
                     <div className="mt-1 flex items-baseline gap-2">
-                      <span className="font-display text-3xl font-semibold">{best.percent !== null ? `${Math.round(best.percent)}%` : '—'}</span>
-                      <Badge tone={percentTone(best.percent)}>{best.pendingManual ? 'Partly graded' : best.late ? 'Late' : 'Submitted'}</Badge>
+                      <span className="font-display text-3xl font-semibold">{shown.percent !== null ? `${Math.round(shown.percent)}%` : '—'}</span>
+                      <Badge tone={percentTone(shown.percent)}>{shown.pendingManual ? 'Partly graded' : shown.status === 'returned' ? 'Returned' : shown.late ? 'Late' : 'Submitted'}</Badge>
                     </div>
                   ) : (
                     <div className="mt-1 text-sm text-ink-2">Submitted {fmtDateTime(best.submittedAt)}. Results appear after the due date.</div>
@@ -195,24 +204,24 @@ export default function AssignmentIntro() {
         </Card>
       </div>
 
-      {best && qType && visible && (
+      {shown && qType && (
         <div className="mt-6 space-y-4">
-          {best.feedback && (
+          {shown.feedback && (
             <Card className="border-info/30">
               <CardBody>
                 <div className="text-sm font-semibold text-info-ink">Feedback from your teacher</div>
-                <p className="mt-1 text-ink-2">{best.feedback}</p>
+                <p className="mt-1 text-ink-2">{shown.feedback}</p>
               </CardBody>
             </Card>
           )}
-          {best.masteryChanges && best.masteryChanges.some((c) => c.after !== c.before) && (
+          {shown.masteryChanges && shown.masteryChanges.some((c) => c.after !== c.before) && (
             <Card>
               <CardBody>
                 <div className="mb-3 flex items-center gap-2 font-semibold">
                   <TrendingUp className="h-5 w-5 text-good" /> Mastery changes
                 </div>
                 <div className="grid gap-2 sm:grid-cols-2">
-                  {best.masteryChanges
+                  {shown.masteryChanges
                     .filter((c) => c.after !== c.before)
                     .map((c) => (
                       <div key={c.skillId} className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2 text-sm">
@@ -233,7 +242,7 @@ export default function AssignmentIntro() {
               {review ? 'Hide' : 'Show'}
             </Button>
           </div>
-          {review && <ReviewList items={best.items} responses={best.responses} content={as.content} assignmentId={as.id} showSolutions={as.settings.showSolutions} />}
+          {review && <ReviewList items={shown.items} responses={shown.responses} content={as.content} assignmentId={as.id} showSolutions={as.settings.showSolutions} />}
         </div>
       )}
     </div>

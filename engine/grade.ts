@@ -11,6 +11,7 @@ import {
   evaluate,
   parseEquation,
   parseExpr,
+  normalizeInput,
   splitPoint,
   unparen,
   variablesOf,
@@ -35,23 +36,33 @@ export interface PartResult {
   message?: string;
   /** True when the answer was unreadable; UI should let the student fix it without penalty. */
   invalid?: boolean;
+  /**
+   * The share of the marks a wrong answer still earns, 0..1: one coordinate of a point right, or some
+   * of the values of a list. A correct answer always earns 1 and an answer without it earns 0.
+   */
+  credit?: number;
 }
 
 export interface ItemResult {
   correct: boolean;
-  /** Fraction of parts correct, 0..1. */
+  /** The share of the marks earned, 0..1: each part counts equally, and a part can be partly right. */
   score: number;
   parts: PartResult[];
 }
 
 const ok = (message?: string): PartResult => ({ correct: true, message });
 const no = (message?: string): PartResult => ({ correct: false, message });
+/** A wrong answer that is partly right; `credit` is the share of the marks it earns. */
+const some = (credit: number, message?: string): PartResult => (credit > 0 ? { correct: false, message, credit: Math.min(1, credit) } : no(message));
+/** Credit for a list of answers: each right one earns its share, and each wrong one takes a share back, so listing everything earns nothing. */
+const listCredit = (right: number, wrong: number, wanted: number) => (wanted > 0 ? Math.max(0, right - wrong) / wanted : 0);
 const invalid = (message: string): PartResult => ({ correct: false, invalid: true, message });
 
 export function gradeItem(item: Item, responses: string[]): ItemResult {
   const parts = item.parts.map((p, i) => gradePart(p.answer, responses[i] ?? ''));
   const nCorrect = parts.filter((p) => p.correct).length;
-  return { correct: nCorrect === parts.length, score: parts.length ? nCorrect / parts.length : 0, parts };
+  const earned = parts.reduce((sum, p) => sum + (p.correct ? 1 : Math.max(0, Math.min(1, p.credit ?? 0))), 0);
+  return { correct: nCorrect === parts.length, score: parts.length ? earned / parts.length : 0, parts };
 }
 
 export function gradePart(spec: AnswerSpec, raw: string): PartResult {
@@ -69,9 +80,10 @@ export function gradePart(spec: AnswerSpec, raw: string): PartResult {
         if (same) return ok();
         const missing = [...want].filter((c) => !picked.has(c)).length;
         const extra = [...picked].filter((c) => !want.has(c)).length;
-        if (missing && !extra) return no('Close — at least one correct choice is missing.');
-        if (extra && !missing) return no('Close — you selected a choice that does not belong.');
-        return no();
+        const credit = listCredit(want.size - missing, extra, want.size);
+        if (missing && !extra) return some(credit, 'Close — at least one correct choice is missing.');
+        if (extra && !missing) return some(credit, 'Close — you selected a choice that does not belong.');
+        return some(credit);
       }
       case 'order': {
         const got = response.split(',');
@@ -84,7 +96,10 @@ export function gradePart(spec: AnswerSpec, raw: string): PartResult {
           const t = s.trim().replace(/\s+/g, ' ').replace(/[‘’ʼ`]/g, "'").replace(/[“”]/g, '"');
           return spec.caseSensitive ? t : t.toLowerCase();
         };
-        return spec.accepted.some((a) => norm(a) === norm(response)) ? ok() : no();
+        if (spec.accepted.some((a) => norm(a) === norm(response))) return ok();
+        // A number or a point kept as text, as Draft with AI and teachers write them ("(2, 2)"),
+        // is compared as maths: "2,2", "( 2 , 2 )", "(4/2, 2.0)" and "(−8, 6)" all match.
+        return gradeMathText(spec.accepted, response);
       }
       case 'numeric':
         return gradeNumeric(spec, response);
@@ -272,9 +287,10 @@ function gradeNumbers(spec: Extract<AnswerSpec, { kind: 'numbers' }>, response: 
     }
   }
   if (!wrong && !unmatched.length) return ok();
-  if (!wrong) return no(unmatched.length === 1 ? 'Close — there is one more answer.' : `Close — there are ${unmatched.length} more answers.`);
-  if (!unmatched.length) return no('One of your answers does not work. Check each one.');
-  return no();
+  const credit = listCredit(spec.values.length - unmatched.length, wrong, spec.values.length);
+  if (!wrong) return some(credit, unmatched.length === 1 ? 'Close — there is one more answer.' : `Close — there are ${unmatched.length} more answers.`);
+  if (!unmatched.length) return some(credit, 'One of your answers does not work. Check each one.');
+  return some(credit);
 }
 
 // ---------------------------------------------------------------------------
@@ -700,9 +716,62 @@ function gradePoint(spec: Extract<AnswerSpec, { kind: 'point' }>, response: stri
   const okY = Math.abs(y.value - spec.y) <= tol;
   if (okX && okY) return ok();
   if (Math.abs(x.value - spec.y) <= tol && Math.abs(y.value - spec.x) <= tol) return no('Check the order: (x, y).');
-  if (okX) return no('The x-coordinate is right; check the y-coordinate.');
-  if (okY) return no('The y-coordinate is right; check the x-coordinate.');
+  if (okX) return some(0.5, 'The x-coordinate is right; check the y-coordinate.');
+  if (okY) return some(0.5, 'The y-coordinate is right; check the x-coordinate.');
   return no();
+}
+
+/**
+ * A text answer read as maths, for an answer key kept as text: `point` when it reads as two
+ * coordinates ("(2, -3)", "2,-3", "2; -3", never an interval such as "[0, 10]"), `number` when it reads as one value ("0.5", "1/2",
+ * "1,000"). Either is null when it does not read that way. With `strict`, letters other than sqrt
+ * and pi are refused, so an answer key such as "5 km" or "x = 2" is still matched only as written.
+ */
+export function mathTextValues(raw: string, strict: boolean): { point: [number, number] | null; number: number | null } {
+  const none = { point: null, number: null };
+  const s = normalizeInput(plainLatex(raw.replace(/\$/g, ''))).trim();
+  if (!s) return none;
+  if (strict && /[a-z]/i.test(s.replace(/sqrt|pi/gi, ''))) return none;
+  const read = (x: string) => {
+    try {
+      return parseNumber(x, true)?.value ?? null;
+    } catch {
+      return null;
+    }
+  };
+  // Square brackets make an interval such as [0, 10], which is not a point.
+  const parts = /[[\]]/.test(raw) ? null : splitPoint(s);
+  const x = parts ? read(parts[0]) : null;
+  const y = parts ? read(parts[1]) : null;
+  const point: [number, number] | null = x !== null && y !== null ? [x, y] : null;
+  // "1,000" is a number in an answer key, though a student's "2,200" may be the point (2, 200).
+  return { point: strict && GROUPED.test(s) ? null : point, number: read(s) };
+}
+
+/** Simple LaTeX an answer key may hold: \\frac{1}{2}, \\sqrt{3}, \\pi, \\left( \\right). */
+function plainLatex(s: string): string {
+  let t = s.replace(/\\left|\\right|\\,|\\!|\\ /g, '').replace(/\\pi\b/g, 'pi').replace(/\\cdot|\\times/g, '*');
+  for (let i = 0; i < 4; i++) t = t.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '(($1)/($2))').replace(/\\sqrt\{([^{}]*)\}/g, 'sqrt($1)');
+  return t;
+}
+
+function gradeMathText(accepted: string[], response: string): PartResult {
+  const got = mathTextValues(response, false);
+  const near = (a: number, b: number) => approxEqual(a, b, 1e-9, 1e-9);
+  let swapped = false;
+  let half: PartResult | null = null;
+  for (const a of accepted) {
+    const want = mathTextValues(a, true);
+    if (want.point && got.point) {
+      const okX = near(want.point[0], got.point[0]);
+      const okY = near(want.point[1], got.point[1]);
+      if (okX && okY) return ok();
+      if (near(want.point[0], got.point[1]) && near(want.point[1], got.point[0])) swapped = true;
+      else if (okX) half ??= some(0.5, 'The x-coordinate is right; check the y-coordinate.');
+      else if (okY) half ??= some(0.5, 'The y-coordinate is right; check the x-coordinate.');
+    } else if (want.number !== null && got.number !== null && near(want.number, got.number)) return ok();
+  }
+  return swapped ? no('Check the order: (x, y).') : (half ?? no());
 }
 
 export function parseGraphResponse(response: string): Array<[number, number]> | null {
@@ -741,7 +810,8 @@ function gradeGraphPoints(points: Array<[number, number]>, response: string): Pa
   const want = new Set(points.map(key));
   const got = new Set(pts.map(key));
   if (want.size === got.size && [...want].every((k) => got.has(k))) return ok();
-  return no(got.size !== want.size ? `Plot exactly ${want.size} point${want.size === 1 ? '' : 's'}.` : undefined);
+  const right = [...got].filter((k) => want.has(k)).length;
+  return some(listCredit(right, got.size - right, want.size), got.size !== want.size ? `Plot exactly ${want.size} point${want.size === 1 ? '' : 's'}.` : undefined);
 }
 
 // ---------------------------------------------------------------------------

@@ -44,6 +44,12 @@ Options: `--voice af_heart` (a Kokoro voice), `--speed 1`, `--fps 30`, `--no-qa`
 cached by line, so changing one line re-voices only that line. A three-minute video takes a few
 minutes to render on four cores; frames where nothing moves are drawn once and reused.
 
+A video with a 3D `world` (below) is much slower, about 3 seconds for each moving frame, because
+the browser draws WebGL on the CPU. `--parts 3` splits the frames into three parts, renders each
+in a browser of its own at the same time and joins them, so the 10:51 empty semis video
+(p30-1-3-d) took 46 minutes instead of about two hours. Keep each run under the two hours a
+background task may take.
+
 ## Narration
 
 The voice is Kokoro (82M parameters, Apache 2.0), which runs on the CPU, so narration costs
@@ -139,7 +145,10 @@ See `src/video/script.ts` for every element and option. In short:
   standard deviations, each a part by its id, with a percent label that `labelAt` can move).
 
 - `motion` (`src/video/motion.ts`) is for physics, and for anything that has to be seen moving:
-  blocks, carts and balls on straight tracks, moved by the forces drawn on them. A clip is a list
+  blocks, carts, balls and trucks on straight tracks, moved by the forces drawn on them (a
+  `truck` is a semi, 18 m long unless given a `width`, facing the way it starts moving; its cab
+  crumples by as much as a collision's `squeeze` presses into it, so `squeeze: 1.5` at a closing
+  speed of 30 m/s makes a crash of 0.1 s; `p30-1-3-c` is the example). A clip is a list
   of phases; in each phase the forces listed act, every body accelerates at a = F ÷ m, and the
   arrows, velocities, strobe marks, momentum bars and graph all come from that one calculation, so
   the picture cannot disagree with the physics. A line plays a clip while the narrator speaks
@@ -150,7 +159,10 @@ See `src/video/script.ts` for every element and option. In short:
   a force with `resist` is friction (it stops with the body). `collision(a, b, …)` gives the three
   phases of a collision (approach, touch, after) with the equal and opposite forces that change
   the velocities, so momentum is conserved by the forces, not typed in (`type: 'stick'` or
-  `'bounce'`; `restitution: 0.5` makes a bounce that parts at half the closing speed). Showing
+  `'bounce'`; `restitution: 0.5` makes a bounce that parts at half the closing speed; `pulse: true`
+  makes the force rise from zero to a peak half way through the touch and fall back, as in a real
+  crash, in two phases with the same impulse, so the arrows grow and shrink together and a
+  force-time graph is a triangle; `p30-1-3-d` is the example). Showing
   the element shows
   the tracks and bodies; its parts add `velocity`, `readout` (acceleration), `net` (net force),
   `strobe`, `clock`, `graph` (velocity against time, drawing itself, or distance against time
@@ -167,7 +179,8 @@ See `src/video/script.ts` for every element and option. In short:
   to a peak and falls again takes two phases), and `graph: { y: 'impulse', of: ['cart'], seconds,
   max, force: 'Push' }` draws the force against time as it acts: the area under the line fills in
   and the impulse so far is written over it (`ms: true` numbers the time axis in milliseconds,
-  for a collision played with `slow`). That graph and the momentum bars fit together in an
+  for a collision played with `slow`; a force of a million newtons or more is numbered in
+  meganewtons, MN). That graph and the momentum bars fit together in an
   element 560 px high. Two bodies with the same label get bars with the same name, so name them
   A and B when their bars are compared. The
   displacement's label sits beside its arrow, so leave about 300 px of track free on one side.
@@ -1226,6 +1239,18 @@ See `src/video/script.ts` for every element and option. In short:
   Maths is not shrunk to fit its column, so a long line in the right column of a split scene can
   run past the edge: narrow `leftWidth`, split the line or use a smaller size. A figure squeezed
   narrower than it would like keeps its text size, so check that its labels still fit their cells.
+
+### 3D worlds
+
+The `world` element (src/video/world/) draws a realistic 3D scene with three.js: a road through
+hills and trees, two semis in each lane and the crash between them, worked out from the forces in
+`crash.ts` (reduced mass, a force that rises and falls, crush, braking before contact, a skid
+after). A clip is a list of shots, each with its own camera, pace (slow motion) and optional
+follow of one truck, and the overlays (speed tags, force arrows and labels, the force graph,
+momentum or energy bars, a clock) are parts revealed like any other element's. The trucks are
+built from simple shapes unless the detailed models in `video/assets/models/` are there; they are
+not in the repository, so see `video/assets/README.md` for where to fetch them. A video that uses
+a model must list the model's `credit` in its `credits`, which go into the YouTube description.
 
 ## Videos about Gradileo itself
 

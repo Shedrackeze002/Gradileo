@@ -14,6 +14,7 @@ import { courseOfLesson, lessonById, unitById } from '@engine/curriculum/index.t
 import { sceneElements, type Explainer } from '../script.ts';
 import { stateAt, type Timeline } from '../timeline.ts';
 import { loadShots } from './Screen.tsx';
+import { prepareWorld } from '../world/semis.ts';
 import { fullScene, Stage, Thumbnail } from './Stage.tsx';
 
 export interface StageApi {
@@ -39,6 +40,8 @@ async function script(id: string): Promise<Explainer> {
   const x = (await modules[path]()).default;
   // Pictures of the app are loaded before any frame that shows them.
   await loadShots(x.scenes.flatMap(sceneElements).flatMap((e) => (e.kind === 'screen' ? [e.shot] : [])));
+  // A 3D world builds its road and loads its truck models before any frame.
+  if (x.scenes.flatMap(sceneElements).some((e) => e.kind === 'world')) await prepareWorld();
   return x;
 }
 

@@ -18,6 +18,7 @@ export type { MotionPath };
 import { checkAtoms } from './atoms.ts';
 import { checkMolecules } from './molecules.ts';
 import { checkScatter } from './scatter.ts';
+import { MODELS } from './world/models.ts';
 
 /** The name on every frame, thumbnail and YouTube description. */
 export const BRAND = 'Gradileo';
@@ -228,10 +229,14 @@ export interface ScreenEl {
   height?: number;
 }
 
-/** A body in a motion element: a block that slides, a cart that rolls or a ball. */
+/**
+ * A body in a motion element: a block that slides, a cart that rolls, a ball, or a truck (a semi:
+ * a tractor unit pulling a box trailer). A truck faces the way it starts moving (right when it
+ * starts at rest), and its cab crumples by as much as a body it hits squeezes into it.
+ */
 export interface MotionBody {
   id: string;
-  shape: 'block' | 'cart' | 'ball';
+  shape: 'block' | 'cart' | 'ball' | 'truck';
   /** Mass in kilograms: it sets the acceleration a force gives, and the momentum. */
   mass: number;
   /** What is written on the body ("2 kg" from its mass otherwise). */
@@ -240,7 +245,7 @@ export interface MotionBody {
   x: number;
   /** Its starting velocity in metres per second (to the right is positive); at rest otherwise. */
   v?: number;
-  /** Its length in metres (0.9 for a block, 1.1 for a cart, 0.6 for a ball). */
+  /** Its length in metres (0.9 for a block, 1.1 for a cart, 0.6 for a ball, 18 for a truck). */
   width?: number;
   tone?: Tone;
   /** The track it is on, counted from the top (0 by default). */
@@ -3493,7 +3498,76 @@ export interface ArtEl {
   height?: number;
 }
 
-export type El = TitleEl | TextEl | QuoteEl | MathEl | BulletsEl | CalloutEl | TableEl | TriangleEl | SimilarEl | DiagramEl | CalcEl | TryEl | ScreenEl | MotionEl | ParticlesEl | WaveEl | RipplesEl | RaysEl | CircuitEl | FlightEl | RampEl | ForcesEl | GravityEl | ChargesEl | MagnetsEl | InductionEl | TransformerEl | PowerlineEl | LightEl | OpticsEl | PhotonsEl | MatterEl | CathodeEl | AlphasEl | LevelsEl | NucleusEl | RadiationEl | HalflifeEl | ReactionEl | CircleEl | AtomsEl | MoleculesEl | ScatterEl | HeadlineEl | CardsEl | BarsEl | StepEl | ArtEl;
+/** What a 3D world can draw over its picture, each shown on its own (`show: 'sim.graph'`). */
+export const WORLD_PARTS = ['velocity', 'forces', 'graph', 'clock', 'bars', 'total', 'energy', 'labels'] as const;
+
+/** A camera in a 3D world: where it stands and what it looks at, in metres, and its field of view in degrees. */
+export interface WorldCam {
+  at: [x: number, y: number, z: number];
+  look: [x: number, y: number, z: number];
+  fov?: number;
+}
+
+/** One shot of a 3D world's clip: a stretch of video with its own camera move and pace of time. */
+export interface WorldShot {
+  /** Seconds of video. */
+  dur: number;
+  /** Seconds of the model's time per second of video: 1 is real time, 0.04 is 25 times slower, 0 holds still (1 by default). */
+  speed?: number;
+  /** Change the pace smoothly to this by the end of the shot. */
+  speedTo?: number;
+  /** The camera at the start, and (eased) at the end of the shot. */
+  cam: WorldCam;
+  camTo?: WorldCam;
+  /** Measure the camera's x from this truck's front, so it rides along with it. */
+  follow?: string;
+}
+
+/**
+ * A realistic 3D scene drawn with three.js (src/video/world/), for a motion that is easier to
+ * believe in 3D than in a diagram: two semis meeting head on. The scene is the physics of a
+ * collision worked out from the forces (each truck's mass and speed, the force rising and falling
+ * while the fronts crush); each clip starts at a moment of that model (`from`, seconds from first
+ * contact) and is cut into shots with their own camera and pace of time.
+ */
+export interface WorldEl {
+  kind: 'world';
+  id: string;
+  scene: 'semis';
+  /** The trucks, from left (they drive right) to right; pairs meet head on in their own lane. */
+  trucks: WorldTruck[];
+  /** The total crush of each pair's fronts, in metres (it sets how long the crash lasts). */
+  squeeze: number;
+  /** The most momentum (kg·m/s) or energy (J) the bars show. */
+  momentumMax?: number;
+  energyMax?: number;
+  clips: Record<string, { from: number; phases: WorldShot[] }>;
+  /** The clip and the second of it drawn before any clip plays (the first clip's start by default). */
+  poster?: [clip: string, seconds: number];
+  /** The clip and second the thumbnail shows, when it names this world (the poster by default). */
+  thumb?: [clip: string, seconds: number];
+  height?: number;
+}
+
+export interface WorldTruck {
+  id: string;
+  label: string;
+  /** kg */
+  mass: number;
+  /** m/s, positive to the right */
+  v: number;
+  /** Which model and paint. */
+  model: 'classic' | 'modern';
+  tone: Tone;
+  /** 0 for the near lane, 1 for the far one. */
+  lane?: number;
+  /** Words on the trailer's side. */
+  trailer?: string;
+  /** Brakes at this many m/s² for this many seconds before contact. */
+  brake?: { decel: number; seconds: number };
+}
+
+export type El = TitleEl | TextEl | QuoteEl | MathEl | BulletsEl | CalloutEl | TableEl | TriangleEl | SimilarEl | DiagramEl | CalcEl | TryEl | ScreenEl | MotionEl | ParticlesEl | WaveEl | RipplesEl | RaysEl | CircuitEl | FlightEl | RampEl | ForcesEl | GravityEl | ChargesEl | MagnetsEl | InductionEl | TransformerEl | PowerlineEl | LightEl | OpticsEl | PhotonsEl | MatterEl | CathodeEl | AlphasEl | LevelsEl | NucleusEl | RadiationEl | HalflifeEl | ReactionEl | CircleEl | AtomsEl | MoleculesEl | ScatterEl | HeadlineEl | CardsEl | BarsEl | StepEl | ArtEl | WorldEl;
 
 export interface Line {
   /** What the narrator says, written as it should be spoken. */
@@ -3551,6 +3625,11 @@ export interface Explainer {
   thumbnail?: string | false;
   /** One or two sentences for the YouTube description. */
   summary: string;
+  /**
+   * Credit lines for material made by others, for the YouTube description: a 3D world drawing a
+   * detailed model (src/video/world/models.ts) must carry that model's `credit`.
+   */
+  credits?: string[];
   /**
    * An exam or quiz question video (roadmap item 11): the question it solves, where the question
    * comes from and under what licence, and the lesson it practises. Its header reads "Exam
@@ -3633,6 +3712,22 @@ export function captionOf(l: Line): string {
 }
 
 /** Problems with a motion element: unknown bodies, forces that do not balance vertically. */
+/** Problems with a 3D world's trucks and clips. */
+export function checkWorld(e: WorldEl): string[] {
+  const problems: string[] = [];
+  const lanes = new Map<number, WorldTruck[]>();
+  for (const t of e.trucks) lanes.set(t.lane ?? 0, [...(lanes.get(t.lane ?? 0) ?? []), t]);
+  for (const [lane, ts] of lanes) {
+    if (ts.length !== 2) problems.push(`lane ${lane} needs two trucks, one driving each way.`);
+    else if (!(ts[0].v > 0 && ts[1].v < 0)) problems.push(`in lane ${lane} the first truck must drive right (v > 0) and the second left (v < 0).`);
+  }
+  if (!(e.squeeze > 0)) problems.push('the fronts must crush some distance (`squeeze` > 0).');
+  if (!Object.keys(e.clips).length) problems.push('it has no clips.');
+  for (const [name, c] of Object.entries(e.clips)) if (!c.phases.length || c.phases.some((p) => !(p.dur > 0))) problems.push(`clip "${name}" needs shots that each last some time.`);
+  if (e.poster && !e.clips[e.poster[0]]) problems.push(`the poster clip "${e.poster[0]}" is not one of its clips.`);
+  return problems;
+}
+
 export function checkMotion(e: MotionEl): string[] {
   const problems: string[] = [];
   const ids = new Set(e.bodies.map((b) => b.id));
@@ -4916,7 +5011,7 @@ export function checkScript(x: Explainer): string[] {
     const ids = new Set<string>();
     const diagrams = new Map<string, Set<string>>();
     const screens = new Set<string>();
-    const motions = new Map<string, MotionEl | ParticlesEl | AtomsEl | MoleculesEl | ScatterEl | WaveEl | RipplesEl | RaysEl | CircuitEl | FlightEl | RampEl | ForcesEl | GravityEl | ChargesEl | MagnetsEl | InductionEl | TransformerEl | PowerlineEl | LightEl | OpticsEl | PhotonsEl | MatterEl | CathodeEl | AlphasEl | LevelsEl | NucleusEl | RadiationEl | HalflifeEl | ReactionEl | CircleEl>();
+    const motions = new Map<string, WorldEl | MotionEl | ParticlesEl | AtomsEl | MoleculesEl | ScatterEl | WaveEl | RipplesEl | RaysEl | CircuitEl | FlightEl | RampEl | ForcesEl | GravityEl | ChargesEl | MagnetsEl | InductionEl | TransformerEl | PowerlineEl | LightEl | OpticsEl | PhotonsEl | MatterEl | CathodeEl | AlphasEl | LevelsEl | NucleusEl | RadiationEl | HalflifeEl | ReactionEl | CircleEl>();
     for (const e of sceneElements(s)) {
       if (ids.has(e.id)) problems.push(`Scene ${si + 1}: the id "${e.id}" is used twice.`);
       ids.add(e.id);
@@ -4935,6 +5030,16 @@ export function checkScript(x: Explainer): string[] {
         diagrams.set(e.id, new Set<string>([...MOTION_PARTS, ...e.bodies.map((b) => b.id)]));
         motions.set(e.id, e);
         problems.push(...checkMotion(e).map((p) => `Scene ${si + 1}: motion "${e.id}": ${p}`));
+      }
+      if (e.kind === 'world') {
+        diagrams.set(e.id, new Set<string>([...WORLD_PARTS, ...e.trucks.map((t) => t.id)]));
+        motions.set(e.id, e);
+        problems.push(...checkWorld(e).map((p) => `Scene ${si + 1}: world "${e.id}": ${p}`));
+        // a detailed model's licence asks for its credit
+        for (const m of new Set(e.trucks.map((t) => t.model))) {
+          const credit = MODELS[m]?.credit;
+          if (credit && !(x.credits ?? []).includes(credit)) problems.push(`Scene ${si + 1}: world "${e.id}": add MODELS.${m}.credit (src/video/world/models.ts) to the video's credits.`);
+        }
       }
       if (e.kind === 'circuit') {
         diagrams.set(e.id, new Set<string>([...CIRCUIT_PARTS, ...e.parts.map((part) => part.id), ...(e.lead ? [e.lead.id] : [])]));

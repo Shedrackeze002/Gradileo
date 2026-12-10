@@ -1,5 +1,5 @@
 /** One frame of an explainer video, drawn from the frame state; and the video's thumbnail. */
-import { BRAND, type AtomsEl, type MoleculesEl, type ScatterEl, type CircleEl, type CircuitEl, type DiagramEl, type El, type Explainer, type FlightEl, type ForcesEl, type GravityEl, type ChargesEl, type MagnetsEl, type InductionEl, type TransformerEl, type PowerlineEl, type LightEl, type OpticsEl, type PhotonsEl, type MatterEl, type CathodeEl, type AlphasEl, type LevelsEl, type NucleusEl, type RadiationEl, type HalflifeEl, type ReactionEl, type MotionEl, type ParticlesEl, type RampEl, type RaysEl, type RipplesEl, type ScreenEl, type TriangleEl, type SimilarEl, type WaveEl } from '../script.ts';
+import { BRAND, type AtomsEl, type MoleculesEl, type ScatterEl, type CircleEl, type CircuitEl, type DiagramEl, type El, type Explainer, type FlightEl, type ForcesEl, type GravityEl, type ChargesEl, type MagnetsEl, type InductionEl, type TransformerEl, type PowerlineEl, type LightEl, type OpticsEl, type PhotonsEl, type MatterEl, type CathodeEl, type AlphasEl, type LevelsEl, type NucleusEl, type RadiationEl, type HalflifeEl, type ReactionEl, type MotionEl, type ParticlesEl, type RampEl, type RaysEl, type RipplesEl, type ScreenEl, type TriangleEl, type SimilarEl, type WaveEl, type WorldEl, sceneElements } from '../script.ts';
 import { fastest, flightAt } from '../flight.ts';
 import { clipSeconds, type ElState, type FrameState } from '../timeline.ts';
 import { CircuitView } from './Circuit.tsx';
@@ -38,6 +38,7 @@ import { rich, TONES } from './tex.ts';
 import { SimilarView, TriangleView } from './Triangle.tsx';
 import { RipplesView } from './Ripples.tsx';
 import { WaveView } from './Wave.tsx';
+import { WorldView } from './World.tsx';
 
 function Logo({ size = 30 }: { size?: number }) {
   return (
@@ -137,6 +138,8 @@ function ElView({ el, st, area, crowded, leftWidth }: { el: El; st: ElState | un
       return <ReactionView el={el} st={st} w={area === 'main' ? BODY : fig.w} h={el.height ?? (crowded ? 380 : 440)} />;
     case 'circle':
       return <CircleView el={el} st={st} w={area === 'main' ? BODY : fig.w} h={el.height ?? (crowded ? 380 : 540)} />;
+    case 'world':
+      return <WorldView el={el} st={st} w={area === 'main' ? BODY : fig.w} h={el.height ?? (crowded ? 380 : 540)} />;
     case 'rays':
       return <RaysView el={el} st={st} w={area === 'main' ? BODY : fig.w} h={el.height ?? (crowded ? 380 : 520)} />;
     case 'wave':
@@ -481,6 +484,27 @@ export function Thumbnail({ x, label }: { x: Explainer; label: string }) {
   const wide = (fig?.kind === 'diagram' && aspect(fig) > 2.4) || (fig?.kind === 'motion' && !tallHill(fig) && !hungMass(fig) && !tallSwing(fig)) || fig?.kind === 'wave' || (fig?.kind === 'flight' && flatFlight(fig)) || ((fig?.kind === 'gravity' || fig?.kind === 'charges' || fig?.kind === 'magnets' || fig?.kind === 'induction') && flatSpace(fig)) || fig?.kind === 'transformer' || fig?.kind === 'powerline' || fig?.kind === 'light' || fig?.kind === 'optics' || fig?.kind === 'photons' || fig?.kind === 'matter' || fig?.kind === 'cathode' || fig?.kind === 'alphas' || fig?.kind === 'levels' || fig?.kind === 'nucleus' || fig?.kind === 'radiation' || fig?.kind === 'halflife' || fig?.kind === 'reaction';
   // A long title takes a smaller size, so it stays clear of the figure.
   const size = fig ? (title.length > 22 ? 76 : 88) : 104;
+  // A 3D world fills the whole thumbnail, held at its poster moment, with the title over it.
+  const world = x.thumbnail ? x.scenes.flatMap(sceneElements).find((e): e is WorldEl => e.kind === 'world' && e.id === x.thumbnail) : undefined;
+  if (world)
+    return (
+      <div className="v-stage">
+        <div style={{ position: 'absolute', inset: 0 }}>
+          <WorldView el={{ ...world, poster: world.thumb ?? world.poster }} st={{ ...FULL, parts: {} }} w={1280} h={720} flat />
+        </div>
+        <div style={{ position: 'absolute', left: 60, top: 54, right: 60 }}>
+          <span className="v-display" style={{ fontSize: 92, fontWeight: 700, lineHeight: 1.02, color: '#fff', textShadow: '0 4px 24px rgba(0,0,0,0.55)' }}>
+            {title}
+          </span>
+        </div>
+        <div style={{ position: 'absolute', left: 60, bottom: 50, display: 'flex', alignItems: 'center', gap: 16, background: 'rgba(245,242,234,0.92)', borderRadius: 18, padding: '10px 20px' }}>
+          <Logo size={48} />
+          <span className="v-display" style={{ fontSize: 34, fontWeight: 700, color: '#1C1A24' }}>
+            {BRAND}
+          </span>
+        </div>
+      </div>
+    );
   return (
     <div className="v-stage">
       {wide && (

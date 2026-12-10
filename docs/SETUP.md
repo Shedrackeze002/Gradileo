@@ -139,14 +139,34 @@ a parent's or guardian's email under **Settings → Email reminders**. The `noti
 emails the parent a six-digit code and what it is for; the parent agrees by giving the student the
 code, and reminders go there once it is typed back.
 
-### 2.7 Deploy the backend from GitHub (optional)
+### 2.7 Deploy the backend automatically (optional)
 
-To apply migrations and deploy functions automatically when `supabase/` or `engine/` changes on
-`main`, add these repository **secrets**: `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_ID` and
-`SUPABASE_DB_PASSWORD`. The **Deploy Supabase backend** workflow skips itself until they exist.
-A scoped access token needs only two permissions on the project: **Connection Pooling** (Read),
-to find the database's pooler address, and **Edge Functions** (Read-write). The workflow does not
-run `supabase link`, which would also need the project's secret API keys.
+`scripts/deploy-backend.mjs` applies the migrations the project has not had yet and redeploys each
+Edge Function whose code changed in git after it was last deployed. Cloudflare's deploy command
+(`scripts/cloudflare-deploy.sh`, section 3.1) applies the migrations before the site goes out, so a
+failed migration stops the deploy, and redeploys the functions after it. It needs the build secret
+`SUPABASE_ACCESS_TOKEN`, a personal access token from [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens)
+(scoped to the project with the **Full access** preset: new tokens start with no permissions).
+Migrations go through Supabase's Management API, so no database password is needed, and each is
+recorded in `supabase_migrations.schema_migrations` as `supabase db push` would record it. The
+project is the one in `.env.production` unless `SUPABASE_PROJECT_ID` is set. Each function is
+bundled in the build with Supabase's own `edge-runtime` program (the bundler the Supabase CLI runs
+in Docker), which `scripts/edge-runtime.mjs` downloads from GitHub's container registry and checks
+against a pinned digest, and is uploaded as an eszip file. Supabase's server-side bundler cannot be
+used instead because it refuses functions over 5 MB, and the engine functions are far larger.
+
+The same script runs from any Linux x64 computer with the token:
+
+```bash
+SUPABASE_ACCESS_TOKEN=… node scripts/deploy-backend.mjs            # only what changed
+SUPABASE_ACCESS_TOKEN=… node scripts/deploy-backend.mjs --all      # every function
+SUPABASE_ACCESS_TOKEN=… node scripts/deploy-backend.mjs --dry-run  # say what would happen
+```
+
+The **Deploy Supabase backend** GitHub workflow (`.github/workflows/supabase.yml`) does the same
+job with the repository secrets `SUPABASE_ACCESS_TOKEN`, `SUPABASE_PROJECT_ID` and
+`SUPABASE_DB_PASSWORD`; Gradileo's own repository cannot use it since GitHub locked Actions on the
+account in December 2026.
 
 ### 2.8 Become the platform administrator
 
@@ -190,26 +210,42 @@ also forward email sent to the domain (3.3).
 
 ### 3.1 Hosting on Cloudflare
 
-The deploy workflow also publishes the site as a Cloudflare Worker that serves the built app
-(`wrangler.jsonc`), once the tests have passed. Cloudflare serves static sites free without a
-bandwidth limit and creates the domain's DNS records and certificates itself.
+Gradileo is a Cloudflare Worker that serves the built app (`wrangler.jsonc`) at gradileo.com.
+Cloudflare serves static sites free without a bandwidth limit and creates the domain's DNS records
+and certificates itself. **Workers Builds**, Cloudflare's own connection to GitHub, builds and
+deploys it after every merge into `main`, free for up to 3,000 build minutes a month, so no
+GitHub Actions minutes are used. The build command is `scripts/cloudflare-build.sh`: it runs the
+unit tests, builds the app for the root of the domain, checks that it is connected to its backend
+and adds the AI tutor's recorded voice. A full build takes about 7 to 12 minutes.
 
 1. Add the domain to Cloudflare (or buy it through Cloudflare Registrar), and change the domain
    names in `wrangler.jsonc` if it is not gradileo.com.
-2. Create an API token (**Manage Account → Account API tokens → Create Token**, custom token)
-   with these permissions, limited to your account and the domain's zone:
-   - Account: **Workers Scripts: Edit** and **Account Settings: Read**
-   - Zone: **Zone: Read** and **Workers Routes: Edit**
-3. In GitHub, add the repository secrets `CLOUDFLARE_API_TOKEN` (the token) and
-   `CLOUDFLARE_ACCOUNT_ID` (shown on the domain's overview page in Cloudflare, and in the
-   dashboard's address).
-4. Merge or re-run the deploy. The *cloudflare* job builds the app for the root of the domain and
-   runs `wrangler deploy`; the site then appears at the domain. To send visitors from a GitHub
-   Pages address to the domain, set `MOVED_TO` in the workflow to the domain
-   (`scripts/pages-redirect.mjs` keeps the page they asked for).
+2. Deploy once (the GitHub deploy workflow, or `npx wrangler deploy` after
+   `bash scripts/cloudflare-build.sh`) so the Worker exists, or create it from the repository in
+   the next step.
+3. In the Cloudflare dashboard open **Workers & Pages → gradileo → Settings → Build** and choose
+   **Connect** next to *Git repository*. Allow the Cloudflare GitHub app to see the repository,
+   then set:
+   - **Branch**: `main`
+   - **Build command**: `bash scripts/cloudflare-build.sh`
+   - **Deploy command**: `bash scripts/cloudflare-deploy.sh` (migrations, then the site, then the
+     Edge Functions)
+   - **Builds for non-production branches**: off (the checks run before a merge instead, and
+     this keeps well inside the free minutes)
+   - **Build variables and secrets**: the secret `SUPABASE_ACCESS_TOKEN` (section 2.7), so the
+     deploy also updates the backend. (`.node-version` picks Node 22, as the checks use.)
+4. Under **Deploy Hooks** on the same page, create a hook for the branch `main` and store its
+   address in Supabase Vault as `gradileo_site_deploy_hook` (SQL editor:
+   `select vault.create_secret('<hook address>', 'gradileo_site_deploy_hook');`). The job
+   `gradileo-rebuild-site` calls it at 05:23 UTC every day, so the public lesson pages show the
+   videos uploaded to YouTube since the last merge.
 5. In Supabase, add the domain to **Authentication → URL Configuration → Redirect URLs**
    (`https://<domain>/**`), and once the site works there, make it the **Site URL**. Set `APP_URL`
    (and `ALLOWED_ORIGINS`, if you restrict it) to the new address.
+
+The GitHub deploy workflow (`.github/workflows/deploy.yml`) can still deploy the same build with
+the repository secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, for a copy of the
+repository whose account can run Actions.
 
 #### Visitor counts (Cloudflare Web Analytics, free)
 
@@ -222,9 +258,9 @@ visitors become students.
    and choose the manual (JavaScript snippet) setup rather than automatic setup.
 2. Copy the `token` value from the snippet it shows (the text between the quotes after
    `"token":`). The token is public by design: every visitor's browser sees it.
-3. In GitHub, add it as the repository **variable** (not secret) `VITE_CF_BEACON_TOKEN`
-   (**Settings → Secrets and variables → Actions → Variables**).
-4. Re-run the deploy, or merge any change. `src/analytics.ts` adds the beacon only on
+3. Add it as the build variable (not secret) `VITE_CF_BEACON_TOKEN` of the Worker's build
+   (**Workers & Pages → gradileo → Settings → Build → Variables and secrets**).
+4. Retry the latest build, or merge any change. `src/analytics.ts` adds the beacon only on
    gradileo.com, so the demo, local development and the tests are never counted.
 
 ### 3.2 GitHub Pages with a custom domain
@@ -313,9 +349,11 @@ the **Tutor voice** workflow (`.github/workflows/tutor-voice.yml`). It builds ea
 as a self-paced student sees them, gets what the tutor says at each step, voices it with Kokoro
 (`video/tools/tutor-voice.ts`, the videos' voice and calm pace) and publishes one MP3 and one
 manifest per lesson as the files of a release per course (`tutor-voice-math10c`, …). The Cloudflare
-deploy copies them into the site at `/tutor/`, and the tutor plays them. Both workflows download the
-files from their public links rather than through the GitHub API, because the run's token has
-1,000 API calls an hour for the whole repository and an API download takes one per file. A lesson without a
+build copies them into the site at `/tutor/` (`scripts/tutor-voice-files.mjs`), and the tutor
+plays them. It lists the files through the GitHub API and downloads them from their public links,
+which use no API calls; when the build's address has used up the API's 60 calls an hour, it uses
+`scripts/tutor-voice-files.txt` instead. After new recordings, run
+`node scripts/tutor-voice-files.mjs --list` and commit that list. A lesson without a
 recording still works: the tutor shows its words on screen.
 
 1. Add the repository secret `MINIMAX_API_KEY` (Settings → Secrets and variables → Actions) so

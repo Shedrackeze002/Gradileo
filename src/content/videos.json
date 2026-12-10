@@ -38523,6 +38523,73 @@
       }
     ]
   },
+  "ex-15-5": {
+    "lessonId": "ex-15-5",
+    "title": "Sophocles’ Antigone",
+    "duration": 400,
+    "voice": "af_heart",
+    "chapters": [
+      {
+        "title": "Introduction",
+        "t": 0
+      },
+      {
+        "title": "The story before the play",
+        "t": 42.082
+      },
+      {
+        "title": "The plot",
+        "t": 81.428
+      },
+      {
+        "title": "Two kinds of law",
+        "t": 128.731
+      },
+      {
+        "title": "Loving and ruling",
+        "t": 164.321
+      },
+      {
+        "title": "Pride before the fall",
+        "t": 192.841
+      },
+      {
+        "title": "A Greek tragedy",
+        "t": 231.131
+      },
+      {
+        "title": "A common mistake",
+        "t": 266.544
+      },
+      {
+        "title": "Your turn",
+        "t": 293.927
+      },
+      {
+        "title": "Recap",
+        "t": 327.351
+      },
+      {
+        "title": "Back to Antigone",
+        "t": 354.696
+      }
+    ],
+    "cues": [
+      {
+        "id": "ex-15-5:q",
+        "t": 307.049,
+        "prompt": "Creon claims the city belongs to its ruler. Haemon replies: *“Thou wouldst make a good monarch of a desert.”* What does he mean?",
+        "choices": [
+          "Creon is strong enough to rule anywhere",
+          "Creon should leave Thebes and found a new city",
+          "A king who ignores his people would rule best where there are none",
+          "A drought will soon turn Thebes into a desert"
+        ],
+        "answer": 2,
+        "working": "A desert has no people in it: Haemon mocks his father as a tyrant who listens to no one."
+      }
+    ]
+  },
   "m5-1-1": {
     "lessonId": "m5-1-1",
     "title": "Place Value to Millions and Thousandths, Part 1: Place Value to the Millions",
@@ -132333,6 +132400,144 @@
         ],
         "answer": 2,
         "working": "The momenta are equal in size: $40 \\times 3 = 120\\ \\text{kg·m/s}$, so $v = \\dfrac{120}{60} = 2\\ \\text{m/s}$, the other way."
+      }
+    ]
+  },
+  "p30-1-3-c": {
+    "lessonId": "p30-1-3",
+    "title": "Semi vs Semi: A Head-On Crash",
+    "duration": 433,
+    "voice": "af_heart",
+    "chapters": [
+      {
+        "title": "Introduction",
+        "t": 0
+      },
+      {
+        "title": "The forces",
+        "t": 41.344
+      },
+      {
+        "title": "The speeds",
+        "t": 72.181
+      },
+      {
+        "title": "The momentum",
+        "t": 113.997
+      },
+      {
+        "title": "How hard they push",
+        "t": 162.17
+      },
+      {
+        "title": "Loaded against empty",
+        "t": 201.346
+      },
+      {
+        "title": "Who feels it more",
+        "t": 238.795
+      },
+      {
+        "title": "Your turn",
+        "t": 305.362
+      },
+      {
+        "title": "Recap",
+        "t": 353.521
+      },
+      {
+        "title": "The crash at Crush",
+        "t": 383.855
+      }
+    ],
+    "cues": [
+      {
+        "id": "p30-1-3-c:q",
+        "t": 326.565,
+        "prompt": "A 30,000 kg semi moving east at 20 m/s hits a 20,000 kg semi moving west at 20 m/s, head on, and they lock together. What is the velocity of the wreck just after the crash?",
+        "choices": [
+          "$0$ m/s",
+          "$4$ m/s east",
+          "$4$ m/s west",
+          "$20$ m/s east"
+        ],
+        "answer": 1,
+        "working": "Total momentum: $30{,}000 \\times 20 + 20{,}000 \\times (-20) = 200{,}000$ kg·m/s, so $v = 200{,}000 \\div 50{,}000 = 4$ m/s east."
+      }
+    ]
+  },
+  "p30-1-3-d": {
+    "lessonId": "p30-1-3",
+    "title": "Two Empty Semis Head On at 65 mph",
+    "duration": 651,
+    "voice": "af_heart",
+    "chapters": [
+      {
+        "title": "Introduction",
+        "t": 0
+      },
+      {
+        "title": "Seconds to react",
+        "t": 50.741
+      },
+      {
+        "title": "The forces",
+        "t": 91.523
+      },
+      {
+        "title": "The crash in slow motion",
+        "t": 134.766
+      },
+      {
+        "title": "The speeds and the momentum",
+        "t": 175.683
+      },
+      {
+        "title": "How hard",
+        "t": 240.076
+      },
+      {
+        "title": "Where the energy goes",
+        "t": 287.655
+      },
+      {
+        "title": "Empty against loaded",
+        "t": 338.119
+      },
+      {
+        "title": "Every second of braking",
+        "t": 403.339
+      },
+      {
+        "title": "What the model leaves out",
+        "t": 455.953
+      },
+      {
+        "title": "Your turn",
+        "t": 499.937
+      },
+      {
+        "title": "Recap",
+        "t": 551.55
+      },
+      {
+        "title": "The fastest man on Earth",
+        "t": 594.537
+      }
+    ],
+    "cues": [
+      {
+        "id": "p30-1-3-d:q",
+        "t": 517.814,
+        "prompt": "Two empty semis of 15,000 kg each meet head on and lock together. One moves at 30 m/s and the other at 20 m/s. By how much does the velocity of each truck change?",
+        "choices": [
+          "$5$ m/s each",
+          "$30$ m/s and $20$ m/s",
+          "$25$ m/s each",
+          "$50$ m/s each"
+        ],
+        "answer": 2,
+        "working": "Total momentum: $15{,}000 \\times 30 - 15{,}000 \\times 20 = 150{,}000$ kg·m/s, so the wreck moves at $150{,}000 \\div 30{,}000 = 5$ m/s. The fast truck goes from $30$ to $5$ and the slow one from $-20$ to $5$: $25$ m/s each."
       }
     ]
   },

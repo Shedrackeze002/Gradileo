@@ -19,20 +19,11 @@ name: Deploy to GitHub Pages and Cloudflare
 #
 # Then set Settings → Pages → Source to "GitHub Actions".
 
+# GitHub Actions are locked on the owner's account (December 2026), so this workflow no longer runs
+# by itself: Cloudflare Workers Builds deploys each merge instead (scripts/cloudflare-build.sh,
+# docs/SETUP.md 3.1). It can still be started by hand where Actions work.
 on:
-  push:
-    branches: [main]
-  # Merges made through an app (such as Claude's GitHub connection) do not start push workflows,
-  # so a merged pull request into main deploys too. pull_request_target runs this workflow as it
-  # is on main and the build checks out main, never the pull request's own code.
-  pull_request_target:
-    types: [closed]
-    branches: [main]
   workflow_dispatch:
-  # Once a day, so the public lesson pages show the explainer videos uploaded to YouTube since the
-  # last merge (scripts/prerender.mjs reads them from the video_links table when the site is built).
-  schedule:
-    - cron: '23 5 * * *'
 
 permissions:
   contents: read
