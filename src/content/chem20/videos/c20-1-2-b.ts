@@ -63,6 +63,7 @@ const video: Explainer = {
   id: 'c20-1-2-b',
   lessonId: 'c20-1-2',
   title: 'Ionic Compounds, Part 2: Polyatomic Ions',
+  style: 'paper',
   thumbnailTitle: 'Polyatomic Ions',
   thumbnail: 'so4',
   summary:
@@ -70,20 +71,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 2', title: 'Polyatomic Ions', subtitle: 'Ions made of several atoms' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Polyatomic ions', md: 'Baking soda is NaHCO₃.', question: 'Which part of it is one ion?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Na', '·', 'H', '·', 'C', '·', 'O₃']] },
+      ],
       lines: [
-        { say: 'Baking soda, chalk and plaster are all ionic compounds, but some of their ions are small groups of atoms that carry one charge between them.', show: 'title' },
-        { say: 'In this part, you will meet these polyatomic ions, see the patterns in their names, and write formulas that contain them.' },
+        { say: 'Baking soda, chalk and plaster are all ionic compounds.', show: 'hook' },
+        { say: 'Baking soda is N a H C O three: five symbols, but only two ions.', show: 'x' },
+        { say: 'So which part of the formula is a single ion?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the common polyatomic ions, the patterns in their names, and when to use brackets.' },
       ],
     },
     {
       chapter: 'Ions made of several atoms',
       layout: 'split',
       leftWidth: 500,
-      left: [sulfate],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'ions made of several atoms' }, sulfate],
       right: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'Polyatomic ion', md: 'A group of bonded atoms that has an overall charge and **acts as one ion**. Sulfate, $\\ce{SO4^2-}$, is one sulfur atom and four oxygen atoms with a combined charge of 2−.' }],
       lines: [
-        { say: 'Some ions are made of several atoms bonded together. The whole group carries the charge and stays together, so it is treated as a single ion.', show: 'so4.model' },
+        { say: 'Some ions are made of several atoms bonded together. The whole group carries the charge and stays together, so it is treated as a single ion.', show: ['step', 'so4.model'] },
         { say: 'This is called a polyatomic ion: a group of bonded atoms that has an overall charge and acts as one ion.', show: 'def' },
         { say: 'Sulfate, S O four, two minus, is one sulfur atom and four oxygen atoms, with a combined charge of two minus.', caption: 'Sulfate, SO₄²⁻, is one sulfur atom and four oxygen atoms, with a combined charge of 2−.', show: ['so4.bracket', 'so4.name'], focus: 'so4.bracket' },
       ],
@@ -91,7 +97,7 @@ const video: Explainer = {
     {
       chapter: 'Some common ones',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'some common ones' },
         {
           kind: 'table',
           id: 't',
@@ -106,14 +112,14 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here are some of the most common; the lesson lists more. Learn each one with its charge: most are one minus, some two minus, and phosphate three minus.', show: 't' },
+        { say: 'Here are some of the most common; the lesson lists more. Learn each one with its charge: most are one minus, some two minus, and phosphate three minus.', show: ['step', 't'] },
         { say: 'Ammonium, N H four plus, is the only positive one. It takes the place of a metal ion, so its compounds are ionic even without a metal.', caption: 'Ammonium, NH₄⁺, is the only positive one. It takes the place of a metal ion, so its compounds are ionic even without a metal.', focus: 't.0' },
       ],
     },
     {
       chapter: 'Patterns in the names',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'patterns in the names' },
         {
           kind: 'math',
           id: 'm',
@@ -127,7 +133,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The names follow patterns. A name ending like nitrate has one more oxygen atom than the matching name ending like nitrite. Nitrate has three oxygens and nitrite two; sulfate has four, and sulfite three.', show: 'm.0', focus: 'm.0' },
+        { say: 'The names follow patterns. A name ending like nitrate has one more oxygen atom than the matching name ending like nitrite. Nitrate has three oxygens and nitrite two; sulfate has four, and sulfite three.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'In the chlorine family, perchlorate has one more oxygen than chlorate, and hypochlorite has one fewer than chlorite.', show: ['m.1', 'm.2'], focus: ['m.1', 'm.2'] },
         { say: 'Adding hydrogen adds one H and makes the charge one less negative. Carbonate, two minus, becomes hydrogen carbonate, one minus. Phosphate becomes hydrogen phosphate, then dye-hydrogen phosphate.', caption: 'Adding hydrogen adds one H and makes the charge one less negative. Carbonate, 2−, becomes hydrogen carbonate, 1−. Phosphate becomes hydrogen phosphate, then dihydrogen phosphate.', show: 'm.3', focus: 'm.3' },
       ],
@@ -135,9 +141,9 @@ const video: Explainer = {
     {
       chapter: 'Calcium hydroxide, up close',
       layout: 'center',
-      main: [caOH2],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'calcium hydroxide, up close' }, caOH2],
       lines: [
-        { say: 'Here is calcium hydroxide, up close: a calcium ion, two plus, and two hydroxide ions, each one minus. Each hydroxide ion is an oxygen atom and a hydrogen atom, bonded together.', caption: 'Here is calcium hydroxide, up close: a calcium ion, 2+, and two hydroxide ions, each 1−. Each hydroxide ion is an oxygen atom and a hydrogen atom, bonded together.', show: 'ch' },
+        { say: 'Here is calcium hydroxide, up close: a calcium ion, two plus, and two hydroxide ions, each one minus. Each hydroxide ion is an oxygen atom and a hydrogen atom, bonded together.', caption: 'Here is calcium hydroxide, up close: a calcium ion, 2+, and two hydroxide ions, each 1−. Each hydroxide ion is an oxygen atom and a hydrogen atom, bonded together.', show: ['step', 'ch'] },
         { say: 'It takes two hydroxide ions to balance the calcium ion’s two plus, and each one comes in whole. That is why the formula keeps O H together, in brackets, with a two after them.', caption: 'It takes two hydroxide ions to balance the calcium ion’s 2+, and each one comes in whole. That is why the formula keeps OH together, in brackets, with a 2 after them.', play: 'ch.go' },
       ],
     },
@@ -145,10 +151,10 @@ const video: Explainer = {
       chapter: 'Brackets for more than one',
       layout: 'split',
       leftWidth: 620,
-      left: [{ kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{Ca^2+} + 2\\ \\ce{OH-} \\;\\Rightarrow\\; \\ce{Ca(OH)2}', '\\text{one ion: } \\ce{NaOH},\\ \\ce{CaCO3}', '\\ce{NH4+},\\ \\ce{PO4^3-}\\text{: LCM } 3', '3\\ \\ce{NH4+} \\text{ give } 3{+} \\;\\Rightarrow\\; \\ce{(NH4)3PO4}'] }],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'brackets for more than one' }, { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{Ca^2+} + 2\\ \\ce{OH-} \\;\\Rightarrow\\; \\ce{Ca(OH)2}', '\\text{one ion: } \\ce{NaOH},\\ \\ce{CaCO3}', '\\ce{NH4+},\\ \\ce{PO4^3-}\\text{: LCM } 3', '3\\ \\ce{NH4+} \\text{ give } 3{+} \\;\\Rightarrow\\; \\ce{(NH4)3PO4}'] }],
       right: [{ kind: 'callout', id: 'oops', tone: 'mistake', title: 'Keep the ion whole', md: '$\\ce{CaOH2}$ would mean one oxygen and two hydrogen atoms, not two hydroxide ions. Never change the subscripts **inside** a polyatomic ion.' }],
       lines: [
-        { say: 'When a formula needs more than one of a polyatomic ion, put the ion in brackets with the number after them, as in calcium hydroxide.', show: 'm.0', focus: 'm.0' },
+        { say: 'When a formula needs more than one of a polyatomic ion, put the ion in brackets with the number after them, as in calcium hydroxide.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'With only one polyatomic ion, leave the brackets out, as in sodium hydroxide and calcium carbonate.', show: 'm.1', focus: 'm.1' },
         { say: 'Now ammonium phosphate. Ammonium is one plus, and phosphate three minus. The lowest common multiple is three.', show: 'm.2', focus: 'm.2' },
         { say: 'Three ammonium ions give three plus, which cancels one phosphate ion. There is more than one ammonium ion, so it goes in brackets, with a three after it.', show: 'm.3', focus: 'm.3' },
@@ -174,26 +180,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **polyatomic ion** is a group of bonded atoms with an overall charge, acting as one ion.',
-            '-ate has one more oxygen than -ite; adding hydrogen makes the charge one less negative.',
-            'More than one polyatomic ion: brackets, as in $\\ce{Ca(OH)2}$ and $\\ce{(NH4)3PO4}$.',
-            'Never change the subscripts inside a polyatomic ion.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['polyatomic ion', '→', 'one charge', '·', 'acts as one'],
+            ['-ate', '→', 'one more O than', '-ite', '·', '+H', '→', 'one less −'],
+            ['more than one', '→', 'brackets'],
+            ['inside subscripts', '→', { text: 'never change', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A polyatomic ion is a group of bonded atoms with an overall charge, and it acts as one ion.', show: 'sum.0' },
-        { say: 'A name ending like nitrate means one more oxygen than one ending like nitrite, and adding hydrogen makes the charge one less negative.', show: 'sum.1' },
-        { say: 'When a formula needs more than one polyatomic ion, put it in brackets.', show: 'sum.2' },
-        { say: 'And never change the subscripts inside the ion. In part three, you will name ionic compounds. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. A polyatomic ion is a group of bonded atoms with an overall charge, and it acts as one ion.', show: ['step', 'recap.0'] },
+        { say: 'A name ending like nitrate means one more oxygen than one ending like nitrite, and adding hydrogen makes the charge one less negative.', show: 'recap.1' },
+        { say: 'When a formula needs more than one polyatomic ion, put it in brackets.', show: 'recap.2' },
+        { say: 'And never change the subscripts inside the ion.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to baking soda',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to baking soda', md: 'HCO₃⁻ is one ion.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Na⁺', '+', { text: 'HCO₃⁻', on: true }, '→', 'sodium hydrogen carbonate']] },
+      ],
+      lines: [
+        { say: 'Now back to baking soda. The sodium is a one plus ion, and the rest, H C O three, is one polyatomic ion with a single one minus charge.', show: ['end', 'ans.0'] },
+        { say: 'It is carbonate with a hydrogen added, which makes its charge one less negative. Its name is the hydrogen carbonate ion. In part three, you will name ionic compounds. See you there!' },
       ],
     },
   ],

@@ -44,6 +44,7 @@ const video: Explainer = {
   id: 'c30-1-1-b',
   lessonId: 'c30-1-1',
   title: 'Energy in Chemical Systems, Part 2: Kinetic and Potential Energy',
+  style: 'paper',
   thumbnailTitle: 'Kinetic and Potential Energy',
   thumbnail: 'ice',
   summary:
@@ -51,23 +52,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 2', title: 'Kinetic and Potential Energy', subtitle: 'Energy of motion, energy of position' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Two kinds of energy', md: 'Propane sits in a cold canister.', question: 'Where is its energy hiding?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['propane', '→', 'nothing hot', '·', 'nothing moving']] },
+      ],
       lines: [
-        { say: 'Before propane burns in a camping stove, the energy it will release is already there, though nothing is hot or moving. What kind of energy is it?', show: 'title' },
-        { say: 'In this part, you will meet the two kinds of energy a chemical system holds, and their total, called enthalpy.' },
+        { say: 'Before propane burns in a camping stove, it sits in a cold steel canister.', show: 'hook' },
+        { say: 'Nothing is hot and nothing is moving, yet the energy it will release is already there.', show: 'x' },
+        { say: 'What kind of energy is it, and where is it hiding?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the two kinds of energy a chemical system holds, and their total, called enthalpy.' },
       ],
     },
     {
       chapter: 'Kinetic energy',
       layout: 'split',
       leftWidth: 560,
-      left: [motion],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'kinetic energy' }, motion],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Kinetic energy', md: 'The energy of motion. Particles move from place to place, spin and vibrate.' },
         { kind: 'callout', id: 'temp', tone: 'key', title: 'Temperature', md: 'Temperature measures the **average** kinetic energy of the particles.' },
       ],
       lines: [
-        { say: 'The first kind of energy is kinetic energy, the energy of motion.', show: 'def' },
+        { say: 'The first kind of energy is kinetic energy, the energy of motion.', show: ['step', 'def'] },
         { say: 'Particles move from place to place, spin and vibrate. Each arrow shows a particle on the move.', show: ['mo.cool-box', 'mo.cool-balls', 'mo.cool-arrows'] },
         { say: 'Temperature measures their average kinetic energy. The hotter a substance, the faster its particles move.', show: ['temp', 'mo.hot-box', 'mo.hot-balls', 'mo.hot-arrows'], focus: 'mo.hot-arrows' },
         { say: 'So when water warms up, its molecules move faster on average: their kinetic energy goes up.' },
@@ -77,10 +83,10 @@ const video: Explainer = {
       chapter: 'Potential energy',
       layout: 'split',
       leftWidth: 600,
-      left: [melting],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'potential energy' }, melting],
       right: [{ kind: 'callout', id: 'def', tone: 'definition', title: 'Potential energy', md: 'Stored energy that depends on position: held in the **chemical bonds** within particles and in the **attractions** between particles.' }],
       lines: [
-        { say: 'The second kind is potential energy: stored energy that depends on position. In chemistry, it is held in the chemical bonds within particles, and in the attractions between particles.', show: 'def' },
+        { say: 'The second kind is potential energy: stored energy that depends on position. In chemistry, it is held in the chemical bonds within particles, and in the attractions between particles.', show: ['step', 'def'] },
         { say: 'It changes when bonds break and form, or when particles move apart or come together.' },
         {
           say: 'A change of state shows the two kinds apart. While ice melts at zero degrees Celsius, the temperature stays at zero degrees, so the average kinetic energy of the molecules does not change.',
@@ -92,12 +98,12 @@ const video: Explainer = {
     {
       chapter: 'Enthalpy',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'enthalpy' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Enthalpy', md: 'The **enthalpy**, $H$, of a system is its total kinetic and potential energy at constant pressure. $H$ itself cannot be measured, but its change, $\\Delta H$, can: it is the energy the system gains or loses.' },
         { kind: 'callout', id: 'law', tone: 'key', title: 'Energy is conserved', md: 'Potential energy the system loses becomes kinetic energy of the particles around it; energy it gains comes from them.' },
       ],
       lines: [
-        { say: 'The enthalpy of a system, H, is its total kinetic and potential energy, at constant pressure.', show: 'def' },
+        { say: 'The enthalpy of a system, H, is its total kinetic and potential energy, at constant pressure.', show: ['step', 'def'] },
         { say: 'The total enthalpy cannot be measured. But its change, delta H, can: it is the energy the system gains or loses.', caption: 'The total enthalpy cannot be measured. But its change, ΔH, can: it is the energy the system gains or loses.' },
         { say: 'In a reaction, the atoms of the reactants are rearranged into the products, so the chemical potential energy of the system changes.' },
         { say: 'And energy is conserved. Whatever potential energy the system loses becomes kinetic energy of the particles around it, and whatever it gains comes from them.', show: 'law' },
@@ -106,9 +112,9 @@ const video: Explainer = {
     {
       chapter: 'Energy in a stove',
       layout: 'center',
-      main: [stove, { kind: 'text', id: 'note', size: 'md', align: 'center', md: 'No energy is created: potential energy of the system becomes kinetic energy of the surroundings.' }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'energy in a stove' }, stove, { kind: 'text', id: 'note', size: 'md', align: 'center', md: 'No energy is created: potential energy of the system becomes kinetic energy of the surroundings.' }],
       lines: [
-        { say: 'Now back to the stove. Before propane burns, the energy it will release is potential energy, held in the bonds and the arrangement of the propane and oxygen molecules.', show: 'st.b0' },
+        { say: 'Now back to the stove. Before propane burns, the energy it will release is potential energy, held in the bonds and the arrangement of the propane and oxygen molecules.', show: ['step', 'st.b0'] },
         { say: 'Burning rearranges the atoms into carbon dioxide and water, which have less potential energy.', show: ['st.a0', 'st.b1'] },
         { say: 'The difference raises the kinetic energy of the hot gases in the flame, and then of the pot and the water.', show: ['st.a1', 'st.b2'] },
         { say: 'No energy is created: it only changes form, and moves from the system to the surroundings.', show: 'note' },
@@ -117,9 +123,9 @@ const video: Explainer = {
     {
       chapter: 'A flame, up close',
       layout: 'center',
-      main: [sparked('fl', { seed: 2 })],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'a flame, up close' }, sparked('fl', { seed: 2 })],
       lines: [
-        { say: 'Here is the same idea up close, with hydrogen burning in oxygen. At first the molecules only bounce off one another: their potential energy is locked in their bonds. Then a spark heats them for a moment, and the first molecules react. Watch how fast the particles move afterwards, and watch the thermometer as more and more water forms.', show: ['fl', 'fl.labels', 'fl.key', 'fl.tally', 'fl.thermo'], play: 'fl.spark' },
+        { say: 'Here is the same idea up close, with hydrogen burning in oxygen. At first the molecules only bounce off one another: their potential energy is locked in their bonds. Then a spark heats them for a moment, and the first molecules react. Watch how fast the particles move afterwards, and watch the thermometer as more and more water forms.', show: ['step', 'fl', 'fl.labels', 'fl.key', 'fl.tally', 'fl.thermo'], play: 'fl.spark' },
         { say: 'The water molecules hold less potential energy than the hydrogen and oxygen did. The difference became kinetic energy: the particles fly faster, so the temperature rises. No energy was created, it only changed form.' },
       ],
     },
@@ -150,26 +156,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Kinetic energy** is the energy of moving particles; temperature measures its average.',
-            '**Potential energy** is held in bonds and in the attractions between particles.',
-            '**Enthalpy**, $H$, is the total. Only its change, $\\Delta H$, can be measured.',
-            'Energy is conserved: what the system loses, the surroundings gain.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['kinetic', '=', 'moving particles'],
+            ['potential', '=', 'bonds and attractions'],
+            ['H', '=', 'the total', '·', { text: 'measure ΔH', on: true }],
+            ['energy', '→', 'conserved'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Kinetic energy is the energy of moving particles, and temperature measures its average.', show: 'sum.0' },
-        { say: 'Potential energy is held in chemical bonds, and in the attractions between particles.', show: 'sum.1' },
-        { say: 'Enthalpy, H, is the total of the two. Only its change, delta H, can be measured.', caption: 'Enthalpy, H, is the total of the two. Only its change, ΔH, can be measured.', show: 'sum.2' },
-        { say: 'And energy is conserved. In part three, you will classify changes as exothermic or endothermic. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Kinetic energy is the energy of moving particles, and temperature measures its average.', show: ['step', 'recap.0'] },
+        { say: 'Potential energy is held in chemical bonds, and in the attractions between particles.', show: 'recap.1' },
+        { say: 'Enthalpy, H, is the total of the two. Only its change, delta H, can be measured.', caption: 'Enthalpy, H, is the total of the two. Only its change, ΔH, can be measured.', show: 'recap.2' },
+        { say: 'And energy is conserved.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the canister',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the canister', md: 'The energy sits in the bonds.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['potential energy', '→', { text: 'kinetic energy', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the cold canister. Its energy is potential energy, stored in the bonds of propane and oxygen.', show: ['end', 'ans.0'] },
+        { say: 'When it burns, that potential energy becomes the kinetic energy of hot, fast particles in the flame. In part three, you will classify changes as exothermic or endothermic. See you there!' },
       ],
     },
   ],

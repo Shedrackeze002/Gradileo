@@ -33,6 +33,7 @@ const video: Explainer = {
   id: 'c20-4-7-c',
   lessonId: 'c20-4-7',
   title: 'Percent Yield, Part 3: Finding the Theoretical Yield',
+  style: 'paper',
   thumbnailTitle: 'Finding the Theoretical Yield',
   thumbnail: 'w',
   summary:
@@ -40,18 +41,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 3', title: 'Finding the Theoretical Yield', subtitle: 'From the mass of reactant used' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Finding percent yield', md: '50.0 g of limestone gives 25.2 g of lime.', question: 'What is the percent yield?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['CaCO₃', '→', 'CaO + CO₂', '·', '50.0 g', '→', '25.2 g']] },
+      ],
       lines: [
-        { say: 'Usually, nobody hands you the theoretical yield. You know the mass of reactant you used, and the mass of product you collected.', show: 'title' },
-        { say: 'In this part, you will find the theoretical yield with gravimetric stoichiometry, then the percent yield.' },
+        { say: 'Usually, nobody hands you the theoretical yield.', show: 'hook' },
+        { say: 'Heating fifty point nought grams of limestone, calcium carbonate, gives twenty-five point two grams of lime, calcium oxide.', show: 'x' },
+        { say: 'What is the percent yield?', show: 'hook.question' },
+        { say: 'By the end of this part, you will find the theoretical yield yourself, then the percent yield.' },
       ],
     },
     {
       chapter: 'Limestone breaking down',
       layout: 'center',
-      main: [reaction('lm', { from: [{ t: 'CaCO3', label: 'CaCO₃, 100.09 g/mol' }], to: [{ t: 'CaO', label: 'CaO, 56.08 g/mol' }, { t: 'CO2' }], foot: { after: '100.09 g of limestone → at most 56.08 g of lime' } })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'limestone breaking down' }, reaction('lm', { from: [{ t: 'CaCO3', label: 'CaCO₃, 100.09 g/mol' }], to: [{ t: 'CaO', label: 'CaO, 56.08 g/mol' }, { t: 'CO2' }], foot: { after: '100.09 g of limestone → at most 56.08 g of lime' } })],
       lines: [
-        { say: 'Here is one unit of calcium carbonate.', show: 'lm' },
+        { say: 'Here is one unit of calcium carbonate.', show: ['step', 'lm'] },
         { say: 'Watch it break down into calcium oxide, lime, and carbon dioxide.', play: 'lm.go' },
         { say: 'One mole of limestone can give at most one mole of lime: one hundred point zero nine grams can give at most fifty-six point zero eight grams. That most is the theoretical yield.', caption: 'One mole of limestone can give at most one mole of lime: 100.09 g can give at most 56.08 g. That most is the theoretical yield.' },
       ],
@@ -59,13 +65,13 @@ const video: Explainer = {
     {
       chapter: 'Lime from limestone',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'lime from limestone' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: '$\\ce{CaCO3 -> CaO + CO2}$. $40.0\\ \\text{g}$ of $\\ce{CaCO3}$ is used, and $20.5\\ \\text{g}$ of $\\ce{CaO}$ is collected. Find the theoretical yield, then the percent yield, each to the nearest tenth. Use Ca $40.08$, C $12.01$ and O $16.00\\ \\text{g/mol}$.' },
         lime,
         { kind: 'math', id: 'm', size: 'md', lines: ['M(\\ce{CaCO3}) = 40.08 + 12.01 + 3(16.00) = 100.09\\ \\text{g/mol}', '\\text{percent yield} = \\dfrac{20.5}{22.41} \\times 100\\% = \\good{91.5\\%}'] },
       ],
       lines: [
-        { say: 'Calcium carbonate is heated to make lime, calcium oxide. Forty point zero grams of calcium carbonate is used, and twenty point five grams of calcium oxide is collected.', show: ['q', 'w.m1', 'w.m1-value'] },
+        { say: 'Calcium carbonate is heated to make lime, calcium oxide. Forty point zero grams of calcium carbonate is used, and twenty point five grams of calcium oxide is collected.', show: ['step', 'q', 'w.m1', 'w.m1-value'] },
         { say: 'Calcium carbonate is one hundred point zero nine grams per mole, so that is zero point three nine nine six moles.', show: ['m.0', 'w.a1', 'w.n1', 'w.n1-value'], focus: 'w.a1' },
         { say: 'One to one, so zero point three nine nine six moles of calcium oxide could form.', show: ['w.a2', 'w.n2', 'w.n2-value'], focus: 'w.a2' },
         { say: 'Calcium oxide is forty point zero eight plus sixteen point zero zero, or fifty-six point zero eight grams per mole. So the theoretical yield is twenty-two point four one grams, or twenty-two point four to the nearest tenth.', show: ['w.a3', 'w.m2', 'w.m2-value'], focus: 'w.a3' },
@@ -75,7 +81,7 @@ const video: Explainer = {
     {
       chapter: 'Silver from copper',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'silver from copper' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: '$\\ce{Cu + 2AgNO3 -> Cu(NO3)2 + 2Ag}$. $2.50\\ \\text{g}$ of $\\ce{Cu}$ is used, and $7.50\\ \\text{g}$ of $\\ce{Ag}$ is collected. Use Cu $63.55$ and Ag $107.87\\ \\text{g/mol}$.' },
         {
           kind: 'math',
@@ -90,7 +96,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A copper wire is placed in excess silver nitrate solution, and the silver is collected. Two point five zero grams of copper is used, and seven point five zero grams of silver is collected.', show: 'q' },
+        { say: 'A copper wire is placed in excess silver nitrate solution, and the silver is collected. Two point five zero grams of copper is used, and seven point five zero grams of silver is collected.', show: ['step', 'q'] },
         { say: 'Two point five zero over sixty-three point five five is zero point zero three nine three four moles of copper. Each copper atom gives two silver atoms, so zero point zero seven eight six eight moles of silver.', show: ['m.0', 'm.1'], focus: 'm.1' },
         { say: 'Times one hundred seven point eight seven: the theoretical yield is eight point four eight seven grams, or eight point four nine to the nearest hundredth.', show: 'm.2', focus: 'm.2' },
         { say: 'Seven point five zero over eight point four eight seven, times one hundred percent, is eighty-eight point four percent.', show: 'm.3', focus: 'm.3' },
@@ -99,12 +105,12 @@ const video: Explainer = {
     {
       chapter: 'Keep the unrounded value',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'keep the unrounded value' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\dfrac{7.50}{8.487} \\times 100\\% = 88.4\\% \\quad \\good{\\checkmark}', '\\dfrac{7.50}{8.49} \\times 100\\% = 88.3\\% \\quad \\bad{\\times}'] },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Keep the unrounded theoretical yield', md: 'Round the theoretical yield only for the answer you write down, and divide by the unrounded value. Keep every digit in your calculator until the last step.' },
       ],
       lines: [
-        { say: 'Notice that the percent yield divides by eight point four eight seven, not by the rounded eight point four nine. Dividing by the rounded value gives eighty-eight point three percent instead.', show: ['m.0', 'm.1'], focus: 'm.1' },
+        { say: 'Notice that the percent yield divides by eight point four eight seven, not by the rounded eight point four nine. Dividing by the rounded value gives eighty-eight point three percent instead.', show: ['step', 'm.0', 'm.1'], focus: 'm.1' },
         { say: 'So round the theoretical yield only for the answer you write down, and keep every digit in your calculator until the last step.', show: 'tip', focus: 'm.0' },
       ],
     },
@@ -127,20 +133,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['Find the **theoretical yield** first: given mass → moles → mole ratio → mass of product.', 'Then $\\text{percent yield} = \\dfrac{\\text{actual}}{\\text{theoretical}} \\times 100\\%$.', 'Divide by the **unrounded** theoretical yield.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['theoretical yield', '→', 'gravimetric stoichiometry'],
+            ['actual ÷ theoretical', '× 100%'],
+            ['divide by', '→', { text: 'the unrounded value', on: true }],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Find the theoretical yield first, with gravimetric stoichiometry.', show: 'sum.0' },
-        { say: 'Then divide the actual yield by it, and multiply by one hundred percent.', show: 'sum.1' },
-        { say: 'And divide by the unrounded theoretical yield. In part four, you will plan how much reactant to use when the percent yield is known. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Find the theoretical yield first, with gravimetric stoichiometry.', show: ['step', 'recap.0'] },
+        { say: 'Then divide the actual yield by it, and multiply by one hundred percent.', show: 'recap.1' },
+        { say: 'And divide by the unrounded theoretical yield.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the lime',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the lime', md: 'Find the theoretical yield first.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['50.0 ÷ 100.09 × 56.08', '=', '28.01 g', '→', '25.2 ÷ 28.01', '≈', { text: '90.0%', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the lime. Fifty point nought grams of calcium carbonate is nought point four nine nine six moles, which can make the same amount of calcium oxide, twenty-eight point nought one grams.', show: ['end', 'ans.0'] },
+        { say: 'Twenty-five point two over twenty-eight point nought one, times a hundred percent, is a percent yield of ninety point nought percent. In part four, you will plan how much reactant to use when the percent yield is known. See you there!' },
       ],
     },
   ],

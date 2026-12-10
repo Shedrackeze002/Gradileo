@@ -13,6 +13,7 @@ const video: Explainer = {
   id: 'c20-4-8',
   lessonId: 'c20-4-8',
   title: 'Titration, Part 1: How a Titration Is Done',
+  style: 'paper',
   thumbnailTitle: 'How a Titration Is Done',
   thumbnail: 'r',
   summary:
@@ -20,24 +21,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 1', title: 'How a Titration Is Done', subtitle: 'A burette, a flask and an indicator' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Titration', md: 'How much acid is in a bottle of vinegar?', question: 'How can a lab measure acid it cannot see?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['vinegar', '→', 'acid + water']] },
+      ],
       lines: [
-        { say: 'How much acid is in a bottle of vinegar? A food-testing lab cannot see the acid, or weigh it apart from the water around it.', show: 'title' },
-        { say: 'Instead, a chemist adds a base of known concentration, drop by drop, until the acid is exactly used up. The volume of base it took gives away how much acid there was.' },
-        { say: 'In this lesson, you will learn about titration. This part shows how it is done. Later parts find a concentration, read titration curves, and choose an indicator.' },
+        { say: 'How much acid is in a bottle of vinegar?', show: 'hook' },
+        { say: 'A food-testing lab cannot see the acid, or weigh it apart from the water around it.', show: 'x' },
+        { say: 'So how can it measure the acid?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the steps of a titration, how to read a burette, and what the endpoint is.' },
       ],
     },
     {
       chapter: 'Titration',
       layout: 'split',
       leftWidth: 460,
-      left: [setup('r')],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'titration' }, setup('r')],
       right: [
-        { kind: 'callout', id: 'def', tone: 'definition', title: 'Titration', md: 'The gradual addition of one solution from a burette to a measured volume of another, until the reaction between them is complete. The solution added is the **titrant**, usually a **standard solution** of precisely known concentration.' },
-        { kind: 'callout', id: 'bur', tone: 'definition', title: 'Burette', md: 'A long glass tube marked in millilitres, with a tap at the bottom. Its scale reads **downward**, from 0 at the top.' },
+        { kind: 'callout', id: 'def', tone: 'definition', title: 'Titration', md: 'Adding one solution from a burette to a measured volume of another until the reaction is complete. The solution added is the **titrant**, a **standard solution**.' },
+        { kind: 'callout', id: 'bur', tone: 'definition', title: 'Burette', md: 'A glass tube with a tap, read **downward** from 0.' },
       ],
       lines: [
-        { say: 'A titration is the gradual addition of one solution from a burette to a measured volume of another, until the reaction between them is complete.', show: ['def', 'r.flask', 'r.sample', 'r.burette'] },
+        { say: 'A titration is the gradual addition of one solution from a burette to a measured volume of another, until the reaction between them is complete.', show: ['step', 'def', 'r.flask', 'r.sample', 'r.burette'] },
         { say: 'The solution added from the burette is the titrant. It is usually a standard solution, one whose concentration is known precisely.', show: 'r.titrant', focus: 'r.titrant' },
         { say: 'A burette is a long glass tube marked in millilitres, with a tap at the bottom. Its scale reads downward, from zero at the top.', show: ['bur', 'r.scale', 'r.tap'], focus: 'r.scale' },
       ],
@@ -46,7 +51,7 @@ const video: Explainer = {
       chapter: 'The steps',
       layout: 'split',
       leftWidth: 460,
-      left: [setup('r')],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'the steps' }, setup('r')],
       right: [
         {
           kind: 'bullets',
@@ -61,7 +66,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'First, pipette an exact volume of the sample, such as twenty-five point zero zero millilitres, into a clean conical flask.', show: ['b.0', 'r.flask', 'r.sample'] },
+        { say: 'First, pipette an exact volume of the sample, such as twenty-five point zero zero millilitres, into a clean conical flask.', show: ['step', 'b.0', 'r.flask', 'r.sample'] },
         { say: 'Second, add a few drops of indicator.', show: 'b.1' },
         { say: 'Third, fill the burette with the titrant, and record the initial reading.', show: ['b.2', 'r.burette', 'r.titrant', 'r.scale', 'r.tap'] },
         { say: 'Fourth, titrate. Add the titrant while swirling the flask, quickly at first and then drop by drop, until one drop makes the indicator change colour for good. Record the final reading.', show: ['b.3', 'r.drop', 'r.pink'], focus: 'r.pink' },
@@ -72,7 +77,7 @@ const video: Explainer = {
       chapter: 'Reading the burette',
       layout: 'split',
       leftWidth: 560,
-      left: [scale],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'reading the burette' }, scale],
       right: [
         {
           kind: 'bullets',
@@ -81,7 +86,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Read the burette at eye level, at the bottom of the curved surface of the liquid, the meniscus.', show: ['s.tube', 's.scale', 's.liquid', 's.eye', 'b.0'], focus: 's.eye' },
+        { say: 'Read the burette at eye level, at the bottom of the curved surface of the liquid, the meniscus.', show: ['step', 's.tube', 's.scale', 's.liquid', 's.eye', 'b.0'], focus: 's.eye' },
         { say: 'Read it to the nearest zero point zero five millilitres, and write it with two decimal places, such as eighteen point four zero millilitres.', show: ['s.value', 'b.1'], focus: 's.value' },
         { say: 'Then the volume added is the final reading minus the initial reading.', show: 'b.2', focus: 's' },
       ],
@@ -89,12 +94,12 @@ const video: Explainer = {
     {
       chapter: 'Equivalence point and endpoint',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'equivalence point and endpoint' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Equivalence point and endpoint', md: 'The **equivalence point** is where the titrant added has reacted exactly with the sample, in the mole ratio of the balanced equation. The **endpoint** is where the indicator changes colour. A well-chosen indicator changes colour at, or within a drop of, the equivalence point.' },
         { kind: 'callout', id: 'note', tone: 'tip', title: 'Rinse with the right liquid', md: 'Rinse the burette with titrant and the pipette with sample, so that no water dilutes them. The flask can be wet with distilled water: that changes the volume, not the **amount** of sample.' },
       ],
       lines: [
-        { say: 'The equivalence point is the moment when the titrant added has reacted exactly with the sample, in the mole ratio of the balanced equation.', show: 'def' },
+        { say: 'The equivalence point is the moment when the titrant added has reacted exactly with the sample, in the mole ratio of the balanced equation.', show: ['step', 'def'] },
         { say: 'The endpoint is the moment the indicator changes colour. A well-chosen indicator changes colour at, or within a drop of, the equivalence point.' },
         { say: 'One more tip: rinse the burette with titrant, and the pipette with sample, so no water dilutes them. The flask can be wet with distilled water, which changes the volume, but not the amount of sample.', show: 'note' },
       ],
@@ -102,9 +107,9 @@ const video: Explainer = {
     {
       chapter: 'Inside the flask',
       layout: 'center',
-      main: [titrating('tt', { seed: 29 })],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'inside the flask' }, titrating('tt', { seed: 29 })],
       lines: [
-        { say: 'Here is what happens inside the flask. The hydrochloric acid holds hydrogen ions and chloride ions, and the burette adds sodium hydroxide. Each hydroxide ion that meets a hydrogen ion joins it to make a water molecule, so the hydrogen ions are used up. Near the end, the base goes in drop by drop.', show: ['tt', 'tt.labels', 'tt.key', 'tt.tally'], play: 'tt.titrate' },
+        { say: 'Here is what happens inside the flask. The hydrochloric acid holds hydrogen ions and chloride ions, and the burette adds sodium hydroxide. Each hydroxide ion that meets a hydrogen ion joins it to make a water molecule, so the hydrogen ions are used up. Near the end, the base goes in drop by drop.', show: ['step', 'tt', 'tt.labels', 'tt.key', 'tt.tally'], play: 'tt.titrate' },
         { say: 'When the last hydrogen ion was used up, that was the equivalence point. The next drop had nothing left to react with, and the indicator turned pink. That colour change is the endpoint, one drop after the equivalence point.', focus: 'tt.f' },
       ],
     },
@@ -127,20 +132,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['A **titrant** from a **burette** is added to a pipetted sample with an indicator.', 'Volume added $=$ final reading $-$ initial reading, read to the nearest $0.05\\ \\text{mL}$.', 'The **endpoint**, a colour change, should match the **equivalence point**, the exact reaction.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['titrant from burette', '→', 'pipetted sample', '+', 'indicator'],
+            ['volume', '=', 'final − initial'],
+            ['endpoint', '≈', { text: 'equivalence point', on: true }],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. In a titration, a titrant from a burette is added to a pipetted sample with an indicator.', show: 'sum.0' },
-        { say: 'The volume added is the final reading minus the initial reading.', show: 'sum.1' },
-        { say: 'And the endpoint, where the colour changes, should match the equivalence point. In part two, you will turn titration data into a concentration. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. In a titration, a titrant from a burette is added to a pipetted sample with an indicator.', show: ['step', 'recap.0'] },
+        { say: 'The volume added is the final reading minus the initial reading.', show: 'recap.1' },
+        { say: 'And the endpoint, where the colour changes, should match the equivalence point.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the vinegar',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the vinegar', md: 'Add base until the acid is used up.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['base, drop by drop', '→', 'colour change', '→', { text: 'volume used', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the vinegar. The chemist pipettes a sample into a flask with an indicator, and adds a base of known concentration from a burette, drop by drop.', show: ['end', 'ans.0'] },
+        { say: 'The moment the indicator changes colour, all the acid has reacted. The volume of base used tells how much acid was there, and part two turns it into a concentration. In part two, you will turn titration data into a concentration. See you there!' },
       ],
     },
   ],

@@ -13,26 +13,32 @@ const video: Explainer = {
   id: 'mx-13-6',
   lessonId: 'mx-13-6',
   title: 'Moments',
+  style: 'paper',
   thumbnail: 'bm',
   summary: 'The moment of a force about a point is the force times the perpendicular distance to its line of action, in N m, clockwise or anticlockwise. A 40 N force on a spanner 0.25 m from the nut has a moment of 10 N m. A beam in equilibrium has no resultant force and no resultant moment: for a 4 m, 20 kg beam on supports at its ends with 30 kg 1 m from A, R_B = 171.5 N and R_A = 318.5 N.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Mechanics: Forces at Angles, Projectiles and Moments', title: 'Moments', subtitle: 'The turning effect of a force' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Moments', md: 'A door opens easily at the handle, but not near the hinge.', question: 'Why does the same push do less near the hinge?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['handle', '→', 'easy', '·', 'near the hinge', '→', 'hard']] },
+      ],
       lines: [
-        { say: 'A door opens easily when you push the handle, and hardly at all when you push near the hinge. The same force has a bigger turning effect the further it acts from the pivot.', show: 'title' },
-        { say: 'That turning effect is the moment of the force. In this video, you will calculate moments, and use them to find the forces holding up a beam.' },
+        { say: 'A door opens easily when you push the handle.', show: 'hook' },
+        { say: 'Push with the same force near the hinge, and it hardly moves.', show: 'x' },
+        { say: 'The force is the same both times. So why does the same push do less near the hinge?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to calculate moments, and use them to find the forces holding up a beam.' },
       ],
     },
     {
       chapter: 'The moment of a force',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the moment of a force' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Moment', md: 'The turning effect of a force about a point: $\\text{moment} = F \\times d$, where $d$ is the **perpendicular** distance from the point to the line of the force. Measured in N m, clockwise or anticlockwise.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['40 \\times 0.25 = 10\\text{ N m}', '\\text{At } \\theta \\text{ to a rod of length } L: \\ FL\\sin\\theta'] },
       ],
       lines: [
-        { say: 'The moment of a force about a point is the force times the perpendicular distance from the point to the line the force acts along. It is measured in newton metres, and it turns either clockwise or anticlockwise.', show: 'def' },
+        { say: 'The moment of a force about a point is the force times the perpendicular distance from the point to the line the force acts along. It is measured in newton metres, and it turns either clockwise or anticlockwise.', show: ['step', 'def'] },
         { say: 'A force of forty newtons acts at right angles to a spanner, zero point two five metres from the centre of a nut. Its moment about the nut is forty times zero point two five, which is ten newton metres.', show: 'm.0', focus: 'm.0' },
         { say: 'To add several moments, choose one direction as positive, usually anticlockwise, give each moment a sign, and add.' },
         { say: 'If a force acts at an angle theta to a rod, only its part at right angles to the rod turns it. So its moment about the end of a rod of length L is F L sine theta.', show: 'm.1', focus: 'm.1' },
@@ -42,7 +48,7 @@ const video: Explainer = {
       chapter: 'A beam in equilibrium',
       layout: 'split',
       leftWidth: 540,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'a beam in equilibrium' },
         figure('bm', [
           block('beam', [2, 0], 4.4, 0.3, { tone: 'adj' }),
           support('sa', 0),
@@ -58,7 +64,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['\\text{About } A:', '4R_B = 2(20g) + 1(30g)', 'R_B = 17.5g = 171.5\\text{ N}', 'R_A + R_B = 50g = 490', 'R_A = 318.5\\text{ N}'] },
       ],
       lines: [
-        { say: 'A rigid body such as a beam is in equilibrium when the resultant force is zero, and the resultant moment about every point is zero as well.', show: ['bm.beam', 'bm.sa', 'bm.sb', 'bm.A', 'bm.B'] },
+        { say: 'A rigid body such as a beam is in equilibrium when the resultant force is zero, and the resultant moment about every point is zero as well.', show: ['step', 'bm.beam', 'bm.sa', 'bm.sb', 'bm.A', 'bm.B'] },
         { say: 'A uniform beam "A" B, four metres long with mass twenty kilograms, rests on supports at its ends. A load of thirty kilograms sits one metre from "A". Find the reactions.', show: ['bm.w', 'bm.load', 'bm.ra', 'bm.rb'] },
         { say: 'The beam is uniform, so its weight acts at the middle, two metres from "A". Take moments about "A": the reaction at "A" passes through that point, so it drops out.', focus: ['bm.w', 'bm.ra'] },
         { say: 'Anticlockwise, R B times four. Clockwise, twenty g times two, plus thirty g times one. So R B is seventeen point five g, which is one hundred seventy one point five newtons.', show: ['m.0', 'm.1', 'm.2'], focus: 'm.2' },
@@ -68,12 +74,12 @@ const video: Explainer = {
     {
       chapter: 'On the point of tilting',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'on the point of tilting' },
         { kind: 'callout', id: 'key', tone: 'key', title: 'On the point of tilting', md: 'As a load moves out past a support, the reaction at the **other** support shrinks. When it reaches zero, the beam is on the point of tilting.' },
         { kind: 'callout', id: 'mis', tone: 'mistake', title: 'Take moments about the right point', md: 'On the point of tilting about $D$, take moments about $D$. The reaction at $D$ drops out, and the other reaction is zero.' },
       ],
       lines: [
-        { say: 'Imagine a load moving towards the end of a beam, out beyond one of its supports. The reaction at the other support gets smaller and smaller.', show: 'key' },
+        { say: 'Imagine a load moving towards the end of a beam, out beyond one of its supports. The reaction at the other support gets smaller and smaller.', show: ['step', 'key'] },
         { say: 'When that reaction reaches zero, the beam is on the point of tilting about the nearer support.' },
         { say: 'So take moments about the support it would tilt about. Its reaction drops out, the other reaction is zero, and the only moments left are the weights on either side.', show: 'mis' },
       ],
@@ -97,21 +103,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['Moment $=$ force $\\times$ perpendicular distance, in N m.', 'At angle $\\theta$ to a rod of length $L$: $FL\\sin\\theta$.', 'In equilibrium: resolve vertically and take moments.', 'Take moments about the point where an unknown force acts.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['moment', '=', 'force × perpendicular distance'],
+            ['at an angle', '→', 'F L sin θ'],
+            ['equilibrium', '→', 'no resultant force', '·', 'no resultant moment'],
+            ['take moments', '→', { text: 'about the unknown', on: true }],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A moment is the force times the perpendicular distance, in newton metres.', show: 'sum.0' },
-        { say: 'For a force at an angle theta to a rod, the moment about the end is F L sine theta.', show: 'sum.1' },
-        { say: 'A beam in equilibrium has no resultant force and no resultant moment, so resolve vertically and take moments.', show: 'sum.2' },
-        { say: 'And take moments about the point where an unknown force acts, so it drops out. That completes mechanics. Next, we turn to statistics, starting with sampling. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. A moment is the force times the perpendicular distance, in newton metres.', show: ['step', 'recap.0'] },
+        { say: 'For a force at an angle theta to a rod, the moment about the end is F L sine theta.', show: 'recap.1' },
+        { say: 'A beam in equilibrium has no resultant force and no resultant moment, so resolve vertically and take moments.', show: 'recap.2' },
+        { say: 'And take moments about the point where an unknown force acts, so it drops out.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the door',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the door', md: 'Turning effect is force times distance.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['20 N × 0.8 m', '=', '16 N m'], ['16 N m ÷ 0.1 m', '=', { text: '160 N', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the door. A push of twenty newtons at the handle, eighty centimetres from the hinge, has a moment of sixteen newton metres.', show: ['end', 'ans.0'] },
+        { say: 'To get the same moment ten centimetres from the hinge, you would need sixteen divided by nought point one, which is a hundred and sixty newtons.', show: 'ans.1' },
+        { say: 'That is eight times the force, which is why door handles are always placed far from the hinges. That completes mechanics. Next, we turn to statistics, starting with sampling. See you there!' },
       ],
     },
   ],

@@ -55,6 +55,7 @@ const video: Explainer = {
   id: 'c20-4-4-c',
   lessonId: 'c20-4-4',
   title: 'Mole Ratios and Gravimetric Stoichiometry, Part 3: Gravimetric Stoichiometry',
+  style: 'paper',
   thumbnailTitle: 'Gravimetric Stoichiometry',
   thumbnail: 'w',
   summary:
@@ -62,18 +63,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 3', title: 'Gravimetric Stoichiometry', subtitle: 'From a mass to a mass, through moles' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Mass to mass', md: '100.0 g of iron(III) oxide in a thermite reaction.', question: 'What mass of iron forms?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Fe₂O₃ + 2Al', '→', '2Fe + Al₂O₃']] },
+      ],
       lines: [
-        { say: 'A balance measures mass, not moles. So to find the mass of iron a reaction makes from a mass of iron oxide, you pass through moles on the way.', show: 'title' },
-        { say: 'In this part, you will find the mass of one substance in a reaction, from the amount or the mass of another.' },
+        { say: 'A balance measures mass, not moles, so to go from one mass to another, we pass through moles.', show: 'hook' },
+        { say: 'In the thermite reaction, iron three oxide reacts with aluminium to make molten iron.', show: 'x' },
+        { say: 'If a hundred point nought grams of iron oxide reacts, what mass of iron forms?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to find the mass of one substance from the mass of another.' },
       ],
     },
     {
       chapter: 'Magnesium oxide, atom by atom',
       layout: 'center',
-      main: [reaction('mg', { from: [{ t: 'Mg', n: 2 }, { t: 'O2' }], to: [{ t: 'MgO', n: 2 }], counts: true, foot: { after: 'mass → moles → mole ratio → moles → mass' } })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'magnesium oxide, atom by atom' }, reaction('mg', { from: [{ t: 'Mg', n: 2 }, { t: 'O2' }], to: [{ t: 'MgO', n: 2 }], counts: true, foot: { after: 'mass → moles → mole ratio → moles → mass' } })],
       lines: [
-        { say: 'Here are two magnesium atoms and one oxygen molecule.', show: 'mg' },
+        { say: 'Here are two magnesium atoms and one oxygen molecule.', show: ['step', 'mg'] },
         { say: 'Watch them react to make two units of magnesium oxide.', play: 'mg.go' },
         { say: 'Every magnesium atom ends up in the product. So from a mass of magnesium we find moles, use the mole ratio, and turn moles of product back into a mass.' },
       ],
@@ -81,12 +87,12 @@ const video: Explainer = {
     {
       chapter: 'Four steps',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'four steps' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Gravimetric stoichiometry', md: 'Finding the mass of one substance in a reaction from the mass of another. **Gravimetric** means measured by mass.' },
         plan,
       ],
       lines: [
-        { say: 'Gravimetric stoichiometry finds the mass of one substance in a reaction from the mass of another. Gravimetric means measured by mass.', show: 'def' },
+        { say: 'Gravimetric stoichiometry finds the mass of one substance in a reaction from the mass of another. Gravimetric means measured by mass.', show: ['step', 'def'] },
         { say: 'Step one: write the balanced equation.', show: ['f.m1', 'f.m2'] },
         { say: 'Step two: change the given mass to moles, by dividing by its molar mass.', show: ['f.a1', 'f.n1'], focus: 'f.a1' },
         { say: 'Step three: use the mole ratio, the wanted coefficient over the given coefficient.', show: ['f.a2', 'f.n2'], focus: 'f.a2' },
@@ -96,12 +102,12 @@ const video: Explainer = {
     {
       chapter: 'From moles to a mass',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'from moles to a mass' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'In $\\ce{2Al + 3CuCl2 -> 2AlCl3 + 3Cu}$, what mass of $\\ce{Cu}$ forms from $0.500\\ \\text{mol}$ of $\\ce{Al}$, to the nearest tenth? Use Cu $63.55\\ \\text{g/mol}$.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['n(\\ce{Cu}) = 0.500 \\times \\dfrac{3}{2} = 0.750\\ \\text{mol}', 'm = nM = 0.750 \\times 63.55 = 47.66\\ \\text{g} \\approx \\good{47.7\\ \\text{g}}'] },
       ],
       lines: [
-        { say: 'Aluminium reacts with copper two chloride. What mass of copper forms from zero point five zero zero moles of aluminium?', caption: 'Aluminium reacts with copper(II) chloride. What mass of copper forms from 0.500 mol of aluminium?', show: 'q' },
+        { say: 'Aluminium reacts with copper two chloride. What mass of copper forms from zero point five zero zero moles of aluminium?', caption: 'Aluminium reacts with copper(II) chloride. What mass of copper forms from 0.500 mol of aluminium?', show: ['step', 'q'] },
         { say: 'The amount is already in moles, so go straight to the ratio. Zero point five zero zero times three over two is zero point seven five zero moles of copper.', show: 'm.0', focus: 'm.0' },
         { say: 'Then multiply by copper’s molar mass. Zero point seven five zero times sixty-three point five five is forty-seven point six six, or forty-seven point seven grams of copper.', show: 'm.1', focus: 'm.1' },
       ],
@@ -109,14 +115,14 @@ const video: Explainer = {
     {
       chapter: 'Iron from thermite',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'iron from thermite' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'The thermite reaction: $\\ce{2Al + Fe2O3 -> Al2O3 + 2Fe}$. What mass of $\\ce{Fe}$ forms from $50.0\\ \\text{g}$ of $\\ce{Fe2O3}$, to the nearest tenth? Use Fe $55.85$ and O $16.00\\ \\text{g/mol}$.' },
         { kind: 'math', id: 'm', size: 'md', lines: ['M(\\ce{Fe2O3}) = 2(55.85) + 3(16.00) = 159.70\\ \\text{g/mol}'] },
         thermite,
         { kind: 'math', id: 'a', size: 'md', lines: ['m(\\ce{Fe}) = 34.97\\ \\text{g} \\approx \\good{35.0\\ \\text{g}}'] },
       ],
       lines: [
-        { say: 'The thermite reaction, used to weld steel rails, makes molten iron. What mass of iron forms from fifty point zero grams of iron three oxide?', caption: 'The thermite reaction, used to weld steel rails, makes molten iron. What mass of iron forms from 50.0 g of iron(III) oxide?', show: ['q', 'w.m1', 'w.m1-value'] },
+        { say: 'The thermite reaction, used to weld steel rails, makes molten iron. What mass of iron forms from fifty point zero grams of iron three oxide?', caption: 'The thermite reaction, used to weld steel rails, makes molten iron. What mass of iron forms from 50.0 g of iron(III) oxide?', show: ['step', 'q', 'w.m1', 'w.m1-value'] },
         { say: 'The equation is balanced. The molar mass of iron three oxide is two times fifty-five point eight five, plus three times sixteen: one hundred fifty-nine point seven zero grams per mole.', caption: 'The equation is balanced. The molar mass of iron(III) oxide is 2(55.85) + 3(16.00) = 159.70 g/mol.', show: 'm', focus: 'm' },
         { say: 'So fifty point zero grams is fifty point zero over one hundred fifty-nine point seven zero: zero point three one three one moles.', show: ['w.a1', 'w.n1', 'w.n1-value'], focus: 'w.a1' },
         { say: 'Two iron atoms for each unit of iron three oxide: the ratio is two over one, so zero point six two six two moles of iron.', show: ['w.a2', 'w.n2', 'w.n2-value'], focus: 'w.a2' },
@@ -142,20 +148,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['**Gravimetric stoichiometry**: given mass → moles → mole ratio → moles wanted → mass.', '$n = \\dfrac{m}{M}$ on the way in, and $m = nM$ on the way out.', 'Given an amount in moles? Go straight to the mole ratio.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['mass', '→', 'moles', '→', 'ratio', '→', 'mass'],
+            ['÷ M in', '·', '× M out'],
+            ['given moles', '→', { text: 'straight to the ratio', on: true }],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. To go from one mass to another, pass through moles and the mole ratio.', show: 'sum.0' },
-        { say: 'Divide by the molar mass on the way in, and multiply by a molar mass on the way out.', show: 'sum.1' },
-        { say: 'And when you are given moles, go straight to the ratio. In part four, you will avoid a common slip, and analyse a solution in the lab. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. To go from one mass to another, pass through moles and the mole ratio.', show: ['step', 'recap.0'] },
+        { say: 'Divide by the molar mass on the way in, and multiply by a molar mass on the way out.', show: 'recap.1' },
+        { say: 'And when you are given moles, go straight to the ratio.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the thermite',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the thermite', md: 'Through moles and the 1 to 2 ratio.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['100.0 ÷ 159.70', '=', '0.6262 mol', '× 2 × 55.85', '=', { text: '69.9 g Fe', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the thermite. A hundred point nought grams of iron oxide divided by a hundred and fifty-nine point seven nought grams per mole is nought point six two six two moles.', show: ['end', 'ans.0'] },
+        { say: 'Each iron oxide gives two iron atoms, so that is one point two five two four moles of iron, times fifty-five point eight five, which is sixty-nine point nine grams. In part four, you will avoid a common slip, and analyse a solution in the lab. See you there!' },
       ],
     },
   ],

@@ -23,6 +23,7 @@ const video: Explainer = {
   id: 'c30-2-8-b',
   lessonId: 'c30-2-8',
   title: "Electrolytic Cells and Faraday's Law, Part 2: Electrolysing Solutions",
+  style: 'paper',
   thumbnailTitle: 'Electrolysing Solutions',
   thumbnail: 'e',
   summary:
@@ -30,16 +31,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 2', title: 'Electrolysing Solutions', subtitle: 'When water joins in' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Electrolysing solutions', md: 'Salt in water.', question: 'Does the metal still appear?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['KI(aq)', '→', 'K?', '·', 'H₂?']] },
+      ],
       lines: [
-        { say: 'Dissolve a salt in water, and electrolysis can give quite different products, because water itself can react at both electrodes.', show: 'title' },
-        { say: 'In this part, you will predict the products of electrolysing a solution, and the minimum voltage it needs.' },
+        { say: 'Dissolve a salt in water, and electrolysis can give quite different products.', show: 'hook' },
+        { say: 'Water itself can react at both electrodes.', show: 'x' },
+        { say: 'Does the metal still appear at the cathode?', show: 'hook.question' },
+        { say: 'By the end of this part, you will predict the products of electrolysing a solution, and the voltage it needs.' },
       ],
     },
     {
       chapter: 'Water competes',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'water competes' },
         {
           kind: 'math',
           id: 'm',
@@ -57,7 +63,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'In a solution, water competes with the ions. Water can be reduced at the cathode, to hydrogen gas and hydroxide ions, at negative zero point eight three volts.', show: 'm.0', focus: 'm.0' },
+        { say: 'In a solution, water competes with the ions. Water can be reduced at the cathode, to hydrogen gas and hydroxide ions, at negative zero point eight three volts.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'And it can be oxidised at the anode, in the reverse of this half-reaction, at plus one point two three volts, giving oxygen gas.', show: 'm.1', focus: 'm.1' },
         { say: 'At the cathode, the strongest oxidising agent present, the one highest on the left of the table, is reduced: the metal ion or water.', show: 'b.0', focus: 'b.0' },
         { say: 'At the anode, the strongest reducing agent present, the one lowest on the right, is oxidised: the anion or water. Sulfate and nitrate ions are not oxidised.', show: ['b.1', 'b.2'], focus: ['b.1', 'b.2'] },
@@ -67,7 +73,7 @@ const video: Explainer = {
       chapter: 'Potassium iodide solution',
       layout: 'split',
       leftWidth: 540,
-      left: [iodide],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'potassium iodide solution' }, iodide],
       right: [
         {
           kind: 'table',
@@ -83,7 +89,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['E^\\circ_\\text{cell} = {-0.83} - (+0.54)', '= \\bad{-1.37\\ \\text{V}}'] },
       ],
       lines: [
-        { say: 'Aqueous potassium iodide is electrolysed with inert electrodes. The table lists every species that could react.', show: [...cellParts, 't'] },
+        { say: 'Aqueous potassium iodide is electrolysed with inert electrodes. The table lists every species that could react.', show: ['step', ...cellParts, 't'] },
         {
           say: 'At the cathode, water, at negative zero point eight three volts, is a stronger oxidising agent than potassium ions, at negative two point nine three. So water is reduced: hydrogen gas forms, and the solution around the cathode becomes basic.',
           show: 'e.cat-product',
@@ -100,9 +106,9 @@ const video: Explainer = {
     {
       chapter: 'Potassium iodide, up close',
       layout: 'center',
-      main: [aqueous('ki', 'potassium iodide', { seed: 2 })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'potassium iodide, up close' }, aqueous('ki', 'potassium iodide', { seed: 2 })],
       lines: [
-        { say: 'Here is potassium iodide solution up close, with water molecules among the ions. The cathode is on the left, the anode on the right. Watch the cathode closely: the potassium ions drift to it, but which particles actually react there? Then watch the iodide ions at the anode.', show: ['ki', 'ki.labels', 'ki.key'], play: 'ki.run' },
+        { say: 'Here is potassium iodide solution up close, with water molecules among the ions. The cathode is on the left, the anode on the right. Watch the cathode closely: the potassium ions drift to it, but which particles actually react there? Then watch the iodide ions at the anode.', show: ['step', 'ki', 'ki.labels', 'ki.key'], play: 'ki.run' },
         { say: 'The potassium ions gather at the cathode but never react. Water molecules are reduced instead, and hydrogen gas bubbles off. At the anode, iodide ions give up electrons, and the iodine they form stays in the solution, turning it brown.' },
       ],
     },
@@ -110,7 +116,7 @@ const video: Explainer = {
       chapter: 'Copper(II) sulfate solution',
       layout: 'split',
       leftWidth: 540,
-      left: [sulfate],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'copper(II) sulfate solution' }, sulfate],
       right: [
         {
           kind: 'table',
@@ -125,7 +131,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\opp{\\ce{2H2O -> O2 + 4H+ + 4e-}}', 'E^\\circ_\\text{cell} = +0.34 - (+1.23)', '= \\bad{-0.89\\ \\text{V}}'] },
       ],
       lines: [
-        { say: 'Now aqueous copper two sulfate, again with inert electrodes.', caption: 'Now aqueous copper(II) sulfate, again with inert electrodes.', show: [...cellParts, 't'] },
+        { say: 'Now aqueous copper two sulfate, again with inert electrodes.', caption: 'Now aqueous copper(II) sulfate, again with inert electrodes.', show: ['step', ...cellParts, 't'] },
         {
           say: 'At the cathode, copper two ions, at plus zero point three four volts, are a stronger oxidising agent than water, at negative zero point eight three. So copper plates onto the cathode.',
           caption: 'At the cathode, copper(II) ions, at +0.34 volts, are a stronger oxidising agent than water, at −0.83. So copper plates onto the cathode.',
@@ -139,16 +145,16 @@ const video: Explainer = {
     {
       chapter: 'Copper sulfate, up close',
       layout: 'center',
-      main: [aqueous('cu', 'copper sulfate', { seed: 2 })],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'copper sulfate, up close' }, aqueous('cu', 'copper sulfate', { seed: 2 })],
       lines: [
-        { say: 'Now copper two sulfate solution up close. Watch the cathode on the left, where the copper two ions arrive, and the anode on the right, where the sulfate ions gather beside the water molecules. Which of them gives up electrons there?', caption: 'Now copper(II) sulfate solution up close. Watch the cathode on the left, where the copper(II) ions arrive, and the anode on the right, where the sulfate ions gather beside the water molecules. Which of them gives up electrons there?', show: ['cu', 'cu.labels', 'cu.key'], play: 'cu.run' },
+        { say: 'Now copper two sulfate solution up close. Watch the cathode on the left, where the copper two ions arrive, and the anode on the right, where the sulfate ions gather beside the water molecules. Which of them gives up electrons there?', caption: 'Now copper(II) sulfate solution up close. Watch the cathode on the left, where the copper(II) ions arrive, and the anode on the right, where the sulfate ions gather beside the water molecules. Which of them gives up electrons there?', show: ['step', 'cu', 'cu.labels', 'cu.key'], play: 'cu.run' },
         { say: 'This time the copper two ions are reduced, and copper builds up on the cathode. At the anode, the sulfate ions are not oxidised, so water molecules are, and oxygen gas bubbles away.', caption: 'This time the copper(II) ions are reduced, and copper builds up on the cathode. At the anode, the sulfate ions are not oxidised, so water molecules are, and oxygen gas bubbles away.' },
       ],
     },
     {
       chapter: 'Chloride solutions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'chloride solutions' },
         {
           kind: 'callout',
           id: 'note',
@@ -158,7 +164,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'One surprise. By the table, water, at plus one point two three volts, should be oxidised before chloride ions, at plus one point three six.', show: 'note' },
+        { say: 'One surprise. By the table, water, at plus one point two three volts, should be oxidised before chloride ions, at plus one point three six.', show: ['step', 'note'] },
         { say: 'In practice, concentrated chloride solutions release chlorine instead, because oxygen needs a noticeably higher voltage than its standard potential suggests, at most electrodes. That is how chlorine is made from brine. The questions here follow the table.' },
       ],
     },
@@ -190,24 +196,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'In a solution, water can be reduced, at $-0.83\\ \\text{V}$, or oxidised, at $+1.23\\ \\text{V}$.',
-            'Cathode: the strongest oxidising agent is reduced. Anode: the strongest reducing agent is oxidised.',
-            'Minimum voltage: the size of $E^\\circ_\\text{cathode} - E^\\circ_\\text{anode}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['H₂O', '→', 'reduced or oxidised'],
+            ['cathode', '→', 'strongest OA', '·', 'anode', '→', 'strongest RA'],
+            ['minimum V', '=', { text: '|E°c − E°a|', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. In a solution, water can be reduced at the cathode, or oxidised at the anode.', show: 'sum.0' },
-        { say: 'At the cathode, the strongest oxidising agent is reduced. At the anode, the strongest reducing agent is oxidised.', show: 'sum.1' },
-        { say: 'And the minimum voltage is the size of the cathode potential minus the anode potential. In part three, you will plate metals, and start counting electrons with Faraday’s law. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. In a solution, water can be reduced at the cathode, or oxidised at the anode.', show: ['step', 'recap.0'] },
+        { say: 'At the cathode, the strongest oxidising agent is reduced. At the anode, the strongest reducing agent is oxidised.', show: 'recap.1' },
+        { say: 'And the minimum voltage is the size of the cathode potential minus the anode potential.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to potassium iodide',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to potassium iodide', md: 'Water wins at the cathode.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['cathode', '→', 'H₂', '·', 'anode', '→', { text: 'I₂', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to potassium iodide. Water is a stronger oxidising agent than potassium ions, so hydrogen forms at the cathode, and no potassium appears.', show: ['end', 'ans.0'] },
+        { say: 'Iodide is the strongest reducing agent, so iodine forms at the anode. In part three, you will plate metals, and start counting electrons with Faraday’s law. See you there!' },
       ],
     },
   ],

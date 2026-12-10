@@ -51,6 +51,7 @@ const video: Explainer = {
   id: 'c30-3-3-d',
   lessonId: 'c30-3-3',
   title: 'Isomers, Part 4: Same Compound or Isomers?',
+  style: 'paper',
   thumbnailTitle: 'Same Compound or Isomers?',
   thumbnail: 'b',
   summary:
@@ -58,22 +59,27 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 4', title: 'Same Compound or Isomers?', subtitle: 'Name them both' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Same compound or isomer?', md: 'Two drawings that look different.', question: 'Are they the same molecule?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['drawing A', '·', 'drawing B', '→', 'same?']] },
+      ],
       lines: [
-        { say: 'Two drawings can look completely different, and still show the same molecule. Two others can look alike, and be different compounds.', show: 'title' },
-        { say: 'In this part, you will tell isomers from one compound drawn two ways, and meet isomers from different families.' },
+        { say: 'Two drawings can look completely different, and still show the same molecule.', show: 'hook' },
+        { say: 'Two others can look alike, and be different compounds.', show: 'x' },
+        { say: 'How do you tell which is which?', show: 'hook.question' },
+        { say: 'By the end of this part, you will tell isomers from one compound drawn two ways.' },
       ],
     },
     {
       chapter: 'One compound, drawn two ways',
       layout: 'split',
       leftWidth: 520,
-      left: [two],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'one compound, drawn two ways' }, two],
       right: [
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{CH3-CH2-CH(CH3)-CH3}', '\\ce{CH3-CH(CH2CH3)-CH3}', '\\text{the same compound}'] },
       ],
       lines: [
-        { say: 'A molecule can be written from either end, and its chain can be drawn bent. Atoms also turn freely about single bonds. None of this makes a new compound.' },
+        { show: 'step', say: 'A molecule can be written from either end, and its chain can be drawn bent. Atoms also turn freely about single bonds. None of this makes a new compound.' },
         { say: 'How are these two related? The first has a four-carbon chain, with a methyl group on carbon two: two-methylbutane.', caption: 'How are these two related? The first has a four-carbon chain, with a methyl group on carbon 2: 2-methylbutane.', show: ['m.0', 'b.l-all', 'b.l-name'] },
         { say: 'In the second, the longest chain runs from one end, through the middle carbon and into the ethyl group: four carbons, with a methyl group on carbon two. It is also two-methylbutane.', caption: 'In the second, the longest chain runs from one end, through the middle carbon and into the ethyl group: four carbons, with a methyl group on carbon 2. It is also 2-methylbutane.', show: ['m.1', 'b.r-long', 'b.r-end'], focus: 'b.r-long' },
         { say: 'So they are the same compound, drawn two ways. They are not isomers of each other.', show: ['b.r-name', 'm.2'], focus: 'm.2' },
@@ -82,16 +88,16 @@ const video: Explainer = {
     {
       chapter: 'Bent or rearranged, up close',
       layout: 'center',
-      main: [bendOrIsomer('bo')],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'bent or rearranged, up close' }, bendOrIsomer('bo')],
       lines: [
-        { say: 'Here is pentane, up close. Bend the chain, and no bond breaks. It is still pentane, just drawn another way.', show: 'bo', play: 'bo.bend' },
+        { say: 'Here is pentane, up close. Bend the chain, and no bond breaks. It is still pentane, just drawn another way.', show: ['step', 'bo'], play: 'bo.bend' },
         { say: 'But move a carbon so that one bond breaks and another forms, and you have a different compound: an isomer.', play: 'bo.iso' },
       ],
     },
     {
       chapter: 'Name them both',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'name them both' },
         { kind: 'callout', id: 'tip', tone: 'mistake', title: 'Drawn differently is not the same as isomers', md: 'Before you call two structures isomers, **name them both**.' },
         {
           kind: 'table',
@@ -105,7 +111,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'So before you call two structures isomers, name them both.', show: 'tip' },
+        { say: 'So before you call two structures isomers, name them both.', show: ['step', 'tip'] },
         { say: 'If the names match, they are one compound, drawn differently.', show: 't.0', focus: 't.0' },
         { say: 'If the names differ but the molecular formulas match, they are isomers.', show: 't.1', focus: 't.1' },
         { say: 'And if the molecular formulas differ, they are not isomers at all, however alike they look.', show: 't.2', focus: 't.2' },
@@ -115,7 +121,7 @@ const video: Explainer = {
       chapter: 'Isomers in different families',
       layout: 'split',
       leftWidth: 560,
-      left: [fam],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'isomers in different families' }, fam],
       right: [
         {
           kind: 'math',
@@ -126,7 +132,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Isomers do not have to belong to the same family. Is methoxy-ethane, an ether, an isomer of propan-one-ol, an alcohol?', caption: 'Isomers do not have to belong to the same family. Is methoxyethane, an ether, an isomer of propan-1-ol, an alcohol?', show: ['f.ol', 'f.et'] },
+        { say: 'Isomers do not have to belong to the same family. Is methoxy-ethane, an ether, an isomer of propan-one-ol, an alcohol?', caption: 'Isomers do not have to belong to the same family. Is methoxyethane, an ether, an isomer of propan-1-ol, an alcohol?', show: ['step', 'f.ol', 'f.et'] },
         { say: 'Methoxy-ethane has three carbons, three plus two plus three, which is eight hydrogens, and one oxygen.', caption: 'Methoxyethane has three carbons, 3 + 2 + 3 = 8 hydrogens, and one oxygen.', show: ['m.0', 'm.1'], focus: ['f.et', 'm.1'] },
         { say: 'Propan-one-ol has three carbons, three plus two plus two plus one, which is eight hydrogens, and one oxygen.', caption: 'Propan-1-ol has three carbons, 3 + 2 + 2 + 1 = 8 hydrogens, and one oxygen.', show: ['m.2', 'm.3'], focus: ['f.ol', 'm.3'] },
         { say: 'Both are C three H eight O, with different structures. So they are isomers, even though one is an ether and the other an alcohol. Moving a double bond, or swapping a group for another with the same atoms, also gives isomers.', caption: 'Both are C₃H₈O, with different structures. So they are isomers, even though one is an ether and the other an alcohol. Moving a double bond, or swapping a group for another with the same atoms, also gives isomers.', show: 'm.4', focus: 'm.4' },
@@ -135,12 +141,12 @@ const video: Explainer = {
     {
       chapter: 'Geometric isomers',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'geometric isomers' },
         geo,
         { kind: 'callout', id: 'note', tone: 'tip', title: 'For later courses', md: 'A double bond cannot turn, so but-2-ene has *cis* and *trans* forms. In this course, but-2-ene is treated as **one** compound.' },
       ],
       lines: [
-        { say: 'One more kind of isomer, for later courses. A double bond cannot turn.' },
+        { show: 'step', say: 'One more kind of isomer, for later courses. A double bond cannot turn.' },
         { say: 'So in bute-two-ene, the two C H three groups can be on the same side of the double bond, called cis, or on opposite sides, called trans. These are two different compounds.', caption: 'So in but-2-ene, the two CH₃ groups can be on the same side of the double bond, called cis, or on opposite sides, called trans. These are two different compounds.', show: 'g' },
         { say: 'This kind of isomer is studied in later courses. In this course, bute-two-ene is treated as one compound.', caption: 'This kind of isomer is studied in later courses. In this course, but-2-ene is treated as one compound.', show: 'note' },
       ],
@@ -164,24 +170,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Written from the other end, or drawn with the chain bent: the **same compound**.',
-            'Name both structures. Same name: same compound. Same formula, different names: isomers.',
-            'Isomers can belong to different families: propan-1-ol and methoxyethane are both $\\ce{C3H8O}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['other end · bent chain', '→', 'same compound'],
+            ['same name', '→', 'same', '·', 'new name', '→', 'isomers'],
+            ['isomers', '→', { text: 'any family', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A molecule written from the other end, or with its chain drawn bent, is the same compound.', show: 'sum.0' },
-        { say: 'So name both structures. The same name means the same compound. The same formula with different names means isomers.', show: 'sum.1' },
-        { say: 'And isomers can belong to different families. That completes this lesson. Next, you will meet those families: the functional groups.', show: 'sum.2' },
+        { say: 'So, to recap. A molecule written from the other end, or with its chain drawn bent, is the same compound.', show: ['step', 'recap.0'] },
+        { say: 'So name both structures. The same name means the same compound. The same formula with different names means isomers.', show: 'recap.1' },
+        { say: 'And isomers can belong to different families.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the two drawings',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two drawings', md: 'Name them to decide.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['same name?', '→', { text: 'same compound', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the two drawings. We name both of them with the rules.', show: ['end', 'ans.0'] },
+        { say: 'If the names match, it is one compound drawn twice; if they differ, they are isomers. That completes this lesson. Next, you will meet those families: the functional groups.' },
       ],
     },
   ],

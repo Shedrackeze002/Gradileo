@@ -47,6 +47,7 @@ const video: Explainer = {
   id: 'c30-4-4',
   lessonId: 'c30-4-4',
   title: 'Brønsted–Lowry Acids and Bases, Part 1: Proton Donors and Acceptors',
+  style: 'paper',
   thumbnailTitle: 'Proton Donors and Acceptors',
   thumbnail: 'd',
   summary:
@@ -54,23 +55,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Equilibrium Focusing on Acid–Base Systems · Part 1', title: 'Proton Donors and Acceptors', subtitle: 'Acids and bases, with or without water' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Proton donors and acceptors', md: 'A white smoke between two bottles.', question: 'Acid and base, without water?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['NH₃(g)', '+', 'HCl(g)', '→', 'NH₄Cl(s)']] },
+      ],
       lines: [
-        { say: 'Open bottles of concentrated ammonia and hydrochloric acid side by side, and a white smoke forms between them: ammonia gas and hydrogen chloride gas react to make tiny crystals of ammonium chloride.', show: 'title' },
-        { say: 'It is an acid-base reaction, yet there is no water and no hydroxide. This part gives a broader idea of acids and bases. Later parts cover conjugates, and particles that act both ways.', caption: 'It is an acid–base reaction, yet there is no water and no hydroxide. This part gives a broader idea of acids and bases. Later parts cover conjugates, and particles that act both ways.' },
+        { say: 'Open bottles of concentrated ammonia and hydrochloric acid side by side.', show: 'hook' },
+        { say: 'A white smoke forms between them, made of tiny crystals of ammonium chloride.', show: 'x' },
+        { say: 'It is an acid-base reaction, yet there is no water and no hydroxide. How?', show: 'hook.question' },
+        { say: 'By the end of this part, you will meet a broader idea of acids and bases.' },
       ],
     },
     {
       chapter: 'A hydrogen ion is a proton',
       layout: 'split',
       leftWidth: 560,
-      left: [proton],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'a hydrogen ion is a proton' }, proton],
       right: [
         { kind: 'callout', id: 'arr', tone: 'tip', title: 'Arrhenius', md: 'An acid makes hydrogen ions in water; a base makes hydroxide ions. This misses ammonia, a base with no hydroxide, and reactions outside water.' },
         { kind: 'text', id: 't', size: 'md', md: 'The **Brønsted–Lowry** theory: an acid–base reaction is the **transfer of a proton** from one particle to another.' },
       ],
       lines: [
-        { say: 'In earlier courses you met the Arrhenius definitions: an acid makes hydrogen ions in water, and a base makes hydroxide ions.', show: 'arr' },
+        { say: 'In earlier courses you met the Arrhenius definitions: an acid makes hydrogen ions in water, and a base makes hydroxide ions.', show: ['step', 'arr'] },
         { say: 'They work for hydrochloric acid and sodium hydroxide, but not for ammonia, a base with no hydroxide, or for reactions outside water.' },
         { say: 'A hydrogen atom is one proton and one electron. Take away the electron, and all that is left is a proton. So a hydrogen ion, H plus, is a proton.', caption: 'A hydrogen atom is one proton and one electron. Take away the electron, and all that is left is a proton. So a hydrogen ion, H⁺, is a proton.', show: ['h.h-nucleus', 'h.h-shell-1', 'h.la', 'h.arr', 'h.p-nucleus', 'h.lb'], focus: 'h.p-nucleus' },
         { say: 'The Bronsted-Lowry theory describes acid-base reactions as the transfer of a proton from one particle to another.', caption: 'The Brønsted–Lowry theory describes acid–base reactions as the transfer of a proton from one particle to another.', show: 't' },
@@ -79,12 +85,12 @@ const video: Explainer = {
     {
       chapter: 'Donors and acceptors',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'donors and acceptors' },
         transfer,
         { kind: 'bullets', id: 'b', items: ['A **Brønsted–Lowry acid** donates a proton ($\\ce{H+}$) to another particle.', 'A **Brønsted–Lowry base** accepts a proton from another particle.'] },
       ],
       lines: [
-        { say: 'In this theory, an acid is a particle that donates a proton to another particle, and a base is one that accepts it.', show: ['b.0', 'b.1'] },
+        { say: 'In this theory, an acid is a particle that donates a proton to another particle, and a base is one that accepts it.', show: ['step', 'b.0', 'b.1'] },
         { say: 'When hydrogen fluoride dissolves, it gives a proton to a water molecule. The proton lands on one of the lone pairs of oxygen.', show: [...reactants, 'd.move'], focus: 'd.move' },
         { say: 'Hydrogen fluoride loses a proton, so it is the acid. Water gains one, so it is the base.', show: ['d.acid', 'd.base'], focus: ['d.acid', 'd.base'] },
         { say: 'The water molecule becomes a hydronium ion, H three O plus, and a fluoride ion is left behind.', caption: 'The water molecule becomes a hydronium ion, H₃O⁺, and a fluoride ion is left behind.', show: products, focus: ['d.h3o-H0', 'd.h3o-bracket'] },
@@ -93,33 +99,33 @@ const video: Explainer = {
     {
       chapter: 'A proton changes hands, up close',
       layout: 'center',
-      main: [hfAndWater('pt', { conjugates: false })],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a proton changes hands, up close' }, hfAndWater('pt', { conjugates: false })],
       lines: [
-        { say: 'Here is that proton changing hands, up close: a hydrogen fluoride molecule and a water molecule. The green ball is the hydrogen that will move.', show: 'pt' },
+        { say: 'Here is that proton changing hands, up close: a hydrogen fluoride molecule and a water molecule. The green ball is the hydrogen that will move.', show: ['step', 'pt'] },
         { say: 'Hydrogen fluoride moves up to the water molecule. Its hydrogen leaves as a bare proton, without its electron, and bonds to the oxygen. Water becomes a hydronium ion, and a fluoride ion is left behind.', play: 'pt.go' },
       ],
     },
     {
       chapter: 'The hydronium ion',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the hydronium ion' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{HF(aq) + H2O(l) <=> H3O+(aq) + F-(aq)}'] },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Hydronium ion', md: '$\\ce{H3O+}$ is a water molecule that has accepted a proton. In water, a free $\\ce{H+}$ is always attached to a water molecule, so chemists write $\\ce{H3O+(aq)}$: the ion that makes a solution acidic.' },
       ],
       lines: [
-        { say: 'As an equation: hydrogen fluoride plus water, in equilibrium with hydronium ions and fluoride ions.', caption: 'As an equation: HF + H₂O ⇌ H₃O⁺ + F⁻.', show: 'm' },
+        { say: 'As an equation: hydrogen fluoride plus water, in equilibrium with hydronium ions and fluoride ions.', caption: 'As an equation: HF + H₂O ⇌ H₃O⁺ + F⁻.', show: ['step', 'm'] },
         { say: 'The hydronium ion is a water molecule that has accepted a proton. In water, a free H plus is always attached to a water molecule, so chemists write H three O plus.', caption: 'The hydronium ion is a water molecule that has accepted a proton. In water, a free H⁺ is always attached to a water molecule, so chemists write H₃O⁺.', show: 'def' },
       ],
     },
     {
       chapter: 'Ammonia in water',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'ammonia in water' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{NH3(aq) + H2O(l) <=> NH4+(aq) + OH-(aq)}'] },
         { kind: 'bullets', id: 'b', items: ['$\\ce{NH3}$ becomes $\\ce{NH4+}$: it gains a proton, so it is the **base**.', '$\\ce{H2O}$ becomes $\\ce{OH-}$: it loses a proton, so it is the **acid**.', 'In the white smoke, $\\ce{HCl}$ is the acid and $\\ce{NH3}$ the base: no water at all.'] },
       ],
       lines: [
-        { say: 'Now ammonia in water. Ammonia becomes ammonium, N H four plus: it gains a proton, so it is the base.', caption: 'Now ammonia in water. Ammonia becomes ammonium, NH₄⁺: it gains a proton, so it is the base.', show: ['m', 'b.0'], focus: 'b.0' },
+        { say: 'Now ammonia in water. Ammonia becomes ammonium, N H four plus: it gains a proton, so it is the base.', caption: 'Now ammonia in water. Ammonia becomes ammonium, NH₄⁺: it gains a proton, so it is the base.', show: ['step', 'm', 'b.0'], focus: 'b.0' },
         { say: 'Water becomes hydroxide, O H minus: it loses a proton, so here water is the acid. That is why a solution of ammonia contains hydroxide ions.', caption: 'Water becomes hydroxide, OH⁻: it loses a proton, so here water is the acid. That is why a solution of ammonia contains hydroxide ions.', show: 'b.1', focus: 'b.1' },
         { say: 'And in the white smoke, hydrogen chloride is the acid and ammonia is the base, with no water at all.', show: 'b.2', focus: 'b.2' },
       ],
@@ -143,24 +149,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A hydrogen ion, $\\ce{H+}$, is a **proton**.',
-            'A **Brønsted–Lowry acid** donates a proton; a **base** accepts one, in water or not.',
-            'In water, a proton joins a water molecule to form the **hydronium ion**, $\\ce{H3O+}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['H⁺', '=', 'a proton'],
+            ['acid', '→', 'donates H⁺', '·', 'base', '→', 'accepts'],
+            ['H⁺ + H₂O', '→', { text: 'H₃O⁺', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A hydrogen ion, H plus, is a proton.', caption: 'Let’s sum up. A hydrogen ion, H⁺, is a proton.', show: 'sum.0' },
-        { say: 'A Bronsted-Lowry acid donates a proton, and a base accepts one, in water or not.', caption: 'A Brønsted–Lowry acid donates a proton, and a base accepts one, in water or not.', show: 'sum.1' },
-        { say: 'In water, a proton joins a water molecule to form the hydronium ion. In part two, you will find the acid and base on both sides of an equation. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. A hydrogen ion, H plus, is a proton.', caption: 'So, to recap. A hydrogen ion, H⁺, is a proton.', show: ['step', 'recap.0'] },
+        { say: 'A Bronsted-Lowry acid donates a proton, and a base accepts one, in water or not.', caption: 'A Brønsted–Lowry acid donates a proton, and a base accepts one, in water or not.', show: 'recap.1' },
+        { say: 'In water, a proton joins a water molecule to form the hydronium ion.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the white smoke',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the white smoke', md: 'A proton changed hands.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['HCl', '→', 'H⁺', '→', { text: 'NH₃', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the white smoke. Hydrogen chloride donates a proton, and ammonia accepts it.', show: ['end', 'ans.0'] },
+        { say: 'So hydrogen chloride is the acid and ammonia is the base, with no water needed. In part two, you will find the acid and base on both sides of an equation. See you there!' },
       ],
     },
   ],

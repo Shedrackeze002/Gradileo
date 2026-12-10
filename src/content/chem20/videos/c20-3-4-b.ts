@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c20-3-4-b',
   lessonId: 'c20-3-4',
   title: 'Molar Concentration, Part 2: From a Mass to a Concentration',
+  style: 'paper',
   thumbnailTitle: 'From a Mass to a Concentration',
   thumbnail: false,
   summary:
@@ -12,18 +13,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter as Solutions, Acids and Bases · Part 2', title: 'From a Mass to a Concentration', subtitle: 'Using the molar mass' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'From mass to concentration', md: '5.84 g of NaCl is made up to 250 mL.', question: 'What is the concentration?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['5.84 g NaCl', '·', '250 mL']] },
+      ],
       lines: [
-        { say: 'In the laboratory, you weigh a solid on a balance. You cannot count its moles.', show: 'title' },
-        { say: 'In this part, you will turn a mass into a concentration, and work out the mass of solid needed to make a solution.' },
+        { say: 'In the laboratory, you weigh a solid on a balance. You cannot count its moles directly.', show: 'hook' },
+        { say: 'Five point eight four grams of sodium chloride is dissolved and made up to two hundred and fifty millilitres.', show: 'x' },
+        { say: 'What is its concentration in moles per litre?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to turn a mass into a concentration, and find the mass needed for a solution.' },
       ],
     },
     {
       chapter: 'From a crystal to a solution',
       layout: 'center',
-      main: [{ ...saltDissolving('sd'), key: true }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'from a crystal to a solution' }, { ...saltDissolving('sd'), key: true }],
       lines: [
-        { say: 'Here is a weighed crystal of sodium chloride dropped into water.', show: ['sd', 'sd.labels', 'sd.key'] },
+        { say: 'Here is a weighed crystal of sodium chloride dropped into water.', show: ['step', 'sd', 'sd.labels', 'sd.key'] },
         { say: 'It comes apart and spreads through the solution.', play: 'sd.drop' },
         { say: 'We know its mass, so its molar mass gives the moles, and dividing by the volume in litres gives the concentration.' },
       ],
@@ -32,7 +38,7 @@ const video: Explainer = {
       chapter: 'From mass to concentration',
       layout: 'split',
       leftWidth: 440,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'from mass to concentration' },
         { kind: 'math', id: 'flow', size: 'lg', lines: ['m \\xrightarrow{\\ \\div M\\ } n \\xrightarrow{\\ \\div V\\ } c'] },
         { kind: 'text', id: 'q', size: 'md', md: '$8.50\\ \\text{g}$ of sodium chloride, $\\ce{NaCl}$, is dissolved to make $250\\ \\text{mL}$ of solution. What is the molar concentration, to the nearest thousandth? Use these molar masses: Na $22.99\\ \\text{g/mol}$, Cl $35.45\\ \\text{g/mol}$.' },
       ],
@@ -51,7 +57,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Change the mass to an amount with the molar mass: n equals m over capital M, as in an earlier lesson. Then divide by the volume, in litres.', show: 'flow', focus: 'flow' },
+        { say: 'Change the mass to an amount with the molar mass: n equals m over capital M, as in an earlier lesson. Then divide by the volume, in litres.', show: ['step', 'flow'], focus: 'flow' },
         { say: 'Example. Eight point five zero grams of sodium chloride is dissolved to make two hundred fifty millilitres of solution. What is the molar concentration, to the nearest thousandth?', show: 'q' },
         { say: 'The molar mass of sodium chloride is twenty-two point nine nine plus thirty-five point four five: fifty-eight point four four grams per mole.', show: 'm.0', focus: 'm.0' },
         { say: 'The amount is eight point five zero over fifty-eight point four four: zero point one four five four moles.', show: 'm.1', focus: 'm.1' },
@@ -63,7 +69,7 @@ const video: Explainer = {
       chapter: 'The mass needed',
       layout: 'split',
       leftWidth: 440,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'the mass needed' },
         { kind: 'math', id: 'f', size: 'md', lines: ['n = cV \\qquad m = nM', 'm = cVM'] },
         { kind: 'text', id: 'q', size: 'md', md: 'What mass of sodium carbonate, $\\ce{Na2CO3}$, is needed to make $250\\ \\text{mL}$ of a $0.120\\ \\text{mol/L}$ solution, to the nearest hundredth? Use these molar masses: Na $22.99\\ \\text{g/mol}$, C $12.01\\ \\text{g/mol}$, O $16.00\\ \\text{g/mol}$.' },
       ],
@@ -83,7 +89,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Many experiments need a solution whose concentration is known precisely. To make one from a solid, first find the mass you need.' },
+        { show: 'step', say: 'Many experiments need a solution whose concentration is known precisely. To make one from a solid, first find the mass you need.' },
         { say: 'Combine n equals c times V with m equals n times capital M. The mass is the concentration, times the volume, times the molar mass.', show: 'f', focus: 'f.1' },
         { say: 'Example. What mass of sodium carbonate is needed to make two hundred fifty millilitres of a zero point one two zero moles per litre solution, to the nearest hundredth?', show: 'q' },
         { say: 'The molar mass is two times twenty-two point nine nine, plus twelve point zero one, plus three times sixteen point zero zero: one hundred five point nine nine grams per mole.', show: ['m.0', 'm.1'], focus: ['m.0', 'm.1'] },
@@ -110,26 +116,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'From a mass: $n = \\dfrac{m}{M}$, then $c = \\dfrac{n}{V}$.',
-            'The mass needed for a solution: $m = cVM$, with $V$ in litres.',
-            'Add up the molar mass from the formula, counting every atom.',
-            'Keep every digit until the last step, then round.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['mass', '÷ M', '→', 'n', '÷ V', '→', 'c'],
+            ['mass needed', '=', 'c × V × M'],
+            ['M', '→', 'count every atom'],
+            ['round', '→', { text: 'only at the end', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. From a mass, find the amount first with the molar mass, then divide by the volume.', show: 'sum.0' },
-        { say: 'The mass needed for a solution is the concentration, times the volume in litres, times the molar mass.', show: 'sum.1' },
-        { say: 'Add up the molar mass from the formula, counting every atom.', show: 'sum.2' },
-        { say: 'And keep every digit until the last step, then round. In part three, you will make up a standard solution in a volumetric flask. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. From a mass, find the amount first with the molar mass, then divide by the volume.', show: ['step', 'recap.0'] },
+        { say: 'The mass needed for a solution is the concentration, times the volume in litres, times the molar mass.', show: 'recap.1' },
+        { say: 'Add up the molar mass from the formula, counting every atom.', show: 'recap.2' },
+        { say: 'And keep every digit until the last step, then round.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the salt',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the salt', md: 'Moles first, then divide by the volume.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['5.84 ÷ 58.44', '=', '0.0999 mol', '÷ 0.250 L', '=', { text: '0.400 mol/L', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the salt. Its molar mass is twenty-two point nine nine plus thirty-five point four five, fifty-eight point four four grams per mole, so five point eight four grams is nought point nought nine nine nine moles.', show: ['end', 'ans.0'] },
+        { say: 'Divide by nought point two five nought litres, and the concentration is nought point four nought nought moles per litre. In part three, you will make up a standard solution in a volumetric flask. See you there!' },
       ],
     },
   ],

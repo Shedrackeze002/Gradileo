@@ -15,6 +15,7 @@ const video: Explainer = {
   id: 'c10-4-2-c',
   lessonId: 'c10-4-2',
   title: 'Balancing Equations, Part 3: State Symbols',
+  style: 'paper',
   thumbnailTitle: 'State Symbols',
   thumbnail: 'na',
   summary:
@@ -22,18 +23,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Reactions · Part 3', title: 'State Symbols', subtitle: 'Solid, liquid, gas or dissolved' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'State symbols', md: 'Zinc fizzes in acid.', question: 'How can an equation show solid, liquid and gas?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['zinc', '+', 'acid', '→', 'bubbles']] },
+      ],
       lines: [
-        { say: 'Drop zinc into acid, and you see a solid fizzing in a liquid as a gas bubbles off. A symbol equation can show all of that.', show: 'title' },
-        { say: 'In this part, you will add state symbols to an equation, tell a liquid from a solution, and balance the reaction of sodium with water.' },
+        { say: 'Drop zinc into acid, and you see a solid fizzing in a liquid as a gas bubbles off.', show: 'hook' },
+        { say: 'A plain symbol equation shows only the formulas.', show: 'x' },
+        { say: 'So how can an equation also show that zinc is a solid, the acid is dissolved, and hydrogen is a gas?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to add state symbols, tell a liquid from a solution, and balance the equation.' },
       ],
     },
     {
       chapter: 'Solid, liquid, gas and aqueous',
       layout: 'center',
-      main: [alkaliInWater('aw')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'solid, liquid, gas and aqueous' }, alkaliInWater('aw')],
       lines: [
-        { say: 'Here are lithium, sodium and potassium dropped into water.', show: ['aw', 'aw.labels'] },
+        { say: 'Here are lithium, sodium and potassium dropped into water.', show: ['step', 'aw', 'aw.labels'] },
         { say: 'Watch the solid metal react with the liquid water. Hydrogen gas bubbles away, and the metal hydroxide stays dissolved in the water.', play: 'aw.drop' },
         { say: 'That one reaction has all four states: the metal is solid, the water is liquid, the hydrogen is a gas, and the hydroxide is aqueous, which means dissolved in water.' },
       ],
@@ -41,12 +47,12 @@ const video: Explainer = {
     {
       chapter: 'Four state symbols',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'four state symbols' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'State symbols', md: '**(s)** solid, **(l)** liquid, **(g)** gas, and **(aq)** aqueous: dissolved in water. A **precipitate**, a solid that forms when two solutions are mixed, is (s).' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{Zn(s) + 2HCl(aq) -> ZnCl2(aq) + H2(g)}'] },
       ],
       lines: [
-        { say: 'A state symbol in brackets after a formula shows the state of each substance. S is solid, L is liquid, G is gas, and A Q, aqueous, means dissolved in water.', caption: 'A state symbol in brackets after a formula shows the state of each substance. (s) is solid, (l) is liquid, (g) is gas, and (aq), aqueous, means dissolved in water.', show: 'def' },
+        { say: 'A state symbol in brackets after a formula shows the state of each substance. S is solid, L is liquid, G is gas, and A Q, aqueous, means dissolved in water.', caption: 'A state symbol in brackets after a formula shows the state of each substance. (s) is solid, (l) is liquid, (g) is gas, and (aq), aqueous, means dissolved in water.', show: ['step', 'def'] },
         { say: 'This equation says that solid zinc reacts with hydrochloric acid, which is hydrogen chloride dissolved in water.', show: 'm', focus: 'm' },
         { say: 'It makes zinc chloride, which stays dissolved, and hydrogen gas. And a solid that forms when two solutions are mixed, a precipitate, is S.', caption: 'It makes zinc chloride, which stays dissolved, and hydrogen gas. And a solid that forms when two solutions are mixed, a precipitate, is (s).' },
       ],
@@ -54,12 +60,12 @@ const video: Explainer = {
     {
       chapter: 'Liquid or aqueous?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'liquid or aqueous?' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Liquid or aqueous?', md: 'Water on its own is a liquid. A substance **dissolved** in water is aqueous, even though the solution is a liquid. Use (l) only for a pure liquid, such as water or a molten metal.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{H2O(l)} \\qquad \\ce{NaCl(aq)}, \\ \\text{not } \\bad{\\ce{NaCl(l)}}'] },
       ],
       lines: [
-        { say: 'Take care with liquid and aqueous. Water on its own is a liquid, so it is H two O, L.', caption: 'Take care with liquid and aqueous. Water on its own is a liquid, so it is H₂O(l).', show: ['oops', 'm'] },
+        { say: 'Take care with liquid and aqueous. Water on its own is a liquid, so it is H two O, L.', caption: 'Take care with liquid and aqueous. Water on its own is a liquid, so it is H₂O(l).', show: ['step', 'oops', 'm'] },
         { say: 'But a substance dissolved in water is aqueous, even though the solution is a liquid. Salt water is sodium chloride, A Q, not sodium chloride, L.', caption: 'But a substance dissolved in water is aqueous, even though the solution is a liquid. Salt water is NaCl(aq), not NaCl(l).', focus: 'm' },
         { say: 'Use L only for a pure liquid, such as water or a molten metal.', caption: 'Use (l) only for a pure liquid, such as water or a molten metal.' },
       ],
@@ -67,9 +73,9 @@ const video: Explainer = {
     {
       chapter: 'Sodium and water',
       layout: 'center',
-      main: [naWater, { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{Na + H2O -> NaOH + H2}', '\\ce{2Na + 2H2O -> 2NaOH + H2}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'sodium and water' }, naWater, { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{Na + H2O -> NaOH + H2}', '\\ce{2Na + 2H2O -> 2NaOH + H2}'] }],
       lines: [
-        { say: 'Now balance sodium plus water gives sodium hydroxide plus hydrogen.', show: 'm.0', focus: 'm.0' },
+        { say: 'Now balance sodium plus water gives sodium hydroxide plus hydrogen.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'Think of water as H, O H. Each sodium hydroxide takes the O H group of one water molecule, and that leaves one hydrogen atom behind.', caption: 'Think of water as H–OH. Each sodium hydroxide takes the OH group of one water molecule, and that leaves one hydrogen atom behind.', show: ['na.w1', 'na.arr', 'na.s1'], focus: ['na.w1', 'na.s1'] },
         { say: 'But hydrogen is given off in pairs, as H two. So two water molecules are needed. They give two sodium hydroxide and one hydrogen molecule.', caption: 'But hydrogen is given off in pairs, as H₂. So two water molecules are needed. They give two sodium hydroxide and one hydrogen molecule.', show: ['na.w2', 'na.s2', 'na.p2', 'na.h2'], focus: ['na.w2', 'na.s2', 'na.h2'] },
         { say: 'Sodium is a lone element, written on its own, so it was left until last. Two sodium hydroxide hold two sodium atoms, so write two sodium.', show: ['na.na1', 'na.na2', 'na.p1', 'm.1'], focus: ['na.na1', 'na.na2', 'm.1'] },
@@ -79,7 +85,7 @@ const video: Explainer = {
     {
       chapter: 'Adding the states',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'adding the states' },
         {
           kind: 'table',
           id: 't',
@@ -94,7 +100,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{2Na(s) + 2H2O(l) -> 2NaOH(aq) + H2(g)}'] },
       ],
       lines: [
-        { say: 'Now add the states. Sodium is a solid, and water is a pure liquid.', show: ['t.0', 't.1'] },
+        { say: 'Now add the states. Sodium is a solid, and water is a pure liquid.', show: ['step', 't.0', 't.1'] },
         { say: 'The sodium hydroxide dissolves in the water as it forms, so it is aqueous. And the hydrogen fizzes off as a gas.', show: ['t.2', 't.3'] },
         { say: 'So the full equation is two sodium, solid, plus two water, liquid, gives two sodium hydroxide, aqueous, plus hydrogen gas.', caption: 'So the full equation is 2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g).', show: 'm', focus: 'm' },
       ],
@@ -118,24 +124,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**(s)** solid, **(l)** liquid, **(g)** gas, **(aq)** dissolved in water.',
-            'Water alone is (l); a solution is (aq); a precipitate is (s).',
-            'Leave a lone element, such as $\\ce{Na}$ or $\\ce{H2}$, until last.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['(s)', '·', '(l)', '·', '(g)', '·', '(aq)'],
+            ['water', '→', '(l)', '·', 'solution', '→', '(aq)', '·', 'precipitate', '→', '(s)'],
+            ['lone element', '→', { text: 'balance last', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The state symbols are S for solid, L for liquid, G for gas, and A Q for dissolved in water.', caption: 'Let’s sum up. The state symbols are (s) for solid, (l) for liquid, (g) for gas, and (aq) for dissolved in water.', show: 'sum.0' },
-        { say: 'Water on its own is a liquid, a solution is aqueous, and a precipitate is a solid.', show: 'sum.1' },
-        { say: 'When balancing, leave a lone element until last. In part four, you will balance fuels and equations with polyatomic ions. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. The state symbols are S for solid, L for liquid, G for gas, and A Q for dissolved in water.', caption: 'So, to recap. The state symbols are (s) for solid, (l) for liquid, (g) for gas, and (aq) for dissolved in water.', show: ['step', 'recap.0'] },
+        { say: 'Water on its own is a liquid, a solution is aqueous, and a precipitate is a solid.', show: 'recap.1' },
+        { say: 'When balancing, leave a lone element until last.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the zinc',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the zinc', md: 'Each formula gets its state.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Zn(s) + 2HCl(aq)', '→', { text: 'ZnCl₂(aq) + H₂(g)', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the zinc. The zinc is a solid, and the acid is dissolved in water, so it is aqueous.', show: ['end', 'ans.0'] },
+        { say: 'The zinc chloride made stays dissolved, so it is aqueous too, and hydrogen is a gas. With a two in front of the acid, the equation balances. In part four, you will balance fuels and equations with polyatomic ions. See you there!' },
       ],
     },
   ],

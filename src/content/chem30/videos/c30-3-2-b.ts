@@ -33,6 +33,7 @@ const video: Explainer = {
   id: 'c30-3-2-b',
   lessonId: 'c30-3-2',
   title: 'Naming Hydrocarbons, Part 2: Branched Alkanes',
+  style: 'paper',
   thumbnailTitle: 'Branched Alkanes',
   thumbnail: 't',
   summary:
@@ -40,18 +41,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 2', title: 'Branched Alkanes', subtitle: 'The parent chain and its branches' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Naming branched alkanes', md: 'A chain with a branch.', question: 'Where is the branch?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['chain', '+', 'branch', '→', 'one name']] },
+      ],
       lines: [
-        { say: 'Many alkanes are not straight chains: their carbon chains have branches. Each one needs a name that says exactly where its branches are.', show: 'title' },
-        { say: 'In this part, you will learn the five steps for naming a branched alkane.' },
+        { say: 'Many alkanes are not straight chains.', show: 'hook' },
+        { say: 'Their carbon chains have branches, and each name must say exactly where.', show: 'x' },
+        { say: 'How does a name tell you where a branch is?', show: 'hook.question' },
+        { say: 'By the end of this part, you will name a branched alkane in five steps.' },
       ],
     },
     {
       chapter: 'A branch, up close',
       layout: 'center',
-      main: [butaneIsomers('bi')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a branch, up close' }, butaneIsomers('bi')],
       lines: [
-        { say: 'Here are four carbon atoms in a straight chain: butane.', show: 'bi' },
+        { say: 'Here are four carbon atoms in a straight chain: butane.', show: ['step', 'bi'] },
         { say: 'Watch one end carbon move to the middle as a branch.', play: 'bi.iso' },
         { say: 'The longest chain now has three carbons with a methyl group on the second: methylpropane. The longest chain names the parent, and the branch is named in front.' },
       ],
@@ -59,13 +65,13 @@ const video: Explainer = {
     {
       chapter: 'Parent chain and substituents',
       layout: 'split',
-      left: [methyl],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'parent chain and substituents' }, methyl],
       right: [
         { kind: 'callout', id: 'pc', tone: 'definition', title: 'Parent chain', md: 'The **longest continuous chain** of carbon atoms. It gives the stem of the name.' },
         { kind: 'callout', id: 'sub', tone: 'definition', title: 'Substituent', md: 'An atom or group in place of a hydrogen on the parent chain, such as an alkyl group. It is named as a **prefix**.' },
       ],
       lines: [
-        { say: 'To name a branched alkane, first find the parent chain: the longest continuous chain of carbon atoms. It gives the stem of the name.', show: ['pc', 'p.chain', 'p.branch'], focus: 'p.chain' },
+        { say: 'To name a branched alkane, first find the parent chain: the longest continuous chain of carbon atoms. It gives the stem of the name.', show: ['step', 'pc', 'p.chain', 'p.branch'], focus: 'p.chain' },
         { say: 'Here the longest chain has five carbons, so the parent is pentane.' },
         { say: 'A substituent is an atom or group that takes the place of a hydrogen atom on the parent chain. This branch is a methyl group.', show: 'sub', focus: 'p.branch' },
         { say: 'Each substituent is named as a prefix, with the number of the carbon it is on.' },
@@ -74,7 +80,7 @@ const video: Explainer = {
     {
       chapter: 'Five steps',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'five steps' },
         {
           kind: 'bullets',
           id: 's',
@@ -88,7 +94,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here are the five steps. One: find the parent chain, and name it.', show: 's.0' },
+        { say: 'Here are the five steps. One: find the parent chain, and name it.', show: ['step', 's.0'] },
         { say: 'Two: number the chain from the end nearer the first branch, so the numbers are as low as possible.', show: 's.1' },
         { say: 'Three: name each branch, with the number of its carbon. For two, three or four of the same branch, use dye, tri or tetra, and give each one a number.', caption: 'Three: name each branch, with the number of its carbon. For two, three or four of the same branch, use di-, tri- or tetra-, and give each one a number.', show: 's.2' },
         { say: 'Four: list the branches in alphabetical order, ignoring dye, tri and tetra. Ethyl comes before methyl.', caption: 'Four: list the branches in alphabetical order, ignoring di-, tri- and tetra-. Ethyl comes before methyl.', show: 's.3' },
@@ -99,7 +105,7 @@ const video: Explainer = {
       chapter: 'One branch',
       layout: 'split',
       leftWidth: 430,
-      left: [methyl],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'one branch' }, methyl],
       right: [
         {
           kind: 'math',
@@ -110,7 +116,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Let’s name this compound. The longest chain has five carbons: the parent is pentane.', show: ['m.0', 'm.1', 'p.chain', 'p.branch'] },
+        { say: 'Let’s name this compound. The longest chain has five carbons: the parent is pentane.', show: ['step', 'm.0', 'm.1', 'p.chain', 'p.branch'] },
         { say: 'Numbering from the left would put the methyl group on carbon four.', show: 'p.w', focus: 'p.w4' },
         { say: 'But the branch is nearer the right-hand end. Numbering from the right puts it on carbon two, which is lower.', hide: 'p.w', show: ['p.n', 'm.2'], focus: ['p.n2', 'm.2'] },
         { say: 'So the name is two-methylpentane: the number, a hyphen, and then the branch and the parent, joined as one word.', caption: 'So the name is 2-methylpentane: the number, a hyphen, and then the branch and the parent, joined as one word.', show: 'm.3', focus: 'm.3' },
@@ -119,7 +125,7 @@ const video: Explainer = {
     {
       chapter: 'Two kinds of branch',
       layout: 'split',
-      left: [two],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'two kinds of branch' }, two],
       right: [
         {
           kind: 'math',
@@ -130,7 +136,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Now a compound with two kinds of branch.', show: ['t.chain', 't.branch'] },
+        { say: 'Now a compound with two kinds of branch.', show: ['step', 't.chain', 't.branch'] },
         { say: 'The longest chain runs from the left-hand end to the right-hand end: six carbons, so the parent is hexane. Going down into the ethyl branch gives only five.', show: 'm.0', focus: 't.chain' },
         { say: 'Number from the left, nearer the first branch. There is a methyl group on carbon two, and an ethyl group on carbon three.', show: ['t.n', 'm.1'], focus: ['t.n2', 't.n3', 't.branch'] },
         { say: 'In alphabetical order, ethyl comes before methyl.', show: 'm.2', focus: 'm.2' },
@@ -156,26 +162,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The **parent chain** is the longest continuous chain: it gives the stem.',
-            'Number from the end nearer the first branch.',
-            'Each branch gets its carbon number; prefixes go in alphabetical order.',
-            'One word: 2-methylpentane, 3-ethyl-2-methylhexane.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['longest chain', '→', 'the stem'],
+            ['number', '→', 'from the nearer end'],
+            ['branch numbers', '·', { text: 'alphabetical', on: true }],
+            ['one word', '→', '2-methylbutane'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The parent chain is the longest continuous chain, and it gives the stem of the name.', show: 'sum.0' },
-        { say: 'Number it from the end nearer the first branch.', show: 'sum.1' },
-        { say: 'Give each branch its carbon number, and list the branches in alphabetical order.', show: 'sum.2' },
-        { say: 'And write it all as one word. In part three, you will name repeated branches, and draw a structure from its name. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. The parent chain is the longest continuous chain, and it gives the stem of the name.', show: ['step', 'recap.0'] },
+        { say: 'Number it from the end nearer the first branch.', show: 'recap.1' },
+        { say: 'Give each branch its carbon number, and list the branches in alphabetical order.', show: 'recap.2' },
+        { say: 'And write it all as one word.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the branched chain',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the branched chain', md: 'A number and a name.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['branch at C2', '→', { text: '2-methylbutane', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the branched chain. The longest chain has four carbons, so the stem is but.', show: ['end', 'ans.0'] },
+        { say: 'Numbering from the nearer end puts the methyl branch on carbon two: two-methylbutane. In part three, you will name repeated branches, and draw a structure from its name. See you there!' },
       ],
     },
   ],

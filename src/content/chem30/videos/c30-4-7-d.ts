@@ -18,6 +18,7 @@ const video: Explainer = {
   id: 'c30-4-7-d',
   lessonId: 'c30-4-7',
   title: 'pH of Weak Acids and Bases, Part 4: Ka from a Measured pH',
+  style: 'paper',
   thumbnailTitle: 'Ka from a Measured pH',
   thumbnail: 'g',
   summary:
@@ -25,21 +26,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Equilibrium Focusing on Acid–Base Systems · Part 4', title: 'Ka from a Measured pH', subtitle: 'Working backwards' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Working backwards from pH', md: 'A pH meter reading.', question: 'What is Ka?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['pH', '→', 'x', '→', 'Ka', '·', '% ionised']] },
+      ],
       lines: [
-        { say: 'A p H meter measures the hydronium ion concentration directly.', caption: 'A pH meter measures the hydronium ion concentration directly.', show: 'title' },
-        {
-          say: 'So measuring the p H of a weak acid of known concentration gives x, and from x, K A and the percent ionisation. This part works backwards.',
-          caption: 'So measuring the pH of a weak acid of known concentration gives x, and from x, Ka and the percent ionisation. This part works backwards.',
-        },
+        { say: 'A p H meter measures the hydronium ion concentration directly.', show: 'hook' },
+        { say: 'So the p H of a weak acid of known concentration gives you x.', show: 'x' },
+        { say: 'How do you get from x to K A?', show: 'hook.question' },
+        { say: 'By the end of this part, you will find K A and the percent ionisation from a measured p H.' },
       ],
     },
     {
       chapter: 'Diluting a weak acid',
       layout: 'center',
-      main: [dilutingAcid('dl')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'diluting a weak acid' }, dilutingAcid('dl')],
       lines: [
-        { say: 'Here are the hydrogen ions in a small volume of acid.', show: ['dl', 'dl.labels', 'dl.key', 'dl.volume'] },
+        { say: 'Here are the hydrogen ions in a small volume of acid.', show: ['step', 'dl', 'dl.labels', 'dl.key', 'dl.volume'] },
         { say: 'Add water, and the particles spread through a bigger volume.', play: 'dl.dilute' },
         { say: 'For a weak acid, diluting it also lets a larger share of its molecules ionise, so its percent ionisation rises.' },
       ],
@@ -47,7 +50,7 @@ const video: Explainer = {
     {
       chapter: 'Percent ionisation',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'percent ionisation' },
         {
           kind: 'callout',
           id: 'def',
@@ -58,22 +61,14 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'lg', lines: ['x = [\\ce{H3O+}] = 10^{-\\text{pH}} \\qquad K_a = \\dfrac{x^2}{c - x}'] },
       ],
       lines: [
-        {
-          say: 'The percent ionisation is the fraction of the acid’s molecules that have ionised: the equilibrium hydronium ion concentration over the initial concentration, times one hundred percent.',
-          show: 'def',
-        },
-        {
-          say: 'From a measured p H, x is ten to the minus p H. Then K A is x squared over c minus x, as before.',
-          caption: 'From a measured pH, x is 10 to the −pH. Then Ka is x² over (c − x), as before.',
-          show: 'm',
-          focus: 'm',
-        },
+        { say: 'The percent ionisation is the fraction of the acid’s molecules that have ionised: the equilibrium hydronium ion concentration over the initial concentration, times one hundred percent.', show: ['step', 'def'] },
+        { say: 'From a measured p H, x is ten to the minus p H. Then K A is x squared over c minus x, as before.', caption: 'From a measured pH, x is 10 to the −pH. Then Ka is x² over (c − x), as before.', show: 'm', focus: 'm' },
       ],
     },
     {
       chapter: 'Methanoic acid',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'methanoic acid' },
         {
           kind: 'text',
           id: 'q',
@@ -94,62 +89,27 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'Zero point one zero zero moles per litre methanoic acid has a p H of two point three eight.',
-          caption: '0.100 mol/L methanoic acid has a pH of 2.38.',
-          show: 'q',
-        },
-        {
-          say: 'So x is ten to the minus two point three eight: four point one seven times ten to the minus three moles per litre.',
-          caption: 'So x is 10 to the −2.38: 4.17 × 10⁻³ mol/L.',
-          show: 'm.0',
-          focus: 'm.0',
-        },
-        {
-          say: 'The acid left is zero point zero nine five eight moles per litre, so K A is x squared over that: one point eight times ten to the minus four.',
-          caption: 'The acid left is 0.0958 mol/L, so Ka is x² over that: 1.8 × 10⁻⁴.',
-          show: ['m.1', 'm.2'],
-          focus: 'm.2',
-        },
-        {
-          say: 'And the percent ionisation is x over zero point one zero zero, times one hundred: four point one seven percent.',
-          caption: 'And the percent ionisation is x over 0.100, times 100: 4.17%.',
-          show: 'm.3',
-          focus: 'm.3',
-        },
-        {
-          say: 'Keep the unrounded x until the end. Rounding it to four times ten to the minus three before squaring changes K A by about eight percent.',
-          caption: 'Keep the unrounded x until the end. Rounding it to 4 × 10⁻³ before squaring changes Ka by about 8%.',
-          focus: 'm.0',
-        },
+        { say: 'Zero point one zero zero moles per litre methanoic acid has a p H of two point three eight.', caption: '0.100 mol/L methanoic acid has a pH of 2.38.', show: ['step', 'q'] },
+        { say: 'So x is ten to the minus two point three eight: four point one seven times ten to the minus three moles per litre.', caption: 'So x is 10 to the −2.38: 4.17 × 10⁻³ mol/L.', show: 'm.0', focus: 'm.0' },
+        { say: 'The acid left is zero point zero nine five eight moles per litre, so K A is x squared over that: one point eight times ten to the minus four.', caption: 'The acid left is 0.0958 mol/L, so Ka is x² over that: 1.8 × 10⁻⁴.', show: ['m.1', 'm.2'], focus: 'm.2' },
+        { say: 'And the percent ionisation is x over zero point one zero zero, times one hundred: four point one seven percent.', caption: 'And the percent ionisation is x over 0.100, times 100: 4.17%.', show: 'm.3', focus: 'm.3' },
+        { say: 'Keep the unrounded x until the end. Rounding it to four times ten to the minus three before squaring changes K A by about eight percent.', caption: 'Keep the unrounded x until the end. Rounding it to 4 × 10⁻³ before squaring changes Ka by about 8%.', focus: 'm.0' },
       ],
     },
     {
       chapter: 'Diluting raises it',
       layout: 'center',
-      main: [grids],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'diluting raises it' }, grids],
       lines: [
-        {
-          say: 'Percent ionisation also depends on the concentration. Zero point one zero zero moles per litre acetic acid is one point three percent ionised: about one molecule in a hundred.',
-          caption: 'Percent ionisation also depends on the concentration. 0.100 mol/L acetic acid is 1.3% ionised: about one molecule in a hundred.',
-          show: ['g.a-whole', 'g.a-ionised', 'g.a-label'],
-        },
-        {
-          say: 'Dilute it ten times, to zero point zero one zero zero moles per litre, and four point two percent ionises: about four in a hundred.',
-          caption: 'Dilute it ten times, to 0.0100 mol/L, and 4.2% ionises: about four in a hundred.',
-          show: ['g.b-whole', 'g.b-ionised', 'g.b-label'],
-          focus: 'g.b-ionised',
-        },
-        {
-          say: 'As Le Chatelier’s principle predicts, diluting favours the side with more dissolved particles: the ions.',
-          caption: 'As Le Châtelier’s principle predicts, diluting favours the side with more dissolved particles: the ions.',
-        },
+        { say: 'Percent ionisation also depends on the concentration. Zero point one zero zero moles per litre acetic acid is one point three percent ionised: about one molecule in a hundred.', caption: 'Percent ionisation also depends on the concentration. 0.100 mol/L acetic acid is 1.3% ionised: about one molecule in a hundred.', show: ['step', 'g.a-whole', 'g.a-ionised', 'g.a-label'] },
+        { say: 'Dilute it ten times, to zero point zero one zero zero moles per litre, and four point two percent ionises: about four in a hundred.', caption: 'Dilute it ten times, to 0.0100 mol/L, and 4.2% ionises: about four in a hundred.', show: ['g.b-whole', 'g.b-ionised', 'g.b-label'], focus: 'g.b-ionised' },
+        { say: 'As Le Chatelier’s principle predicts, diluting favours the side with more dissolved particles: the ions.', caption: 'As Le Châtelier’s principle predicts, diluting favours the side with more dissolved particles: the ions.' },
       ],
     },
     {
       chapter: 'Working backwards',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'working backwards' },
         {
           kind: 'text',
           id: 'q',
@@ -169,23 +129,9 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'Now from a percent: in zero point five zero zero moles per litre acetic acid, zero point six zero zero percent is ionised.',
-          caption: 'Now from a percent: in 0.500 mol/L acetic acid, 0.600% is ionised.',
-          show: 'q',
-        },
-        {
-          say: 'So x is three point zero zero times ten to the minus three moles per litre, and the p H is two point five two.',
-          caption: 'So x is 3.00 × 10⁻³ mol/L, and the pH is 2.52.',
-          show: ['m.0', 'm.1'],
-          focus: 'm.1',
-        },
-        {
-          say: 'And K A is x squared over zero point five zero zero minus x: one point eight times ten to the minus five.',
-          caption: 'And Ka is x² over (0.500 − x): 1.8 × 10⁻⁵.',
-          show: 'm.2',
-          focus: 'm.2',
-        },
+        { say: 'Now from a percent: in zero point five zero zero moles per litre acetic acid, zero point six zero zero percent is ionised.', caption: 'Now from a percent: in 0.500 mol/L acetic acid, 0.600% is ionised.', show: ['step', 'q'] },
+        { say: 'So x is three point zero zero times ten to the minus three moles per litre, and the p H is two point five two.', caption: 'So x is 3.00 × 10⁻³ mol/L, and the pH is 2.52.', show: ['m.0', 'm.1'], focus: 'm.1' },
+        { say: 'And K A is x squared over zero point five zero zero minus x: one point eight times ten to the minus five.', caption: 'And Ka is x² over (0.500 − x): 1.8 × 10⁻⁵.', show: 'm.2', focus: 'm.2' },
       ],
     },
     {
@@ -203,45 +149,42 @@ const video: Explainer = {
         },
       ],
       lines: [
-        {
-          say: 'Your turn. Zero point zero five zero zero moles per litre benzoic acid has a p H of two point seven six. What is its percent ionisation? Pause the video and try it.',
-          caption: 'Your turn. 0.0500 mol/L benzoic acid has a pH of 2.76. What is its percent ionisation? Pause the video and try it.',
-          show: 'q',
-          wait: 6,
-        },
-        {
-          say: 'The answer is C, three point four eight percent: ten to the minus two point seven six, over zero point zero five zero zero, times one hundred. Choice B divides by the acid left, not the initial concentration.',
-          caption: 'The answer is C, 3.48%: 10 to the −2.76, over 0.0500, times 100. Choice B divides by the acid left, not the initial concentration.',
-          show: 'q.answer',
-        },
+        { say: 'Your turn. Zero point zero five zero zero moles per litre benzoic acid has a p H of two point seven six. What is its percent ionisation? Pause the video and try it.', caption: 'Your turn. 0.0500 mol/L benzoic acid has a pH of 2.76. What is its percent ionisation? Pause the video and try it.', show: 'q', wait: 6 },
+        { say: 'The answer is C, three point four eight percent: ten to the minus two point seven six, over zero point zero five zero zero, times one hundred. Choice B divides by the acid left, not the initial concentration.', caption: 'The answer is C, 3.48%: 10 to the −2.76, over 0.0500, times 100. Choice B divides by the acid left, not the initial concentration.', show: 'q.answer' },
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'From a measured pH: $x = [\\ce{H3O+}] = 10^{-\\text{pH}}$.',
-            '$K_a = \\dfrac{x^2}{c - x}$, and percent ionisation $= \\dfrac{x}{c} \\times 100\\%$.',
-            'Keep the unrounded $x$. Diluting a weak acid raises its percent ionisation.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['x', '=', '10⁻ᵖᴴ'],
+            ['Ka', '=', 'x² ÷ (c − x)', '·', '% = x ÷ c'],
+            ['dilute', '→', { text: 'more % ionised', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. From a measured p H, x is ten to the minus p H.', caption: 'Let’s sum up. From a measured pH, x is 10 to the −pH.', show: 'sum.0' },
-        {
-          say: 'Then K A is x squared over c minus x, and the percent ionisation is x over c, times one hundred percent.',
-          caption: 'Then Ka is x² over (c − x), and the percent ionisation is x over c, times 100%.',
-          show: 'sum.1',
-        },
-        {
-          say: 'Keep the unrounded x; and diluting raises the percent ionisation. That completes this lesson. Next, you will meet buffers and titration curves.',
-          show: 'sum.2',
-        },
+        { say: 'So, to recap. From a measured p H, x is ten to the minus p H.', caption: 'So, to recap. From a measured pH, x is 10 to the −pH.', show: ['step', 'recap.0'] },
+        { say: 'Then K A is x squared over c minus x, and the percent ionisation is x over c, times one hundred percent.', caption: 'Then Ka is x² over (c − x), and the percent ionisation is x over c, times 100%.', show: 'recap.1' },
+        { say: 'Keep the unrounded x; and diluting raises the percent ionisation.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the meter',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the meter', md: 'From pH to Ka.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['pH', '→', 'x', '→', { text: 'Ka', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the p H meter. Ten to the minus p H gives x, the hydronium concentration.', show: ['end', 'ans.0'] },
+        { say: 'Then x squared over c minus x is K A, and x over c gives the percent ionised. That completes this lesson. Next, you will meet buffers and titration curves.' },
       ],
     },
   ],

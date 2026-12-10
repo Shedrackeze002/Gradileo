@@ -35,6 +35,7 @@ const video: Explainer = {
   id: 'c30-1-5-b',
   lessonId: 'c30-1-5',
   title: "Hess's Law, Part 2: One Step or Several",
+  style: 'paper',
   thumbnailTitle: 'One Step or Several',
   thumbnail: 'd',
   summary:
@@ -42,18 +43,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 2', title: 'One Step or Several', subtitle: "Hess's law, and why it must be true" }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Hess’s law', md: 'Two paths up one mountain.', question: 'Is the climb the same?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['steep path', '·', 'winding path', '→', 'same top']] },
+      ],
       lines: [
-        { say: 'A mountain top can be reached by a steep path or by a long winding one. Either way, the climb is the same height, because height depends only on where you start and where you finish.', show: 'title' },
-        { say: "Enthalpy works in the same way. In this part, you will meet Hess's law, and see why it must be true." },
+        { say: 'A mountain top can be reached by a steep path or by a long winding one.', show: 'hook' },
+        { say: 'Either way, you finish at the same height you would by the other path.', show: 'x' },
+        { say: 'Does enthalpy work the same way?', show: 'hook.question' },
+        { say: 'By the end of this part, you will use Hess’s law to add equations and their enthalpy changes.' },
       ],
     },
     {
       chapter: 'Carbon to carbon dioxide',
       layout: 'center',
-      main: [reaction('co', { from: [{ t: 'C' }, { t: 'O2' }], to: [{ t: 'CO2' }] })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'carbon to carbon dioxide' }, reaction('co', { from: [{ t: 'C' }, { t: 'O2' }], to: [{ t: 'CO2' }] })],
       lines: [
-        { say: 'Here is a carbon atom and an oxygen molecule.', show: 'co' },
+        { say: 'Here is a carbon atom and an oxygen molecule.', show: ['step', 'co'] },
         { say: 'Watch them make carbon dioxide in one step.', play: 'co.go' },
         { say: 'Carbon can also burn to carbon monoxide first, which then burns to carbon dioxide. The start and the end are the same, so the total energy change must be the same either way.' },
       ],
@@ -61,9 +67,9 @@ const video: Explainer = {
     {
       chapter: 'Two routes to carbon dioxide',
       layout: 'center',
-      main: [routes(430), { kind: 'math', id: 'm', size: 'md', lines: ['(-110.5) + (-283.0) = -393.5\\ \\text{kJ}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'two routes to carbon dioxide' }, routes(430), { kind: 'math', id: 'm', size: 'md', lines: ['(-110.5) + (-283.0) = -393.5\\ \\text{kJ}'] }],
       lines: [
-        { say: 'Here are two routes from carbon and oxygen to carbon dioxide, drawn to scale.', show: ['d.axis', 'd.top', 'd.bottom'] },
+        { say: 'Here are two routes from carbon and oxygen to carbon dioxide, drawn to scale.', show: ['step', 'd.axis', 'd.top', 'd.bottom'] },
         { say: 'Carbon can burn straight to carbon dioxide, releasing three hundred ninety-three point five kilojoules.', show: 'd.direct', focus: 'd.direct' },
         {
           say: 'Or carbon can burn first to carbon monoxide, releasing one hundred ten point five kilojoules, and the carbon monoxide can then burn to carbon dioxide, releasing two hundred eighty-three.',
@@ -76,7 +82,7 @@ const video: Explainer = {
     {
       chapter: "Hess's law",
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'Hess’s law' },
         { kind: 'callout', id: 'def', tone: 'definition', title: "Hess's law", md: 'The enthalpy change of a reaction is the same whether the reaction takes place in **one step** or in a **series of steps**. If equations add up to a target equation, their enthalpy changes add up to its enthalpy change.' },
         {
           kind: 'table',
@@ -90,7 +96,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: "This is Hess's law. The enthalpy change of a reaction is the same whether the reaction takes place in one step, or in a series of steps.", show: 'def' },
+        { say: "This is Hess's law. The enthalpy change of a reaction is the same whether the reaction takes place in one step, or in a series of steps.", show: ['step', 'def'] },
         {
           say: 'Here it is with equations: carbon burns to carbon monoxide, which then burns to carbon dioxide.',
           show: ['t.0', 't.1'],
@@ -102,9 +108,9 @@ const video: Explainer = {
     {
       chapter: 'Why it must be true',
       layout: 'center',
-      main: [routes(380), { kind: 'callout', id: 'why', tone: 'key', title: 'Conservation of energy', md: 'Down one route and back up another would make energy from nothing, unless both routes have the same $\\Delta H$.' }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'why it must be true' }, routes(380), { kind: 'callout', id: 'why', tone: 'key', title: 'Conservation of energy', md: 'Down one route and back up another would make energy from nothing, unless both routes have the same $\\Delta H$.' }],
       lines: [
-        { say: 'Why must this be true? Suppose the two routes had different enthalpy changes.', show: 'd' },
+        { say: 'Why must this be true? Suppose the two routes had different enthalpy changes.', show: ['step', 'd'] },
         { say: 'You could go down to carbon dioxide by the route that releases more energy, and back up by the route that absorbs less.', focus: ['d.direct', 'd.step1', 'd.step2'] },
         { say: 'You would end where you started, with energy left over. That would make energy from nothing, which never happens.', show: 'why', focus: 'd' },
         { say: "So Hess's law is the law of conservation of energy, applied to chemical reactions." },
@@ -113,12 +119,12 @@ const video: Explainer = {
     {
       chapter: 'The target equation',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the target equation' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Target equation', md: 'The **target equation** is the reaction whose enthalpy change you want to find. The given equations are rearranged so that, when they are added, everything except the target cancels.' },
         { kind: 'math', id: 'm', size: 'md', lines: ['\\text{Target: } \\ce{C(s) + 1/2 O2(g) -> CO(g)}', '\\text{Measured: } \\ce{C(s) + O2(g) -> CO2(g)}', '\\text{and } \\ce{CO(g) + 1/2 O2(g) -> CO2(g)}'] },
       ],
       lines: [
-        { say: 'That makes Hess’s law very useful. Carbon burning to carbon monoxide cannot be measured cleanly, but carbon and carbon monoxide burning to carbon dioxide can both be measured.', show: ['m.0', 'm.1', 'm.2'] },
+        { say: 'That makes Hess’s law very useful. Carbon burning to carbon monoxide cannot be measured cleanly, but carbon and carbon monoxide burning to carbon dioxide can both be measured.', show: ['step', 'm.0', 'm.1', 'm.2'] },
         { say: 'The reaction you want is called the target equation. Its delta H is found from equations that can be measured.', show: 'def', focus: 'm.0' },
         { say: 'They are reversed or multiplied so that, when they are added, everything except the target cancels. Then their enthalpy changes are added.', focus: 'm' },
       ],
@@ -147,24 +153,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Enthalpy depends only on the start and the finish, not on the route.',
-            "**Hess's law**: if equations add up to a **target equation**, their $\\Delta H$ values add up to its $\\Delta H$.",
-            'It follows from the conservation of energy, and finds $\\Delta H$ for reactions that are hard to measure.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['ΔH', '→', 'start and finish', '·', 'not the route'],
+            ['equations add', '→', 'ΔH adds'],
+            ['energy conserved', '→', { text: 'hard ΔH found', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Enthalpy depends only on the start and the finish, not on the route.', show: 'sum.0' },
-        { say: "Hess's law: if equations add up to a target equation, their enthalpy changes add up to its enthalpy change.", show: 'sum.1' },
-        { say: "Hess's law follows from the conservation of energy, and it finds delta H for reactions that are hard to measure. In part three, you will combine equations step by step. See you there!", show: 'sum.2' },
+        { say: 'So, to recap. Enthalpy depends only on the start and the finish, not on the route.', show: ['step', 'recap.0'] },
+        { say: 'Hess’s law: if equations add up to a target equation, their enthalpy changes add up to its enthalpy change.', show: 'recap.1' },
+        { say: 'Hess’s law follows from the conservation of energy, and it finds delta H for reactions that are hard to measure.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the mountain',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the mountain', md: 'Only the start and finish count.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['C → CO → CO₂', '=', 'C → CO₂']] },
+      ],
+      lines: [
+        { say: 'Now back to the mountain. Burning carbon to carbon dioxide in one step, or by way of carbon monoxide, starts and ends at the same place.', show: ['end', 'ans.0'] },
+        { say: 'So the enthalpy changes of the two routes are equal, and that is Hess’s law. In part three, you will combine equations step by step. See you there!' },
       ],
     },
   ],

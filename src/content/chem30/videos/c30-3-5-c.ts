@@ -49,6 +49,7 @@ const video: Explainer = {
   id: 'c30-3-5-c',
   lessonId: 'c30-3-5',
   title: 'Addition, Substitution and Elimination, Part 3: Substitution and Elimination',
+  style: 'paper',
   thumbnailTitle: 'Substitution and Elimination',
   thumbnail: 'd',
   summary:
@@ -56,21 +57,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 3', title: 'Substitution and Elimination', subtitle: 'Swapping atoms, and taking them away' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Substitution and elimination', md: 'Methane and chlorine in UV light.', question: 'With no double bond, how?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['CH₄', '+', 'Cl₂', '→', 'UV', '→', '?']] },
+      ],
       lines: [
-        { say: 'An alkane has no double bond, so nothing can add to it. Yet methane and chlorine react in ultraviolet light. How?', show: 'title' },
-        { say: 'In this part, you will meet substitution, where one atom swaps for another, and elimination, where a small molecule leaves and a double bond forms.' },
+        { say: 'An alkane has no double bond, so nothing can add to it.', show: 'hook' },
+        { say: 'Yet methane and chlorine react in ultraviolet light.', show: 'x' },
+        { say: 'How can they react at all?', show: 'hook.question' },
+        { say: 'By the end of this part, you will meet substitution and elimination.' },
       ],
     },
     {
       chapter: 'Substitution',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'substitution' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Substitution reaction', md: 'An atom or group of atoms takes the place of another atom or group in a molecule. **Two reactants make two products.**' },
         swap,
       ],
       lines: [
-        { say: 'In a substitution reaction, an atom or group of atoms takes the place of another atom or group in a molecule. Two reactants make two products.', show: 'def' },
+        { say: 'In a substitution reaction, an atom or group of atoms takes the place of another atom or group in a molecule. Two reactants make two products.', show: ['step', 'def'] },
         { say: 'Alkanes are saturated, so they cannot add anything. But in ultraviolet light, a halogen can replace one of their hydrogen atoms.', show: ['s.me', 's.p1', 's.cl'] },
         { say: 'Here, a chlorine atom takes the place of a hydrogen atom in methane, giving chloromethane. The hydrogen atom leaves with the other chlorine atom, as hydrogen chloride.', show: ['s.arrow', 's.cm', 's.p2', 's.hcl'], focus: ['s.cm-Cl', 's.hcl-H'] },
         { say: 'The reaction can go on, replacing more hydrogen atoms one by one, as far as tetra-chloro-methane, C Cl four. So the product is usually a mixture.', caption: 'The reaction can go on, replacing more hydrogen atoms one by one, as far as tetrachloromethane, CCl₄. So the product is usually a mixture.' },
@@ -79,16 +85,16 @@ const video: Explainer = {
     {
       chapter: 'Substitution, up close',
       layout: 'center',
-      main: [chlorineSwaps('cs')],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'substitution, up close' }, chlorineSwaps('cs')],
       lines: [
-        { say: 'Here is methane and chlorine up close, the reaction that needs ultraviolet light. Watch which bonds break, in red, and which new bonds form, in green, as a chlorine atom swaps for a hydrogen atom.', show: 'cs', play: 'cs.go' },
+        { say: 'Here is methane and chlorine up close, the reaction that needs ultraviolet light. Watch which bonds break, in red, and which new bonds form, in green, as a chlorine atom swaps for a hydrogen atom.', show: ['step', 'cs'], play: 'cs.go' },
         { say: 'One chlorine atom pulls a hydrogen atom away, and they leave together as hydrogen chloride. The other chlorine atom takes that hydrogen atom’s place on the carbon, giving chloromethane. So two reactants make two products.', focus: ['cs.Clb', 'cs.H4'] },
       ],
     },
     {
       chapter: 'Haloalkanes and benzene',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'haloalkanes and benzene' },
         {
           kind: 'math',
           id: 'm',
@@ -97,19 +103,19 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Halo-alkanes react with hydroxide ions in a warm aqueous solution: the O H takes the place of the halogen atom, making an alcohol. One-bromo-propane gives propan-one-ol.', caption: 'Haloalkanes react with hydroxide ions in a warm aqueous solution: the OH takes the place of the halogen atom, making an alcohol. 1-Bromopropane gives propan-1-ol.', show: ['m.0', 'm.1'], focus: ['m.0', 'm.1'] },
+        { say: 'Halo-alkanes react with hydroxide ions in a warm aqueous solution: the O H takes the place of the halogen atom, making an alcohol. One-bromo-propane gives propan-one-ol.', caption: 'Haloalkanes react with hydroxide ions in a warm aqueous solution: the OH takes the place of the halogen atom, making an alcohol. 1-Bromopropane gives propan-1-ol.', show: ['step', 'm.0', 'm.1'], focus: ['m.0', 'm.1'] },
         { say: 'Benzene has a very stable ring, so it reacts by substitution, not addition, and keeps its ring. With bromine and an iron three bromide catalyst, a bromine atom replaces one hydrogen atom.', caption: 'Benzene has a very stable ring, so it reacts by substitution, not addition, and keeps its ring. With bromine and an iron(III) bromide catalyst, a bromine atom replaces one hydrogen atom.', show: ['m.2', 'm.3'], focus: ['m.2', 'm.3'] },
       ],
     },
     {
       chapter: 'Elimination',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'elimination' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Elimination reaction', md: 'A small molecule, such as water or a hydrogen halide, is removed from **two neighbouring carbon atoms**, and a double bond forms between them. **One reactant gives two products.**' },
         dehydrate,
       ],
       lines: [
-        { say: 'In an elimination reaction, a small molecule, such as water or a hydrogen halide, is removed from one molecule. One reactant gives two products.', show: 'def' },
+        { say: 'In an elimination reaction, a small molecule, such as water or a hydrogen halide, is removed from one molecule. One reactant gives two products.', show: ['step', 'def'] },
         { say: 'Alcohols lose water when they are heated with concentrated sulfuric acid, a reaction called dehydration. Here is ethanol.', show: 'd.al' },
         { say: 'The O H group, and a hydrogen atom from the next carbon, leave together as water.', caption: 'The OH group, and a hydrogen atom from the next carbon, leave together as water.', show: 'd.leave', focus: ['d.leave', 'd.al-H2', 'd.al-O', 'd.al-H4'] },
         { say: 'Each carbon has lost a bond, so they form a second bond to each other. Ethanol gives ethene and water.', show: ['d.arrow', 'd.en', 'd.p', 'd.w'], focus: ['d.en-C1-C2', 'd.en-C1-C2-2', 'd.w'] },
@@ -118,21 +124,21 @@ const video: Explainer = {
     {
       chapter: 'Elimination, up close',
       layout: 'center',
-      main: [waterLeaves('wl')],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'elimination, up close' }, waterLeaves('wl')],
       lines: [
-        { say: 'Here is the dehydration of ethanol up close. Watch the O H group at the bottom, and the hydrogen atom below the next carbon.', caption: 'Here is the dehydration of ethanol up close. Watch the OH group at the bottom, and the hydrogen atom below the next carbon.', show: 'wl', play: 'wl.go' },
+        { say: 'Here is the dehydration of ethanol up close. Watch the O H group at the bottom, and the hydrogen atom below the next carbon.', caption: 'Here is the dehydration of ethanol up close. Watch the OH group at the bottom, and the hydrogen atom below the next carbon.', show: ['step', 'wl'], play: 'wl.go' },
         { say: 'They leave together as a water molecule, and the two carbons form a second bond to each other. So one reactant, ethanol, has given two products, ethene and water.', focus: ['wl.C1', 'wl.C2'] },
       ],
     },
     {
       chapter: 'Substitution or elimination?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'substitution or elimination?' },
         { kind: 'math', id: 'm', size: 'md', lines: ['\\ce{CH3-CHBr-CH3 + OH-}', '\\ce{->[{ethanol, heat}] CH2=CH-CH3 + H2O + Br-}'] },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Read the conditions', md: 'A haloalkane and hydroxide ions react in two ways. In a warm **aqueous** solution, the OH takes the place of the halogen: **substitution**, giving an alcohol. Heated in **ethanol**, a hydrogen halide is removed: **elimination**, giving an alkene.' },
       ],
       lines: [
-        { say: 'Halo-alkanes can lose a hydrogen halide too. Heated with hydroxide ions dissolved in ethanol, two-bromo-propane loses hydrogen bromide, and propene forms.', caption: 'Haloalkanes can lose a hydrogen halide too. Heated with hydroxide ions dissolved in ethanol, 2-bromopropane loses hydrogen bromide, and propene forms.', show: 'm' },
+        { say: 'Halo-alkanes can lose a hydrogen halide too. Heated with hydroxide ions dissolved in ethanol, two-bromo-propane loses hydrogen bromide, and propene forms.', caption: 'Haloalkanes can lose a hydrogen halide too. Heated with hydroxide ions dissolved in ethanol, 2-bromopropane loses hydrogen bromide, and propene forms.', show: ['step', 'm'] },
         { say: 'Careful: a halo-alkane and hydroxide ions react in two ways. In a warm aqueous solution, the O H takes the place of the halogen: substitution, giving an alcohol.', caption: 'Careful: a haloalkane and hydroxide ions react in two ways. In a warm aqueous solution, the OH takes the place of the halogen: substitution, giving an alcohol.', show: 'oops' },
         { say: 'Heated in ethanol, a hydrogen halide is removed: elimination, giving an alkene. So read the conditions, then check the product for an O H group or a new double bond.', caption: 'Heated in ethanol, a hydrogen halide is removed: elimination, giving an alkene. So read the conditions, then check the product for an OH group or a new double bond.' },
       ],
@@ -156,26 +162,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Substitution**: one atom or group replaces another; two reactants give two products.',
-            'Alkanes with halogens in UV light; haloalkanes with warm aqueous $\\ce{OH-}$ give alcohols; benzene keeps its ring.',
-            '**Elimination**: a small molecule leaves two neighbouring carbons and a double bond forms; one reactant gives two products.',
-            'Alcohols lose water with hot concentrated sulfuric acid; haloalkanes lose HX with $\\ce{OH-}$ in hot ethanol.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['substitution', '→', 'swap', '·', '2 → 2'],
+            ['alkane + X₂', '·', 'RX + OH⁻', '·', 'benzene'],
+            ['elimination', '→', 'new C=C', '·', '1 → 2'],
+            ['alcohol', '−', 'H₂O', '·', { text: 'RX − HX', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. In substitution, one atom or group replaces another, and two reactants give two products.', show: 'sum.0' },
-        { say: 'Alkanes react with halogens in ultraviolet light, halo-alkanes with warm aqueous hydroxide give alcohols, and benzene keeps its ring.', caption: 'Alkanes react with halogens in ultraviolet light, haloalkanes with warm aqueous hydroxide give alcohols, and benzene keeps its ring.', show: 'sum.1' },
-        { say: 'In elimination, a small molecule leaves two neighbouring carbons, and a double bond forms between them.', show: 'sum.2' },
-        { say: 'Alcohols lose water with hot concentrated sulfuric acid, and halo-alkanes lose a hydrogen halide with hydroxide in hot ethanol. In part four, you will tell the three apart and predict products. See you there!', caption: 'Alcohols lose water with hot concentrated sulfuric acid, and haloalkanes lose a hydrogen halide with hydroxide in hot ethanol. In part four, you will tell the three apart and predict products. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. In substitution, one atom or group replaces another, and two reactants give two products.', show: ['step', 'recap.0'] },
+        { say: 'Alkanes react with halogens in ultraviolet light, halo-alkanes with warm aqueous hydroxide give alcohols, and benzene keeps its ring.', caption: 'Alkanes react with halogens in ultraviolet light, haloalkanes with warm aqueous hydroxide give alcohols, and benzene keeps its ring.', show: 'recap.1' },
+        { say: 'In elimination, a small molecule leaves two neighbouring carbons, and a double bond forms between them.', show: 'recap.2' },
+        { say: 'Alcohols lose water with hot concentrated sulfuric acid, and halo-alkanes lose a hydrogen halide with hydroxide in hot ethanol.', caption: 'Alcohols lose water with hot concentrated sulfuric acid, and haloalkanes lose a hydrogen halide with hydroxide in hot ethanol.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to methane',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to methane', md: 'A chlorine swaps in.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['CH₄ + Cl₂', '→', { text: 'CH₃Cl + HCl', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to methane. Ultraviolet light lets a chlorine atom swap places with one of methane’s hydrogens.', show: ['end', 'ans.0'] },
+        { say: 'Two reactants give two products, chloromethane and hydrogen chloride, so it is substitution. In part four, you will tell the three apart and predict products. See you there!' },
       ],
     },
   ],

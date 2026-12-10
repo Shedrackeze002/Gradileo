@@ -40,6 +40,7 @@ const video: Explainer = {
   id: 'c20-1-2-d',
   lessonId: 'c20-1-2',
   title: 'Ionic Compounds, Part 4: Properties of Ionic Compounds',
+  style: 'paper',
   thumbnailTitle: 'Properties of Ionic Compounds',
   thumbnail: 'brittle',
   summary:
@@ -47,23 +48,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 4', title: 'Properties of Ionic Compounds', subtitle: 'What the lattice explains' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Properties of ionic compounds', md: 'Salt melts at 801 °C, yet a hammer shatters it.', question: 'How can it be so strong and so brittle?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['801 °C', '·', 'shatters']] },
+      ],
       lines: [
-        { say: 'A grain of salt will not melt in a hot frying pan: it needs 801 degrees Celsius. Yet hit a salt crystal with a hammer, and it shatters.', show: 'title' },
-        { say: 'In this part, you will see how the lattice of ions explains these properties, and how to tell an ionic compound from a molecular compound or a metal.' },
+        { say: 'A grain of salt will not melt in a hot frying pan. It needs eight hundred and one degrees Celsius.', show: 'hook' },
+        { say: 'Yet hit a salt crystal with a hammer, and it shatters.', show: 'x' },
+        { say: 'How can the same crystal be so strong and so brittle?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how the lattice of ions explains these properties, and how to tell ionic, molecular and metallic substances apart.' },
       ],
     },
     {
       chapter: 'High melting points',
       layout: 'split',
       leftWidth: 460,
-      left: [crystal],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'high melting points' }, crystal],
       right: [
         { kind: 'callout', id: 'key', tone: 'key', title: 'Strong attractions all round', md: 'Every ion is attracted to **all** the oppositely charged ions around it. Melting means pulling the ions away from their places.' },
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{NaCl}\\text{: melts at } 801\\ ^{\\circ}\\text{C}', '\\ce{MgO}\\text{: melts at over } 2800\\ ^{\\circ}\\text{C}'] },
       ],
       lines: [
-        { say: 'Every ion in the lattice is held by strong attractions to all the oppositely charged ions around it.', show: ['lat.cations', 'lat.anions', 'key'] },
+        { say: 'Every ion in the lattice is held by strong attractions to all the oppositely charged ions around it.', show: ['step', 'lat.cations', 'lat.anions', 'key'] },
         { say: 'Melting means pulling the ions away from their places, which takes a lot of energy. Sodium chloride melts at 801 degrees Celsius.', show: 'm.0', focus: 'm.0' },
         { say: 'Magnesium oxide, with ions of two plus and two minus, holds together even more strongly, and melts at over 2,800 degrees Celsius.', show: 'm.1', focus: 'm.1' },
       ],
@@ -71,12 +77,12 @@ const video: Explainer = {
     {
       chapter: 'Hard but brittle',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'hard but brittle' },
         layers,
         { kind: 'text', id: 't', size: 'md', align: 'center', md: 'A blow shifts one layer of ions along, bringing ions of the **same charge** face to face. They repel, and the crystal splits.' },
       ],
       lines: [
-        { say: 'The strong attractions also make ionic crystals hard. But a sharp blow shatters them. Why?' },
+        { show: 'step', say: 'The strong attractions also make ionic crystals hard. But a sharp blow shatters them. Why?' },
         { say: 'In the crystal, each layer of ions sits against ions of the opposite charge, which attract.', show: ['brittle.b-top-row', 'brittle.b-bot-row', 'brittle.before'] },
         { say: 'A blow shifts one layer along by one ion. Now ions of the same charge are face to face.', show: ['brittle.blow', 'brittle.a-top-row', 'brittle.a-bot-row', 'brittle.shift'], focus: 'brittle.shift' },
         { say: 'They repel each other, and the crystal splits apart.', show: ['brittle.after', 't'] },
@@ -85,12 +91,12 @@ const video: Explainer = {
     {
       chapter: 'Conducting electricity',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'conducting electricity' },
         boxes,
         { kind: 'text', id: 't', size: 'md', align: 'center', md: 'A current needs **charged particles that can move**. Ionic compounds conduct only when **melted or dissolved**.' },
       ],
       lines: [
-        { say: 'An electric current needs charged particles that can move.', show: 't' },
+        { say: 'An electric current needs charged particles that can move.', show: ['step', 't'] },
         { say: 'In a solid, the ions are locked in the lattice, so a solid ionic compound does not conduct.', show: ['cond.s-box', 'cond.s-ions', 'cond.s-name'] },
         { say: 'When the compound is melted, or dissolved in water, the ions are free to move, and it conducts.', show: ['cond.l-box', 'cond.l-ions', 'cond.l-name'] },
       ],
@@ -98,9 +104,9 @@ const video: Explainer = {
     {
       chapter: 'Molten salt, up close',
       layout: 'center',
-      main: [moltenSalt('ms')],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'molten salt, up close' }, moltenSalt('ms')],
       lines: [
-        { say: 'Here is molten sodium chloride up close, between two electrodes. Its ions are free to move about.', show: ['ms', 'ms.labels', 'ms.key'] },
+        { say: 'Here is molten sodium chloride up close, between two electrodes. Its ions are free to move about.', show: ['step', 'ms', 'ms.labels', 'ms.key'] },
         { say: 'Switch on the current. The positive sodium ions drift to the negative electrode, and the negative chloride ions drift to the positive one. The moving ions carry the current.', play: 'ms.run' },
         { say: 'At the electrodes they change, into sodium metal and chlorine gas. This is electrolysis.' },
       ],
@@ -108,16 +114,16 @@ const video: Explainer = {
     {
       chapter: 'Dissolving, up close',
       layout: 'center',
-      main: [{ ...saltDissolving('sd'), key: true }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'dissolving, up close' }, { ...saltDissolving('sd'), key: true }],
       lines: [
-        { say: 'And here is a crystal of sodium chloride dropped into water.', show: ['sd', 'sd.labels', 'sd.key'] },
+        { say: 'And here is a crystal of sodium chloride dropped into water.', show: ['step', 'sd', 'sd.labels', 'sd.key'] },
         { say: 'Water molecules pull the ions off the crystal, one by one, until they are spread all through the water. The ions are free to move, so the solution conducts.', play: 'sd.drop' },
       ],
     },
     {
       chapter: 'Ionic, molecular or metal?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'ionic, molecular or metal?' },
         {
           kind: 'table',
           id: 't',
@@ -132,7 +138,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is how ionic compounds compare with molecular compounds and metals.', show: 't', focus: 't' },
+        { say: 'Here is how ionic compounds compare with molecular compounds and metals.', show: ['step', 't'], focus: 't' },
         { say: 'Molecular compounds are made of separate, neutral molecules. They have low melting points, and they do not conduct.' },
         { say: 'Metals are metal ions in a sea of moving electrons, so they conduct even as solids, and can be bent or hammered into shape.' },
         { say: 'Acids, in the next lesson, are the exception among molecular compounds: they form ions in water, so their solutions conduct.' },
@@ -141,12 +147,12 @@ const video: Explainer = {
     {
       chapter: 'Which kind of substance?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 7, label: 'which kind of substance?' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'A white solid melts at $770\\ ^{\\circ}\\text{C}$. It does not conduct as a solid, but its solution in water does. What kind of substance is it?' },
         { kind: 'bullets', id: 'b', items: ['Conducts as a solid? No, so it is **not a metal**.', 'High melting point, and its solution conducts, so it is **not molecular**.', 'Ions fixed in the solid, free to move in water: an **ionic compound**.'] },
       ],
       lines: [
-        { say: 'A white solid melts at 770 degrees Celsius. It does not conduct as a solid, but its solution in water does. What kind of substance is it?', show: 'q' },
+        { say: 'A white solid melts at 770 degrees Celsius. It does not conduct as a solid, but its solution in water does. What kind of substance is it?', show: ['step', 'q'] },
         { say: 'A metal would conduct as a solid, so it is not a metal.', show: 'b.0', focus: 'b.0' },
         { say: 'A molecular compound would melt at a low temperature, and its solution would not conduct.', show: 'b.1', focus: 'b.1' },
         { say: 'So its ions are fixed in the solid, but free to move in water. It is an ionic compound.', show: 'b.2', focus: 'b.2' },
@@ -171,26 +177,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Strong attractions between ions give **high melting points**.',
-            'Ionic crystals are **hard but brittle**: a blow brings like charges face to face.',
-            'They conduct only when **melted or dissolved**, when the ions can move.',
-            'Metals conduct as solids; molecular compounds melt low and do not conduct.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['strong attractions', '→', 'high melting point'],
+            ['a blow', '→', 'like charges meet', '→', 'brittle'],
+            ['conducts', '→', 'melted or dissolved'],
+            ['metals', '→', 'conduct solid', '·', 'molecular', '→', { text: 'low melting', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Strong attractions between ions give ionic compounds high melting points.', show: 'sum.0' },
-        { say: 'They are hard but brittle, because a blow brings ions of the same charge face to face.', show: 'sum.1' },
-        { say: 'They conduct only when melted or dissolved, when the ions are free to move.', show: 'sum.2' },
-        { say: 'And metals conduct as solids, while molecular compounds melt at low temperatures and do not conduct. That completes this lesson. Next, you will meet compounds whose atoms share electrons instead.', show: 'sum.3' },
+        { say: 'So, to recap. Strong attractions between ions give ionic compounds high melting points.', show: ['step', 'recap.0'] },
+        { say: 'They are hard but brittle, because a blow brings ions of the same charge face to face.', show: 'recap.1' },
+        { say: 'They conduct only when melted or dissolved, when the ions are free to move.', show: 'recap.2' },
+        { say: 'And metals conduct as solids, while molecular compounds melt at low temperatures and do not conduct.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the salt',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the salt', md: 'A small shift brings like charges together.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['shift one row', '→', '+ next to +', '→', { text: 'repel', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the salt. Melting means pulling every ion away from its oppositely charged neighbours, and that takes a huge amount of energy.', show: ['end', 'ans.0'] },
+        { say: 'But a sharp blow shifts one layer by a single ion. Suddenly positive meets positive and negative meets negative, they repel, and the crystal splits. That completes this lesson. Next, you will meet compounds whose atoms share electrons instead.' },
       ],
     },
   ],

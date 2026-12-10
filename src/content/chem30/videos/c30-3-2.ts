@@ -18,6 +18,7 @@ const video: Explainer = {
   id: 'c30-3-2',
   lessonId: 'c30-3-2',
   title: 'Naming Hydrocarbons, Part 1: Straight-Chain Alkanes',
+  style: 'paper',
   thumbnailTitle: 'Straight-Chain Alkanes',
   thumbnail: 'g',
   summary:
@@ -25,18 +26,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 1', title: 'Straight-Chain Alkanes', subtitle: 'A stem for the chain, and an ending for the family' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Naming alkanes', md: 'Two bottles, both C₆H₁₄.', question: 'How can one formula be two compounds?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['C₆H₁₄', '→', 'boils 69 °C', '·', 'C₆H₁₄', '→', 'boils 50 °C']] },
+      ],
       lines: [
-        { say: 'Two bottles are both labelled C six H fourteen. One holds a liquid that boils at sixty-nine degrees Celsius, the other one that boils at fifty degrees Celsius. They are different compounds with the same formula.', caption: 'Two bottles are both labelled C₆H₁₄. One holds a liquid that boils at 69 °C, the other one that boils at 50 °C. They are different compounds with the same formula.', show: 'title' },
-        { say: 'So chemists everywhere use one set of naming rules, agreed by eye-you-pack. This part names straight chains. Part two names branched alkanes, part three draws a structure from its name, and part four names alkenes and alkynes.', caption: 'So chemists everywhere use one set of naming rules, agreed by IUPAC. This part names straight chains. Part two names branched alkanes, part three draws a structure from its name, and part four names alkenes and alkynes.' },
+        { say: 'Two bottles are both labelled C six H fourteen.', show: 'hook' },
+        { say: 'One holds a liquid that boils at sixty-nine degrees Celsius, the other at fifty degrees Celsius.', show: 'x' },
+        { say: 'How can one formula be two compounds, and how do you name them apart?', show: 'hook.question' },
+        { say: 'By the end of this part, you will name straight-chain alkanes and alkyl groups.' },
       ],
     },
     {
       chapter: 'A chain growing',
       layout: 'center',
-      main: [growingChain('gc')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a chain growing' }, growingChain('gc')],
       lines: [
-        { say: 'Here is a carbon chain, up close.', show: 'gc' },
+        { say: 'Here is a carbon chain, up close.', show: ['step', 'gc'] },
         { say: 'Watch it grow one carbon at a time.', play: 'gc.grow' },
         { say: 'Each length has its own stem: meth for one carbon, eth for two, prop for three, but for four. An alkane adds the ending ane.' },
       ],
@@ -44,7 +50,7 @@ const video: Explainer = {
     {
       chapter: 'Stem and ending',
       layout: 'split',
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'stem and ending' },
         { kind: 'callout', id: 'key', tone: 'key', title: 'Naming an alkane', md: 'A **stem** for the number of carbons in the chain, and the ending **-ane**.' },
         {
           kind: 'table',
@@ -74,7 +80,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The name of an alkane has two parts: a stem that gives the number of carbon atoms in the chain, and the ending ane.', caption: 'The name of an alkane has two parts: a stem that gives the number of carbon atoms in the chain, and the ending -ane.', show: 'key' },
+        { say: 'The name of an alkane has two parts: a stem that gives the number of carbon atoms in the chain, and the ending ane.', caption: 'The name of an alkane has two parts: a stem that gives the number of carbon atoms in the chain, and the ending -ane.', show: ['step', 'key'] },
         { say: 'One carbon is meth, so methane. Two is eth, ethane. Three is prop, propane. And four is bute, butane.', caption: 'One carbon is meth-, so methane. Two is eth-, ethane. Three is prop-, propane. And four is but-, butane.', show: ['a.0', 'a.1', 'a.2', 'a.3'] },
         { say: 'From five on, the stems are the Greek number words. Pent means five, so pentane.', show: 'b.0', focus: 'b.0' },
         { say: 'Then hex for six, hept for seven, oct for eight, non for nine and dec for ten.', show: ['b.1', 'b.2', 'b.3', 'b.4', 'b.5'], focus: ['b.1', 'b.2', 'b.3', 'b.4', 'b.5'] },
@@ -84,7 +90,7 @@ const video: Explainer = {
     {
       chapter: 'A run of CH₂ groups',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a run of CH₂ groups' },
         {
           kind: 'math',
           id: 'm',
@@ -92,7 +98,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'In a condensed formula, a long chain has a run of C H two groups in a row.', caption: 'In a condensed formula, a long chain has a run of CH₂ groups in a row.', show: 'm.0' },
+        { say: 'In a condensed formula, a long chain has a run of C H two groups in a row.', caption: 'In a condensed formula, a long chain has a run of CH₂ groups in a row.', show: ['step', 'm.0'] },
         { say: 'The run can be shortened. C H two in brackets, with a four after it, means four C H two groups in a row.', caption: 'The run can be shortened. (CH₂)₄ means four CH₂ groups in a row.', show: 'm.1', focus: 'm.1' },
         { say: 'So this chain has one carbon at each end and four in the middle: six carbons. It is hexane.', show: 'm.2', focus: 'm.2' },
       ],
@@ -100,7 +106,7 @@ const video: Explainer = {
     {
       chapter: 'Alkyl groups',
       layout: 'split',
-      left: [alkyl],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'alkyl groups' }, alkyl],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Alkyl group', md: 'An alkane with one hydrogen atom removed, so it can join to a chain. The ending -ane becomes **-yl**.' },
         {
@@ -115,7 +121,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Branches on a chain are named after alkanes too. An alkyl group is an alkane with one hydrogen atom removed, so it can join to a chain.', show: 'def' },
+        { say: 'Branches on a chain are named after alkanes too. An alkyl group is an alkane with one hydrogen atom removed, so it can join to a chain.', show: ['step', 'def'] },
         { say: 'Take a hydrogen from methane, and you have a methyl group, C H three. The open bond is where it joins a chain.', caption: 'Take a hydrogen from methane, and you have a methyl group, CH₃. The open bond is where it joins a chain.', show: [...ME, 't.0'], focus: 'g.me-open' },
         { say: 'The ending ane becomes yl. Ethane gives the ethyl group, and propane, the propyl group.', caption: 'The ending -ane becomes -yl. Ethane gives the ethyl group, and propane, the propyl group.', show: [...ET, 't.1', 't.2'], focus: ['t.1', 't.2'] },
       ],
@@ -139,24 +145,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'An alkane is named by a **stem** and **-ane**: meth 1, eth 2, prop 3, but 4, pent 5, hex 6, hept 7, oct 8, non 9, dec 10.',
-            '$\\ce{CH3-(CH2)4-CH3}$ means four $\\ce{CH2}$ groups in a row: hexane.',
-            'An **alkyl group** is an alkane less one hydrogen: methyl, ethyl, propyl.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['stem', '+', 'ane', '→', 'the name'],
+            ['(CH₂)ₙ', '→', 'a run of CH₂'],
+            ['alkyl', '=', 'alkane − H', '·', { text: 'methyl · ethyl', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. An alkane is named by a stem for the number of carbons, and the ending ane.', caption: 'Let’s sum up. An alkane is named by a stem for the number of carbons, and the ending -ane.', show: 'sum.0' },
-        { say: 'A run of C H two groups can be written in brackets, with the number after it.', caption: 'A run of CH₂ groups can be written in brackets, with the number after it.', show: 'sum.1' },
-        { say: 'And an alkyl group is an alkane less one hydrogen: methyl, ethyl and propyl. In part two, you will use them to name branched alkanes. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. An alkane is named by a stem for the number of carbons, and the ending ane.', caption: 'So, to recap. An alkane is named by a stem for the number of carbons, and the ending -ane.', show: ['step', 'recap.0'] },
+        { say: 'A run of C H two groups can be written in brackets, with the number after it.', caption: 'A run of CH₂ groups can be written in brackets, with the number after it.', show: 'recap.1' },
+        { say: 'And an alkyl group is an alkane less one hydrogen: methyl, ethyl and propyl.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the two bottles',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two bottles', md: 'Same formula, different names.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['hexane', '·', { text: 'a branched isomer', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the two bottles. The one boiling at sixty-nine degrees is hexane, a straight chain of six carbons.', show: ['end', 'ans.0'] },
+        { say: 'The other has branches, and naming branches is the next part. In part two, you will use them to name branched alkanes. See you there!' },
       ],
     },
   ],

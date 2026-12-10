@@ -48,6 +48,7 @@ const video: Explainer = {
   id: 'c20-3-2-c',
   lessonId: 'c20-3-2',
   title: 'Solubility and Precipitates, Part 3: Predicting Precipitates',
+  style: 'paper',
   thumbnailTitle: 'Predicting Precipitates',
   thumbnail: 'pp',
   summary:
@@ -55,21 +56,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter as Solutions, Acids and Bases · Part 3', title: 'Predicting Precipitates', subtitle: 'When ions swap partners' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Predicting precipitates', md: 'Silver nitrate and sodium chloride solutions are mixed.', question: 'Where does the white solid come from?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['AgNO₃(aq)', '+', 'NaCl(aq)', '→', 'white solid']] },
+      ],
       lines: [
-        { say: 'Mix a clear, colourless solution of silver nitrate with a clear, colourless solution of sodium chloride, and a white solid forms at once. Where does it come from?', show: 'title' },
-        { say: 'In this part, you will see why some solutions form a solid when they are mixed, and follow four steps to predict it.' },
+        { say: 'Mix a clear, colourless solution of silver nitrate with a clear, colourless solution of sodium chloride.', show: 'hook' },
+        { say: 'A white solid forms at once.', show: 'x' },
+        { say: 'Neither solution had any solid in it. So where does it come from?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to predict whether a precipitate forms, and which compound it is.' },
       ],
     },
     {
       chapter: 'Ions swap partners',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'ions swap partners' },
         mixing,
         { kind: 'text', id: 't', size: 'md', align: 'center', md: 'The ions **swap partners**: $\\ce{Ag+}$ with $\\ce{Cl-}$, and $\\ce{Na+}$ with $\\ce{NO3-}$. Silver chloride has **low solubility**.' },
       ],
       lines: [
-        { say: 'Before mixing, each solution holds its own ions. Silver nitrate solution holds silver ions and nitrate ions.', show: ['mix.a-glass', 'mix.a-liquid', 'mix.a-ions', 'mix.a-label'], focus: 'mix.a-ions' },
+        { say: 'Before mixing, each solution holds its own ions. Silver nitrate solution holds silver ions and nitrate ions.', show: ['step', 'mix.a-glass', 'mix.a-liquid', 'mix.a-ions', 'mix.a-label'], focus: 'mix.a-ions' },
         { say: 'Sodium chloride solution holds sodium ions and chloride ions.', show: ['mix.plus', 'mix.b-glass', 'mix.b-liquid', 'mix.b-ions', 'mix.b-label'], focus: 'mix.b-ions' },
         { say: 'Once the solutions are mixed, all four ions move about in the same water, and each cation meets the other anion. The ions swap partners: silver with chloride, and sodium with nitrate.', show: ['mix.arrow', 'mix.m-glass', 'mix.m-liquid', 'mix.m-label', 't'], focus: 'mix' },
         { say: 'Silver chloride has low solubility, so those ions come out of the solution together, as a white solid. Sodium nitrate has high solubility, so its ions stay dissolved.', show: ['mix.m-solid', 'mix.m-ions'], focus: 'mix.m-solid' },
@@ -78,9 +84,9 @@ const video: Explainer = {
     {
       chapter: 'Watching a precipitate form',
       layout: 'center',
-      main: [precipitating('pp')],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'watching a precipitate form' }, precipitating('pp')],
       lines: [
-        { say: 'Here are the ions just after the two solutions are mixed: silver, nitrate, sodium and chloride ions, among water molecules.', show: ['pp', 'pp.labels', 'pp.key'] },
+        { say: 'Here are the ions just after the two solutions are mixed: silver, nitrate, sodium and chloride ions, among water molecules.', show: ['step', 'pp', 'pp.labels', 'pp.key'] },
         { say: 'Watch what happens when a silver ion meets a chloride ion. They lock together and sink, building up a solid on the bottom.', play: 'pp.mix', focus: 'pp.p' },
         { say: 'That solid is silver chloride. The sodium ions and nitrate ions never lock together, so they keep moving freely in the water.', show: 'pp.tally' },
       ],
@@ -88,12 +94,12 @@ const video: Explainer = {
     {
       chapter: 'Precipitates',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'precipitates' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Precipitate', md: 'A solid that forms when two solutions are mixed, because the mixture makes a compound with **low solubility**. It is written with the state symbol **(s)**.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{AgNO3(aq) + NaCl(aq) -> AgCl(s) + NaNO3(aq)}'] },
       ],
       lines: [
-        { say: 'A solid that forms when two solutions are mixed is called a precipitate. It forms because the mixture makes a compound with low solubility, and it is written with the state symbol S.', caption: 'A solid that forms when two solutions are mixed is called a precipitate. It forms because the mixture makes a compound with low solubility, and it is written with the state symbol (s).', show: 'def' },
+        { say: 'A solid that forms when two solutions are mixed is called a precipitate. It forms because the mixture makes a compound with low solubility, and it is written with the state symbol S.', caption: 'A solid that forms when two solutions are mixed is called a precipitate. It forms because the mixture makes a compound with low solubility, and it is written with the state symbol (s).', show: ['step', 'def'] },
         { say: 'Silver nitrate, aqueous, plus sodium chloride, aqueous, gives silver chloride, solid, plus sodium nitrate, aqueous.', caption: 'AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)', show: 'm', focus: 'm' },
       ],
     },
@@ -101,7 +107,7 @@ const video: Explainer = {
       chapter: 'Four steps',
       layout: 'split',
       leftWidth: 500,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'four steps' },
         {
           kind: 'bullets',
           id: 's',
@@ -129,7 +135,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'To predict a precipitate, follow four steps. Try them on lead two nitrate and potassium iodide.', caption: 'To predict a precipitate, follow four steps. Try them on lead(II) nitrate, Pb(NO₃)₂, and potassium iodide, KI.' },
+        { show: 'step', say: 'To predict a precipitate, follow four steps. Try them on lead two nitrate and potassium iodide.', caption: 'To predict a precipitate, follow four steps. Try them on lead(II) nitrate, Pb(NO₃)₂, and potassium iodide, KI.' },
         { say: 'Step one: list the ions. Lead two ions and nitrate ions in one solution, potassium ions and iodide ions in the other.', caption: 'Step one: list the ions. Pb²⁺ and NO₃⁻ in one solution, K⁺ and I⁻ in the other.', show: ['s.0', 'm.0'], focus: 'm.0' },
         { say: 'Step two: swap partners, and balance the charges. Two iodide ions balance one lead two ion, giving lead two iodide. Potassium and nitrate give potassium nitrate.', caption: 'Step two: swap partners, and balance the charges. Two I⁻ ions balance one Pb²⁺ ion, giving PbI₂. K⁺ and NO₃⁻ give KNO₃.', show: ['s.1', 'm.1'], focus: 'm.1' },
         { say: 'Step three: check each new compound against the rules. Potassium nitrate has high solubility. Lead two iodide has low solubility, because lead two is an exception to the iodide rule.', caption: 'Step three: check each new compound against the rules. KNO₃ has high solubility. PbI₂ has low solubility, because Pb²⁺ is an exception to the iodide rule.', show: ['s.2', 'm.2'], focus: 'm.2' },
@@ -139,11 +145,11 @@ const video: Explainer = {
     {
       chapter: 'Two checks',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'two checks' },
         { kind: 'callout', id: 'mis', tone: 'mistake', title: 'The precipitate is a new compound', md: 'The compounds you started with were already dissolved, so neither can be the precipitate. And balance the charges: $\\ce{Pb^2+}$ and $\\ce{I-}$ make $\\ce{PbI2}$, not $\\ce{PbI}$.' },
       ],
       lines: [
-        { say: 'Two checks. The compounds you started with were already dissolved, so neither of them can be the precipitate. Look only at the new pairs.', show: 'mis' },
+        { say: 'Two checks. The compounds you started with were already dissolved, so neither of them can be the precipitate. Look only at the new pairs.', show: ['step', 'mis'] },
         { say: 'And balance the charges in each new formula. One lead two ion needs two iodide ions, so the formula has a two after the iodine, not a one.', caption: 'And balance the charges in each new formula. One Pb²⁺ ion needs two I⁻ ions: PbI₂, not PbI.' },
       ],
     },
@@ -166,26 +172,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'When two solutions are mixed, the ions **swap partners**.',
-            'A new compound with **low solubility** forms a **precipitate**, written (s).',
-            'List the ions, swap partners, check the rules, find the low-solubility compound.',
-            'The precipitate is always a **new** compound, with balanced charges.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['mixed', '→', 'ions swap partners'],
+            ['low solubility', '→', 'precipitate (s)'],
+            ['list', '→', 'swap', '→', 'check rules'],
+            ['precipitate', '→', { text: 'new, balanced', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. When two solutions are mixed, the ions swap partners.', show: 'sum.0' },
-        { say: 'A new compound with low solubility comes out as a precipitate, written with the state symbol S.', caption: 'A new compound with low solubility comes out as a precipitate, written with the state symbol (s).', show: 'sum.1' },
-        { say: 'To predict it, list the ions, swap partners, check the rules, and find the compound with low solubility.', show: 'sum.2' },
-        { say: 'The precipitate is always a new compound, with balanced charges. In part four, you will meet mixtures with no precipitate, and write net ionic equations. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. When two solutions are mixed, the ions swap partners.', show: ['step', 'recap.0'] },
+        { say: 'A new compound with low solubility comes out as a precipitate, written with the state symbol S.', caption: 'A new compound with low solubility comes out as a precipitate, written with the state symbol (s).', show: 'recap.1' },
+        { say: 'To predict it, list the ions, swap partners, check the rules, and find the compound with low solubility.', show: 'recap.2' },
+        { say: 'The precipitate is always a new compound, with balanced charges.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the white solid',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the white solid', md: 'Silver meets chloride.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Ag⁺ + Cl⁻', '→', { text: 'AgCl(s)', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the white solid. When the solutions mix, the ions swap partners, and silver ions meet chloride ions.', show: ['end', 'ans.0'] },
+        { say: 'Silver chloride has low solubility, so it comes out as the white precipitate. Sodium nitrate has high solubility, so it stays dissolved. In part four, you will meet mixtures with no precipitate, and write net ionic equations. See you there!' },
       ],
     },
   ],

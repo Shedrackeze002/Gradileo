@@ -24,6 +24,7 @@ const video: Explainer = {
   id: 'c30-1-3-d',
   lessonId: 'c30-1-3',
   title: 'Molar Enthalpy, Part 4: Using a Molar Enthalpy',
+  style: 'paper',
   thumbnailTitle: 'Using a Molar Enthalpy',
   thumbnail: 'ch',
   summary:
@@ -31,18 +32,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 4', title: 'Using a Molar Enthalpy', subtitle: 'From any amount to its energy, and back' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Using a molar enthalpy', md: 'A week of camping meals.', question: 'How much fuel should you pack?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['energy needed', '→', 'fuel', '?']] },
+      ],
       lines: [
-        { say: 'How much fuel should a camper pack to boil water for a week of meals? A molar enthalpy can answer that.', show: 'title' },
-        { say: 'In this part, you will use a molar enthalpy to find the enthalpy change for any amount, and work backwards to an amount of fuel.' },
+        { say: 'A camper needs to boil water for a week of meals.', show: 'hook' },
+        { say: 'Every gram of fuel carried is a gram on their back.', show: 'x' },
+        { say: 'How much fuel should they pack?', show: 'hook.question' },
+        { say: 'By the end of this part, you will use a molar enthalpy to find the energy of any amount, and work backwards to an amount of fuel.' },
       ],
     },
     {
       chapter: 'One molecule at a time',
       layout: 'center',
-      main: [methaneBurning('mb')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'one molecule at a time' }, methaneBurning('mb')],
       lines: [
-        { say: 'Here is one methane molecule burning in oxygen.', show: 'mb' },
+        { say: 'Here is one methane molecule burning in oxygen.', show: ['step', 'mb'] },
         { say: 'Watch it react. Each molecule that burns releases the same small amount of energy.', play: 'mb.burn' },
         { say: 'So the energy released is proportional to the amount burned: twice the moles, twice the energy. A molar enthalpy turns moles into energy.' },
       ],
@@ -50,7 +56,7 @@ const video: Explainer = {
     {
       chapter: 'From moles to energy',
       layout: 'split',
-      left: [steps],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'from moles to energy' }, steps],
       right: [
         { kind: 'math', id: 'm', size: 'xl', lines: ['\\Delta H = n\\,\\Delta_r H_m'] },
         { kind: 'text', id: 't', size: 'md', md: 'Change a mass to moles first, $n = \\dfrac{m}{M}$, and keep the sign of the molar enthalpy.' },
@@ -61,14 +67,14 @@ const video: Explainer = {
           caption: 'Once a molar enthalpy is known, the enthalpy change for any amount follows: ΔH = nΔrHm.',
           show: 'm',
         },
-        { say: 'Given a mass, change it to moles first, by dividing by the molar mass.', show: ['ch.b0', 'ch.a0', 'ch.b1', 't'] },
+        { say: 'Given a mass, change it to moles first, by dividing by the molar mass.', show: ['step', 'ch.b0', 'ch.a0', 'ch.b1', 't'] },
         { say: 'Then multiply by the molar enthalpy, and keep its sign.', show: ['ch.a1', 'ch.b2'] },
       ],
     },
     {
       chapter: 'Burning propane',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'burning propane' },
         {
           kind: 'text',
           id: 'q',
@@ -84,7 +90,7 @@ const video: Explainer = {
           caption: 'The molar enthalpy of combustion of propane is −2043.9 kJ/mol. What is the enthalpy change when 50.0 g burns?',
           show: 'q',
         },
-        { say: 'Moles first: fifty point zero, over forty-four point one one grams per mole, is one point one three three five moles.', show: 'm.0', focus: 'm.0' },
+        { say: 'Moles first: fifty point zero, over forty-four point one one grams per mole, is one point one three three five moles.', show: ['step', 'm.0'], focus: 'm.0' },
         {
           say: 'Then delta H is one point one three three five, times negative two thousand forty-three point nine: negative two thousand three hundred seventeen kilojoules. That much energy is released.',
           caption: 'Then ΔH = 1.1335 × (−2043.9) = −2317 kJ. That much energy is released.',
@@ -96,7 +102,7 @@ const video: Explainer = {
     {
       chapter: 'Melting ice',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'melting ice' },
         {
           kind: 'text',
           id: 'q',
@@ -112,14 +118,14 @@ const video: Explainer = {
           caption: 'The same rule works for a change of state. The molar enthalpy of fusion of ice is +6.01 kJ/mol. What is ΔH when 100.0 g of ice melts?',
           show: 'q',
         },
-        { say: 'One hundred point zero grams, over eighteen point zero two grams per mole, is five point five four nine four moles.', show: 'm.0', focus: 'm.0' },
+        { say: 'One hundred point zero grams, over eighteen point zero two grams per mole, is five point five four nine four moles.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'Times positive six point zero one gives positive thirty-three point four kilojoules. Melting absorbs energy, so the sign stays positive.', show: 'm.1', focus: 'm.1' },
       ],
     },
     {
       chapter: 'How much fuel?',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'how much fuel?' },
         {
           kind: 'text',
           id: 'q',
@@ -150,7 +156,7 @@ const video: Explainer = {
           show: 'm.1',
           focus: 'm.1',
         },
-        { say: 'Then the mass is n times M: zero point eight three five four, times sixteen point zero five, is about thirteen point four grams of methane.', show: 'm.2', focus: 'm.2' },
+        { say: 'Then the mass is n times M: zero point eight three five four, times sixteen point zero five, is about thirteen point four grams of methane.', show: ['step', 'm.2'], focus: 'm.2' },
       ],
     },
     {
@@ -180,24 +186,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '$\\Delta H = n\\,\\Delta_r H_m$: the amount in moles times the molar enthalpy.',
-            'Change a mass to moles first, $n = \\dfrac{m}{M}$, and keep the sign.',
-            'Backwards: energy needed → moles of fuel → mass of fuel.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['ΔH', '=', 'n', '×', 'molar enthalpy'],
+            ['mass', '→', 'moles', '·', { text: 'keep the sign', on: true }],
+            ['energy', '→', 'moles of fuel', '→', 'mass'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Delta H equals the amount in moles, times the molar enthalpy.', caption: 'Let’s sum up. ΔH equals the amount in moles, times the molar enthalpy.', show: 'sum.0' },
-        { say: 'Change a mass to moles first, and keep the sign.', show: 'sum.1' },
-        { say: 'And backwards: from the energy needed, to moles of fuel, to its mass. That completes this lesson. Next, you will see the four ways chemists write an energy change.', show: 'sum.2' },
+        { say: 'So, to recap. Delta H equals the amount in moles, times the molar enthalpy.', caption: 'So, to recap. ΔH equals the amount in moles, times the molar enthalpy.', show: ['step', 'recap.0'] },
+        { say: 'Change a mass to moles first, and keep the sign.', show: 'recap.1' },
+        { say: 'And backwards: from the energy needed, to moles of fuel, to its mass.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the camper',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the camper', md: 'Work backwards from the energy.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['energy', '→', 'n(fuel)', '→', { text: 'mass', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the camper. From the energy the water needs, divide by the molar enthalpy of the fuel to get its moles.', show: ['end', 'ans.0'] },
+        { say: 'Then multiply by the molar mass, and you know how many grams to pack. That completes this lesson. Next, you will see the four ways chemists write an energy change.' },
       ],
     },
   ],

@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c20-3-6-c',
   lessonId: 'c20-3-6',
   title: 'Acids, Bases and Neutralisation, Part 3: Acidic, Basic or Neutral?',
+  style: 'paper',
   thumbnailTitle: 'Acidic, Basic or Neutral?',
   thumbnail: false,
   summary:
@@ -12,16 +13,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter as Solutions, Acids and Bases · Part 3', title: 'Acidic, Basic or Neutral?', subtitle: 'Reading a formula' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Acidic, basic or neutral?', md: 'Ethanol has OH. Ammonia has three hydrogens.', question: 'Is ethanol a base, and ammonia an acid?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['C₂H₅OH', '·', 'NH₃']] },
+      ],
       lines: [
-        { say: 'Ethanol has O H in its formula, and ammonia has three hydrogen atoms. So is ethanol a base, and ammonia an acid?', caption: 'Ethanol has OH in its formula, and ammonia has three hydrogen atoms. So is ethanol a base, and ammonia an acid?', show: 'title' },
-        { say: 'In this part, you will use the theory of part two to tell from a formula whether a solution is acidic, basic or neutral, and avoid the traps.' },
+        { say: 'Ethanol has O H in its formula, and ammonia has three hydrogen atoms.', show: 'hook' },
+        { say: 'Metal hydroxides have O H and are bases, and acids give away hydrogen.', show: 'x' },
+        { say: 'So is ethanol a base, and is ammonia an acid?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to tell from a formula whether a solution is acidic, basic or neutral.' },
       ],
     },
     {
       chapter: 'What to look for',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'what to look for' },
         {
           kind: 'table',
           id: 't',
@@ -36,7 +42,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The theory tells you what to look for. Acids form hydronium ions in water. Hydroxides and ammonia form hydroxide ions. Substances that form neither are neutral.', show: 't' },
+        { say: 'The theory tells you what to look for. Acids form hydronium ions in water. Hydroxides and ammonia form hydroxide ions. Substances that form neither are neutral.', show: ['step', 't'] },
         { say: 'The acids are the ones named in lesson one point three: hydrochloric, nitric, sulfuric, acetic and hydrofluoric acid. Most of their formulas begin with H.', caption: 'The acids are the ones named in lesson 1.3: hydrochloric, nitric, sulfuric, acetic and hydrofluoric acid. Most of their formulas begin with H.', focus: ['t.0', 't.1', 't.2', 't.3', 't.4'] },
         { say: 'Acetic acid is written C H three C O O H, because only the last hydrogen, the one in the C O O H group, ionises.', caption: 'Acetic acid is written CH₃COOH, because only the last hydrogen, the one in the COOH group, ionises.', focus: 't.3' },
         { say: 'The bases are the metal hydroxides, such as sodium, potassium and barium hydroxide, and ammonia.', focus: 't' },
@@ -45,7 +51,7 @@ const video: Explainer = {
     {
       chapter: 'Salts and molecules',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'salts and molecules' },
         {
           kind: 'bullets',
           id: 'b',
@@ -57,7 +63,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Salts such as sodium chloride, potassium nitrate and calcium chloride form ions, so their solutions conduct. But the ions are neither hydronium nor hydroxide, so the solutions are neutral.', show: 'b.0' },
+        { say: 'Salts such as sodium chloride, potassium nitrate and calcium chloride form ions, so their solutions conduct. But the ions are neither hydronium nor hydroxide, so the solutions are neutral.', show: ['step', 'b.0'] },
         { say: 'Molecular compounds such as sucrose and ethanol form no ions at all. Their solutions are neutral too.', show: 'b.1' },
         { say: 'Not every salt is neutral, though. Some react with water to make an acidic or basic solution, as you will see in later chemistry courses.', show: 'b.2' },
       ],
@@ -65,9 +71,9 @@ const video: Explainer = {
     {
       chapter: 'Ions or molecules, up close',
       layout: 'center',
-      main: [{ ...saltAndSugar('ss', 400), key: true }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'ions or molecules, up close' }, { ...saltAndSugar('ss', 400), key: true }],
       lines: [
-        { say: 'Here is the difference up close: a crystal of salt and a lump of sugar, dropped into water side by side.', show: ['ss', 'ss.labels', 'ss.key'] },
+        { say: 'Here is the difference up close: a crystal of salt and a lump of sugar, dropped into water side by side.', show: ['step', 'ss', 'ss.labels', 'ss.key'] },
         { say: 'The salt, an ionic compound, comes apart into separate ions. The sugar, a molecular compound, comes apart into whole molecules, and every atom stays bonded inside them.', play: 'ss.drop' },
         { say: 'A molecular compound with O H in its formula behaves the same way: the O H stays inside the molecule, so no hydroxide ions are set free.', caption: 'A molecular compound with OH in its formula behaves the same way: the OH stays inside the molecule, so no hydroxide ions are set free.' },
       ],
@@ -75,11 +81,11 @@ const video: Explainer = {
     {
       chapter: 'An OH does not make a base',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'an OH does not make a base' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'An OH does not make a base', md: 'Ethanol, $\\ce{C2H5OH}$, has OH in its formula, but it is a molecular compound: the OH is bonded into the molecule and never comes off as an $\\ce{OH-}$ ion, so ethanol is **neutral**. In the same way, an H in a formula does not make an acid: ammonia, $\\ce{NH3}$, is a **base**.' },
       ],
       lines: [
-        { say: 'Back to ethanol. It has O H in its formula, but it is a molecular compound.', caption: 'Back to ethanol. It has OH in its formula, but it is a molecular compound.', show: 'oops' },
+        { say: 'Back to ethanol. It has O H in its formula, but it is a molecular compound.', caption: 'Back to ethanol. It has OH in its formula, but it is a molecular compound.', show: ['step', 'oops'] },
         { say: 'The O H is bonded into the molecule, and never comes off as a hydroxide ion. So ethanol is neutral, not basic.', caption: 'The OH is bonded into the molecule, and never comes off as a hydroxide ion. So ethanol is neutral, not basic.' },
         { say: 'In the same way, an H in a formula does not make an acid. Ammonia has three hydrogen atoms, and it is a base: it reacts with water to form hydroxide ions.' },
       ],
@@ -103,26 +109,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Acids, such as $\\ce{HCl}$ and $\\ce{CH3COOH}$, form $\\ce{H3O+}$: acidic.',
-            'Hydroxides and ammonia form $\\ce{OH-}$: basic.',
-            'Salts such as $\\ce{NaCl}$, and molecular compounds such as sucrose and ethanol, form neither: neutral.',
-            'An OH in a formula does not make a base, and an H does not make an acid.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['acids', '→', 'H₃O⁺', '→', 'acidic'],
+            ['hydroxides, NH₃', '→', 'OH⁻', '→', 'basic'],
+            ['salts like NaCl', '·', 'sugar', '·', 'ethanol', '→', 'neutral'],
+            ['OH in formula', '≠', { text: 'base', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Acids, such as hydrochloric acid and acetic acid, form hydronium ions, so their solutions are acidic.', show: 'sum.0' },
-        { say: 'Hydroxides and ammonia form hydroxide ions, so their solutions are basic.', show: 'sum.1' },
-        { say: 'Salts such as sodium chloride, and molecular compounds such as sucrose and ethanol, form neither, so their solutions are neutral.', show: 'sum.2' },
-        { say: 'And an O H in a formula does not make a base. In part four, you will see what happens when an acid and a base meet. See you there!', caption: 'And an OH in a formula does not make a base. In part four, you will see what happens when an acid and a base meet. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Acids, such as hydrochloric acid and acetic acid, form hydronium ions, so their solutions are acidic.', show: ['step', 'recap.0'] },
+        { say: 'Hydroxides and ammonia form hydroxide ions, so their solutions are basic.', show: 'recap.1' },
+        { say: 'Salts such as sodium chloride, and molecular compounds such as sucrose and ethanol, form neither, so their solutions are neutral.', show: 'recap.2' },
+        { say: 'And an O H in a formula does not make a base.', caption: 'And an OH in a formula does not make a base.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the two formulas',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two formulas', md: 'What matters is the ions they form.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['ethanol', '→', 'neutral', '·', 'ammonia', '→', { text: 'basic', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the two formulas. Ethanol’s O H is covalently bonded to carbon, so it never forms hydroxide ions, and its solution is neutral.', show: ['end', 'ans.0'] },
+        { say: 'Ammonia takes a hydrogen ion from water instead of giving one away, which leaves hydroxide ions behind. So ammonia is a base, not an acid. In part four, you will see what happens when an acid and a base meet. See you there!' },
       ],
     },
   ],

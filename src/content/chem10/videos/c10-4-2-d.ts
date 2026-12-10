@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c10-4-2-d',
   lessonId: 'c10-4-2',
   title: 'Balancing Equations, Part 4: Fuels and Polyatomic Ions',
+  style: 'paper',
   thumbnailTitle: 'Fuels and Polyatomic Ions',
   thumbnail: false,
   summary:
@@ -12,18 +13,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Reactions · Part 4', title: 'Fuels and Polyatomic Ions', subtitle: 'Habits for harder equations' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Balancing harder equations', md: 'Propane burns: C₃H₈ + O₂ → CO₂ + H₂O.', question: 'Where do we start?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['C₃H₈', '+', 'O₂', '→', 'CO₂', '+', 'H₂O']] },
+      ],
       lines: [
-        { say: 'A camping stove burns propane, and a car engine burns a mixture of fuels. Their equations, and reactions of ions in solution, need a little planning.', show: 'title' },
-        { say: 'In this part, you will balance combustion equations, keep polyatomic ions together, and double every coefficient when oxygen needs a half.' },
+        { say: 'A camping stove burns propane, C three H eight.', show: 'hook' },
+        { say: 'Propane burns in oxygen to make carbon dioxide and water, and all four formulas share their atoms in different ways.', show: 'x' },
+        { say: 'Change one number and another goes wrong. So where do we start?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to balance combustion equations and equations with polyatomic ions.' },
       ],
     },
     {
       chapter: 'A fuel burning, up close',
       layout: 'center',
-      main: [methaneBurning('mb')],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a fuel burning, up close' }, methaneBurning('mb')],
       lines: [
-        { say: 'Here is a molecule of methane, a fuel, with two oxygen molecules.', show: 'mb' },
+        { say: 'Here is a molecule of methane, a fuel, with two oxygen molecules.', show: ['step', 'mb'] },
         { say: 'Watch it burn. The carbon atom ends up in carbon dioxide, and its four hydrogen atoms end up in two water molecules, which need all four oxygen atoms.', play: 'mb.burn' },
         { say: 'Every fuel made of carbon and hydrogen burns this way, so we balance carbon first, then hydrogen, and oxygen last.' },
       ],
@@ -32,7 +38,7 @@ const video: Explainer = {
       chapter: 'Burning propane',
       layout: 'split',
       leftWidth: 640,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'burning propane' },
         {
           kind: 'math',
           id: 'm',
@@ -48,7 +54,7 @@ const video: Explainer = {
       ],
       right: [{ kind: 'table', id: 't', head: ['Element', 'Left', 'Right'], rows: [['C', '$3$', '$3$'], ['H', '$8$', '$8$'], ['O', '$10$', '$10$']] }],
       lines: [
-        { say: 'When a fuel burns, oxygen appears in both products. So balance carbon first, then hydrogen, and oxygen last.', show: 'm.0', focus: 'm.0' },
+        { say: 'When a fuel burns, oxygen appears in both products. So balance carbon first, then hydrogen, and oxygen last.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'Propane, C three H eight, has three carbon atoms, so write three C O two.', caption: 'Propane, C₃H₈, has three carbon atoms, so write 3CO₂.', show: 'm.1', focus: 'm.1' },
         { say: 'It has eight hydrogen atoms, and each water molecule holds two, so write four H two O.', caption: 'It has eight hydrogen atoms, and each water molecule holds two, so write 4H₂O.', show: 'm.2', focus: 'm.2' },
         { say: 'Oxygen last. The right side now has three times two, plus four: ten oxygen atoms. That is five O two.', caption: 'Oxygen last. The right side now has three times two, plus four: ten oxygen atoms. That is 5O₂.', show: 'm.3', focus: 'm.3' },
@@ -58,7 +64,7 @@ const video: Explainer = {
     {
       chapter: 'Keep ions together',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'keep ions together' },
         {
           kind: 'math',
           id: 'm',
@@ -72,7 +78,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A group such as sulfate, nitrate or hydroxide often passes through a reaction unchanged. Count it as one unit, instead of counting its atoms.' },
+        { show: 'step', say: 'A group such as sulfate, nitrate or hydroxide often passes through a reaction unchanged. Count it as one unit, instead of counting its atoms.' },
         { say: 'Balance lead two nitrate plus potassium iodide gives lead two iodide plus potassium nitrate.', caption: 'Balance lead(II) nitrate plus potassium iodide gives lead(II) iodide plus potassium nitrate.', show: 'm.0', focus: 'm.0' },
         { say: 'Count the nitrate groups as units: two on the left, and one on the right. So write two potassium nitrate.', show: 'm.1', focus: 'm.1' },
         { say: 'Now potassium is two on the right, so write two potassium iodide. That also gives two iodine atoms, to match the lead two iodide.', caption: 'Now potassium is two on the right, so write two potassium iodide. That also gives two iodine atoms, to match the lead(II) iodide.', show: 'm.2', focus: 'm.2' },
@@ -82,7 +88,7 @@ const video: Explainer = {
     {
       chapter: 'Double everything',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'double everything' },
         {
           kind: 'math',
           id: 'm',
@@ -97,7 +103,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Coefficients must be whole numbers. Try ethane, C two H six.', caption: 'Coefficients must be whole numbers. Try ethane, C₂H₆.', show: 'm.0', focus: 'm.0' },
+        { say: 'Coefficients must be whole numbers. Try ethane, C two H six.', caption: 'Coefficients must be whole numbers. Try ethane, C₂H₆.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'Carbon: two C O two. Hydrogen: six atoms, so three H two O.', caption: 'Carbon: 2CO₂. Hydrogen: six atoms, so 3H₂O.', show: 'm.1', focus: 'm.1' },
         { say: 'Oxygen: the right side has two times two, plus three: seven atoms. That would need three and a half oxygen molecules.', show: 'm.2', focus: 'm.2' },
         { say: 'So double every coefficient: two ethane, seven oxygen, four carbon dioxide and six water.', caption: 'So double every coefficient: 2C₂H₆, 7O₂, 4CO₂ and 6H₂O.', show: 'm.3', focus: 'm.3' },
@@ -123,26 +129,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Combustion: balance carbon, then hydrogen, then **oxygen last**.',
-            'Count a polyatomic ion, such as $\\ce{NO3}$ or $\\ce{SO4}$, as **one unit**.',
-            'Leave lone elements until last, and if oxygen needs a half, **double everything**.',
-            'Finish with an atom check.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['carbon', '→', 'hydrogen', '→', 'oxygen last'],
+            ['NO₃', '·', 'SO₄', '→', 'one unit'],
+            ['a half', '→', 'double everything'],
+            ['finish', '→', { text: 'atom check', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. To balance a combustion, do carbon, then hydrogen, and oxygen last.', show: 'sum.0' },
-        { say: 'Count a polyatomic ion, such as nitrate or sulfate, as one unit.', show: 'sum.1' },
-        { say: 'Leave lone elements until last, and if oxygen needs a half, double every coefficient.', show: 'sum.2' },
-        { say: 'And always finish with an atom check. That completes this lesson on balancing equations.', show: 'sum.3' },
+        { say: 'So, to recap. To balance a combustion, do carbon, then hydrogen, and oxygen last.', show: ['step', 'recap.0'] },
+        { say: 'Count a polyatomic ion, such as nitrate or sulfate, as one unit.', show: 'recap.1' },
+        { say: 'Leave lone elements until last, and if oxygen needs a half, double every coefficient.', show: 'recap.2' },
+        { say: 'And always finish with an atom check.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the propane',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the propane', md: 'Carbon, then hydrogen, then oxygen.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['C₃H₈ + 5O₂', '→', { text: '3CO₂ + 4H₂O', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to propane. Three carbons need three C O two, and eight hydrogens need four H two O.', show: ['end', 'ans.0'] },
+        { say: 'That makes six plus four, ten oxygen atoms on the right, so we need five O two. A final atom check shows three carbon, eight hydrogen and ten oxygen on each side. That completes this lesson on balancing equations.' },
       ],
     },
   ],

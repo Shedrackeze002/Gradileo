@@ -19,6 +19,7 @@ const video: Explainer = {
   id: 'c30-2-7-c',
   lessonId: 'c30-2-7',
   title: 'Standard Cell Potentials, Part 3: Finding an Unknown Potential',
+  style: 'paper',
   thumbnailTitle: 'Finding an Unknown Potential',
   thumbnail: 'c',
   summary:
@@ -26,18 +27,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 3', title: 'Finding an Unknown Potential', subtitle: 'Running the formula backwards' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'An unknown reduction potential', md: 'A metal not in the table.', question: 'Can one reading place it?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['known half', '+', 'unknown', '→', 'voltmeter']] },
+      ],
       lines: [
-        { say: 'Suppose a chemist has a metal that is not in the table. One cell, built with a half-cell that is in the table, and one voltmeter reading are enough to place it.', show: 'title' },
-        { say: 'In this part, you will run the cell potential formula backwards, to find an unknown reduction potential.' },
+        { say: 'Suppose a chemist has a metal that is not in the table.', show: 'hook' },
+        { say: 'They build one cell with a half-cell that is in the table, and read the voltmeter.', show: 'x' },
+        { say: 'Is that one reading enough to place the metal?', show: 'hook.question' },
+        { say: 'By the end of this part, you will run the cell potential formula backwards, to find an unknown reduction potential.' },
       ],
     },
     {
       chapter: 'A cell with a known half',
       layout: 'center',
-      main: [voltaic('ve', { seed: 2 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a cell with a known half' }, voltaic('ve', { seed: 2 })],
       lines: [
-        { say: 'Here is a cell with copper on one side.', show: ['ve', 've.labels', 've.key', 've.tally'] },
+        { say: 'Here is a cell with copper on one side.', show: ['step', 've', 've.labels', 've.key', 've.tally'] },
         { say: 'Watch the electrons flow from the metal that gives them up to the copper ions.', play: 've.run' },
         { say: 'If we know one half’s potential and measure the cell, we can solve for the unknown half.' },
       ],
@@ -46,7 +52,7 @@ const video: Explainer = {
       chapter: 'An unknown metal',
       layout: 'split',
       leftWidth: 640,
-      left: [unknown],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'an unknown metal' }, unknown],
       right: [
         {
           kind: 'bullets',
@@ -65,14 +71,14 @@ const video: Explainer = {
           caption: 'A cell is made from a standard copper half-cell, at +0.34 volts, and a half-cell of an unknown metal M, in a solution of M²⁺ ions.',
           show: ['c.l-beaker', 'c.l-electrode', 'c.r-beaker', 'c.r-electrode', 'c.wire', 'c.bridge', 'b.0'],
         },
-        { say: 'The cell potential is zero point seven four volts, and electrons flow through the wire from M to copper.', show: ['c.reading', 'c.electrons', 'b.1', 'b.2'], focus: ['c.reading', 'c.electrons'] },
+        { say: 'The cell potential is zero point seven four volts, and electrons flow through the wire from M to copper.', show: ['step', 'c.reading', 'c.electrons', 'b.1', 'b.2'], focus: ['c.reading', 'c.electrons'] },
         { say: 'Electrons leave the anode, so M is the anode, and copper is the cathode. What is the standard reduction potential of M?', show: ['c.l-role', 'c.r-role', 'b.3'], focus: ['c.l-role', 'c.r-role'] },
       ],
     },
     {
       chapter: 'Solve for the unknown',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'solve for the unknown' },
         {
           kind: 'math',
           id: 'm',
@@ -86,7 +92,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Start from the formula, and put in what you know.', show: 'm.0', focus: 'm.0' },
+        { say: 'Start from the formula, and put in what you know.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'The cell potential, zero point seven four, equals the cathode, plus zero point three four, minus the unknown potential of M.', show: 'm.1', focus: 'm.1' },
         { say: 'Rearrange. The unknown potential is zero point three four minus zero point seven four, which is negative zero point four zero volts, the value for cadmium.', show: 'm.2', focus: 'm.2' },
         { say: 'Check it. Plus zero point three four, minus negative zero point four zero, is zero point seven four volts, the reading on the voltmeter.', show: 'm.3', focus: 'm.3' },
@@ -95,7 +101,7 @@ const video: Explainer = {
     {
       chapter: 'When the unknown is the cathode',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'when the unknown is the cathode' },
         {
           kind: 'text',
           id: 'q',
@@ -116,7 +122,7 @@ const video: Explainer = {
           caption: 'The unknown can be the cathode as well. Here, a nickel half-cell, at −0.26 volts, is joined to metal M. The cell potential is 0.60 volts, and electrons flow from nickel to M.',
           show: 'q',
         },
-        { say: 'Electrons flow toward the cathode, so this time M is the cathode, and nickel is the anode.', show: 'm.0', focus: 'm.0' },
+        { say: 'Electrons flow toward the cathode, so this time M is the cathode, and nickel is the anode.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'So zero point six zero equals the unknown, minus negative zero point two six.', show: 'm.1', focus: 'm.1' },
         { say: 'The unknown is zero point six zero plus negative zero point two six: plus zero point three four volts, the value for copper.', show: 'm.2', focus: 'm.2' },
       ],
@@ -149,24 +155,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Electrons **leave** the anode: their direction says which half-cell is which.',
-            'Put the known values into $E^\\circ_\\text{cell} = E^\\circ_\\text{cathode} - E^\\circ_\\text{anode}$, and solve.',
-            'Check by working the cell potential forwards.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['e⁻ leave', '→', 'the anode'],
+            ['known values', '→', 'solve for E°'],
+            ['check', '→', { text: 'work it forwards', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Electrons leave the anode, so the direction they flow tells you which half-cell is which.', show: 'sum.0' },
-        { say: 'Put the known values into the cell potential formula, and solve for the unknown.', show: 'sum.1' },
-        { say: 'Then check by working the cell potential forwards. In part four, you will use the sign of a potential to decide whether a reaction is spontaneous. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Electrons leave the anode, so the direction they flow tells you which half-cell is which.', show: ['step', 'recap.0'] },
+        { say: 'Put the known values into the cell potential formula, and solve for the unknown.', show: 'recap.1' },
+        { say: 'Then check by working the cell potential forwards.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the unknown metal',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the unknown metal', md: 'One reading places it.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['E°cell', '+', 'one E°', '→', { text: 'the other E°', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the unknown metal. The direction of the electrons tells us which half-cell is the anode.', show: ['end', 'ans.0'] },
+        { say: 'Put the reading and the known potential into the formula, and the unknown one is the only number left. In part four, you will use the sign of a potential to decide whether a reaction is spontaneous. See you there!' },
       ],
     },
   ],

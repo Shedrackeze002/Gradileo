@@ -41,6 +41,7 @@ const video: Explainer = {
   id: 'c30-3-6-c',
   lessonId: 'c30-3-6',
   title: 'Esterification and Polymerisation, Part 3: Addition Polymers',
+  style: 'paper',
   thumbnailTitle: 'Addition Polymers',
   thumbnail: 'f',
   summary:
@@ -48,20 +49,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 3', title: 'Addition Polymers', subtitle: 'Opening double bonds, end to end' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Addition polymers', md: 'A plastic bag.', question: 'What is it made of?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['n', '×', 'ethene', '→', { text: 'poly(ethene)', on: true }]] },
+      ],
       lines: [
-        { say: 'A single plastic bag is made of chains of thousands of ethene molecules, linked end to end.', show: 'title' },
-        { say: 'In this part, you will see how molecules with a double bond join into long chains, and how to work back to the molecule a chain was made from.' },
+        { say: 'A single plastic bag is made of long chains.', show: 'hook' },
+        { say: 'Each chain is thousands of ethene molecules, linked end to end.', show: 'x' },
+        { say: 'How do small molecules link into such long chains?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see how addition polymers form, and find the monomer from a chain.' },
       ],
     },
     {
       chapter: 'Polymers and monomers',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'polymers and monomers' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Polymer and monomer', md: 'A **polymer** is a very large molecule made of many small molecules, called **monomers**, joined in a long chain. The part of the chain that repeats is the **repeating unit**. Making a polymer is **polymerisation**.' },
       ],
       lines: [
-        { say: 'A polymer is a very large molecule, made of many small molecules joined in a long chain. The small molecules are called monomers.', show: 'def' },
+        { say: 'A polymer is a very large molecule, made of many small molecules joined in a long chain. The small molecules are called monomers.', show: ['step', 'def'] },
         { say: 'The part of the chain that repeats is called the repeating unit. Making a polymer is called polymerisation.' },
       ],
     },
@@ -69,13 +75,13 @@ const video: Explainer = {
       chapter: 'Poly(ethene)',
       layout: 'split',
       leftWidth: 620,
-      left: [polythene],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'poly(ethene)' }, polythene],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Addition polymer', md: 'Monomers with a $\\ce{C=C}$ double bond join: each double bond opens, and the carbons link to the neighbouring monomers. **No other product forms.**' },
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{n CH2=CH2}', '\\ce{-> -[CH2-CH2]_{n}-{}}'] },
       ],
       lines: [
-        { say: 'An addition polymer forms from monomers with a carbon–carbon double bond. Here are three ethene molecules.', show: ['f.m1', 'f.m2', 'f.m3', 'def'] },
+        { say: 'An addition polymer forms from monomers with a carbon–carbon double bond. Here are three ethene molecules.', show: ['step', 'f.m1', 'f.m2', 'f.m3', 'def'] },
         { say: 'Each double bond opens, and the carbons link to the neighbouring monomers. No other product forms, so the polymer has the same atoms as all the monomers together.', show: ['f.arrow', 'f.ch'] },
         { say: 'The repeating unit has the monomer’s atoms, with a single bond between its two carbons and a bond out at each end. The letter n is the number of units, often thousands.', show: ['f.unit', 'm'], focus: ['f.unit', 'm.1'] },
         { say: 'The polymer is named poly, then the monomer in brackets: poly ethene, also called polyethylene.', caption: 'The polymer is named poly, then the monomer in brackets: poly(ethene), also called polyethylene.' },
@@ -84,16 +90,16 @@ const video: Explainer = {
     {
       chapter: 'Poly(ethene), up close',
       layout: 'center',
-      main: [ethenePolymer('pe')],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'poly(ethene), up close' }, ethenePolymer('pe')],
       lines: [
-        { say: 'Watch it happen, with every atom drawn. Here are three ethene molecules, each with a carbon–carbon double bond.', show: 'pe' },
+        { say: 'Watch it happen, with every atom drawn. Here are three ethene molecules, each with a carbon–carbon double bond.', show: ['step', 'pe'] },
         { say: 'Each double bond opens, and the carbons link up with their neighbours, into one long chain. Every atom is still there, and nothing else forms.', play: 'pe.go' },
       ],
     },
     {
       chapter: 'Common addition polymers',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'common addition polymers' },
         {
           kind: 'table',
           id: 't',
@@ -108,7 +114,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Many plastics are made this way. Poly ethene makes bags and bottles, and poly propene makes ropes, crates and food tubs.', caption: 'Many plastics are made this way. Poly(ethene) makes bags and bottles, and poly(propene) makes ropes, crates and food tubs.', show: ['t.0', 't.1'] },
+        { say: 'Many plastics are made this way. Poly ethene makes bags and bottles, and poly propene makes ropes, crates and food tubs.', caption: 'Many plastics are made this way. Poly(ethene) makes bags and bottles, and poly(propene) makes ropes, crates and food tubs.', show: ['step', 't.0', 't.1'] },
         { say: 'Poly chloro-ethene, or P V C, makes water pipes and window frames. Poly tetra-fluoro-ethene, or P T F E, makes non-stick coatings.', caption: 'Poly(chloroethene), or PVC, makes water pipes and window frames. Poly(tetrafluoroethene), or PTFE, makes non-stick coatings.', show: ['t.2', 't.3'] },
         { say: 'And poly phenyl-ethene, called polystyrene, makes foam packaging and cups.', caption: 'And poly(phenylethene), called polystyrene, makes foam packaging and cups.', show: 't.4' },
       ],
@@ -117,13 +123,13 @@ const video: Explainer = {
       chapter: 'Poly(propene)',
       layout: 'split',
       leftWidth: 660,
-      left: [polypropene],
+      left: [{ kind: 'step', id: 'step', n: 5, label: 'poly(propene)' }, polypropene],
       right: [
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{CH2=CH-CH3}', '\\ce{-[CH2-CH(CH3)]_{n}-{}}'] },
         { kind: 'callout', id: 'back', tone: 'tip', title: 'Finding the monomer', md: 'Find the two-carbon repeating unit, and put the **double bond** back between its carbons.' },
       ],
       lines: [
-        { say: 'Now poly propene. When the double bond of propene opens, its C H three group becomes a branch on the chain.', caption: 'Now poly(propene). When the double bond of propene opens, its CH₃ group becomes a branch on the chain.', show: 'm.0' },
+        { say: 'Now poly propene. When the double bond of propene opens, its C H three group becomes a branch on the chain.', caption: 'Now poly(propene). When the double bond of propene opens, its CH₃ group becomes a branch on the chain.', show: ['step', 'm.0'] },
         { say: 'So the repeating unit is C H two, then C H with a C H three branch. Here is a segment of three units.', caption: 'So the repeating unit is CH₂, then CH with a CH₃ branch. Here is a segment of three units.', show: ['m.1', 'p.ch', 'p.unit'], focus: ['m.1', 'p.unit'] },
         { say: 'To find the monomer of an addition polymer, work backwards. Find the two-carbon repeating unit, and put the double bond back between its carbons. That gives propene again.', show: 'back', focus: ['p.ch-C0', 'p.ch-C1', 'm.0'] },
       ],
@@ -131,12 +137,12 @@ const video: Explainer = {
     {
       chapter: 'The double bond does not stay',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'the double bond does not stay' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'The double bond does not stay', md: 'With a double bond **and** a bond to each neighbour, each carbon would have five bonds. The double bond is used up in linking the monomers.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\bad{\\ce{-[CH2=CHCl]-{}}\\ \\ \\text{wrong}}', '\\good{\\ce{-[CH2-CHCl]-{}}\\ \\ \\text{right}}'] },
       ],
       lines: [
-        { say: 'A common mistake is to keep the double bond in the repeating unit, as here for poly chloro-ethene.', caption: 'A common mistake is to keep the double bond in the repeating unit, as here for poly(chloroethene).', show: 'm.0', focus: 'm.0' },
+        { say: 'A common mistake is to keep the double bond in the repeating unit, as here for poly chloro-ethene.', caption: 'A common mistake is to keep the double bond in the repeating unit, as here for poly(chloroethene).', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'With a double bond and a bond to each neighbour, each carbon would have five bonds. Carbon has only four.', show: 'oops' },
         { say: 'The double bond is used up in linking the monomers, so the repeating unit has a single bond.', show: 'm.1', focus: 'm.1' },
       ],
@@ -160,26 +166,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'A **polymer** is a long chain of **monomers**; the part that repeats is the repeating unit.',
-            '**Addition polymers** form from monomers with a $\\ce{C=C}$ double bond, with no other product.',
-            '$\\ce{n CH2=CH2 -> -[CH2-CH2]_{n}-{}}$: the repeating unit has a single bond and a bond out at each end.',
-            'To find the monomer, put the double bond back between the two carbons of the repeating unit.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['polymer', '=', 'many monomers', '·', 'repeating unit'],
+            ['C=C monomer', '→', 'nothing else forms'],
+            ['repeating unit', '→', 'single bond', '+', 'two ends'],
+            ['find the monomer', '→', { text: 'restore C=C', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A polymer is a long chain of monomers, and the part that repeats is the repeating unit.', show: 'sum.0' },
-        { say: 'Addition polymers form from monomers with a carbon–carbon double bond, and no other product forms.', show: 'sum.1' },
-        { say: 'The repeating unit has the monomer’s atoms, with a single bond and a bond out at each end.', show: 'sum.2' },
-        { say: 'To find the monomer, put the double bond back. In part four, you will meet polymers that release water as they form. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. A polymer is a long chain of monomers, and the part that repeats is the repeating unit.', show: ['step', 'recap.0'] },
+        { say: 'Addition polymers form from monomers with a carbon–carbon double bond, and no other product forms.', show: 'recap.1' },
+        { say: 'The repeating unit has the monomer’s atoms, with a single bond and a bond out at each end.', show: 'recap.2' },
+        { say: 'To find the monomer, put the double bond back.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the bag',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the bag', md: 'Thousands of ethenes, one chain.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['C=C', '→', 'opens', '→', { text: 'links in a chain', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the plastic bag. Each ethene opens its double bond and joins the next one.', show: ['end', 'ans.0'] },
+        { say: 'Nothing else forms, so the chain holds every atom of every ethene that went in. In part four, you will meet polymers that release water as they form. See you there!' },
       ],
     },
   ],

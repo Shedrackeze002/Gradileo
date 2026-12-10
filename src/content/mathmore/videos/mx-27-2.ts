@@ -4,21 +4,27 @@ const video: Explainer = {
   id: 'mx-27-2',
   lessonId: 'mx-27-2',
   title: 'The Angle of Inclination of a Line',
+  style: 'paper',
   thumbnail: 'm',
   summary: 'The angle of inclination θ is measured anticlockwise from the positive x-axis, from 0° to 180°, and the gradient is m = tan θ. A gradient of 2 gives θ = 63.4°. For a negative gradient, add 180° to the calculator’s answer: m = −1.5 gives 123.7°. The angle between two lines is the difference of their inclinations, and m = tan θ gives the gradient back from the angle.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Geometry Theorems, Vectors and Transformation Matrices', title: 'The Angle of Inclination of a Line', subtitle: 'Gradients as angles' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The angle of inclination', md: 'A ramp rises 1 metre for every 2 metres across.', question: 'At what angle does it slope?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['gradient', '=', '½', '→', 'angle = ?']] },
+      ],
       lines: [
-        { say: 'The gradient tells us how steep a line is, as a number. The same steepness can be given as an angle, and trigonometry links the two.', show: 'title' },
-        { say: 'In this video, you will learn to change between a line’s gradient and its angle of inclination.' },
+        { say: 'The gradient tells us how steep a line is, as a number.', show: 'hook' },
+        { say: 'A ramp that rises one metre for every two metres across has a gradient of a half.', show: 'x' },
+        { say: 'Builders and road signs often give steepness as an angle instead. So at what angle does the ramp slope?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to change between a line’s gradient and its angle of inclination.' },
       ],
     },
     {
       chapter: 'The angle of inclination',
       layout: 'split',
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'the angle of inclination' },
         {
           kind: 'diagram',
           id: 'g',
@@ -39,7 +45,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'lg', lines: ['m = \\dfrac{\\text{rise}}{\\text{run}} = \\tan\\theta'] },
       ],
       lines: [
-        { say: 'The angle of inclination of a line is the angle it makes with the positive direction of the x-axis, measured anticlockwise.', show: ['g.xa', 'g.ln', 'g.th', 'def'] },
+        { say: 'The angle of inclination of a line is the angle it makes with the positive direction of the x-axis, measured anticlockwise.', show: ['step', 'g.xa', 'g.ln', 'g.th', 'def'] },
         { say: 'Under the line is a right-angled triangle. Its horizontal side is the run, and its vertical side is the rise.', show: ['g.run', 'g.rise', 'g.rt'] },
         { say: 'The gradient is rise over run, which is also opposite over adjacent for the angle theta. So the gradient is tan theta.', show: 'm.0', focus: 'm.0' },
       ],
@@ -47,12 +53,12 @@ const video: Explainer = {
     {
       chapter: 'Gradient to angle',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'gradient to angle' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['m = 2: \\ \\theta = \\tan^{-1}(2) \\approx 63.4°', 'm = {-1.5}: \\ \\tan^{-1}({-1.5}) \\approx {-56.3}°', '\\theta = 180° - 56.3° = 123.7°'] },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Leaving a negative angle', md: 'An angle of inclination is never negative. For a negative gradient, add $180°$.' },
       ],
       lines: [
-        { say: 'To go from a gradient to an angle, use the inverse tangent. A gradient of two gives an angle of about sixty-three point four degrees.', show: 'm.0', focus: 'm.0' },
+        { say: 'To go from a gradient to an angle, use the inverse tangent. A gradient of two gives an angle of about sixty-three point four degrees.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'A line that slopes downwards has a negative gradient. For a gradient of negative one point five, the calculator gives about negative fifty-six point three degrees.', show: 'm.1', focus: 'm.1' },
         { say: 'Then add on a hundred and eighty degrees. The angle of inclination is a hundred and twenty-three point seven degrees, which is obtuse.', show: 'm.2', focus: 'm.2' },
         { say: 'An angle of inclination is never negative, so always add on a hundred and eighty degrees when the gradient is negative.', show: 'oops' },
@@ -61,12 +67,12 @@ const video: Explainer = {
     {
       chapter: 'Between two lines',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'between two lines' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['y = 3x - 1: \\ \\theta_1 = \\tan^{-1}(3) \\approx 71.57°', 'y = {-x} + 4: \\ \\theta_2 = 180° - 45° = 135°', '135° - 71.57° \\approx 63.4°'] },
         { kind: 'math', id: 'n', size: 'lg', lines: ['\\theta = 45°, \\ (2, 7): \\ m = 1, \\ c = 5, \\ y = x + 5'] },
       ],
       lines: [
-        { say: 'Two lines that cross make an angle equal to the difference between their inclinations. The first line has a gradient of three, so its inclination is about seventy-one point five seven degrees.', show: 'm.0', focus: 'm.0' },
+        { say: 'Two lines that cross make an angle equal to the difference between their inclinations. The first line has a gradient of three, so its inclination is about seventy-one point five seven degrees.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'The second has a gradient of negative one, so its inclination is a hundred and thirty-five degrees.', show: 'm.1', focus: 'm.1' },
         { say: 'The difference is about sixty-three point four degrees, which is already acute. If it were more than ninety, we would subtract it from a hundred and eighty.', show: 'm.2', focus: 'm.2' },
         { say: 'Going the other way, the gradient is tan theta. A line at forty-five degrees has a gradient of one, and through the point with x equal to two and y equal to seven, its equation is y equals x plus five.', show: 'n.0', focus: 'n.0' },
@@ -91,21 +97,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['$\\theta$ is measured anticlockwise from the positive $x$-axis.', '$m = \\tan\\theta$, so $\\theta = \\tan^{-1}(m)$.', 'For a negative gradient, add $180°$.', 'The angle between two lines is the difference of their inclinations.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['angle', '→', 'anticlockwise from the positive x-axis'],
+            ['m', '=', 'tan θ', '·', 'θ', '=', { text: 'tan⁻¹ m', on: true }],
+            ['negative gradient', '→', '+ 180°'],
+            ['between two lines', '=', 'difference of inclinations'],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The angle of inclination is measured anticlockwise from the positive x-axis.', show: 'sum.0' },
-        { say: 'The gradient is tan theta, so the angle is the inverse tangent of the gradient.', show: 'sum.1' },
-        { say: 'For a negative gradient, add on a hundred and eighty degrees.', show: 'sum.2' },
-        { say: 'And the angle between two lines is the difference of their inclinations. See you in the next lesson!', show: 'sum.3' },
+        { say: 'So, to recap. The angle of inclination is measured anticlockwise from the positive x-axis.', show: ['step', 'recap.0'] },
+        { say: 'The gradient is tan theta, so the angle is the inverse tangent of the gradient.', show: 'recap.1' },
+        { say: 'For a negative gradient, add on a hundred and eighty degrees.', show: 'recap.2' },
+        { say: 'And the angle between two lines is the difference of their inclinations.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the ramp',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the ramp', md: 'The angle is the inverse tangent of the gradient.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['tan⁻¹(0.5)', '≈', { text: '26.6°', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the ramp. The gradient is the tangent of the angle of inclination, so the angle is the inverse tangent of a half.', show: ['end', 'ans.0'] },
+        { say: 'That is about twenty-six point six degrees.' },
+        { say: 'A line going down instead, with gradient negative a half, has an inclination of a hundred and eighty minus twenty-six point six, about a hundred and fifty-three point four degrees. See you in the next lesson!' },
       ],
     },
   ],

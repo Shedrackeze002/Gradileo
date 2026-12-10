@@ -22,6 +22,7 @@ const video: Explainer = {
   id: 'c10-2-1-d',
   lessonId: 'c10-2-1',
   title: 'Inside the Atom, Part 4: Identifying an Element',
+  style: 'paper',
   thumbnailTitle: 'Identifying an Element',
   thumbnail: false,
   summary:
@@ -29,16 +30,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atoms and the Periodic Table · Part 4', title: 'Identifying an Element', subtitle: 'Count on the protons' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Identifying an atom', md: 'An atom has mass number 27 and 14 neutrons.', question: 'Which element is it?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['mass number 27', '·', '14 neutrons', '→', '?']] },
+      ],
       lines: [
-        { say: 'Every atom carries its identity in its nucleus. Change the number of protons, and you have a different element.', show: 'title' },
-        { say: 'In this part, you will work out which element an atom is, whatever numbers a question gives you.' },
+        { say: 'Every atom carries its identity in its nucleus. Change the number of protons, and you have a different element.', show: 'hook' },
+        { say: 'A question gives an atom with a mass number of twenty-seven and fourteen neutrons.', show: 'x' },
+        { say: 'It never names the element. So which element is it?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to work out which element an atom is, whatever numbers a question gives you.' },
       ],
     },
     {
       chapter: 'Protons decide the element',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'protons decide the element' },
         { kind: 'callout', id: 'key', tone: 'key', title: 'Count on the protons', md: 'The number of **protons** decides the element. Find the protons first, then look up the element with that **atomic number**.' },
         {
           kind: 'bullets',
@@ -47,7 +53,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Because the number of protons decides the element, you can always work out which element an atom is once you know its protons.', show: 'key' },
+        { say: 'Because the number of protons decides the element, you can always work out which element an atom is once you know its protons.', show: ['step', 'key'] },
         { say: 'Sometimes a question gives you the protons directly. Sometimes you have to find them first.' },
         { say: 'From the electrons: a neutral atom has as many protons as electrons.', show: 'r.0', focus: 'r.0' },
         { say: 'From the mass number and the neutrons: the protons are the mass number minus the neutrons. Then look up the element with that atomic number.', show: 'r.1', focus: 'r.1' },
@@ -56,9 +62,9 @@ const video: Explainer = {
     {
       chapter: 'One proton apart, up close',
       layout: 'center',
-      main: [neighbours],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'one proton apart, up close' }, neighbours],
       lines: [
-        { say: 'Here are three neighbours in the periodic table, up close: sulfur with sixteen protons, chlorine with seventeen, and argon with eighteen.', show: ['nb', 'nb.labels'] },
+        { say: 'Here are three neighbours in the periodic table, up close: sulfur with sixteen protons, chlorine with seventeen, and argon with eighteen.', show: ['step', 'nb', 'nb.labels'] },
         { say: 'Each neutral atom gathers as many electrons as it has protons, so each ends up with one more electron than the last.', play: 'nb.fill', show: 'nb.arrangement' },
         { say: 'Just one proton more turns a yellow solid, sulfur, into a poisonous green gas, chlorine, and then into argon, a gas that hardly reacts at all. The protons decide the element.', focus: 'nb.cl' },
       ],
@@ -67,7 +73,7 @@ const video: Explainer = {
       chapter: 'From the electrons',
       layout: 'split',
       leftWidth: 460,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'from the electrons' },
         {
           kind: 'table',
           id: 't',
@@ -84,7 +90,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\text{protons} = \\text{electrons} = 17', '\\text{atomic number } 17 \\text{ is chlorine}'] },
       ],
       lines: [
-        { say: 'A neutral atom has seventeen electrons and eighteen neutrons. Which element is it? The atomic numbers you need are in the table.', show: ['q', 't'] },
+        { say: 'A neutral atom has seventeen electrons and eighteen neutrons. Which element is it? The atomic numbers you need are in the table.', show: ['step', 'q', 't'] },
         { say: 'The atom is neutral, so it has as many protons as electrons: seventeen protons.', show: 'm.0', focus: 'm.0' },
         { say: 'The element with atomic number seventeen is chlorine.', show: 'm.1', focus: ['m.1', 't.1'] },
         { say: 'Argon has atomic number eighteen, the same as the number of neutrons. But neutrons do not decide the element, so argon is a trap.', focus: 't.2' },
@@ -94,7 +100,7 @@ const video: Explainer = {
       chapter: 'From the mass number',
       layout: 'split',
       leftWidth: 460,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'from the mass number' },
         {
           kind: 'table',
           id: 't',
@@ -111,7 +117,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\text{protons} = 27 - 14 = 13', '\\text{atomic number } 13 \\text{ is aluminium}', '\\ce{^{27}_{13}Al}'] },
       ],
       lines: [
-        { say: 'An atom has a mass number of twenty-seven and contains fourteen neutrons. Which element is it?', show: ['q', 't'] },
+        { say: 'An atom has a mass number of twenty-seven and contains fourteen neutrons. Which element is it?', show: ['step', 'q', 't'] },
         { say: 'First, the protons: twenty-seven minus fourteen is thirteen.', show: 'm.0', focus: 'm.0' },
         { say: 'The element with atomic number thirteen is aluminium. In nuclide notation, it has twenty-seven at the top and thirteen at the bottom.', show: ['m.1', 'm.2'], focus: ['m.1', 'm.2', 't.0'] },
         { say: 'Silicon would need fourteen protons, and cobalt twenty-seven. Neither the neutrons nor the mass number tells you the element.', focus: ['t.1', 't.2'] },
@@ -136,25 +142,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The number of **protons** decides the element: find it first.',
-            'In a neutral atom, protons = electrons.',
-            'Protons = mass number − neutrons. Then look up that atomic number.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['protons', '→', { text: 'the element', on: true }],
+            ['neutral atom', '→', 'protons = electrons'],
+            ['protons', '=', 'mass number − neutrons'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The number of protons decides the element, so always aim for the protons first.', show: 'sum.0' },
-        { say: 'In a neutral atom, the protons equal the electrons.', show: 'sum.1' },
-        { say: 'And the protons are the mass number minus the neutrons. Then look up the element with that atomic number.', show: 'sum.2' },
-        { say: 'That completes this lesson. Next, you will meet atoms of the same element with different numbers of neutrons, called isotopes.' },
+        { say: 'So, to recap. The number of protons decides the element, so always aim for the protons first.', show: ['step', 'recap.0'] },
+        { say: 'In a neutral atom, the protons equal the electrons.', show: 'recap.1' },
+        { say: 'And the protons are the mass number minus the neutrons. Then look up the element with that atomic number.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the atom',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the atom', md: 'Find the protons first.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['27 − 14', '=', '13 protons', '→', { text: 'aluminium', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the atom. Aim for the protons first. They are the mass number minus the neutrons, twenty-seven take away fourteen, which is thirteen.', show: ['end', 'ans.0'] },
+        { say: 'The element with atomic number thirteen is aluminium. That completes this lesson. Next, you will meet atoms of the same element with different numbers of neutrons, called isotopes.' },
       ],
     },
   ],

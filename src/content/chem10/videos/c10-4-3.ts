@@ -22,6 +22,7 @@ const video: Explainer = {
   id: 'c10-4-3',
   lessonId: 'c10-4-3',
   title: 'Types of Reactions, Part 1: Five Types of Reactions',
+  style: 'paper',
   thumbnailTitle: 'Five Types of Reactions',
   thumbnail: 'pat',
   summary:
@@ -29,27 +30,32 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Reactions · Part 1', title: 'Five Types of Reactions', subtitle: 'Spotting the pattern' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Types of reaction', md: 'Iron + sulfur, and zinc + copper sulfate.', question: 'What pattern does each follow?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Fe + S', '→', 'FeS', '·', 'Zn + CuSO₄', '→', '?']] },
+      ],
       lines: [
-        { say: 'Millions of different reactions are known, but most of the ones you will meet follow a handful of patterns. Spot the pattern, and you can often predict what a reaction will make.', show: 'title' },
-        { say: 'This first part names the five types. Part two predicts the type from the reactants and the products of burning, part three covers displacement, and part four precipitates.' },
+        { say: 'Millions of different reactions are known, but most of the ones you will meet follow a handful of patterns.', show: 'hook' },
+        { say: 'Iron and sulfur join into iron sulfide. Zinc in copper sulfate solution comes out coated in copper.', show: 'x' },
+        { say: 'Spot the pattern, and you can often predict the products. So which pattern does each one follow?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the five types of reaction, and be able to name the type of any reaction you meet.' },
       ],
     },
     {
       chapter: 'Elements and compounds',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'elements and compounds' },
         { kind: 'table', id: 't', head: ['Element: one symbol', 'Compound: two or more'], rows: [['$\\ce{Na}$', '$\\ce{NaCl}$'], ['$\\ce{O2}$', '$\\ce{H2O}$'], ['$\\ce{Cu}$', '$\\ce{CH4}$']] },
       ],
       lines: [
-        { say: 'Start by sorting each reactant and product into an element or a compound.', show: 't' },
+        { say: 'Start by sorting each reactant and product into an element or a compound.', show: ['step', 't'] },
         { say: 'An element’s formula has one symbol, like sodium, oxygen, O two, or copper. A compound’s formula has two or more, like sodium chloride, water, or methane.', caption: 'An element’s formula has one symbol, like Na, O₂ or Cu. A compound’s formula has two or more, like NaCl, H₂O or CH₄.' },
       ],
     },
     {
       chapter: 'Four patterns',
       layout: 'center',
-      main: [patterns],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'four patterns' }, patterns],
       lines: [
         { say: 'In a synthesis, two or more reactants combine into a single product. "A" plus B gives "A" B.', caption: 'In a synthesis, two or more reactants combine into a single product. A + B → AB.', show: rowParts(0) },
         { say: 'A decomposition is the reverse. One reactant breaks down into two or more simpler products, usually when it is heated or when electricity passes through it.', caption: 'A decomposition is the reverse. One reactant breaks down into two or more simpler products, usually when it is heated or when electricity passes through it: AB → A + B.', show: rowParts(1) },
@@ -60,7 +66,7 @@ const video: Explainer = {
     {
       chapter: 'Examples of each',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'examples of each' },
         {
           kind: 'table',
           id: 't',
@@ -75,7 +81,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is a real example of each. Sodium and chlorine combine into sodium chloride: a synthesis. Calcium carbonate breaks down into calcium oxide and carbon dioxide: a decomposition.', show: ['t.0', 't.1'] },
+        { say: 'Here is a real example of each. Sodium and chlorine combine into sodium chloride: a synthesis. Calcium carbonate breaks down into calcium oxide and carbon dioxide: a decomposition.', show: ['step', 't.0', 't.1'] },
         { say: 'Zinc pushes copper out of copper two sulfate: a single displacement. And silver nitrate and sodium chloride swap partners: a double displacement.', caption: 'Zinc pushes copper out of copper(II) sulfate: a single displacement. And silver nitrate and sodium chloride swap partners: a double displacement.', show: ['t.2', 't.3'] },
         { say: 'The fifth type is combustion: a fuel burns in oxygen and gives out energy. Methane is a hydrocarbon, a compound of carbon and hydrogen only, so in plenty of oxygen it burns completely to carbon dioxide and water.', show: 't.4', focus: 't.4' },
         { say: 'Fuels that also contain oxygen, such as ethanol, burn to the same products.' },
@@ -84,9 +90,9 @@ const video: Explainer = {
     {
       chapter: 'Synthesis, up close',
       layout: 'center',
-      main: [sparkedHydrogen('sy')],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'synthesis, up close' }, sparkedHydrogen('sy')],
       lines: [
-        { say: 'Here is a synthesis reaction up close: hydrogen molecules and oxygen molecules, two elements.', show: ['sy', 'sy.labels', 'sy.key', 'sy.thermo'] },
+        { say: 'Here is a synthesis reaction up close: hydrogen molecules and oxygen molecules, two elements.', show: ['step', 'sy', 'sy.labels', 'sy.key', 'sy.thermo'] },
         { say: 'A spark sets it off. The atoms swap partners, and the two elements join into one compound, water. Each reaction gives out heat, which sets off the next.', show: 'sy.tally', play: 'sy.spark' },
         { say: 'No atoms are made or lost: every hydrogen and oxygen atom ends up in a water molecule.' },
       ],
@@ -94,12 +100,12 @@ const video: Explainer = {
     {
       chapter: 'Name the type',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'name the type' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{2Al + 3CuCl2 -> 2AlCl3 + 3Cu}', '\\text{element} + \\text{compound} \\rightarrow \\text{compound} + \\text{element}', '\\ce{2KClO3 -> 2KCl + 3O2}'] },
         { kind: 'callout', id: 'note', tone: 'tip', title: 'Burning a metal or hydrogen', md: '$\\ce{2Mg + O2 -> 2MgO}$ is a synthesis and also a burning, so it fits two types. The practice questions leave such reactions out.' },
       ],
       lines: [
-        { say: 'What type of reaction is aluminium plus copper two chloride? Aluminium is an element and copper two chloride is a compound. The products are a compound and an element.', caption: 'What type of reaction is 2Al + 3CuCl₂ → 2AlCl₃ + 3Cu? Aluminium is an element and copper(II) chloride is a compound. The products are a compound and an element.', show: ['m.0', 'm.1'], focus: 'm.1' },
+        { say: 'What type of reaction is aluminium plus copper two chloride? Aluminium is an element and copper two chloride is a compound. The products are a compound and an element.', caption: 'What type of reaction is 2Al + 3CuCl₂ → 2AlCl₃ + 3Cu? Aluminium is an element and copper(II) chloride is a compound. The products are a compound and an element.', show: ['step', 'm.0', 'm.1'], focus: 'm.1' },
         { say: 'The aluminium has taken the place of the copper, so it is a single displacement.' },
         { say: 'Next, heating potassium chlorate. There is one reactant, and it forms two products, so it is a decomposition.', show: 'm.2', focus: 'm.2' },
         { say: 'Watch out for a metal or hydrogen burning in oxygen. Two elements make one compound, a synthesis, but it is also burning, so the practice questions leave these out.', show: 'note' },
@@ -124,26 +130,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Synthesis:** A + B → AB. **Decomposition:** AB → A + B.',
-            '**Single displacement:** A + BC → AC + B.',
-            '**Double displacement:** AB + CD → AD + CB.',
-            '**Combustion:** a fuel burns in oxygen; a hydrocarbon makes carbon dioxide and water.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['synthesis', '→', 'one product', '·', 'decomposition', '→', 'breaks down'],
+            ['single displacement', '→', 'element takes a place'],
+            ['double displacement', '→', 'swap partners'],
+            ['combustion', '→', { text: 'fuel + oxygen', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. In a synthesis, reactants combine into one product, and in a decomposition, one reactant breaks down.', show: 'sum.0' },
-        { say: 'In a single displacement, an element takes the place of another in a compound.', show: 'sum.1' },
-        { say: 'In a double displacement, two compounds swap partners.', show: 'sum.2' },
-        { say: 'And in a combustion, a fuel burns in oxygen. In part two, you will predict the type from the reactants alone. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. In a synthesis, reactants combine into one product, and in a decomposition, one reactant breaks down.', show: ['step', 'recap.0'] },
+        { say: 'In a single displacement, an element takes the place of another in a compound.', show: 'recap.1' },
+        { say: 'In a double displacement, two compounds swap partners.', show: 'recap.2' },
+        { say: 'And in a combustion, a fuel burns in oxygen.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the two reactions',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two reactions', md: 'Join up, or take a place.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Fe + S', '→', 'synthesis', '·', 'Zn + CuSO₄', '→', { text: 'single displacement', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to our two reactions. Iron and sulfur combine into one product, iron sulfide, so that is a synthesis.', show: ['end', 'ans.0'] },
+        { say: 'Zinc takes copper’s place in its compound, making zinc sulfate and setting copper free, so that is a single displacement. In part two, you will predict the type from the reactants alone. See you there!' },
       ],
     },
   ],

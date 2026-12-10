@@ -50,6 +50,7 @@ const video: Explainer = {
   id: 'c10-2-5',
   lessonId: 'c10-2-5',
   title: 'Families of Elements, Part 1: The Families',
+  style: 'paper',
   thumbnailTitle: 'The Families',
   thumbnail: 'pt',
   summary:
@@ -57,17 +58,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atoms and the Periodic Table · Part 1', title: 'The Families', subtitle: 'Groups that share properties' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Families of elements', md: 'Sodium races across water. Iron sits for days.', question: 'Why are metals so different?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['sodium', '→', 'fizzes', '·', 'iron', '→', 'slow rust']] },
+      ],
       lines: [
-        { say: 'Drop a small piece of sodium into water, and it fizzes and races across the surface. A piece of iron sits in water for days before it even begins to rust.', show: 'title' },
-        { say: 'These differences are not random. Elements in the same group form families that share properties. This part introduces the families. The next parts look closely at the alkali metals, the halogens and the noble gases.' },
+        { say: 'Drop a small piece of sodium into water, and it fizzes and races across the surface.', show: 'hook' },
+        { say: 'A piece of iron sits in water for days before it even begins to rust.', show: 'x' },
+        { say: 'Both are metals. So why are they so different?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the families of the periodic table, and meet the alkaline earth metals and the transition metals.' },
       ],
     },
     {
       chapter: 'The families',
       layout: 'split',
       leftWidth: 540,
-      left: [table],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'the families' }, table],
       right: [
         {
           kind: 'table',
@@ -83,7 +89,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Several groups have family names of their own.', show: 'pt.table' },
+        { say: 'Several groups have family names of their own.', show: ['step', 'pt.table'] },
         { say: 'Group one is the alkali metals, very reactive metals with one outer electron.', show: ['pt.alkali', 't.0'], focus: 't.0' },
         { say: 'Group two is the alkaline earth metals, with two outer electrons.', show: ['pt.earth', 't.1'], focus: 't.1' },
         { say: 'Groups three to twelve are the transition metals, such as iron, copper and zinc, which this table leaves out.', show: 't.2', focus: 't.2' },
@@ -96,7 +102,7 @@ const video: Explainer = {
       chapter: 'Alkaline earth metals',
       layout: 'split',
       leftWidth: 620,
-      left: [twoAtoms],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'alkaline earth metals' }, twoAtoms],
       right: [
         {
           kind: 'bullets',
@@ -109,7 +115,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The alkaline earth metals in group two have two outer electrons. They are harder and denser than the group one metals beside them.', show: ['b.0', 'at', 'at.labels', 'at.arrangement'], focus: 'b.0' },
+        { say: 'The alkaline earth metals in group two have two outer electrons. They are harder and denser than the group one metals beside them.', show: ['step', 'b.0', 'at', 'at.labels', 'at.arrangement'], focus: 'b.0' },
         { say: 'They are also less reactive, because they must lose two electrons instead of one. Watch sodium lose its one, then magnesium its two.', show: ['b.1', 'at.charges'], play: 'at.lose', focus: 'b.1' },
         { say: 'Like group one, they become more reactive down the group. Magnesium reacts only very slowly with cold water, while calcium, below it, fizzes steadily.', show: 'b.2', focus: 'b.2' },
       ],
@@ -117,7 +123,7 @@ const video: Explainer = {
     {
       chapter: 'Transition metals',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'transition metals' },
         {
           kind: 'bullets',
           id: 'b',
@@ -131,7 +137,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The transition metals are the metals of everyday life: iron in steel, copper in electrical wires, and gold and silver in jewellery.' },
+        { show: 'step', say: 'The transition metals are the metals of everyday life: iron in steel, copper in electrical wires, and gold and silver in jewellery.' },
         { say: 'Compared with the alkali metals, they are harder, stronger and denser, with much higher melting points. Mercury is the exception: it is a liquid.', show: 'b.0', focus: 'b.0' },
         { say: 'They are far less reactive. Iron rusts slowly, and copper, silver and gold hardly react with water at all.', show: 'b.1', focus: 'b.1' },
         {
@@ -162,24 +168,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Group 1: **alkali metals**; group 2: **alkaline earth metals**; groups 3 to 12: **transition metals**.',
-            'Group 17: **halogens**; group 18: **noble gases**.',
-            'Transition metals: hard, dense, high-melting and less reactive; coloured compounds and catalysts.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['groups 1 · 2 · 3–12', '→', 'alkali · alkaline earth · transition'],
+            ['group 17', '→', 'halogens', '·', 'group 18', '→', 'noble gases'],
+            ['transition metals', '→', 'hard, dense', '·', { text: 'less reactive', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Group one is the alkali metals, group two the alkaline earth metals, and groups three to twelve the transition metals.', show: 'sum.0' },
-        { say: 'Group seventeen is the halogens, and group eighteen the noble gases.', show: 'sum.1' },
-        { say: 'The transition metals are hard, dense and much less reactive, with coloured compounds, and they act as catalysts. In part two, you will meet the alkali metals up close. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Group one is the alkali metals, group two the alkaline earth metals, and groups three to twelve the transition metals.', show: ['step', 'recap.0'] },
+        { say: 'Group seventeen is the halogens, and group eighteen the noble gases.', show: 'recap.1' },
+        { say: 'The transition metals are hard, dense and much less reactive, with coloured compounds, and they act as catalysts.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the two metals',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two metals', md: 'They belong to different families.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['sodium', '→', 'group 1', '·', 'iron', '→', { text: 'transition metal', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to sodium and iron. Sodium is an alkali metal in group one, the most reactive family of metals.', show: ['end', 'ans.0'] },
+        { say: 'Iron is a transition metal: hard, dense and much less reactive, which is why it is useful for building, and why it rusts so slowly. In part two, you will meet the alkali metals up close. See you there!' },
       ],
     },
   ],

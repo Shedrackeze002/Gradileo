@@ -13,21 +13,27 @@ const video: Explainer = {
   id: 'mx-28-1',
   lessonId: 'mx-28-1',
   title: 'The Least Squares Regression Line',
+  style: 'paper',
   thumbnail: 'm',
   summary: 'The least squares regression line of y on x, y = a + bx, makes the sum of the squared residuals as small as possible. Its gradient is b = Sxy/Sxx and its intercept is a = ȳ − bx̄, because it passes through the mean point. For x: 1 to 5 and y: 3, 5, 4, 8, 10, Sxx = 10 and Sxy = 17, so y = 0.9 + 1.7x. Interpolation inside the data is reliable; extrapolation is not.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Regression, Expected Value and Statistical Tests', title: 'The Least Squares Regression Line', subtitle: 'A line of best fit by calculation' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The regression line', md: 'Two people draw two different lines of best fit.', question: 'Which line is right?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['by eye', '→', 'everyone differs']] },
+      ],
       lines: [
-        { say: 'When a scatter graph shows a straight-line pattern, we can draw a line of best fit by eye. But two people will draw two different lines.', show: 'title' },
-        { say: 'In this video, you will learn to calculate the least squares regression line, so everyone with the same data gets the same line, and to use it for estimates.' },
+        { say: 'When a scatter graph shows a straight-line pattern, we can draw a line of best fit by eye.', show: 'hook' },
+        { say: 'But give the same graph to two people, and they will draw two different lines.', show: 'x' },
+        { say: 'Their estimates will disagree too. So which line is right?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to calculate the least squares regression line, so everyone with the same data gets the same line, and use it for estimates.' },
       ],
     },
     {
       chapter: 'Residuals',
       layout: 'split',
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'residuals' },
         {
           kind: 'diagram',
           id: 'g',
@@ -48,7 +54,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['b = \\dfrac{S_{xy}}{S_{xx}}, \\quad a = \\bar{y} - b\\bar{x}'] },
       ],
       lines: [
-        { say: 'Here are five points on a scatter graph, and a line through them.', show: ['g.xa', 'g.ya', 'g.d0', 'g.d1', 'g.d2', 'g.d3', 'g.d4', 'g.fit'] },
+        { say: 'Here are five points on a scatter graph, and a line through them.', show: ['step', 'g.xa', 'g.ya', 'g.d0', 'g.d1', 'g.d2', 'g.d3', 'g.d4', 'g.fit'] },
         { say: 'Each short vertical gap between a point and the line is called a residual.', show: ['g.r0', 'g.r1', 'g.r2', 'g.r3', 'g.r4'] },
         { say: 'The least squares regression line of y on x is the one line that makes the sum of the squared residuals as small as possible.', show: 'def' },
         { say: 'Its gradient is S x y over S x x, and it always passes through the mean point, which gives the intercept: "a" equals y bar minus b times x bar.', show: ['m.0', 'g.mp'], focus: 'm.0' },
@@ -57,12 +63,12 @@ const video: Explainer = {
     {
       chapter: 'From a table',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'from a table' },
         { kind: 'text', id: 'q', md: '$x$: $1, 2, 3, 4, 5$ and $y$: $3, 5, 4, 8, 10$', size: 'md' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\textstyle\\sum x = 15, \\ \\sum y = 30, \\ \\sum x^2 = 55, \\ \\sum xy = 107', 'S_{xx} = 55 - \\dfrac{15^2}{5} = 10, \\quad S_{xy} = 107 - \\dfrac{15 \\times 30}{5} = 17', 'b = 1.7, \\quad a = 6 - 1.7 \\times 3 = 0.9', 'y = 0.9 + 1.7x'] },
       ],
       lines: [
-        { say: 'Let’s find the regression line for these five pairs.', show: 'q' },
+        { say: 'Let’s find the regression line for these five pairs.', show: ['step', 'q'] },
         { say: 'First find the sums: the sum of x is fifteen, the sum of y is thirty, the sum of x squared is fifty-five, and the sum of x y is a hundred and seven.', show: 'm.0', focus: 'm.0' },
         { say: 'S x x is fifty-five minus fifteen squared over five, which is ten. S x y is a hundred and seven minus fifteen times thirty over five, which is seventeen.', show: 'm.1', focus: 'm.1' },
         { say: 'So b is seventeen over ten, one point seven. The means are three and six, so "a" is six minus one point seven times three, which is zero point nine.', show: 'm.2', focus: 'm.2' },
@@ -72,14 +78,14 @@ const video: Explainer = {
     {
       chapter: 'Using the line',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'using the line' },
         { kind: 'text', id: 'q', md: 'Revision time $x$ hours ($2$ to $12$) and test mark $y$: $y = 34 + 3x$.', size: 'md' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['x = 7: \\ y = 34 + 3 \\times 7 = 55'] },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Interpolation and extrapolation', md: 'An estimate inside the range of the data is usually reliable. Outside the range, it is not.' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Using the wrong line', md: 'The line of $y$ on $x$ is for estimating $y$ from $x$, not $x$ from $y$.' },
       ],
       lines: [
-        { say: 'The regression line for some data on revision time and test marks is y equals thirty-four plus three x. The gradient, three, means that each extra hour of revision adds about three marks, on average.', show: 'q' },
+        { say: 'The regression line for some data on revision time and test marks is y equals thirty-four plus three x. The gradient, three, means that each extra hour of revision adds about three marks, on average.', show: ['step', 'q'] },
         { say: 'To estimate the mark for seven hours, put x equal to seven into the equation. The estimate is fifty-five.', show: 'm.0', focus: 'm.0' },
         { say: 'Seven is inside the range of the data, so this is interpolation, and it is usually reliable. An estimate for thirty hours would be extrapolation, which is not reliable, because nothing tells us the pattern carries on.', show: 'tip' },
         { say: 'And use this line only to estimate y from x. Rearranging it to estimate x from y does not give the best estimate.', show: 'oops' },
@@ -104,21 +110,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['$y = a + bx$ with $b = \\dfrac{S_{xy}}{S_{xx}}$ and $a = \\bar{y} - b\\bar{x}$.', 'It passes through $(\\bar{x}, \\bar{y})$.', '$b$ is the average change in $y$ for each unit of $x$.', 'Interpolation is reliable; extrapolation is not.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['b', '=', 'Sxy ÷ Sxx', '·', 'a', '=', 'ȳ − b x̄'],
+            ['passes through', '→', '(x̄, ȳ)'],
+            ['gradient', '→', 'change in y per unit of x'],
+            ['inside the data', '✓', '·', { text: 'outside', on: true }, '✗'],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The regression line of y on x has gradient S x y over S x x, and intercept y bar minus b x bar.', show: 'sum.0' },
-        { say: 'It always passes through the mean point.', show: 'sum.1' },
-        { say: 'Its gradient is the average change in y for each unit of x.', show: 'sum.2' },
-        { say: 'And estimates inside the range of the data are reliable, while those outside it are not. See you in the next lesson!', show: 'sum.3' },
+        { say: 'So, to recap. The regression line of y on x has gradient S x y over S x x, and intercept y bar minus b x bar.', show: ['step', 'recap.0'] },
+        { say: 'It always passes through the mean point.', show: 'recap.1' },
+        { say: 'Its gradient is the average change in y for each unit of x.', show: 'recap.2' },
+        { say: 'And estimates inside the range of the data are reliable, while those outside it are not.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the two lines',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two lines', md: 'Least squares gives one agreed line.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['smallest total of squared residuals', '→', { text: 'one line', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the two lines. The least squares line is the one that makes the total of the squared vertical distances from the points as small as possible.', show: ['end', 'ans.0'] },
+        { say: 'There is exactly one such line, so everyone with the same data calculates the same line, through the mean point.' },
+        { say: 'And its estimates can be trusted inside the range of the data, but not far outside it. See you in the next lesson!' },
       ],
     },
   ],

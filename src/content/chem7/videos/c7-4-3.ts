@@ -22,23 +22,29 @@ const video: Explainer = {
   id: 'c7-4-3',
   lessonId: 'c7-4-3',
   title: 'Chromatography and Choosing a Method',
+  style: 'paper',
   thumbnail: 'ch',
   summary:
     'Paper chromatography separates the dyes in an ink: the solvent carries the dyes up the paper at different speeds. Each spot is one dye, and a pure dye gives one spot. Draw the start line in pencil and keep the ink dot above the solvent. Choose a separation method by asking whether the solid is dissolved and which part you want to keep; some mixtures need several steps.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Separating Mixtures', title: 'Chromatography and Choosing a Method', subtitle: 'Separating dyes, and picking the right method' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Chromatography', md: 'A note is written in black ink. Three pens are suspects.', question: 'Which pen wrote the note?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['note', '·', 'pen A', '·', 'pen B', '·', 'pen C']] },
+      ],
       lines: [
-        { say: 'The black ink in a felt-tip pen looks like one colour, but it is often a mixture of several dyes. Forensic scientists use this to match the ink on a note to the pen that wrote it.', show: 'title' },
-        { say: 'In this video, you will meet chromatography, and then put every separation method together to choose the right one.' },
+        { say: 'The black ink in a felt-tip pen looks like one colour, but it is often a mixture of several dyes.', show: 'hook' },
+        { say: 'Forensic scientists find a note written in black ink, and three black pens are suspects.', show: 'x' },
+        { say: 'All three inks look exactly the same. So which pen wrote the note?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to run and read a chromatogram, and choose the right separation method for any mixture.' },
       ],
     },
     {
       chapter: 'Paper chromatography',
       layout: 'split',
       leftWidth: 520,
-      left: [paper],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'paper chromatography' }, paper],
       right: [
         {
           kind: 'bullets',
@@ -52,7 +58,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Pencil, not pen', md: 'Pencil does not dissolve. A pen line would run up the paper and add extra spots.' },
       ],
       lines: [
-        { say: 'Paper chromatography separates the dyes in a mixture such as ink. First, draw a start line in pencil near the bottom of a strip of paper, and put a small dot of ink on it. Here are three strips: ink X, and two pure dyes, A and B.', show: ['ch', 'ch.labels', 'steps.0'] },
+        { say: 'Paper chromatography separates the dyes in a mixture such as ink. First, draw a start line in pencil near the bottom of a strip of paper, and put a small dot of ink on it. Here are three strips: ink X, and two pure dyes, A and B.', show: ['step', 'ch', 'ch.labels', 'steps.0'] },
         { say: 'Then dip the bottom edge in a solvent, such as water, with the dot above the solvent, or the ink would just wash off into it.', show: 'steps.1' },
         { say: 'Watch the solvent soak up the paper. It carries the dyes with it, but different dyes travel at different speeds, so the ink spreads out into separate spots.', play: 'ch.run', show: 'steps.2', focus: 'ch.x' },
         { say: 'The line is drawn in pencil because pencil does not dissolve. A line in pen would run up the paper and add extra spots.', show: 'oops' },
@@ -61,12 +67,12 @@ const video: Explainer = {
     {
       chapter: 'Reading a chromatogram',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'reading a chromatogram' },
         { kind: 'callout', id: 'read', tone: 'key', title: 'Reading the spots', md: 'Each spot is **one dye**. A pure dye gives **one** spot. Two inks match if they give exactly the **same spots** at the same heights.' },
         { kind: 'table', id: 't', head: ['Sample', 'Spots at'], rows: [['ink X', '3 cm and 7 cm'], ['dye A', '3 cm'], ['dye B', '7 cm']] },
       ],
       lines: [
-        { say: 'The finished paper is called a chromatogram. Each spot is a different dye, so a pure dye gives only one spot, and an ink that gives three spots is a mixture of three dyes.', show: 'read' },
+        { say: 'The finished paper is called a chromatogram. Each spot is a different dye, so a pure dye gives only one spot, and an ink that gives three spots is a mixture of three dyes.', show: ['step', 'read'] },
         { say: 'Ink X gives two spots, at three and seven centimetres, so it contains two dyes.', show: 't', focus: 't.0' },
         { say: 'Dye A has a spot at three centimetres, and dye B has one at seven. So ink X is a mixture of dyes A and B.', focus: ['t.1', 't.2'] },
       ],
@@ -74,7 +80,7 @@ const video: Explainer = {
     {
       chapter: 'Choosing a method',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'choosing a method' },
         {
           kind: 'table',
           id: 'choose',
@@ -90,7 +96,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'To choose a method, ask two questions. Is the solid dissolved or not? And which part do you want to keep?', show: 'choose' },
+        { say: 'To choose a method, ask two questions. Is the solid dissolved or not? And which part do you want to keep?', show: ['step', 'choose'] },
         { say: 'Solids of different sizes are sieved, and magnetic metals are pulled out with a magnet. An insoluble solid is filtered from a liquid.', focus: ['choose.0', 'choose.1', 'choose.2'] },
         { say: 'To get back a dissolved solid, evaporate. To keep the liquid as well, distil. And to separate dyes, use chromatography.', focus: ['choose.3', 'choose.4', 'choose.5'] },
         { say: 'Some mixtures need several steps. To get dry salt from salt and sand, add water and stir so the salt dissolves, filter off the sand, then evaporate the filtrate.' },
@@ -115,26 +121,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Chromatography** separates dyes that travel at different speeds.',
-            'Each spot is one dye; a pure dye gives one spot.',
-            'Pencil start line, ink dot above the solvent.',
-            'Ask: is it dissolved, and which part do I keep?',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['dyes', '→', 'travel at different speeds'],
+            ['one spot', '=', 'one dye', '·', 'pure', '→', 'one spot'],
+            ['start line', '→', 'pencil', '·', 'dot above the solvent'],
+            ['dissolved?', '·', 'which part to keep?'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Chromatography separates dyes, which travel up the paper at different speeds.', show: 'sum.0' },
-        { say: 'Each spot is one dye, and a pure dye gives only one spot.', show: 'sum.1' },
-        { say: 'Draw the start line in pencil, and keep the ink dot above the solvent.', show: 'sum.2' },
-        { say: 'And to choose a method, ask whether the solid is dissolved, and which part you want to keep. That completes Grade 7 Chemistry. Well done!', show: 'sum.3' },
+        { say: 'So, to recap. Chromatography separates dyes, which travel up the paper at different speeds.', show: ['step', 'recap.0'] },
+        { say: 'Each spot is one dye, and a pure dye gives only one spot.', show: 'recap.1' },
+        { say: 'Draw the start line in pencil, and keep the ink dot above the solvent.', show: 'recap.2' },
+        { say: 'And to choose a method, ask whether the solid is dissolved, and which part you want to keep.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the note',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the note', md: 'The matching pen gives the same spots at the same heights.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['note', '=', { text: 'same spots as pen B', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the note. We put a dot of the note’s ink and a dot from each pen on one start line, and let the solvent rise.', show: ['end', 'ans.0'] },
+        { say: 'Each ink splits into its own pattern of dyes. Here pen B’s spots match the note’s, colour for colour and height for height, so pen B wrote it. That completes Grade 7 Chemistry. Well done!' },
       ],
     },
   ],

@@ -35,6 +35,7 @@ const video: Explainer = {
   id: 'c20-3-2',
   lessonId: 'c20-3-2',
   title: 'Solubility and Precipitates, Part 1: Saturated Solutions and Solubility',
+  style: 'paper',
   thumbnailTitle: 'Saturated Solutions and Solubility',
   thumbnail: 'c',
   summary:
@@ -42,23 +43,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Matter as Solutions, Acids and Bases · Part 1', title: 'Saturated Solutions and Solubility', subtitle: 'How much can dissolve?' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Solubility', md: 'Hot water saturated with potassium nitrate is cooled.', question: 'Why do crystals appear?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['hot saturated', '→', 'cool', '→', 'crystals']] },
+      ],
       lines: [
-        { say: 'Pour a clear, colourless solution of silver nitrate into a clear, colourless solution of sodium chloride, and a white cloud appears at once.', show: 'title' },
-        { say: 'In this lesson, you will see how much a solvent can dissolve, decide which ionic compounds dissolve well, and predict the solid that forms. This first part is about how much can dissolve.' },
+        { say: 'A solvent can dissolve only so much of a solute.', show: 'hook' },
+        { say: 'At sixty degrees, a hundred grams of water dissolves about a hundred and ten grams of potassium nitrate. Cool that solution to twenty degrees.', show: 'x' },
+        { say: 'Crystals start to appear in the clear liquid. Why?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know solubility, saturated and unsaturated solutions, and how temperature changes them.' },
       ],
     },
     {
       chapter: 'Saturated or unsaturated',
       layout: 'split',
       leftWidth: 520,
-      left: [twoBeakers],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'saturated or unsaturated' }, twoBeakers],
       right: [
         { kind: 'callout', id: 'sol', tone: 'definition', title: 'Solubility', md: 'The greatest amount of a substance that dissolves in a given amount of solvent at a given **temperature**.' },
         { kind: 'callout', id: 'sat', tone: 'definition', title: 'Saturated and unsaturated', md: 'A **saturated** solution holds all the solute it can; extra solid stays undissolved. An **unsaturated** solution can dissolve more.' },
       ],
       lines: [
-        { say: 'Keep adding salt to a glass of water, stirring all the time, and eventually no more dissolves. The extra crystals just sit at the bottom.', show: ['b.s-glass', 'b.s-liquid', 'b.s-p', 'b.s-solid'] },
+        { say: 'Keep adding salt to a glass of water, stirring all the time, and eventually no more dissolves. The extra crystals just sit at the bottom.', show: ['step', 'b.s-glass', 'b.s-liquid', 'b.s-p', 'b.s-solid'] },
         { say: 'The solubility of a substance is the greatest amount of it that dissolves in a given amount of solvent, at a given temperature, often in grams per one hundred grams of water.', show: 'sol' },
         { say: 'A saturated solution holds as much solute as it can, so any extra solid stays undissolved. An unsaturated solution holds less, so more can still dissolve.', show: ['sat', 'b.s-label', 'b.u-glass', 'b.u-liquid', 'b.u-p', 'b.u-label'] },
         { say: 'Dissolving does not stop in a saturated solution. Particles keep leaving the solid while others join it, at the same rate, so the amount dissolved stays the same.', show: 'b.swap', focus: 'b.swap' },
@@ -67,9 +73,9 @@ const video: Explainer = {
     {
       chapter: 'Watching it fill up',
       layout: 'center',
-      main: [saturating('sv')],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'watching it fill up' }, saturating('sv')],
       lines: [
-        { say: 'Here is the same amount of water in two boxes, with a little solid dropped into the first and a lot into the second.', show: ['sv', 'sv.labels'], play: 'sv.drop' },
+        { say: 'Here is the same amount of water in two boxes, with a little solid dropped into the first and a lot into the second.', show: ['step', 'sv', 'sv.labels'], play: 'sv.drop' },
         { say: 'Water molecules pull particles off the solid. In the first box, every particle is pulled away, and the solution is unsaturated.', focus: 'sv.a' },
         { say: 'In the second box, the water takes about as many particles as in the first, and then it holds all it can. The rest stays on the bottom, so this solution is saturated.', focus: 'sv.b' },
         { say: 'Watch the bottom of the second box. Now and then a particle breaks off and another joins, so the amount dissolved stays the same.', focus: 'sv.b' },
@@ -79,7 +85,7 @@ const video: Explainer = {
       chapter: 'Potassium nitrate',
       layout: 'split',
       leftWidth: 600,
-      left: [zoomed],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'potassium nitrate' }, zoomed],
       right: [
         {
           kind: 'bullets',
@@ -93,7 +99,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'This curve shows the solubility of potassium nitrate. At twenty degrees Celsius, it is thirty-two grams per one hundred grams of water.', show: ['z.grid', 'z.axes', 'z.curve', 'z.p20', 's.0'], focus: 'z.p20' },
+        { say: 'This curve shows the solubility of potassium nitrate. At twenty degrees Celsius, it is thirty-two grams per one hundred grams of water.', show: ['step', 'z.grid', 'z.axes', 'z.curve', 'z.p20', 's.0'], focus: 'z.p20' },
         { say: 'A student stirs twenty-five grams into one hundred grams of water at twenty degrees. That is less than thirty-two grams, so all of it dissolves.', show: 'z.under', focus: 'z.under' },
         { say: 'The solution is unsaturated: thirty-two minus twenty-five, or seven more grams, could still dissolve.', show: 's.1', focus: 's.1' },
         { say: 'Now the student adds another fifteen grams. That makes forty grams in all, but only thirty-two grams can dissolve.', show: ['s.2', 'z.over'], focus: 'z.over' },
@@ -104,7 +110,7 @@ const video: Explainer = {
       chapter: 'Temperature',
       layout: 'split',
       leftWidth: 600,
-      left: [curve],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'temperature' }, curve],
       right: [
         {
           kind: 'bullets',
@@ -117,7 +123,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Solubility depends on temperature, so a solubility value always comes with one.', show: ['c.grid', 'c.axes', 'c.curve', 'c.p20', 't.0'] },
+        { say: 'Solubility depends on temperature, so a solubility value always comes with one.', show: ['step', 'c.grid', 'c.axes', 'c.curve', 'c.p20', 't.0'] },
         { say: 'Below the curve, the solution is unsaturated. Above it, there is more solute than can dissolve, and the extra stays as solid.', show: 'c.regions', focus: 'c.regions' },
         { say: 'Most solids dissolve better in hot water. At sixty degrees Celsius, about one hundred ten grams of potassium nitrate dissolves in one hundred grams of water.', show: ['c.p60', 't.1'], focus: 'c.p60' },
         { say: 'Gases do the opposite. They are less soluble in warm water, which is why a warm fizzy drink goes flat sooner than a cold one.', show: 't.2', focus: 't.2' },
@@ -126,9 +132,9 @@ const video: Explainer = {
     {
       chapter: 'Heating a saturated solution',
       layout: 'center',
-      main: [heatingSaturated('hs')],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'heating a saturated solution' }, heatingSaturated('hs')],
       lines: [
-        { say: 'Here is a saturated solution of potassium nitrate, with solid left on the bottom.', show: ['hs', 'hs.labels', 'hs.thermo'], play: 'hs.drop' },
+        { say: 'Here is a saturated solution of potassium nitrate, with solid left on the bottom.', show: ['step', 'hs', 'hs.labels', 'hs.thermo'], play: 'hs.drop' },
         { say: 'Now heat it. The particles move faster, and the hot water pulls more and more of them off the solid.', play: 'hs.heat', focus: 'hs.b' },
         { say: 'At the higher temperature, the solid all dissolves. The solubility has risen, so the same water now holds much more.', focus: 'hs.b' },
       ],
@@ -136,7 +142,7 @@ const video: Explainer = {
     {
       chapter: 'Saturated is not concentrated',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'saturated is not concentrated' },
         {
           kind: 'callout',
           id: 'mis',
@@ -146,7 +152,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Saturated is not the same as concentrated. Saturated says the solution holds all it can. Concentrated says it holds a lot.', show: 'mis' },
+        { say: 'Saturated is not the same as concentrated. Saturated says the solution holds all it can. Concentrated says it holds a lot.', show: ['step', 'mis'] },
         { say: 'A saturated solution of silver chloride, which has very low solubility, is extremely dilute. And an unsaturated sugar solution can be very concentrated.' },
       ],
     },
@@ -174,26 +180,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Solubility**: the most solute that dissolves in a given amount of solvent at a given temperature.',
-            'A **saturated** solution holds all it can; an **unsaturated** one can dissolve more.',
-            'Most solids dissolve better in hot water; gases dissolve less.',
-            'Saturated is not the same as concentrated.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['solubility', '→', 'most that dissolves', '·', 'given T'],
+            ['saturated', '→', 'full', '·', 'unsaturated', '→', 'more fits'],
+            ['solids', '→', 'more when hot', '·', 'gases', '→', 'less'],
+            ['saturated', '≠', { text: 'concentrated', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Solubility is the most solute that dissolves in a given amount of solvent, at a given temperature.', show: 'sum.0' },
-        { say: 'A saturated solution holds all it can, and an unsaturated one can dissolve more.', show: 'sum.1' },
-        { say: 'Most solids dissolve better in hot water, while gases dissolve less.', show: 'sum.2' },
-        { say: 'And saturated is not the same as concentrated. In part two, you will use the solubility rules. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Solubility is the most solute that dissolves in a given amount of solvent, at a given temperature.', show: ['step', 'recap.0'] },
+        { say: 'A saturated solution holds all it can, and an unsaturated one can dissolve more.', show: 'recap.1' },
+        { say: 'Most solids dissolve better in hot water, while gases dissolve less.', show: 'recap.2' },
+        { say: 'And saturated is not the same as concentrated.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the potassium nitrate',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the potassium nitrate', md: 'Cold water holds far less.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['110 g', '−', '32 g', '=', { text: '78 g of crystals', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the potassium nitrate. At twenty degrees, a hundred grams of water can hold only about thirty-two grams of it.', show: ['end', 'ans.0'] },
+        { say: 'So as the solution cools, it holds more than it can, and the extra, about seventy-eight grams, comes out as crystals. In part two, you will use the solubility rules. See you there!' },
       ],
     },
   ],

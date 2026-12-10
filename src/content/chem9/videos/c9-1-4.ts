@@ -24,27 +24,33 @@ const video: Explainer = {
   id: 'c9-1-4',
   lessonId: 'c9-1-4',
   title: 'Ions',
+  style: 'paper',
   thumbnail: 'io',
   summary:
     'An ion is an atom that has lost or gained electrons. Metals lose electrons to become positive ions and non-metals gain them to become negative ions, reaching a full outer shell. The charge follows from the group, protons never change, and electrons equal protons minus the charge.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atomic Structure', title: 'Ions', subtitle: 'Atoms that lose or gain electrons' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Ions', md: 'Table salt holds no sodium atoms and no chlorine atoms.', question: 'So what is it made of?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['salt', '→', 'not Na atoms', '·', 'not Cl atoms']] },
+      ],
       lines: [
-        { say: 'Table salt is not made of sodium atoms and chlorine atoms. It is made of charged particles called ions.', show: 'title' },
-        { say: 'In this video, you will see how atoms become ions, work out the charge on an ion, and count the particles inside one.' },
+        { say: 'Table salt is sodium chloride.', show: 'hook' },
+        { say: 'Yet it does not contain a single sodium atom or chlorine atom.', show: 'x' },
+        { say: 'Sodium and chlorine are both in it. So what is it actually made of?', show: 'hook.question' },
+        { say: 'By the end of this video, you will see how atoms become ions, work out the charge on an ion, and count the particles inside one.' },
       ],
     },
     {
       chapter: 'How ions form',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'how ions form' },
         ions,
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Ion', md: 'An atom that has **lost or gained electrons**, so it has a charge. Metals **lose** electrons: positive ions. Non-metals **gain** electrons: negative ions.' },
       ],
       lines: [
-        { say: 'An ion is an atom that has lost or gained electrons, so it has an electric charge. Atoms do this to reach a full outer shell, like the nearest noble gas.', show: ['io', 'io.labels', 'io.arrangement', 'def'] },
+        { say: 'An ion is an atom that has lost or gained electrons, so it has an electric charge. Atoms do this to reach a full outer shell, like the nearest noble gas.', show: ['step', 'io', 'io.labels', 'io.arrangement', 'def'] },
         { say: 'Sodium is two, eight, one. It loses its one outer electron, leaving two, eight, a full shell like neon. Now it has eleven protons but only ten electrons, so it is N a plus.', play: 'io.lose', show: 'io.charges', focus: 'io.na' },
         { say: 'Chlorine is two, eight, seven. It gains one electron to make two, eight, eight, like argon. With seventeen protons and eighteen electrons, it is C l minus, a chloride ion.', play: 'io.gain', focus: 'io.cl' },
       ],
@@ -52,7 +58,7 @@ const video: Explainer = {
     {
       chapter: 'Charges from the group',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'charges from the group' },
         {
           kind: 'table',
           id: 'groups',
@@ -68,7 +74,7 @@ const video: Explainer = {
         { kind: 'math', id: 'count', size: 'md', lines: ['\\text{electrons} = \\text{protons} - \\text{charge}'] },
       ],
       lines: [
-        { say: 'The charge on an ion follows from the group. Metals in groups one, two and thirteen lose one, two or three electrons, making ions of one plus, two plus and three plus.', show: ['groups', 'groups.0', 'groups.1', 'groups.2'], focus: 'groups.2' },
+        { say: 'The charge on an ion follows from the group. Metals in groups one, two and thirteen lose one, two or three electrons, making ions of one plus, two plus and three plus.', show: ['step', 'groups', 'groups.0', 'groups.1', 'groups.2'], focus: 'groups.2' },
         { say: 'Non-metals in groups sixteen and seventeen gain two or one electrons, making ions of two minus and one minus. Negative ions of single elements end in i d e: oxide, sulfide, chloride.', show: ['groups.3', 'groups.4'], focus: 'groups.4' },
         { say: 'Forming an ion changes only the electrons. The protons, and so the element, stay the same. So electrons equal protons take away the charge.', show: 'count' },
         { say: 'For example, oxygen has eight protons. The oxide ion has a charge of minus two, so it has eight take away minus two, which is ten electrons.' },
@@ -93,26 +99,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Metals lose electrons (positive ions); non-metals gain them (negative ions).',
-            'Ions form to get a full outer shell.',
-            'Groups 1, 2, 13: 1+, 2+, 3+. Groups 16, 17: 2−, 1−.',
-            'Protons never change: electrons = protons − charge.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['metals', '→', 'lose', '→', '+', '·', 'non-metals', '→', 'gain', '→', '−'],
+            ['goal', '→', 'full outer shell'],
+            ['group', '→', 'charge'],
+            ['electrons', '=', { text: 'protons − charge', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Metals lose electrons to become positive ions, and non-metals gain electrons to become negative ions.', show: 'sum.0' },
-        { say: 'They do this to get a full outer shell, like a noble gas.', show: 'sum.1' },
-        { say: 'The charge follows from the group.', show: 'sum.2' },
-        { say: 'And protons never change, so electrons equal protons take away the charge. Next, you will see how ions and shared electrons hold compounds together.', show: 'sum.3' },
+        { say: 'So, to recap. Metals lose electrons to become positive ions, and non-metals gain electrons to become negative ions.', show: ['step', 'recap.0'] },
+        { say: 'They do this to get a full outer shell, like a noble gas.', show: 'recap.1' },
+        { say: 'The charge follows from the group.', show: 'recap.2' },
+        { say: 'And protons never change, so electrons equal protons take away the charge.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the salt',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the salt', md: 'Salt is made of ions.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Na', '→', 'Na⁺', '·', 'Cl', '→', { text: 'Cl⁻', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the salt. Each sodium atom has given one electron to a chlorine atom.', show: ['end', 'ans.0'] },
+        { say: 'That turns sodium into a positive sodium ion with ten electrons, and chlorine into a negative chloride ion with eighteen. Salt is made of these ions, held together by their opposite charges. Next, you will see how ions and shared electrons hold compounds together.' },
       ],
     },
   ],

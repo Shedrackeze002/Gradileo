@@ -7,26 +7,32 @@ const video: Explainer = {
   id: 'mx-12-5',
   lessonId: 'mx-12-5',
   title: 'Connected Particles and Pulleys',
+  style: 'paper',
   thumbnail: 'p',
   summary: 'Objects joined by an inextensible string or a towbar move with the same acceleration. Treat the system as one object to find the acceleration, since the tension cancels, then look at one part to find the tension. A car and trailer with 2400 N driving force and 450 N of resistance accelerate at 1.3 m/s² with 800 N in the towbar, and 5 kg and 3 kg particles over a smooth pulley have a = 2.45 m/s² and T ≈ 36.8 N.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Mechanics: Kinematics and Forces', title: 'Connected Particles and Pulleys', subtitle: 'Two objects, one acceleration' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Connected particles', md: 'A 1200 kg car pulls a 300 kg trailer with a 3000 N driving force.', question: 'How hard does the tow bar pull the trailer?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['car', '+', 'trailer', '→', 'one acceleration']] },
+      ],
       lines: [
-        { say: 'A car pulling a trailer, and two weights hanging over a pulley, have something in common. They are two objects joined together, moving with the same acceleration.', show: 'title' },
-        { say: 'In this video, you will learn to look at the whole system and at each part, and to use both views together to find the acceleration and the force in the connection.' },
+        { say: 'A car of mass twelve hundred kilograms pulls a trailer of mass three hundred kilograms.', show: 'hook' },
+        { say: 'The engine gives a driving force of three thousand newtons, and we will ignore resistance.', show: 'x' },
+        { say: 'The car and trailer move together, joined by a tow bar. So how hard does the tow bar pull the trailer?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to look at a whole system and at each part, and find the acceleration and the force in the connection.' },
       ],
     },
     {
       chapter: 'Connected particles',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'connected particles' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Connected particles', md: 'Objects joined by an **inextensible** string, rope or rod have the **same acceleration**. The force in the connection is a **tension** when it pulls and a **thrust** when a rod pushes.' },
         { kind: 'callout', id: 'key', tone: 'key', title: 'It cancels in the whole system', md: 'The connection pulls each object equally and oppositely, so for the system as one object the tension does not appear.' },
       ],
       lines: [
-        { say: 'Connected particles are objects joined by a string, a rope or a rod, so that they move together. If the connection does not stretch, both objects have the same speed and the same acceleration.', show: 'def' },
+        { say: 'Connected particles are objects joined by a string, a rope or a rod, so that they move together. If the connection does not stretch, both objects have the same speed and the same acceleration.', show: ['step', 'def'] },
         { say: 'The force in the connection is a tension when it pulls, and a thrust when a rigid rod pushes.' },
         { say: 'By Newton’s third law, the connection pulls on each object equally and in opposite directions. So when we treat the whole system as one object, those two forces cancel.', show: 'key' },
       ],
@@ -35,7 +41,7 @@ const video: Explainer = {
       chapter: 'A car and a trailer',
       layout: 'split',
       leftWidth: 620,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'a car and a trailer' },
         figure('ct', [
           segment('road', [-5.4, 0], [4.4, 0], { tone: 'muted' }),
           block('tr', [-2.6, 0], 2, 1.1, { tex: '500', tone: 'adj' }),
@@ -51,7 +57,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['2400 - 300 - 150', '= 1500a', 'a = 1.3\\text{ m/s}^2', 'T - 150 = 500(1.3)', 'T = 800\\text{ N}'] },
       ],
       lines: [
-        { say: 'A car of mass one thousand kilograms tows a trailer of mass five hundred kilograms with a light rigid towbar. The driving force is two thousand four hundred newtons.', caption: 'A car of mass 1,000 kilograms tows a trailer of mass 500 kilograms with a light rigid towbar. The driving force is 2,400 newtons.', show: ['ct.road', 'ct.tr', 'ct.car', 'ct.bar', 'ct.drive'] },
+        { say: 'A car of mass one thousand kilograms tows a trailer of mass five hundred kilograms with a light rigid towbar. The driving force is two thousand four hundred newtons.', caption: 'A car of mass 1,000 kilograms tows a trailer of mass 500 kilograms with a light rigid towbar. The driving force is 2,400 newtons.', show: ['step', 'ct.road', 'ct.tr', 'ct.car', 'ct.bar', 'ct.drive'] },
         { say: 'The resistances are three hundred newtons on the car and one hundred fifty newtons on the trailer. Find the acceleration and the tension in the towbar.', show: ['ct.rc', 'ct.rt'] },
         { say: 'First, the whole system: one object of mass one thousand five hundred kilograms. The tension cancels, so two thousand four hundred minus three hundred minus one hundred fifty equals one thousand five hundred "a", and "a" is one point three.', caption: 'First, the whole system: one object of mass 1,500 kilograms. The tension cancels, so 2,400 − 300 − 150 = 1,500a, and a = 1.3.', show: ['m.0', 'm.1', 'm.2'], focus: 'm.2' },
         { say: 'Now the trailer alone. The tension pulls it forwards and its resistance holds it back: T minus one hundred fifty equals five hundred times one point three.', show: ['ct.t1', 'm.3'], focus: ['ct.t1', 'm.3'] },
@@ -62,7 +68,7 @@ const video: Explainer = {
       chapter: 'Pulleys',
       layout: 'split',
       leftWidth: 480,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'pulleys' },
         figure('p', [
           oval('wheel', [0, 4], 1, 1, 'muted'),
           segment('sl', [-1, 4], [-1, 1.6]),
@@ -79,7 +85,7 @@ const video: Explainer = {
         { kind: 'math', id: 'm', size: 'md', lines: ['A\\ (\\text{down}): \\ 5g - T = 5a', 'B\\ (\\text{up}): \\ T - 3g = 3a', '\\text{Add: } 2g = 8a', 'a = 2.45\\text{ m/s}^2', 'T = 3(9.8 + 2.45) \\approx 36.8\\text{ N}'] },
       ],
       lines: [
-        { say: 'Particles of five kilograms and three kilograms hang over a smooth pulley on a light inextensible string, and are released from rest. Find the acceleration and the tension.', show: ['p.wheel', 'p.sl', 'p.sr', 'p.a', 'p.b'] },
+        { say: 'Particles of five kilograms and three kilograms hang over a smooth pulley on a light inextensible string, and are released from rest. Find the acceleration and the tension.', show: ['step', 'p.wheel', 'p.sl', 'p.sr', 'p.a', 'p.b'] },
         { say: 'Over a smooth pulley, the tension is the same on both sides. Each particle has its weight pulling down and the tension pulling up.', show: ['p.ta', 'p.tb', 'p.wa', 'p.wb'] },
         { say: 'The heavier particle moves down, so write F equals m "a" for it downwards: five g minus T equals five "a".', show: 'm.0', focus: 'm.0' },
         { say: 'The lighter one moves up, so write its equation upwards: T minus three g equals three "a".', show: 'm.1', focus: 'm.1' },
@@ -106,21 +112,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['Inextensible connections give both objects the same acceleration.', 'For the whole system, the tension cancels: find $a$ first.', 'Then look at one object alone to find the tension.', 'Over a smooth pulley, write $F = ma$ for each particle in its own direction.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['joined', '→', 'same acceleration'],
+            ['whole system', '→', 'a', '·', { text: 'tension cancels', on: true }],
+            ['one object', '→', 'tension'],
+            ['pulley', '→', 'F = ma each way', '→', 'add'],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Objects joined by an inextensible connection have the same acceleration.', show: 'sum.0' },
-        { say: 'Treat the system as one object to find the acceleration, because the tension cancels.', show: 'sum.1' },
-        { say: 'Then look at one object alone to find the tension.', show: 'sum.2' },
-        { say: 'And over a smooth pulley, write F equals m "a" for each particle in its own direction of motion, and add. In the next lesson, we resolve forces that act at angles. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Objects joined by an inextensible connection have the same acceleration.', show: ['step', 'recap.0'] },
+        { say: 'Treat the system as one object to find the acceleration, because the tension cancels.', show: 'recap.1' },
+        { say: 'Then look at one object alone to find the tension.', show: 'recap.2' },
+        { say: 'And over a smooth pulley, write F equals m "a" for each particle in its own direction of motion, and add.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the tow bar',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the tow bar', md: 'Whole system first, then the trailer alone.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['3000 ÷ 1500', '=', '2 m/s²'], ['T', '=', '300 × 2', '=', { text: '600 N', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the car and trailer. As one system of fifteen hundred kilograms, the tension is inside, so it cancels. The acceleration is three thousand divided by fifteen hundred, two metres per second per second.', show: ['end', 'ans.0'] },
+        { say: 'Now look at the trailer alone. The only horizontal force on it is the tension, so T equals three hundred times two.', show: 'ans.1' },
+        { say: 'The tow bar pulls the trailer with six hundred newtons. In the next lesson, we resolve forces that act at angles. See you there!' },
       ],
     },
   ],

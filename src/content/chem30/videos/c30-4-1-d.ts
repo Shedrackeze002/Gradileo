@@ -77,6 +77,7 @@ const video: Explainer = {
   id: 'c30-4-1-d',
   lessonId: 'c30-4-1',
   title: 'Dynamic Equilibrium, Part 4: Rate–Time Graphs',
+  style: 'paper',
   thumbnailTitle: 'Rate–Time Graphs',
   thumbnail: 'g',
   summary:
@@ -84,23 +85,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Equilibrium Focusing on Acid–Base Systems · Part 4', title: 'Rate–Time Graphs', subtitle: 'Where the two rates meet' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Rate graphs', md: 'A concentration graph shows what, not why.', question: 'Why do the amounts stop changing?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['forward rate', '·', 'reverse rate', '→', '?']] },
+      ],
       lines: [
-        { say: 'A concentration graph shows what a flask holds, but not why the amounts stop changing. For that, follow the rates of the forward and reverse reactions.', show: 'title' },
-        { say: 'In this part, you will read a rate–time graph, and see how it matches the concentration graph.' },
+        { say: 'A concentration graph shows what a flask holds.', show: 'hook' },
+        { say: 'It does not show why the amounts stop changing.', show: 'x' },
+        { say: 'What happens to the rates of the two reactions?', show: 'hook.question' },
+        { say: 'By the end of this part, you will read a rate–time graph, and match it to the concentration graph.' },
       ],
     },
     {
       chapter: 'Forward and reverse rates',
       layout: 'split',
       leftWidth: 560,
-      left: [graph],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'forward and reverse rates' }, graph],
       right: [
         { kind: 'math', id: 'eq', size: 'md', align: 'left', lines: ['\\ce{N2O4(g) <=> 2NO2(g)}'] },
         { kind: 'bullets', id: 'b', items: ['The **forward** rate starts high and falls as $\\ce{N2O4}$ is used up.', 'The **reverse** rate starts at zero and rises as $\\ce{NO2}$ builds up.', 'They meet at $40\\ \\text{s}$ and stay together: **equilibrium**.'] },
       ],
       lines: [
-        { say: 'The same flask of dye-nitrogen tetroxide can be followed by plotting the rates of the forward and reverse reactions against time.', caption: 'The same flask of dinitrogen tetroxide can be followed by plotting the rates of the forward and reverse reactions against time.', show: ['eq', 'g.grid', 'g.axes'] },
+        { say: 'The same flask of dye-nitrogen tetroxide can be followed by plotting the rates of the forward and reverse reactions against time.', caption: 'The same flask of dinitrogen tetroxide can be followed by plotting the rates of the forward and reverse reactions against time.', show: ['step', 'eq', 'g.grid', 'g.axes'] },
         { say: 'The forward rate starts high, and falls as dye-nitrogen tetroxide is used up.', caption: 'The forward rate starts high, and falls as dinitrogen tetroxide is used up.', show: ['g.fwd', 'g.fwd-lab', 'b.0'], focus: 'g.fwd' },
         { say: 'The reverse rate starts at zero, because there is no nitrogen dioxide at first. It rises as nitrogen dioxide builds up.', show: ['g.rev', 'g.rev-lab', 'b.1'], focus: 'g.rev' },
         { say: 'Equilibrium is reached where the two curves meet, at forty seconds. From then on they stay together: both reactions continue, at the same rate.', show: ['g.eq', 'b.2'], focus: ['g.eq', 'b.2'] },
@@ -109,9 +115,9 @@ const video: Explainer = {
     {
       chapter: 'Rates up close',
       layout: 'center',
-      main: [n2o4('rt', { seed: 6 })],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'rates up close' }, n2o4('rt', { seed: 6 })],
       lines: [
-        { say: 'Here are the two rates up close. Every pair that splits is the forward reaction, and every two orange molecules that pair up is the reverse reaction. At first there are many pairs, and no orange molecules to pair up, so only splitting happens.', show: ['rt', 'rt.labels', 'rt.key', 'rt.tally'], play: 'rt.go' },
+        { say: 'Here are the two rates up close. Every pair that splits is the forward reaction, and every two orange molecules that pair up is the reverse reaction. At first there are many pairs, and no orange molecules to pair up, so only splitting happens.', show: ['step', 'rt', 'rt.labels', 'rt.key', 'rt.tally'], play: 'rt.go' },
         { say: 'As orange molecules build up, they meet more often, and pairing speeds up. When pairs form as fast as they split, the count stops climbing: the two rates are equal.', focus: 'rt.tally' },
       ],
     },
@@ -119,13 +125,13 @@ const video: Explainer = {
       chapter: 'Reading a rate graph',
       layout: 'split',
       leftWidth: 560,
-      left: [graph],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'reading a rate graph' }, graph],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'Describe the system at $20\\ \\text{s}$ and at $60\\ \\text{s}$.' },
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['20\\ \\text{s:}\\ \\adj{0.43} > \\opp{0.23}', '\\text{not at equilibrium}', '60\\ \\text{s:}\\ \\adj{0.30} = \\opp{0.30}', '\\text{dynamic equilibrium}'] },
       ],
       lines: [
-        { say: 'Use the graph to describe the system at twenty seconds, and at sixty seconds.', show: ['q', 'g.grid', 'g.axes', 'g.fwd', 'g.fwd-lab', 'g.rev', 'g.rev-lab', 'g.eq'] },
+        { say: 'Use the graph to describe the system at twenty seconds, and at sixty seconds.', show: ['step', 'q', 'g.grid', 'g.axes', 'g.fwd', 'g.fwd-lab', 'g.rev', 'g.rev-lab', 'g.eq'] },
         { say: 'At twenty seconds, the forward rate is about zero point four three, and the reverse rate about zero point two three.', show: ['g.t20', 'm.0'], focus: ['g.t20', 'm.0'] },
         { say: 'The forward rate is greater, so nitrogen dioxide is still forming overall. The system is not at equilibrium yet.', show: 'm.1', focus: 'm.1' },
         { say: 'At sixty seconds, both rates are zero point three zero. They are equal, so the concentrations are constant: a dynamic equilibrium, with both reactions still going.', show: ['g.b60', 'm.2', 'm.3'], focus: ['g.b60', 'm.2', 'm.3'] },
@@ -134,9 +140,9 @@ const video: Explainer = {
     {
       chapter: 'Two graphs, one story',
       layout: 'center',
-      main: [both],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'two graphs, one story' }, both],
       lines: [
-        { say: 'Put the two graphs side by side. While the forward rate is greater, dye-nitrogen tetroxide is used up faster than it re-forms, so the concentrations keep changing.', caption: 'Put the two graphs side by side. While the forward rate is greater, dinitrogen tetroxide is used up faster than it re-forms, so the concentrations keep changing.', show: ['b.c-grid', 'b.c-axes', 'b.c-n2o4', 'b.c-n2o4-lab', 'b.c-no2', 'b.c-no2-lab', 'b.r-grid', 'b.r-axes', 'b.r-fwd', 'b.r-fwd-lab', 'b.r-rev', 'b.r-rev-lab'] },
+        { say: 'Put the two graphs side by side. While the forward rate is greater, dye-nitrogen tetroxide is used up faster than it re-forms, so the concentrations keep changing.', caption: 'Put the two graphs side by side. While the forward rate is greater, dinitrogen tetroxide is used up faster than it re-forms, so the concentrations keep changing.', show: ['step', 'b.c-grid', 'b.c-axes', 'b.c-n2o4', 'b.c-n2o4-lab', 'b.c-no2', 'b.c-no2-lab', 'b.r-grid', 'b.r-axes', 'b.r-fwd', 'b.r-fwd-lab', 'b.r-rev', 'b.r-rev-lab'] },
         { say: 'At forty seconds the rates become equal, and at that same moment the concentration curves become flat. Equal rates mean constant concentrations.', show: ['b.c-eq', 'b.r-eq'], focus: ['b.c-eq', 'b.r-eq'] },
         { say: 'If the flask started with nitrogen dioxide only, the graphs would be the mirror image. The reverse rate would start high and fall, and the forward rate would rise from zero, until they met.', focus: 'b' },
       ],
@@ -160,24 +166,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The **forward** rate falls as reactants are used up; the **reverse** rate rises as products build up.',
-            'Equilibrium is reached where the rates meet, just as the concentration curves become **flat**.',
-            'Starting from the products gives the mirror image.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['forward', '↓', 'reverse', '↑'],
+            ['rates meet', '=', 'curves flat'],
+            ['from products', '→', { text: 'mirror image', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The forward rate falls as the reactants are used up, and the reverse rate rises as the products build up.', show: 'sum.0' },
-        { say: 'Equilibrium is reached where the two rates meet, at the same moment the concentration curves become flat.', show: 'sum.1' },
-        { say: 'And starting from the products gives the mirror image. That completes this lesson. Next, you will put a number on the position of equilibrium: the equilibrium constant.', show: 'sum.2' },
+        { say: 'So, to recap. The forward rate falls as the reactants are used up, and the reverse rate rises as the products build up.', show: ['step', 'recap.0'] },
+        { say: 'Equilibrium is reached where the two rates meet, at the same moment the concentration curves become flat.', show: 'recap.1' },
+        { say: 'And starting from the products gives the mirror image.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the flask',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the flask', md: 'The rates meet.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['forward', '=', { text: 'reverse', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the flask. The forward rate falls as reactants run low, and the reverse rate climbs as products build up.', show: ['end', 'ans.0'] },
+        { say: 'At the moment they meet, every concentration stops changing. That completes this lesson. Next, you will put a number on the position of equilibrium: the equilibrium constant.' },
       ],
     },
   ],

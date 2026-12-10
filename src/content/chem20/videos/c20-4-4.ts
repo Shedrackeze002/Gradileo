@@ -14,6 +14,7 @@ const video: Explainer = {
   id: 'c20-4-4',
   lessonId: 'c20-4-4',
   title: 'Mole Ratios and Gravimetric Stoichiometry, Part 1: Reading an Equation in Moles',
+  style: 'paper',
   thumbnailTitle: 'Reading an Equation in Moles',
   thumbnail: 'r',
   summary:
@@ -21,19 +22,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 1', title: 'Reading an Equation in Moles', subtitle: 'A balanced equation is a parts list' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Mole ratios', md: 'A workshop needs 2 wheels for every frame.', question: 'Is that 2 to 1 by mass, too?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['2 wheels', ':', '1 frame']] },
+      ],
       lines: [
-        { say: 'A bicycle workshop needs exactly two wheels for every frame. To build fifty bicycles, it orders one hundred wheels and fifty frames: two to one by count, even though a frame weighs far more than a wheel.', show: 'title' },
-        { say: 'A balanced equation is the same kind of parts list for a reaction, and chemists count its parts in moles.' },
-        { say: 'This first part reads an equation in moles. Later parts use mole ratios, find the mass of one substance from the mass of another, and analyse a solution in the lab.' },
+        { say: 'A bicycle workshop needs exactly two wheels for every frame.', show: 'hook' },
+        { say: 'To build fifty bicycles, it orders one hundred wheels and fifty frames: two to one by count.', show: 'x' },
+        { say: 'A frame weighs far more than a wheel. So is it two to one by mass too?', show: 'hook.question' },
+        { say: 'By the end of this part, you will read a balanced equation in moles, and use mole ratios.' },
       ],
     },
     {
       chapter: 'An equation in molecules',
       layout: 'center',
-      main: [reaction('am', { from: [{ t: 'N2' }, { t: 'H2', n: 3 }], to: [{ t: 'NH3', n: 2 }], foot: { after: '1 : 3 : 2' } })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'an equation in molecules' }, reaction('am', { from: [{ t: 'N2' }, { t: 'H2', n: 3 }], to: [{ t: 'NH3', n: 2 }], foot: { after: '1 : 3 : 2' } })],
       lines: [
-        { say: 'Here is one nitrogen molecule and three hydrogen molecules.', show: 'am' },
+        { say: 'Here is one nitrogen molecule and three hydrogen molecules.', show: ['step', 'am'] },
         { say: 'Watch them react to make two ammonia molecules.', play: 'am.go' },
         { say: 'One to three to two. Multiply every number by six point zero two times ten to the twenty-three and the ratio stays the same, so the coefficients count moles too.', caption: 'One to three to two. Multiply every number by 6.02 × 10²³ and the ratio stays the same, so the coefficients count moles too.' },
       ],
@@ -41,7 +46,7 @@ const video: Explainer = {
     {
       chapter: 'Coefficients count moles',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'coefficients count moles' },
         burning,
         {
           kind: 'table',
@@ -55,7 +60,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'The coefficients of a balanced equation count particles. Two hydrogen molecules react with one oxygen molecule, to make two water molecules.', caption: 'The coefficients of a balanced equation count particles. In 2H₂ + O₂ → 2H₂O, two hydrogen molecules react with one oxygen molecule, to make two water molecules.', show: ['r', 't.0'] },
+        { say: 'The coefficients of a balanced equation count particles. Two hydrogen molecules react with one oxygen molecule, to make two water molecules.', caption: 'The coefficients of a balanced equation count particles. In 2H₂ + O₂ → 2H₂O, two hydrogen molecules react with one oxygen molecule, to make two water molecules.', show: ['step', 'r', 't.0'] },
         { say: 'Multiply every coefficient by Avogadro’s number, and the ratio stays the same. So the coefficients count moles as well: two moles of hydrogen react with one mole of oxygen, to make two moles of water.', show: 't.1', focus: 't.1' },
         { say: 'Now the masses. With hydrogen gas at two point zero two, oxygen at thirty-two point zero zero, and water at eighteen point zero two grams per mole, they are four point zero four, thirty-two point zero zero, and thirty-six point zero four grams.', caption: 'Now the masses. With H₂ at 2.02, O₂ at 32.00 and H₂O at 18.02 g/mol, they are 4.04 g, 32.00 g and 36.04 g.', show: 't.2', focus: 't.2' },
         { say: 'They obey the law of conservation of mass: four point zero four plus thirty-two point zero zero is thirty-six point zero four. But they are not in the ratio two to one to two. Only the amounts in moles follow the coefficients.', focus: ['t.1', 't.2'] },
@@ -64,13 +69,13 @@ const video: Explainer = {
     {
       chapter: 'Stoichiometry and mole ratios',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'stoichiometry and mole ratios' },
         { kind: 'callout', id: 'st', tone: 'definition', title: 'Stoichiometry', md: 'The calculation of the quantities of reactants and products in a chemical reaction, using the balanced equation.' },
         { kind: 'callout', id: 'mr', tone: 'definition', title: 'Mole ratio', md: 'The ratio of the coefficients of two substances in a balanced equation: the ratio of their amounts in moles.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{2H2 + O2 -> 2H2O}\\text{:} \\quad n(\\ce{H2}) : n(\\ce{O2}) = 2 : 1'] },
       ],
       lines: [
-        { say: 'Stoichiometry is the calculation of the quantities of reactants and products in a chemical reaction, using the balanced equation.', show: 'st' },
+        { say: 'Stoichiometry is the calculation of the quantities of reactants and products in a chemical reaction, using the balanced equation.', show: ['step', 'st'] },
         { say: 'A mole ratio is the ratio of the coefficients of two substances in a balanced equation. It is the ratio of their amounts in moles.', show: 'mr' },
         { say: 'In hydrogen burning, the mole ratio of hydrogen to oxygen is two to one.', show: 'm', focus: 'm' },
       ],
@@ -78,12 +83,12 @@ const video: Explainer = {
     {
       chapter: 'Coefficients are not grams',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'coefficients are not grams' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['2\\ \\text{mol} + 1\\ \\text{mol} \\to 2\\ \\text{mol} \\quad \\good{\\checkmark}', '2\\ \\text{g} + 1\\ \\text{g} \\to 2\\ \\text{g} \\quad \\bad{\\times}'] },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Coefficients are not grams', md: 'A coefficient counts particles, and particles of different substances have different masses. To use a mole ratio, you need amounts in **moles**.' },
       ],
       lines: [
-        { say: 'So the equation does not mean that two grams of hydrogen react with one gram of oxygen.', show: ['m.0', 'm.1'], focus: 'm.1' },
+        { say: 'So the equation does not mean that two grams of hydrogen react with one gram of oxygen.', show: ['step', 'm.0', 'm.1'], focus: 'm.1' },
         { say: 'A coefficient counts particles, and particles of different substances have different masses. To use a mole ratio, you need amounts in moles.', show: 'oops', focus: 'm.0' },
       ],
     },
@@ -111,24 +116,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The coefficients of a balanced equation count particles, and so **moles**.',
-            'A **mole ratio** is the ratio of two coefficients: $\\ce{H2}$ to $\\ce{O2}$ is $2 : 1$.',
-            'Coefficients are **not** a ratio of masses.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['coefficients', '→', 'particles', '→', 'moles'],
+            ['2H₂ : O₂', '=', '2 : 1'],
+            ['coefficients', '≠', { text: 'masses', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The coefficients of a balanced equation count particles, and so they count moles.', show: 'sum.0' },
-        { say: 'A mole ratio is the ratio of two coefficients. Hydrogen to oxygen is two to one.', show: 'sum.1' },
-        { say: 'And coefficients are not a ratio of masses. In part two, you will use mole ratios to find the moles of one substance from another. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. The coefficients of a balanced equation count particles, and so they count moles.', show: ['step', 'recap.0'] },
+        { say: 'A mole ratio is the ratio of two coefficients. Hydrogen to oxygen is two to one.', show: 'recap.1' },
+        { say: 'And coefficients are not a ratio of masses.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the workshop',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the workshop', md: 'Ratios count things, not grams.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['2H₂ : O₂', '=', '2 : 1 by moles', '·', { text: '4 g : 32 g by mass', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the workshop. Two to one is a count, not a mass, and the same is true of an equation.', show: ['end', 'ans.0'] },
+        { say: 'In two H two plus O two gives two H two O, hydrogen and oxygen react two to one in moles, but by mass that is four grams of hydrogen to thirty-two grams of oxygen. In part two, you will use mole ratios to find the moles of one substance from another. See you there!' },
       ],
     },
   ],

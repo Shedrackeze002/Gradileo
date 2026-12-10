@@ -43,6 +43,7 @@ const video: Explainer = {
     question: QUESTION,
   },
   title: 'Exam Question: The Temperature at 9 AM (Modelling Data With Sinusoidal Functions)',
+  style: 'paper',
   thumbnailTitle: 'The Temperature at 9 AM',
   thumbnail: 'gr',
   summary:
@@ -50,16 +51,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Exam Question', title: 'The Temperature at 9 AM', subtitle: 'Modelling data with sinusoidal functions, step by step' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Exam question', md: 'High of 105°F at 5 PM, average 85°F.', question: 'What is the temperature at 9 AM?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['5 PM', '→', '105°F', '·', 'average', '→', '85°F', '·', '9 AM', '→', '?']] },
+      ],
       lines: [
-        { say: 'In this video, we solve a real test question about modelling with sinusoidal functions. We will take it one small step at a time, so that every step makes sense.', show: 'title' },
-        { say: 'The question comes from the free OpenStax Precalculus textbook. You will see where it comes from at the bottom of the screen the whole way through.' },
+        { say: 'Here is a real test question about modelling with sinusoidal functions, from the free OpenStax Precalculus textbook. Its source stays at the bottom of the screen the whole way through.', show: 'hook' },
+        { say: 'On one day, the high of 105 degrees Fahrenheit comes at 5 PM, and the average for the day is 85 degrees.', show: 'x' },
+        { say: 'What is the temperature at 9 AM?', show: 'hook.question' },
+        { say: 'We will build the day’s temperature wave one small step at a time, and then read the answer off it.' },
       ],
     },
     {
       chapter: 'The question',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'the question' },
         {
           kind: 'try',
           id: 'q',
@@ -70,7 +76,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is the question, as the textbook prints it.', show: 'q' },
+        { say: 'Here is the question, as the textbook prints it.', show: ['step', 'q'] },
         { say: 'Outside temperatures over the course of a day can be modeled as a sinusoidal function. Suppose the high temperature of 105 degrees Fahrenheit occurs at 5 PM and the average temperature for the day is 85 degrees Fahrenheit. Find the temperature, to the nearest degree, at 9 AM.' },
         { say: 'If you would like to try it first, pause the video now.', wait: 5 },
       ],
@@ -78,16 +84,16 @@ const video: Explainer = {
     {
       chapter: 'What is it asking?',
       layout: 'center',
-      main: [{ kind: 'text', id: 't', size: 'md', md: 'The temperature rises and falls in a **wave** that repeats every day. Build that wave from the **high** and the **average**, then read it at $9$ AM.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'what is it asking?' }, { kind: 'text', id: 't', size: 'md', md: 'The temperature rises and falls in a **wave** that repeats every day. Build that wave from the **high** and the **average**, then read it at $9$ AM.' }],
       lines: [
-        { say: 'Every day, the temperature rises and falls in a wave that repeats.', show: 't' },
+        { say: 'Every day, the temperature rises and falls in a wave that repeats.', show: ['step', 't'] },
         { say: 'We build that wave from the high and the average, and then read the temperature at 9 AM.' },
       ],
     },
     {
       chapter: 'What you need to know',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'what you need to know' },
         { kind: 'math', id: 'form', size: 'lg', lines: ['T(t) = a\\cos\\big(b(t - c)\\big) + d'] },
         {
           kind: 'table',
@@ -102,7 +108,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is what we need. The cosine model: T of t equals amplitude times cos of b times t minus c, plus d.', show: 'form' },
+        { say: 'Here is what we need. The cosine model: T of t equals amplitude times cos of b times t minus c, plus d.', show: ['step', 'form'] },
         { say: 'd is the average temperature. That is the midline.', show: 'parts' },
         { say: 'The amplitude is how far the high is above the average.' },
         { say: 'b is 2 pi over the period, and one cycle is one day, 24 hours.' },
@@ -112,9 +118,9 @@ const video: Explainer = {
     {
       chapter: 'The plan',
       layout: 'center',
-      main: [{ kind: 'bullets', id: 'plan', items: ['Find $a$, $b$, $c$ and $d$', 'Write the **model**', 'Put in the time for **9 AM**'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'the plan' }, { kind: 'bullets', id: 'plan', items: ['Find $a$, $b$, $c$ and $d$', 'Write the **model**', 'Put in the time for **9 AM**'] }],
       lines: [
-        { say: 'Here is the plan. First, find the four numbers in the model.', show: 'plan.0' },
+        { say: 'Here is the plan. First, find the four numbers in the model.', show: ['step', 'plan.0'] },
         { say: 'Second, write the model.', show: 'plan.1' },
         { say: 'Third, put in the time for 9 AM.', show: 'plan.2' },
       ],
@@ -122,9 +128,9 @@ const video: Explainer = {
     {
       chapter: 'Step 1: The numbers',
       layout: 'center',
-      main: [{ kind: 'math', id: 'm', size: 'lg', lines: ['d = 85, \\quad a = 105 - 85 = \\good{20}', 'b = \\dfrac{2\\pi}{24} = \\good{\\dfrac{\\pi}{12}}', '5 \\text{ PM} = 12 + 5: \\quad c = \\good{17}'] }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'the numbers' }, { kind: 'math', id: 'm', size: 'lg', lines: ['d = 85, \\quad a = 105 - 85 = \\good{20}', 'b = \\dfrac{2\\pi}{24} = \\good{\\dfrac{\\pi}{12}}', '5 \\text{ PM} = 12 + 5: \\quad c = \\good{17}'] }],
       lines: [
-        { say: 'Step one. The average is 85, so d is 85. The high is 105, which is 20 above the average, so the amplitude is 20.', show: 'm.0' },
+        { say: 'Step one. The average is 85, so d is 85. The high is 105, which is 20 above the average, so the amplitude is 20.', show: ['step', 'm.0'] },
         { say: 'One cycle is 24 hours, so b is 2 pi over 24, which is pi over 12.', show: 'm.1' },
         { say: 'We count t in hours after midnight. 5 PM is 12 plus 5, which is 17 hours. The high comes then, so c is 17.', show: 'm.2', focus: 'm.2' },
       ],
@@ -132,17 +138,17 @@ const video: Explainer = {
     {
       chapter: 'Step 2: The model',
       layout: 'center',
-      main: [{ kind: 'math', id: 'm', size: 'lg', lines: ['T(t) = 20\\cos\\left(\\dfrac{\\pi}{12}(t - 17)\\right) + 85'] }],
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'the model' }, { kind: 'math', id: 'm', size: 'lg', lines: ['T(t) = 20\\cos\\left(\\dfrac{\\pi}{12}(t - 17)\\right) + 85'] }],
       lines: [
-        { say: 'Step two. Put the numbers in: T of t equals 20 cos of pi over 12 times t minus 17, plus 85.', show: 'm.0', focus: 'm.0' },
+        { say: 'Step two. Put the numbers in: T of t equals 20 cos of pi over 12 times t minus 17, plus 85.', show: ['step', 'm.0'], focus: 'm.0' },
       ],
     },
     {
       chapter: 'Step 3: 9 AM',
       layout: 'center',
-      main: [{ kind: 'math', id: 'm', size: 'lg', lines: ['T(9) = 20\\cos\\left(\\dfrac{\\pi}{12}(9 - 17)\\right) + 85', '= 20\\cos\\left({-\\dfrac{2\\pi}{3}}\\right) + 85', '= 20\\left({-\\tfrac{1}{2}}\\right) + 85 = \\good{75^\\circ\\text{F}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 7, label: '9 AM' }, { kind: 'math', id: 'm', size: 'lg', lines: ['T(9) = 20\\cos\\left(\\dfrac{\\pi}{12}(9 - 17)\\right) + 85', '= 20\\cos\\left({-\\dfrac{2\\pi}{3}}\\right) + 85', '= 20\\left({-\\tfrac{1}{2}}\\right) + 85 = \\good{75^\\circ\\text{F}}'] }],
       lines: [
-        { say: 'Step three. 9 AM is 9 hours after midnight, so t is 9.', show: 'm.0' },
+        { say: 'Step three. 9 AM is 9 hours after midnight, so t is 9.', show: ['step', 'm.0'] },
         { say: '9 minus 17 is negative 8, and pi over 12 times negative 8 is negative 2 pi over 3.', show: 'm.1' },
         { say: 'Cos of negative 2 pi over 3 is negative one half. 20 times negative one half is negative 10, and 85 minus 10 is 75. So it is 75 degrees Fahrenheit at 9 AM.', show: 'm.2', focus: 'm.2' },
       ],
@@ -150,9 +156,9 @@ const video: Explainer = {
     {
       chapter: 'Check the answer',
       layout: 'center',
-      main: [graph()],
+      main: [{ kind: 'step', id: 'step', n: 8, label: 'check the answer' }, graph()],
       lines: [
-        { say: 'Let us check on a graph of the whole day. The dashed line is the average, 85.', show: ['gr.grid', 'gr.axes', 'gr.T', 'gr.mid'] },
+        { say: 'Let us check on a graph of the whole day. The dashed line is the average, 85.', show: ['step', 'gr.grid', 'gr.axes', 'gr.T', 'gr.mid'] },
         { say: 'The high, 105, comes at t equals 17, which is 5 PM. Twelve hours earlier, at 5 AM, is the low, 65.', show: ['gr.hi', 'gr.lo'] },
         { say: 'At 9 AM the temperature is rising from the low, and the graph is at 75. It checks out.', show: 'gr.p', focus: 'gr.p' },
       ],
@@ -160,7 +166,7 @@ const video: Explainer = {
     {
       chapter: 'The traps',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 9, label: 'the traps' },
         {
           kind: 'table',
           id: 'traps',
@@ -173,7 +179,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here are the traps.', show: 'traps' },
+        { say: 'Here are the traps.', show: ['step', 'traps'] },
         { say: '5 PM is not t equals 5. Counting hours from midnight, it is 17.' },
         { say: 'The amplitude is not the high. It is how far the high is above the average: 20.' },
         { say: 'And the pi over 12 means radians. In degree mode, the calculator gives about 105 instead of 75.' },
@@ -198,14 +204,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
-      main: [{ kind: 'bullets', id: 'sum', check: true, items: ['Midline $d$: the **average**', 'Amplitude $a$: high $-$ average', 'Period $24$ hours: $\\ b = \\dfrac{\\pi}{12}$', 'Cosine: $c$ is **when** the high comes; use **radian** mode'] }],
+      main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
+        {
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['midline', '=', 'the average', '→', '85'],
+            ['amplitude', '=', 'high − average', '→', '20'],
+            ['24-hour period', '→', 'b = π/12'],
+            ['cosine', '→', 'c = time of the high', '·', { text: 'radian mode', on: true }],
+          ],
+        },
+      ],
       lines: [
-        { say: 'Here is what to remember. The midline is the average.', show: 'sum.0' },
-        { say: 'The amplitude is the high minus the average.', show: 'sum.1' },
-        { say: 'A daily cycle has period 24 hours, so b is pi over 12.', show: 'sum.2' },
-        { say: 'And with cosine, c is when the high comes. Keep the calculator in radian mode. For more on modelling data with sinusoidal functions, watch this lesson\'s explainer video on Gradileo.', show: 'sum.3' },
+        { say: 'So, to recap. The midline is the average.', show: ['step', 'recap.0'] },
+        { say: 'The amplitude is the high minus the average.', show: 'recap.1' },
+        { say: 'A daily cycle has period 24 hours, so b is pi over 12.', show: 'recap.2' },
+        { say: 'And with cosine, c is when the high comes. Keep the calculator in radian mode.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the day',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the day', md: 'A morning on the rise.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['T(9)', '=', '85 − 10', '=', { text: '75°F', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the day. At 9 AM, the temperature is climbing from the 5 AM low of 65 towards the 5 PM high.', show: ['end', 'ans.0'] },
+        { say: 'It has reached 75 degrees Fahrenheit, a quarter of the way up from the low to the high. For more on modelling data with sinusoidal functions, watch this lesson’s explainer video on Gradileo.' },
       ],
     },
   ],

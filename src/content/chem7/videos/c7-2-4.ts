@@ -36,24 +36,30 @@ const video: Explainer = {
   id: 'c7-2-4',
   lessonId: 'c7-2-4',
   title: 'Expansion and Diffusion',
+  style: 'paper',
   thumbnail: 'd',
   summary:
     'Most substances expand when heated and contract when cooled, because their particles move more and take up more room; the particles themselves do not grow. Expansion joints in bridges, sagging power lines and thermometers are everyday examples. Diffusion is particles spreading out by their own movement until they are evenly mixed: fastest in gases, slower in liquids, almost nothing in solids, and faster when warmer.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Particle Model', title: 'Expansion and Diffusion', subtitle: 'Why bridges have gaps, and how smells spread' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Expansion and diffusion', md: 'A long bridge is built with small gaps between its sections.', question: 'Why leave gaps in a bridge?' },
+        { kind: 'cards', id: 'hx', size: 'md', rows: [['bridge', '→', 'gaps between sections']] },
+      ],
       lines: [
-        { say: 'Long bridges are built with small gaps between their sections. Power lines sag lower on a hot day. And a smell spreads across a room in a few minutes.', show: 'title' },
-        { say: 'The particle model explains all of these, through two ideas: expansion and diffusion.' },
+        { say: 'Long bridges are built with small gaps between their sections, and power lines sag lower on a hot day.', show: 'hook' },
+        { say: 'A smell also spreads across a room in a few minutes, with no one moving the air.', show: 'hx' },
+        { say: 'Gaps look like a mistake in something so strong. So why leave gaps in a bridge?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to explain these with two ideas from the particle model, expansion and diffusion.' },
       ],
     },
     {
       chapter: 'Expansion and contraction',
       layout: 'center',
-      main: [heat, { kind: 'callout', id: 'def', tone: 'definition', title: 'Expansion and contraction', md: '**Expansion**: getting bigger when heated. **Contraction**: getting smaller when cooled.' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'expansion and contraction' }, heat, { kind: 'callout', id: 'def', tone: 'definition', title: 'Expansion and contraction', md: '**Expansion**: getting bigger when heated. **Contraction**: getting smaller when cooled.' }],
       lines: [
-        { say: 'Most solids, liquids and gases expand when they are heated, and contract when they are cooled. Here are the particles of a solid, and of a gas under a piston that can move freely.', show: ['x', 'x.labels', 'x.thermo'] },
+        { say: 'Most solids, liquids and gases expand when they are heated, and contract when they are cooled. Here are the particles of a solid, and of a gas under a piston that can move freely.', show: ['step', 'x', 'x.labels', 'x.thermo'] },
         { say: 'The dashed lines mark where the solid ends now. Let’s heat both. The solid’s particles vibrate more strongly and push one another slightly further apart, so the solid grows past the lines. The gas expands far more, pushing the piston right up.', show: 'x.width', play: 'x.heat' },
         { say: 'Getting bigger when heated is called expansion. Gases expand the most, because their particles are free to fly further apart.', show: 'def' },
         { say: 'Now let’s cool them. The particles slow down and settle closer together, so the solid and the gas both shrink back. This is contraction.', play: 'x.cool' },
@@ -62,12 +68,12 @@ const video: Explainer = {
     {
       chapter: 'The particles do not grow',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the particles do not grow' },
         { ...heat, id: 'x2', height: 380 },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'The particles do not grow', md: 'Only the **space between** the particles grows. The number of particles, their size and the mass stay the same.' },
       ],
       lines: [
-        { say: 'Watch the particles as we heat them again.', show: ['x2', 'x2.labels'] },
+        { say: 'Watch the particles as we heat them again.', show: ['step', 'x2', 'x2.labels'] },
         { say: 'Every particle stays exactly the same size. There are no more of them, and no fewer. Only the spaces between them grow.', play: 'x2.heat', show: 'oops' },
         { say: 'So the mass stays the same as a substance expands. Only the room it takes up changes.' },
       ],
@@ -75,7 +81,7 @@ const video: Explainer = {
     {
       chapter: 'Expansion in everyday life',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'expansion in everyday life' },
         {
           kind: 'bullets',
           id: 'uses',
@@ -88,7 +94,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Expansion is guarded against all around us. Bridges and railways have small gaps, so the sections can expand on hot days without buckling.', show: 'uses.0' },
+        { say: 'Expansion is guarded against all around us. Bridges and railways have small gaps, so the sections can expand on hot days without buckling.', show: ['step', 'uses.0'] },
         { say: 'Power lines are hung loosely, so they can contract on cold days without snapping.', show: 'uses.1' },
         { say: 'Expansion is also put to use. The liquid in a thermometer expands as it warms, and rises up the thin tube.', show: 'uses.2' },
         { say: 'And a stuck metal lid on a glass jar loosens under hot water, because the metal expands more than the glass.', show: 'uses.3' },
@@ -97,9 +103,9 @@ const video: Explainer = {
     {
       chapter: 'Diffusion',
       layout: 'center',
-      main: [mixing, { kind: 'callout', id: 'dif', tone: 'definition', title: 'Diffusion', md: 'Particles spreading out, by their **own random movement**, from where there are many to where there are few, until evenly mixed.' }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'diffusion' }, mixing, { kind: 'callout', id: 'dif', tone: 'definition', title: 'Diffusion', md: 'Particles spreading out, by their **own random movement**, from where there are many to where there are few, until evenly mixed.' }],
       lines: [
-        { say: 'Open a bottle of perfume at the front of a room, and soon it can be smelled at the back. To see why, here are two gases kept apart by a thin wall, and two liquids kept apart in the same way.', show: ['d', 'd.labels'] },
+        { say: 'Open a bottle of perfume at the front of a room, and soon it can be smelled at the back. To see why, here are two gases kept apart by a thin wall, and two liquids kept apart in the same way.', show: ['step', 'd', 'd.labels'] },
         { say: 'Let’s lift the walls. In the gases, the orange and blue particles spread into each other within seconds. Nothing stirs them: each particle just keeps moving at random.', play: 'd.lift', focus: 'd.g' },
         { say: 'In the liquids, the colours mix far more slowly, because each particle keeps bumping into its neighbours.', focus: 'd.l' },
         { say: 'This spreading out, by the particles’ own movement, is called diffusion. It carries on until the particles are evenly mixed.', show: 'dif' },
@@ -108,9 +114,9 @@ const video: Explainer = {
     {
       chapter: 'How fast is diffusion?',
       layout: 'center',
-      main: [{ kind: 'table', id: 'speed', head: ['In a…', 'Diffusion is…', 'Because the particles…'], rows: [['gas', 'fastest', 'move quickly, with lots of space'], ['liquid', 'slower', 'keep bumping into neighbours'], ['solid', 'almost nothing', 'are held in place']] }],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'how fast is diffusion?' }, { kind: 'table', id: 'speed', head: ['In a…', 'Diffusion is…', 'Because the particles…'], rows: [['gas', 'fastest', 'move quickly, with lots of space'], ['liquid', 'slower', 'keep bumping into neighbours'], ['solid', 'almost nothing', 'are held in place']] }],
       lines: [
-        { say: 'Diffusion is fastest in gases, where the particles move quickly and have lots of space.', show: ['speed', 'speed.0'], focus: 'speed.0' },
+        { say: 'Diffusion is fastest in gases, where the particles move quickly and have lots of space.', show: ['step', 'speed', 'speed.0'], focus: 'speed.0' },
         { say: 'It is slower in liquids, where the particles keep bumping into their neighbours, and almost nothing happens in solids, where the particles are held in place.', show: ['speed.1', 'speed.2'], focus: ['speed.1', 'speed.2'] },
         { say: 'Diffusion is also faster when it is warmer, because the particles move faster. That is why a smell spreads more quickly on a hot day.' },
       ],
@@ -139,26 +145,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Substances **expand** when heated and **contract** when cooled.',
-            'The particles do not grow; the spaces between them do.',
-            '**Diffusion**: particles spreading out by their own movement.',
-            'Fastest in gases, slower in liquids, faster when warmer.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['heated', '→', 'expand', '·', 'cooled', '→', 'contract'],
+            ['particles', '→', { text: 'same size', on: true }, '·', 'spaces change'],
+            ['diffusion', '→', 'spread until evenly mixed'],
+            ['gas', '>', 'liquid', '·', 'warmer', '→', 'faster'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Most substances expand when heated and contract when cooled.', show: 'sum.0' },
-        { say: 'The particles do not grow. Only the spaces between them change.', show: 'sum.1' },
-        { say: 'Diffusion is particles spreading out by their own movement until they are evenly mixed.', show: 'sum.2' },
-        { say: 'And it is fastest in gases, slower in liquids, and faster when it is warmer. Next, you will find out what chemists mean by pure.', show: 'sum.3' },
+        { say: 'So, to recap. Most substances expand when heated and contract when cooled.', show: ['step', 'recap.0'] },
+        { say: 'The particles do not grow. Only the spaces between them change.', show: 'recap.1' },
+        { say: 'Diffusion is particles spreading out by their own movement until they are evenly mixed.', show: 'recap.2' },
+        { say: 'And it is fastest in gases, slower in liquids, and faster when it is warmer.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the bridge',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the bridge', md: 'On a hot day the sections expand.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['hot day', '→', 'sections expand', '→', { text: 'gap closes', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the bridge. On a hot day, the particles in the steel and concrete move faster and push a little further apart, so each section grows slightly longer.', show: ['end', 'ans.0'] },
+        { say: 'Without the gaps, the sections would push against each other and buckle. The gaps give them room to expand in summer and contract again in winter. Next, you will find out what chemists mean by pure.' },
       ],
     },
   ],

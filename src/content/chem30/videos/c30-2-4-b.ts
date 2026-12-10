@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c30-2-4-b',
   lessonId: 'c30-2-4',
   title: 'Balancing Redox Equations, Part 2: Dichromate and an Oxidation',
+  style: 'paper',
   thumbnailTitle: 'Dichromate and an Oxidation',
   thumbnail: false,
   summary:
@@ -12,18 +13,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 2', title: 'Dichromate and an Oxidation', subtitle: 'Two chromium atoms, and electrons on the right' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Dichromate and an oxidation', md: 'Two chromium atoms in one ion.', question: 'Which do you balance first?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Cr₂O₇²⁻', '→', '2Cr³⁺']] },
+      ],
       lines: [
-        { say: 'The orange dye-chromate ion in the breath tester holds two chromium atoms. Each one turns into a green chromium three ion.', caption: 'The orange dichromate ion in the breath tester holds two chromium atoms. Each one turns into a green chromium(III) ion.', show: 'title' },
-        { say: 'In this part, you will balance that half-reaction, then an oxidation, and see a mistake to avoid.' },
+        { say: 'The orange dye-chromate ion in the breath tester holds two chromium atoms.', show: 'hook' },
+        { say: 'Each one turns into a green chromium three ion.', show: 'x' },
+        { say: 'Which part do you balance first, and where do the electrons go?', show: 'hook.question' },
+        { say: 'By the end of this part, you will balance that half-reaction, then an oxidation.' },
       ],
     },
     {
       chapter: 'Losing and gaining, up close',
       layout: 'center',
-      main: [redox('nc', [{ id: 'na', symbol: 'Na', protons: 11, name: 'sodium', at: [5, 3.6], tone: 'brand' }, { id: 'cl', symbol: 'Cl', protons: 17, name: 'chlorine', at: [15, 3.6], tone: 'good' }], [{ from: 'na', to: null, n: 1 }, { fill: 'cl', to: 18 }])],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'losing and gaining, up close' }, redox('nc', [{ id: 'na', symbol: 'Na', protons: 11, name: 'sodium', at: [5, 3.6], tone: 'brand' }, { id: 'cl', symbol: 'Cl', protons: 17, name: 'chlorine', at: [15, 3.6], tone: 'good' }], [{ from: 'na', to: null, n: 1 }, { fill: 'cl', to: 18 }])],
       lines: [
-        { say: 'Here are a sodium atom and a chlorine atom.', show: ['nc', 'nc.labels', 'nc.arrangement'] },
+        { say: 'Here are a sodium atom and a chlorine atom.', show: ['step', 'nc', 'nc.labels', 'nc.arrangement'] },
         { say: 'Watch sodium lose an electron, and chlorine gain one.', play: 'nc.give' },
         { say: 'The atoms are the same before and after, but the charges are not. In a half-reaction, only electrons can fix the charge.', show: 'nc.charges' },
       ],
@@ -31,7 +37,7 @@ const video: Explainer = {
     {
       chapter: 'Dichromate',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'dichromate' },
         {
           kind: 'math',
           id: 'm',
@@ -53,7 +59,7 @@ const video: Explainer = {
           show: 'm.0',
           focus: 'm.0',
         },
-        { say: 'Oxygen: seven on the left. Add seven water molecules to the right.', show: 'm.1', focus: 'm.1' },
+        { say: 'Oxygen: seven on the left. Add seven water molecules to the right.', show: ['step', 'm.1'], focus: 'm.1' },
         { say: 'Hydrogen: fourteen on the right. Add fourteen hydrogen ions to the left.', show: 'm.2', focus: 'm.2' },
         { say: 'Charge: minus two plus fourteen is plus twelve on the left. On the right, two times plus three is plus six. Add six electrons to the left.', show: ['m.3', 'm.4'], focus: 'm.4' },
         { say: 'Check: each chromium goes from plus six to plus three, and there are two of them. Six electrons.', show: 'm.5', focus: 'm.5' },
@@ -62,7 +68,7 @@ const video: Explainer = {
     {
       chapter: 'An oxidation',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'an oxidation' },
         {
           kind: 'math',
           id: 'm',
@@ -83,7 +89,7 @@ const video: Explainer = {
           show: 'm.0',
           focus: 'm.0',
         },
-        { say: 'Oxygen: two on the left, four on the right. Add two water molecules to the left.', show: 'm.1', focus: 'm.1' },
+        { say: 'Oxygen: two on the left, four on the right. Add two water molecules to the left.', show: ['step', 'm.1'], focus: 'm.1' },
         { say: 'Hydrogen: four on the left now. Add four hydrogen ions to the right.', show: 'm.2', focus: 'm.2' },
         { say: 'Charge: zero on the left; minus two plus four is plus two on the right. The right is more positive, so add two electrons to the right.', show: ['m.3', 'm.4'], focus: 'm.4' },
         { say: 'The electrons are lost, so this is an oxidation. Check: sulfur goes from plus four to plus six, two electrons.' },
@@ -92,7 +98,7 @@ const video: Explainer = {
     {
       chapter: 'Only electrons fix the charge',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'only electrons fix the charge' },
         {
           kind: 'callout',
           id: 'oops',
@@ -103,7 +109,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Which side?', md: 'Electrons carry a negative charge, so they go on the **more positive** side, to lower it.' },
       ],
       lines: [
-        { say: 'Watch out. Once water and hydrogen ions have balanced the atoms, the only thing left to add is electrons. Adding more hydrogen ions to fix the charge unbalances the hydrogen again.', show: 'oops' },
+        { say: 'Watch out. Once water and hydrogen ions have balanced the atoms, the only thing left to add is electrons. Adding more hydrogen ions to fix the charge unbalances the hydrogen again.', show: ['step', 'oops'] },
         { say: 'And electrons go on the more positive side. They carry a negative charge, so they lower it. In dye-chromate, six electrons brought plus twelve down to plus six.', caption: 'And electrons go on the more positive side. They carry a negative charge, so they lower it. In dichromate, six electrons brought +12 down to +6.', show: 'tip' },
       ],
     },
@@ -130,24 +136,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'With two atoms of the changing element, balance it first: $\\ce{Cr2O7^2- -> 2Cr^3+}$.',
-            'In an oxidation the electrons end up on the right: $\\ce{SO2 + 2H2O -> SO4^2- + 4H+ + 2e-}$.',
-            'After $\\ce{H2O}$ and $\\ce{H+}$, only electrons fix the charge, on the more positive side.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['two of the element', '→', 'balance it first'],
+            ['oxidation', '→', 'e⁻ on the right'],
+            ['charge', '→', { text: 'only e⁻ fix it', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. When the changing element has two atoms, balance it first.', show: 'sum.0' },
-        { say: 'In an oxidation, the electrons end up on the right.', show: 'sum.1' },
-        { say: 'After water and hydrogen ions, only electrons fix the charge. In part three, you will combine two half-reactions into one balanced equation. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. When the changing element has two atoms, balance it first.', show: ['step', 'recap.0'] },
+        { say: 'In an oxidation, the electrons end up on the right.', show: 'recap.1' },
+        { say: 'After water and hydrogen ions, only electrons fix the charge.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to dye-chromate',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to dye-chromate', md: 'Six electrons on the left.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Cr₂O₇²⁻ + 14H⁺ + 6e⁻', '→', { text: '2Cr³⁺ + 7H₂O', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to dye-chromate. Two chromiums first, then seven waters, then fourteen hydrogen ions.', show: ['end', 'ans.0'] },
+        { say: 'The left is twelve plus and the right is six plus, so six electrons go on the left. In part three, you will combine two half-reactions into one balanced equation. See you there!' },
       ],
     },
   ],

@@ -42,6 +42,7 @@ const video: Explainer = {
   id: 'c20-2-7-c',
   lessonId: 'c20-2-7',
   title: 'The Ideal Gas Law, Part 3: Mass and Molar Mass',
+  style: 'paper',
   thumbnailTitle: 'Mass and Molar Mass',
   thumbnail: 'un',
   summary:
@@ -49,17 +50,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forms of Matter: Gases · Part 3', title: 'Mass and Molar Mass', subtitle: 'Weighing a gas, and naming it' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Identifying a gas', md: 'A 0.500 L flask at 25 °C and 101.3 kPa holds 0.654 g of gas.', question: 'Which gas is it?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['0.500 L', '·', '25 °C', '·', '101.3 kPa', '·', '0.654 g']] },
+      ],
       lines: [
-        { say: 'The ideal gas law gives an amount in moles, and the molar mass turns moles into grams.', show: 'title' },
-        { say: 'In this part, you will find the mass of a gas, then its molar mass, and use the molar mass to identify an unknown gas.' },
+        { say: 'The ideal gas law gives an amount in moles, and the molar mass turns moles into grams.', show: 'hook' },
+        { say: 'A flask of nought point five litres at twenty-five degrees and a hundred and one point three kilopascals holds nought point six five four grams of an unknown gas.', show: 'x' },
+        { say: 'Which gas is it?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to find the mass of a gas, its molar mass, and use that to identify it.' },
       ],
     },
     {
       chapter: 'Finding a mass',
       layout: 'split',
       leftWidth: 440,
-      left: [carbonDioxide],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'finding a mass' }, carbonDioxide],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: `What mass of carbon dioxide, $\\ce{CO2}$, is in a $10.0\\ \\text{L}$ container at $150\\ \\text{kPa}$ and $25^\\circ\\text{C}$, to the nearest tenth? ${RULE} Use C $12.01\\ \\text{g/mol}$, O $16.00\\ \\text{g/mol}$.` },
         {
@@ -76,7 +82,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'What mass of carbon dioxide is in a ten point zero litre container at one hundred fifty kilopascals and twenty-five degrees Celsius?', caption: 'What mass of carbon dioxide is in a 10.0 L container at 150 kPa and 25°C?', show: ['q', 'co', 'co.labels', 'co.gauge', 'co.volume', 'co.thermo'] },
+        { say: 'What mass of carbon dioxide is in a ten point zero litre container at one hundred fifty kilopascals and twenty-five degrees Celsius?', caption: 'What mass of carbon dioxide is in a 10.0 L container at 150 kPa and 25°C?', show: ['step', 'q', 'co', 'co.labels', 'co.gauge', 'co.volume', 'co.thermo'] },
         { say: 'Kelvins first: two hundred ninety-eight point one five. Then the amount, n equals P V over R T: zero point six zero five one moles.', caption: 'Kelvins first: 298.15 K. Then the amount, n = PV/RT: 0.6051 mol.', show: ['m.0', 'm.1'], focus: 'm.1' },
         { say: 'The molar mass of carbon dioxide is forty-four point zero one grams per mole. The mass is the amount times the molar mass: twenty-six point six grams, to the nearest tenth.', caption: 'The molar mass of carbon dioxide is 44.01 g/mol. The mass is the amount times the molar mass: 26.6 g, to the nearest tenth.', show: ['m.2', 'm.3'], focus: 'm.3' },
       ],
@@ -84,7 +90,7 @@ const video: Explainer = {
     {
       chapter: 'Finding a molar mass',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'finding a molar mass' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: `A $2.308\\ \\text{g}$ sample of a gas occupies $1.50\\ \\text{L}$ at $120\\ \\text{kPa}$ and $27^\\circ\\text{C}$. What is the molar mass of the gas, to the nearest tenth? ${RULE}` },
         {
           kind: 'math',
@@ -94,7 +100,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'It works the other way too: if you also know the mass of a gas sample, you can find its molar mass.' },
+        { show: 'step', say: 'It works the other way too: if you also know the mass of a gas sample, you can find its molar mass.' },
         { say: 'A two point three zero eight gram sample of a gas occupies one point five zero litres at one hundred twenty kilopascals and twenty-seven degrees Celsius. What is its molar mass?', caption: 'A 2.308 g sample of a gas occupies 1.50 L at 120 kPa and 27°C. What is its molar mass?', show: 'q' },
         { say: 'First the amount: in kelvins, the temperature is three hundred point one five, and n equals P V over R T, zero point zero seven two one three moles.', caption: 'First the amount: in kelvins, the temperature is 300.15 K, and n = PV/RT, 0.07213 mol.', show: ['m.0', 'm.1'], focus: 'm.1' },
         { say: 'Molar mass is mass per mole: two point three zero eight divided by zero point zero seven two one three is thirty-two point zero grams per mole.', caption: 'Molar mass is mass per mole: 2.308 ÷ 0.07213 = 32.0 g/mol.', show: 'm.2', focus: 'm.2' },
@@ -103,7 +109,7 @@ const video: Explainer = {
     {
       chapter: 'Identifying a gas',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'identifying a gas' },
         {
           kind: 'table',
           id: 't',
@@ -119,14 +125,14 @@ const video: Explainer = {
         { kind: 'text', id: 'k', size: 'md', md: 'Compare a measured molar mass with the possible gases, and choose the **closest**.' },
       ],
       lines: [
-        { say: 'Every gas has its own molar mass, so a measured molar mass can identify an unknown gas. Compare it with the molar masses of the possible gases, and choose the closest.', show: ['t', 'k'] },
+        { say: 'Every gas has its own molar mass, so a measured molar mass can identify an unknown gas. Compare it with the molar masses of the possible gases, and choose the closest.', show: ['step', 't', 'k'] },
       ],
     },
     {
       chapter: 'A gas to identify',
       layout: 'split',
       leftWidth: 440,
-      left: [unknown],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'a gas to identify' }, unknown],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: `A $2.746\\ \\text{g}$ sample of a gas occupies $1.20\\ \\text{L}$ at $80\\ \\text{kPa}$ and $25^\\circ\\text{C}$. What is its molar mass, to the nearest tenth? Is it argon, carbon dioxide, sulfur dioxide or chlorine? ${RULE}` },
         {
@@ -148,19 +154,19 @@ const video: Explainer = {
           caption: 'A 2.746 g sample of a gas occupies 1.20 L at 80 kPa and 25°C. Is it argon, carbon dioxide, sulfur dioxide or chlorine?',
           show: ['q', 'un', 'un.labels', 'un.gauge', 'un.volume', 'un.thermo'],
         },
-        { say: 'The amount is zero point zero three eight seven three moles, so the molar mass is seventy point nine grams per mole.', caption: 'The amount is 0.03873 mol, so the molar mass is 70.9 g/mol.', show: ['m.0', 'm.1'], focus: 'm.1' },
+        { say: 'The amount is zero point zero three eight seven three moles, so the molar mass is seventy point nine grams per mole.', caption: 'The amount is 0.03873 mol, so the molar mass is 70.9 g/mol.', show: ['step', 'm.0', 'm.1'], focus: 'm.1' },
         { say: 'Chlorine, at seventy point nine zero grams per mole, is the closest match. The gas is chlorine.', caption: 'Chlorine, at 70.90 g/mol, is the closest match. The gas is chlorine.', show: ['m.2', 'm.3'], focus: ['m.3', 'un.g'] },
       ],
     },
     {
       chapter: 'Round the amount with care',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'round the amount with care' },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Round the amount with care', md: 'Keep at least four significant figures in $n$.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\good{\\dfrac{2.746}{0.03873} = 70.9\\ \\text{g/mol}} \\qquad \\bad{\\dfrac{2.746}{0.039} = 70.4\\ \\text{g/mol}}'] },
       ],
       lines: [
-        { say: 'Keep at least four significant figures in the amount. Rounding zero point zero three eight seven three to zero point zero three nine would give seventy point four grams per mole, instead of seventy point nine.', caption: 'Keep at least four significant figures in the amount. Rounding 0.03873 to 0.039 would give 70.4 g/mol, instead of 70.9 g/mol.', show: ['tip', 'm'] },
+        { say: 'Keep at least four significant figures in the amount. Rounding zero point zero three eight seven three to zero point zero three nine would give seventy point four grams per mole, instead of seventy point nine.', caption: 'Keep at least four significant figures in the amount. Rounding 0.03873 to 0.039 would give 70.4 g/mol, instead of 70.9 g/mol.', show: ['step', 'tip', 'm'] },
       ],
     },
     {
@@ -191,24 +197,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Mass: $n = \\dfrac{PV}{RT}$, then $m = n \\times M$.',
-            'Molar mass: $n = \\dfrac{PV}{RT}$, then $M = \\dfrac{m}{n}$.',
-            'Identify a gas by the closest molar mass, keeping at least four significant figures in $n$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['n from PV = nRT', '→', '× M', '→', 'mass'],
+            ['mass', '÷', 'n', '=', 'molar mass'],
+            ['closest molar mass', '→', { text: 'the gas', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. To find a mass, find the amount with the ideal gas law, then multiply by the molar mass.', show: 'sum.0' },
-        { say: 'To find a molar mass, find the amount, then divide the mass by it.', show: 'sum.1' },
-        { say: 'Identify a gas by the closest molar mass. In part four, you will see when real gases stop behaving like the ideal gas. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. To find a mass, find the amount with the ideal gas law, then multiply by the molar mass.', show: ['step', 'recap.0'] },
+        { say: 'To find a molar mass, find the amount, then divide the mass by it.', show: 'recap.1' },
+        { say: 'Identify a gas by the closest molar mass.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the flask',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the flask', md: 'Find the moles, then the molar mass.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['n', '≈', '0.0204 mol', '·', '0.654 ÷ 0.0204', '≈', { text: '32.0 → O₂', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the flask. n equals P V over R T: a hundred and one point three times nought point five, over eight point three one four times two hundred and ninety-eight point one five, about nought point nought two nought four moles.', show: ['end', 'ans.0'] },
+        { say: 'Divide the mass by that, and the molar mass is thirty-two point nought grams per mole, which matches oxygen gas, O two. In part four, you will see when real gases stop behaving like the ideal gas. See you there!' },
       ],
     },
   ],

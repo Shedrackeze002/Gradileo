@@ -53,6 +53,7 @@ const video: Explainer = {
   id: 'c20-1-2',
   lessonId: 'c20-1-2',
   title: 'Ionic Compounds, Part 1: Ionic Bonds and Formulas',
+  style: 'paper',
   thumbnailTitle: 'Ionic Bonds and Formulas',
   thumbnail: 'dc',
   summary:
@@ -60,22 +61,27 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 1', title: 'Ionic Bonds and Formulas', subtitle: 'Charges that cancel' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Ionic compounds', md: 'A soft metal and a poisonous gas make table salt.', question: 'What holds the salt together?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Na', '+', 'Cl₂', '→', 'NaCl']] },
+      ],
       lines: [
-        { say: 'Sodium is a soft metal that reacts violently with water, and chlorine is a poisonous gas. Yet together they make table salt.', show: 'title' },
-        { say: 'This part shows how the ions hold together, and how to write the formulas of ionic compounds. The later parts cover polyatomic ions, names and properties.' },
+        { say: 'Sodium is a soft metal that reacts violently with water, and chlorine is a poisonous gas.', show: 'hook' },
+        { say: 'Yet together they make table salt, a hard crystal that you can eat.', show: 'x' },
+        { say: 'So what holds the salt together?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know what an ionic bond is, and be able to write the formulas of ionic compounds.' },
       ],
     },
     {
       chapter: 'Electron transfer',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'electron transfer' },
         { kind: 'math', id: 'eq', size: 'lg', lines: ['\\ce{2Na + Cl2 -> 2NaCl}'] },
         transfer,
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Ionic bond', md: 'The attraction between oppositely charged ions, cations and anions, that forms after electrons transfer from a metal to a non-metal.' },
       ],
       lines: [
-        { say: 'When a metal reacts with a non-metal, electrons move from the metal atoms to the non-metal atoms.', show: 'eq' },
+        { say: 'When a metal reacts with a non-metal, electrons move from the metal atoms to the non-metal atoms.', show: ['step', 'eq'] },
         { say: 'Here, valence electrons are drawn as dots: sodium has one, and chlorine has seven.', show: ['dc.na-a', 'dc.na-a-dots', 'dc.cl-a', 'dc.cl-a-dots', 'dc.na-name', 'dc.cl-name'] },
         { say: 'Each sodium atom gives its one valence electron to a chlorine atom.', show: 'dc.move', focus: ['dc.move', 'dc.na-a-dots'] },
         { say: 'Sodium becomes a sodium ion, one plus. Chlorine, now with eight valence electrons, becomes a chloride ion, one minus.', show: ['dc.react', 'dc.nai-a', 'dc.nai-bracket', 'dc.cli-a', 'dc.cli-a-dots', 'dc.cli-bracket', 'dc.nai-name', 'dc.cli-name'], focus: ['dc.nai-bracket', 'dc.cli-bracket'] },
@@ -85,9 +91,9 @@ const video: Explainer = {
     {
       chapter: 'Electron transfer, up close',
       layout: 'center',
-      main: [naCl],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'electron transfer, up close' }, naCl],
       lines: [
-        { say: 'Here is the same transfer up close: a sodium atom and a chlorine atom, with all their electrons.', show: ['tr', 'tr.labels', 'tr.arrangement'] },
+        { say: 'Here is the same transfer up close: a sodium atom and a chlorine atom, with all their electrons.', show: ['step', 'tr', 'tr.labels', 'tr.arrangement'] },
         { say: 'Sodium’s one valence electron moves across to chlorine. Now sodium has two, eight, like neon, and chlorine has two, eight, eight, like argon.', show: 'tr.charges', play: 'tr.give' },
         { say: 'The ions have opposite charges, so they pull together. That attraction is the ionic bond.', play: 'tr.pull' },
       ],
@@ -96,13 +102,13 @@ const video: Explainer = {
       chapter: 'A crystal lattice',
       layout: 'split',
       leftWidth: 460,
-      left: [crystal],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'a crystal lattice' }, crystal],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Crystal lattice', md: 'A regular, repeating, three-dimensional arrangement of ions. In sodium chloride, each $\\ce{Na+}$ is surrounded by six $\\ce{Cl-}$, and each $\\ce{Cl-}$ by six $\\ce{Na+}$.' },
         { kind: 'callout', id: 'ratio', tone: 'key', title: 'A formula is a ratio', md: 'An ionic compound is not made of molecules. $\\ce{NaCl}$ means one sodium ion for every chloride ion.' },
       ],
       lines: [
-        { say: 'The ions do not pair off. In solid sodium chloride, ions of opposite charge pack together in a regular pattern.', show: ['lat.cations', 'lat.anions', 'lat.key-na', 'lat.key-cl'] },
+        { say: 'The ions do not pair off. In solid sodium chloride, ions of opposite charge pack together in a regular pattern.', show: ['step', 'lat.cations', 'lat.anions', 'lat.key-na', 'lat.key-cl'] },
         { say: 'Each sodium ion is surrounded by six chloride ions, four in this flat slice and two more above and below it. And each chloride ion is surrounded by six sodium ions.', show: 'lat.ring' },
         { say: 'This regular, repeating, three-dimensional arrangement of ions is called a crystal lattice.', show: 'def' },
         { say: 'So there are no molecules. A grain of salt is one huge lattice, and the formula N A C L gives the ratio: one sodium ion for every chloride ion.', caption: 'So there are no molecules. A grain of salt is one huge lattice, and the formula NaCl gives the ratio: one sodium ion for every chloride ion.', show: 'ratio' },
@@ -112,13 +118,13 @@ const video: Explainer = {
       chapter: 'Writing formulas',
       layout: 'split',
       leftWidth: 520,
-      left: [bars],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'writing formulas' }, bars],
       right: [
         { kind: 'text', id: 'rule', size: 'md', md: 'Use the **fewest ions whose charges add up to zero**.' },
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{Al^3+} \\text{ and } \\ce{O^2-}', '\\text{LCM of 3 and 2} = 6', '\\text{Al: } 6 \\div 3 = 2 \\text{ ions, } 6{+}', '\\text{O: } 6 \\div 2 = 3 \\text{ ions, } 6{-}', '\\ce{Al2O3}'] },
       ],
       lines: [
-        { say: 'A compound has no overall charge, so its positive and negative charges must cancel. Use the fewest ions whose charges add up to zero.', show: 'rule' },
+        { say: 'A compound has no overall charge, so its positive and negative charges must cancel. Use the fewest ions whose charges add up to zero.', show: ['step', 'rule'] },
         { say: 'Take aluminium oxide. First, write its ions with their charges: aluminium three plus, and oxide two minus.', show: 'm.0', focus: 'm.0' },
         { say: 'Next, find the lowest common multiple of the sizes of the charges. For three and two, it is six.', show: 'm.1', focus: 'm.1' },
         { say: 'Divide it by each charge: two aluminium ions give six plus, and three oxide ions give six minus.', show: ['m.2', 'm.3', 'bars.p0', 'bars.p1', 'bars.p-total', 'bars.m0', 'bars.m1', 'bars.m2', 'bars.m-total'], focus: ['m.2', 'm.3'] },
@@ -128,12 +134,12 @@ const video: Explainer = {
     {
       chapter: 'Use the fewest ions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'use the fewest ions' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{Mg^2+},\\ \\ce{N^3-}\\text{: LCM } 6 \\;\\Rightarrow\\; \\ce{Mg3N2}', '\\ce{K+},\\ \\ce{S^2-}\\text{: LCM } 2 \\;\\Rightarrow\\; \\ce{K2S}'] },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Use the fewest ions', md: 'Calcium oxide is $\\ce{CaO}$, not $\\ce{Ca2O2}$: one $\\ce{Ca^2+}$ already cancels one $\\ce{O^2-}$. If you swap the sizes of the charges into subscripts as a shortcut, always reduce to the lowest ratio.' },
       ],
       lines: [
-        { say: 'In the same way, magnesium nitride needs three magnesium ions and two nitride ions.', show: 'm.0', focus: 'm.0' },
+        { say: 'In the same way, magnesium nitride needs three magnesium ions and two nitride ions.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'Potassium sulfide needs two potassium ions and one sulfide ion.', show: 'm.1', focus: 'm.1' },
         { say: 'Always use the fewest ions. Calcium oxide is C A O, not C A two O two: one calcium ion already cancels one oxide ion.', caption: 'Always use the fewest ions. Calcium oxide is CaO, not Ca₂O₂: one calcium ion already cancels one oxide ion.', show: 'oops' },
       ],
@@ -157,26 +163,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'An **ionic bond** is the attraction between oppositely charged ions, after electrons transfer from a metal to a non-metal.',
-            'Ionic compounds are **crystal lattices** of ions; the formula gives the ratio of the ions.',
-            'Use the fewest ions whose charges add up to zero: the LCM of the charges.',
-            'Cation first; reduce to the lowest ratio: $\\ce{CaO}$, not $\\ce{Ca2O2}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['ionic bond', '→', 'opposite ions attract'],
+            ['crystal lattice', '·', 'formula', '→', 'ratio'],
+            ['fewest ions', '→', 'charges add to zero'],
+            ['cation first', '·', { text: 'lowest ratio', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. An ionic bond is the attraction between oppositely charged ions, after electrons move from a metal to a non-metal.', show: 'sum.0' },
-        { say: 'Ionic compounds are crystal lattices of ions, and the formula gives the ratio of the ions.', show: 'sum.1' },
-        { say: 'For a formula, use the fewest ions whose charges add up to zero.', show: 'sum.2' },
-        { say: 'Write the cation first, and keep the lowest ratio. In part two, you will write formulas with polyatomic ions. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. An ionic bond is the attraction between oppositely charged ions, after electrons move from a metal to a non-metal.', show: ['step', 'recap.0'] },
+        { say: 'Ionic compounds are crystal lattices of ions, and the formula gives the ratio of the ions.', show: 'recap.1' },
+        { say: 'For a formula, use the fewest ions whose charges add up to zero.', show: 'recap.2' },
+        { say: 'Write the cation first, and keep the lowest ratio.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the salt',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the salt', md: 'A lattice of attracting ions.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Na⁺', '·', 'Cl⁻', '·', 'Na⁺', '·', 'Cl⁻', '→', { text: 'lattice', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the salt. Each sodium atom has passed an electron to a chlorine atom, so the salt is made of sodium ions and chloride ions.', show: ['end', 'ans.0'] },
+        { say: 'Opposite charges attract, and the ions stack into a crystal lattice where every ion is held by its neighbours on all sides. In part two, you will write formulas with polyatomic ions. See you there!' },
       ],
     },
   ],

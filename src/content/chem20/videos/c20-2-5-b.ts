@@ -31,6 +31,7 @@ const video: Explainer = {
   id: 'c20-2-5-b',
   lessonId: 'c20-2-5',
   title: 'The Combined Gas Law, Part 2: Finding a New Volume',
+  style: 'paper',
   thumbnailTitle: 'Finding a New Volume',
   thumbnail: 'k',
   summary:
@@ -38,27 +39,32 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forms of Matter: Gases · Part 2', title: 'Finding a New Volume', subtitle: 'Each fraction the right way up' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Using the combined gas law', md: '5.0 L at 100 kPa and 300 K goes to 200 kPa and 450 K.', question: 'What is the new volume?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['5.0 L', '·', '100 → 200 kPa', '·', '300 → 450 K']] },
+      ],
       lines: [
-        { say: 'In part one, you met the combined gas law: P one V one over T one equals P two V two over T two.', caption: 'In part one, you met the combined gas law: P₁V₁/T₁ = P₂V₂/T₂.', show: 'title' },
-        { say: 'In this part, you will use it to find a new volume, and check that each fraction is the right way up.' },
+        { say: 'In part one, you met the combined gas law: P one V one over T one equals P two V two over T two.', show: 'hook' },
+        { say: 'Here, five point nought litres of gas at a hundred kilopascals and three hundred kelvins goes to two hundred kilopascals and four hundred and fifty kelvins.', show: 'x' },
+        { say: 'The pressure squeezes it and the heat expands it. What is the new volume?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to use the combined gas law to find a new volume, and check each fraction.' },
       ],
     },
     {
       chapter: 'Solving for one quantity',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'solving for one quantity' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['V_2 = V_1 \\times \\dfrac{P_1}{P_2} \\times \\dfrac{T_2}{T_1}', 'P_2 = P_1 \\times \\dfrac{V_1}{V_2} \\times \\dfrac{T_2}{T_1}', 'T_2 = T_1 \\times \\dfrac{P_2}{P_1} \\times \\dfrac{V_2}{V_1}'] },
       ],
       lines: [
-        { say: 'Rearranging the combined gas law gives each quantity after a change. The new volume, V two, is V one, times P one over P two, times T two over T one.', caption: 'Rearranging the combined gas law gives each quantity after a change. The new volume, V₂, is V₁ × P₁/P₂ × T₂/T₁.', show: 'm.0', focus: 'm.0' },
+        { say: 'Rearranging the combined gas law gives each quantity after a change. The new volume, V two, is V one, times P one over P two, times T two over T one.', caption: 'Rearranging the combined gas law gives each quantity after a change. The new volume, V₂, is V₁ × P₁/P₂ × T₂/T₁.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'The new pressure and the new temperature come out the same way. You will use them in part three.', show: ['m.1', 'm.2'], focus: ['m.1', 'm.2'] },
       ],
     },
     {
       chapter: 'The right way up',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the right way up' },
         { kind: 'math', id: 'm', size: 'xl', lines: ['V_2 = V_1 \\times \\dfrac{P_1}{P_2} \\times \\dfrac{T_2}{T_1}'] },
         {
           kind: 'bullets',
@@ -70,7 +76,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Each fraction corrects for one change, and you can check that it is the right way up.', show: 'm' },
+        { say: 'Each fraction corrects for one change, and you can check that it is the right way up.', show: ['step', 'm'] },
         { say: 'If the pressure rises, the gas is squeezed, so the pressure fraction must be less than one: P one over P two, not P two over P one.', caption: 'If the pressure rises, the gas is squeezed, so the pressure fraction must be less than one: P₁/P₂, not P₂/P₁.', show: 'b.0', focus: 'b.0' },
         { say: 'If the temperature rises, the gas expands, so the temperature fraction must be more than one: T two over T one.', caption: 'If the temperature rises, the gas expands, so the temperature fraction must be more than one: T₂/T₁.', show: 'b.1', focus: 'b.1' },
       ],
@@ -79,7 +85,7 @@ const video: Explainer = {
       chapter: 'Kelvin temperatures',
       layout: 'split',
       leftWidth: 500,
-      left: [kelvins],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'Kelvin temperatures' }, kelvins],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'A gas occupies $5.0\\ \\text{L}$ at $120\\ \\text{kPa}$ and $300\\ \\text{K}$. What volume does it occupy at $200\\ \\text{kPa}$ and $360\\ \\text{K}$, to the nearest hundredth?' },
         {
@@ -96,7 +102,7 @@ const video: Explainer = {
           caption: 'A gas occupies 5.0 L at 120 kPa and 300 K. What volume does it occupy at 200 kPa and 360 K?',
           show: ['q', 'k', 'k.gauge', 'k.volume', 'k.thermo'],
         },
-        { say: 'The pressure rises, which shrinks the gas, so multiply by one hundred twenty over two hundred. The temperature rises, which expands it, so multiply by three hundred sixty over three hundred. Watch the cylinder make both changes, one after the other.', caption: 'The pressure rises, which shrinks the gas, so multiply by 120/200. The temperature rises, which expands it, so multiply by 360/300. Watch the cylinder make both changes, one after the other.', show: ['m.0', 'm.1'], focus: ['m.0', 'm.1'], play: 'k.change' },
+        { say: 'The pressure rises, which shrinks the gas, so multiply by one hundred twenty over two hundred. The temperature rises, which expands it, so multiply by three hundred sixty over three hundred. Watch the cylinder make both changes, one after the other.', caption: 'The pressure rises, which shrinks the gas, so multiply by 120/200. The temperature rises, which expands it, so multiply by 360/300. Watch the cylinder make both changes, one after the other.', show: ['step', 'm.0', 'm.1'], focus: ['m.0', 'm.1'], play: 'k.change' },
         { say: 'So V two is five point zero, times zero point six, times one point two. That is three point six zero litres.', caption: 'So V₂ is 5.0 × 0.6 × 1.2. That is 3.60 L.', show: ['m.2', 'm.3'], focus: ['m.3', 'k.volume'] },
       ],
     },
@@ -104,7 +110,7 @@ const video: Explainer = {
       chapter: 'Celsius temperatures',
       layout: 'split',
       leftWidth: 500,
-      left: [celsius],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'Celsius temperatures' }, celsius],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'A gas occupies $8.0\\ \\text{L}$ at $100\\ \\text{kPa}$ and $20^\\circ\\text{C}$. What volume does it occupy at $250\\ \\text{kPa}$ and $-10^\\circ\\text{C}$, to the nearest hundredth? Use $T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$.' },
         {
@@ -121,7 +127,7 @@ const video: Explainer = {
           caption: 'Now with degrees Celsius. A gas occupies 8.0 L at 100 kPa and 20°C. What volume does it occupy at 250 kPa and −10°C?',
           show: ['q', 'c', 'c.gauge', 'c.volume', 'c.thermo'],
         },
-        { say: 'First, add two hundred seventy-three point one five to change both temperatures to kelvins: two hundred ninety-three point one five, and two hundred sixty-three point one five.', caption: 'First, add 273.15 to change both temperatures to kelvins: 293.15 K, and 263.15 K.', show: ['m.0', 'm.1'], focus: ['m.0', 'm.1'] },
+        { say: 'First, add two hundred seventy-three point one five to change both temperatures to kelvins: two hundred ninety-three point one five, and two hundred sixty-three point one five.', caption: 'First, add 273.15 to change both temperatures to kelvins: 293.15 K, and 263.15 K.', show: ['step', 'm.0', 'm.1'], focus: ['m.0', 'm.1'] },
         { say: 'Then substitute: eight point zero, times one hundred over two hundred fifty, times two hundred sixty-three point one five over two hundred ninety-three point one five.', caption: 'Then substitute: 8.0 × 100/250 × 263.15/293.15.', show: 'm.2', focus: 'm.2' },
         { say: 'That is two point eight seven litres. A higher pressure and a lower temperature both make the gas smaller. In the cylinder, the piston goes in, and then the cooling shrinks the gas further.', caption: 'That is 2.87 L. A higher pressure and a lower temperature both make the gas smaller. In the cylinder, the piston goes in, and then the cooling shrinks the gas further.', show: 'm.3', focus: ['m.3', 'c.volume'], play: 'c.change' },
       ],
@@ -154,24 +160,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '$V_2 = V_1 \\times \\dfrac{P_1}{P_2} \\times \\dfrac{T_2}{T_1}$, with temperatures in kelvins.',
-            'Check each fraction: a rise in pressure shrinks the gas, and a rise in temperature expands it.',
-            'Change degrees Celsius to kelvins first: $T(\\text{K}) = T(^\\circ\\text{C}) + 273.15$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['V₂', '=', 'V₁ × P₁/P₂ × T₂/T₁'],
+            ['P up', '→', 'shrink', '·', 'T up', '→', 'expand'],
+            ['°C', '→', { text: 'kelvins first', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The new volume is V one, times P one over P two, times T two over T one.', caption: 'Let’s sum up. The new volume is V₁ × P₁/P₂ × T₂/T₁.', show: 'sum.0' },
-        { say: 'Check each fraction: a rise in pressure shrinks the gas, and a rise in temperature expands it.', show: 'sum.1' },
-        { say: 'And change degrees Celsius to kelvins first. In part three, you will find a new pressure and a new temperature. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. The new volume is V one, times P one over P two, times T two over T one.', caption: 'So, to recap. The new volume is V₁ × P₁/P₂ × T₂/T₁.', show: ['step', 'recap.0'] },
+        { say: 'Check each fraction: a rise in pressure shrinks the gas, and a rise in temperature expands it.', show: 'recap.1' },
+        { say: 'And change degrees Celsius to kelvins first.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the gas',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the gas', md: 'Multiply by each factor.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['5.0 × 100/200 × 450/300', '=', { text: '3.75 L', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the gas. Doubling the pressure halves the volume, so multiply by a hundred over two hundred.', show: ['end', 'ans.0'] },
+        { say: 'Raising the temperature by a half expands it, so multiply by four hundred and fifty over three hundred. Five point nought times a half times one point five is three point seven five litres. In part three, you will find a new pressure and a new temperature. See you there!' },
       ],
     },
   ],

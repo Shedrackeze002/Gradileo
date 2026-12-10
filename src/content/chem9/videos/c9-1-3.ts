@@ -56,26 +56,32 @@ const video: Explainer = {
   id: 'c9-1-3',
   lessonId: 'c9-1-3',
   title: 'Electron Arrangements',
+  style: 'paper',
   thumbnail: 'f',
   summary:
     'For the first 20 elements, shells hold 2, then 8, then 8 electrons, filling from the inside out. The number of shells gives the period and the number of outer electrons gives the group. Elements in a group have the same number of outer electrons, so they react alike, and full outer shells make the noble gases unreactive.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atomic Structure', title: 'Electron Arrangements', subtitle: 'How electrons fill their shells' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Electron arrangement', md: 'Sodium and potassium react alike. Neon never reacts.', question: 'What decides how an element behaves?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Na', '≈', 'K', '·', 'Ne', '→', 'nothing']] },
+      ],
       lines: [
-        { say: 'Why is sodium so like potassium, and why do the noble gases refuse to react?', show: 'title' },
-        { say: 'The answer is in how an atom’s electrons are arranged. In this video, you will learn to write electron arrangements, and see how they explain the periodic table.' },
+        { say: 'Sodium and potassium both fizz in water, and behave almost like twins.', show: 'hook' },
+        { say: 'Neon and the other noble gases refuse to react at all.', show: 'x' },
+        { say: 'The protons and neutrons sit hidden in the nucleus. So what decides how an element behaves?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to write electron arrangements, and see how they explain the periodic table.' },
       ],
     },
     {
       chapter: 'Filling the shells',
       layout: 'split',
       leftWidth: 400,
-      left: [{ kind: 'callout', id: 'rule', tone: 'definition', title: 'Shells fill from the inside out', md: 'First shell: up to **2**.\n\nSecond: up to **8**.\n\nThird: up to **8**.\n\nThen the fourth.' }],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'filling the shells' }, { kind: 'callout', id: 'rule', tone: 'definition', title: 'Shells fill from the inside out', md: 'First shell: up to **2**.\n\nSecond: up to **8**.\n\nThird: up to **8**.\n\nThen the fourth.' }],
       right: [first],
       lines: [
-        { say: 'Electrons occupy shells around the nucleus. For the first twenty elements, the first shell holds up to two electrons, the second up to eight, and the third up to eight. Any more go into the fourth.', show: ['rule', 'f', 'f.labels'] },
+        { say: 'Electrons occupy shells around the nucleus. For the first twenty elements, the first shell holds up to two electrons, the second up to eight, and the third up to eight. Any more go into the fourth.', show: ['step', 'rule', 'f', 'f.labels'] },
         { say: 'Carbon has six electrons. The first two fill the first shell, and the other four go into the second. We write that as two, four.', play: 'f.carbon', show: 'f.arrangement', focus: 'f.c' },
         { say: 'Sodium has eleven. Two fill the first shell, eight fill the second, and the one left over starts a third shell. So sodium is two, eight, one.', play: 'f.sodium', focus: 'f.na' },
       ],
@@ -83,9 +89,9 @@ const video: Explainer = {
     {
       chapter: 'More arrangements',
       layout: 'center',
-      main: [more],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'more arrangements' }, more],
       lines: [
-        { say: 'Aluminium has thirteen electrons: two, eight, and three in the third shell.', show: ['m', 'm.labels', 'm.arrangement'], play: 'm.al', focus: 'm.al' },
+        { say: 'Aluminium has thirteen electrons: two, eight, and three in the third shell.', show: ['step', 'm', 'm.labels', 'm.arrangement'], play: 'm.al', focus: 'm.al' },
         { say: 'Chlorine has seventeen: two, eight, seven.', play: 'm.cl', focus: 'm.cl' },
         { say: 'And calcium, with twenty, fills the third shell with eight, then starts a fourth: two, eight, eight, two. A quick check: the numbers always add up to the atomic number.', play: 'm.ca', focus: 'm.ca' },
       ],
@@ -94,13 +100,13 @@ const video: Explainer = {
       chapter: 'Shells and the periodic table',
       layout: 'split',
       leftWidth: 420,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'shells and the periodic table' },
         { kind: 'callout', id: 'per', tone: 'key', title: 'Period', md: 'The number of **occupied shells**.' },
         { kind: 'callout', id: 'grp', tone: 'key', title: 'Group', md: 'From the number of **outer electrons**: 1 → group 1, 2 → group 2, 3 to 8 → groups 13 to 18.' },
       ],
       right: [group],
       lines: [
-        { say: 'An electron arrangement tells you where an element sits in the periodic table. The number of occupied shells is the period. Sodium has three shells, so it is in period three.', show: ['per', 'g', 'g.labels', 'g.arrangement'], focus: 'g.na' },
+        { say: 'An electron arrangement tells you where an element sits in the periodic table. The number of occupied shells is the period. Sodium has three shells, so it is in period three.', show: ['step', 'per', 'g', 'g.labels', 'g.arrangement'], focus: 'g.na' },
         { say: 'The number of outer electrons gives the group. Lithium, sodium and potassium each have one outer electron, so they are all in group one. One outer electron means group one, two means group two, and three to eight mean groups thirteen to eighteen.', show: 'grp', focus: ['g.li', 'g.na', 'g.k'] },
         { say: 'Reactions involve the outer electrons. Elements in the same group have the same number of outer electrons, so they react in similar ways. The noble gases have full outer shells, which are very stable, so they hardly react at all.' },
       ],
@@ -124,26 +130,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Shells hold 2, then 8, then 8, filling from the inside out.',
-            'Number of shells = **period**.',
-            'Number of outer electrons gives the **group**.',
-            'Same outer electrons, similar reactions; full shells are stable.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['shells', '→', '2', '·', '8', '·', '8'],
+            ['number of shells', '=', 'period'],
+            ['outer electrons', '=', 'group'],
+            ['same outer electrons', '→', 'alike', '·', 'full', '→', { text: 'unreactive', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. For the first twenty elements, shells hold two, then eight, then eight electrons, filling from the inside out.', show: 'sum.0' },
-        { say: 'The number of shells gives the period.', show: 'sum.1' },
-        { say: 'The number of outer electrons gives the group.', show: 'sum.2' },
-        { say: 'And elements with the same number of outer electrons react alike, while full outer shells make the noble gases unreactive. Next, you will see atoms lose and gain electrons to become ions.', show: 'sum.3' },
+        { say: 'So, to recap. For the first twenty elements, shells hold two, then eight, then eight electrons, filling from the inside out.', show: ['step', 'recap.0'] },
+        { say: 'The number of shells gives the period.', show: 'recap.1' },
+        { say: 'The number of outer electrons gives the group.', show: 'recap.2' },
+        { say: 'And elements with the same number of outer electrons react alike, while full outer shells make the noble gases unreactive.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the elements',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the elements', md: 'It is the outer electrons.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Na 2,8,1', '·', 'K 2,8,8,1', '→', 'one outer'], ['Ne 2,8', '→', { text: 'full outer shell', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to our elements. Sodium is two, eight, one, and potassium is two, eight, eight, one, so each has a single outer electron, and that is why they react alike.', show: ['end', 'ans.0'] },
+        { say: 'Neon is two, eight. Its outer shell is already full, so it has nothing to gain or lose, and it does not react. Next, you will see atoms lose and gain electrons to become ions.', show: 'ans.1' },
       ],
     },
   ],

@@ -47,6 +47,7 @@ const video: Explainer = {
   id: 'c30-3-4-b',
   lessonId: 'c30-3-4',
   title: 'Functional Groups, Part 2: Families With Oxygen',
+  style: 'paper',
   thumbnailTitle: 'Families With Oxygen',
   thumbnail: 'a',
   summary:
@@ -54,20 +55,25 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 2', title: 'Families With Oxygen', subtitle: 'Where is the oxygen, and how is it joined?' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Families with oxygen', md: 'One extra letter.', question: 'Which family is it?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['CHO', '·', 'CO', '·', 'COOH', '·', 'COO']] },
+      ],
       lines: [
-        { say: 'Six of the eight families contain oxygen, and their condensed formulas can look almost alike. One extra letter can change the family.', show: 'title' },
-        { say: 'In this part, you will look closely at how the oxygen is joined, and tell these families apart.' },
+        { say: 'Six of the eight families contain oxygen.', show: 'hook' },
+        { say: 'Their condensed formulas can look almost alike, and one extra letter can change the family.', show: 'x' },
+        { say: 'How do you tell them apart?', show: 'hook.question' },
+        { say: 'By the end of this part, you will look at how the oxygen is joined, and name the family.' },
       ],
     },
     {
       chapter: 'Aldehydes and ketones',
       layout: 'split',
       leftWidth: 560,
-      left: [carbonyl],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'aldehydes and ketones' }, carbonyl],
       right: [{ kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{C=O} \\text{ is written } \\ce{CO}', '\\ce{CH3-CH2-CHO}\\text{: aldehyde}', '\\ce{CH3-CO-CH3}\\text{: ketone}'] }],
       lines: [
-        { say: 'A condensed formula writes a carbon-oxygen double bond as just C O. Where it sits decides the family.', caption: 'A condensed formula writes a carbon–oxygen double bond as just CO. Where it sits decides the family.', show: 'm.0' },
+        { say: 'A condensed formula writes a carbon-oxygen double bond as just C O. Where it sits decides the family.', caption: 'A condensed formula writes a carbon–oxygen double bond as just CO. Where it sits decides the family.', show: ['step', 'm.0'] },
         { say: 'In propanal, the C O double bond is at the end of the chain. The end carbon carries the oxygen and a hydrogen, written C H O. That makes an aldehyde.', caption: 'In propanal, the C=O is at the end of the chain. The end carbon carries the oxygen and a hydrogen, written CHO. That makes an aldehyde.', show: ['k.al', 'm.1'], focus: ['k.al-a3', 'k.al-a3-up', 'k.al-right'] },
         { say: 'In propa-nohn, the C O double bond is inside the chain, with carbon on both sides, written C O. That makes a ketone.', caption: 'In propanone, the C=O is inside the chain, with carbon on both sides, written CO. That makes a ketone.', show: ['k.one', 'm.2'], focus: ['k.one-a2', 'k.one-a2-up'] },
       ],
@@ -76,10 +82,10 @@ const video: Explainer = {
       chapter: 'Acids, esters and ethers',
       layout: 'split',
       leftWidth: 560,
-      left: [acidEster],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'acids, esters and ethers' }, acidEster],
       right: [{ kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\ce{CH3-COOH}\\text{: acid}', '\\ce{CH3-COO-CH3}\\text{: ester}', '\\ce{CH3-O-CH3}\\text{: ether}'] }],
       lines: [
-        { say: 'In ethanoic acid, one carbon carries the C O double bond and an O H group, written C O O H. That makes a carboxylic acid.', caption: 'In ethanoic acid, one carbon carries the C=O and an –OH group, written COOH. That makes a carboxylic acid.', show: ['a.ac', 'm.0'], focus: ['a.ac-a2', 'a.ac-a2-up', 'a.ac-a3', 'a.ac-a4'] },
+        { say: 'In ethanoic acid, one carbon carries the C O double bond and an O H group, written C O O H. That makes a carboxylic acid.', caption: 'In ethanoic acid, one carbon carries the C=O and an –OH group, written COOH. That makes a carboxylic acid.', show: ['step', 'a.ac', 'm.0'], focus: ['a.ac-a2', 'a.ac-a2-up', 'a.ac-a3', 'a.ac-a4'] },
         { say: 'In methyl ethanoate, the same C O O has carbon on both sides. That makes an ester.', caption: 'In methyl ethanoate, the same COO has carbon on both sides. That makes an ester.', show: ['a.es', 'm.1'], focus: ['a.es-a2', 'a.es-a2-up', 'a.es-a3', 'a.es-a4'] },
         { say: 'And an oxygen between two carbons, with no C O double bond at all, as in methoxy-methane, makes an ether.', caption: 'And an oxygen between two carbons, with no C=O at all, as in methoxymethane, makes an ether.', show: 'm.2', focus: 'm.2' },
       ],
@@ -87,7 +93,7 @@ const video: Explainer = {
     {
       chapter: 'Spotting the family',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'spotting the family' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'Name the family of $\\ce{CH3-CH2-CHO}$, $\\ce{CH3-CO-CH2-CH3}$ and $\\ce{CH3-CH2-COO-CH3}$.' },
         {
           kind: 'math',
@@ -97,7 +103,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Let’s practise. Name the family of each of these three compounds.', show: 'q' },
+        { say: 'Let’s practise. Name the family of each of these three compounds.', show: ['step', 'q'] },
         { say: 'The first ends in C H O: a C O double bond at the end of the chain. It is an aldehyde, propanal.', caption: 'The first ends in CHO: a C=O at the end of the chain. It is an aldehyde, propanal.', show: 'm.0', focus: 'm.0' },
         { say: 'The second has C O with carbon on both sides. It is a ketone, bute-a-nohn.', caption: 'The second has CO with carbon on both sides. It is a ketone, butanone.', show: 'm.1', focus: 'm.1' },
         { say: 'The third has C O O with carbon on both sides. It is an ester, methyl propanoate.', caption: 'The third has COO with carbon on both sides. It is an ester, methyl propanoate.', show: 'm.2', focus: 'm.2' },
@@ -107,10 +113,10 @@ const video: Explainer = {
       chapter: 'Not a hydroxide',
       layout: 'split',
       leftWidth: 520,
-      left: [notHydroxide],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'not a hydroxide' }, notHydroxide],
       right: [{ kind: 'callout', id: 'oops', tone: 'mistake', title: 'An alcohol is not a hydroxide', md: 'The $\\ce{-OH}$ of an alcohol is covalently bonded to carbon. It is not a hydroxide ion, $\\ce{OH-}$: alcohols are not bases, and a solution of ethanol is neutral.' }],
       lines: [
-        { say: 'One more trap. The O H of an alcohol is joined to carbon by a covalent bond.', caption: 'One more trap. The –OH of an alcohol is joined to carbon by a covalent bond.', show: 'h.ol', focus: ['h.ol-a2', 'h.ol-a3'] },
+        { say: 'One more trap. The O H of an alcohol is joined to carbon by a covalent bond.', caption: 'One more trap. The –OH of an alcohol is joined to carbon by a covalent bond.', show: ['step', 'h.ol'], focus: ['h.ol-a2', 'h.ol-a3'] },
         { say: 'It is not a hydroxide ion, O H minus, so alcohols are not bases. A solution of ethanol is neutral.', caption: 'It is not a hydroxide ion, OH⁻, so alcohols are not bases. A solution of ethanol is neutral.', show: ['h.oh', 'oops'] },
         { say: 'Compare a carboxylic acid. Its C O O H group can give away a hydrogen ion, which makes it a weak acid.', caption: 'Compare a carboxylic acid. Its –COOH group can give away a hydrogen ion, which makes it a weak acid.' },
       ],
@@ -118,9 +124,9 @@ const video: Explainer = {
     {
       chapter: 'In water, up close',
       layout: 'center',
-      main: [notAHydroxide('nh')],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'in water, up close' }, notAHydroxide('nh')],
       lines: [
-        { say: 'Here is the difference up close: sodium hydroxide, an ionic compound, and ethanol, a molecule.', show: 'nh' },
+        { say: 'Here is the difference up close: sodium hydroxide, an ionic compound, and ethanol, a molecule.', show: ['step', 'nh'] },
         { say: 'In water, sodium hydroxide comes apart into sodium ions and hydroxide ions. Ethanol’s O H group stays bonded to its carbon atom, so no hydroxide ions are set free, and ethanol is not a base.', caption: 'In water, sodium hydroxide comes apart into sodium ions and hydroxide ions. Ethanol’s OH group stays bonded to its carbon atom, so no hydroxide ions are set free, and ethanol is not a base.', play: 'nh.water' },
       ],
     },
@@ -143,26 +149,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '$\\ce{-CHO}$ at the end of a chain: **aldehyde**. $\\ce{-CO-{}}$ inside a chain: **ketone**.',
-            '$\\ce{-COOH}$: **carboxylic acid**. $\\ce{-COO-{}}$ with carbon on both sides: **ester**.',
-            '$\\ce{-O-{}}$ with no $\\ce{C=O}$: **ether**.',
-            'An alcohol’s $\\ce{-OH}$ is covalent: alcohols are not bases.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['CHO at end', '→', 'aldehyde', '·', 'CO inside', '→', 'ketone'],
+            ['COOH', '→', 'acid', '·', 'C–COO–C', '→', 'ester'],
+            ['C–O–C', '→', 'ether'],
+            ['alcohol –OH', '→', { text: 'not a base', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. C H O at the end of a chain is an aldehyde, and C O inside a chain is a ketone.', caption: 'Let’s sum up. CHO at the end of a chain is an aldehyde, and CO inside a chain is a ketone.', show: 'sum.0' },
-        { say: 'C O O H is a carboxylic acid, and C O O with carbon on both sides is an ester.', caption: 'COOH is a carboxylic acid, and COO with carbon on both sides is an ester.', show: 'sum.1' },
-        { say: 'An oxygen with no C O double bond, between two chains, is an ether.', caption: 'An oxygen with no C=O, between two chains, is an ether.', show: 'sum.2' },
-        { say: 'And the O H of an alcohol is covalent, so alcohols are not bases. In part three, you will name alcohols, haloalkanes and acids. See you there!', caption: 'And the –OH of an alcohol is covalent, so alcohols are not bases. In part three, you will name alcohols, haloalkanes and acids. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. C H O at the end of a chain is an aldehyde, and C O inside a chain is a ketone.', caption: 'So, to recap. CHO at the end of a chain is an aldehyde, and CO inside a chain is a ketone.', show: ['step', 'recap.0'] },
+        { say: 'C O O H is a carboxylic acid, and C O O with carbon on both sides is an ester.', caption: 'COOH is a carboxylic acid, and COO with carbon on both sides is an ester.', show: 'recap.1' },
+        { say: 'An oxygen with no C O double bond, between two chains, is an ether.', caption: 'An oxygen with no C=O, between two chains, is an ether.', show: 'recap.2' },
+        { say: 'And the O H of an alcohol is covalent, so alcohols are not bases.', caption: 'And the –OH of an alcohol is covalent, so alcohols are not bases.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the formulas',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the formulas', md: 'Look at the oxygen’s neighbours.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['where the O sits', '→', { text: 'the family', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the formulas. We look at what each oxygen is bonded to, and whether it has a double bond.', show: ['end', 'ans.0'] },
+        { say: 'That one detail separates aldehydes, ketones, acids, esters and ethers. In part three, you will name alcohols, haloalkanes and acids. See you there!' },
       ],
     },
   ],

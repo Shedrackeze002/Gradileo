@@ -45,40 +45,46 @@ const video: Explainer = {
   id: 'c9-2-1',
   lessonId: 'c9-2-1',
   title: 'Ionic and Covalent Bonding',
+  style: 'paper',
   thumbnail: 'w',
   summary:
     'Ionic bonding joins a metal and a non-metal: electrons are transferred, making ions that attract. Covalent bonding joins non-metals, which share pairs of electrons. Ionic compounds have high melting points and conduct only when melted or dissolved; small covalent molecules melt easily and do not conduct.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Formulas and Names', title: 'Ionic and Covalent Bonding', subtitle: 'Transferring or sharing electrons' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Ionic and covalent bonding', md: 'Salt melts at 801 °C. Ice melts at 0 °C.', question: 'Why are two compounds so different?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['salt', '→', '801 °C', '·', 'ice', '→', '0 °C']] },
+      ],
       lines: [
-        { say: 'Salt melts at over eight hundred degrees Celsius, but ice melts at zero. Both are compounds, so why are they so different?', show: 'title' },
-        { say: 'The answer is the way their atoms are held together. In this video, you will meet the two main kinds of bond, and see how they explain a compound’s properties.' },
+        { say: 'Salt melts at over eight hundred degrees Celsius.', show: 'hook' },
+        { say: 'Ice melts at zero degrees.', show: 'x' },
+        { say: 'Both are compounds, and both are made of small, simple particles. So why are they so different?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know the two main kinds of bond, and how they explain a compound’s properties.' },
       ],
     },
     {
       chapter: 'Ionic bonding',
       layout: 'center',
-      main: [ionic, { kind: 'callout', id: 'ionic', tone: 'definition', title: 'Ionic bonding', md: '**Metal + non-metal.** Electrons are **transferred**, making positive and negative ions that attract.' }],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'ionic bonding' }, ionic, { kind: 'callout', id: 'ionic', tone: 'definition', title: 'Ionic bonding', md: '**Metal + non-metal.** Electrons are **transferred**, making positive and negative ions that attract.' }],
       lines: [
-        { say: 'Ionic bonding happens between a metal and a non-metal. The metal atoms transfer electrons to the non-metal atoms, making positive and negative ions, and opposite charges attract strongly.', show: ['ionic', 'mg', 'mg.labels', 'mg.arrangement'] },
+        { say: 'Ionic bonding happens between a metal and a non-metal. The metal atoms transfer electrons to the non-metal atoms, making positive and negative ions, and opposite charges attract strongly.', show: ['step', 'ionic', 'mg', 'mg.labels', 'mg.arrangement'] },
         { say: 'For example, magnesium gives its two outer electrons to oxygen. Magnesium becomes M g two plus, and oxygen becomes O two minus, and the two ions pull together.', play: 'mg.give', show: 'mg.charges' },
       ],
     },
     {
       chapter: 'Covalent bonding',
       layout: 'center',
-      main: [water, { kind: 'callout', id: 'cov', tone: 'definition', title: 'Covalent bonding', md: '**Non-metals only.** Atoms **share** pairs of electrons. Each shared pair is one bond.' }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'covalent bonding' }, water, { kind: 'callout', id: 'cov', tone: 'definition', title: 'Covalent bonding', md: '**Non-metals only.** Atoms **share** pairs of electrons. Each shared pair is one bond.' }],
       lines: [
-        { say: 'Covalent bonding happens between non-metal atoms. Instead of transferring electrons, the atoms share pairs of them. Each shared pair is one covalent bond.', show: ['cov', 'w', 'w.labels'] },
+        { say: 'Covalent bonding happens between non-metal atoms. Instead of transferring electrons, the atoms share pairs of them. Each shared pair is one covalent bond.', show: ['step', 'cov', 'w', 'w.labels'] },
         { say: 'In a water molecule, the oxygen atom shares a pair of electrons with each of two hydrogen atoms. Now the oxygen has eight outer electrons, and each hydrogen has two: full shells for all three.', play: 'w.share', show: 'w.arrangement' },
       ],
     },
     {
       chapter: 'Bonding and properties',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'bonding and properties' },
         {
           kind: 'table',
           id: 'props',
@@ -91,7 +97,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Ionic compounds form a giant lattice of ions, held by strong forces in every direction. It takes a lot of energy to break them apart, so ionic compounds have high melting points.', show: ['props', 'props.0'], focus: 'props.0' },
+        { say: 'Ionic compounds form a giant lattice of ions, held by strong forces in every direction. It takes a lot of energy to break them apart, so ionic compounds have high melting points.', show: ['step', 'props', 'props.0'], focus: 'props.0' },
         { say: 'Small covalent molecules have strong bonds inside each molecule, but only weak forces between molecules. So they melt and boil at low temperatures.' },
         { say: 'Solid salt does not conduct electricity, because its ions are locked in place.', show: 'props.1', focus: 'props.1' },
         { say: 'But when salt is melted or dissolved, its ions can move and carry a current. Covalent molecules have no ions, so they do not conduct at all.', show: 'props.2', focus: 'props.2' },
@@ -116,26 +122,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Ionic**: metal + non-metal; electrons transferred.',
-            '**Covalent**: non-metals; electrons shared in pairs.',
-            'Ionic: high melting point; conducts only when melted or dissolved.',
-            'Small covalent molecules: low melting point; do not conduct.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['ionic', '→', 'metal + non-metal', '·', 'transfer'],
+            ['covalent', '→', 'non-metals', '·', 'share pairs'],
+            ['ionic', '→', 'high melting point', '·', 'conducts when molten'],
+            ['small molecules', '→', { text: 'melt easily', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Ionic bonding joins a metal and a non-metal, by transferring electrons.', show: 'sum.0' },
-        { say: 'Covalent bonding joins non-metals, which share pairs of electrons.', show: 'sum.1' },
-        { say: 'Ionic compounds have high melting points, and conduct only when melted or dissolved.', show: 'sum.2' },
-        { say: 'And small covalent molecules melt easily and do not conduct. Next, you will write the formulas of ionic compounds.', show: 'sum.3' },
+        { say: 'So, to recap. Ionic bonding joins a metal and a non-metal, by transferring electrons.', show: ['step', 'recap.0'] },
+        { say: 'Covalent bonding joins non-metals, which share pairs of electrons.', show: 'recap.1' },
+        { say: 'Ionic compounds have high melting points, and conduct only when melted or dissolved.', show: 'recap.2' },
+        { say: 'And small covalent molecules melt easily and do not conduct.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to salt and ice',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to salt and ice', md: 'Different bonds, different melting points.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['salt', '→', 'ionic lattice', '·', 'ice', '→', { text: 'small molecules', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to salt and ice. Salt is ionic: a giant lattice of ions, each held by strong attractions in every direction, so a huge amount of heat is needed to break it apart.', show: ['end', 'ans.0'] },
+        { say: 'Water is covalent. Its atoms share electrons inside small molecules, and the forces between separate molecules are weak, so ice melts at only zero degrees. Next, you will write the formulas of ionic compounds.' },
       ],
     },
   ],

@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'cx-1-4',
   lessonId: 'cx-1-4',
   title: 'Electrolysis of Solutions and Half Equations',
+  style: 'paper',
   thumbnailTitle: 'Electrolysis and Half Equations',
   thumbnail: false,
   summary:
@@ -12,21 +13,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Metals and Their Reactions', title: 'Electrolysis of Solutions', subtitle: 'and half equations' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Electrolysis', md: 'Molten lead bromide and salty water.', question: 'Why no sodium?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['PbBr₂(l)', '→', 'Pb + Br₂'], ['NaCl(aq)', '→', 'no Na']] },
+      ],
       lines: [
-        { say: 'Pass an electric current through molten lead two bromide, and it comes apart into lead and bromine. Do the same with salty water, and you get no sodium at all. The water has joined in.', caption: 'Pass an electric current through molten lead(II) bromide, and it comes apart into lead and bromine. Do the same with salty water, and you get no sodium at all. The water has joined in.', show: 'title' },
-        { say: 'In this lesson, you will predict what forms at each electrode, and write the half equations that show the electrons moving.' },
+        { say: 'Pass an electric current through molten lead two bromide, and it comes apart into lead and bromine.', show: 'hook' },
+        { say: 'Do the same with salty water, and you get no sodium at all.', show: 'x' },
+        { say: 'Why does the water change the result?', show: 'hook.question' },
+        { say: 'By the end of this lesson, you will predict the products at each electrode, and write half equations.' },
       ],
     },
     {
       chapter: 'Electrolysis',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'electrolysis' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Electrolysis', md: 'Breaking down an ionic compound by passing an electric current through it. The compound must be **molten or dissolved**, so that its ions are free to move.' },
         { kind: 'callout', id: 'el', tone: 'definition', title: 'Cathode and anode', md: 'The **cathode** is the negative electrode: positive ions move to it. The **anode** is the positive electrode: negative ions move to it.' },
       ],
       lines: [
-        { say: 'Electrolysis is the breaking down of an ionic compound by passing an electric current through it. The compound must be molten or dissolved, so that its ions are free to move.', show: 'def' },
+        { say: 'Electrolysis is the breaking down of an ionic compound by passing an electric current through it. The compound must be molten or dissolved, so that its ions are free to move.', show: ['step', 'def'] },
         { say: 'The cathode is the negative electrode, and the anode is the positive electrode. Opposite charges attract, so positive ions move to the cathode, and negative ions move to the anode.', show: 'el', focus: 'el' },
         { say: 'A molten compound has only two kinds of ion. So molten zinc chloride gives zinc metal at the cathode, and chlorine gas at the anode.' },
       ],
@@ -34,7 +40,7 @@ const video: Explainer = {
     {
       chapter: 'Electrolysis of a solution',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'electrolysis of a solution' },
         {
           kind: 'table',
           id: 't',
@@ -46,7 +52,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Water itself breaks up very slightly into hydrogen ions and hydroxide ions. So in a solution, two kinds of ion compete at each electrode, and two rules settle which one wins.', caption: 'Water itself breaks up very slightly into H⁺ and OH⁻ ions. So in a solution, two kinds of ion compete at each electrode, and two rules settle which one wins.' },
+        { show: 'step', say: 'Water itself breaks up very slightly into hydrogen ions and hydroxide ions. So in a solution, two kinds of ion compete at each electrode, and two rules settle which one wins.', caption: 'Water itself breaks up very slightly into H⁺ and OH⁻ ions. So in a solution, two kinds of ion compete at each electrode, and two rules settle which one wins.' },
         { say: 'At the cathode, hydrogen forms, unless the metal is less reactive than hydrogen, like copper or silver. Then the metal forms.', show: 't.0', focus: 't.0' },
         { say: 'At the anode, oxygen forms, unless the solution contains chloride, bromide or iodide ions. Then the halogen forms.', show: 't.1', focus: 't.1' },
       ],
@@ -54,7 +60,7 @@ const video: Explainer = {
     {
       chapter: 'Two solutions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'two solutions' },
         {
           kind: 'table',
           id: 't',
@@ -64,7 +70,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'm', tone: 'mistake', title: 'Molten or dissolved?', md: '**Molten** sodium chloride gives sodium at the cathode. Sodium chloride **solution** gives hydrogen.' },
       ],
       lines: [
-        { say: 'Take sodium chloride solution. Sodium is more reactive than hydrogen, so hydrogen forms at the cathode. Chloride ions are present, so chlorine forms at the anode. Sodium hydroxide solution is left behind.', show: 't.0' },
+        { say: 'Take sodium chloride solution. Sodium is more reactive than hydrogen, so hydrogen forms at the cathode. Chloride ions are present, so chlorine forms at the anode. Sodium hydroxide solution is left behind.', show: ['step', 't.0'] },
         { say: 'Now copper two sulfate solution. Copper is less reactive than hydrogen, so copper coats the cathode. There are no halide ions, so oxygen forms at the anode.', caption: 'Now copper(II) sulfate solution. Copper is less reactive than hydrogen, so copper coats the cathode. There are no halide ions, so oxygen forms at the anode.', show: 't.1', focus: 't.1' },
         { say: 'Always check whether the compound is molten or dissolved. Molten sodium chloride gives sodium at the cathode, but the solution gives hydrogen.', show: 'm', focus: 'm' },
       ],
@@ -72,30 +78,30 @@ const video: Explainer = {
     {
       chapter: 'Sodium chloride solution, up close',
       layout: 'center',
-      main: [aqueous('na', 'sodium chloride', { seed: 2 })],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'sodium chloride solution, up close' }, aqueous('na', 'sodium chloride', { seed: 2 })],
       lines: [
-        { say: 'Here is sodium chloride solution up close, with the cathode on the left and the anode on the right. Besides the sodium ions and chloride ions, there are water molecules, and water can give up hydrogen too. Watch which particles change at each electrode once the current flows.', show: ['na', 'na.labels', 'na.key'], play: 'na.run' },
+        { say: 'Here is sodium chloride solution up close, with the cathode on the left and the anode on the right. Besides the sodium ions and chloride ions, there are water molecules, and water can give up hydrogen too. Watch which particles change at each electrode once the current flows.', show: ['step', 'na', 'na.labels', 'na.key'], play: 'na.run' },
         { say: 'The sodium ions gather at the cathode, but they do not change. Water gives up hydrogen there instead, and the hydrogen bubbles away. At the anode, chloride ions give up electrons, and the chlorine atoms pair up into chlorine gas.' },
       ],
     },
     {
       chapter: 'Copper(II) sulfate solution, up close',
       layout: 'center',
-      main: [aqueous('cu', 'copper sulfate', { seed: 2 })],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'copper(II) sulfate solution, up close' }, aqueous('cu', 'copper sulfate', { seed: 2 })],
       lines: [
-        { say: 'And here is copper two sulfate solution, again with the cathode on the left and the anode on the right. This time there are copper ions instead of sodium ions, and sulfate ions instead of chloride ions. Watch the cathode closely, and the bubbles that form at the anode.', caption: 'And here is copper(II) sulfate solution, again with the cathode on the left and the anode on the right. This time there are copper ions instead of sodium ions, and sulfate ions instead of chloride ions. Watch the cathode closely, and the bubbles that form at the anode.', show: ['cu', 'cu.labels', 'cu.key'], play: 'cu.run' },
+        { say: 'And here is copper two sulfate solution, again with the cathode on the left and the anode on the right. This time there are copper ions instead of sodium ions, and sulfate ions instead of chloride ions. Watch the cathode closely, and the bubbles that form at the anode.', caption: 'And here is copper(II) sulfate solution, again with the cathode on the left and the anode on the right. This time there are copper ions instead of sodium ions, and sulfate ions instead of chloride ions. Watch the cathode closely, and the bubbles that form at the anode.', show: ['step', 'cu', 'cu.labels', 'cu.key'], play: 'cu.run' },
         { say: 'This time the copper ions win at the cathode: they take electrons and coat it with copper. With no halide ions, water gives up oxygen at the anode, and the oxygen bubbles away.' },
       ],
     },
     {
       chapter: 'Half equations',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 6, label: 'half equations' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Half equation', md: 'An equation for what happens at **one electrode**, with the electrons, $\\ce{e-}$, written in.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{Pb^2+ + 2e- -> Pb}', '\\ce{2Br- -> Br2 + 2e-}'] },
       ],
       lines: [
-        { say: 'A half equation shows what happens at one electrode, with the electrons written in.', show: 'def' },
+        { say: 'A half equation shows what happens at one electrode, with the electrons written in.', show: ['step', 'def'] },
         { say: 'At the cathode, a lead ion gains two electrons and becomes a lead atom. Gaining electrons is reduction, so reduction happens at the cathode.', caption: 'At the cathode: Pb²⁺ + 2e⁻ → Pb. Gaining electrons is reduction, so reduction happens at the cathode.', show: 'm.0', focus: 'm.0' },
         { say: 'At the anode, two bromide ions lose two electrons and become a bromine molecule. Losing electrons is oxidation, so oxidation happens at the anode.', caption: 'At the anode: 2Br⁻ → Br₂ + 2e⁻. Losing electrons is oxidation, so oxidation happens at the anode.', show: 'm.1', focus: 'm.1' },
         { say: 'A half equation must balance twice: the same atoms on both sides, and the same total charge on both sides.' },
@@ -120,26 +126,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Positive ions go to the cathode; negative ions go to the anode.',
-            'Solution, cathode: hydrogen, unless the metal is less reactive than hydrogen.',
-            'Solution, anode: oxygen, unless halide ions are present.',
-            'A half equation shows the electrons; atoms and charge must both balance.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['+ ions', '→', 'cathode, reduced', '·', '− ions', '→', 'anode, oxidised'],
+            ['cathode', '→', 'H₂', '·', 'unless below H'],
+            ['anode', '→', 'O₂', '·', 'unless halide'],
+            ['half equation', '→', { text: 'atoms and charge', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Positive ions go to the cathode and are reduced. Negative ions go to the anode and are oxidised.', show: 'sum.0' },
-        { say: 'In a solution, hydrogen forms at the cathode, unless the metal is less reactive than hydrogen.', show: 'sum.1' },
-        { say: 'Oxygen forms at the anode, unless halide ions are present.', show: 'sum.2' },
-        { say: 'And a half equation shows the electrons, with the atoms and the charge both balanced.', show: 'sum.3' },
+        { say: 'So, to recap. Positive ions go to the cathode and are reduced. Negative ions go to the anode and are oxidised.', show: ['step', 'recap.0'] },
+        { say: 'In a solution, hydrogen forms at the cathode, unless the metal is less reactive than hydrogen.', show: 'recap.1' },
+        { say: 'Oxygen forms at the anode, unless halide ions are present.', show: 'recap.2' },
+        { say: 'And a half equation shows the electrons, with the atoms and the charge both balanced.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the salty water',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the salty water', md: 'Hydrogen wins at the cathode.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['cathode', '→', 'H₂', '·', 'anode', '→', { text: 'Cl₂', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the salty water. Sodium is more reactive than hydrogen, so hydrogen gas forms at the cathode instead.', show: ['end', 'ans.0'] },
+        { say: 'Chloride ions are present, so chlorine forms at the anode.' },
       ],
     },
   ],

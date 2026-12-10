@@ -40,6 +40,7 @@ const video: Explainer = {
   id: 'c10-5-1',
   lessonId: 'c10-5-1',
   title: 'The Mole and Molar Mass, Part 1: Counting with the Mole',
+  style: 'paper',
   thumbnailTitle: 'Counting with the Mole',
   thumbnail: 'k',
   summary:
@@ -47,23 +48,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Moles, Acids and Bases · Part 1', title: 'Counting with the Mole', subtitle: 'A chemist’s bundle of particles' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The mole', md: 'One drop of water holds about 1.7 × 10²¹ molecules.', question: 'How can chemists count particles they cannot see?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['1 drop', '→', '1.7 × 10²¹ molecules']] },
+      ],
       lines: [
-        {
-          say: 'A single drop of water holds about one point seven times ten to the twenty-first molecules. Counting them at one a second would take more than fifty trillion years.',
-          caption: 'A single drop of water holds about 1.7 × 10²¹ molecules. Counting them at one a second would take more than fifty trillion years.',
-          show: 'title',
-        },
-        { say: 'Particles are far too small, and far too many, to count one by one. So chemists count them in huge bundles called moles.' },
-        { say: 'In this video, you will meet the mole, and change moles into particles. Later parts count the atoms inside molecules, and find molar masses.' },
+        { say: 'A single drop of water holds about one point seven times ten to the twenty-first molecules.', show: 'hook' },
+        { say: 'Counting them at one a second would take more than fifty trillion years.', show: 'x' },
+        { say: 'Yet chemists need to know how many particles react. So how can they count particles they cannot see?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know the mole, and be able to change moles into particles.' },
       ],
     },
     {
       chapter: 'Atoms react one by one',
       layout: 'center',
-      main: [reaction('co', { from: [{ t: 'C' }, { t: 'O2' }], to: [{ t: 'CO2' }], foot: { before: 'one C atom for one O₂ molecule', after: 'one CO₂ molecule' } })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'atoms react one by one' }, reaction('co', { from: [{ t: 'C' }, { t: 'O2' }], to: [{ t: 'CO2' }], foot: { before: 'one C atom for one O₂ molecule', after: 'one CO₂ molecule' } })],
       lines: [
-        { say: 'Here is one carbon atom and one oxygen molecule.', show: 'co' },
+        { say: 'Here is one carbon atom and one oxygen molecule.', show: ['step', 'co'] },
         { say: 'Watch them react: they make one molecule of carbon dioxide.', play: 'co.go' },
         { say: 'Reactions happen atom by atom, so to make a real amount of carbon dioxide we need equal numbers of carbon atoms and oxygen molecules. Counting them one by one is impossible, so chemists count in huge bundles called moles.' },
       ],
@@ -71,7 +72,7 @@ const video: Explainer = {
     {
       chapter: 'Counting in bundles',
       layout: 'split',
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'counting in bundles' },
         {
           kind: 'table',
           id: 't',
@@ -88,7 +89,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'av', tone: 'definition', title: 'Avogadro’s number', md: '**Avogadro’s number** is $6.02 \\times 10^{23}$, the number of particles in one mole.' },
       ],
       lines: [
-        { say: 'People already count in bundles. A dozen eggs is twelve eggs, and a ream of paper is five hundred sheets.', show: ['t.0', 't.1'], focus: ['t.0', 't.1'] },
+        { say: 'People already count in bundles. A dozen eggs is twelve eggs, and a ream of paper is five hundred sheets.', show: ['step', 't.0', 't.1'], focus: ['t.0', 't.1'] },
         {
           say: 'Particles need a much bigger bundle, the mole. One mole holds six point zero two times ten to the twenty-third particles.',
           caption: 'Particles need a much bigger bundle, the mole. One mole holds 6.02 × 10²³ particles.',
@@ -106,9 +107,9 @@ const video: Explainer = {
     {
       chapter: 'Atoms, molecules and formula units',
       layout: 'center',
-      main: [kinds],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'atoms, molecules and formula units' }, kinds],
       lines: [
-        { say: 'What the particles are depends on the substance.' },
+        { show: 'step', say: 'What the particles are depends on the substance.' },
         { say: 'Iron and helium are made of atoms, so a mole of iron is Avogadro’s number of iron atoms.', show: 'k.iron', focus: 'k.iron' },
         { say: 'Water and carbon dioxide are made of molecules, so a mole of water is that many water molecules.', show: 'k.water', focus: 'k.water' },
         { say: 'An ionic compound, such as sodium chloride, is counted in formula units: the smallest group of ions its formula shows. Here, that is one sodium ion and one chloride ion.', show: ['k.salt', 'k.unit'], focus: ['k.salt', 'k.unit'] },
@@ -117,9 +118,9 @@ const video: Explainer = {
     {
       chapter: 'Moles to particles',
       layout: 'center',
-      main: [convert, { kind: 'math', id: 'm', size: 'lg', lines: ['N = n \\times 6.02 \\times 10^{23} \\qquad n = \\dfrac{N}{6.02 \\times 10^{23}}'] }],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'moles to particles' }, convert, { kind: 'math', id: 'm', size: 'lg', lines: ['N = n \\times 6.02 \\times 10^{23} \\qquad n = \\dfrac{N}{6.02 \\times 10^{23}}'] }],
       lines: [
-        { say: 'On the left is the amount in moles, called small n. On the right is the number of particles, called capital N.', show: ['f.n', 'f.N'] },
+        { say: 'On the left is the amount in moles, called small n. On the right is the number of particles, called capital N.', show: ['step', 'f.n', 'f.N'] },
         { say: 'Each mole holds Avogadro’s number of particles. So to change moles into particles, multiply by Avogadro’s number.', show: 'f.times', focus: 'f.times' },
         { say: 'To change particles into moles, divide by it.', show: 'f.divide', focus: 'f.divide' },
         { say: 'As formulas: capital N equals n times Avogadro’s number, and n equals capital N divided by Avogadro’s number.', show: 'm', focus: 'm' },
@@ -128,7 +129,7 @@ const video: Explainer = {
     {
       chapter: 'Moles to molecules',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'moles to molecules' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'How many molecules are in $2.5\\ \\text{mol}$ of carbon dioxide, $\\ce{CO2}$? Give the answer in scientific notation to three significant figures.' },
         {
           kind: 'math',
@@ -138,7 +139,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'How many molecules are in two point five moles of carbon dioxide? Give the answer in scientific notation, to three significant figures.', show: 'q' },
+        { say: 'How many molecules are in two point five moles of carbon dioxide? Give the answer in scientific notation, to three significant figures.', show: ['step', 'q'] },
         { say: 'We want particles, so multiply the moles by Avogadro’s number.', show: 'm.0', focus: 'm.0' },
         { say: 'Multiply the ordinary numbers first. Two point five times six point zero two is fifteen point zero five, so capital N is fifteen point zero five times ten to the twenty-third.', caption: 'Multiply the ordinary numbers first. 2.5 × 6.02 = 15.05, so N is 15.05 × 10²³.', show: 'm.1', focus: 'm.1' },
         { say: 'Scientific notation has just one digit before the decimal point. So move the decimal point one place to the left, and add one to the power of ten.', show: 'm.2', focus: 'm.2' },
@@ -168,26 +169,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'One **mole** (mol) of anything holds $6.02 \\times 10^{23}$ particles: **Avogadro’s number**.',
-            'The particles are atoms, molecules or formula units, depending on the substance.',
-            'Moles to particles: $N = n \\times 6.02 \\times 10^{23}$. Particles to moles: divide.',
-            'Write the answers in scientific notation, with one digit before the decimal point.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['1 mole', '=', '6.02 × 10²³ particles'],
+            ['atoms', '·', 'molecules', '·', 'formula units'],
+            ['× Avogadro', '→', 'particles', '·', '÷', '→', 'moles'],
+            ['answers', '→', { text: 'scientific notation', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. One mole of anything holds six point zero two times ten to the twenty-third particles. That is Avogadro’s number.', caption: 'Let’s sum up. One mole of anything holds 6.02 × 10²³ particles. That is Avogadro’s number.', show: 'sum.0' },
-        { say: 'The particles are atoms, molecules or formula units.', show: 'sum.1' },
-        { say: 'To change moles into particles, multiply by Avogadro’s number. To go back, divide.', show: 'sum.2' },
-        { say: 'Write the answers in scientific notation. In part two, you will change particles into moles, and count the atoms inside molecules. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. One mole of anything holds six point zero two times ten to the twenty-third particles. That is Avogadro’s number.', caption: 'So, to recap. One mole of anything holds 6.02 × 10²³ particles. That is Avogadro’s number.', show: ['step', 'recap.0'] },
+        { say: 'The particles are atoms, molecules or formula units.', show: 'recap.1' },
+        { say: 'To change moles into particles, multiply by Avogadro’s number. To go back, divide.', show: 'recap.2' },
+        { say: 'Write the answers in scientific notation.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the drop',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the drop', md: 'Count in bundles called moles.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['1 mole', '=', '6.02 × 10²³', '·', 'like a dozen', '=', { text: '12', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the drop of water. Chemists count particles in bundles, just as we count eggs in dozens.', show: ['end', 'ans.0'] },
+        { say: 'One bundle, a mole, holds six point zero two times ten to the twenty-third particles. That is so many that the whole drop is less than a three-hundredth of a mole of water. In part two, you will change particles into moles, and count the atoms inside molecules. See you there!' },
       ],
     },
   ],

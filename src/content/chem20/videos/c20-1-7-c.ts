@@ -111,6 +111,7 @@ const video: Explainer = {
   id: 'c20-1-7-c',
   lessonId: 'c20-1-7',
   title: 'Polar and Non-polar Molecules, Part 3: Same Shape, Different Outer Atoms',
+  style: 'paper',
   thumbnailTitle: 'Different Outer Atoms',
   thumbnail: 'm',
   summary:
@@ -118,17 +119,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 3', title: 'Same Shape, Different Outer Atoms', subtitle: 'Symmetry needs identical outer atoms' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Symmetry needs identical atoms', md: 'CCl₄ is non-polar. CHCl₃ is polar.', question: 'How can one hydrogen change that?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['CCl₄', '→', 'non-polar', '·', 'CHCl₃', '→', 'polar']] },
+      ],
       lines: [
-        { say: 'Carbon tetrachloride is non-polar. Swap just one of its chlorine atoms for a hydrogen atom, and the molecule becomes polar.', show: 'title' },
-        { say: 'In this part, you will see why symmetry needs identical outer atoms, as well as an even shape.' },
+        { say: 'Carbon tetrachloride is non-polar.', show: 'hook' },
+        { say: 'Swap just one of its chlorine atoms for a hydrogen atom, and you get chloroform, which is polar.', show: 'x' },
+        { say: 'Both are tetrahedral. So how can one hydrogen make the difference?', show: 'hook.question' },
+        { say: 'By the end of this part, you will see why symmetry needs identical outer atoms, as well as an even shape.' },
       ],
     },
     {
       chapter: 'Four tetrahedral molecules',
       layout: 'split',
       leftWidth: 560,
-      left: [ccl4],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'four tetrahedral molecules' }, ccl4],
       right: [
         {
           kind: 'table',
@@ -143,7 +149,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Compare four tetrahedral molecules, each with carbon in the centre.', show: 'm.shape' },
+        { say: 'Compare four tetrahedral molecules, each with carbon in the centre.', show: ['step', 'm.shape'] },
         { say: 'In carbon tetrachloride, four equal carbon–chlorine pulls point to the four corners of a tetrahedron, and cancel. It is non-polar.', show: ['m.pulls', 'm.verdict', 't.3'], focus: ['m.pulls', 't.3'] },
         { say: 'Methane is non-polar too, with four identical outer atoms.', show: 't.0', focus: 't.0' },
         { say: 'But swap even one chlorine for a hydrogen, and the balance is lost. Chloromethane and chloroform are polar.', show: ['t.1', 't.2'], focus: ['t.1', 't.2'] },
@@ -153,9 +159,9 @@ const video: Explainer = {
     {
       chapter: 'Chloroform and carbon tetrachloride, up close',
       layout: 'center',
-      main: [rodTest('rt', 'chloroform')],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'chloroform and carbon tetrachloride, up close' }, rodTest('rt', 'chloroform')],
       lines: [
-        { say: 'You can see the difference near a charged rod. Here are chloroform molecules on the left, and carbon tetrachloride molecules on the right.', show: 'rt' },
+        { say: 'You can see the difference near a charged rod. Here are chloroform molecules on the left, and carbon tetrachloride molecules on the right.', show: ['step', 'rt'] },
         { say: 'Bring a negatively charged rod near. Each chloroform molecule turns its slightly positive hydrogen end towards the rod, because its pulls do not cancel. Carbon tetrachloride’s four equal pulls cancel, so its molecules do not turn.', play: 'rt.rod' },
       ],
     },
@@ -163,12 +169,12 @@ const video: Explainer = {
       chapter: 'Chloroform',
       layout: 'split',
       leftWidth: 560,
-      left: [chcl3],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'chloroform' }, chcl3],
       right: [
         { kind: 'math', id: 's', size: 'md', align: 'left', lines: ['\\text{Cl } 3.2,\\ \\text{C } 2.6\\text{: polar}', '\\text{tetrahedral}', '\\text{outer atoms differ}', '\\ce{CHCl3} \\text{ is polar}'] },
       ],
       lines: [
-        { say: 'Is chloroform, C H C L three, polar? Chlorine, at three point two, is more electronegative than carbon, at two point six, so the three carbon–chlorine bonds are polar. The carbon–hydrogen bond is only very slightly polar.', caption: 'Is chloroform, CHCl₃, polar? Chlorine, at 3.2, is more electronegative than carbon, at 2.6, so the three carbon–chlorine bonds are polar. The carbon–hydrogen bond is only very slightly polar.', show: ['m.shape', 's.0'], focus: 's.0' },
+        { say: 'Is chloroform, C H C L three, polar? Chlorine, at three point two, is more electronegative than carbon, at two point six, so the three carbon–chlorine bonds are polar. The carbon–hydrogen bond is only very slightly polar.', caption: 'Is chloroform, CHCl₃, polar? Chlorine, at 3.2, is more electronegative than carbon, at 2.6, so the three carbon–chlorine bonds are polar. The carbon–hydrogen bond is only very slightly polar.', show: ['step', 'm.shape', 's.0'], focus: 's.0' },
         { say: 'Carbon has four bonded atoms and no lone pairs, so the molecule is tetrahedral.', show: 's.1', focus: 's.1' },
         { say: 'But the outer atoms are not identical. Three chlorines pull strongly, and the hydrogen on the fourth corner does not balance them.', show: ['m.pulls', 's.2'], focus: ['m.pulls', 's.2'] },
         { say: 'So chloroform is polar. The side with the chlorines is delta minus, and the side with the hydrogen is delta plus.', caption: 'So chloroform is polar. The side with the chlorines is δ−, and the side with the hydrogen is δ+.', show: ['m.charges', 'm.verdict', 's.3'], focus: ['m.charges', 's.3'] },
@@ -178,7 +184,7 @@ const video: Explainer = {
       chapter: 'Linear and flat, but polar',
       layout: 'split',
       leftWidth: 560,
-      left: [pair],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'linear and flat, but polar' }, pair],
       right: [
         {
           kind: 'bullets',
@@ -187,7 +193,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Even shapes can be polar when the outer atoms differ.' },
+        { show: 'step', say: 'Even shapes can be polar when the outer atoms differ.' },
         { say: 'Hydrogen cyanide is linear, but its two ends differ. Nitrogen is the most electronegative of its atoms and hydrogen the least, so both pulls point the same way, towards the nitrogen. They add up instead of cancelling, so hydrogen cyanide is polar.', show: ['m.h-shape', 'm.h-pulls', 'm.h-charges', 'b.0'], focus: ['m.h-pulls', 'b.0'] },
         { say: 'Methanal is trigonal planar, but one outer atom is oxygen and two are hydrogen. Nothing balances the strong pull of the carbon–oxygen double bond, so methanal is polar.', show: ['m.f-shape', 'm.f-pulls', 'm.f-charges', 'b.1'], focus: ['m.f-pulls', 'b.1'] },
       ],
@@ -211,24 +217,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Symmetry needs **identical outer atoms** as well as an even shape.',
-            '$\\ce{CCl4}$ is non-polar; $\\ce{CH3Cl}$ and $\\ce{CHCl3}$ are polar.',
-            'Linear $\\ce{HCN}$ and trigonal planar $\\ce{CH2O}$ are polar: their outer atoms differ.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['symmetry', '→', 'even shape', '+', 'identical atoms'],
+            ['CCl₄', '→', 'non-polar', '·', 'CH₃Cl, CHCl₃', '→', 'polar'],
+            ['HCN', '·', 'methanal', '→', { text: 'polar', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Symmetry needs identical outer atoms, as well as an even shape.', show: 'sum.0' },
-        { say: 'Carbon tetrachloride is non-polar, but chloromethane and chloroform are polar.', show: 'sum.1' },
-        { say: 'Hydrogen cyanide and methanal are polar too, because their outer atoms differ. In part four, you will decide polarity with three questions, and test it with a stream of liquid. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Symmetry needs identical outer atoms, as well as an even shape.', show: ['step', 'recap.0'] },
+        { say: 'Carbon tetrachloride is non-polar, but chloromethane and chloroform are polar.', show: 'recap.1' },
+        { say: 'Hydrogen cyanide and methanal are polar too, because their outer atoms differ.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to chloroform',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to chloroform', md: 'One corner pulls differently.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['4 equal pulls', '→', 'cancel', '·', '3 + 1 different', '→', { text: 'do not cancel', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to chloroform. In carbon tetrachloride, four identical chlorines pull equally to four corners, and the pulls cancel.', show: ['end', 'ans.0'] },
+        { say: 'In chloroform, one corner holds hydrogen, which pulls far less than chlorine. The pulls no longer balance, so the molecule has a negative side, and it is polar. In part four, you will decide polarity with three questions, and test it with a stream of liquid. See you there!' },
       ],
     },
   ],

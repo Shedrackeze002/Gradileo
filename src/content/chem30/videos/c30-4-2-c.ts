@@ -7,6 +7,7 @@ const video: Explainer = {
   id: 'c30-4-2-c',
   lessonId: 'c30-4-2',
   title: 'The Equilibrium Constant, Part 3: Calculating K with ICE Tables',
+  style: 'paper',
   thumbnailTitle: 'Calculating K with ICE Tables',
   thumbnail: false,
   summary:
@@ -14,18 +15,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Equilibrium Focusing on Acid–Base Systems · Part 3', title: 'Calculating K with ICE Tables', subtitle: 'Initial, change, equilibrium' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Calculating K', md: 'Measurements from a mixture.', question: 'How do they give K?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['I', '·', 'C', '·', 'E', '→', 'K']] },
+      ],
       lines: [
-        { say: 'An equilibrium constant comes from measurements: the concentrations in a mixture that has reached equilibrium.', show: 'title' },
-        { say: 'In this part, you will calculate K C from equilibrium concentrations, and use an ICE table when only some of them are known.', caption: 'In this part, you will calculate Kc from equilibrium concentrations, and use an ICE table when only some of them are known.' },
+        { say: 'An equilibrium constant comes from measurements.', show: 'hook' },
+        { say: 'But often only some of the equilibrium concentrations are measured.', show: 'x' },
+        { say: 'How do you find the rest, and then K C?', show: 'hook.question' },
+        { say: 'By the end of this part, you will calculate K C, using an ICE table when you need one.' },
       ],
     },
     {
       chapter: 'Initial, change, equilibrium',
       layout: 'center',
-      main: [n2o4('eq', { seed: 6 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'initial, change, equilibrium' }, n2o4('eq', { seed: 6 })],
       lines: [
-        { say: 'Here is a tube of dinitrogen tetroxide with nothing else at the start: the initial row of an ICE table.', caption: 'Here is a tube of N₂O₄ with nothing else at the start: the initial row of an ICE table.', show: ['eq', 'eq.labels', 'eq.key', 'eq.tally'], play: 'eq.go' },
+        { say: 'Here is a tube of dinitrogen tetroxide with nothing else at the start: the initial row of an ICE table.', caption: 'Here is a tube of N₂O₄ with nothing else at the start: the initial row of an ICE table.', show: ['step', 'eq', 'eq.labels', 'eq.key', 'eq.tally'], play: 'eq.go' },
         { say: 'Each pair that splits makes two nitrogen dioxide molecules: that is the change row, in the ratio of the equation.', focus: 'eq.tally' },
         { say: 'Where the count settles is the equilibrium row, and those values go into K.' },
       ],
@@ -33,12 +39,12 @@ const video: Explainer = {
     {
       chapter: 'K from equilibrium concentrations',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'K from equilibrium concentrations' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'At equilibrium: $[\\ce{PCl5}] = 0.0500$, $[\\ce{PCl3}] = 0.0300$ and $[\\ce{Cl2}] = 0.0700\\ \\text{mol/L}$. Find $K_c$ to three significant figures.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\ce{PCl5(g) <=> PCl3(g) + Cl2(g)}', 'K_c = \\dfrac{[\\ce{PCl3}][\\ce{Cl2}]}{[\\ce{PCl5}]} = \\dfrac{(0.0300)(0.0700)}{0.0500} = 0.0420'] },
       ],
       lines: [
-        { say: 'When every equilibrium concentration is known, substitute them into the expression. A flask holds phosphorus pentachloride, phosphorus trichloride and chlorine at equilibrium.', show: ['q', 'm.0'] },
+        { say: 'When every equilibrium concentration is known, substitute them into the expression. A flask holds phosphorus pentachloride, phosphorus trichloride and chlorine at equilibrium.', show: ['step', 'q', 'm.0'] },
         { say: 'K C is phosphorus trichloride times chlorine, over phosphorus pentachloride. That is zero point zero three, times zero point zero seven, over zero point zero five: zero point zero four two zero.', caption: 'Kc is [PCl₃][Cl₂] over [PCl₅]. That is 0.0300 × 0.0700 / 0.0500 = 0.0420.', show: 'm.1', focus: 'm.1' },
         { say: 'K C is less than one, so reactants are favoured.', caption: 'Kc is less than one, so reactants are favoured.' },
       ],
@@ -46,19 +52,19 @@ const video: Explainer = {
     {
       chapter: 'ICE tables',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'ICE tables' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'ICE table', md: 'A table of the **initial** concentrations, the **change** in each, and the **equilibrium** concentrations. The changes are in the ratio of the coefficients, written with an unknown $x$: reactants decrease and products increase.' },
         { kind: 'bullets', id: 'b', items: ['Change moles to concentrations: $c = \\dfrac{n}{V}$.', 'Fill in the initial row; products not yet present start at 0.', 'Write the changes with $x$, using the coefficients.', 'Use the known equilibrium concentration to find $x$.', 'Substitute the **equilibrium** concentrations into the expression.'] },
       ],
       lines: [
-        { say: 'Usually, only the starting amounts are known, plus one equilibrium concentration. An ICE table organises the rest: rows for the initial concentrations, the change, and the equilibrium concentrations.', show: 'def' },
+        { say: 'Usually, only the starting amounts are known, plus one equilibrium concentration. An ICE table organises the rest: rows for the initial concentrations, the change, and the equilibrium concentrations.', show: ['step', 'def'] },
         { say: 'The changes follow the coefficients, with an unknown x. Convert to concentrations, fill in the table, find x, and substitute the equilibrium values.', show: ['b.0', 'b.1', 'b.2', 'b.3', 'b.4'] },
       ],
     },
     {
       chapter: 'Setting up the table',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'setting up the table' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: '$0.600\\ \\text{mol}$ of $\\ce{SO2}$ and $0.400\\ \\text{mol}$ of $\\ce{O2}$ go into an empty $2.00\\ \\text{L}$ flask: $\\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$. At equilibrium it holds $0.200\\ \\text{mol}$ of $\\ce{SO3}$. Find $K_c$.' },
         { kind: 'math', id: 'm', size: 'md', lines: ['[\\ce{SO2}]_0 = 0.600 \\div 2.00 = 0.300 \\qquad [\\ce{O2}]_0 = 0.400 \\div 2.00 = 0.200', '[\\ce{SO3}]_{eq} = 0.200 \\div 2.00 = 0.100'] },
         {
@@ -73,7 +79,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Sulfur dye-oxide and oxygen go into an empty two-litre flask, and at equilibrium it holds zero point two zero zero moles of sulfur trioxide.', caption: 'Sulfur dioxide and oxygen go into an empty 2.00 L flask, and at equilibrium it holds 0.200 mol of sulfur trioxide.', show: 'q' },
+        { say: 'Sulfur dye-oxide and oxygen go into an empty two-litre flask, and at equilibrium it holds zero point two zero zero moles of sulfur trioxide.', caption: 'Sulfur dioxide and oxygen go into an empty 2.00 L flask, and at equilibrium it holds 0.200 mol of sulfur trioxide.', show: ['step', 'q'] },
         { say: 'First, divide moles by volume: zero point three zero zero moles per litre of sulfur dye-oxide, zero point two zero zero of oxygen, and zero point one zero zero of sulfur trioxide at equilibrium.', caption: 'First, divide moles by volume: 0.300 mol/L of sulfur dioxide, 0.200 of oxygen, and 0.100 of sulfur trioxide at equilibrium.', show: 'm', focus: 'm' },
         { say: 'The initial row holds the starting concentrations, and zero for sulfur trioxide, which is not there yet.', show: 'tb.0', focus: 'tb.0' },
         { say: 'The changes follow the coefficients: minus two x, minus x, and plus two x. Adding each change to the start gives the equilibrium row.', show: ['tb.1', 'tb.2'], focus: ['tb.1', 'tb.2'] },
@@ -82,7 +88,7 @@ const video: Explainer = {
     {
       chapter: 'Solving for K',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'solving for K' },
         {
           kind: 'table',
           id: 'tb',
@@ -97,7 +103,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Equilibrium concentrations only', md: 'Moles instead of concentrations give $\\dfrac{(0.200)^2}{(0.400)^2(0.300)} = 0.833$: wrong.' },
       ],
       lines: [
-        { say: 'Sulfur trioxide at equilibrium is two x, which is zero point one zero zero. So x is zero point zero five zero zero.', caption: 'Sulfur trioxide at equilibrium is 2x, which is 0.100. So x is 0.0500.', show: ['tb.0', 'tb.1'], focus: 'tb.1' },
+        { say: 'Sulfur trioxide at equilibrium is two x, which is zero point one zero zero. So x is zero point zero five zero zero.', caption: 'Sulfur trioxide at equilibrium is 2x, which is 0.100. So x is 0.0500.', show: ['step', 'tb.0', 'tb.1'], focus: 'tb.1' },
         { say: 'Complete the equilibrium row: zero point two zero zero of sulfur dye-oxide, zero point one five zero of oxygen, and zero point one zero zero of sulfur trioxide.', caption: 'Complete the equilibrium row: 0.200 of sulfur dioxide, 0.150 of oxygen, and 0.100 of sulfur trioxide.', show: 'tb.2', focus: 'tb.2' },
         { say: 'Substitute them: zero point one squared, over zero point two squared times zero point one five. K C is one point six seven.', caption: 'Substitute them: 0.100² over 0.200² × 0.150. Kc is 1.67.', show: 'm.0', focus: 'm.0' },
         { say: 'Always use equilibrium concentrations. The amounts in moles, or the initial concentrations, give a wrong value.', show: 'oops' },
@@ -122,24 +128,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'With every equilibrium concentration known, substitute into the expression.',
-            '**ICE table**: initial, change (in the ratio of the coefficients) and equilibrium concentrations.',
-            'Convert moles to mol/L first, and always use **equilibrium** concentrations.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['all known', '→', 'substitute'],
+            ['some known', '→', 'ICE table'],
+            ['mol', '→', 'mol/L', '·', { text: 'use E row', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. When every equilibrium concentration is known, substitute them into the expression.', show: 'sum.0' },
-        { say: 'Otherwise, an ICE table finds them: initial, change and equilibrium.', show: 'sum.1' },
-        { say: 'Convert moles to concentrations first, and always use equilibrium concentrations. In part four, you will work backwards from K C to a concentration. See you there!', caption: 'Convert moles to concentrations first, and always use equilibrium concentrations. In part four, you will work backwards from Kc to a concentration. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. When every equilibrium concentration is known, substitute them into the expression.', show: ['step', 'recap.0'] },
+        { say: 'Otherwise, an ICE table finds them: initial, change and equilibrium.', show: 'recap.1' },
+        { say: 'Convert moles to concentrations first, and always use equilibrium concentrations.', caption: 'Convert moles to concentrations first, and always use equilibrium concentrations.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the mixture',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the mixture', md: 'ICE fills the gaps.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['initial', '+', 'change', '=', { text: 'equilibrium', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the mixture. One measured change, with the coefficients, gives every other change in the ICE table.', show: ['end', 'ans.0'] },
+        { say: 'The equilibrium row then goes straight into the expression for K C. In part four, you will work backwards from K C to a concentration. See you there!' },
       ],
     },
   ],

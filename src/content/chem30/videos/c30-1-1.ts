@@ -40,6 +40,7 @@ const video: Explainer = {
   id: 'c30-1-1',
   lessonId: 'c30-1-1',
   title: 'Energy in Chemical Systems, Part 1: Systems and Surroundings',
+  style: 'paper',
   thumbnailTitle: 'Systems and Surroundings',
   thumbnail: 'cup',
   summary:
@@ -47,23 +48,27 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 1', title: 'Systems and Surroundings', subtitle: 'Where does the energy go?' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Energy in chemical changes', md: 'A camping stove boils a pot of water.', question: 'Where did the energy come from?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['propane', '+', 'oxygen', '→', { text: 'heat', on: true }]] },
+      ],
       lines: [
-        { say: 'Light a camping stove under a pot of water, and within minutes the water boils. Where did that energy come from, and where did it go?', show: 'title' },
-        { say: 'In this lesson, you will follow energy through chemical changes. This first part splits the world in two: the system and its surroundings.' },
-        { say: 'Later parts cover kinetic and potential energy, exothermic and endothermic changes, and the bonds that break and form.' },
+        { say: 'Light a camping stove under a pot of water, and within minutes the water boils.', show: 'hook' },
+        { say: 'The propane burns in oxygen, and the energy ends up in the water.', show: 'x' },
+        { say: 'Where did that energy come from, and where did it go?', show: 'hook.question' },
+        { say: 'By the end of this part, you will split the world in two: the chemical system and its surroundings.' },
       ],
     },
     {
       chapter: 'The system and the surroundings',
       layout: 'split',
-      left: [zincCup],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'the system and the surroundings' }, zincCup],
       right: [
         { kind: 'callout', id: 'sys', tone: 'definition', title: 'Chemical system', md: 'The set of substances being studied: the **reactants** and the **products** they form.' },
         { kind: 'callout', id: 'sur', tone: 'definition', title: 'Surroundings', md: 'Everything else that can exchange energy with the system: the water, the container, the thermometer, the air.' },
       ],
       lines: [
-        { say: 'The chemical system is the set of substances being studied: the reactants, and the products they form.', show: 'sys' },
+        { say: 'The chemical system is the set of substances being studied: the reactants, and the products they form.', show: ['step', 'sys'] },
         { say: 'The surroundings are everything else that can exchange energy with the system.', show: 'sur' },
         {
           say: 'For example, zinc powder is stirred into copper two sulfate solution in a polystyrene cup.',
@@ -87,18 +92,18 @@ const video: Explainer = {
     {
       chapter: 'The system, up close',
       layout: 'center',
-      main: [systemInWater('sw', { seed: 1 })],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the system, up close' }, systemInWater('sw', { seed: 1 })],
       lines: [
-        { say: 'Here is a reaction in a cup of water, up close. The red and yellow particles are the reactants, the system. The blue particles are the water, part of the surroundings, and the thermometer sits in the water too. Watch what happens as the reactants meet and react, and keep an eye on the thermometer.', show: ['sw', 'sw.labels', 'sw.key', 'sw.thermo'], play: 'sw.go' },
+        { say: 'Here is a reaction in a cup of water, up close. The red and yellow particles are the reactants, the system. The blue particles are the water, part of the surroundings, and the thermometer sits in the water too. Watch what happens as the reactants meet and react, and keep an eye on the thermometer.', show: ['step', 'sw', 'sw.labels', 'sw.key', 'sw.thermo'], play: 'sw.go' },
         { say: 'Each pair that reacts releases energy, and that energy passes to the water particles around it, which move faster. So the water warms and the thermometer rises, even though it never touches the system directly. The system gave energy to its surroundings.', focus: 'sw.thermo' },
       ],
     },
     {
       chapter: 'Open, closed and isolated',
       layout: 'center',
-      main: [kinds, { kind: 'text', id: 'note', size: 'md', align: 'center', md: 'No real container is perfectly isolated, but a good **calorimeter** comes close.' }],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'open, closed and isolated' }, kinds, { kind: 'text', id: 'note', size: 'md', align: 'center', md: 'No real container is perfectly isolated, but a good **calorimeter** comes close.' }],
       lines: [
-        { say: 'Systems are also described by what can cross their boundary.' },
+        { show: 'step', say: 'Systems are also described by what can cross their boundary.' },
         { say: 'In an open system, matter and energy both cross. Zinc reacting with acid in an open beaker is open: hydrogen bubbles away, and heat escapes.', show: ['sys.open', 'sys.open-matter', 'sys.open-energy'] },
         { say: 'In a closed system, only energy crosses. A reaction in a sealed flask that becomes warm is closed: heat passes through the glass, but nothing gets out.', show: ['sys.closed', 'sys.closed-energy'], focus: 'sys.closed-energy' },
         { say: 'In an isolated system, neither crosses: an ideal container, sealed and perfectly insulated.', show: 'sys.isolated', focus: 'sys.isolated' },
@@ -108,14 +113,14 @@ const video: Explainer = {
     {
       chapter: 'Naming the parts',
       layout: 'split',
-      left: [burner],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'naming the parts' }, burner],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'Methane burns in a laboratory burner under a metal can of water. Name the chemical system, and three parts of the surroundings.' },
         { kind: 'text', id: 's1', size: 'md', md: '**System:** $\\ce{CH4}$ and $\\ce{O2}$, and the $\\ce{CO2}$ and $\\ce{H2O}$ vapour they make.' },
         { kind: 'text', id: 's2', size: 'md', md: '**Surroundings:** the water in the can, the can itself, the air in the room.' },
       ],
       lines: [
-        { say: 'Try one. Methane burns in a burner under a metal can of water. Name the system, and three parts of the surroundings.', show: ['q', 'burn'] },
+        { say: 'Try one. Methane burns in a burner under a metal can of water. Name the system, and three parts of the surroundings.', show: ['step', 'q', 'burn'] },
         {
           say: 'The system is the substances that react and form: methane and oxygen, and the carbon dioxide and water vapour they make.',
           caption: 'The system is the substances that react and form: methane and oxygen (CH₄ and O₂), and the carbon dioxide and water vapour they make (CO₂ and H₂O).',
@@ -148,26 +153,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The **chemical system** is the substances that react and the products they form.',
-            'The **surroundings** are everything else that can exchange energy with the system, including the water the chemicals are dissolved in.',
-            '**Open**: matter and energy cross the boundary. **Closed**: only energy. **Isolated**: neither.',
-            'A thermometer in the solution reads the temperature of the surroundings.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['system', '=', 'reactants + products'],
+            ['surroundings', '=', 'everything else'],
+            ['open', '·', 'closed', '·', 'isolated'],
+            ['thermometer', '→', 'reads the surroundings'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The chemical system is the substances that react, and the products they form.', show: 'sum.0' },
-        { say: 'The surroundings are everything else, including the water the chemicals are dissolved in.', show: 'sum.1' },
-        { say: 'An open system exchanges matter and energy, a closed system only energy, and an isolated system neither.', show: 'sum.2' },
-        { say: 'And a thermometer in the solution reads the surroundings. In part two, you will meet the two kinds of energy a system holds. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. The chemical system is the substances that react, and the products they form.', show: ['step', 'recap.0'] },
+        { say: 'The surroundings are everything else, including the water the chemicals are dissolved in.', show: 'recap.1' },
+        { say: 'An open system exchanges matter and energy, a closed system only energy, and an isolated system neither.', show: 'recap.2' },
+        { say: 'And a thermometer in the solution reads the surroundings.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the stove',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the stove', md: 'The flame is the system.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['propane + O₂', '→', { text: 'water warms', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the stove. The burning propane and oxygen are the chemical system, and the pot, the water and the air are its surroundings.', show: ['end', 'ans.0'] },
+        { say: 'Energy leaves the system and warms the surroundings, which is why the water boils. In part two, you will meet the two kinds of energy a system holds. See you there!' },
       ],
     },
   ],

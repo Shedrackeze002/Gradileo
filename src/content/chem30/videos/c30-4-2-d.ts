@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c30-4-2-d',
   lessonId: 'c30-4-2',
   title: 'The Equilibrium Constant, Part 4: Working Backwards from K',
+  style: 'paper',
   thumbnailTitle: 'Working Backwards from K',
   thumbnail: false,
   summary:
@@ -12,18 +13,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Equilibrium Focusing on Acid–Base Systems · Part 4', title: 'Working Backwards from K', subtitle: 'Square roots and a very small K' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Working backwards from K', md: 'K is known.', question: 'What will the flask hold?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['K', '+', 'start', '→', 'equilibrium?']] },
+      ],
       lines: [
-        { say: 'Once K C is known, it can predict what a flask will hold at equilibrium, before anyone measures it.', caption: 'Once Kc is known, it can predict what a flask will hold at equilibrium, before anyone measures it.', show: 'title' },
-        { say: 'In this part, you will solve for an unknown concentration in two kinds of problem with short algebra: a perfect square, and a very small K C.', caption: 'In this part, you will solve for an unknown concentration in two kinds of problem with short algebra: a perfect square, and a very small Kc.' },
+        { say: 'Once K C is known, it can predict what a flask will hold at equilibrium.', show: 'hook' },
+        { say: 'Nobody has to measure it first.', show: 'x' },
+        { say: 'How do you get from K C back to a concentration?', show: 'hook.question' },
+        { say: 'By the end of this part, you will solve for x in two kinds of problem.' },
       ],
     },
     {
       chapter: 'Back to the same K',
       layout: 'center',
-      main: [n2o4Stress('sr', 'more-n2o4', { seed: 15 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'back to the same K' }, n2o4Stress('sr', 'more-n2o4', { seed: 15 })],
       lines: [
-        { say: 'Here is a tube at equilibrium.', show: ['sr', 'sr.labels', 'sr.key', 'sr.tally'] },
+        { say: 'Here is a tube at equilibrium.', show: ['step', 'sr', 'sr.labels', 'sr.key', 'sr.tally'] },
         { say: 'Add more dinitrogen tetroxide, and the mixture shifts until the ratio is back to K.', caption: 'Add more N₂O₄, and the mixture shifts until the ratio is back to K.', play: 'sr.stress', focus: 'sr.tally' },
         { say: 'K stays fixed at a given temperature, so if we know K and some concentrations, we can work backwards to the rest.' },
       ],
@@ -31,7 +37,7 @@ const video: Explainer = {
     {
       chapter: 'A perfect square',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'a perfect square' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: '$0.500\\ \\text{mol/L}$ each of $\\ce{H2}$ and $\\ce{I2}$ go into an empty flask where $K_c = 49.0$ for $\\ce{H2(g) + I2(g) <=> 2HI(g)}$. Find $[\\ce{HI}]$.' },
         {
           kind: 'math',
@@ -41,7 +47,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Zero point five zero zero moles per litre each of hydrogen and iodine go into an empty flask, where K C is forty-nine point zero. What is the equilibrium concentration of hydrogen iodide?', caption: '0.500 mol/L each of hydrogen and iodine go into an empty flask, where Kc is 49.0. What is the equilibrium concentration of hydrogen iodide?', show: 'q' },
+        { say: 'Zero point five zero zero moles per litre each of hydrogen and iodine go into an empty flask, where K C is forty-nine point zero. What is the equilibrium concentration of hydrogen iodide?', caption: '0.500 mol/L each of hydrogen and iodine go into an empty flask, where Kc is 49.0. What is the equilibrium concentration of hydrogen iodide?', show: ['step', 'q'] },
         { say: 'From an ICE table, hydrogen and iodine each fall to zero point five zero zero minus x, and hydrogen iodide rises to two x.', caption: 'From an ICE table, hydrogen and iodine each fall to 0.500 − x, and hydrogen iodide rises to 2x.', show: 'm.0', focus: 'm.0' },
         { say: 'So forty-nine equals two x, all squared, over zero point five zero zero minus x, all squared. Top and bottom are both perfect squares.', caption: 'So 49.0 = (2x)² over (0.500 − x)². Top and bottom are both perfect squares.', show: 'm.1', focus: 'm.1' },
       ],
@@ -49,7 +55,7 @@ const video: Explainer = {
     {
       chapter: 'Taking square roots',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'taking square roots' },
         {
           kind: 'math',
           id: 'm',
@@ -64,7 +70,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Take the square root of both sides: seven equals two x over zero point five zero zero minus x.', caption: 'Take the square root of both sides: 7.00 = 2x over (0.500 − x).', show: 'm.0', focus: 'm.0' },
+        { say: 'Take the square root of both sides: seven equals two x over zero point five zero zero minus x.', caption: 'Take the square root of both sides: 7.00 = 2x over (0.500 − x).', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'Multiply out: two x equals three point five minus seven x. So nine x equals three point five, and x is zero point three eight eight nine.', caption: 'Multiply out: 2x = 3.50 − 7.00x. So 9.00x = 3.50, and x is 0.3889.', show: ['m.1', 'm.2'], focus: ['m.1', 'm.2'] },
         { say: 'Hydrogen iodide is two x: zero point seven seven eight moles per litre. Hydrogen and iodine are each zero point one one one.', caption: 'Hydrogen iodide is 2x: 0.778 mol/L. Hydrogen and iodine are each 0.111.', show: ['m.3', 'm.4'], focus: ['m.3', 'm.4'] },
       ],
@@ -72,7 +78,7 @@ const video: Explainer = {
     {
       chapter: 'A very small K',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'a very small K' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: '$0.500\\ \\text{mol/L}$ of $\\ce{COCl2}$ goes into an empty flask where $K_c = 8.0 \\times 10^{-7}$ for $\\ce{COCl2(g) <=> CO(g) + Cl2(g)}$. Find $[\\ce{CO}]$.' },
         {
           kind: 'math',
@@ -87,7 +93,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'When K C is tiny, so little reacts that the change x is negligible next to the starting concentration.', caption: 'When Kc is tiny, so little reacts that the change x is negligible next to the starting concentration.' },
+        { show: 'step', say: 'When K C is tiny, so little reacts that the change x is negligible next to the starting concentration.', caption: 'When Kc is tiny, so little reacts that the change x is negligible next to the starting concentration.' },
         { say: 'Take zero point five zero zero moles per litre of C O C L two, where K C is eight point zero times ten to the minus seven. Find the concentration of carbon monoxide.', caption: 'Take 0.500 mol/L of COCl₂, where Kc is 8.0 × 10⁻⁷. Find the concentration of carbon monoxide.', show: 'q' },
         { say: 'The ICE table gives zero point five zero zero minus x for C O C L two, and x each for carbon monoxide and chlorine.', caption: 'The ICE table gives 0.500 − x for COCl₂, and x each for carbon monoxide and chlorine.', show: 'm.0', focus: 'm.0' },
         { say: 'K C is tiny, so replace zero point five zero zero minus x by zero point five zero zero. Then x squared over zero point five zero zero equals eight point zero times ten to the minus seven.', caption: 'Kc is tiny, so replace 0.500 − x by 0.500. Then x² over 0.500 equals 8.0 × 10⁻⁷.', show: 'm.1', focus: 'm.1' },
@@ -114,24 +120,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Set up an ICE table with $x$, then solve the expression for $x$.',
-            'Both sides perfect squares: take the **square root** of both sides.',
-            'A very small $K_c$: replace $c - x$ by $c$, then **check** that $x$ really is tiny.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['ICE with x', '→', 'solve for x'],
+            ['perfect squares', '→', '√ both sides'],
+            ['tiny K', '→', 'x negligible', '·', { text: 'check', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. To work backwards, set up an ICE table with x, then solve the expression for x.', show: 'sum.0' },
-        { say: 'When both sides are perfect squares, take the square root of both sides.', show: 'sum.1' },
-        { say: 'When K C is very small, treat x as negligible next to the starting concentration, and check afterwards. That completes this lesson. Next, you will see how an equilibrium responds when its conditions change.', caption: 'When Kc is very small, treat x as negligible next to the starting concentration, and check afterwards. That completes this lesson. Next, you will see how an equilibrium responds when its conditions change.', show: 'sum.2' },
+        { say: 'So, to recap. To work backwards, set up an ICE table with x, then solve the expression for x.', show: ['step', 'recap.0'] },
+        { say: 'When both sides are perfect squares, take the square root of both sides.', show: 'recap.1' },
+        { say: 'When K C is very small, treat x as negligible next to the starting concentration, and check afterwards.', caption: 'When Kc is very small, treat x as negligible next to the starting concentration, and check afterwards.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the flask',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the flask', md: 'Solve for x.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['K', '→', 'x', '→', { text: 'concentrations', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the flask. We write the equilibrium row with x, put it into the expression, and solve.', show: ['end', 'ans.0'] },
+        { say: 'With x found, every concentration in the flask is known before it is measured. That completes this lesson. Next, you will see how an equilibrium responds when its conditions change.' },
       ],
     },
   ],

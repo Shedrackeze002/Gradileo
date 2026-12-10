@@ -27,6 +27,7 @@ const video: Explainer = {
   id: 'c10-2-4',
   lessonId: 'c10-2-4',
   title: 'The Periodic Table, Part 1: Groups and Periods',
+  style: 'paper',
   thumbnailTitle: 'Groups and Periods',
   thumbnail: 'pt',
   summary:
@@ -34,31 +35,28 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Atoms and the Periodic Table · Part 1', title: 'Groups and Periods', subtitle: 'Reading the periodic table' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'The periodic table', md: 'In 1869 Mendeleev left gaps in his table.', question: 'How did he know something was missing?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['1869', '·', 'cards', '·', 'gaps']] },
+      ],
       lines: [
-        {
-          say: 'In eighteen sixty-nine, the chemist Dmitri Mendeleev wrote the known elements on cards, and laid them out in rows, with similar elements under one another.',
-          caption: 'In 1869, the chemist Dmitri Mendeleev wrote the known elements on cards, and laid them out in rows, with similar elements under one another.',
-          show: 'title',
-        },
-        {
-          say: 'He left gaps for elements nobody had found. When germanium was discovered in eighteen eighty-six, it matched his predictions remarkably well.',
-          caption: 'He left gaps for elements nobody had found. When germanium was discovered in 1886, it matched his predictions remarkably well.',
-        },
-        { say: 'His arrangement grew into the modern periodic table. In this part, you will learn to read it. Then you will see why it works, and sort the elements into metals, non-metals and metalloids.' },
+        { say: 'In eighteen sixty-nine, the chemist Dmitri Mendeleev wrote the known elements on cards, and laid them out in rows, with similar elements under one another.', show: 'hook' },
+        { say: 'Where the pattern did not fit, he left gaps.', show: 'x' },
+        { say: 'Years later, elements were found to fill them, among them germanium. So how did he know something was missing?', show: 'hook.question' },
+        { say: 'By the end of this part, you will know how the periodic table is laid out, and how to read an element’s group and period.' },
       ],
     },
     {
       chapter: 'Groups and periods',
       layout: 'split',
       leftWidth: 640,
-      left: [table()],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'groups and periods' }, table()],
       right: [
         { kind: 'callout', id: 'g', tone: 'definition', title: 'Group', md: 'A vertical **column**, numbered from $1$ on the left to $18$ on the right.' },
         { kind: 'callout', id: 'p', tone: 'definition', title: 'Period', md: 'A horizontal **row**, numbered from $1$ at the top to $7$ at the bottom.' },
       ],
       lines: [
-        { say: 'The modern periodic table lists the elements in order of atomic number: hydrogen is one, helium is two, and so on.', show: 'pt.table' },
+        { say: 'The modern periodic table lists the elements in order of atomic number: hydrogen is one, helium is two, and so on.', show: ['step', 'pt.table'] },
         { say: 'The order runs across each row from left to right, then on to the start of the next row, like the words on a page.' },
         { say: 'A group is a vertical column. The groups are numbered from one on the left to eighteen on the right.', show: ['g', 'pt.g17'] },
         { say: 'A period is a horizontal row, numbered from one at the top to seven at the bottom. This table shows only the main groups of the first four periods.', show: ['p', 'pt.p4'] },
@@ -67,9 +65,9 @@ const video: Explainer = {
     {
       chapter: 'Across a period, up close',
       layout: 'center',
-      main: [periodTwo('p2')],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'across a period, up close' }, periodTwo('p2')],
       lines: [
-        { say: 'Here is period two, up close: eight atoms, from lithium, atomic number three, to neon, atomic number ten.', show: ['p2', 'p2.labels'] },
+        { say: 'Here is period two, up close: eight atoms, from lithium, atomic number three, to neon, atomic number ten.', show: ['step', 'p2', 'p2.labels'] },
         { say: 'Watch their electrons arrive. Each atom along the row has one more proton, and so one more electron, than the one before it.', play: 'p2.fill', show: 'p2.arrangement' },
         { say: 'That is the order of the table: across a period, the atomic number goes up by one at every step.' },
       ],
@@ -78,7 +76,7 @@ const video: Explainer = {
       chapter: 'Reading the table',
       layout: 'split',
       leftWidth: 640,
-      left: [table()],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'reading the table' }, table()],
       right: [
         {
           kind: 'bullets',
@@ -87,7 +85,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'To find an element’s group, read the number at the top of its column. To find its period, read the number at the start of its row.', show: 'pt.table' },
+        { say: 'To find an element’s group, read the number at the top of its column. To find its period, read the number at the start of its row.', show: ['step', 'pt.table'] },
         { say: 'Bromine is in group seventeen and period four.', show: ['pt.br', 'b.0'], focus: 'b.0' },
         { say: 'Phosphorus is in the column headed fifteen, and the row for period three: group fifteen, period three.', show: ['pt.p', 'b.1'], focus: 'b.1' },
         { say: 'Which element is in group two, period four? Go down the column for group two to the row for period four: calcium.', show: ['pt.ca', 'b.2'], focus: 'b.2' },
@@ -96,11 +94,11 @@ const video: Explainer = {
     {
       chapter: 'Groups go down, periods go across',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'groups go down, periods go across' },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Groups go down, periods go across', md: 'A **period** runs across like a line of writing; a **group** goes down like a column. Sodium is in group $1$, period $3$: the first column and the third row.' },
       ],
       lines: [
-        { say: 'It is easy to mix the two up. A period runs across the page like a line of writing, while a group goes down like a column.', show: 'oops' },
+        { say: 'It is easy to mix the two up. A period runs across the page like a line of writing, while a group goes down like a column.', show: ['step', 'oops'] },
         { say: 'Sodium is in group one and period three: the first column and the third row. Swap the numbers and you would look in group three, period one, where there is no element at all.' },
       ],
     },
@@ -123,24 +121,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The periodic table lists the elements in order of **atomic number**.',
-            'A **group** is a column, numbered $1$ to $18$; a **period** is a row, numbered $1$ to $7$.',
-            'Read the group at the top of the column and the period at the start of the row.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['order', '→', 'atomic number'],
+            ['group', '→', 'column 1–18', '·', 'period', '→', 'row 1–7'],
+            ['group', '→', 'top', '·', 'period', '→', { text: 'start of the row', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The periodic table lists the elements in order of atomic number.', show: 'sum.0' },
-        { say: 'A group is a column, numbered one to eighteen, and a period is a row, numbered one to seven.', show: 'sum.1' },
-        { say: 'Read the group at the top of the column, and the period at the start of the row. In part two, you will see why elements in a group are alike. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. The periodic table lists the elements in order of atomic number.', show: ['step', 'recap.0'] },
+        { say: 'A group is a column, numbered one to eighteen, and a period is a row, numbered one to seven.', show: 'recap.1' },
+        { say: 'Read the group at the top of the column, and the period at the start of the row.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the gaps',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the gaps', md: 'The pattern of properties had holes in it.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['gap', '→', 'predicted', '→', { text: 'germanium, 1886', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the gaps. Mendeleev trusted the pattern. When the next known element did not match the column below, he left a space for one that had not been found.', show: ['end', 'ans.0'] },
+        { say: 'He even predicted the missing element’s properties, and when germanium was discovered in eighteen eighty-six, it matched them closely. In part two, you will see why elements in a group are alike. See you there!' },
       ],
     },
   ],

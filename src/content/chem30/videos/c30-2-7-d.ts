@@ -46,6 +46,7 @@ const video: Explainer = {
   id: 'c30-2-7-d',
   lessonId: 'c30-2-7',
   title: 'Standard Cell Potentials, Part 4: Potentials and Spontaneity',
+  style: 'paper',
   thumbnailTitle: 'Potentials and Spontaneity',
   thumbnail: 's',
   summary:
@@ -53,18 +54,23 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 4', title: 'Potentials and Spontaneity', subtitle: 'The sign says it all' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Spontaneity from potentials', md: 'Copper in acid, permanganate and chloride.', question: 'Will they react?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['Cu + HCl', '?', '·', 'MnO₄⁻ + Cl⁻', '?']] },
+      ],
       lines: [
-        { say: 'Does copper dissolve in hydrochloric acid? Can permanganate attack chloride ions? A cell potential answers both questions, even when no cell is ever built.', show: 'title' },
-        { say: 'In this part, you will use the sign of a potential to decide whether a redox reaction is spontaneous.' },
+        { say: 'Does copper dissolve in hydrochloric acid?', show: 'hook' },
+        { say: 'Can permanganate attack chloride ions?', show: 'x' },
+        { say: 'Can one number answer both, without building a cell?', show: 'hook.question' },
+        { say: 'By the end of this part, you will use the sign of a potential to decide whether a redox reaction is spontaneous.' },
       ],
     },
     {
       chapter: 'Which way does it go?',
       layout: 'center',
-      main: [displacement('dp', { seed: 3 })],
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'which way does it go?' }, displacement('dp', { seed: 3 })],
       lines: [
-        { say: 'Here is iron in copper two sulfate solution on the left, and copper in iron two sulfate solution on the right.', caption: 'Here is iron in copper(II) sulfate solution on the left, and copper in iron(II) sulfate solution on the right.', show: ['dp', 'dp.labels', 'dp.key'] },
+        { say: 'Here is iron in copper two sulfate solution on the left, and copper in iron two sulfate solution on the right.', caption: 'Here is iron in copper(II) sulfate solution on the left, and copper in iron(II) sulfate solution on the right.', show: ['step', 'dp', 'dp.labels', 'dp.key'] },
         { say: 'Only the left one reacts.', show: 'dp.tally', play: 'dp.go' },
         { say: 'Written as a cell, the left reaction has a positive potential, and it happens by itself. The reverse has a negative one, and it does not.' },
       ],
@@ -72,7 +78,7 @@ const video: Explainer = {
     {
       chapter: 'Any reaction as a cell',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'any reaction as a cell' },
         {
           kind: 'text',
           id: 't',
@@ -89,7 +95,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Any redox reaction can be treated as a cell, whether or not anyone builds one. For the reaction as written, the species reduced is at the cathode, and the species oxidised is at the anode.', show: 't' },
+        { say: 'Any redox reaction can be treated as a cell, whether or not anyone builds one. For the reaction as written, the species reduced is at the cathode, and the species oxidised is at the anode.', show: ['step', 't'] },
         { say: 'A redox reaction is spontaneous when its E naught is positive.', show: 'def' },
         { say: 'When E naught is negative, the reaction is non-spontaneous. Its reverse is the spontaneous one, and it runs only if energy is supplied, as in the electrolytic cells of the next lesson.' },
         { say: 'This is the rule you already know, in numbers. An oxidising agent above the reducing agent in the table means a higher cathode potential, and a positive difference.' },
@@ -99,7 +105,7 @@ const video: Explainer = {
       chapter: 'Copper in acid',
       layout: 'split',
       leftWidth: 520,
-      left: [copper],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'copper in acid' }, copper],
       right: [
         {
           kind: 'text',
@@ -117,7 +123,7 @@ const video: Explainer = {
         { kind: 'text', id: 'v', size: 'md', md: 'Negative, so **non-spontaneous**: copper does not dissolve in acids such as hydrochloric acid.' },
       ],
       lines: [
-        { say: 'Is the reaction of copper with hydrogen ions spontaneous? As written, hydrogen ions are reduced, so they are at the cathode, and copper is oxidised at the anode.', show: ['q', 'm.0', 's.axis', 's.cu', 's.h'], focus: 'm.0' },
+        { say: 'Is the reaction of copper with hydrogen ions spontaneous? As written, hydrogen ions are reduced, so they are at the cathode, and copper is oxidised at the anode.', show: ['step', 'q', 'm.0', 's.axis', 's.cu', 's.h'], focus: 'm.0' },
         { say: 'Zero point zero zero, minus plus zero point three four, is negative zero point three four volts. On the scale, the cathode is below the anode.', show: ['m.1', 'm.2', 's.e'], focus: ['m.2', 's.e'] },
         { say: 'The potential is negative, so the reaction is non-spontaneous. Copper does not dissolve in acids such as hydrochloric acid.', show: 'v' },
       ],
@@ -126,7 +132,7 @@ const video: Explainer = {
       chapter: 'Permanganate and chloride',
       layout: 'split',
       leftWidth: 520,
-      left: [chlorine],
+      left: [{ kind: 'step', id: 'step', n: 4, label: 'permanganate and chloride' }, chlorine],
       right: [
         {
           kind: 'math',
@@ -144,7 +150,7 @@ const video: Explainer = {
         { kind: 'text', id: 'v', size: 'md', md: 'Positive, so **spontaneous**: permanganate titrations are acidified with sulfuric acid, not hydrochloric acid.' },
       ],
       lines: [
-        { say: 'Now permanganate and chloride ions, in acid. Permanganate is reduced, at plus one point five one volts, and chloride ions are oxidised, at plus one point three six volts.', show: ['m.0', 'm.1', 'm.2', 's.axis', 's.mn', 's.cl'], focus: 'm.2' },
+        { say: 'Now permanganate and chloride ions, in acid. Permanganate is reduced, at plus one point five one volts, and chloride ions are oxidised, at plus one point three six volts.', show: ['step', 'm.0', 'm.1', 'm.2', 's.axis', 's.mn', 's.cl'], focus: 'm.2' },
         { say: 'Plus one point five one, minus plus one point three six, is plus zero point one five volts. This time the cathode is above the anode.', show: ['m.3', 'm.4', 's.e'], focus: ['m.4', 's.e'] },
         { say: 'The potential is positive, so the reaction is spontaneous. That is why permanganate titrations are acidified with sulfuric acid, not hydrochloric acid.', show: 'v' },
       ],
@@ -152,7 +158,7 @@ const video: Explainer = {
     {
       chapter: 'Not standard conditions',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'not standard conditions' },
         {
           kind: 'callout',
           id: 'note',
@@ -162,7 +168,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'One last note. Real cells rarely run at standard conditions.', show: 'note' },
+        { say: 'One last note. Real cells rarely run at standard conditions.', show: ['step', 'note'] },
         { say: 'As a battery is used, the concentrations in it change, and its voltage slowly falls. Standard potentials describe the start, with every solution at one point zero moles per litre.' },
       ],
     },
@@ -194,24 +200,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'For a reaction as written, $E^\\circ = E^\\circ_\\text{cathode} - E^\\circ_\\text{anode}$, with the species reduced at the cathode.',
-            '**Positive**: spontaneous. **Negative**: non-spontaneous; it runs only with energy supplied.',
-            'Standard potentials describe the start, with every solution at $1.0\\ \\text{mol/L}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['E°', '=', 'cathode − anode', '·', 'as written'],
+            ['+', '→', 'spontaneous', '·', '−', '→', 'needs energy'],
+            ['standard E°', '→', { text: 'the start', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. For a reaction as written, E naught is the cathode potential minus the anode potential, with the species reduced at the cathode.', show: 'sum.0' },
-        { say: 'A positive potential means spontaneous. A negative one means non-spontaneous: the reaction runs only with energy supplied.', show: 'sum.1' },
-        { say: 'And standard potentials describe the start, at one point zero moles per litre. That completes this lesson. Next, you will use electricity to drive reactions that are not spontaneous. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. For a reaction as written, E naught is the cathode potential minus the anode potential, with the species reduced at the cathode.', show: ['step', 'recap.0'] },
+        { say: 'A positive potential means spontaneous. A negative one means non-spontaneous: the reaction runs only with energy supplied.', show: 'recap.1' },
+        { say: 'And standard potentials describe the start, at one point zero moles per litre.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the two questions',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two questions', md: 'One sign each.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['Cu + H⁺', '→', 'E° < 0'], ['MnO₄⁻ + Cl⁻', '→', { text: 'E° > 0', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the two questions. Copper in acid gives a negative potential, so copper does not dissolve.', show: ['end', 'ans.0'] },
+        { say: 'Permanganate and chloride give a positive one, so permanganate does attack chloride, which is why it is acidified with sulfuric acid instead. That completes this lesson. Next, you will use electricity to drive reactions that are not spontaneous. See you there!', show: 'ans.1' },
       ],
     },
   ],

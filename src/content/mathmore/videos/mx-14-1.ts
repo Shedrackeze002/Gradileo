@@ -4,25 +4,31 @@ const video: Explainer = {
   id: 'mx-14-1',
   lessonId: 'mx-14-1',
   title: 'Sampling Methods',
+  style: 'paper',
   thumbnail: 't',
   summary: 'A sample is part of a population, and a sampling frame is a list of the population. Simple random, systematic and stratified sampling are random; quota and opportunity sampling are not, so they are quick but can be biased. In a stratified sample each group gives the same fraction: 120 and 80 students give 15 and 10 in a sample of 25. A systematic sample of n from N uses the interval N ÷ n.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Statistics: Sampling, Data and the Binomial Distribution', title: 'Sampling Methods', subtitle: 'Choosing who to ask' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Sampling methods', md: 'What do 1,200 students think of the new timetable?', question: 'Which students should we ask?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['ask everyone', '→', 'too slow', '·', 'ask a sample', '→', 'quick']] },
+      ],
       lines: [
-        { say: 'A school wants to know what its one thousand two hundred students think of the new timetable, but asking everyone takes too long.', caption: 'A school wants to know what its 1,200 students think of the new timetable, but asking everyone takes too long.', show: 'title' },
-        { say: 'Asking a sample is quicker, and the way the sample is chosen decides whether its answers can be trusted. In this video, you will meet five ways to choose a sample, and see how to share a sample fairly between groups.' },
+        { say: 'A school wants to know what its one thousand two hundred students think of the new timetable.', show: 'hook' },
+        { say: 'Asking everyone would take far too long, so it will ask a sample.', show: 'x' },
+        { say: 'But a sample of only the students in the library, or only the oldest ones, could give a very misleading answer. So which students should we ask?', show: 'hook.question' },
+        { say: 'By the end of this video, you will know five ways to choose a sample, and how to share a sample fairly between groups.' },
       ],
     },
     {
       chapter: 'Populations and samples',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'populations and samples' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Population, sample, sampling frame', md: 'The **population** is everyone or everything we want to know about. A **sample** is the part we collect data from. A **sampling frame** is a list of the population that a sample can be chosen from.' },
       ],
       lines: [
-        { say: 'The population is the whole set of people or items we want to know about: here, all the students in the school.', show: 'def' },
+        { say: 'The population is the whole set of people or items we want to know about: here, all the students in the school.', show: ['step', 'def'] },
         { say: 'A sample is the part of the population that we actually collect data from.' },
         { say: 'And a sampling frame is a list of the members of the population, such as the school register, that we can choose a sample from.' },
       ],
@@ -30,7 +36,7 @@ const video: Explainer = {
     {
       chapter: 'Five methods',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'five methods' },
         {
           kind: 'table',
           id: 't',
@@ -45,7 +51,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'In a simple random sample, every member is numbered, and numbers are chosen at random, so everyone has the same chance of being picked.', show: 't.0', focus: 't.0' },
+        { say: 'In a simple random sample, every member is numbered, and numbers are chosen at random, so everyone has the same chance of being picked.', show: ['step', 't.0'], focus: 't.0' },
         { say: 'In a systematic sample, we take every k-th member of an ordered list, starting from a random place.', show: 't.1', focus: 't.1' },
         { say: 'In a stratified sample, the population is split into groups, called strata, and members are chosen at random from each group, in proportion to its size.', show: 't.2', focus: 't.2' },
         { say: 'These three are random, and they need a sampling frame. The last two are not random.', focus: ['t.0', 't.1', 't.2'] },
@@ -56,13 +62,13 @@ const video: Explainer = {
     {
       chapter: 'A stratified sample',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a stratified sample' },
         { kind: 'text', id: 'q', md: 'A sixth form has $120$ students in Year 12 and $80$ in Year 13. A stratified sample of $25$ is taken.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['120 + 80 = 200', '\\text{Year 12: } \\tfrac{120}{200} \\times 25 = 15', '\\text{Year 13: } \\tfrac{80}{200} \\times 25 = 10'] },
         { kind: 'callout', id: 'sys', tone: 'key', title: 'Systematic sampling', md: 'For $n$ from a list of $N$, the interval is $k = \\dfrac{N}{n}$. Start at random among the first $k$.' },
       ],
       lines: [
-        { say: 'In a stratified sample, each group gives the same fraction of its members. A sixth form has one hundred twenty students in Year twelve and eighty in Year thirteen. A stratified sample of twenty five is taken. How many come from each year?', show: 'q' },
+        { say: 'In a stratified sample, each group gives the same fraction of its members. A sixth form has one hundred twenty students in Year twelve and eighty in Year thirteen. A stratified sample of twenty five is taken. How many come from each year?', show: ['step', 'q'] },
         { say: 'The population is two hundred.', show: 'm.0', focus: 'm.0' },
         { say: 'Year twelve is one hundred twenty out of two hundred of the population, so it gives one hundred twenty over two hundred of the sample: fifteen students.', show: 'm.1', focus: 'm.1' },
         { say: 'Year thirteen gives eighty over two hundred times twenty five, which is ten. Check: fifteen and ten make twenty five.', show: 'm.2', focus: 'm.2' },
@@ -88,21 +94,40 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: ['A sample is part of a population; a sampling frame is a list of it.', 'Simple random, systematic and stratified samples are random.', 'Quota and opportunity samples are quick, but can be biased.', 'Stratified: $\\dfrac{\\text{group size}}{\\text{population}} \\times$ sample size.'],
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['sample', '⊂', 'population', '·', 'sampling frame', '=', 'a list'],
+            ['random', '·', 'systematic', '·', 'stratified', '→', 'need a frame'],
+            ['quota', '·', 'opportunity', '→', 'quick, but can be biased'],
+            ['stratified', '→', { text: 'each group gives its share', on: true }],
+          ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A sample is part of a population, and a sampling frame is a list of the population.', show: 'sum.0' },
-        { say: 'Simple random, systematic and stratified sampling are random, and need a sampling frame.', show: 'sum.1' },
-        { say: 'Quota and opportunity sampling are quick and cheap, but can be biased.', show: 'sum.2' },
-        { say: 'And in a stratified sample, each group gives its share of the sample. In the next lesson, we measure spread with the variance and standard deviation. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. A sample is part of a population, and a sampling frame is a list of the population.', show: ['step', 'recap.0'] },
+        { say: 'Simple random, systematic and stratified sampling are random, and need a sampling frame.', show: 'recap.1' },
+        { say: 'Quota and opportunity sampling are quick and cheap, but can be biased.', show: 'recap.2' },
+        { say: 'And in a stratified sample, each group gives its share of the sample.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the timetable',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the timetable', md: 'Each year group gives its fair share.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['240 of 1200', '=', '⅕', '→', '⅕ of 60', '=', { text: '12 students', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the timetable. A stratified sample makes sure that every year group is heard, in proportion to its size.', show: ['end', 'ans.0'] },
+        { say: 'For a sample of sixty, a year group of two hundred and forty students is one fifth of the school, so it gives one fifth of the sample, twelve students.' },
+        { say: 'Those twelve are then chosen at random from the year group, so nobody picks only their friends. In the next lesson, we measure spread with the variance and standard deviation. See you there!' },
       ],
     },
   ],

@@ -31,6 +31,7 @@ const video: Explainer = {
   id: 'c20-1-1',
   lessonId: 'c20-1-1',
   title: 'Atoms, Ions and the Periodic Table, Part 1: Inside an Atom',
+  style: 'paper',
   thumbnailTitle: 'Inside an Atom',
   thumbnail: 'c',
   summary:
@@ -38,17 +39,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'The Diversity of Matter and Chemical Bonding · Part 1', title: 'Inside an Atom', subtitle: 'Protons, neutrons, electrons and isotopes' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Inside the atom', md: 'Chlorine-35 and chlorine-37.', question: 'How can one element have two masses?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['³⁵Cl', '·', '³⁷Cl']] },
+      ],
       lines: [
-        { say: 'Everything around you, the air, the water you drink and your own body, is built from atoms, of more than a hundred kinds called elements.', show: 'title' },
-        { say: 'This lesson looks inside an atom. This first part counts its protons, neutrons and electrons. The later parts find valence electrons, and show how atoms become ions.' },
+        { say: 'Everything around you, the air, the water you drink and your own body, is built from atoms.', show: 'hook' },
+        { say: 'Chlorine comes as chlorine-thirty-five and chlorine-thirty-seven.', show: 'x' },
+        { say: 'Both are chlorine, and both react the same way. So how can one element have two different masses?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to count the protons, neutrons and electrons in any atom, and explain isotopes.' },
       ],
     },
     {
       chapter: 'Three particles',
       layout: 'split',
       leftWidth: 480,
-      left: [carbon],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'three particles' }, carbon],
       right: [
         {
           kind: 'table',
@@ -62,7 +68,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'An atom has a tiny, dense nucleus at its centre, surrounded by electrons. Here is a carbon atom.', show: ['c', 'c.labels'] },
+        { say: 'An atom has a tiny, dense nucleus at its centre, surrounded by electrons. Here is a carbon atom.', show: ['step', 'c', 'c.labels'] },
         { say: 'A proton has a charge of plus one and a relative mass of one. It sits in the nucleus.', show: 't.0', focus: ['t.0', 'c'] },
         { say: 'A neutron has no charge, and also a relative mass of one. It is in the nucleus too.', show: 't.1', focus: ['t.1', 'c'] },
         { say: 'An electron has a charge of minus one, and moves around the nucleus in energy levels.', show: ['t.2', 'c.arrangement'], focus: ['t.2', 'c'] },
@@ -72,13 +78,13 @@ const video: Explainer = {
     {
       chapter: 'Atomic number and mass number',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'atomic number and mass number' },
         { kind: 'callout', id: 'an', tone: 'definition', title: 'Atomic number', md: 'The number of **protons** in the nucleus. It identifies the element: every carbon atom has $6$ protons, and any atom with $6$ protons is carbon.' },
         { kind: 'callout', id: 'mn', tone: 'definition', title: 'Mass number', md: 'The number of **protons** plus the number of **neutrons** in the nucleus.' },
         { kind: 'math', id: 'm', size: 'md', lines: ['\\text{neutral atom: electrons} = \\text{protons} = \\text{atomic number}', '\\text{neutrons} = \\text{mass number} - \\text{atomic number}'] },
       ],
       lines: [
-        { say: 'The atomic number is the number of protons in the nucleus, and it identifies the element. Every carbon atom has six protons, and any atom with six protons is carbon.', show: 'an' },
+        { say: 'The atomic number is the number of protons in the nucleus, and it identifies the element. Every carbon atom has six protons, and any atom with six protons is carbon.', show: ['step', 'an'] },
         { say: 'A neutral atom has no overall charge, so its electrons balance its protons. The electrons equal the protons, which equal the atomic number.', show: 'm.0', focus: 'm.0' },
         { say: 'The mass number is the protons plus the neutrons. So the neutrons are the mass number minus the atomic number.', show: ['mn', 'm.1'], focus: 'm.1' },
       ],
@@ -86,12 +92,12 @@ const video: Explainer = {
     {
       chapter: 'Isotopes',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'isotopes' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Isotopes', md: 'Atoms of the same element (the same number of protons) with different numbers of neutrons, and so different mass numbers.' },
         chlorine,
       ],
       lines: [
-        { say: 'Isotopes are atoms of the same element, with the same number of protons, but different numbers of neutrons, and so different mass numbers.', show: 'def' },
+        { say: 'Isotopes are atoms of the same element, with the same number of protons, but different numbers of neutrons, and so different mass numbers.', show: ['step', 'def'] },
         { say: 'An isotope is written as its name and mass number, such as chlorine-35, or as its symbol, with the mass number at the top left and the atomic number at the bottom left.', show: ['cl.a-name', 'cl.b-name'] },
         { say: 'Chlorine-35 has thirty-five minus seventeen, which is eighteen neutrons. Chlorine-37 has twenty.', show: ['cl.a-nucleus', 'cl.b-nucleus', 'cl.a-n', 'cl.b-n'], focus: ['cl.a-nucleus', 'cl.b-nucleus', 'cl.a-n', 'cl.b-n'] },
         { say: 'Both have seventeen protons and seventeen electrons, so both are chlorine, and both react in the same way.', show: ['cl.a-shell-1', 'cl.a-shell-2', 'cl.a-shell-3', 'cl.b-shell-1', 'cl.b-shell-2', 'cl.b-shell-3'], focus: 'cl' },
@@ -100,13 +106,13 @@ const video: Explainer = {
     {
       chapter: 'Counting particles',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'counting particles' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'How many protons, neutrons and electrons are in a neutral atom of $\\ce{^{56}_{26}Fe}$?' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\text{protons} = 26', '\\text{neutrons} = 56 - 26 = 30', '\\text{electrons} = \\text{protons} = 26'] },
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'Mass number is not the atomic mass', md: 'The table’s atomic mass (about $35.5$ for chlorine) is an average over all the isotopes. To count neutrons, use the **mass number** of the isotope in the question.' },
       ],
       lines: [
-        { say: 'How many protons, neutrons and electrons are in a neutral atom of iron, with mass number fifty-six and atomic number twenty-six?', show: 'q' },
+        { say: 'How many protons, neutrons and electrons are in a neutral atom of iron, with mass number fifty-six and atomic number twenty-six?', show: ['step', 'q'] },
         { say: 'The bottom number, the atomic number, gives twenty-six protons.', show: 'm.0', focus: 'm.0' },
         { say: 'The top number is the mass number. The neutrons are fifty-six minus twenty-six: thirty.', show: 'm.1', focus: 'm.1' },
         { say: 'The atom is neutral, so it has twenty-six electrons.', show: 'm.2', focus: 'm.2' },
@@ -132,26 +138,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Protons ($+1$) and neutrons ($0$) are in the nucleus; electrons ($-1$) move around it.',
-            '**Atomic number** = protons; in a neutral atom, electrons = protons.',
-            'Neutrons = **mass number** − atomic number.',
-            '**Isotopes** have the same number of protons but different numbers of neutrons.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['nucleus', '→', 'protons + neutrons', '·', 'electrons', '→', 'around it'],
+            ['atomic number', '=', 'protons', '=', 'electrons'],
+            ['neutrons', '=', 'mass number − atomic number'],
+            ['isotopes', '→', 'same protons', '·', { text: 'different neutrons', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Protons and neutrons are in the nucleus, and electrons move around it.', show: 'sum.0' },
-        { say: 'The atomic number is the number of protons, and a neutral atom has as many electrons as protons.', show: 'sum.1' },
-        { say: 'The neutrons are the mass number minus the atomic number.', show: 'sum.2' },
-        { say: 'Isotopes have the same protons but different neutrons. In part two, you will find an atom’s valence electrons from the periodic table. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Protons and neutrons are in the nucleus, and electrons move around it.', show: ['step', 'recap.0'] },
+        { say: 'The atomic number is the number of protons, and a neutral atom has as many electrons as protons.', show: 'recap.1' },
+        { say: 'The neutrons are the mass number minus the atomic number.', show: 'recap.2' },
+        { say: 'Isotopes have the same protons but different neutrons.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to chlorine',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to chlorine', md: 'The difference is in the neutrons.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['35 − 17', '=', '18 n', '·', '37 − 17', '=', { text: '20 n', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to chlorine. Both atoms have seventeen protons, which is what makes them chlorine.', show: ['end', 'ans.0'] },
+        { say: 'Chlorine-thirty-five has eighteen neutrons and chlorine-thirty-seven has twenty. They are isotopes, with the same protons and electrons, so they react the same way. In part two, you will find an atom’s valence electrons from the periodic table. See you there!' },
       ],
     },
   ],

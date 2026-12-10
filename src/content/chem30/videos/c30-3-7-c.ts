@@ -5,6 +5,7 @@ const video: Explainer = {
   id: 'c30-3-7-c',
   lessonId: 'c30-3-7',
   title: 'Fossil Fuels and Combustion, Part 3: Combustion Equations',
+  style: 'paper',
   thumbnailTitle: 'Combustion Equations',
   thumbnail: false,
   summary:
@@ -12,21 +13,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 3', title: 'Combustion Equations', subtitle: 'Carbon, then hydrogen, then oxygen' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Combustion', md: 'Blue flame or yellow flame.', question: 'What is the difference?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['blue', '→', 'clean', '·', 'yellow', '→', 'soot']] },
+      ],
       lines: [
-        { say: 'A fuel that burns with a clean blue flame is getting plenty of oxygen. A yellow, smoky flame that leaves soot is not.', show: 'title' },
-        { say: 'In this part, you will write balanced equations for the complete and incomplete combustion of hydrocarbons and alcohols.' },
+        { say: 'A fuel that burns with a clean blue flame is getting plenty of oxygen.', show: 'hook' },
+        { say: 'A yellow, smoky flame that leaves soot is not.', show: 'x' },
+        { say: 'What do the two flames make?', show: 'hook.question' },
+        { say: 'By the end of this part, you will balance complete and incomplete combustion.' },
       ],
     },
     {
       chapter: 'Complete and incomplete',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'complete and incomplete' },
         { kind: 'callout', id: 'full', tone: 'definition', title: 'Complete combustion', md: 'The fuel burns in **plenty of oxygen**. Every carbon atom ends up in carbon dioxide, and every hydrogen atom in water: fuel + oxygen → carbon dioxide + water.' },
         { kind: 'callout', id: 'part', tone: 'definition', title: 'Incomplete combustion', md: 'There is **not enough oxygen**. Some carbon ends up as carbon monoxide, $\\ce{CO}$, or as carbon itself, $\\ce{C}$ (soot). The flame is yellow and smoky, and less energy is released.' },
       ],
       lines: [
-        { say: 'In complete combustion, a fuel burns in plenty of oxygen. Every carbon atom ends up in carbon dioxide, and every hydrogen atom in water.', show: 'full' },
+        { say: 'In complete combustion, a fuel burns in plenty of oxygen. Every carbon atom ends up in carbon dioxide, and every hydrogen atom in water.', show: ['step', 'full'] },
         { say: 'In incomplete combustion, there is not enough oxygen. Some carbon ends up as carbon monoxide, or as carbon itself, which is soot.', show: 'part' },
         { say: 'The flame is yellow and smoky, and less energy is released.' },
       ],
@@ -34,16 +40,16 @@ const video: Explainer = {
     {
       chapter: 'Complete combustion, up close',
       layout: 'center',
-      main: [methaneBurning('mb', 420)],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'complete combustion, up close' }, methaneBurning('mb', 420)],
       lines: [
-        { say: 'Here is complete combustion up close, with the simplest fuel, methane, and two oxygen molecules.', show: 'mb' },
+        { say: 'Here is complete combustion up close, with the simplest fuel, methane, and two oxygen molecules.', show: ['step', 'mb'] },
         { say: 'Every bond breaks, and the atoms join up again. The carbon atom ends up in carbon dioxide, and the four hydrogen atoms in two water molecules.', play: 'mb.burn' },
       ],
     },
     {
       chapter: 'Burning octane',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'burning octane' },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Balancing a combustion equation', md: 'Balance **carbon** first, then **hydrogen**, and **oxygen** last. If oxygen needs half a molecule, double every coefficient.' },
         {
           kind: 'math',
@@ -58,7 +64,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'To balance a combustion equation, balance the carbon first, then the hydrogen, and the oxygen last.', show: 'tip' },
+        { say: 'To balance a combustion equation, balance the carbon first, then the hydrogen, and the oxygen last.', show: ['step', 'tip'] },
         { say: 'Take the complete combustion of octane. Eight carbon atoms make eight carbon dioxide molecules, and eighteen hydrogen atoms make nine water molecules.', show: ['m.0', 'm.1'], focus: 'm.1' },
         { say: 'Now count the oxygen on the right: eight times two, plus nine, is twenty-five atoms. That needs twelve and a half oxygen molecules.', show: 'm.2', focus: 'm.2' },
         { say: 'There is no such thing as half a molecule, so double everything: two octane and twenty-five oxygen give sixteen carbon dioxide and eighteen water.', show: 'm.3', focus: 'm.3' },
@@ -67,7 +73,7 @@ const video: Explainer = {
     {
       chapter: 'Burning an alcohol',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'burning an alcohol' },
         {
           kind: 'math',
           id: 'm',
@@ -82,7 +88,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'The oxygen in an alcohol', md: 'Forgetting the O in the alcohol gives too much $\\ce{O2}$: $3\\tfrac{1}{2}\\ \\ce{O2}$ would put 8 oxygen atoms on the left and only 7 on the right.' },
       ],
       lines: [
-        { say: 'Alcohols burn too. Balance the complete combustion of ethanol.', show: 'm.0' },
+        { say: 'Alcohols burn too. Balance the complete combustion of ethanol.', show: ['step', 'm.0'] },
         { say: 'Carbon: two carbon dioxide. Hydrogen: six atoms in all, counting the one in the O H group, so three water.', caption: 'Carbon: two carbon dioxide. Hydrogen: six atoms in all, counting the one in the OH group, so three water.', show: 'm.1', focus: 'm.1' },
         { say: 'Oxygen on the right: two times two, plus three, is seven atoms. Ethanol already brings one of them, so oxygen gas must bring six: three oxygen molecules.', show: ['m.2', 'm.3'], focus: ['m.2', 'm.3'] },
         { say: 'Do not forget the oxygen in the alcohol. Without it, you would use three and a half oxygen molecules, which puts eight oxygen atoms on the left and only seven on the right.', show: 'oops' },
@@ -91,7 +97,7 @@ const video: Explainer = {
     {
       chapter: 'Incomplete combustion',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'incomplete combustion' },
         {
           kind: 'math',
           id: 'm',
@@ -105,7 +111,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Methane burns in a limited supply of oxygen, to form carbon monoxide and water. The same steps work.', show: 'm.0' },
+        { say: 'Methane burns in a limited supply of oxygen, to form carbon monoxide and water. The same steps work.', show: ['step', 'm.0'] },
         { say: 'Carbon: one carbon monoxide. Hydrogen: four atoms, so two water.', show: 'm.1', focus: 'm.1' },
         { say: 'Oxygen on the right: one plus two is three atoms, which needs one and a half oxygen molecules.', show: 'm.2', focus: 'm.2' },
         { say: 'Double everything: two methane and three oxygen give two carbon monoxide and four water.', show: 'm.3', focus: 'm.3' },
@@ -130,26 +136,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Complete combustion** gives carbon dioxide and water.',
-            '**Incomplete combustion** gives carbon monoxide or soot as well, with a yellow, smoky flame.',
-            'Balance carbon, then hydrogen, then oxygen; double everything to clear a half.',
-            'Count the oxygen atom in an alcohol: $\\ce{C2H5OH + 3O2 -> 2CO2 + 3H2O}$.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['complete', '→', 'CO₂', '+', 'H₂O'],
+            ['incomplete', '→', 'CO', '·', 'C', '·', 'yellow'],
+            ['C', '→', 'H', '→', 'O', '·', 'clear ½'],
+            ['alcohol', '→', { text: 'count its O', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Complete combustion gives carbon dioxide and water.', show: 'sum.0' },
-        { say: 'Incomplete combustion gives carbon monoxide or soot as well, with a yellow, smoky flame.', show: 'sum.1' },
-        { say: 'Balance carbon, then hydrogen, then oxygen, and double everything to clear a half.', show: 'sum.2' },
-        { say: 'And count the oxygen atom in an alcohol. In part four, you will see what burning fossil fuels does to the air we breathe. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Complete combustion gives carbon dioxide and water.', show: ['step', 'recap.0'] },
+        { say: 'Incomplete combustion gives carbon monoxide or soot as well, with a yellow, smoky flame.', show: 'recap.1' },
+        { say: 'Balance carbon, then hydrogen, then oxygen, and double everything to clear a half.', show: 'recap.2' },
+        { say: 'And count the oxygen atom in an alcohol.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the two flames',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the two flames', md: 'Oxygen decides.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['blue', '→', 'CO₂', '·', 'yellow', '→', { text: 'CO and soot', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the two flames. With enough oxygen, every carbon ends up as carbon dioxide, and the flame is blue.', show: ['end', 'ans.0'] },
+        { say: 'Short of oxygen, some carbon ends up as carbon monoxide or soot, and the flame is yellow. In part four, you will see what burning fossil fuels does to the air we breathe. See you there!' },
       ],
     },
   ],

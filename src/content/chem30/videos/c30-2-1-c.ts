@@ -10,6 +10,7 @@ const video: Explainer = {
   id: 'c30-2-1-c',
   lessonId: 'c30-2-1',
   title: 'Oxidation and Reduction, Part 3: Oxidising and Reducing Agents',
+  style: 'paper',
   thumbnailTitle: 'Oxidising and Reducing Agents',
   thumbnail: 'g',
   summary:
@@ -17,35 +18,40 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Electrochemical Changes · Part 3', title: 'Oxidising and Reducing Agents', subtitle: 'What each reactant does to the other' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Oxidising and reducing agents', md: 'Bleach is an oxidising agent.', question: 'What does that mean?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['bleach', '→', 'oxidising agent']] },
+      ],
       lines: [
-        { say: 'Bleach is called an oxidising agent. In every redox reaction, each reactant does something to the other: one takes electrons, and the other gives them.', show: 'title' },
-        { say: 'In this part, you will name the oxidising agent and the reducing agent, and see why the oxidising agent is itself reduced.' },
+        { say: 'Bleach is called an oxidising agent.', show: 'hook' },
+        { say: 'In every redox reaction, one reactant takes electrons and the other gives them.', show: 'x' },
+        { say: 'So what does an oxidising agent do, and what happens to it?', show: 'hook.question' },
+        { say: 'By the end of this part, you will name the oxidising agent and the reducing agent in a reaction.' },
       ],
     },
     {
       chapter: 'Two agents',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'two agents' },
         { kind: 'callout', id: 'oa', tone: 'definition', title: 'Oxidising agent', md: 'Takes electrons from another substance, causing it to be oxidised. The oxidising agent is itself [[adj:reduced]].' },
         { kind: 'callout', id: 'ra', tone: 'definition', title: 'Reducing agent', md: 'Gives electrons to another substance, causing it to be reduced. The reducing agent is itself [[opp:oxidised]].' },
       ],
       lines: [
-        { say: 'An oxidising agent takes electrons from another substance, causing it to be oxidised. By taking electrons, the oxidising agent is itself reduced.', show: 'oa' },
+        { say: 'An oxidising agent takes electrons from another substance, causing it to be oxidised. By taking electrons, the oxidising agent is itself reduced.', show: ['step', 'oa'] },
         { say: 'A reducing agent gives electrons to another substance, causing it to be reduced. By giving electrons away, the reducing agent is itself oxidised.', show: 'ra' },
       ],
     },
     {
       chapter: 'Two agents, up close',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'two agents, up close' },
         redox('cs', [
           { id: 'ca', symbol: 'Ca', protons: 20, name: 'calcium', at: [5, 3.6], tone: 'brand' },
           { id: 's', symbol: 'S', protons: 16, name: 'sulfur', at: [15, 3.6], tone: 'theta' },
         ], [{ from: 'ca', to: 's', n: 2 }]),
       ],
       lines: [
-        { say: 'Here are the two agents up close, with calcium and sulfur. Calcium has two outer electrons; sulfur has six, two short of a full shell. Watch which atom gives and which atom takes.', show: ['cs', 'cs.labels', 'cs.arrangement'], play: 'cs.give' },
+        { say: 'Here are the two agents up close, with calcium and sulfur. Calcium has two outer electrons; sulfur has six, two short of a full shell. Watch which atom gives and which atom takes.', show: ['step', 'cs', 'cs.labels', 'cs.arrangement'], play: 'cs.give' },
         { say: 'Calcium gives its two electrons, so calcium is the reducing agent, and it is itself oxidised. Sulfur takes them, so sulfur is the oxidising agent, and it is itself reduced.', show: 'cs.charges' },
       ],
     },
@@ -53,7 +59,7 @@ const video: Explainer = {
       chapter: 'The iron nail',
       layout: 'split',
       leftWidth: 420,
-      left: [nail],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'the iron nail' }, nail],
       right: [
         {
           kind: 'table',
@@ -66,7 +72,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'In the iron nail reaction, each iron atom gives two electrons to a copper two ion.', caption: 'In the iron nail reaction, each iron atom gives two electrons to a copper(II) ion.', show: ['g.giver', 'g.taker', 'g.e'] },
+        { say: 'In the iron nail reaction, each iron atom gives two electrons to a copper two ion.', caption: 'In the iron nail reaction, each iron atom gives two electrons to a copper(II) ion.', show: ['step', 'g.giver', 'g.taker', 'g.e'] },
         { say: 'Iron loses two electrons, so it is oxidised. Its electrons cause the copper two ions to be reduced, so iron is the reducing agent.', caption: 'Iron loses two electrons, so it is oxidised. Its electrons cause the copper(II) ions to be reduced, so iron is the reducing agent.', show: ['t.0', 'g.giver-after'], focus: ['t.0', 'g.giver-after'] },
         {
           say: 'The copper two ions gain two electrons, so they are reduced. They take electrons from iron, causing its oxidation, so they are the oxidising agent.',
@@ -80,7 +86,7 @@ const video: Explainer = {
     {
       chapter: 'Agents in an acid',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'agents in an acid' },
         {
           kind: 'math',
           id: 'm',
@@ -99,7 +105,7 @@ const video: Explainer = {
           caption: 'Magnesium ribbon reacts with hydrochloric acid. Mg(s) + 2H⁺(aq) → Mg²⁺(aq) + H₂(g). Which is the oxidising agent?',
           show: 'm.0',
         },
-        { say: 'Oxidation: magnesium gives magnesium ions plus two electrons. Magnesium loses electrons, so it is oxidised.', caption: 'Oxidation: Mg(s) → Mg²⁺(aq) + 2e⁻. Magnesium loses electrons, so it is oxidised.', show: 'm.1', focus: 'm.1' },
+        { say: 'Oxidation: magnesium gives magnesium ions plus two electrons. Magnesium loses electrons, so it is oxidised.', caption: 'Oxidation: Mg(s) → Mg²⁺(aq) + 2e⁻. Magnesium loses electrons, so it is oxidised.', show: ['step', 'm.1'], focus: 'm.1' },
         { say: 'Reduction: two hydrogen ions plus two electrons give hydrogen gas. The hydrogen ions gain electrons, so they are reduced.', caption: 'Reduction: 2H⁺(aq) + 2e⁻ → H₂(g). The hydrogen ions gain electrons, so they are reduced.', show: 'm.2', focus: 'm.2' },
         { say: 'So the oxidising agent is the hydrogen ion, and the reducing agent is magnesium. The chloride ions of the acid are spectators.', show: 'm.3', focus: 'm.3' },
       ],
@@ -107,7 +113,7 @@ const video: Explainer = {
     {
       chapter: 'Not oxidised',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'not oxidised' },
         {
           kind: 'callout',
           id: 'oops',
@@ -126,7 +132,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Watch out. The names describe what a substance does to the other reactant, not what happens to it.', show: 'oops' },
+        { say: 'Watch out. The names describe what a substance does to the other reactant, not what happens to it.', show: ['step', 'oops'] },
         {
           say: 'Saying that copper two ions are the oxidising agent, so they are oxidised, mixes the two up. The oxidising agent oxidises the other substance, and is itself reduced.',
           caption: 'Saying that copper(II) ions are the oxidising agent, so they are oxidised, mixes the two up. The oxidising agent oxidises the other substance, and is itself reduced.',
@@ -161,24 +167,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The **oxidising agent** takes electrons and is itself **reduced**.',
-            'The **reducing agent** gives electrons and is itself **oxidised**.',
-            'Write the half-reactions to see which reactant loses electrons and which gains them.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['oxidising agent', '→', 'takes e⁻', '·', 'is reduced'],
+            ['reducing agent', '→', 'gives e⁻', '·', 'is oxidised'],
+            ['half-reactions', '→', { text: 'who loses e⁻', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The oxidising agent takes electrons, and is itself reduced.', show: 'sum.0' },
-        { say: 'The reducing agent gives electrons, and is itself oxidised.', show: 'sum.1' },
-        { say: 'Write the half-reactions to see which reactant loses electrons. In part four, you will balance the electrons when the two halves move different numbers. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. The oxidising agent takes electrons, and is itself reduced.', show: ['step', 'recap.0'] },
+        { say: 'The reducing agent gives electrons, and is itself oxidised.', show: 'recap.1' },
+        { say: 'Write the half-reactions to see which reactant loses electrons.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the bleach',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the bleach', md: 'It takes electrons, so it is reduced.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['oxidising agent', '→', { text: 'reduced itself', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to bleach. It oxidises stains and germs by taking electrons from them.', show: ['end', 'ans.0'] },
+        { say: 'In taking those electrons, the bleach itself is reduced, which is true of every oxidising agent. In part four, you will balance the electrons when the two halves move different numbers. See you there!' },
       ],
     },
   ],

@@ -30,6 +30,7 @@ const video: Explainer = {
   id: 'c30-3-3-b',
   lessonId: 'c30-3-3',
   title: 'Isomers, Part 2: Finding the Isomers of an Alkane',
+  style: 'paper',
   thumbnailTitle: 'Finding the Isomers of an Alkane',
   thumbnail: 'f',
   summary:
@@ -37,16 +38,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 2', title: 'Finding the Isomers of an Alkane', subtitle: 'A system that misses none and counts none twice' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Finding every isomer', md: 'C₅H₁₂ has three isomers.', question: 'How can you be sure?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['C₅H₁₂', '→', '3 isomers', '?']] },
+      ],
       lines: [
-        { say: 'C five H twelve has exactly three isomers. How can you be sure you have found them all, and drawn none of them twice?', caption: 'C₅H₁₂ has exactly three isomers. How can you be sure you have found them all, and drawn none of them twice?', show: 'title' },
-        { say: 'In this part, you will learn a system for finding the isomers of an alkane, and see how branching changes a boiling point.' },
+        { say: 'C five H twelve has exactly three isomers.', show: 'hook' },
+        { say: 'It is easy to miss one, or to draw the same one twice.', show: 'x' },
+        { say: 'How can you be sure you have found them all?', show: 'hook.question' },
+        { say: 'By the end of this part, you will find isomers with a system, and see how branching changes boiling point.' },
       ],
     },
     {
       chapter: 'A system',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'a system' },
         {
           kind: 'bullets',
           id: 's',
@@ -60,7 +66,7 @@ const video: Explainer = {
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Name as you go', md: 'Two drawings with the same name are the same compound: cross one out.' },
       ],
       lines: [
-        { say: 'Work from the longest chain to the shortest, in four steps. First, draw the straight chain.', show: 's.0' },
+        { say: 'Work from the longest chain to the shortest, in four steps. First, draw the straight chain.', show: ['step', 's.0'] },
         { say: 'Second, make the chain one carbon shorter, and put the extra carbon on as a methyl group, on each inner carbon in turn. Never on an end carbon: that just makes the chain longer again.', show: 's.1' },
         { say: 'Third, make the chain two carbons shorter. Place the two extra carbons as two methyl groups, on the same carbon or on different ones, or as one ethyl group, but never on carbon two, which lengthens the chain.', show: 's.2' },
         { say: 'Keep going until the chain is too short to hold the branches.', show: 's.3' },
@@ -70,9 +76,9 @@ const video: Explainer = {
     {
       chapter: 'The isomers of C₅H₁₂',
       layout: 'center',
-      main: [pentanes(false)],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'the isomers of C₅H₁₂' }, pentanes(false)],
       lines: [
-        { say: 'Let’s find the isomers of C five H twelve. First, the straight chain of five carbons: pentane.', caption: 'Let’s find the isomers of C₅H₁₂. First, the straight chain of five carbons: pentane.', show: ['f.a-all'] },
+        { say: 'Let’s find the isomers of C five H twelve. First, the straight chain of five carbons: pentane.', caption: 'Let’s find the isomers of C₅H₁₂. First, the straight chain of five carbons: pentane.', show: ['step', 'f.a-all'] },
         { say: 'Next, a chain of four, with the fifth carbon as a methyl group. On carbon two, it is two-methylbutane.', caption: 'Next, a chain of four, with the fifth carbon as a methyl group. On carbon 2, it is 2-methylbutane.', show: ['f.b-all'] },
         { say: 'On carbon three, it is the same compound again: numbered from the other end, the methyl group is on carbon two. So that is not new.', caption: 'On carbon 3, it is the same compound again: numbered from the other end, the methyl group is on carbon 2. So that is not new.', focus: 'f.b-c2-m' },
         { say: 'Then a chain of three, with two methyl groups. The only inner carbon is the middle one, so both go there: two, two-dye-methylpropane.', caption: 'Then a chain of three, with two methyl groups. The only inner carbon is the middle one, so both go there: 2,2-dimethylpropane.', show: ['f.c-all'] },
@@ -82,9 +88,9 @@ const video: Explainer = {
     {
       chapter: 'Three isomers, up close',
       layout: 'center',
-      main: [pentaneIsomers('pi')],
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'three isomers, up close' }, pentaneIsomers('pi')],
       lines: [
-        { say: 'Here are the five carbon atoms of pentane, up close, in a straight chain.', show: 'pi' },
+        { say: 'Here are the five carbon atoms of pentane, up close, in a straight chain.', show: ['step', 'pi'] },
         { say: 'Move one end carbon onto the second carbon, and the chain is four long, with one branch: methylbutane.', play: 'pi.one' },
         { say: 'Move another, and the chain is only three long, with two branches: dimethylpropane. Same formula, three structures.', play: 'pi.two' },
       ],
@@ -92,12 +98,12 @@ const video: Explainer = {
     {
       chapter: 'Branching and boiling point',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'branching and boiling point' },
         pentanes(true),
         { kind: 'callout', id: 'why', tone: 'key', title: 'More branches, lower boiling point', md: 'A more branched molecule is more compact: less of its surface touches its neighbours, so the **London dispersion forces** between molecules are weaker.' },
       ],
       lines: [
-        { say: 'The three isomers also show how a structure changes a property. Pentane boils at about thirty-six degrees Celsius.', show: ['f.a-all', 'f.b-all', 'f.c-all', 'f.a-bp'], focus: 'f.a-bp' },
+        { say: 'The three isomers also show how a structure changes a property. Pentane boils at about thirty-six degrees Celsius.', show: ['step', 'f.a-all', 'f.b-all', 'f.c-all', 'f.a-bp'], focus: 'f.a-bp' },
         { say: 'Two-methylbutane boils at about twenty-eight, and two, two-dye-methylpropane at about ten.', caption: '2-methylbutane boils at about 28 °C, and 2,2-dimethylpropane at about 10 °C.', show: ['f.b-bp', 'f.c-bp'], focus: ['f.b-bp', 'f.c-bp'] },
         { say: 'Why? The more branched the molecule, the more compact it is, and the less of its surface touches its neighbours.', show: 'why' },
         { say: 'So the London dispersion forces between the molecules are weaker, less energy is needed to separate them, and the boiling point is lower.' },
@@ -122,26 +128,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Start with the straight chain, then shorten it one carbon at a time.',
-            'Put the extra carbons on **inner** carbons, and name each structure to catch repeats.',
-            '$\\ce{C5H12}$: pentane, 2-methylbutane and 2,2-dimethylpropane.',
-            'More branching: weaker dispersion forces, lower boiling point.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['straight chain', '→', 'shorten by one'],
+            ['branches on inner C', '·', 'name to catch repeats'],
+            ['C₅H₁₂', '→', '3 isomers'],
+            ['more branches', '→', { text: 'lower bp', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Start with the straight chain, then shorten it one carbon at a time.', show: 'sum.0' },
-        { say: 'Put the extra carbons on inner carbons as branches, and name each structure to catch repeats.', show: 'sum.1' },
-        { say: 'C five H twelve has three isomers.', caption: 'C₅H₁₂ has three isomers.', show: 'sum.2' },
-        { say: 'And more branching means weaker dispersion forces and a lower boiling point. In part three, you will find the five isomers of hexane. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. Start with the straight chain, then shorten it one carbon at a time.', show: ['step', 'recap.0'] },
+        { say: 'Put the extra carbons on inner carbons as branches, and name each structure to catch repeats.', show: 'recap.1' },
+        { say: 'C five H twelve has three isomers.', caption: 'C₅H₁₂ has three isomers.', show: 'recap.2' },
+        { say: 'And more branching means weaker dispersion forces and a lower boiling point.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the three isomers',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the three isomers', md: 'The system finds them all.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['pentane', '·', 'methylbutane', '·', { text: 'dimethylpropane', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to C five H twelve. Shortening the chain one carbon at a time gives pentane, methylbutane and dimethylpropane.', show: ['end', 'ans.0'] },
+        { say: 'Naming each one catches every repeat, so there are exactly three. In part three, you will find the five isomers of hexane. See you there!' },
       ],
     },
   ],

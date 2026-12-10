@@ -29,6 +29,7 @@ const video: Explainer = {
   id: 'c30-3-6-b',
   lessonId: 'c30-3-6',
   title: 'Esterification and Polymerisation, Part 2: Naming Esters',
+  style: 'paper',
   thumbnailTitle: 'Naming Esters',
   thumbnail: 'f',
   summary:
@@ -36,17 +37,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Chemical Changes of Organic Compounds · Part 2', title: 'Naming Esters', subtitle: 'Alcohol first, acid second' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Naming esters', md: 'Banana, pineapple and apple esters.', question: 'How do their names work?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['pentyl ethanoate', '·', 'ethyl butanoate']] },
+      ],
       lines: [
-        { say: 'Pentyl etha-no-ate smells of bananas, ethyl buta-no-ate of pineapples, and methyl buta-no-ate of apples. Every ester has a two-word name like these.', caption: 'Pentyl ethanoate smells of bananas, ethyl butanoate of pineapples, and methyl butanoate of apples. Every ester has a two-word name like these.', show: 'title' },
-        { say: 'In this part, you will name the ester that an acid and an alcohol make, and work back from an ester’s name to its acid and alcohol.' },
+        { say: 'Pentyl etha-no-ate smells of bananas, ethyl buta-no-ate of pineapples, and methyl buta-no-ate of apples.', show: 'hook' },
+        { say: 'Every ester has a two-word name like these.', show: 'x' },
+        { say: 'Where does each word come from?', show: 'hook.question' },
+        { say: 'By the end of this part, you will name an ester, and split a name into its acid and alcohol.' },
       ],
     },
     {
       chapter: 'Two words',
       layout: 'split',
       leftWidth: 520,
-      left: [
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'two words' },
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Naming an ester', md: 'The **first word** comes from the **alcohol**, named as an alkyl group. The **second word** comes from the **acid**, with -oic acid changed to **-oate**.' },
       ],
       right: [
@@ -54,7 +60,7 @@ const video: Explainer = {
         { kind: 'table', id: 'b', head: ['Acid', 'Second word'], rows: [['methanoic acid', 'methanoate'], ['ethanoic acid', 'ethanoate'], ['propanoic acid', 'propanoate']] },
       ],
       lines: [
-        { say: 'An ester’s name has two words. The first comes from the alcohol, named as an alkyl group.', show: 'def' },
+        { say: 'An ester’s name has two words. The first comes from the alcohol, named as an alkyl group.', show: ['step', 'def'] },
         { say: 'Methanol gives methyl, ethanol gives ethyl, and propan-one-ol gives propyl.', caption: 'Methanol gives methyl, ethanol gives ethyl, and propan-1-ol gives propyl.', show: 'a' },
         { say: 'The second word comes from the acid, with its ending changed. Methanoic acid gives metha-no-ate, ethanoic acid gives etha-no-ate, and propanoic acid gives propa-no-ate.', caption: 'The second word comes from the acid, with its ending changed. Methanoic acid gives methanoate, ethanoic acid gives ethanoate, and propanoic acid gives propanoate.', show: 'b' },
         { say: 'So ethanoic acid and ethanol make ethyl etha-no-ate.', caption: 'So ethanoic acid and ethanol make ethyl ethanoate.', focus: ['a.1', 'b.1'] },
@@ -63,7 +69,7 @@ const video: Explainer = {
     {
       chapter: 'Methyl propanoate',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'methyl propanoate' },
         { kind: 'text', id: 'q', size: 'md', md: 'Propanoic acid reacts with methanol. Name the ester, and write the equation.' },
         {
           kind: 'math',
@@ -79,7 +85,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Propanoic acid reacts with methanol. Name the ester, and write the equation.', show: 'q' },
+        { say: 'Propanoic acid reacts with methanol. Name the ester, and write the equation.', show: ['step', 'q'] },
         { say: 'The alcohol, methanol, gives the first word: methyl.', show: 'm.0', focus: 'm.0' },
         { say: 'The acid, propanoic acid, gives the second word: propa-no-ate.', caption: 'The acid, propanoic acid, gives the second word: propanoate.', show: 'm.1', focus: 'm.1' },
         { say: 'In the equation, the O H of the acid and the H of methanol leave as water, and the two parts join through an oxygen atom.', caption: 'In the equation, the OH of the acid and the H of methanol leave as water, and the two parts join through an oxygen atom.', show: ['m.2', 'm.3'], focus: ['m.2', 'm.3'] },
@@ -89,12 +95,12 @@ const video: Explainer = {
     {
       chapter: 'The order of the words',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'the order of the words' },
         parts,
         { kind: 'callout', id: 'oops', tone: 'mistake', title: 'The order of the words', md: 'In $\\ce{CH3-CH2-COO-CH3}$ the acid part is written first, but in the name the alcohol part comes first: **methyl propanoate**, not propyl methanoate.' },
       ],
       lines: [
-        { say: 'Careful with the order. In the condensed formula, the acid part is written first. But in the name, the alcohol part comes first.', show: 'oops' },
+        { say: 'Careful with the order. In the condensed formula, the acid part is written first. But in the name, the alcohol part comes first.', show: ['step', 'oops'] },
         { say: 'To tell the parts apart, find the carbon with the double-bonded oxygen. It, and the carbons on its side, came from the acid: three carbons, so propa-no-ate.', caption: 'To tell the parts apart, find the carbon with the double-bonded oxygen. It, and the carbons on its side, came from the acid: three carbons, so propanoate.', show: ['f.es', 'f.acid'], focus: ['f.es-C1', 'f.es-Od', 'f.acid'] },
         { say: 'The chain joined through the other oxygen came from the alcohol: one carbon, so methyl. The name is methyl propa-no-ate, not propyl metha-no-ate.', caption: 'The chain joined through the other oxygen came from the alcohol: one carbon, so methyl. The name is methyl propanoate, not propyl methanoate.', show: 'f.alcohol', focus: ['f.es-Cm', 'f.alcohol'] },
         { say: 'Some books write the alcohol part first, with O O C in place of C O O. It is the same ester.', caption: 'Some books write the alcohol part first, as CH₃–OOC–CH₂–CH₃. It is the same ester.' },
@@ -103,7 +109,7 @@ const video: Explainer = {
     {
       chapter: 'Back to the acid and alcohol',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'back to the acid and alcohol' },
         { kind: 'text', id: 'q', size: 'md', md: 'Which acid and which alcohol make ethyl methanoate, $\\ce{HCOO-CH2-CH3}$?' },
         {
           kind: 'math',
@@ -114,7 +120,7 @@ const video: Explainer = {
         { kind: 'text', id: 'fat', size: 'md', md: 'Fats and vegetable oils are esters too, of long-chain carboxylic acids and the alcohol **glycerol**.' },
       ],
       lines: [
-        { say: 'To find the acid and alcohol that made an ester, split its name. The word that ends like etha-no-ate gives the acid, and the alkyl word gives the alcohol.', caption: 'To find the acid and alcohol that made an ester, split its name. The word that ends like ethanoate gives the acid, and the alkyl word gives the alcohol.' },
+        { show: 'step', say: 'To find the acid and alcohol that made an ester, split its name. The word that ends like etha-no-ate gives the acid, and the alkyl word gives the alcohol.', caption: 'To find the acid and alcohol that made an ester, split its name. The word that ends like ethanoate gives the acid, and the alkyl word gives the alcohol.' },
         { say: 'Which acid and which alcohol make ethyl metha-no-ate? Metha-no-ate comes from methanoic acid.', caption: 'Which acid and which alcohol make ethyl methanoate? Methanoate comes from methanoic acid.', show: ['q', 'm.0'], focus: 'm.0' },
         { say: 'Ethyl comes from ethanol. So the ester is made from methanoic acid and ethanol.', show: 'm.1', focus: 'm.1' },
         { say: 'Esters are not only in fruits and perfumes. Fats and vegetable oils are esters too, made from long-chain carboxylic acids and an alcohol called glycerol.', show: 'fat' },
@@ -123,9 +129,9 @@ const video: Explainer = {
     {
       chapter: 'Ethyl methanoate, made',
       layout: 'center',
-      main: [esterification('em', { n: 1, m: 2, acid: 'methanoic acid', alcohol: 'ethanol', ester: 'ethyl methanoate' })],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'ethyl methanoate, made' }, esterification('em', { n: 1, m: 2, acid: 'methanoic acid', alcohol: 'ethanol', ester: 'ethyl methanoate' })],
       lines: [
-        { say: 'Here it is happening: methanoic acid, with one carbon, and ethanol, with two.', show: 'em' },
+        { say: 'Here it is happening: methanoic acid, with one carbon, and ethanol, with two.', show: ['step', 'em'] },
         { say: 'Water leaves, and the two join through an oxygen atom. The ethyl group from the alcohol, and the metha-no-ate part from the acid: ethyl metha-no-ate.', caption: 'Water leaves, and the two join through an oxygen atom. The ethyl group from the alcohol, and the methanoate part from the acid: ethyl methanoate.', play: 'em.go' },
       ],
     },
@@ -148,26 +154,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'The first word comes from the **alcohol**, as an alkyl group: methanol gives methyl.',
-            'The second comes from the **acid**, with -oic acid changed to -oate: propanoic acid gives propanoate.',
-            'The $\\ce{C=O}$ carbon and the carbons on its side came from the acid; the chain on the other oxygen, from the alcohol.',
-            'Split a name to find the acid and alcohol: ethyl methanoate comes from methanoic acid and ethanol.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['word 1', '←', 'alcohol', '(alkyl)'],
+            ['word 2', '←', 'acid', '·', '-oic', '→', '-oate'],
+            ['C=O side', '→', 'from the acid'],
+            ['split the name', '→', { text: 'acid + alcohol', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. The first word of an ester’s name comes from the alcohol, as an alkyl group.', show: 'sum.0' },
-        { say: 'The second comes from the acid, with its ending changed: propanoic acid gives propa-no-ate.', caption: 'The second comes from the acid, with its ending changed: propanoic acid gives propanoate.', show: 'sum.1' },
-        { say: 'In a formula, the carbon with the double-bonded oxygen and the carbons on its side came from the acid.', show: 'sum.2' },
-        { say: 'And splitting a name gives the acid and the alcohol. In part three, you will join many small molecules into polymers. See you there!', show: 'sum.3' },
+        { say: 'So, to recap. The first word of an ester’s name comes from the alcohol, as an alkyl group.', show: ['step', 'recap.0'] },
+        { say: 'The second comes from the acid, with its ending changed: propanoic acid gives propa-no-ate.', caption: 'The second comes from the acid, with its ending changed: propanoic acid gives propanoate.', show: 'recap.1' },
+        { say: 'In a formula, the carbon with the double-bonded oxygen and the carbons on its side came from the acid.', show: 'recap.2' },
+        { say: 'And splitting a name gives the acid and the alcohol.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the pineapple',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the pineapple', md: 'Two words, two parents.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['ethyl', '←', 'ethanol', '·', 'butanoate', '←', { text: 'butanoic acid', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the pineapple ester. Ethyl comes from ethanol, and buta-no-ate comes from butanoic acid.', show: ['end', 'ans.0'] },
+        { say: 'So any ester name can be split in two to find the acid and the alcohol that made it. In part three, you will join many small molecules into polymers. See you there!' },
       ],
     },
   ],

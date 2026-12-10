@@ -34,6 +34,7 @@ const video: Explainer = {
   id: 'c20-4-8-d',
   lessonId: 'c20-4-8',
   title: 'Titration, Part 4: Weak Acids and Weak Bases',
+  style: 'paper',
   thumbnailTitle: 'Weak Acids and Weak Bases',
   thumbnail: 'g',
   summary:
@@ -41,17 +42,22 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Quantitative Relationships in Chemical Changes · Part 4', title: 'Weak Acids and Weak Bases', subtitle: 'Reading the shape of a curve' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Weak acid curves', md: 'Vinegar’s acetic acid is weak.', question: 'How does its titration curve differ?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['HCl curve', '·', 'acetic acid curve']] },
+      ],
       lines: [
-        { say: 'The acid in vinegar, acetic acid, is a weak acid. Titrate it, and its curve has a different shape from hydrochloric acid’s.', show: 'title' },
-        { say: 'In this last part, you will compare the curves of strong and weak acids and bases, and choose an indicator for each.' },
+        { say: 'The acid in vinegar, acetic acid, is a weak acid.', show: 'hook' },
+        { say: 'Titrate it with sodium hydroxide, and its curve has a different shape from hydrochloric acid’s.', show: 'x' },
+        { say: 'What changes, and which indicator should we use?', show: 'hook.question' },
+        { say: 'By the end of this part, you will compare the curves of strong and weak acids and bases, and choose indicators for each.' },
       ],
     },
     {
       chapter: 'A weak acid',
       layout: 'split',
       leftWidth: 640,
-      left: [weakAcid],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'a weak acid' }, weakAcid],
       right: [
         {
           kind: 'bullets',
@@ -60,7 +66,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Here is twenty-five point zero zero millilitres of zero point one zero zero moles per litre acetic acid, titrated with the same base. The hydrochloric acid curve is in grey.', show: ['g.grid', 'g.axes', 'g.ref'] },
+        { say: 'Here is twenty-five point zero zero millilitres of zero point one zero zero moles per litre acetic acid, titrated with the same base. The hydrochloric acid curve is in grey.', show: ['step', 'g.grid', 'g.axes', 'g.ref'] },
         { say: 'It starts higher, near p H two point nine instead of one, because a weak acid ionises only partly, and makes fewer hydronium ions.', caption: 'It starts higher, near pH 2.9 instead of 1, because a weak acid ionises only partly, and makes fewer hydronium ions.', show: ['b.0', 'g.curve-a'] },
         { say: 'Then comes a gentle buffer region. Between about five and twenty millilitres, the mixture of acetic acid and acetate ions resists changes in p H.', caption: 'Then comes a gentle buffer region. Between about 5 and 20 mL, the mixture of acetic acid and acetate ions resists changes in pH.', show: ['b.1', 'g.buffer'], focus: 'g.buffer' },
         { say: 'The steep part is shorter, and the equivalence point is at about p H eight point seven, above seven. The solution then holds sodium acetate, and the acetate ions make it slightly basic.', caption: 'The steep part is shorter, and the equivalence point is at about pH 8.7, above 7. The solution then holds sodium acetate, and the acetate ions make it slightly basic.', show: ['b.2', 'g.curve-b', 'g.eq'], focus: 'g.eq' },
@@ -70,9 +76,9 @@ const video: Explainer = {
     {
       chapter: 'Inside the vinegar',
       layout: 'center',
-      main: [titrating('tw', { weak: true, seed: 17 })],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'inside the vinegar' }, titrating('tw', { weak: true, seed: 17 })],
       lines: [
-        { say: 'Inside the flask, acetic acid is mostly whole molecules, each holding on to its hydrogen. The burette adds sodium hydroxide. A hydroxide ion takes the hydrogen straight from a molecule and makes water, and what is left is an acetate ion. It takes the same amount of base as hydrochloric acid would, because each molecule still gives one hydrogen.', show: ['tw', 'tw.labels', 'tw.key', 'tw.tally'], play: 'tw.titrate' },
+        { say: 'Inside the flask, acetic acid is mostly whole molecules, each holding on to its hydrogen. The burette adds sodium hydroxide. A hydroxide ion takes the hydrogen straight from a molecule and makes water, and what is left is an acetate ion. It takes the same amount of base as hydrochloric acid would, because each molecule still gives one hydrogen.', show: ['step', 'tw', 'tw.labels', 'tw.key', 'tw.tally'], play: 'tw.titrate' },
         { say: 'At the equivalence point the flask holds acetate ions, which make it slightly basic. That is why the equivalence point is above p H seven. One drop more, and the indicator turned pink.', caption: 'At the equivalence point the flask holds acetate ions, which make it slightly basic. That is why the equivalence point is above pH 7. One drop more, and the indicator turned pink.', focus: 'tw.f' },
       ],
     },
@@ -80,7 +86,7 @@ const video: Explainer = {
       chapter: 'Bases in the flask',
       layout: 'split',
       leftWidth: 640,
-      left: [weakBase],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'bases in the flask' }, weakBase],
       right: [
         {
           kind: 'bullets',
@@ -89,7 +95,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'A base in the flask, titrated with an acid, gives the mirror image: the curve starts high and falls.', show: ['g.grid', 'g.axes', 'b.0'] },
+        { say: 'A base in the flask, titrated with an acid, gives the mirror image: the curve starts high and falls.', show: ['step', 'g.grid', 'g.axes', 'b.0'] },
         { say: 'Here is ammonia, a weak base, titrated with hydrochloric acid, both at zero point one zero zero moles per litre. The strong base, sodium hydroxide, is in grey. It starts near p H thirteen, with its equivalence point at seven.', caption: 'Here is ammonia, a weak base, titrated with hydrochloric acid, both at 0.100 mol/L. The strong base, sodium hydroxide, is in grey. It starts near pH 13, with its equivalence point at 7.', show: ['g.ref', 'b.1'] },
         { say: 'The weak base starts lower, near eleven point one. Its equivalence point is at about p H five point three, below seven, because the ammonium chloride formed makes the solution slightly acidic.', caption: 'The weak base starts lower, near 11.1. Its equivalence point is at about pH 5.3, below 7, because the ammonium chloride formed makes the solution slightly acidic.', show: ['g.curve', 'g.eq', 'b.2'], focus: 'g.eq' },
       ],
@@ -97,7 +103,7 @@ const video: Explainer = {
     {
       chapter: 'Four titrations',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'four titrations' },
         {
           kind: 'table',
           id: 't',
@@ -112,16 +118,16 @@ const video: Explainer = {
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Recognising a curve', md: 'Read **where it starts** (low for an acid, high for a base, closer to 7 when it is weak) and **where its equivalence point is**.' },
       ],
       lines: [
-        { say: 'This table collects the four kinds of titration, with where each starts and where its equivalence point is.', show: 't' },
+        { say: 'This table collects the four kinds of titration, with where each starts and where its equivalence point is.', show: ['step', 't'] },
         { say: 'To recognise a curve, read those two things. A curve that starts near eleven, falls, and has its equivalence point near five point three is a weak base titrated with a strong acid.', caption: 'To recognise a curve, read those two things. A curve that starts near 11, falls, and has its equivalence point near 5.3 is a weak base titrated with a strong acid.', show: 'tip', focus: 't.3' },
       ],
     },
     {
       chapter: 'An indicator for vinegar',
       layout: 'center',
-      main: [choose],
+      main: [{ kind: 'step', id: 'step', n: 5, label: 'an indicator for vinegar' }, choose],
       lines: [
-        { say: 'Which indicator suits acetic acid and sodium hydroxide? The equivalence point is at about p H eight point seven.', caption: 'Which indicator suits acetic acid and sodium hydroxide? The equivalence point is at about pH 8.7.', show: ['g.grid', 'g.axes', 'g.curve', 'g.eq'] },
+        { say: 'Which indicator suits acetic acid and sodium hydroxide? The equivalence point is at about p H eight point seven.', caption: 'Which indicator suits acetic acid and sodium hydroxide? The equivalence point is at about pH 8.7.', show: ['step', 'g.grid', 'g.axes', 'g.curve', 'g.eq'] },
         { say: 'Phenolphthalein changes colour from p H eight point two to ten point zero, which includes eight point seven. It is the one to use.', caption: 'Phenolphthalein changes colour from pH 8.2 to 10.0, which includes 8.7. It is the one to use.', show: 'g.pp', focus: 'g.pp' },
         { say: 'Bromothymol blue would change colour before the equivalence point, while some acid was still left.', show: 'g.btb', focus: 'g.btb' },
         { say: 'For a weak base, with its equivalence point near p H five point three, choose methyl red.', caption: 'For a weak base, with its equivalence point near pH 5.3, choose methyl red.', focus: 'g' },
@@ -146,24 +152,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Weak acid with strong base: starts near pH 2.9, a **buffer region**, equivalence near **pH 8.7**: use phenolphthalein.',
-            'Base in the flask: the **mirror image**. A weak base has its equivalence near **pH 5.3**: use methyl red.',
-            'To recognise a curve, read **where it starts** and **where its equivalence point is**.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['weak acid + strong base', '→', 'buffer region', '·', 'pH ≈ 8.7'],
+            ['base in the flask', '→', 'mirror image', '·', 'weak base', '→', 'methyl red'],
+            ['read', '→', { text: 'start and equivalence point', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. A weak acid titrated with a strong base has a buffer region, and its equivalence point near p H eight point seven. Use phenolphthalein.', caption: 'Let’s sum up. A weak acid titrated with a strong base has a buffer region, and its equivalence point near pH 8.7. Use phenolphthalein.', show: 'sum.0' },
-        { say: 'A base in the flask gives the mirror image, and a weak base needs methyl red.', show: 'sum.1' },
-        { say: 'And to recognise a curve, read where it starts and where its equivalence point is. That completes this lesson on titration. Well done!', show: 'sum.2' },
+        { say: 'So, to recap. A weak acid titrated with a strong base has a buffer region, and its equivalence point near p H eight point seven. Use phenolphthalein.', caption: 'So, to recap. A weak acid titrated with a strong base has a buffer region, and its equivalence point near pH 8.7. Use phenolphthalein.', show: ['step', 'recap.0'] },
+        { say: 'A base in the flask gives the mirror image, and a weak base needs methyl red.', show: 'recap.1' },
+        { say: 'And to recognise a curve, read where it starts and where its equivalence point is.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the vinegar',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the vinegar', md: 'The equivalence point is above 7.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['equivalence ≈ pH 8.7', '→', { text: 'phenolphthalein', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the vinegar. Its curve starts at a higher p H, rises gently through a buffer region, and jumps to an equivalence point near p H eight point seven, not seven.', show: ['end', 'ans.0'] },
+        { say: 'Bromothymol blue would change too early, so we use phenolphthalein, which turns pink right in that range. That completes this lesson on titration. Well done!' },
       ],
     },
   ],

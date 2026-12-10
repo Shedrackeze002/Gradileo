@@ -16,6 +16,7 @@ const video: Explainer = {
   id: 'c20-2-3-c',
   lessonId: 'c20-2-3',
   title: "Boyle's Law, Part 3: Finding a New Volume",
+  style: 'paper',
   thumbnailTitle: 'Finding a New Volume',
   thumbnail: 'c',
   summary:
@@ -23,16 +24,21 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Forms of Matter: Gases · Part 3', title: 'Finding a New Volume', subtitle: 'Boyle’s law, step by step' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Finding a new volume', md: '2.0 L of gas at 100 kPa is squeezed to 250 kPa.', question: 'What is the new volume?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['2.0 L', '·', '100 kPa', '→', '250 kPa']] },
+      ],
       lines: [
-        { say: 'A syringe, a bicycle pump, a cylinder with a piston: whenever a gas is squeezed, or allowed to expand, at constant temperature, Boyle’s law predicts its new volume.', show: 'title' },
-        { say: 'In this part, you will follow five steps to find the new volume of a gas when its pressure changes, and learn to spot an answer that goes the wrong way.' },
+        { say: 'Whenever a gas is squeezed, or allowed to expand, at constant temperature, Boyle’s law predicts its new volume.', show: 'hook' },
+        { say: 'Here, two point nought litres of gas at one hundred kilopascals is squeezed until the pressure is two hundred and fifty kilopascals.', show: 'x' },
+        { say: 'What is its new volume?', show: 'hook.question' },
+        { say: 'By the end of this part, you will be able to find a new volume in five steps, and check the direction of your answer.' },
       ],
     },
     {
       chapter: 'Five steps',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'five steps' },
         {
           kind: 'bullets',
           id: 'b',
@@ -46,7 +52,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Follow these steps for any Boyle’s law problem. First, write down the pressure and volume before the change, and the one quantity you know after it.', show: 'b.0' },
+        { say: 'Follow these steps for any Boyle’s law problem. First, write down the pressure and volume before the change, and the one quantity you know after it.', show: ['step', 'b.0'] },
         { say: 'Second, check the units. Both pressures must be in the same unit, and both volumes in the same unit. In these lessons, pressures are in kilopascals and volumes are in litres.', show: 'b.1' },
         { say: 'Third, rearrange P one V one equals P two V two for the unknown. V two is P one V one over P two, and P two is P one V one over V two.', caption: 'Third, rearrange P₁V₁ = P₂V₂ for the unknown. V₂ = P₁V₁/P₂, and P₂ = P₁V₁/V₂.', show: 'b.2' },
         { say: 'Fourth, substitute and calculate, then round as the question asks.', show: 'b.3' },
@@ -57,13 +63,13 @@ const video: Explainer = {
       chapter: 'Doubling the pressure',
       layout: 'split',
       leftWidth: 560,
-      left: [cylinder],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'doubling the pressure' }, cylinder],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'A gas in a cylinder with a movable piston has a volume of $6.0\\ \\text{L}$ at $120\\ \\text{kPa}$. The pressure changes to $240\\ \\text{kPa}$ at the same temperature. Find the new volume, to the nearest hundredth.' },
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['V_2 = \\dfrac{P_1V_1}{P_2} = \\dfrac{120 \\times 6.0}{240}', '\\phantom{V_2} = 3.00\\ \\text{L}'] },
       ],
       lines: [
-        { say: 'A gas in a cylinder with a movable piston has a volume of six point zero litres at one hundred twenty kilopascals. The pressure changes to two hundred forty kilopascals, while the temperature stays the same. What is the new volume, to the nearest hundredth?', show: ['q', 'c', 'c.gauge', 'c.volume'] },
+        { say: 'A gas in a cylinder with a movable piston has a volume of six point zero litres at one hundred twenty kilopascals. The pressure changes to two hundred forty kilopascals, while the temperature stays the same. What is the new volume, to the nearest hundredth?', show: ['step', 'q', 'c', 'c.gauge', 'c.volume'] },
         { say: 'First, predict. The pressure has doubled, so the volume should halve, to about three litres.' },
         { say: 'V two equals P one V one over P two: one hundred twenty times six point zero, over two hundred forty.', caption: 'V₂ = P₁V₁/P₂: 120 × 6.0, over 240.', show: 'm.0', focus: 'm.0' },
         { say: 'That is three point zero zero litres. The pressure went up, so the volume went down, just as predicted.', show: 'm.1', focus: 'm.1' },
@@ -73,12 +79,12 @@ const video: Explainer = {
     {
       chapter: 'Any change in pressure',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'any change in pressure' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'A gas in a cylinder with a movable piston has a volume of $4.5\\ \\text{L}$ at $150\\ \\text{kPa}$. The pressure changes to $380\\ \\text{kPa}$ at the same temperature. What is the new volume, to the nearest hundredth?' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['V_2 = \\dfrac{P_1V_1}{P_2} = \\dfrac{150 \\times 4.5}{380} = 1.776\\ldots', 'V_2 = 1.78\\ \\text{L}'] },
       ],
       lines: [
-        { say: 'When the pressure changes by an awkward factor, the formula does the work. A gas has a volume of four point five litres at one hundred fifty kilopascals. The pressure changes to three hundred eighty kilopascals, at the same temperature.', show: 'q' },
+        { say: 'When the pressure changes by an awkward factor, the formula does the work. A gas has a volume of four point five litres at one hundred fifty kilopascals. The pressure changes to three hundred eighty kilopascals, at the same temperature.', show: ['step', 'q'] },
         { say: 'V two equals one hundred fifty times four point five, over three hundred eighty. That is one point seven seven six, and so on.', show: 'm.0', focus: 'm.0' },
         { say: 'To the nearest hundredth, the new volume is one point seven eight litres. The pressure went up, so the volume went down.', show: 'm.1', focus: 'm.1' },
       ],
@@ -86,12 +92,12 @@ const video: Explainer = {
     {
       chapter: 'Pressures the wrong way up',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'pressures the wrong way up' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: 'A gas has a volume of $2.5\\ \\text{L}$ at $250\\ \\text{kPa}$, and the pressure falls to $90\\ \\text{kPa}$.' },
         { kind: 'math', id: 'm', size: 'lg', lines: ['\\bad{\\dfrac{90 \\times 2.5}{250} = 0.90\\ \\text{L}}', '\\good{V_2 = \\dfrac{250 \\times 2.5}{90} = 6.94\\ \\text{L}}'] },
       ],
       lines: [
-        { say: 'Here is a common mistake. A gas has a volume of two point five litres at two hundred fifty kilopascals, and the pressure falls to ninety kilopascals.', show: 'q' },
+        { say: 'Here is a common mistake. A gas has a volume of two point five litres at two hundred fifty kilopascals, and the pressure falls to ninety kilopascals.', show: ['step', 'q'] },
         { say: 'Working out ninety times two point five, over two hundred fifty, gives zero point nine zero litres. That puts the pressures the wrong way up. The pressure went down, so the volume must go up.', show: 'm.0', focus: 'm.0' },
         { say: 'The correct answer is two hundred fifty times two point five, over ninety: six point nine four litres, to the nearest hundredth. That is larger, as it should be.', show: 'm.1', focus: 'm.1' },
       ],
@@ -115,24 +121,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            'Write down what you know, and use the same units on both sides.',
-            'Rearrange Boyle’s law: $V_2 = \\dfrac{P_1V_1}{P_2}$.',
-            'Check the direction: a higher pressure gives a **smaller** volume.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['write what you know', '·', 'same units'],
+            ['V₂', '=', 'P₁V₁ ÷ P₂'],
+            ['higher P', '→', { text: 'smaller V', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Write down what you know, and use the same units on both sides.', show: 'sum.0' },
-        { say: 'Rearrange Boyle’s law: V two equals P one V one over P two.', caption: 'Rearrange Boyle’s law: V₂ = P₁V₁/P₂.', show: 'sum.1' },
-        { say: 'Then check the direction: a higher pressure must give a smaller volume. In part four, you will find a new pressure instead. See you there!', show: 'sum.2' },
+        { say: 'So, to recap. Write down what you know, and use the same units on both sides.', show: ['step', 'recap.0'] },
+        { say: 'Rearrange Boyle’s law: V two equals P one V one over P two.', caption: 'Rearrange Boyle’s law: V₂ = P₁V₁/P₂.', show: 'recap.1' },
+        { say: 'Then check the direction: a higher pressure must give a smaller volume.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the gas',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the gas', md: 'Rearrange Boyle’s law.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['100 × 2.0 ÷ 250', '=', { text: '0.80 L', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the gas. V two equals P one V one over P two, which is one hundred times two point nought, divided by two hundred and fifty.', show: ['end', 'ans.0'] },
+        { say: 'That is nought point eight litres. The pressure went up, and the volume went down, so the direction is right. In part four, you will find a new pressure instead. See you there!' },
       ],
     },
   ],

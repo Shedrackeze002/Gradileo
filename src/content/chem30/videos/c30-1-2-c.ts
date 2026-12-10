@@ -29,6 +29,7 @@ const video: Explainer = {
   id: 'c30-1-2-c',
   lessonId: 'c30-1-2',
   title: 'Calorimetry, Part 3: Solving for a Mass, a Heat Capacity or a Temperature',
+  style: 'paper',
   thumbnailTitle: 'Solving for m, c or Δt',
   thumbnail: 'met',
   summary:
@@ -36,21 +37,26 @@ const video: Explainer = {
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Thermochemical Changes · Part 3', title: 'Solving for m, c or Δt', subtitle: 'One equation, four quantities' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Turning the equation around', md: 'A lump of unknown metal.', question: 'Can heat tell you what it is?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['mass', '+', 'heat', '+', 'Δt', '→', '?']] },
+      ],
       lines: [
-        { say: 'A lump of unknown metal can be identified without any chemical test at all: weigh it, warm it, and measure the heat it takes in.', show: 'title' },
-        { say: 'In this part, you will rearrange Q equals m c delta t, to find a mass, a specific heat capacity or a temperature.', caption: 'In this part, you will rearrange Q = mcΔt, to find a mass, a specific heat capacity or a temperature.' },
+        { say: 'A lump of unknown metal sits on the bench.', show: 'hook' },
+        { say: 'You can weigh it, warm it, and measure the heat it takes in.', show: 'x' },
+        { say: 'Can those numbers tell you what metal it is?', show: 'hook.question' },
+        { say: 'By the end of this part, you will rearrange Q equals m c delta t, to find a mass, a specific heat capacity or a temperature.' },
       ],
     },
     {
       chapter: 'Rearranging the equation',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 1, label: 'rearranging the equation' },
         { kind: 'math', id: 'm', size: 'xl', lines: ['Q = mc\\Delta t', 'm = \\dfrac{Q}{c\\Delta t} \\qquad c = \\dfrac{Q}{m\\Delta t} \\qquad \\Delta t = \\dfrac{Q}{mc}'] },
         { kind: 'callout', id: 'tip', tone: 'tip', title: 'Keep Q in joules', md: 'With $c$ in $\\text{J/(g·°C)}$, $Q$ must be in joules. Multiply kilojoules by $1000$ first.' },
       ],
       lines: [
-        { say: 'Q equals m c delta t has four quantities. Know any three, and you can find the fourth.', caption: 'Q = mcΔt has four quantities. Know any three, and you can find the fourth.', show: 'm.0' },
+        { say: 'Q equals m c delta t has four quantities. Know any three, and you can find the fourth.', caption: 'Q = mcΔt has four quantities. Know any three, and you can find the fourth.', show: ['step', 'm.0'] },
         {
           say: 'Divide Q by the other two. The mass is Q over c delta t. The specific heat capacity is Q over m delta t. And the temperature change is Q over m c.',
           caption: 'Divide Q by the other two: m = Q/(cΔt), c = Q/(mΔt) and Δt = Q/(mc).',
@@ -63,7 +69,7 @@ const video: Explainer = {
     {
       chapter: 'Identifying a metal',
       layout: 'split',
-      left: [metals],
+      left: [{ kind: 'step', id: 'step', n: 2, label: 'identifying a metal' }, metals],
       right: [
         { kind: 'text', id: 'q', size: 'md', md: 'A $50.0\\ \\text{g}$ sample of an unknown metal absorbs $1150\\ \\text{J}$ of heat as it warms from $21.0^\\circ\\text{C}$ to $72.0^\\circ\\text{C}$. Find its specific heat capacity, and identify it.' },
         { kind: 'math', id: 'm', size: 'md', align: 'left', lines: ['\\Delta t = 72.0 - 21.0 = 51.0^\\circ\\text{C}', 'c = \\dfrac{Q}{m\\Delta t} = \\dfrac{1150}{50.0 \\times 51.0}', 'c = 0.451\\ \\text{J/(g·°C)}: \\text{ iron}'] },
@@ -73,7 +79,7 @@ const video: Explainer = {
           say: 'A fifty point zero gram sample of an unknown metal absorbs one thousand one hundred fifty joules of heat, as it warms from twenty-one point zero to seventy-two point zero degrees Celsius. What is the metal?',
           show: 'q',
         },
-        { say: 'The temperature change is seventy-two point zero minus twenty-one point zero, or fifty-one point zero degrees.', show: 'm.0', focus: 'm.0' },
+        { say: 'The temperature change is seventy-two point zero minus twenty-one point zero, or fifty-one point zero degrees.', show: ['step', 'm.0'], focus: 'm.0' },
         {
           say: 'Then c equals Q over m delta t: one thousand one hundred fifty, divided by fifty point zero times fifty-one point zero.',
           caption: 'Then c = Q/(mΔt): 1150 ÷ (50.0 × 51.0).',
@@ -87,7 +93,7 @@ const video: Explainer = {
     {
       chapter: 'A final temperature',
       layout: 'center',
-      main: [
+      main: [{ kind: 'step', id: 'step', n: 3, label: 'a final temperature' },
         { kind: 'text', id: 'q', size: 'md', align: 'center', md: '$200.0\\ \\text{g}$ of water at $21.5^\\circ\\text{C}$ absorbs $5.00\\ \\text{kJ}$ of heat. What is its final temperature? Use $c = 4.19\\ \\text{J/(g·°C)}$.' },
         {
           kind: 'math',
@@ -97,7 +103,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Two hundred point zero grams of water at twenty-one point five degrees Celsius absorbs five point zero zero kilojoules of heat. What is its final temperature?', show: 'q' },
+        { say: 'Two hundred point zero grams of water at twenty-one point five degrees Celsius absorbs five point zero zero kilojoules of heat. What is its final temperature?', show: ['step', 'q'] },
         { say: 'First, change the heat to joules: five thousand joules.', show: 'm.0', focus: 'm.0' },
         {
           say: 'Then delta t equals Q over m c: five thousand, divided by two hundred point zero times four point one nine. The water warms by five point nine seven degrees.',
@@ -116,9 +122,9 @@ const video: Explainer = {
     {
       chapter: 'More water, smaller change',
       layout: 'center',
-      main: [twoCups('mw', [{ metal: 16, water: 16, label: 'a little water' }, { metal: 16, water: 56, label: 'more water' }], { seed: 6 })],
+      main: [{ kind: 'step', id: 'step', n: 4, label: 'more water, smaller change' }, twoCups('mw', [{ metal: 16, water: 16, label: 'a little water' }, { metal: 16, water: 56, label: 'more water' }], { seed: 6 })],
       lines: [
-        { say: 'Here is delta t equals Q over m c, up close. Two insulated cups hold the same hot metal lump, but the right cup has much more cold water. The lumps are the larger particles at the bottom. Each lump gives out about the same heat. Particles are coloured by speed, and each thermometer reads the water. Watch which thermometer climbs higher as the lumps cool.', caption: 'Here is Δt = Q/(mc), up close. Two insulated cups hold the same hot metal lump, but the right cup has much more cold water. The lumps are the larger particles at the bottom. Each lump gives out about the same heat. Particles are coloured by speed, and each thermometer reads the water. Watch which thermometer climbs higher as the lumps cool.', show: ['mw', 'mw.labels', 'mw.thermo'], play: 'mw.go' },
+        { say: 'Here is delta t equals Q over m c, up close. Two insulated cups hold the same hot metal lump, but the right cup has much more cold water. The lumps are the larger particles at the bottom. Each lump gives out about the same heat. Particles are coloured by speed, and each thermometer reads the water. Watch which thermometer climbs higher as the lumps cool.', caption: 'Here is Δt = Q/(mc), up close. Two insulated cups hold the same hot metal lump, but the right cup has much more cold water. The lumps are the larger particles at the bottom. Each lump gives out about the same heat. Particles are coloured by speed, and each thermometer reads the water. Watch which thermometer climbs higher as the lumps cool.', show: ['step', 'mw', 'mw.labels', 'mw.thermo'], play: 'mw.go' },
         { say: 'The same heat is shared among many more water particles on the right, so each one speeds up less, and the temperature rises less. A larger mass in the denominator gives a smaller change in temperature.', focus: 'mw.thermo' },
       ],
     },
@@ -144,27 +150,37 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '$m = \\dfrac{Q}{c\\Delta t}$, $\\ c = \\dfrac{Q}{m\\Delta t}$, $\\ \\Delta t = \\dfrac{Q}{mc}$, with $Q$ in joules.',
-            'A specific heat capacity can identify a metal: $0.451$ is closest to iron.',
-            'Add $\\Delta t$ to the starting temperature when heat is gained; subtract it when heat is lost.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['c', '=', 'Q ÷ (mΔt)', '·', 'Q in J'],
+            ['c', '→', 'names the metal'],
+            ['gained', '→', 'add Δt', '·', 'lost', '→', 'subtract'],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Rearrange Q equals m c delta t for the quantity you need, and keep Q in joules.', caption: 'Let’s sum up. Rearrange Q = mcΔt for the quantity you need, and keep Q in joules.', show: 'sum.0' },
-        { say: 'A specific heat capacity can identify a metal.', show: 'sum.1' },
-        {
-          say: 'And add the temperature change when heat is gained, or subtract it when heat is lost. In part four, you will put a hot metal into cold water, and see how a calorimeter works. See you there!',
-          show: 'sum.2',
-        },
+        { say: 'So, to recap. Rearrange Q equals m c delta t for the quantity you need, and keep Q in joules.', caption: 'So, to recap. Rearrange Q = mcΔt for the quantity you need, and keep Q in joules.', show: ['step', 'recap.0'] },
+        { say: 'A specific heat capacity can identify a metal.', show: 'recap.1' },
+        { say: 'And add the temperature change when heat is gained, or subtract it when heat is lost.', show: 'recap.2' },
+      ],
+    },
+    {
+      chapter: 'Back to the metal',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the metal', md: 'Its c is its fingerprint.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['c', '=', 'Q ÷ (mΔt)', '→', { text: 'the metal', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the unknown metal. Dividing the heat by its mass and its temperature change gives its specific heat capacity.', show: ['end', 'ans.0'] },
+        { say: 'Each metal has its own value, so we look the number up in a table, and the metal is named. In part four, you will put a hot metal into cold water, and see how a calorimeter works. See you there!' },
       ],
     },
   ],

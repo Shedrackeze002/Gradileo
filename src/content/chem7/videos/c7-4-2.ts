@@ -45,29 +45,35 @@ const video: Explainer = {
   id: 'c7-4-2',
   lessonId: 'c7-4-2',
   title: 'Evaporation and Distillation',
+  style: 'paper',
   thumbnail: 'st',
   summary:
     'Evaporation removes the solvent as a gas and leaves the dissolved solid behind; slow evaporation or cooling lets large crystals form. Distillation is boiling then condensing: the vapour is cooled in a condenser and collected as the pure distillate, while the dissolved solid stays in the flask. Use evaporation to keep the solid, and distillation to keep the liquid too.',
   scenes: [
     {
       layout: 'center',
-      main: [{ kind: 'title', id: 'title', kicker: 'Separating Mixtures', title: 'Evaporation and Distillation', subtitle: 'Using heat to separate a solution' }],
+      main: [
+        { kind: 'headline', id: 'hook', kicker: 'Evaporation and distillation', md: 'A glass of salty sea water.', question: 'How do we get both the salt and the water back?' },
+        { kind: 'cards', id: 'x', size: 'md', rows: [['sea water', '→', 'salt', '+', 'water']] },
+      ],
       lines: [
-        { say: 'Filtering salt water does not get the salt out, because the salt is dissolved. To separate a solution, we need heat.', show: 'title' },
-        { say: 'We turn the solvent into a gas. In this video, you will see how what we do with that gas decides whether we keep the solid, or the liquid as well.' },
+        { say: 'Filtering salt water does not get the salt out, because the salt is dissolved.', show: 'hook' },
+        { say: 'Picture a glass of salty sea water.', show: 'x' },
+        { say: 'We want both parts back: the salt, and fresh water we could drink. So how do we get both?', show: 'hook.question' },
+        { say: 'By the end of this video, you will be able to separate a solution with heat, and choose between evaporation and distillation.' },
       ],
     },
     {
       chapter: 'Evaporation',
       layout: 'split',
       leftWidth: 560,
-      left: [dish],
+      left: [{ kind: 'step', id: 'step', n: 1, label: 'evaporation' }, dish],
       right: [
         { kind: 'callout', id: 'def', tone: 'definition', title: 'Evaporation', md: 'Heat the solution until the solvent turns into a gas and escapes. The dissolved solid is **left behind**.' },
         { kind: 'callout', id: 'cry', tone: 'definition', title: 'Crystallization', md: 'Crystals of a solute form as the solvent evaporates or the solution cools. **Slowly** gives large crystals.' },
       ],
       lines: [
-        { say: 'Evaporation separates a dissolved solid from its solution. Here is salt water in an open dish: yellow salt particles, dissolved among blue water particles.', show: ['ev', 'ev.labels', 'def'] },
+        { say: 'Evaporation separates a dissolved solid from its solution. Here is salt water in an open dish: yellow salt particles, dissolved among blue water particles.', show: ['step', 'ev', 'ev.labels', 'def'] },
         { say: 'Let’s heat it. The water particles speed up, and one by one they escape into the air as a gas. The salt particles stay behind in the dish.', play: 'ev.heat', focus: 'ev.a' },
         { say: 'The salt has a much higher boiling point, so it is left behind. Water boils at one hundred degrees, but salt would need well over a thousand.' },
         { say: 'In hot, sunny countries, sea water is let into shallow ponds called salt pans, and the Sun slowly evaporates the water to leave sea salt.' },
@@ -78,9 +84,9 @@ const video: Explainer = {
     {
       chapter: 'How much solid?',
       layout: 'center',
-      main: [{ kind: 'math', id: 'm', size: 'lg', lines: ['250\\ \\text{mL} = 0.25\\ \\text{L}', '30\\ \\text{g/L} \\times 0.25\\ \\text{L} = 7.5\\ \\text{g}'] }],
+      main: [{ kind: 'step', id: 'step', n: 2, label: 'how much solid?' }, { kind: 'math', id: 'm', size: 'lg', lines: ['250\\ \\text{mL} = 0.25\\ \\text{L}', '30\\ \\text{g/L} \\times 0.25\\ \\text{L} = 7.5\\ \\text{g}'] }],
       lines: [
-        { say: 'A solution has thirty grams of salt in every litre, and two hundred and fifty millilitres is evaporated. That is zero point two five litres.', show: 'm.0', focus: 'm.0' },
+        { say: 'A solution has thirty grams of salt in every litre, and two hundred and fifty millilitres is evaporated. That is zero point two five litres.', show: ['step', 'm.0'], focus: 'm.0' },
         { say: 'So thirty times zero point two five gives seven point five grams of salt left in the dish.', show: 'm.1', focus: 'm.1' },
       ],
     },
@@ -88,7 +94,7 @@ const video: Explainer = {
       chapter: 'Distillation',
       layout: 'split',
       leftWidth: 620,
-      left: [still],
+      left: [{ kind: 'step', id: 'step', n: 3, label: 'distillation' }, still],
       right: [
         {
           kind: 'table',
@@ -102,7 +108,7 @@ const video: Explainer = {
         },
       ],
       lines: [
-        { say: 'Evaporation loses the water to the air. To keep the water as well, we use distillation, which is two changes of state, one after the other. Here is salt water in a flask on the left, beside a cold condenser on the right.', show: ['st', 'st.labels', 'app'] },
+        { say: 'Evaporation loses the water to the air. To keep the water as well, we use distillation, which is two changes of state, one after the other. Here is salt water in a flask on the left, beside a cold condenser on the right.', show: ['step', 'st', 'st.labels', 'app'] },
         { say: 'First, the flask is heated until the water boils and becomes steam. The salt does not boil, so it stays in the flask.', play: 'st.boil', focus: 'app.0' },
         { say: 'Then the steam passes into the condenser, which is cooled by cold water flowing around it. There, the steam condenses back into a liquid.', play: 'st.more', focus: 'app.1' },
         { say: 'The pure liquid collected at the end is called the distillate. There is no salt in it. Ships use distillation to make drinking water from sea water.', focus: 'app.2' },
@@ -127,26 +133,39 @@ const video: Explainer = {
       ],
     },
     {
-      chapter: 'Summary',
+      chapter: 'Recap',
       layout: 'center',
       main: [
+        { kind: 'step', id: 'step', n: '✓', label: 'recap' },
         {
-          kind: 'bullets',
-          id: 'sum',
-          check: true,
-          items: [
-            '**Evaporation** leaves the dissolved solid behind.',
-            '**Crystallization**: slow evaporation gives large crystals.',
-            '**Distillation**: boil, then condense in a **condenser**.',
-            'Evaporation keeps the solid; distillation keeps the liquid too.',
+          kind: 'cards',
+          id: 'recap',
+          size: 'md',
+          rows: [
+            ['evaporate', '→', 'solid left behind'],
+            ['slow', '→', 'large crystals'],
+            ['distil', '→', 'boil, condense, collect'],
+            ['keep the solid', '→', 'evaporate', '·', 'keep the liquid', '→', { text: 'distil', on: true }],
           ],
         },
       ],
       lines: [
-        { say: 'Let’s sum up. Evaporation removes the solvent as a gas and leaves the dissolved solid behind.', show: 'sum.0' },
-        { say: 'If the solvent leaves slowly, large crystals form.', show: 'sum.1' },
-        { say: 'Distillation boils the solvent, then cools it in a condenser and collects it as the pure distillate.', show: 'sum.2' },
-        { say: 'So use evaporation to keep the solid, and distillation to keep the liquid too. Next, you will separate the dyes in an ink.', show: 'sum.3' },
+        { say: 'So, to recap. Evaporation removes the solvent as a gas and leaves the dissolved solid behind.', show: ['step', 'recap.0'] },
+        { say: 'If the solvent leaves slowly, large crystals form.', show: 'recap.1' },
+        { say: 'Distillation boils the solvent, then cools it in a condenser and collects it as the pure distillate.', show: 'recap.2' },
+        { say: 'So use evaporation to keep the solid, and distillation to keep the liquid too.', show: 'recap.3' },
+      ],
+    },
+    {
+      chapter: 'Back to the sea water',
+      layout: 'center',
+      main: [
+        { kind: 'headline', id: 'end', kicker: 'Back to the sea water', md: 'Distillation keeps both parts.' },
+        { kind: 'cards', id: 'ans', size: 'md', rows: [['flask', '→', 'salt', '·', 'condenser', '→', { text: 'fresh water', on: true }]] },
+      ],
+      lines: [
+        { say: 'Now back to the sea water. Evaporating it in a dish would give us the salt, but the water would drift away into the room.', show: ['end', 'ans.0'] },
+        { say: 'Distillation keeps both. The water boils off, cools in the condenser and drips into a beaker as pure water, while the salt is left in the flask. Next, you will separate the dyes in an ink.' },
       ],
     },
   ],
