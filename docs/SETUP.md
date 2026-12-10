@@ -142,8 +142,8 @@ code, and reminders go there once it is typed back.
 ### 2.7 Deploy the backend automatically (optional)
 
 `scripts/deploy-backend.mjs` applies the migrations the project has not had yet and redeploys each
-Edge Function whose code changed in git after it was last deployed. Cloudflare runs it after every
-deploy of the site (section 3.1) once the build has the secret `SUPABASE_ACCESS_TOKEN`, a personal
+Edge Function whose code changed in git after it was last deployed. Cloudflare runs it before every
+deploy of the site, so a failed migration stops the site deploy too, (section 3.1) once the build has the secret `SUPABASE_ACCESS_TOKEN`, a personal
 access token from [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens).
 Migrations go through Supabase's Management API, so no database password is needed, and each is
 recorded in `supabase_migrations.schema_migrations` as `supabase db push` would record it. The
@@ -222,7 +222,7 @@ and adds the AI tutor's recorded voice. A full build takes about 7 to 12 minutes
    then set:
    - **Branch**: `main`
    - **Build command**: `bash scripts/cloudflare-build.sh`
-   - **Deploy command**: `npx wrangler deploy && node scripts/deploy-backend.mjs`
+   - **Deploy command**: `node scripts/deploy-backend.mjs && npx wrangler@4.142.0 deploy`
    - **Builds for non-production branches**: off (the checks run before a merge instead, and
      this keeps well inside the free minutes)
    - **Build variables and secrets**: `NODE_VERSION` = `22`, and the secret
@@ -342,11 +342,11 @@ the **Tutor voice** workflow (`.github/workflows/tutor-voice.yml`). It builds ea
 as a self-paced student sees them, gets what the tutor says at each step, voices it with Kokoro
 (`video/tools/tutor-voice.ts`, the videos' voice and calm pace) and publishes one MP3 and one
 manifest per lesson as the files of a release per course (`tutor-voice-math10c`, …). The Cloudflare
-build copies them into the site at `/tutor/` from the list of their links in
-`scripts/tutor-voice-files.txt`, and the tutor plays them. After new recordings, run
-`scripts/tutor-voice-manifest.sh` (with a signed-in `gh`) and commit the list. Both workflows download the
-files from their public links rather than through the GitHub API, because the run's token has
-1,000 API calls an hour for the whole repository and an API download takes one per file. A lesson without a
+build copies them into the site at `/tutor/` (`scripts/tutor-voice-files.mjs`), and the tutor
+plays them. It lists the files through the GitHub API and downloads them from their public links,
+which use no API calls; when the build's address has used up the API's 60 calls an hour, it uses
+`scripts/tutor-voice-files.txt` instead. After new recordings, run
+`node scripts/tutor-voice-files.mjs --list` and commit that list. A lesson without a
 recording still works: the tutor shows its words on screen.
 
 1. Add the repository secret `MINIMAX_API_KEY` (Settings → Secrets and variables → Actions) so
