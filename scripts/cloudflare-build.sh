@@ -2,7 +2,7 @@
 # The build command of Cloudflare Workers Builds, which deploys gradileo.com from GitHub without
 # GitHub Actions (docs/SETUP.md, "3.1 Hosting on Cloudflare"). Cloudflare clones the repository and
 # installs the dependencies, runs this script, then runs the deploy command
-# (`node scripts/deploy-backend.mjs && npx wrangler@4.142.0 deploy`, docs/SETUP.md 3.1).
+# (`bash scripts/cloudflare-deploy.sh`, docs/SETUP.md 3.1).
 #
 # It does what the cloudflare job of .github/workflows/deploy.yml did: runs the unit tests, builds
 # the app for the root of the domain, checks it is connected to its backend, and adds the AI
