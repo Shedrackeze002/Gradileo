@@ -1,9 +1,10 @@
 name: CI
 
+# GitHub Actions are locked on the owner's account (December 2026), so this workflow no longer runs
+# by itself: the same checks run in the Claude session before each merge (CLAUDE.md). It can still
+# be started by hand where Actions work.
 on:
-  push:
-    branches: ['**']
-  pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}

@@ -15,6 +15,9 @@ name: Tutor voice
 # courses that a run's time limit cut short; and by hand (Actions → Tutor voice → Run workflow).
 # A lesson whose recording would not change is skipped.
 
+# GitHub Actions are locked on the owner's account (December 2026), so this workflow no longer runs
+# by itself: record a course by hand with video/tools/tutor-voice.ts and update scripts/tutor-voice-
+# files.txt. It can still be started by hand where Actions work.
 on:
   workflow_dispatch:
     inputs:
@@ -22,22 +25,6 @@ on:
         description: Course folders to record, separated by spaces, such as "math10c chem20 eng10" (empty for every course)
         required: false
         default: ''
-  # Runs the workflow as it is on main and checks out main, never a pull request's own code.
-  pull_request_target:
-    types: [closed]
-    branches: [main]
-    paths:
-      - 'src/content/**'
-      - 'engine/ai/tutor.ts'
-      - 'engine/ai/tutorCheck.ts'
-      - 'src/features/lessons/slides.ts'
-      - 'src/features/tutor/tutorSlides.ts'
-      - 'src/video/words.ts'
-      - 'video/lib/narrate.ts'
-      - 'video/lib/tutor-lessons.ts'
-      - 'video/tools/tutor-voice.ts'
-  schedule:
-    - cron: '23 6 * * *'
 
 permissions:
   contents: write
