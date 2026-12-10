@@ -15,10 +15,18 @@
 // as applied when that table has its version or its name, so one applied by hand with the Supabase
 // MCP (which records its own timestamp as the version) is not run again. Without a token the
 // script says so and stops without failing, so a copy of the repository without it still deploys.
+// Functions are bundled here the way `supabase functions deploy` bundles them in Docker, with
+// Supabase's edge-runtime program (scripts/edge-runtime.mjs fetches it, as Cloudflare has no
+// Docker), and uploaded as eszip files, because Supabase's server-side bundler (`--use-api`)
+// refuses anything over 5 MB and the engine functions are about 60 MB before compression.
 import { execFileSync } from 'node:child_process';
-import { readdirSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { brotliCompressSync, constants as zlib } from 'node:zlib';
+import { edgeRuntime } from './edge-runtime.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const args = new Set(process.argv.slice(2));
@@ -114,11 +122,64 @@ async function deployFunctions(ref) {
   console.log(`Functions to deploy: ${stale.join(', ')}`);
   if (dryRun) return;
   execFileSync('node', ['scripts/sync-engine.mjs'], { cwd: root, stdio: 'inherit' });
-  execFileSync(
-    'npx',
-    ['-y', 'supabase@2.121.0', 'functions', 'deploy', ...stale, '--project-ref', ref, '--use-api'],
-    { cwd: root, stdio: 'inherit', env: { ...process.env, SUPABASE_ACCESS_TOKEN: token } },
-  );
+  const bin = await edgeRuntime();
+  // Every function is tried, so one failure does not hold back the others; the run still fails.
+  const failed = [];
+  for (const fn of stale) {
+    try {
+      await deployFunction(ref, fn, bin);
+    } catch (e) {
+      console.error(`Could not deploy ${fn}: ${e.message}`);
+      failed.push(fn);
+    }
+  }
+  if (failed.length) throw new Error(`These functions were not deployed: ${failed.join(', ')}`);
+}
+
+/** Whether config.toml turns the gateway's JWT check off for a function (all of them do). */
+function verifyJwt(fn) {
+  const toml = readFileSync(join(root, 'supabase', 'config.toml'), 'utf8');
+  const section = toml.split(/^\[/m).find((s) => s.startsWith(`functions.${fn}]`));
+  const m = section?.match(/^verify_jwt\s*=\s*(true|false)/m);
+  return m ? m[1] === 'true' : true;
+}
+
+/** Bundles one function the way `supabase functions deploy` does with Docker (edge-runtime's
+ * `bundle`, then "EZBR" and brotli), and uploads it through the Management API. */
+async function deployFunction(ref, fn, bin) {
+  const entrypoint = join(root, 'supabase', 'functions', fn, 'index.ts');
+  const out = join(tmpdir(), `gradileo-${fn}.eszip`);
+  execFileSync(bin, ['bundle', '--entrypoint', entrypoint, '--output', out], {
+    cwd: root,
+    stdio: 'inherit',
+    env: { ...process.env, DENO_NO_PACKAGE_JSON: '1' },
+  });
+  const eszip = readFileSync(out);
+  rmSync(out, { force: true });
+  const body = Buffer.concat([
+    Buffer.from('EZBR'),
+    brotliCompressSync(eszip, { params: { [zlib.BROTLI_PARAM_QUALITY]: 6 } }),
+  ]);
+  const query = new URLSearchParams({
+    verify_jwt: String(verifyJwt(fn)),
+    entrypoint_path: pathToFileURL(entrypoint).href,
+    ezbr_sha256: createHash('sha256').update(body).digest('hex'),
+  });
+  const upload = (method, path) =>
+    fetch(`${api}${path}`, {
+      method,
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/vnd.denoland.eszip' },
+      body,
+    });
+  let res = await upload('PATCH', `/projects/${ref}/functions/${fn}?${query}`);
+  if (res.status === 404) {
+    query.set('slug', fn);
+    query.set('name', fn);
+    res = await upload('POST', `/projects/${ref}/functions?${query}`);
+  }
+  if (!res.ok) throw new Error(`Uploading ${fn} answered ${res.status}: ${(await res.text()).slice(0, 500)}`);
+  const mb = (n) => (n / 1e6).toFixed(1);
+  console.log(`Deployed ${fn} (bundle ${mb(eszip.length)} MB, uploaded ${mb(body.length)} MB).`);
 }
 
 if (!token) {

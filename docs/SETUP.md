@@ -149,9 +149,13 @@ failed migration stops the deploy, and redeploys the functions after it. It need
 (scoped to the project with the **Full access** preset: new tokens start with no permissions).
 Migrations go through Supabase's Management API, so no database password is needed, and each is
 recorded in `supabase_migrations.schema_migrations` as `supabase db push` would record it. The
-project is the one in `.env.production` unless `SUPABASE_PROJECT_ID` is set.
+project is the one in `.env.production` unless `SUPABASE_PROJECT_ID` is set. Each function is
+bundled in the build with Supabase's own `edge-runtime` program (the bundler the Supabase CLI runs
+in Docker), which `scripts/edge-runtime.mjs` downloads from GitHub's container registry and checks
+against a pinned digest, and is uploaded as an eszip file. Supabase's server-side bundler cannot be
+used instead because it refuses functions over 5 MB, and the engine functions are far larger.
 
-The same script runs from any computer with the token:
+The same script runs from any Linux x64 computer with the token:
 
 ```bash
 SUPABASE_ACCESS_TOKEN=… node scripts/deploy-backend.mjs            # only what changed
