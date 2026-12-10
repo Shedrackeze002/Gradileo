@@ -139,7 +139,7 @@ export const TOPICS: Topic[] = [
   // English.
   t(E, 'Reading', 'fiction', 'Fiction and short stories', ['e5-u1', 'e6-u1', 'e7-u1', 'e8-u1', 'e9-u1', 'e10-u1', 'e11-u1', 'e12-u1', 'ex-1-1', 'ex-u5', 'ex-u6', 'ex-10-3', 'ex-10-4', 'ex-14-1', 'ex-14-4', 'ex-14-5', 'ex-15-3', 'ex-15-4']),
   t(E, 'Reading', 'poetry', 'Poetry', ['e5-u2', 'e6-u2', 'e7-u2', 'e8-u2', 'e9-u2', 'e10-u2', 'e11-u2', 'e12-u2', 'ex-u8', 'ex-u9']),
-  t(E, 'Reading', 'drama', 'Drama and scripts', ['e7-u3', 'ex-10-1', 'ex-10-2', 'ex-16-1']),
+  t(E, 'Reading', 'drama', 'Drama and scripts', ['e7-u3', 'ex-10-1', 'ex-10-2', 'ex-15-5', 'ex-16-1']),
   t(E, 'Reading', 'shakespeare', 'Shakespeare', ['e8-u3', 'e9-u3', 'e10-u3', 'e11-u3', 'e12-u3', 'ex-u7']),
   t(E, 'Reading', 'informational', 'Reading for information', ['e5-u3', 'e6-u3', 'e7-u4', 'ex-14-2']),
   t(E, 'Reading', 'nonfiction-rhetoric', 'Non-fiction, essays and rhetoric', ['e8-u4', 'e9-u4', 'e10-u4', 'e11-u4', 'e12-u4', 'ex-1-2', 'ex-1-3', 'ex-3-1', 'ex-16-2', 'ex-16-3', 'ex-16-4']),

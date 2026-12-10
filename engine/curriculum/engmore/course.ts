@@ -295,6 +295,10 @@ export const LESSONS: LessonMeta[] = [
     ['ex-world-perspective', 'ex-world-context'],
     ['Analyse a point of view and a cultural experience in stories by Tagore and Chekhov', 'Read world literature in its context and translation, without stereotype'],
     ['world literature', 'translation', 'cultural experience', 'colonialism', 'context']),
+  L('ex-15-5', 'ex-u15', '15.5', 'World Literature: Sophocles’ Antigone', 10, ['US21'],
+    ['ex-antigone-plot', 'ex-antigone-themes'],
+    ['Know who the characters of Antigone are, the order of the main events and who speaks its key lines', 'Explain how key quotations show the play’s themes, such as law and conscience, and relate the play to Greek tragedy and its context'],
+    ['tragic hero', 'hubris', 'chorus', 'anagnorisis', 'dramatic irony']),
 
   // ---------------- Unit 16: American Literature and Founding Documents ----------------
   L('ex-16-1', 'ex-u16', '16.1', 'One Story in Many Mediums and Productions', 11, ['US22'],
@@ -330,7 +334,7 @@ export const UNITS: UnitMeta[] = [
   { id: 'ex-u12', number: 12, title: 'Words, References and Varieties of English', description: 'Register, dialect and standard English, dictionaries, glossaries and thesauruses, and word relationships and analogies.', outcomes: ['US6', 'US7', 'US8'], lessons: [], color: 'emerald' },
   { id: 'ex-u13', number: 13, title: 'Speaking, Listening and Publishing', description: 'Taking part in a discussion, reading aloud and speaking clearly, presenting with visuals and media, and writing and publishing with technology.', outcomes: ['US9', 'US10', 'US11', 'US12'], lessons: [], color: 'amber' },
   { id: 'ex-u14', number: 14, title: 'Comparing Texts, Versions and Retellings', description: 'Comparing characters and stories, accounts of one event and texts that disagree, stories in pictures, on stage and on screen, historical fiction and history, and myths and allusions in modern stories.', outcomes: ['US13', 'US14', 'US15', 'US16', 'US17'], lessons: [], color: 'violet' },
-  { id: 'ex-u15', number: 15, title: 'Seminars, Sources and World Literature', description: 'Seminar discussions, digital writing and media, how writers transform their sources, and world literature by Tagore and Chekhov.', outcomes: ['US18', 'US19', 'US20', 'US21'], lessons: [], color: 'teal' },
+  { id: 'ex-u15', number: 15, title: 'Seminars, Sources and World Literature', description: 'Seminar discussions, digital writing and media, how writers transform their sources, and world literature: stories by Tagore and Chekhov, and Sophocles’ tragedy Antigone.', outcomes: ['US18', 'US19', 'US20', 'US21'], lessons: [], color: 'teal' },
   { id: 'ex-u16', number: 16, title: 'American Literature and Founding Documents', description: 'One story in many mediums and productions, the periods and themes of American literature, the Declaration, the Constitution and the Bill of Rights, and the reasoning of The Federalist and the Supreme Court.', outcomes: ['US22', 'US23', 'US24', 'US25'], lessons: [], color: 'rose' },
 ];
 for (const u of UNITS) u.lessons = LESSONS.filter((l) => l.unitId === u.id).map((l) => l.id);

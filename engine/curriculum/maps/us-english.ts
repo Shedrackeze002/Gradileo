@@ -121,7 +121,7 @@ export const US_ENGLISH_COURSES: MapCourse[] = [
     units: [
       { title: 'Reading Literature: Fiction', description: 'Structure and pace, character arcs and foils, symbol and allegory, and style (RL.9-10.1–5).', members: ['e9-u1'] },
       { title: 'Reading Literature: Poetry', description: 'Close reading, the sonnet and its sounds, metre and rhythm (RL.9-10.4–5).', members: ['e9-u2'] },
-      { title: 'Reading Literature: World Literature and Sources', description: 'A point of view or cultural experience in world literature from beyond the United States, and how a writer draws on and transforms source material (RL.9-10.6, RL.9-10.9).', members: ['ex-15-4', 'ex-15-3'] },
+      { title: 'Reading Literature: World Literature and Sources', description: 'A point of view or cultural experience in world literature from beyond the United States, such as Sophocles’ Antigone, and how a writer draws on and transforms source material (RL.9-10.6, RL.9-10.9).', members: ['ex-15-4', 'ex-15-5', 'ex-15-3'] },
       { title: 'Reading Literature: Mediums and Productions', description: 'A subject or key scene in two artistic mediums, such as a myth, a painting and a poem, and productions of a play (RL.9-10.7).', members: ['ex-16-1'] },
       { title: 'Drama: The Tempest', description: 'Plot and characters, power, freedom and forgiveness, and soliloquies, songs and staging (RL.9-10.2–5).', members: ['e9-u3'] },
       { title: 'Reading Informational Text: Rhetoric and Reasoning', description: 'Rhetorical devices, analysing a speech, including the Gettysburg Address and Frederick Douglass’s Fourth of July speech, and sound and faulty reasoning (RI.9-10.1–9, SL.9-10.3).', members: ['e9-u4'] },
@@ -142,7 +142,7 @@ export const US_ENGLISH_COURSES: MapCourse[] = [
     units: [
       { title: 'Reading Literature: Short Stories', description: 'Plot and conflict, character, setting and mood, point of view, and theme, symbol and irony (RL.9-10.1–6).', members: ['e10-u1'] },
       { title: 'Reading Literature: Poetry', description: 'Imagery and figurative language, sound and rhythm, form, and reading a poem closely (RL.9-10.4–5).', members: ['e10-u2'] },
-      { title: 'Reading Literature: World Literature and Sources', description: 'A point of view or cultural experience in world literature from beyond the United States, and how a writer draws on and transforms source material (RL.9-10.6, RL.9-10.9).', members: ['ex-15-4', 'ex-15-3'] },
+      { title: 'Reading Literature: World Literature and Sources', description: 'A point of view or cultural experience in world literature from beyond the United States, such as Sophocles’ Antigone, and how a writer draws on and transforms source material (RL.9-10.6, RL.9-10.9).', members: ['ex-15-4', 'ex-15-5', 'ex-15-3'] },
       { title: 'Reading Literature: Mediums and Productions', description: 'A subject or key scene in two artistic mediums, such as a myth, a painting and a poem, and productions of a play (RL.9-10.7).', members: ['ex-16-1'] },
       { title: 'Drama: Romeo and Juliet', description: 'Shakespeare’s language, character and motive, soliloquy and dramatic irony, and themes (RL.9-10.2–5).', members: ['e10-u3'] },
       { title: 'Reading Informational Text: Argument and Rhetoric', description: 'Purpose and audience, argument and evidence, ethos, pathos and logos, bias and reliable sources, and analysing seminal US speeches (RI.9-10.1–9, SL.9-10.3).', members: ['e10-u4', 'e9-4-2'] },
