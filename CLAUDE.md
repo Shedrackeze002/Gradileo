@@ -34,9 +34,8 @@
 
 ## After merging
 Cloudflare Workers Builds deploys every merge into `main` to gradileo.com
-(`scripts/cloudflare-build.sh`), running `scripts/deploy-backend.mjs` just before
-`wrangler deploy`; it applies new migrations and redeploys each Edge Function whose
-code changed (the `grade-submission`, `ai-agent` and `ai-tutor` functions re-grade with the shared
+(`scripts/cloudflare-build.sh`, then `scripts/cloudflare-deploy.sh`): new migrations go first,
+then the site, then each Edge Function whose code changed is redeployed (the `grade-submission`, `ai-agent` and `ai-tutor` functions re-grade with the shared
 engine). See docs/SETUP.md 2.7 and 3.1. Check that the build succeeded: the commit's status on
 GitHub (`gh api repos/Shedrackeze002/gradileo/commits/<sha>/status` or `/check-runs`) links to
 it, and gradileo.com should serve the change within about 15 minutes. If the backend step failed

@@ -142,9 +142,11 @@ code, and reminders go there once it is typed back.
 ### 2.7 Deploy the backend automatically (optional)
 
 `scripts/deploy-backend.mjs` applies the migrations the project has not had yet and redeploys each
-Edge Function whose code changed in git after it was last deployed. Cloudflare runs it before every
-deploy of the site, so a failed migration stops the site deploy too, (section 3.1) once the build has the secret `SUPABASE_ACCESS_TOKEN`, a personal
-access token from [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens).
+Edge Function whose code changed in git after it was last deployed. Cloudflare's deploy command
+(`scripts/cloudflare-deploy.sh`, section 3.1) applies the migrations before the site goes out, so a
+failed migration stops the deploy, and redeploys the functions after it. It needs the build secret
+`SUPABASE_ACCESS_TOKEN`, a personal access token from [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens)
+(scoped to the project with the **Full access** preset: new tokens start with no permissions).
 Migrations go through Supabase's Management API, so no database password is needed, and each is
 recorded in `supabase_migrations.schema_migrations` as `supabase db push` would record it. The
 project is the one in `.env.production` unless `SUPABASE_PROJECT_ID` is set.
@@ -222,7 +224,8 @@ and adds the AI tutor's recorded voice. A full build takes about 7 to 12 minutes
    then set:
    - **Branch**: `main`
    - **Build command**: `bash scripts/cloudflare-build.sh`
-   - **Deploy command**: `node scripts/deploy-backend.mjs && npx wrangler@4.142.0 deploy`
+   - **Deploy command**: `bash scripts/cloudflare-deploy.sh` (migrations, then the site, then the
+     Edge Functions)
    - **Builds for non-production branches**: off (the checks run before a merge instead, and
      this keeps well inside the free minutes)
    - **Build variables and secrets**: the secret `SUPABASE_ACCESS_TOKEN` (section 2.7), so the

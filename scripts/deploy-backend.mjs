@@ -1,8 +1,8 @@
 // Deploys the Supabase backend without GitHub Actions: applies the database migrations that the
 // project has not had yet, and redeploys each Edge Function whose code changed in git after it was
-// last deployed. Cloudflare runs it before each deploy of the site (docs/SETUP.md, "2.7 Deploy the
-// backend automatically"), so a failed migration stops the site deploy too. It can be run by hand
-// from any computer with the same token:
+// last deployed. scripts/cloudflare-deploy.sh runs the migrations before each deploy of the site,
+// so a failed migration stops the site deploy too, and the functions after it (docs/SETUP.md,
+// "2.7 Deploy the backend automatically"). It can be run by hand from any computer with the token:
 //
 //   SUPABASE_ACCESS_TOKEN=… node scripts/deploy-backend.mjs            # only what changed
 //   SUPABASE_ACCESS_TOKEN=… node scripts/deploy-backend.mjs --all      # every function
@@ -127,5 +127,9 @@ if (!token) {
 }
 const ref = projectRef();
 console.log(`Supabase project ${ref}${dryRun ? ' (dry run)' : ''}`);
-await migrate(ref);
-await deployFunctions(ref);
+// --migrations or --functions runs only that half (scripts/cloudflare-deploy.sh runs the migrations
+// before the site goes out and the functions after it); with neither, both run.
+const onlyMigrations = args.has('--migrations');
+const onlyFunctions = args.has('--functions');
+if (!onlyFunctions) await migrate(ref);
+if (!onlyMigrations) await deployFunctions(ref);
