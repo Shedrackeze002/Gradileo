@@ -11,13 +11,11 @@ name: Set up email
 #   EMAIL_FORWARD_TO        the inbox; the repository is public, so it stays in a secret
 #   CLOUDFLARE_API_TOKEN    the deploy token, which finds the domain
 
+# GitHub Actions are locked on the owner's account (December 2026), so this workflow no longer runs
+# by itself: run scripts/cloudflare-email.mjs by hand with the email token instead. It can still be
+# started by hand where Actions work.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - scripts/cloudflare-email.mjs
-      - .github/workflows/email.yml
 
 permissions:
   contents: read

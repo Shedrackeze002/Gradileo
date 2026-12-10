@@ -9,9 +9,10 @@ name: Search Console report
 # a user of the gradileo.com property in Search Console (docs/SETUP.md, "Search Console report").
 # Without it the run does nothing.
 
+# GitHub Actions are locked on the owner's account (December 2026), so this workflow no longer runs
+# by itself: run scripts/search-console-report.mjs by hand with the key instead. It can still be
+# started by hand where Actions work.
 on:
-  schedule:
-    - cron: '41 6 3 * *'
   workflow_dispatch:
 
 permissions:

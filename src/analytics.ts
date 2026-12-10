@@ -1,8 +1,8 @@
 /**
  * Cloudflare Web Analytics: counts page views and visitors on gradileo.com without cookies,
  * fingerprinting or personal data (see the privacy policy, section 6). It runs only in a
- * production build that has a site token (VITE_CF_BEACON_TOKEN, set as a repository variable
- * and written into the build by the deploy workflow) and only on the live domain, so the demo,
+ * production build that has a site token (VITE_CF_BEACON_TOKEN, a build variable of the Worker's
+ * Cloudflare build, docs/SETUP.md) and only on the live domain, so the demo,
  * local development and the tests are never counted. The beacon follows the app's page changes
  * by itself, so each screen a visitor opens counts as a page view.
  */

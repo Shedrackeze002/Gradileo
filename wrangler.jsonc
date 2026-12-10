@@ -1,6 +1,6 @@
 // Gradileo on Cloudflare: a Worker that serves the built app (dist/) at gradileo.com.
-// .github/workflows/deploy.yml builds the app and deploys it after the tests pass; see
-// docs/SETUP.md ("Hosting on Cloudflare").
+// Cloudflare Workers Builds builds it from GitHub (scripts/cloudflare-build.sh) and deploys it
+// after the tests pass; see docs/SETUP.md ("Hosting on Cloudflare").
 {
   "name": "gradileo",
   "compatibility_date": "2026-10-13",

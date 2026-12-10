@@ -2198,6 +2198,14 @@ items ship or decisions change.
   3. Done: the owner renamed the GitHub repository to Gradileo, and the repository path in the
      code follows. GitHub Pages does not redirect the old project address, so the old
      github.io/EduCore links no longer open; gradileo.com is the only address.
+  4. Built (10 December 2026): deploys without GitHub Actions. GitHub locked Actions on the
+     owner's account over billing on 8 December (it accepts no prepaid card), so Cloudflare Workers
+     Builds now builds and deploys every merge into `main` (`scripts/cloudflare-build.sh`, free
+     up to 3,000 build minutes a month) and then runs `scripts/deploy-backend.mjs`, which applies
+     new migrations and redeploys changed Edge Functions. A database job calls the build's deploy
+     hook every morning so lesson pages pick up new YouTube uploads. The Actions workflows run only
+     by hand now; checks run in the Claude session before each merge. Still by hand without
+     Actions: the tutor voice recordings and the monthly Search Console report.
 - Email: done. admin@gradileo.com forwards to the owner's inbox through Cloudflare Email Routing,
   set up by the *Set up email* workflow (docs/SETUP.md 3.3; gradileo.com's MX and SPF records
   point to Cloudflare). More addresses are a line in `scripts/cloudflare-email.mjs`.
