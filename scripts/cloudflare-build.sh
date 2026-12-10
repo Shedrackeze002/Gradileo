@@ -10,8 +10,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-# The build needs more memory than Node's default allowance.
-export NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=6144}"
+# The build needs more memory than Node's default allowance. Cloudflare's build image sets its own
+# NODE_OPTIONS with a 2 GB heap, so the larger limit is appended (the last flag wins).
+export NODE_OPTIONS="${NODE_OPTIONS:-} --max-old-space-size=6144"
+echo "NODE_OPTIONS=$NODE_OPTIONS"
 
 # The whole history, so each public lesson page can show when its lesson last changed. Cloudflare
 # may clone only the latest commits; without the history the pages are written without dates.
