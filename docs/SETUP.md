@@ -225,8 +225,8 @@ and adds the AI tutor's recorded voice. A full build takes about 7 to 12 minutes
    - **Deploy command**: `node scripts/deploy-backend.mjs && npx wrangler@4.142.0 deploy`
    - **Builds for non-production branches**: off (the checks run before a merge instead, and
      this keeps well inside the free minutes)
-   - **Build variables and secrets**: `NODE_VERSION` = `22`, and the secret
-     `SUPABASE_ACCESS_TOKEN` (section 2.7) so the deploy also updates the backend.
+   - **Build variables and secrets**: the secret `SUPABASE_ACCESS_TOKEN` (section 2.7), so the
+     deploy also updates the backend. (`.node-version` picks Node 22, as the checks use.)
 4. Under **Deploy Hooks** on the same page, create a hook for the branch `main` and store its
    address in Supabase Vault as `gradileo_site_deploy_hook` (SQL editor:
    `select vault.create_secret('<hook address>', 'gradileo_site_deploy_hook');`). The job
