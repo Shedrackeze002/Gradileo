@@ -297,8 +297,9 @@ checks each slide's lines against the slide (`engine/ai/tutorCheck.ts`: every nu
 slide, every calculation said is right, no "and" inside a whole number, each line matches its own
 step rather than a neighbour) and reads a slide that fails from the slide itself, voices the lines and the tutor's set phrases (`TUTOR_PHRASES`) into one MP3 per lesson, and writes a
 manifest saying where each line is, keyed by a hash of what each slide shows (`tutorSlideKey`). The
-Tutor voice workflow publishes them per course as release files and the deploy copies them to
-`/tutor/`. The app fetches `tutor/<lessonId>.json` (`src/lib/speech.ts`), plays a line by seeking
+recordings live per course in the tutor-voice-<course> releases (made by the Tutor voice workflow
+until GitHub Actions were locked in December 2026) and in the `tutor-voice` branch (made since then
+by `video/tools/tutor-voice-store.sh`), and the Cloudflare build copies both to `/tutor/`. The app fetches `tutor/<lessonId>.json` (`src/lib/speech.ts`), plays a line by seeking
 one audio element to it and pausing at its end, and falls back to showing the words for their
 reading time when a slide has no recording (a teacher's own resource, or a slide changed since).
 ## Security model (Supabase)

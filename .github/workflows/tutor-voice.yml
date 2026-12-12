@@ -3,9 +3,8 @@ name: Tutor voice
 # Records the AI tutor's narration of every lesson in the explainer videos' voice
 # (video/tools/tutor-voice.ts) and publishes each course's recordings as the files of a release
 # named tutor-voice-<course folder>, for example tutor-voice-math10c. The Cloudflare build copies
-# them into the site at /tutor/ (scripts/tutor-voice-files.mjs), where the tutor plays them. When a
-# run records anything new, it starts the GitHub deploy workflow; on Cloudflare, retry the latest
-# build so the new files go out.
+# them into the site at /tutor/ (scripts/tutor-voice-files.mjs), where the tutor plays them; the
+# next build (a merge, or the daily rebuild) puts new recordings on the site.
 #
 # MiniMax writes the tutor's lines when the repository secret MINIMAX_API_KEY is set (the model
 # and address can be changed with the repository variables MINIMAX_MODEL and MINIMAX_BASE_URL).
@@ -14,10 +13,11 @@ name: Tutor voice
 #
 # Run it by hand (Actions → Tutor voice → Run workflow); a course that a run's time limit cut short
 # carries on in the next run. A lesson whose recording would not change is skipped.
-
-# GitHub Actions are locked on the owner's account (December 2026), so this workflow no longer runs
-# by itself: record a course by hand with video/tools/tutor-voice.ts and update scripts/tutor-voice-
-# files.txt. It can still be started by hand where Actions work.
+#
+# GitHub Actions are locked on Gradileo's own account (December 2026), so there this workflow does
+# not run: new and changed lessons are recorded with video/tools/tutor-voice-store.sh instead, which
+# keeps its recordings in the tutor-voice branch (docs/SETUP.md 3.4). The workflow stays for a copy
+# of the repository whose account can run Actions.
 on:
   workflow_dispatch:
     inputs:
@@ -28,7 +28,6 @@ on:
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: tutor-voice
@@ -49,9 +48,9 @@ jobs:
           WANTED: ${{ github.event.inputs.courses }}
         run: |
           # Only folders with a course.ts are courses (chemjr holds shared question helpers).
-          list=${WANTED:-$(ls engine/curriculum/{math,chem,eng}*/course.ts | xargs -n1 dirname | xargs -n1 basename)}
+          list=${WANTED:-$(ls engine/curriculum/{math,chem,eng,phys}*/course.ts | xargs -n1 dirname | xargs -n1 basename)}
           for c in $list; do
-            if [[ ! "$c" =~ ^(math|chem|eng)[0-9a-z-]+$ ]] || [ ! -f "engine/curriculum/$c/course.ts" ]; then echo "Unknown course folder: $c"; exit 1; fi
+            if [[ ! "$c" =~ ^(math|chem|eng|phys)[0-9a-z-]+$ ]] || [ ! -f "engine/curriculum/$c/course.ts" ]; then echo "Unknown course folder: $c"; exit 1; fi
           done
           echo "list=$(printf '%s\n' $list | jq -R . | jq -cs .)" >> "$GITHUB_OUTPUT"
 
@@ -154,33 +153,3 @@ jobs:
           for name in $(grep '\.mp3$' <<< "$names"); do
             grep -qx "$name" keep.txt || retry gh release delete-asset "$TAG" "$name" --yes
           done
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-      - name: Mark the course as changed
-        if: ${{ !cancelled() && steps.publish.outputs.changed == 'true' }}
-        run: echo "${{ matrix.course }}" > changed.txt
-      - if: ${{ !cancelled() && steps.publish.outputs.changed == 'true' }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: changed-${{ matrix.course }}
-          path: changed.txt
-          retention-days: 1
-
-  deploy:
-    # Puts the new recordings on the site, even when some courses failed.
-    needs: record
-    if: always() && needs.record.result != 'skipped'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        # No course marked as changed means there is nothing to download.
-        continue-on-error: true
-        with:
-          pattern: changed-*
-          path: changed
-          merge-multiple: true
-      - name: Deploy the site
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ -z "$(ls -A changed 2> /dev/null)" ]; then echo "No new recordings."; exit 0; fi
-          gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main

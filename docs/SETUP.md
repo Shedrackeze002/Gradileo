@@ -350,37 +350,55 @@ access.
 
 ### 3.4 The AI tutor's voice
 
-The AI tutor speaks with the explainer videos' voice, recorded ahead of time for every lesson by
-the **Tutor voice** workflow (`.github/workflows/tutor-voice.yml`). It builds each lesson's slides
-as a self-paced student sees them, gets what the tutor says at each step, voices it with Kokoro
-(`video/tools/tutor-voice.ts`, the videos' voice and calm pace) and publishes one MP3 and one
-manifest per lesson as the files of a release per course (`tutor-voice-math10c`, …). The Cloudflare
-build copies them into the site at `/tutor/` (`scripts/tutor-voice-files.mjs`), and the tutor
-plays them. It lists the files through the GitHub API and downloads them from their public links,
-which use no API calls; when the build's address has used up the API's 60 calls an hour, it uses
-`scripts/tutor-voice-files.txt` instead. After new recordings, run
-`node scripts/tutor-voice-files.mjs --list` and commit that list. A lesson without a
-recording still works: the tutor shows its words on screen.
+The AI tutor speaks with the explainer videos' voice, recorded ahead of time for every lesson. The
+recording tool (`video/tools/tutor-voice.ts`) builds each lesson's slides as a self-paced student
+sees them, gets what the tutor says at each step, voices it with Kokoro (the videos' voice and calm
+pace) and writes one MP3 and one manifest per lesson. The Cloudflare build copies every recording
+into the site at `/tutor/` (`scripts/tutor-voice-files.mjs`), and the tutor plays them. A lesson
+without a recording still works: the tutor shows its words on screen.
+
+The recordings are kept in two places, and the build copies both:
+
+- **The `tutor-voice` branch** holds every recording made since December 2026, one folder per
+  course. It shares no history with `main` and is never merged; the build fetches only its latest
+  commit. `video/tools/tutor-voice-store.sh` fills it.
+- **The `tutor-voice-<course>` releases** (`tutor-voice-math10c`, …) hold the recordings the
+  **Tutor voice** workflow (`.github/workflows/tutor-voice.yml`) made until GitHub locked Actions on
+  Gradileo's own account in December 2026. The build lists their files through the GitHub API and
+  downloads them from their public links, which use no API calls; when the build's address has used
+  up the API's 60 calls an hour, it uses `scripts/tutor-voice-files.txt` instead. The branch's files
+  are copied after them, so a lesson recorded again in the branch replaces its release recording.
+
+**Recording new and changed lessons (Gradileo's own repository).** After a merge that adds or
+changes lessons, run, on a computer or in a Claude session with permission to push the branch:
+
+```
+npm ci && (cd video && npm ci)
+bash video/tools/tutor-voice-store.sh             # every course; or name courses: phys10 eng-more
+bash video/tools/tutor-voice-store.sh --check     # only list lessons with no recording
+```
+
+It reads the existing manifests, so a lesson whose recording would not change is skipped and only
+new or changed lessons are recorded (about two minutes each), then commits them to the branch and
+pushes it. The next Cloudflare build (any merge, or the daily rebuild at 05:23 UTC) puts them on the
+site. Set `MINIMAX_API_KEY` (in a cloud session, in the environment's settings, never in the
+repository) so MiniMax writes the tutor's lines; without it the tutor reads each step from the slide,
+and a later run with the key rewrites those slides and records them again.
+
+**A copy whose account can run Actions** can keep using the workflow, which records into releases:
 
 1. Add the repository secret `MINIMAX_API_KEY` (Settings → Secrets and variables → Actions) so
    MiniMax writes the tutor's lines; optionally set the repository variables `MINIMAX_MODEL` and
-   `MINIMAX_BASE_URL`. Without the key the tutor reads each step from the slide, and the next run
-   with the key rewrites and re-records those slides.
+   `MINIMAX_BASE_URL`.
 2. Run it from **Actions → Tutor voice → Run workflow** (leave the course box empty for every
    course). Each course records in its own job; a course too long for one run stops cleanly and
-   the next run carries on. It runs only by hand: it used to run after each merge that changed
-   lessons, their videos or the tutor, and every night, until GitHub locked Actions on Gradileo's
-   own account in December 2026. A lesson whose recording would not change is skipped. A run that
-   records anything starts the GitHub deploy workflow; on Cloudflare, retry the latest build (or
-   merge any change) so the new files reach `/tutor/`. A run that records every course again can
-   use up GitHub's hourly allowance of API calls; a course then waits for it to reset before
-   publishing, so nothing it recorded is lost.
+   the next run carries on. A lesson whose recording would not change is skipped. The next build
+   puts the new files on the site. A run that records every course again can use up GitHub's
+   hourly allowance of API calls; a course then waits for it to reset before publishing, so
+   nothing it recorded is lost. After new recordings, run `node scripts/tutor-voice-files.mjs
+   --list` and commit that list.
 
-While Actions are locked, lessons added to Gradileo's own repository get no recording until one is
-made on a computer (below) and its files are added to the course's release; until then the tutor
-shows its words on screen.
-
-To record one lesson on your own computer: `npx tsx --tsconfig tsconfig.json
+To try one lesson on your own computer: `npx tsx --tsconfig tsconfig.json
 video/tools/tutor-voice.ts m10c-1-1 --out video/out/tutor` (after `npm ci` in `video/`).
 
 ### 3.5 Search Console report

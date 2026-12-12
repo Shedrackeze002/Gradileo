@@ -2210,7 +2210,17 @@ items ship or decisions change.
      new migrations and redeploys changed Edge Functions. A database job calls the build's deploy
      hook every morning so lesson pages pick up new YouTube uploads. The Actions workflows run only
      by hand now; checks run in the Claude session before each merge. Still by hand without
-     Actions: the tutor voice recordings and the monthly Search Console report.
+     Actions: the monthly Search Console report.
+  5. Built (12 December 2026): the tutor voice without GitHub Actions. A cloud session cannot
+     upload release files, so new recordings go to a `tutor-voice` branch (recordings only, never
+     merged) that the Cloudflare build copies in after the old releases.
+     `video/tools/tutor-voice-store.sh` records new and changed lessons and pushes them; it runs
+     after each merge that adds or changes lessons (CLAUDE.md). Found while doing this: the
+     workflow only ever recorded maths, chemistry and English, so Physics 10, 20 and 30 (87
+     lessons) had no voice; they and Antigone (ex-15-5) were recorded on 12 December, with lines
+     read from the slides because the session has no MiniMax key. The workflow no longer starts the
+     old GitHub deploy and now includes physics. Owner, optional: add `MINIMAX_API_KEY` to the
+     Claude environment's settings so later runs have MiniMax write the lines.
 - Email: done. admin@gradileo.com forwards to the owner's inbox through Cloudflare Email Routing,
   set up by the *Set up email* workflow (docs/SETUP.md 3.3; gradileo.com's MX and SPF records
   point to Cloudflare). More addresses are a line in `scripts/cloudflare-email.mjs`.
