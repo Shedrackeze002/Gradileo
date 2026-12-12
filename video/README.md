@@ -1460,6 +1460,35 @@ That project has its own quota.
 
     npx tsx video/tools/youtube-comments.ts --dry-run
 
+### Shorts
+
+`video/tools/short.ts` builds a vertical Short (1080×1920, 30 to 45 seconds) from a lesson video's
+"Your turn" question: "Can you solve this?", the question and its choices, a three-second
+countdown, the answer with its working, and a closing card that names the full lesson and asks
+viewers to subscribe (the owner approved the format on 12 December 2026). The question, choices and
+working come from the scene's `try` card and the narration from its own lines, so every lesson with
+a multiple-choice "Your turn" can make one; a chemistry or physics lesson in the paper style also
+shows a muted stretch of its own animation above the question. The five approved samples are
+written out in `video/shorts/samples.json` and go first; the page each frame is drawn from is
+`video/shorts/short.html`.
+
+    npx tsx video/tools/short.ts --list 20          # the next 20 in the queue
+    npx tsx video/tools/short.ts --still m7-3-1-d   # pictures of each stage, to check the layout
+    npx tsx video/tools/short.ts m7-3-1-d           # the MP4, in video/out/shorts/
+
+`video/tools/youtube-shorts.ts --limit 2` uploads the next two Shorts, public, into the "Can You
+Solve This?" playlist, and records them in `youtube-shorts.json` in Drive so none goes up twice. YouTube
+does not make links in a Short's description clickable, so the closing card names the lesson.
+
+### The subscribe line and card
+
+Every lesson and exam video's description has a subscribe line just after its summary (`SUBSCRIBE`
+in `src/video/youtube-text.ts`), and a paper-style video shows a small subscribe card for six
+seconds early in its closing scene, before YouTube's end screen. Videos already on the channel get
+the line from `video/tools/youtube-subscribe-line.ts --limit 190`, which runs on the comment
+watcher's sign-in and quota, so the uploads keep theirs; it skips videos that have it, so it can run
+daily until all do.
+
 ### Uploading to YouTube
 
 `video/tools/youtube-upload.ts` uploads finished videos to the channel in course order: the MP4

@@ -71,3 +71,11 @@ export const loadReplace = () => loadMap<string>('youtube-replace.json');
 export const saveReplace = (list: Map<string, string>) => saveMap('youtube-replace.json', list);
 export const loadRetired = () => loadMap<string>('youtube-retired.json');
 export const saveRetired = (list: Map<string, string>) => saveMap('youtube-retired.json', list);
+
+/**
+ * youtube-shorts.json: the Shorts on the channel (video/lib/shorts.ts), by Short id, with their
+ * YouTube ids; "_playlist" holds the id of their playlist, "_listed:<id>" marks a Short placed in it,
+ * and "_failed:<id>" counts the runs in a row where a Short could not be made or put up.
+ */
+export const loadShorts = () => loadMap<string>('youtube-shorts.json');
+export const saveShorts = (list: Map<string, string>) => saveMap('youtube-shorts.json', list);

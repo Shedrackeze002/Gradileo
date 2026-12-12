@@ -207,6 +207,44 @@ body {
   color: rgb(var(--v-ink));
 }
 
+/* The subscribe card in the closing scene (paper style): a white card with an ink edge, bottom left. */
+.v-subscribe {
+  position: absolute;
+  left: 43px;
+  bottom: 47px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 14px 22px 14px 14px;
+  background: #fffdf8;
+  border: 2px solid rgb(28 26 36);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 rgb(28 26 36 / 0.12);
+  z-index: 5;
+}
+.v-subscribe svg {
+  border-radius: 12px;
+}
+.v-subscribe-title {
+  font-size: 27px;
+  font-weight: 650;
+  color: rgb(28 26 36);
+}
+.v-subscribe-text {
+  font-size: 19px;
+  color: rgb(74 70 90);
+  margin-top: 2px;
+}
+.v-subscribe-button {
+  margin-left: 12px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #6d4aff;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+}
+
 .v-mark {
   position: absolute;
   right: 34px;

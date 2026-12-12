@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getCourse } from '../../engine/curriculum/index.ts';
-import { fieldsFromText, levelOf, youtubeFields, youtubeText, youtubeTitle } from './youtube-text.ts';
+import { fieldsFromText, levelOf, SUBSCRIBE, withSubscribeLine, youtubeFields, youtubeText, youtubeTitle } from './youtube-text.ts';
 
 const video = { title: 'Percents of Money, Part 1: Percent of an Amount and Tips', summary: 'Finding a percent of an amount.', lessonId: 'm104-3-3' };
 const chapters = [
@@ -100,6 +100,7 @@ describe('levelOf', () => {
     const f = youtubeFields({ title: 'A Skier on a Slope', summary: 'Kinetic friction on a slope.', lessonId: '', exam }, null);
     // The whole question comes first, with its choices, so a search for it finds the video.
     expect(f.description).toMatch(/^The question:\nA skier with a mass of 67 kg .* is 0\.07\.\n\(A\) 27\.66 N\n\(B\) 34\.70 N\n\(C\) 36\.71 N\n\(D\) 45\.96 N\n\nKinetic friction on a slope\./);
+    expect(f.description).toContain(`\n\n${SUBSCRIBE}\n\n`);
     expect(f.description).toContain('Source: OpenStax, Physics, section 5.4. CC BY 4.0. https://openstax.org/books/physics/pages/5-4-inclined-planes');
     expect(f.description).toContain('Level: Grade 11');
     expect(f.tags).toContain('exam question');
@@ -120,5 +121,18 @@ describe('fieldsFromText', () => {
 
   it('refuses a file that is not a YouTube text', () => {
     expect(() => fieldsFromText('hello')).toThrow();
+  });
+
+  it('puts the subscribe line into a description already on YouTube where youtubeFields puts it', () => {
+    const course = getCourse('math-10c')!;
+    const lessonId = course.units[0].lessons[0];
+    const x = { title: 'Units', summary: 'Choosing units.', lessonId };
+    const before = youtubeFields(x, [{ title: 'Introduction', t: 0 }]).description.replace(`${SUBSCRIBE}\n\n`, '');
+    expect(before).not.toContain(SUBSCRIBE);
+    expect(withSubscribeLine(before)).toBe(youtubeFields(x, [{ title: 'Introduction', t: 0 }]).description);
+    expect(withSubscribeLine(withSubscribeLine(before)!)).toBeUndefined();
+    const exam = 'The question:\nWhat is 2 + 2?\n(A) 4\n\nAdding.\n\nSource: OpenStax.\n\nLevel: Grade 5';
+    expect(withSubscribeLine(exam)).toBe(`The question:\nWhat is 2 + 2?\n(A) 4\n\nAdding.\n\n${SUBSCRIBE}\n\nSource: OpenStax.\n\nLevel: Grade 5`);
+    expect(withSubscribeLine('A tour of Gradileo.\n\nChapters\n0:00 Start')).toBeUndefined();
   });
 });

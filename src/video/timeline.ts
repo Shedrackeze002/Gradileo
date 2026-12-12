@@ -248,7 +248,12 @@ export interface FrameState {
   fade: number;
   chapter: string | null;
   els: Record<string, ElState>;
+  /** How far the subscribe card is shown (0 to 1), in the first seconds of the closing scene. */
+  subscribe?: number;
 }
+
+/** The subscribe card comes up this long into the closing scene, stays this long, and fades this fast. */
+export const SUBSCRIBE_CARD = { after: 1, stay: 6, fade: 0.4 };
 
 const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
 export const easeOut = (x: number) => 1 - (1 - clamp01(x)) ** 3;
@@ -332,7 +337,14 @@ export function stateAt(tl: Timeline, t: number): FrameState {
       els[el].started = (starts[el] ?? []).map(([c, at]) => [c, q(at - st.at)]);
     } else if (s.aged?.includes(el)) els[el].age = q(t - st.at);
   }
-  return { scene: si, fade, chapter: s.chapter, els };
+  // The closing scene of a video with more than one scene asks viewers to subscribe for a few seconds,
+  // early enough to be gone before YouTube's end screen: it leaves at least a second before the video
+  // ends, and a closing scene too short for that has no card.
+  const c = SUBSCRIBE_CARD;
+  const from = s.start + c.after;
+  const until = Math.min(from + c.stay, s.end - 1);
+  const subscribe = si > 0 && si === tl.scenes.length - 1 && until - from >= 2 ? q(Math.min(clamp01((t - from) / c.fade), clamp01((until - t) / c.fade))) : 0;
+  return { scene: si, fade, chapter: s.chapter, els, ...(subscribe > 0 ? { subscribe } : {}) };
 }
 
 /** How far a part has appeared: the whole element, or just this part. */
