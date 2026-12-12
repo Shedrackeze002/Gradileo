@@ -105,7 +105,11 @@ async function downloadAll(dir) {
   console.log(`Tutor voice: ${lessons} lessons have a recorded voice in the releases (${urls.length - gone.length} files).`);
 }
 
-/** Copies the files of the tutor-voice branch (public, so no token is needed) into the folder. */
+/**
+ * Copies the files of the tutor-voice branch (public, so no token is needed) into the folder. The
+ * voice is not worth holding back a deploy for, so when GitHub cannot be reached the build warns
+ * and carries on with the release files (those lessons show the tutor's words until the next build).
+ */
 function copyBranch(dir) {
   const url = `https://github.com/${repo}.git`;
   const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
@@ -114,13 +118,17 @@ function copyBranch(dir) {
   } catch (e) {
     // 2 means the branch does not exist (a copy of the repository that records with the workflow).
     if (e.status === 2) return console.log('Tutor voice: no tutor-voice branch.');
-    throw e;
+    return console.warn(`Tutor voice: WARNING, could not reach the tutor-voice branch (${e.message.split('\n')[0]}); its recordings are left out of this build.`);
   }
   const tmp = mkdtempSync(join(tmpdir(), 'tutor-voice-'));
   try {
-    git('init', '--quiet', tmp);
-    git('-C', tmp, 'fetch', '--quiet', '--depth', '1', url, 'tutor-voice');
-    git('-C', tmp, 'checkout', '--quiet', 'FETCH_HEAD');
+    try {
+      git('init', '--quiet', tmp);
+      git('-C', tmp, 'fetch', '--quiet', '--depth', '1', url, 'tutor-voice');
+      git('-C', tmp, 'checkout', '--quiet', 'FETCH_HEAD');
+    } catch (e) {
+      return console.warn(`Tutor voice: WARNING, could not fetch the tutor-voice branch (${e.message.split('\n')[0]}); its recordings are left out of this build.`);
+    }
     mkdirSync(dir, { recursive: true });
     let lessons = 0;
     let files = 0;

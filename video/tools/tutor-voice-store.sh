@@ -39,7 +39,9 @@ if [ ${#args[@]} -eq 0 ]; then
 else
   courses=()
   for a in "${args[@]}"; do
-    c="${a/-/}"
+    # A folder name as given (math20-1), else a course id without its first hyphen (math-20-1).
+    c="$a"
+    [ -f "engine/curriculum/$c/course.ts" ] || c="${a/-/}"
     [ -f "engine/curriculum/$c/course.ts" ] || { echo "Unknown course: $a" >&2; exit 1; }
     courses+=("$c")
   done
@@ -48,7 +50,11 @@ fi
 # The branch, in its own folder: an existing copy is brought up to date, a missing branch is started
 # empty (it shares no history with main).
 store="$work/store"
-if git ls-remote --exit-code --heads "$remote" "$branch" > /dev/null; then
+# ls-remote answers 2 when the branch does not exist; any other failure stops the run.
+found=0
+git ls-remote --exit-code --heads "$remote" "$branch" > /dev/null || found=$?
+[ "$found" = 0 ] || [ "$found" = 2 ] || { echo "Could not reach $remote." >&2; exit 1; }
+if [ "$found" = 0 ]; then
   if [ -d "$store/.git" ] && git -C "$store" fetch --quiet --depth 1 origin "$branch"; then
     git -C "$store" reset --quiet --hard FETCH_HEAD
   else
@@ -77,17 +83,25 @@ if $check; then
 fi
 
 changed=()
+failed=()
 for c in "${courses[@]}"; do
   prev="$work/previous/$c"
   out="$work/out/$c"
   rm -rf "$prev" "$out"
   mkdir -p "$prev" "$out" "$store/$c"
-  # The release manifests first, then the branch's, which are newer.
-  grep "/releases/download/tutor-voice-$c/.*\.json$" scripts/tutor-voice-files.txt \
-    | xargs -r -P 8 -n 1 curl -fsSL --retry 4 --retry-all-errors -O --output-dir "$prev" || true
+  # The release manifests first, then the branch's, which are newer. Without them every lesson
+  # would be recorded again (and MiniMax's lines lost without a key), so a failed download skips
+  # the course.
+  if ! { grep "/releases/download/tutor-voice-$c/.*\.json$" scripts/tutor-voice-files.txt || true; } \
+    | xargs -r -P 8 -n 1 curl -fsSL --retry 4 --retry-all-errors -O --output-dir "$prev"; then
+    echo "Could not download the release manifests of $c; skipped." >&2
+    failed+=("$c")
+    continue
+  fi
   cp "$store/$c"/*.json "$prev"/ 2> /dev/null || true
   echo "== $c"
-  npx tsx --tsconfig tsconfig.json video/tools/tutor-voice.ts "$c" --out "$out" --previous "$prev"
+  # A lesson that fails does not stop the others; what was recorded is still kept.
+  npx tsx --tsconfig tsconfig.json video/tools/tutor-voice.ts "$c" --out "$out" --previous "$prev" || failed+=("$c")
   shopt -s nullglob
   files=("$out"/*)
   shopt -u nullglob
@@ -101,14 +115,26 @@ for c in "${courses[@]}"; do
   changed+=("$c")
 done
 
-if [ ${#changed[@]} -eq 0 ]; then echo "No new recordings."; exit 0; fi
+report_failed() {
+  [ ${#failed[@]} -eq 0 ] && return 0
+  echo "Some lessons were not recorded in: ${failed[*]} (see the log above); run the script again for them." >&2
+  return 1
+}
+if [ ${#changed[@]} -eq 0 ]; then echo "No new recordings."; report_failed; exit; fi
 git -C "$store" add -A
-if git -C "$store" diff --cached --quiet; then echo "No new recordings."; exit 0; fi
-git -C "$store" -c user.name="${GIT_AUTHOR_NAME:-Gradileo tutor voice}" -c user.email="${GIT_AUTHOR_EMAIL:-tutor-voice@gradileo.com}" \
-  commit --quiet -m "Tutor voice: ${changed[*]}"
+if git -C "$store" diff --cached --quiet; then echo "No new recordings."; report_failed; exit; fi
+g() { git -C "$store" -c user.name="${GIT_AUTHOR_NAME:-Gradileo tutor voice}" -c user.email="${GIT_AUTHOR_EMAIL:-tutor-voice@gradileo.com}" "$@"; }
+g commit --quiet -m "Tutor voice: ${changed[*]}"
 for attempt in 1 2 3 4; do
   git -C "$store" push --quiet origin "$branch" && break
-  [ "$attempt" = 4 ] && { echo "Could not push the $branch branch." >&2; exit 1; }
+  [ "$attempt" = 4 ] && { echo "Could not push the $branch branch; the recordings are in $store." >&2; exit 1; }
   sleep $(( attempt * 5 ))
+  # Another run may have pushed meanwhile: put this commit on top of the branch as it is now.
+  if git -C "$store" fetch --quiet --depth 1 origin "$branch"; then
+    mine=$(git -C "$store" rev-parse HEAD)
+    git -C "$store" reset --quiet --hard FETCH_HEAD
+    g cherry-pick --allow-empty "$mine" > /dev/null || { echo "Could not combine with the branch; the recordings are in commit $mine of $store." >&2; exit 1; }
+  fi
 done
 echo "Pushed new recordings for: ${changed[*]}. The next Cloudflare build (a merge, or the daily rebuild at 05:23 UTC) puts them on the site."
+report_failed
