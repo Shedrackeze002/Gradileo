@@ -89,15 +89,20 @@ export async function renderShort(spec: ShortSpec, browser: Browser, stills = fa
       { stdio: ['pipe', 'inherit', 'inherit'] },
     );
     const done = new Promise((resolve, reject) => ff.on('close', (code) => (code === 0 ? resolve(null) : reject(new Error(`ffmpeg exited with ${code}`)))));
+    // If ffmpeg stops early, this Short fails with its error instead of the whole run crashing.
+    let stopped: Error | undefined;
+    done.catch((e: Error) => (stopped = e));
+    ff.stdin.on('error', (e) => (stopped ??= e));
     let last: Buffer | undefined;
     let lastHtml = '';
     for (let f = 0; f < Math.ceil(total * FPS); f++) {
+      if (stopped) break;
       await draw(f / FPS);
       // A frame where nothing moved is drawn once and reused.
       const html = await page.evaluate(() => document.getElementById('root')!.innerHTML);
       if (html !== lastHtml || !last) last = await page.screenshot({ type: 'jpeg', quality: 92 });
       lastHtml = html;
-      if (!ff.stdin.write(last)) await new Promise((r) => ff.stdin.once('drain', r));
+      if (!ff.stdin.write(last)) await Promise.race([new Promise((r) => ff.stdin.once('drain', r)), done.catch(() => null)]);
     }
     ff.stdin.end();
     await done;

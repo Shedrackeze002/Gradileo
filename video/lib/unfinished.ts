@@ -74,7 +74,8 @@ export const saveRetired = (list: Map<string, string>) => saveMap('youtube-retir
 
 /**
  * youtube-shorts.json: the Shorts on the channel (video/lib/shorts.ts), by Short id, with their
- * YouTube ids; "_playlist" holds the id of their playlist.
+ * YouTube ids; "_playlist" holds the id of their playlist, "_listed:<id>" marks a Short placed in it,
+ * and "_failed:<id>" counts the runs in a row where a Short could not be made or put up.
  */
 export const loadShorts = () => loadMap<string>('youtube-shorts.json');
 export const saveShorts = (list: Map<string, string>) => saveMap('youtube-shorts.json', list);

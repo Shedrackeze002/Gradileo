@@ -11,10 +11,9 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import katex from 'katex';
-import 'katex/contrib/mhchem';
 import { courseOfLesson, lessonById } from '../../engine/curriculum/index.ts';
 import type { El, Explainer, TryEl } from '../../src/video/script.ts';
+import { rich as stageRich } from '../../src/video/stage/tex.ts';
 import { speechText } from '../../src/video/words.ts';
 import { MANIFEST, SCRIPT_FILES } from './catalog.ts';
 
@@ -43,16 +42,27 @@ export interface ShortSpec {
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 
-/** Markdown with $…$ maths, as HTML: maths by KaTeX, **bold**, *italic*; HTML already there passes through. */
+/**
+ * The stage's colours for the dark style (which is what tex.ts picks outside a browser), each with
+ * its paper colour, since a Short is drawn on the paper page.
+ */
+const PAPER_TONE: Record<string, string> = {
+  '#FFD166': '#C27C0E',
+  '#FF8A4C': '#E0592A',
+  '#4DA3FF': '#2F6FEB',
+  '#F472B6': '#D23F86',
+  '#A78BFA': '#6D4AFF',
+  '#34D399': '#0E9468',
+  '#F87171': '#D64545',
+};
+
+/**
+ * Text from a lesson as HTML, made the way the lesson's own video makes it (Markdown, $…$ maths with
+ * the stage's macros, \$ money, [[tone:words]]), with the paper colours. Throws when the text does
+ * not render, so a lesson with broken text never becomes a Short.
+ */
 export function rich(text: string): string {
-  return text
-    .split(/(\$[^$]+\$)/)
-    .map((part) =>
-      part.startsWith('$') && part.endsWith('$') && part.length > 2
-        ? katex.renderToString(part.slice(1, -1), { throwOnError: false, output: 'html' })
-        : part.replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\*([^*]+)\*/g, '<i>$1</i>'),
-    )
-    .join('');
+  return stageRich(text).replace(/#[0-9A-F]{6}/gi, (hex) => PAPER_TONE[hex.toUpperCase()] ?? hex);
 }
 
 const SUBJECT: Record<string, string> = { Mathematics: 'Maths' };
@@ -80,8 +90,8 @@ export async function autoSpec(video: string): Promise<ShortSpec | undefined> {
   const els: El[] = scene ? [...(scene.main ?? []), ...(scene.left ?? []), ...(scene.right ?? [])] : [];
   const card = els.find((e): e is TryEl => e.kind === 'try' && Array.isArray(e.choices) && e.choices.length >= 2 && typeof e.answer === 'number');
   if (!scene || !card || scene.lines.length < 2) return undefined;
-  const question = spokenQuestion(scene.lines[0].say);
-  if (!question) return undefined;
+  const said = spokenQuestion(scene.lines[0].say);
+  if (!said) return undefined;
   const course = courseOfLesson(entry.lessonId);
   if (!course) return undefined;
   const grade = lessonById(entry.lessonId)?.grade ?? course.grade;
@@ -90,6 +100,12 @@ export async function autoSpec(video: string): Promise<ShortSpec | undefined> {
   // Science lessons in the paper style move from their first teaching chapter on.
   const animated = x.style === 'paper' && (course.subject === 'Chemistry' || course.subject === 'Physics');
   const teach = entry.chapters[1]?.t;
+  let question: string, choices: string[], working: string;
+  try {
+    [question, choices, working] = [rich(card.prompt), card.choices!.map(rich), rich(card.working ?? '')];
+  } catch {
+    return undefined;
+  }
   return {
     id: `short-${video}`,
     lesson: video,
@@ -98,11 +114,11 @@ export async function autoSpec(video: string): Promise<ShortSpec | undefined> {
     lessonTitle: entry.title,
     subject: course.subject,
     clip: animated && teach !== undefined ? { from: Math.round(teach) } : null,
-    question: rich(card.prompt),
-    choices: card.choices!.map(rich),
+    question,
+    choices,
     answer: card.answer as number,
-    working: rich(card.working ?? ''),
-    say: { question, answer: scene.lines.slice(1).map((l) => l.say).join(' ') },
+    working,
+    say: { question: said, answer: scene.lines.slice(1).map((l) => l.say).join(' ') },
   };
 }
 
@@ -151,7 +167,10 @@ export function narration(spec: ShortSpec): string[] {
 
 /** The YouTube title, description and tags of a Short. */
 export function shortText(spec: ShortSpec, lessonYoutubeId: string | undefined, subscribe: string, site: string) {
-  const title = `Can you solve this? ${spec.topic} #shorts`.slice(0, 100);
+  // The title keeps its "#shorts" however long the topic is (YouTube allows 100 characters).
+  const room = 100 - 'Can you solve this?  #shorts'.length;
+  const topic = spec.topic.length <= room ? spec.topic : `${spec.topic.slice(0, room - 1).replace(/\s+\S*$/, '')}…`;
+  const title = `Can you solve this? ${topic} #shorts`;
   const description = [
     `${spec.label}. ${spec.say.question}`,
     '',

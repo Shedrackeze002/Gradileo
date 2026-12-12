@@ -338,10 +338,12 @@ export function stateAt(tl: Timeline, t: number): FrameState {
     } else if (s.aged?.includes(el)) els[el].age = q(t - st.at);
   }
   // The closing scene of a video with more than one scene asks viewers to subscribe for a few seconds,
-  // early enough to be gone before YouTube's end screen.
+  // early enough to be gone before YouTube's end screen: it leaves at least a second before the video
+  // ends, and a closing scene too short for that has no card.
   const c = SUBSCRIBE_CARD;
   const from = s.start + c.after;
-  const subscribe = si > 0 && si === tl.scenes.length - 1 ? q(Math.min(clamp01((t - from) / c.fade), clamp01((from + c.stay - t) / c.fade))) : 0;
+  const until = Math.min(from + c.stay, s.end - 1);
+  const subscribe = si > 0 && si === tl.scenes.length - 1 && until - from >= 2 ? q(Math.min(clamp01((t - from) / c.fade), clamp01((until - t) / c.fade))) : 0;
   return { scene: si, fade, chapter: s.chapter, els, ...(subscribe > 0 ? { subscribe } : {}) };
 }
 
