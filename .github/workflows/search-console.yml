@@ -1,6 +1,6 @@
 name: Search Console report
 
-# Once a month, reads how gradileo.com did in Google search over the last 28 days and opens an
+# Reads how gradileo.com did in Google search over the last 28 days and opens an
 # issue labelled "search-console" with the pages to improve (scripts/search-console-report.mjs):
 # queries where a page sits on page 2, and queries that are seen but rarely clicked. The monthly
 # SEO review reads the newest issue and improves those pages.
