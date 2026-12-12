@@ -54,6 +54,15 @@ function aiConfig(): MiniMaxConfig | null {
   return apiKey ? { apiKey, model: process.env.MINIMAX_MODEL || undefined, baseUrl: process.env.MINIMAX_BASE_URL || undefined } : null;
 }
 
+/**
+ * MiniMax's answers that mean the key cannot be used at all: a bad key, no balance, no access. Only
+ * the status that starts minimaxChat's message is read (HTTP 401, 402, 403, or MiniMax's own 1004
+ * login failed, 1008 insufficient balance, 2049 invalid key), never the reply's text.
+ */
+const REFUSED = /^MiniMax API error (401|402|403|1004|1008|2049)\b/;
+/** Set once MiniMax refuses the key, so the rest of the run stops asking. */
+let aiRefused: string | null = null;
+
 /** What the tutor says on each slide: kept from the last recording where possible, else written now. */
 async function writeBeats(lessonId: string, ai: MiniMaxConfig | null, previous: TutorVoice | null): Promise<Map<string, { beats: string[]; ai: boolean }>> {
   const { title, unit, subject, slides } = lessonTutorSlides(lessonId);
@@ -78,11 +87,18 @@ async function writeBeats(lessonId: string, ai: MiniMaxConfig | null, previous: 
     const chunk = { lessonTitle: title, unit, subject, slides: run };
     let script = offlineScript(chunk);
     let written = false;
-    for (let attempt = 0; ai && attempt < 5 && !written; attempt++) {
+    for (let attempt = 0; ai && !aiRefused && attempt < 5 && !written; attempt++) {
       if (attempt) await new Promise((r) => setTimeout(r, 20_000 * 2 ** (attempt - 1)));
+      // Another lesson may have found the key refused while this one waited.
+      if (aiRefused) break;
       const res = await writeTutorScript(chunk, ai);
       if (res.source === 'minimax') ((script = res.script), (written = true));
-      else console.error(`  ${lessonId}: MiniMax failed (${res.error ?? 'no reason'}), attempt ${attempt + 1}`);
+      else if (REFUSED.test(res.error ?? '')) {
+        // A refused key or an empty balance will not change by waiting, so the rest of the run reads
+        // each step from the slide instead of retrying every slide for minutes.
+        if (!aiRefused) console.error(`MiniMax refused the key (${(res.error ?? '').slice(0, 160)}); the lines are read from the slides for the rest of this run.`);
+        aiRefused = res.error ?? 'refused';
+      } else console.error(`  ${lessonId}: MiniMax failed (${res.error ?? 'no reason'}), attempt ${attempt + 1}`);
     }
     run.forEach((s, i) => {
       const { beats, rejected } = script.slides[i];
@@ -257,6 +273,7 @@ async function main() {
     const end = Math.max(...Object.values(voice.slides).flatMap((s) => s.clips.map((c) => c?.[1] ?? 0)), ...Object.values(voice.phrases).map((c) => c![1]));
     console.log(`${id}: ${lines} lines, ${(end / 60).toFixed(1)} min, ${ais}/${Object.keys(voice.slides).length} slides by MiniMax, in ${((Date.now() - started) / 1000).toFixed(0)} s`);
   }
+  if (aiRefused) console.error(`MiniMax refused the key, so ${made} lessons were recorded with lines read from the slides; a run with a working key rewrites them.`);
   if (failed.length) {
     console.error(`Not recorded: ${failed.join(' ')}`);
     process.exitCode = 1;
