@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="utf-8">
+<link rel="stylesheet" href="../../node_modules/katex/dist/katex.min.css">
 <style>
 @font-face { font-family: 'Fraunces'; src: url('../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
 @font-face { font-family: 'Fraunces'; font-style: italic; src: url('../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2') format('woff2'); font-weight: 100 900; }
@@ -15,7 +16,7 @@ body::before { content: ''; position: absolute; inset: 0; background-image: radi
 .label { font-weight: 650; font-size: 30px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); }
 .headline { font-family: 'Fraunces', serif; font-weight: 640; font-size: 92px; line-height: 1.02; margin-top: 18px; }
 .headline em { color: var(--brand); font-style: italic; }
-.clip { position: absolute; left: 57px; top: 437px; width: 966px; height: 546px; border: 3px solid var(--ink); border-radius: 6px; background: #FFFDF8; box-shadow: 0 10px 0 rgb(28 26 36 / 0.12); }
+.clip { position: absolute; left: 57px; top: 437px; width: 846px; height: 478px; border: 3px solid var(--ink); border-radius: 6px; background: #FFFDF8; box-shadow: 0 10px 0 rgb(28 26 36 / 0.12); }
 .card { position: absolute; left: 60px; width: 900px; background: #FFFDF8; border: 3px solid var(--ink); border-radius: 26px; padding: 44px 44px 40px; box-shadow: 0 10px 0 rgb(28 26 36 / 0.12); }
 .kicker { font-weight: 700; font-size: 26px; letter-spacing: 0.14em; color: var(--brand); text-transform: uppercase; }
 .q { font-size: 46px; line-height: 1.3; font-weight: 500; margin-top: 16px; }
@@ -76,7 +77,7 @@ function clockSvg(spec, tl, t) {
 
 window.draw = (spec, tl, t) => {
   const clip = !!spec.clip;
-  const cardTop = clip ? 1060 : 470;
+  const cardTop = clip ? 960 : 470;
   let html = '';
   const inOutro = t >= tl.outro;
   const head = pop(t, 0.1, 0.5);
@@ -122,6 +123,14 @@ window.draw = (spec, tl, t) => {
   html += `<div class="brand"><img src="logo.svg">Gradileo</div>`;
   document.getElementById('root').innerHTML = html;
   const card = document.querySelector('.card'), clock = document.querySelector('.clock');
+  // A long question shrinks until the card fits above the bottom of the frame, where YouTube puts its own text.
+  if (card) {
+    const limit = 1700;
+    for (let scale = 0.95; card.getBoundingClientRect().bottom > limit && scale > 0.55; scale -= 0.05) {
+      // Zoom scales the card's place and width too, so they are given back in the zoomed card's units.
+      Object.assign(card.style, { zoom: String(scale), width: `${900 / scale}px`, left: `${60 / scale}px`, top: `${cardTop / scale}px` });
+    }
+  }
   if (card && clock) clock.style.top = `${card.getBoundingClientRect().bottom + 40}px`;
 };
 </script>

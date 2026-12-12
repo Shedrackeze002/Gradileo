@@ -212,6 +212,17 @@ export function Stage({ x, state, label }: { x: Explainer; state: FrameState; la
           <Column els={scene.main} state={state} area="main" className="v-col v-center" />
         )}
       </div>
+      {paper && state.subscribe ? (
+        // In the closing scene, a few seconds asking viewers to subscribe (owner's choice, 12 December 2026).
+        <div className="v-subscribe" style={{ opacity: state.subscribe, transform: `translateY(${(1 - state.subscribe) * 12}px)` }}>
+          <Logo size={56} />
+          <div>
+            <div className="v-display v-subscribe-title">Enjoying this lesson?</div>
+            <div className="v-subscribe-text">A new lesson and question every day</div>
+          </div>
+          <div className="v-subscribe-button">Subscribe</div>
+        </div>
+      ) : null}
       {x.exam && (
         // An exam question video credits its question on every frame.
         <div className="v-source">

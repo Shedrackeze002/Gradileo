@@ -474,6 +474,15 @@ items ship or decisions change.
      English 9 and 10), with its two skills (`ex-antigone-plot`, `ex-antigone-themes`) and a
      paper-style video. Quotations come from R. C. Jebb's 1891 translation, which is in the public
      domain.
+   - Built (12 December 2026, the owner's goal of 1,000 subscribers by mid-March 2027; plan at
+     https://claude.ai/artifact/W8UCVTEPQzkfjQdjwUBrGF): "Can you solve this?" Shorts made from a
+     lesson's "Your turn" question (`video/tools/short.ts`, uploaded one or two a day by
+     `video/tools/youtube-shorts.ts` into their own playlist), a subscribe line in every lesson's
+     YouTube description (new uploads get it from `youtubeFields`, older videos are updated in
+     daily batches by `video/tools/youtube-subscribe-line.ts` on the comments sign-in's quota), and
+     a small subscribe card in the closing scene of new paper-style videos. The owner approved the
+     samples of all three first. Still to do: exam review playlists for January, the channel page,
+     and the weekly analytics report once the analytics sign-in is in use.
    - To do, when the first non-maths videos go up (after the maths): change the channel
      description so it covers every subject. Lead with a line that stays true as subjects are
      added ("Gradileo explainer videos for Grades 5 to 12", then what each video does and how it

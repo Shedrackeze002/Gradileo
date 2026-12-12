@@ -23,10 +23,21 @@ export interface Snippet {
   defaultAudioLanguage?: string;
 }
 
-/** Every video the channel has uploaded, with its snippet and privacy. */
-export async function uploads(): Promise<Array<{ id: string; snippet: Snippet; status: { privacyStatus: string; publishAt?: string } }>> {
+/** The Gradileo channel, named outright for a sign-in that manages it but has no channel of its own. */
+export const GRADILEO_CHANNEL = 'UCxfFvWV_zYVIFQBlZ-r7U-Q';
+
+/**
+ * Every video the channel has uploaded, with its snippet and privacy. The comment watcher's sign-in
+ * (YOUTUBE_COMMENTS) manages the channel without owning it, so it names the channel instead of "mine".
+ */
+export async function uploads(
+  service: Service = 'YOUTUBE',
+): Promise<Array<{ id: string; snippet: Snippet; status: { privacyStatus: string; publishAt?: string } }>> {
+  const which = service === 'YOUTUBE' ? 'mine=true' : `id=${GRADILEO_CHANNEL}`;
   const channels = await youtube<{ items: Array<{ contentDetails: { relatedPlaylists: { uploads: string } } }> }>(
-    `${API}/channels?part=contentDetails&mine=true`,
+    `${API}/channels?part=contentDetails&${which}`,
+    {},
+    service,
   );
   const playlist = channels.items[0]?.contentDetails.relatedPlaylists.uploads;
   if (!playlist) throw new Error('This sign-in has no YouTube channel');
@@ -35,13 +46,15 @@ export async function uploads(): Promise<Array<{ id: string; snippet: Snippet; s
   do {
     const list = await youtube<{ items: Array<{ contentDetails: { videoId: string } }>; nextPageToken?: string }>(
       `${API}/playlistItems?part=contentDetails&maxResults=50&playlistId=${playlist}${page ? `&pageToken=${page}` : ''}`,
+      {},
+      service,
     );
     ids.push(...list.items.map((i) => i.contentDetails.videoId));
     page = list.nextPageToken ?? '';
   } while (page);
   const videos: Array<{ id: string; snippet: Snippet; status: { privacyStatus: string; publishAt?: string } }> = [];
   for (let i = 0; i < ids.length; i += 50) {
-    const list = await youtube<{ items: typeof videos }>(`${API}/videos?part=snippet,status&id=${ids.slice(i, i + 50).join(',')}`);
+    const list = await youtube<{ items: typeof videos }>(`${API}/videos?part=snippet,status&id=${ids.slice(i, i + 50).join(',')}`, {}, service);
     videos.push(...list.items);
   }
   return videos;

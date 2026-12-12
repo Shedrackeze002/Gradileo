@@ -3,10 +3,11 @@
     "id": "short-c20-2-3",
     "lesson": "c20-2-3",
     "label": "Grade 11 Chemistry · Boyle’s law",
+    "topic": "Boyle’s law",
     "lessonTitle": "Boyle’s Law, Part 1: Pressure and Volume",
+    "subject": "Chemistry",
     "clip": {
-      "from": 26,
-      "crop": null
+      "from": 26
     },
     "question": "A gas has a volume of 6.0 L. The pressure on it is <b>tripled</b>, while the temperature and amount of gas stay the same. What is its new volume?",
     "choices": [
@@ -26,10 +27,11 @@
     "id": "short-p30-1-3",
     "lesson": "p30-1-3",
     "label": "Grade 12 Physics · Momentum",
+    "topic": "Momentum",
     "lessonTitle": "Conservation of Momentum",
+    "subject": "Physics",
     "clip": {
-      "from": 31,
-      "crop": null
+      "from": 31
     },
     "question": "A 3 kg cart moving at 4 m/s hits a 1 kg cart at rest. The carts <b>lock together</b>. How fast do they move afterwards?",
     "choices": [
@@ -49,7 +51,9 @@
     "id": "short-mx-23-2",
     "lesson": "mx-23-2",
     "label": "Grade 10 Maths · Clock arithmetic",
+    "topic": "Clock arithmetic",
     "lessonTitle": "Modular Arithmetic",
+    "subject": "Mathematics",
     "clip": null,
     "question": "It is 9 o’clock. What time will it be on a 12-hour clock in <b>40 hours</b>?",
     "choices": [
@@ -73,10 +77,11 @@
     "id": "short-mx-20-2",
     "lesson": "mx-20-2",
     "label": "Grade 7 Maths · Cubes and cube roots",
+    "topic": "Cubes and cube roots",
     "lessonTitle": "Perfect Cubes and Cube Roots",
+    "subject": "Mathematics",
     "clip": {
-      "from": 128,
-      "crop": null
+      "from": 128
     },
     "question": "A cube has a volume of <b>125 cm³</b>. What is the area of one of its faces?",
     "choices": [
@@ -96,7 +101,9 @@
     "id": "short-ex-4-1",
     "lesson": "ex-4-1",
     "label": "Grade 9 English · Spelling",
+    "topic": "Its or it’s",
     "lessonTitle": "Spelling",
+    "subject": "English",
     "clip": null,
     "question": "Which word fills the gap?<br><i>“The dog wagged ___ tail.”</i>",
     "choices": [

@@ -6,6 +6,26 @@ import { clock } from './timeline.ts';
 export const SITE = 'https://gradileo.com/';
 
 /**
+ * The line under each lesson video's summary that asks viewers to subscribe (owner's choice, 12 December
+ * 2026); the link opens YouTube's subscribe prompt.
+ */
+export const SUBSCRIBE = 'New lessons every day. Subscribe: https://www.youtube.com/@Gradileo?sub_confirmation=1';
+
+/**
+ * A description already on YouTube with the subscribe line put where youtubeFields puts it, just after
+ * the summary (the first paragraph, or the second after an exam video's question). Undefined when it
+ * has the line already, or is not a lesson's (no "Level:" line, as on the channel's tour).
+ */
+export function withSubscribeLine(description: string): string | undefined {
+  const text = description.replace(/\r\n/g, '\n');
+  if (text.includes(SUBSCRIBE) || !/^Level: /m.test(text)) return undefined;
+  const paragraphs = text.split('\n\n');
+  const at = paragraphs[0].startsWith('The question:') ? 2 : 1;
+  return [...paragraphs.slice(0, at), SUBSCRIBE, ...paragraphs.slice(at)].join('\n\n');
+}
+
+
+/**
  * What a course covers, in words used around the world: Gradileo is for learners in every
  * English-speaking country, so the YouTube text leads with the topic and the level, and names the
  * course by its grade and stream.
@@ -85,6 +105,7 @@ export function youtubeFields(x: Video, chapters: Array<{ title: string; t: numb
   const description = [
     ...question,
     x.summary,
+    ...(lesson ? ['', SUBSCRIBE] : []),
     ...(x.exam ? ['', `Source: ${x.exam.source}. ${x.exam.licence}.${x.exam.url ? ` ${x.exam.url}` : ''}`] : []),
     ...(x.credits?.length ? ['', ...x.credits] : []),
     ...(unit || course ? ['', ...(unit ? [`Topic: ${unit.title}`] : []), ...(course ? [`Level: ${levelOf(course, grade)}`] : [])] : []),
