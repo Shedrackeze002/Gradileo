@@ -42,7 +42,17 @@ it, and gradileo.com should serve the change within about 15 minutes. If the bac
 or has no token, apply the migration with the Supabase MCP (`apply_migration`, named as the file
 without its date, which deploy-backend.mjs recognises) and tell the owner.
 
+After a merge that adds or changes lessons, record the AI tutor's voice for them:
+`bash video/tools/tutor-voice-store.sh` (after `npm ci` in the root and in `video/`; `--check` only
+lists lessons with no recording). It records only new or changed lessons, about two minutes each,
+and pushes them to the `tutor-voice` branch, which the next Cloudflare build copies to `/tutor/`
+(docs/SETUP.md 3.4). That branch holds only recordings and is never merged. The Tutor voice workflow
+cannot run while Actions are locked, and a cloud session cannot upload release files.
+
 ## Working with the owner
+- GitHub Actions stay off: never run, re-enable or wait for a workflow; everything they did runs
+  through Cloudflare Workers Builds or in the session. A cloud session also cannot change repository
+  settings (such as the website link) or upload release files; give the owner a direct link instead.
 - Work through `docs/ROADMAP.md` in order, and update it as work progresses so nothing is dropped.
 - After every merge, check that the Cloudflare build for it succeeded. Find and fix the cause of a
   failed build; do not just run it again.

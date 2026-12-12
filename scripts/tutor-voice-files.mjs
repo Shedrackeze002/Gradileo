@@ -1,16 +1,24 @@
-// The AI tutor's recorded voice: one MP3 and one manifest per lesson, kept as the files of the
-// tutor-voice-<course> releases on GitHub (docs/SETUP.md 3.4). The site serves them at /tutor/.
+// The AI tutor's recorded voice: one MP3 and one manifest per lesson (docs/SETUP.md 3.4). The site
+// serves them at /tutor/. They are kept in two places:
 //
-//   node scripts/tutor-voice-files.mjs dist/tutor   download every file into the folder (the build)
+// - the tutor-voice-<course> releases on GitHub, made by the Tutor voice workflow until GitHub
+//   locked Actions on the owner's account in December 2026;
+// - the tutor-voice branch, one folder per course, made since then by
+//   video/tools/tutor-voice-store.sh. Its files are copied after the releases', so a lesson
+//   recorded again there replaces its release recording.
+//
+//   node scripts/tutor-voice-files.mjs dist/tutor   put every file into the folder (the build)
 //   node scripts/tutor-voice-files.mjs --list       rewrite scripts/tutor-voice-files.txt
 //
-// The files are listed through the GitHub API, which allows 60 calls an hour without a token
+// The release files are listed through the GitHub API, which allows 60 calls an hour without a token
 // (GITHUB_TOKEN or GH_TOKEN raises that), one call per 100 files. When the API cannot be used, the
 // download falls back to scripts/tutor-voice-files.txt, the list from the last --list run, so a
 // build on a shared address that has used up its calls still gets the voice. Files download from
 // their public links, which use no API calls. A file the list names but the release no longer has
 // (a lesson recorded again since) is skipped with a warning; any other failure fails the build.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -94,7 +102,41 @@ async function downloadAll(dir) {
   for (const url of gone) console.warn(`Tutor voice: no longer in its release, skipped: ${url}`);
   if (gone.length) console.warn('Run `node scripts/tutor-voice-files.mjs --list` and commit the list.');
   const lessons = urls.filter((u) => u.endsWith('.json') && !gone.includes(u)).length;
-  console.log(`Tutor voice: ${lessons} lessons have a recorded voice (${urls.length - gone.length} files).`);
+  console.log(`Tutor voice: ${lessons} lessons have a recorded voice in the releases (${urls.length - gone.length} files).`);
+}
+
+/** Copies the files of the tutor-voice branch (public, so no token is needed) into the folder. */
+function copyBranch(dir) {
+  const url = `https://github.com/${repo}.git`;
+  const git = (...args) => execFileSync('git', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+  try {
+    git('ls-remote', '--exit-code', '--heads', url, 'tutor-voice');
+  } catch (e) {
+    // 2 means the branch does not exist (a copy of the repository that records with the workflow).
+    if (e.status === 2) return console.log('Tutor voice: no tutor-voice branch.');
+    throw e;
+  }
+  const tmp = mkdtempSync(join(tmpdir(), 'tutor-voice-'));
+  try {
+    git('init', '--quiet', tmp);
+    git('-C', tmp, 'fetch', '--quiet', '--depth', '1', url, 'tutor-voice');
+    git('-C', tmp, 'checkout', '--quiet', 'FETCH_HEAD');
+    mkdirSync(dir, { recursive: true });
+    let lessons = 0;
+    let files = 0;
+    for (const course of readdirSync(tmp, { withFileTypes: true })) {
+      if (!course.isDirectory() || course.name.startsWith('.')) continue;
+      for (const f of readdirSync(join(tmp, course.name))) {
+        if (!/\.(json|mp3)$/.test(f)) continue;
+        copyFileSync(join(tmp, course.name, f), join(dir, f));
+        files++;
+        if (f.endsWith('.json')) lessons++;
+      }
+    }
+    console.log(`Tutor voice: ${lessons} lessons have a recorded voice in the tutor-voice branch (${files} files).`);
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
 }
 
 const arg = process.argv[2];
@@ -104,6 +146,7 @@ if (arg === '--list') {
   console.log(`Wrote ${urls.length} links to scripts/tutor-voice-files.txt`);
 } else if (arg) {
   await downloadAll(arg);
+  copyBranch(arg);
 } else {
   console.error('Usage: node scripts/tutor-voice-files.mjs <folder> | --list');
   process.exit(1);
