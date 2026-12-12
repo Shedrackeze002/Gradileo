@@ -1,0 +1,129 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Fraunces'; src: url('../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Fraunces'; font-style: italic; src: url('../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Inter'; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+:root { --ink: rgb(28 26 36); --ink2: rgb(74 70 90); --ink3: rgb(140 134 150); --brand: #6D4AFF; --good: #1F9D55; }
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; }
+body { background: #F5F2EA; font-family: 'Inter', sans-serif; color: var(--ink); position: relative; }
+body::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgb(28 26 36 / 0.14) 1.6px, transparent 1.9px); background-size: 36px 36px; }
+.top { position: absolute; left: 70px; right: 140px; top: 160px; }
+.label { font-weight: 650; font-size: 30px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink3); }
+.headline { font-family: 'Fraunces', serif; font-weight: 640; font-size: 92px; line-height: 1.02; margin-top: 18px; }
+.headline em { color: var(--brand); font-style: italic; }
+.clip { position: absolute; left: 57px; top: 437px; width: 966px; height: 546px; border: 3px solid var(--ink); border-radius: 6px; background: #FFFDF8; box-shadow: 0 10px 0 rgb(28 26 36 / 0.12); }
+.card { position: absolute; left: 60px; width: 900px; background: #FFFDF8; border: 3px solid var(--ink); border-radius: 26px; padding: 44px 44px 40px; box-shadow: 0 10px 0 rgb(28 26 36 / 0.12); }
+.kicker { font-weight: 700; font-size: 26px; letter-spacing: 0.14em; color: var(--brand); text-transform: uppercase; }
+.q { font-size: 46px; line-height: 1.3; font-weight: 500; margin-top: 16px; }
+.q b { font-weight: 750; }
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 34px; }
+.choice { display: flex; align-items: center; gap: 20px; border: 2.5px solid rgb(28 26 36 / 0.2); border-radius: 18px; padding: 22px 24px; font-size: 42px; font-weight: 560; background: #fff; }
+.badge { flex: none; width: 52px; height: 52px; border-radius: 12px; background: #ECE8F4; display: grid; place-items: center; font-size: 28px; font-weight: 750; color: var(--ink2); }
+.choice.right { border-color: var(--good); background: #E3F5EA; }
+.choice.right .badge { background: var(--good); color: #fff; }
+.working { margin-top: 30px; font-size: 38px; line-height: 1.35; color: var(--ink2); }
+.working b { color: var(--good); font-weight: 750; }
+.timer { position: absolute; right: -40px; top: -70px; width: 150px; height: 150px; }
+.timer svg { position: absolute; inset: 0; }
+.timer span { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Fraunces', serif; font-weight: 700; font-size: 84px; color: #fff; }
+.pause { font-family: 'Fraunces', serif; font-style: italic; font-size: 44px; color: var(--brand); margin-top: 26px; }
+.outro { position: absolute; left: 70px; right: 140px; text-align: left; }
+.outro h2 { font-family: 'Fraunces', serif; font-weight: 640; font-size: 84px; line-height: 1.05; }
+.outro p { font-size: 44px; line-height: 1.35; margin-top: 30px; color: var(--ink2); }
+.outro .sub { margin-top: 50px; display: inline-flex; align-items: center; gap: 22px; background: var(--brand); color: #fff; font-weight: 700; font-size: 46px; padding: 26px 40px; border-radius: 999px; box-shadow: 0 10px 0 rgb(28 26 36 / 0.15); }
+.brand { position: absolute; left: 70px; top: 64px; display: flex; align-items: center; gap: 16px; font-family: 'Fraunces', serif; font-weight: 650; font-size: 40px; }
+.brand img { width: 54px; height: 54px; border-radius: 12px; display: block; }
+.clock { position: absolute; left: 50%; width: 440px; margin-left: -220px; }
+.clock svg { width: 440px; height: auto; }
+.big .q { font-size: 54px; }
+.big .choice { font-size: 48px; padding: 28px 26px; }
+.big .working { font-size: 42px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// The Short at time t (seconds): window.draw(spec, timeline, t). Everything is placed from t alone,
+// so any frame can be drawn in any order.
+const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3));
+const pop = (t, at, d = 0.35) => ease((t - at) / d);
+const LETTERS = 'ABCD';
+
+function clockSvg(spec, tl, t) {
+  // The hour hand turns from the start hour through `hours` hours while the answer is read.
+  const c = spec.clock;
+  const p = ease((t - tl.reveal - 0.4) / Math.max(1, tl.outro - tl.reveal - 2.5));
+  const hour = c.start + c.hours * p;
+  const a = (hour % 12) * 30;
+  const turns = Math.floor((c.hours * p) / 12);
+  const ticks = Array.from({ length: 12 }, (_, i) => {
+    const r = (i * 30 * Math.PI) / 180, x = Math.sin(r), y = -Math.cos(r);
+    const n = i === 0 ? 12 : i;
+    return `<line x1="${200 + 165 * x}" y1="${200 + 165 * y}" x2="${200 + 180 * x}" y2="${200 + 180 * y}" stroke="#1C1A24" stroke-width="5"/>` +
+      `<text x="${200 + 135 * x}" y="${200 + 135 * y + 13}" text-anchor="middle" font-family="Fraunces" font-weight="650" font-size="38" fill="#1C1A24">${n}</text>`;
+  }).join('');
+  return `<svg width="400" height="460" viewBox="0 0 400 460">
+    <circle cx="200" cy="200" r="190" fill="#FFFDF8" stroke="#1C1A24" stroke-width="6"/>${ticks}
+    <line x1="200" y1="200" x2="${200 + 110 * Math.sin((a * Math.PI) / 180)}" y2="${200 - 110 * Math.cos((a * Math.PI) / 180)}" stroke="#6D4AFF" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="200" cy="200" r="12" fill="#1C1A24"/>
+    <text x="200" y="450" text-anchor="middle" font-family="Inter" font-weight="650" font-size="34" fill="#4A465A">+${Math.round(c.hours * p)} hours · ${turns} full turn${turns === 1 ? '' : 's'}</text>
+  </svg>`;
+}
+
+window.draw = (spec, tl, t) => {
+  const clip = !!spec.clip;
+  const cardTop = clip ? 1060 : 470;
+  let html = '';
+  const inOutro = t >= tl.outro;
+  const head = pop(t, 0.1, 0.5);
+  html += `<div class="top" style="opacity:${head};transform:translateY(${(1 - head) * 30}px)">
+    <div class="label">${spec.label}</div>
+    <div class="headline">${inOutro ? 'Did you get <em>it?</em>' : 'Can you <em>solve</em> this?'}</div></div>`;
+  if (clip && !inOutro) html += `<div class="clip"></div>`;
+  if (!inOutro) {
+    const shown = pop(t, 0.3, 0.45);
+    const revealed = t >= tl.reveal;
+    const choices = spec.choices.map((c, i) => {
+      const s = pop(t, tl.choices + i * 0.25, 0.3);
+      const right = revealed && i === spec.answer;
+      const dim = revealed && i !== spec.answer ? 0.3 : 1;
+      const bump = right ? 1 + 0.05 * Math.sin(Math.PI * Math.min(1, (t - tl.reveal) / 0.4)) : 1;
+      return `<div class="choice${right ? ' right' : ''}" style="opacity:${s * dim};transform:scale(${(0.9 + 0.1 * s) * bump})"><span class="badge">${LETTERS[i]}</span>${c}</div>`;
+    }).join('');
+    let timer = '';
+    if (t >= tl.count && t < tl.reveal) {
+      const left = tl.reveal - t, frac = left / (tl.reveal - tl.count);
+      const r = 66, len = 2 * Math.PI * r;
+      timer = `<div class="timer"><svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="72" fill="#6D4AFF"/>
+        <circle cx="75" cy="75" r="${r}" fill="none" stroke="#fff" stroke-width="8" stroke-dasharray="${len * frac} ${len}" transform="rotate(-90 75 75)" stroke-linecap="round"/></svg>
+        <span>${Math.ceil(left)}</span></div>`;
+    }
+    const w = pop(t, tl.reveal + 0.5, 0.5);
+    const working = revealed ? `<div class="working" style="opacity:${w};transform:translateY(${(1 - w) * 20}px)">${spec.working}</div>` : '';
+    const pause = t >= tl.pause && !revealed ? `<div class="pause" style="opacity:${pop(t, tl.pause)}">Pause and pick an answer</div>` : '';
+    html += `<div class="card${clip ? '' : ' big'}" style="top:${cardTop}px;opacity:${shown};transform:translateY(${(1 - shown) * 40}px)">${timer}
+      <div class="kicker">Your turn</div><div class="q">${spec.question}</div>
+      <div class="choices">${choices}</div>${pause}${working}</div>`;
+    if (spec.clock && revealed) {
+      const c = pop(t, tl.reveal + 0.2, 0.4);
+      html += `<div class="clock" style="opacity:${c}">${clockSvg(spec, tl, t)}</div>`;
+    }
+  } else {
+    const o = pop(t, tl.outro, 0.5), s = pop(t, tl.outro + 0.8, 0.4);
+    html += `<div class="outro" style="top:520px;opacity:${o};transform:translateY(${(1 - o) * 30}px)">
+      <h2>Learn the whole topic in one short lesson.</h2>
+      <p>Full lesson on the Gradileo channel:<br><b style="color:var(--ink)">${spec.lessonTitle}</b></p>
+      <div class="sub" style="opacity:${s};transform:scale(${0.85 + 0.15 * s})">Subscribe for a new question every day</div></div>`;
+  }
+  html += `<div class="brand"><img src="logo.svg">Gradileo</div>`;
+  document.getElementById('root').innerHTML = html;
+  const card = document.querySelector('.card'), clock = document.querySelector('.clock');
+  if (card && clock) clock.style.top = `${card.getBoundingClientRect().bottom + 40}px`;
+};
+</script>
+</body>
+</html>

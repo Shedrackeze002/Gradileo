@@ -1,0 +1,115 @@
+[
+  {
+    "id": "short-c20-2-3",
+    "lesson": "c20-2-3",
+    "label": "Grade 11 Chemistry · Boyle’s law",
+    "lessonTitle": "Boyle’s Law, Part 1: Pressure and Volume",
+    "clip": {
+      "from": 26,
+      "crop": null
+    },
+    "question": "A gas has a volume of 6.0 L. The pressure on it is <b>tripled</b>, while the temperature and amount of gas stay the same. What is its new volume?",
+    "choices": [
+      "18 L",
+      "3.0 L",
+      "9.0 L",
+      "2.0 L"
+    ],
+    "answer": 3,
+    "working": "Volume is inversely proportional to pressure, so tripling the pressure divides the volume by 3: 6.0 ÷ 3 = <b>2.0 L</b>.",
+    "say": {
+      "question": "A gas has a volume of six litres. The pressure on it is tripled, while the temperature and the amount of gas stay the same. What is its new volume?",
+      "answer": "The answer is D, two litres. At a fixed temperature, volume is inversely proportional to pressure, so tripling the pressure divides the volume by three. Six divided by three is two litres."
+    }
+  },
+  {
+    "id": "short-p30-1-3",
+    "lesson": "p30-1-3",
+    "label": "Grade 12 Physics · Momentum",
+    "lessonTitle": "Conservation of Momentum",
+    "clip": {
+      "from": 31,
+      "crop": null
+    },
+    "question": "A 3 kg cart moving at 4 m/s hits a 1 kg cart at rest. The carts <b>lock together</b>. How fast do they move afterwards?",
+    "choices": [
+      "1 m/s",
+      "3 m/s",
+      "4 m/s",
+      "12 m/s"
+    ],
+    "answer": 1,
+    "working": "Before: 3 × 4 + 1 × 0 = 12 kg·m/s. After: (3 + 1) × v = 12, so <b>v = 3 m/s</b>.",
+    "say": {
+      "question": "A three kilogram cart moving at four metres per second hits a one kilogram cart at rest. The carts lock together. How fast do they move afterwards?",
+      "answer": "The answer is B, three metres per second. The momentum before is three times four, which is twelve. Afterwards both carts move together, so four kilograms times v equals twelve, and v is three metres per second."
+    }
+  },
+  {
+    "id": "short-mx-23-2",
+    "lesson": "mx-23-2",
+    "label": "Grade 10 Maths · Clock arithmetic",
+    "lessonTitle": "Modular Arithmetic",
+    "clip": null,
+    "question": "It is 9 o’clock. What time will it be on a 12-hour clock in <b>40 hours</b>?",
+    "choices": [
+      "7 o’clock",
+      "4 o’clock",
+      "1 o’clock",
+      "5 o’clock"
+    ],
+    "answer": 2,
+    "working": "40 hours is 3 full turns (36 hours) and 4 more. 9 + 4 = 13, and 13 o’clock on a 12-hour clock is <b>1 o’clock</b>.",
+    "say": {
+      "question": "It is nine o'clock. What time will it be on a twelve-hour clock in forty hours?",
+      "answer": "The answer is C, one o'clock. Forty hours is three full turns of the clock, thirty-six hours, and four more. Nine plus four is thirteen, and thirteen o'clock on a twelve-hour clock is one o'clock."
+    },
+    "clock": {
+      "start": 9,
+      "hours": 40
+    }
+  },
+  {
+    "id": "short-mx-20-2",
+    "lesson": "mx-20-2",
+    "label": "Grade 7 Maths · Cubes and cube roots",
+    "lessonTitle": "Perfect Cubes and Cube Roots",
+    "clip": {
+      "from": 128,
+      "crop": null
+    },
+    "question": "A cube has a volume of <b>125 cm³</b>. What is the area of one of its faces?",
+    "choices": [
+      "25 cm²",
+      "5 cm²",
+      "41.7 cm²",
+      "15 cm²"
+    ],
+    "answer": 0,
+    "working": "Each edge is the cube root of 125, which is 5 cm, so one face is 5 × 5 = <b>25 cm²</b>.",
+    "say": {
+      "question": "A cube has a volume of one hundred and twenty-five cubic centimetres. What is the area of one of its faces?",
+      "answer": "The answer is A, twenty-five square centimetres. Each edge is the cube root of one hundred and twenty-five, which is five centimetres. One face is five by five, so its area is twenty-five square centimetres."
+    }
+  },
+  {
+    "id": "short-ex-4-1",
+    "lesson": "ex-4-1",
+    "label": "Grade 9 English · Spelling",
+    "lessonTitle": "Spelling",
+    "clip": null,
+    "question": "Which word fills the gap?<br><i>“The dog wagged ___ tail.”</i>",
+    "choices": [
+      "it’s",
+      "its’",
+      "its",
+      "it is"
+    ],
+    "answer": 2,
+    "working": "The tail belongs to the dog, so the word shows belonging: <b>its</b>, with no apostrophe. “It’s” always means “it is” or “it has”.",
+    "say": {
+      "question": "Which word fills the gap? The dog wagged, blank, tail.",
+      "answer": "The answer is C, i t s, with no apostrophe. The tail belongs to the dog, so the word shows belonging. I t apostrophe s always means it is, or it has."
+    }
+  }
+]
