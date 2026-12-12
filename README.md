@@ -36,20 +36,21 @@ student demo in a second tab to watch notifications and submissions arrive live.
 
 ## Going live
 
-1. **Gradileo** runs at [gradileo.com](https://gradileo.com) on Cloudflare, deployed by GitHub
-   Actions after the tests pass; its old github.io address redirects there. A copy of this
-   repository can run on GitHub Pages instead: push to `main`, set *Settings → Pages → Source* to
-   *GitHub Actions*, and remove `MOVED_TO` from the deploy workflow.
-2. **Real accounts:** create a free Supabase project, push the database and functions, and add
-   two repository variables. Follow [docs/SETUP.md](docs/SETUP.md).
-3. **Your own domain:** Gradileo runs on Cloudflare at gradileo.com; add two repository secrets
-   and the deploy publishes there too. GitHub Pages with a custom domain also works (both in
-   SETUP.md).
+1. **Gradileo** runs at [gradileo.com](https://gradileo.com) on Cloudflare. Cloudflare Workers
+   Builds builds and deploys every merge into `main` (`scripts/cloudflare-build.sh`, then
+   `scripts/cloudflare-deploy.sh`), with no GitHub Actions involved; its old github.io address
+   redirects there. A copy of this repository whose account can run Actions can use GitHub Pages
+   instead: set *Settings → Pages → Source* to *GitHub Actions*, remove `MOVED_TO` from the deploy
+   workflow and run it from the Actions tab.
+2. **Real accounts:** create a free Supabase project, push the database and functions, and point
+   the build at it. Follow [docs/SETUP.md](docs/SETUP.md).
+3. **Your own domain:** connect the repository to a Cloudflare Worker with Workers Builds
+   (docs/SETUP.md 3.1). GitHub Pages with a custom domain also works (3.2).
 
 ## Documentation
 
 - [docs/TEACHER_GUIDE.md](docs/TEACHER_GUIDE.md): a teacher's week with Gradileo.
-- [docs/SETUP.md](docs/SETUP.md): GitHub Pages, Supabase, MiniMax, email reminders and a custom domain.
+- [docs/SETUP.md](docs/SETUP.md): hosting on Cloudflare or GitHub Pages, Supabase, MiniMax, email reminders and a custom domain.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how the pieces fit together, the security model, and how to add a course.
 - [docs/RESEARCH.md](docs/RESEARCH.md): the learning science and platforms behind the design, with sources.
 - [docs/ROADMAP.md](docs/ROADMAP.md): what comes next, in order, and the product decisions already made.

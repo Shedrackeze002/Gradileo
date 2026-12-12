@@ -2,18 +2,18 @@ name: Tutor voice
 
 # Records the AI tutor's narration of every lesson in the explainer videos' voice
 # (video/tools/tutor-voice.ts) and publishes each course's recordings as the files of a release
-# named tutor-voice-<course folder>, for example tutor-voice-math10c. The deploy workflow copies
-# them into the site at /tutor/, where the tutor plays them. When a run records anything new, it
-# starts a deploy.
+# named tutor-voice-<course folder>, for example tutor-voice-math10c. The Cloudflare build copies
+# them into the site at /tutor/ (scripts/tutor-voice-files.mjs), where the tutor plays them. When a
+# run records anything new, it starts the GitHub deploy workflow; on Cloudflare, retry the latest
+# build so the new files go out.
 #
 # MiniMax writes the tutor's lines when the repository secret MINIMAX_API_KEY is set (the model
 # and address can be changed with the repository variables MINIMAX_MODEL and MINIMAX_BASE_URL).
 # Without the key the tutor reads each step from the slide, and the next run with the key has
 # MiniMax write those slides and records them again.
 #
-# It runs after a merge that changes the lessons, their videos or the tutor; every night, to finish
-# courses that a run's time limit cut short; and by hand (Actions → Tutor voice → Run workflow).
-# A lesson whose recording would not change is skipped.
+# Run it by hand (Actions → Tutor voice → Run workflow); a course that a run's time limit cut short
+# carries on in the next run. A lesson whose recording would not change is skipped.
 
 # GitHub Actions are locked on the owner's account (December 2026), so this workflow no longer runs
 # by itself: record a course by hand with video/tools/tutor-voice.ts and update scripts/tutor-voice-

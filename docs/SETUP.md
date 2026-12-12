@@ -63,20 +63,23 @@ temporary password that you print for them.
 
 ### 2.4 Connect the website
 
-In GitHub, open **Settings → Secrets and variables → Actions → Variables** and add:
+Give the build these two values:
 
 | Variable | Value |
 |---|---|
 | `VITE_SUPABASE_URL` | the Project URL |
 | `VITE_SUPABASE_ANON_KEY` | the anon / publishable key |
 
-Re-run **Deploy to GitHub Pages** (Actions tab → Run workflow). The site now uses real accounts.
-Visitors can still open the demo from the sign-in page.
+On Cloudflare (3.1), add them as build variables of the Worker (**Workers & Pages → gradileo →
+Settings → Build → Variables and secrets**), then retry the latest build or merge any change. On
+GitHub Pages, add them under **Settings → Secrets and variables → Actions → Variables** and re-run
+**Deploy to GitHub Pages and Cloudflare** (Actions tab → Run workflow). The site now uses real
+accounts. Visitors can still open the demo from the sign-in page.
 
 This repository already contains `.env.production` with the values for its own Supabase
-project, so it needs no variables. Repository variables with the same names take precedence
-when they are set (an unset variable is ignored), so a fork can point at its own project without
-editing files. The deploy stops with an error if the built site would not reach its backend,
+project, so it needs no variables. Build or repository variables with the same names take
+precedence when they are set (an unset variable is ignored), so a fork can point at its own
+project without editing files. The deploy stops with an error if the built site would not reach its backend,
 rather than quietly publishing a demo-only site.
 
 ### 2.5 Turn on the AI assistant and AI tutor (MiniMax)
@@ -103,8 +106,9 @@ Notes:
 - The AI tutor (`ai-tutor`) writes the narration of any slide that has no recording once and saves
   it, so later students get it at once; a student may ask it 40 questions an hour
   (`AI_TUTOR_QUESTIONS_PER_HOUR`).
-- The tutor's recorded voice (section 3.4) is written by MiniMax too, from GitHub Actions: add the
-  same key as the repository secret `MINIMAX_API_KEY`.
+- The tutor's recorded voice (section 3.4) is written by MiniMax too: give the recording tool the
+  same key as `MINIMAX_API_KEY` (an environment variable on the computer that records, or the
+  repository secret where the Tutor voice workflow can run).
 - Analyses are limited to 60 per class per hour (`AI_INSIGHTS_PER_HOUR` changes this), and "Draft with
   AI" in the assignment builder to 30 drafts per teacher per hour (`AI_DRAFTS_PER_HOUR`).
 - A teacher can add their own AI key in *Settings → Your own AI key* (OpenAI, Anthropic, Google
@@ -283,27 +287,29 @@ See GitHub's guide to [managing a custom domain for GitHub Pages](https://docs.g
 Cloudflare Email Routing forwards mail sent to an address at the domain (admin@gradileo.com) to
 an inbox you already have, free. It only receives mail; sending from the address needs an email
 service such as Resend (below). The *Set up email* workflow (`scripts/cloudflare-email.mjs`) turns
-it on through Cloudflare's API.
+it on through Cloudflare's API. It runs only by hand, from the Actions tab. Gradileo's own
+repository cannot run it while GitHub Actions are locked on the account (December 2026), so there
+the script is run by hand on a computer with the same tokens; a copy whose account can run Actions
+follows the steps below as written.
 
 1. Create a second Cloudflare API token (custom token) with these permissions, limited to your
-   account and the domain's zone. The workflow runs again whenever the script changes, so give it
-   an expiry only if you will renew it before adding addresses later:
+   account and the domain's zone. The workflow is run again whenever addresses are added, so give
+   it an expiry only if you will renew it before adding addresses later:
    - Account: **Email Routing Addresses: Edit**
    - Zone: **Email Routing Rules: Edit** and **Zone Settings: Edit** (this turns on Email Routing
      and adds its MX and SPF records)
 2. In GitHub, add the repository secrets `CLOUDFLARE_EMAIL_TOKEN` (the token) and
    `EMAIL_FORWARD_TO` (the inbox). The workflow never prints the inbox, so it stays private in a
    public repository. The workflow also uses the deploy secrets (3.1) to find the domain.
-3. Run **Actions → Set up email → Run workflow** (it also runs by itself when a change to the
-   script reaches `main`). It turns on Email Routing, adds the inbox and forwards each address in
-   the script's `ADDRESSES` list to it.
+3. Run **Actions → Set up email → Run workflow**. It turns on Email Routing, adds the inbox and
+   forwards each address in the script's `ADDRESSES` list to it.
 4. Forwarding needs a verified inbox. A new inbox gets a verification link from Cloudflare; the
    run waits up to 15 minutes for the click, then creates the addresses and says **Done** (if it
    times out, click the link and run the workflow again). An inbox already verified on the
    Cloudflare account needs no click. Send a test message to the address.
 
-To add another address such as hello@, add it to `ADDRESSES`; the workflow runs once the change
-is merged.
+To add another address such as hello@, add it to `ADDRESSES`, merge the change and run the
+workflow again.
 
 #### Sending email from your domain
 
@@ -362,19 +368,27 @@ recording still works: the tutor shows its words on screen.
    with the key rewrites and re-records those slides.
 2. Run it from **Actions → Tutor voice → Run workflow** (leave the course box empty for every
    course). Each course records in its own job; a course too long for one run stops cleanly and
-   the next run carries on. After that it runs by itself after a merge that changes lessons, their
-   videos or the tutor, and every night. A lesson whose recording would not change is skipped, and
-   a run that records anything starts a deploy. A run that records every course again can use up
-   GitHub's hourly allowance of API calls; a course then waits for it to reset before publishing,
-   so nothing it recorded is lost.
+   the next run carries on. It runs only by hand: it used to run after each merge that changed
+   lessons, their videos or the tutor, and every night, until GitHub locked Actions on Gradileo's
+   own account in December 2026. A lesson whose recording would not change is skipped. A run that
+   records anything starts the GitHub deploy workflow; on Cloudflare, retry the latest build (or
+   merge any change) so the new files reach `/tutor/`. A run that records every course again can
+   use up GitHub's hourly allowance of API calls; a course then waits for it to reset before
+   publishing, so nothing it recorded is lost.
+
+While Actions are locked, lessons added to Gradileo's own repository get no recording until one is
+made on a computer (below) and its files are added to the course's release; until then the tutor
+shows its words on screen.
 
 To record one lesson on your own computer: `npx tsx --tsconfig tsconfig.json
 video/tools/tutor-voice.ts m10c-1-1 --out video/out/tutor` (after `npm ci` in `video/`).
 
 ### 3.5 Search Console report
 
-Once a month the **Search Console report** workflow (`.github/workflows/search-console.yml`,
-`scripts/search-console-report.mjs`) reads how gradileo.com did in Google search over the last 28
+The **Search Console report** workflow (`.github/workflows/search-console.yml`,
+`scripts/search-console-report.mjs`), run by hand from the Actions tab (it ran once a month until
+GitHub locked Actions on Gradileo's own account in December 2026; there the script is now run by
+hand on a computer with the same key), reads how gradileo.com did in Google search over the last 28
 days and opens an issue labelled `search-console`. It lists the queries where a page sits on page 2
 (average position 8 to 20), the queries that are seen often on page 1 but rarely clicked, and the
 pages that bring the most visitors. A page's search title and description can then be changed in

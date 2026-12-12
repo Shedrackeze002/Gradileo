@@ -1,8 +1,8 @@
 name: Set up email
 
 # Forwards admin@gradileo.com to the owner's inbox with Cloudflare Email Routing
-# (scripts/cloudflare-email.mjs). It runs when a change to the script (such as a new address in
-# ADDRESSES) reaches main, and from the Actions tab. Running it again only adds what is missing. A
+# (scripts/cloudflare-email.mjs). Run it from the Actions tab after a change to the script (such as
+# a new address in ADDRESSES) reaches main. Running it again only adds what is missing. A
 # run that adds the inbox waits up to 15 minutes for the link in Cloudflare's verification email to
 # be clicked, then creates the addresses.
 #
