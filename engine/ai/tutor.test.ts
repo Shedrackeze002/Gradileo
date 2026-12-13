@@ -142,6 +142,9 @@ describe("the model's output", () => {
   it('places numbered beats by their step, and reads a slide from the slide when its lines fail the checks', () => {
     const numbered = parseScript({ slides: [{ id: 's0-0', beats: [{ n: 2, say: 'So the area is one half of b times h.' }, { n: 1, say: 'A triangle is exactly half of a parallelogram.' }] }] }, chunk);
     expect(numbered.slides[1]).toEqual({ id: 's0-0', beats: ['A triangle is exactly half of a parallelogram.', 'So the area is one half of b times h.'] });
+    // The same beats under "steps", as the model sometimes names them.
+    const steps = parseScript({ slides: [{ id: 's0-0', steps: [{ n: 1, say: 'A triangle is exactly half of a parallelogram.' }, { n: 2, say: 'So the area is one half of b times h.' }] }] }, chunk);
+    expect(steps.slides[1]).toEqual(numbered.slides[1]);
     // A number the slide does not have, and a line one step early.
     const wrong = parseScript({ slides: [{ id: 's0-0', beats: ['A triangle is a third of a parallelogram, about 30 of them.', 'Next we find the area.'] }] }, chunk);
     expect(wrong.slides[1].beats).toEqual(offlineScript(chunk).slides[1].beats);

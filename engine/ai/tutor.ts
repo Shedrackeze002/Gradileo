@@ -585,10 +585,12 @@ export function parseScript(raw: unknown, chunk: TutorChunk): TutorScript {
   const list = raw && typeof raw === 'object' && Array.isArray((raw as { slides?: unknown }).slides) ? ((raw as { slides: unknown[] }).slides) : [];
   for (const s of list) {
     const o = (s ?? {}) as Record<string, unknown>;
-    if (typeof o.id !== 'string' || !Array.isArray(o.beats)) continue;
+    // The model sometimes names the list "steps", after the slide's steps it was given.
+    const said = Array.isArray(o.beats) ? o.beats : Array.isArray(o.steps) ? o.steps : null;
+    if (typeof o.id !== 'string' || !said) continue;
     // Beats come as {"n", "say"}, placed by their step number, or as plain strings in order.
     const beats: unknown[] = [];
-    o.beats.forEach((b, k) => {
+    said.forEach((b, k) => {
       const n = b && typeof b === 'object' ? Number((b as Record<string, unknown>).n) : NaN;
       const at = Number.isInteger(n) && n >= 1 && n <= LIMITS.steps ? n - 1 : k;
       beats[at] = b && typeof b === 'object' ? (b as Record<string, unknown>).say : b;
