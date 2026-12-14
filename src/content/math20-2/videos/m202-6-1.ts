@@ -86,14 +86,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A parabola has zeros $-5$ and $1$. What is its axis of symmetry?',
-          choices: ['$x = -2$', '$x = -3$', '$y = -2$', '$x = 3$'],
-          answer: 0,
+          choices: ['$y = -2$', '$x = -3$', '$x = -2$', '$x = 3$'],
+          answer: 2,
           working: 'The axis of symmetry is halfway between the zeros: $\\dfrac{-5 + 1}{2} = -2$, so it is the vertical line $x = -2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A parabola has zeros negative five and one. What is its axis of symmetry? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The axis is halfway between the zeros: negative five plus one, over two, is negative two. It is a vertical line, so its equation is x equals negative two.', show: 'q.answer' },
+        { say: 'The answer is C. The axis is halfway between the zeros: negative five plus one, over two, is negative two. It is a vertical line, so its equation is x equals negative two.', show: 'q.answer' },
       ],
     },
     {

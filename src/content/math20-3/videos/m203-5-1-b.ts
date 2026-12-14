@@ -56,14 +56,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A plan uses the scale $1$ cm represents $2$ m. A fence is $13$ m long. How long should it be drawn?',
-          choices: ['$6.5$ cm', '$26$ cm', '$15$ cm', '$0.65$ cm'],
-          answer: 0,
+          choices: ['$15$ cm', '$26$ cm', '$6.5$ cm', '$0.65$ cm'],
+          answer: 2,
           working: 'From real life to the drawing, divide: $13 \\div 2 = 6.5$ cm. B multiplies instead.',
         },
       ],
       lines: [
         { say: 'Your turn. A plan uses the scale one centimetre represents two metres. A fence is thirteen metres long. How long should it be drawn? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Going from real life to the drawing, divide: thirteen divided by two is 6.5 centimetres. B multiplies instead.', show: 'q.answer' },
+        { say: 'The answer is C. Going from real life to the drawing, divide: thirteen divided by two is 6.5 centimetres. B multiplies instead.', show: 'q.answer' },
       ],
     },
     {

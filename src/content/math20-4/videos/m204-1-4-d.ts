@@ -73,14 +73,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A \\$70 deposit is $20\\%$ of the full price of a bike. What is the full price?',
-          choices: ['\\$350', '\\$14', '\\$84', '\\$280'],
-          answer: 0,
-          working: '$70 \\div 0.20 = 350$. Check: $20\\%$ of \\$350 is \\$70. B multiplies instead of dividing, and D is what is still owed.',
+          choices: ['\\$280', '\\$14', '\\$84', '\\$350'],
+          answer: 3,
+          working: '$70 \\div 0.20 = 350$. Check: $20\\%$ of \\$350 is \\$70. B multiplies instead of dividing, and A is what is still owed.',
         },
       ],
       lines: [
         { say: 'Your turn. A seventy-dollar deposit is twenty percent of the full price of a bike. What is the full price? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Seventy divided by 0.20 is 350 dollars. Check: twenty percent of 350 is seventy. B multiplies instead of dividing, and D is what is still owed.', show: 'q.answer' },
+        { say: 'The answer is D. Seventy divided by 0.20 is 350 dollars. Check: twenty percent of 350 is seventy. B multiplies instead of dividing, and A is what is still owed.', show: 'q.answer' },
       ],
     },
     {

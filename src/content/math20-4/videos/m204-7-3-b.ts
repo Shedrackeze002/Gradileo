@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A yard is $10$ m by $6$ m. A pond that is $2$ m by $1.5$ m is in the yard. What area of grass is left?',
-          choices: ['$57$ m²', '$63$ m²', '$60$ m²', '$3$ m²'],
-          answer: 0,
-          working: 'Yard: $10 \\times 6 = 60$ m². Pond: $2 \\times 1.5 = 3$ m². Grass: $60 - 3 = 57$ m². B adds the pond, C forgets it, and D is the pond.',
+          choices: ['$60$ m²', '$63$ m²', '$57$ m²', '$3$ m²'],
+          answer: 2,
+          working: 'Yard: $10 \\times 6 = 60$ m². Pond: $2 \\times 1.5 = 3$ m². Grass: $60 - 3 = 57$ m². B adds the pond, A forgets it, and D is the pond.',
         },
       ],
       lines: [
         { say: 'Your turn. A yard is ten metres by six metres. A pond that is two metres by 1.5 metres is in the yard. What area of grass is left? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The yard is sixty square metres, and the pond is three. Sixty minus three is 57 square metres of grass. B adds the pond instead of subtracting it, and C forgets the pond.', show: 'q.answer' },
+        { say: 'The answer is C. The yard is sixty square metres, and the pond is three. Sixty minus three is 57 square metres of grass. B adds the pond instead of subtracting it, and A forgets the pond.', show: 'q.answer' },
       ],
     },
     {

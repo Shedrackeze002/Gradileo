@@ -73,14 +73,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A student says $(x + 5)^2 = x^2 + 25$. Substitute $x = 2$. What do the two sides give?',
-          choices: ['$49$ and $29$, so it is wrong', '$29$ and $29$, so it is right', '$49$ and $49$, so it is right', '$14$ and $29$, so it is wrong'],
-          answer: 0,
+          choices: ['$49$ and $49$, so it is right', '$29$ and $29$, so it is right', '$49$ and $29$, so it is wrong', '$14$ and $29$, so it is wrong'],
+          answer: 2,
           working: '$(2 + 5)^2 = 49$ but $2^2 + 25 = 29$. The values differ, so it is wrong: $(x + 5)^2 = x^2 + 10x + 25$.',
         },
       ],
       lines: [
         { say: 'Your turn. A student says that x plus five, squared, is x squared plus 25. Substitute x equals two. What do the two sides give? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The left side is seven squared, 49, and the right side is four plus 25, which is 29. They differ, so the student is wrong. The correct expansion is x squared plus ten x plus 25.', show: 'q.answer' },
+        { say: 'The answer is C. The left side is seven squared, 49, and the right side is four plus 25, which is 29. They differ, so the student is wrong. The correct expansion is x squared plus ten x plus 25.', show: 'q.answer' },
       ],
     },
     {

@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Two angles make a straight line. One is $125^\\circ$. What is the other?',
-          choices: ['$55^\\circ$', '$235^\\circ$', '$35^\\circ$', '$125^\\circ$'],
-          answer: 0,
+          choices: ['$125^\\circ$', '$235^\\circ$', '$35^\\circ$', '$55^\\circ$'],
+          answer: 3,
           working: 'Angles on a straight line add to $180^\\circ$: $180 - 125 = 55^\\circ$.',
         },
       ],
       lines: [
         { say: 'Your turn. Two angles make a straight line, and one is 125 degrees. What is the other? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Angles on a straight line add to 180, and 180 minus 125 is 55 degrees. C uses ninety instead of 180.', show: 'q.answer' },
+        { say: 'The answer is D. Angles on a straight line add to 180, and 180 minus 125 is 55 degrees. C uses ninety instead of 180.', show: 'q.answer' },
       ],
     },
     {

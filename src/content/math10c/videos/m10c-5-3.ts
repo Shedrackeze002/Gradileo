@@ -102,14 +102,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which relation is a function?',
-          choices: ['$\\{(2, 1), (3, 1), (4, 1)\\}$', '$\\{(1, 2), (1, 3), (1, 4)\\}$', '$\\{(0, 5), (2, 6), (0, 7)\\}$', 'A circle'],
-          answer: 0,
-          working: 'In A each input appears once; repeated outputs are fine. B and C repeat an input with different outputs.',
+          choices: ['$\\{(1, 2), (1, 3), (1, 4)\\}$', '$\\{(2, 1), (3, 1), (4, 1)\\}$', '$\\{(0, 5), (2, 6), (0, 7)\\}$', 'A circle'],
+          answer: 1,
+          working: 'In A each input appears once; repeated outputs are fine. A and C repeat an input with different outputs.',
         },
       ],
       lines: [
         { say: 'Your turn. Which of these relations is a function? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Each input appears once, and it does not matter that every output is one. B and C each repeat an input with different outputs, and a circle fails the vertical line test.', show: 'q.answer' },
+        { say: 'The answer is B. Each input appears once, and it does not matter that every output is one. A and C each repeat an input with different outputs, and a circle fails the vertical line test.', show: 'q.answer' },
       ],
     },
     {

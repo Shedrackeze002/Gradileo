@@ -83,14 +83,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which temperature makes sense for the inside of a fridge?',
-          choices: ['$4^\\circ$C', '$4^\\circ$F', '$40^\\circ$C', '$75^\\circ$F'],
-          answer: 0,
+          choices: ['$4^\\circ$F', '$4^\\circ$C', '$40^\\circ$C', '$75^\\circ$F'],
+          answer: 1,
           working: 'A fridge is cold but above freezing: just above $0^\\circ$C. $4^\\circ$F is below freezing, $40^\\circ$C is hotter than your body, and $75^\\circ$F is warmer than a room.',
         },
       ],
       lines: [
         { say: 'Your turn. Which temperature makes sense for the inside of a fridge? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A fridge is cold, but above freezing, so just above zero Celsius. Four Fahrenheit is below freezing, forty Celsius is hotter than your body, and 75 Fahrenheit is warmer than a room.', show: 'q.answer' },
+        { say: 'The answer is B. A fridge is cold, but above freezing, so just above zero Celsius. Four Fahrenheit is below freezing, forty Celsius is hotter than your body, and 75 Fahrenheit is warmer than a room.', show: 'q.answer' },
       ],
     },
     {

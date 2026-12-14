@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Evaluate $2|{-}5| - |1 - 4|$.',
-          choices: ['$7$', '$13$', '$-13$', '$-7$'],
-          answer: 0,
+          choices: ['$13$', '$7$', '$-13$', '$-7$'],
+          answer: 1,
           working: '$2|{-}5| = 2(5) = 10$ and $|1 - 4| = |{-}3| = 3$, so the value is $10 - 3 = 7$.',
         },
       ],
       lines: [
         { say: 'Your turn. Evaluate two times the absolute value of negative five, minus the absolute value of one minus four. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Two times five is ten, and one minus four is negative three, whose absolute value is three. Ten minus three is seven. B splits the bars, and gets ten minus negative three.', show: 'q.answer' },
+        { say: 'The answer is B. Two times five is ten, and one minus four is negative three, whose absolute value is three. Ten minus three is seven. A splits the bars, and gets ten minus negative three.', show: 'q.answer' },
       ],
     },
     {

@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'The overnight lows for four nights were $-4$, $-9$, $3$ and $-6$ degrees. What is the mean low?',
-          choices: ['$-4$ degrees', '$4$ degrees', '$-5.5$ degrees', '$-16$ degrees'],
-          answer: 0,
+          choices: ['$4$ degrees', '$-4$ degrees', '$-5.5$ degrees', '$-16$ degrees'],
+          answer: 1,
           working: 'Total: $-4 + (-9) + 3 + (-6) = -16$. Mean: $-16 \\div 4 = -4$. C treats the $3$ as $-3$, and D forgets to divide.',
         },
       ],
       lines: [
         { say: 'Your turn. The overnight lows for four nights were negative four, negative nine, positive three, and negative six degrees. What is the mean low? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The total is negative sixteen, and negative sixteen divided by four is negative four. C treats the three as negative, and D forgets to divide.', show: 'q.answer' },
+        { say: 'The answer is B. The total is negative sixteen, and negative sixteen divided by four is negative four. C treats the three as negative, and D forgets to divide.', show: 'q.answer' },
       ],
     },
     {

@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A ramp rises $0.8\\text{ m}$ over a horizontal run of $6\\text{ m}$. What angle does it make with the ground, to the nearest tenth of a degree?',
-          choices: ['$7.6^\\circ$', '$82.4^\\circ$', '$0.1^\\circ$', '$7.5^\\circ$'],
-          answer: 0,
+          choices: ['$7.5^\\circ$', '$82.4^\\circ$', '$0.1^\\circ$', '$7.6^\\circ$'],
+          answer: 3,
           working: '$\\theta = \\tan^{-1}\\left(\\dfrac{0.8}{6}\\right) \\approx 7.6^\\circ$.',
         },
       ],
       lines: [
         { say: 'Your turn. A ramp rises 0.8 metres over a horizontal run of six metres. What angle does it make with the ground, to the nearest tenth of a degree? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The inverse tangent of 0.8 over six is about 7.6 degrees. B puts the run over the rise, which is the angle at the top. C forgets the inverse tangent.', show: 'q.answer' },
+        { say: 'The answer is D. The inverse tangent of 0.8 over six is about 7.6 degrees. B puts the run over the rise, which is the angle at the top. C forgets the inverse tangent.', show: 'q.answer' },
       ],
     },
     {

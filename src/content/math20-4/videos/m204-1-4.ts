@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What is a $15\\%$ tip on a \\$60 meal?',
-          choices: ['\\$9.00', '\\$6.00', '\\$15.00', '\\$69.00'],
-          answer: 0,
-          working: '$10\\%$ of \\$60 is \\$6, and $5\\%$ is \\$3, so $15\\%$ is \\$9. B is only $10\\%$, and D is the meal plus the tip.',
+          choices: ['\\$69.00', '\\$6.00', '\\$15.00', '\\$9.00'],
+          answer: 3,
+          working: '$10\\%$ of \\$60 is \\$6, and $5\\%$ is \\$3, so $15\\%$ is \\$9. B is only $10\\%$, and A is the meal plus the tip.',
         },
       ],
       lines: [
         { say: 'Your turn. What is a fifteen percent tip on a sixty-dollar meal? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Ten percent of sixty is six dollars, and five percent is half of that, three dollars. Together, nine dollars. B is only ten percent, and D is the meal plus the tip.', show: 'q.answer' },
+        { say: 'The answer is D. Ten percent of sixty is six dollars, and five percent is half of that, three dollars. Together, nine dollars. B is only ten percent, and A is the meal plus the tip.', show: 'q.answer' },
       ],
     },
     {

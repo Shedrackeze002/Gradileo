@@ -54,14 +54,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Simplify $\\dfrac{4}{x^2 - 4} + \\dfrac{1}{x + 2}$.',
-          choices: ['$\\dfrac{1}{x - 2}$, $x \\ne \\pm 2$', '$\\dfrac{5}{x^2 + x - 2}$', '$\\dfrac{x + 6}{(x - 2)(x + 2)}$', '$\\dfrac{1}{x - 2}$, $x \\ne 2$'],
-          answer: 0,
+          choices: ['$\\dfrac{x + 6}{(x - 2)(x + 2)}$', '$\\dfrac{5}{x^2 + x - 2}$', '$\\dfrac{1}{x - 2}$, $x \\ne \\pm 2$', '$\\dfrac{1}{x - 2}$, $x \\ne 2$'],
+          answer: 2,
           working: 'The LCD is $(x - 2)(x + 2)$: $\\dfrac{4 + (x - 2)}{(x - 2)(x + 2)} = \\dfrac{x + 2}{(x - 2)(x + 2)} = \\dfrac{1}{x - 2}$, with $x \\ne \\pm 2$.',
         },
       ],
       lines: [
         { say: 'Your turn. Simplify four over x squared minus four, plus one over x plus two. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The LCD is x minus two, times x plus two. The second numerator becomes x minus two, so the numerator is four plus x minus two, which is x plus two. Divide it out, to leave one over x minus two, and keep both restrictions. D loses one.', show: 'q.answer' },
+        { say: 'The answer is C. The LCD is x minus two, times x plus two. The second numerator becomes x minus two, so the numerator is four plus x minus two, which is x plus two. Divide it out, to leave one over x minus two, and keep both restrictions. D loses one.', show: 'q.answer' },
       ],
     },
     {

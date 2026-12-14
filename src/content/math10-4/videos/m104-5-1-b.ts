@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A pattern goes $7, \\; 11, \\; 15, \\; 19, \\; \\ldots$ for $n = 1, 2, 3, 4$. Which rule fits?',
-          choices: ['$y = 4n + 3$', '$y = n + 4$', '$y = 4n + 7$', '$y = 3n + 4$'],
-          answer: 0,
+          choices: ['$y = 4n + 7$', '$y = n + 4$', '$y = 4n + 3$', '$y = 3n + 4$'],
+          answer: 2,
           working: 'The jump is $4$, so the rule starts with $4n$. When $n = 1$, $4n = 4$, and $7 - 4 = 3$. So $y = 4n + 3$.',
         },
       ],
       lines: [
         { say: 'Your turn. A pattern goes seven, eleven, fifteen, nineteen. Which rule fits? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The jump is four, so the rule starts with four n. When n is one, four n is four, and seven minus four is three. B adds the jump instead of multiplying, and C uses the first term.', show: 'q.answer' },
+        { say: 'The answer is C. The jump is four, so the rule starts with four n. When n is one, four n is four, and seven minus four is three. B adds the jump instead of multiplying, and A uses the first term.', show: 'q.answer' },
       ],
     },
     {

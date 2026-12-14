@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A regular die is rolled once. What is the theoretical probability of rolling a number greater than $4$?',
-          choices: ['$\\dfrac{1}{3}$', '$\\dfrac{1}{2}$', '$\\dfrac{2}{3}$', '$\\dfrac{1}{6}$'],
-          answer: 0,
-          working: 'Favourable: $5$ and $6$, so $2$. Total: $6$. $P = \\dfrac{2}{6} = \\dfrac{1}{3}$. C counts the numbers $4$ or less, and D counts only one number.',
+          choices: ['$\\dfrac{1}{6}$', '$\\dfrac{1}{2}$', '$\\dfrac{2}{3}$', '$\\dfrac{1}{3}$'],
+          answer: 3,
+          working: 'Favourable: $5$ and $6$, so $2$. Total: $6$. $P = \\dfrac{2}{6} = \\dfrac{1}{3}$. C counts the numbers $4$ or less, and A counts only one number.',
         },
       ],
       lines: [
         { say: 'Your turn. A regular die is rolled once. What is the theoretical probability of rolling a number greater than four? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The favourable outcomes are five and six: two out of six, which is one third. C counts the numbers four or less, and D counts only one number.', show: 'q.answer' },
+        { say: 'The answer is D. The favourable outcomes are five and six: two out of six, which is one third. C counts the numbers four or less, and A counts only one number.', show: 'q.answer' },
       ],
     },
     {

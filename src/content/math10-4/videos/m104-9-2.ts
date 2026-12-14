@@ -78,14 +78,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find the median of $9$, $4$, $7$, $12$ and $5$.',
-          choices: ['$7$', '$12$', '$7.4$', '$8$'],
-          answer: 0,
+          choices: ['$7.4$', '$12$', '$7$', '$8$'],
+          answer: 2,
           working: 'In order: $4,\\ 5,\\ 7,\\ 9,\\ 12$. The middle value is $7$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find the median of nine, four, seven, twelve and five. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. In order: four, five, seven, nine, twelve, so the middle value is seven. B takes the middle of the list as written, and C is the mean.', show: 'q.answer' },
+        { say: 'The answer is C. In order: four, five, seven, nine, twelve, so the middle value is seven. B takes the middle of the list as written, and A is the mean.', show: 'q.answer' },
       ],
     },
     {

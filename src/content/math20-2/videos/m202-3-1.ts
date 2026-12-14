@@ -73,14 +73,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In $\\triangle PQR$, which side and angle form a matching pair?',
-          choices: ['$q$ and $\\angle Q$', '$q$ and $\\angle P$', '$PQ$ and $\\angle Q$', '$r$ and $\\angle P$'],
-          answer: 0,
+          choices: ['$q$ and $\\angle P$', '$q$ and $\\angle Q$', '$PQ$ and $\\angle Q$', '$r$ and $\\angle P$'],
+          answer: 1,
           working: 'Side $q$ is named after the angle opposite it, $\\angle Q$. Side $PQ$ is $r$, which is opposite $\\angle R$.',
         },
       ],
       lines: [
         { say: 'Your turn. In triangle P Q R, which side and angle form a matching pair? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Side q is named after the angle opposite it, angle Q. Side P Q is called r, and it is opposite angle R, not angle Q.', show: 'q.answer' },
+        { say: 'The answer is B. Side q is named after the angle opposite it, angle Q. Side P Q is called r, and it is opposite angle R, not angle Q.', show: 'q.answer' },
       ],
     },
     {

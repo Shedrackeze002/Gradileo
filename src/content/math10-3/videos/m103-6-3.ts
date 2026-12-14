@@ -80,14 +80,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A transversal crosses two parallel lines. Which pair of angles **add to** $180^\\circ$?',
-          choices: ['co-interior angles', 'corresponding angles', 'alternate interior angles', 'alternate exterior angles'],
-          answer: 0,
+          choices: ['corresponding angles', 'co-interior angles', 'alternate interior angles', 'alternate exterior angles'],
+          answer: 1,
           working: 'Co-interior angles (same side, between the lines) add to $180^\\circ$. The other pairs are equal.',
         },
       ],
       lines: [
         { say: 'Your turn. A transversal crosses two parallel lines. Which pair of angles add to 180 degrees? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A, co-interior angles: between the lines, on the same side of the transversal. The other three pairs are equal.', show: 'q.answer' },
+        { say: 'The answer is B, co-interior angles: between the lines, on the same side of the transversal. The other three pairs are equal.', show: 'q.answer' },
       ],
     },
     {

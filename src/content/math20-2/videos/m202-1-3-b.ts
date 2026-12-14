@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A student writes: $(-5)^2 = 25$ and $5^2 = 25$, so $(-5)^2 = 5^2$. Taking the square root of both sides, $-5 = 5$. What is the error?',
-          choices: ['Taking the square root drops the negative root.', 'Dividing by zero.', 'Relying on examples.', '$(-5)^2$ is not $25$.'],
-          answer: 0,
+          choices: ['Relying on examples.', 'Dividing by zero.', 'Taking the square root drops the negative root.', '$(-5)^2$ is not $25$.'],
+          answer: 2,
           working: 'If $x^2 = 5^2$, then $x = 5$ or $x = -5$. Taking only the positive root ignores the negative one.',
         },
       ],
       lines: [
         { say: 'Your turn. Negative five, squared, is twenty-five, and five squared is twenty-five. Taking the square root of both sides gives negative five equals five. What is the error? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Two numbers with the same square can be opposites, so taking the square root of both sides drops the negative root.', show: 'q.answer' },
+        { say: 'The answer is C. Two numbers with the same square can be opposites, so taking the square root of both sides drops the negative root.', show: 'q.answer' },
       ],
     },
     {

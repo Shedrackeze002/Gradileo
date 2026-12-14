@@ -91,14 +91,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In this example, a store sells $200$ shirts a week at \\$10 each. For every \\$1 increase in price, $10$ fewer shirts are sold. What price maximizes revenue?',
-          choices: ['\\$15', '\\$5', '\\$2250', '\\$30'],
-          answer: 0,
+          choices: ['\\$30', '\\$5', '\\$2250', '\\$15'],
+          answer: 3,
           working: 'The zeros of $R(x) = (10 + x)(200 - 10x)$ are $x = -10$ and $x = 20$, so $x = 5$ and the price is \\$15.',
         },
       ],
       lines: [
         { say: 'Your turn. A store sells 200 shirts a week at ten dollars each. For every one-dollar increase, ten fewer shirts are sold. What price maximizes revenue? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Revenue is ten plus x, times 200 minus ten x, with zeros at negative ten and twenty. Halfway is five, so the price is fifteen dollars. B gives x, not the price, and C gives the revenue.', show: 'q.answer' },
+        { say: 'The answer is D. Revenue is ten plus x, times 200 minus ten x, with zeros at negative ten and twenty. Halfway is five, so the price is fifteen dollars. B gives x, not the price, and C gives the revenue.', show: 'q.answer' },
       ],
     },
     {

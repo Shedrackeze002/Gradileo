@@ -125,14 +125,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A triangular road sign has $3$ equal sides and nothing written on it. How many lines of symmetry does it have?',
-          choices: ['$3$', '$1$', '$0$', '$6$'],
-          answer: 0,
+          choices: ['$1$', '$3$', '$0$', '$6$'],
+          answer: 1,
           working: 'A fold from each corner to the middle of the opposite side makes the halves match: $3$ lines.',
         },
       ],
       lines: [
         { say: 'Your turn. A triangular road sign has three equal sides, and nothing written on it. How many lines of symmetry does it have? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A, three. A fold from each corner to the middle of the opposite side makes the two halves match, and there are three corners.', show: 'q.answer' },
+        { say: 'The answer is B, three. A fold from each corner to the middle of the opposite side makes the two halves match, and there are three corners.', show: 'q.answer' },
       ],
     },
     {

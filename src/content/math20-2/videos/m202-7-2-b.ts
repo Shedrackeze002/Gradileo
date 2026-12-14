@@ -56,14 +56,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $3x^2 - 2x - 2 = 0$. Round to the nearest hundredth.',
-          choices: ['$1.22$ or $-0.55$', '$0.55$ or $-1.22$', '$2.88$ or $1.12$', '$3.65$ or $-1.65$'],
-          answer: 0,
-          working: '$b^2 - 4ac = 4 + 24 = 28$, so $x = \\dfrac{2 \\pm \\sqrt{28}}{6} \\approx 1.22$ or $-0.55$. B uses $b$ instead of $-b$; C divides only the root by $6$; D divides by $2$, not $2a$.',
+          choices: ['$3.65$ or $-1.65$', '$0.55$ or $-1.22$', '$2.88$ or $1.12$', '$1.22$ or $-0.55$'],
+          answer: 3,
+          working: '$b^2 - 4ac = 4 + 24 = 28$, so $x = \\dfrac{2 \\pm \\sqrt{28}}{6} \\approx 1.22$ or $-0.55$. B uses $b$ instead of $-b$; C divides only the root by $6$; A divides by $2$, not $2a$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve three x squared, minus two x, minus two, equals zero, and round to the nearest hundredth. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. b squared minus four "a" c is four plus twenty-four, which is twenty-eight. So x is two plus or minus root twenty-eight, over six: about 1.22, or negative 0.55. The other choices each make one of the three slips.', show: 'q.answer' },
+        { say: 'The answer is D. b squared minus four "a" c is four plus twenty-four, which is twenty-eight. So x is two plus or minus root twenty-eight, over six: about 1.22, or negative 0.55. The other choices each make one of the three slips.', show: 'q.answer' },
       ],
     },
     {

@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A car uses $7.5$ L/100 km and drives $1200$ km a month. Gas costs \\$1.60 per litre. What is the monthly gas cost?',
-          choices: ['\\$144.00', '\\$14,400.00', '\\$90.00', '\\$12.00'],
-          answer: 0,
-          working: 'Litres: $1200 \\div 100 \\times 7.5 = 12 \\times 7.5 = 90$ L. Cost: $90 \\times 1.60 = 144.00$. B forgets to divide by $100$, and C is the litres, not the dollars.',
+          choices: ['\\$14,400.00', '\\$144.00', '\\$90.00', '\\$12.00'],
+          answer: 1,
+          working: 'Litres: $1200 \\div 100 \\times 7.5 = 12 \\times 7.5 = 90$ L. Cost: $90 \\times 1.60 = 144.00$. A forgets to divide by $100$, and C is the litres, not the dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. A car uses 7.5 litres per 100 kilometres, and drives twelve hundred kilometres a month. Gas costs one dollar sixty per litre. What is the monthly gas cost? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Twelve hundreds times 7.5 is 90 litres, and 90 times 1.60 is 144 dollars. B forgets to divide by 100, and C is the litres, not the dollars.', show: 'q.answer' },
+        { say: 'The answer is B. Twelve hundreds times 7.5 is 90 litres, and 90 times 1.60 is 144 dollars. A forgets to divide by 100, and C is the litres, not the dollars.', show: 'q.answer' },
       ],
     },
     {

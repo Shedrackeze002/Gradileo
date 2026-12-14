@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A rectangular lawn is $5.5$ m long and $4$ m wide. What is its area?',
-          choices: ['$22$ m²', '$19$ m', '$9.5$ m²', '$44$ m²'],
-          answer: 0,
+          choices: ['$44$ m²', '$19$ m', '$9.5$ m²', '$22$ m²'],
+          answer: 3,
           working: '$A = 5.5 \\times 4 = 22$ m². B is the perimeter, and C adds the length and width.',
         },
       ],
       lines: [
         { say: 'Your turn. A rectangular lawn is 5.5 metres long and four metres wide. What is its area? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 5.5 times four is 22 square metres. B is the perimeter, a length in metres, and C adds the length and the width.', show: 'q.answer' },
+        { say: 'The answer is D. 5.5 times four is 22 square metres. B is the perimeter, a length in metres, and C adds the length and the width.', show: 'q.answer' },
       ],
     },
     {

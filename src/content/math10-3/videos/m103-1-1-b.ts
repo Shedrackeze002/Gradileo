@@ -76,14 +76,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A pickup uses $11.2\\text{ L}$ per $100\\text{ km}$, and gas costs \\$1.52 per litre. What does gas cost for a $420\\text{ km}$ trip?',
-          choices: ['\\$71.50', '\\$47.04', '\\$638.40', '\\$7.15'],
-          answer: 0,
+          choices: ['\\$47.04', '\\$71.50', '\\$638.40', '\\$7.15'],
+          answer: 1,
           working: 'Litres: $\\dfrac{11.2 \\times 420}{100} = 47.04\\text{ L}$. Cost: $47.04 \\times 1.52 \\approx 71.50$ dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. A pickup uses 11.2 litres per hundred kilometres, and gas costs a dollar fifty-two per litre. What does gas cost for a 420-kilometre trip? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. First the litres: 11.2 times 420, divided by a hundred, is 47.04 litres. Then the cost: 47.04 times 1.52 is about 71 dollars fifty. B is the litres, not the dollars.', show: 'q.answer' },
+        { say: 'The answer is B. First the litres: 11.2 times 420, divided by a hundred, is 47.04 litres. Then the cost: 47.04 times 1.52 is about 71 dollars fifty. A is the litres, not the dollars.', show: 'q.answer' },
       ],
     },
     {

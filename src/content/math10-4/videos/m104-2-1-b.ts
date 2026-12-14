@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which is bigger: $\\dfrac{3}{4}$ inch or $\\dfrac{11}{16}$ inch?',
-          choices: ['$\\dfrac{3}{4}$ inch', '$\\dfrac{11}{16}$ inch', 'They are equal.', 'You cannot tell.'],
-          answer: 0,
+          choices: ['You cannot tell.', '$\\dfrac{11}{16}$ inch', 'They are equal.', '$\\dfrac{3}{4}$ inch'],
+          answer: 3,
           working: '$\\dfrac{3}{4} = \\dfrac{12}{16}$, and $12 > 11$, so $\\dfrac{3}{4}$ inch is bigger.',
         },
       ],
       lines: [
         { say: 'Your turn. Which is bigger: three quarters of an inch, or eleven sixteenths of an inch? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Three quarters is twelve sixteenths, and twelve is more than eleven. B has the bigger numbers, but it is the smaller fraction.', show: 'q.answer' },
+        { say: 'The answer is D. Three quarters is twelve sixteenths, and twelve is more than eleven. B has the bigger numbers, but it is the smaller fraction.', show: 'q.answer' },
       ],
     },
     {

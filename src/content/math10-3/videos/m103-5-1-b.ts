@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A circular patio has an area of $50\\text{ m}^2$. What is its radius, to the nearest tenth of a metre?',
-          choices: ['$4.0\\text{ m}$', '$15.9\\text{ m}$', '$7.1\\text{ m}$', '$2.0\\text{ m}$'],
-          answer: 0,
+          choices: ['$2.0\\text{ m}$', '$15.9\\text{ m}$', '$7.1\\text{ m}$', '$4.0\\text{ m}$'],
+          answer: 3,
           working: '$r^2 = \\dfrac{50}{\\pi} \\approx 15.92$, so $r = \\sqrt{15.92} \\approx 4.0\\text{ m}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A circular patio has an area of fifty square metres. What is its radius, to the nearest tenth of a metre? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Divide by pi: r squared is about 15.92. The square root is about 4.0 metres. B forgets the square root, and C forgets to divide by pi.', show: 'q.answer' },
+        { say: 'The answer is D. Divide by pi: r squared is about 15.92. The square root is about 4.0 metres. B forgets the square root, and C forgets to divide by pi.', show: 'q.answer' },
       ],
     },
     {

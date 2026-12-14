@@ -90,14 +90,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A hot tub is set to $40^\\circ\\text{C}$. What is that in degrees Fahrenheit?',
-          choices: ['$104^\\circ\\text{F}$', '$72^\\circ\\text{F}$', '$129.6^\\circ\\text{F}$', '$4.4^\\circ\\text{F}$'],
-          answer: 0,
+          choices: ['$129.6^\\circ\\text{F}$', '$72^\\circ\\text{F}$', '$104^\\circ\\text{F}$', '$4.4^\\circ\\text{F}$'],
+          answer: 2,
           working: '$F = \\tfrac95(40) + 32 = 72 + 32 = 104$.',
         },
       ],
       lines: [
         { say: 'Your turn. A hot tub is set to forty degrees Celsius. What is that in degrees Fahrenheit? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Nine fifths of forty is 72, and 72 plus 32 is 104 degrees Fahrenheit. B forgets to add 32.', show: 'q.answer' },
+        { say: 'The answer is C. Nine fifths of forty is 72, and 72 plus 32 is 104 degrees Fahrenheit. B forgets to add 32.', show: 'q.answer' },
       ],
     },
     {

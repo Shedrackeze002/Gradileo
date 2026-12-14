@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A loan of \\$2,400 is for $9$ months at $6\\%$ per year simple interest. What is the total to pay back?',
-          choices: ['\\$2,508', '\\$108', '\\$3,696', '\\$2,544'],
-          answer: 0,
-          working: '$t = 9 \\div 12 = 0.75$. $I = 2{,}400 \\times 0.06 \\times 0.75 = 108$. $A = 2{,}400 + 108 = 2{,}508$. B is the interest only, C uses $t = 9$, and D uses a whole year.',
+          choices: ['\\$108', '\\$2,508', '\\$3,696', '\\$2,544'],
+          answer: 1,
+          working: '$t = 9 \\div 12 = 0.75$. $I = 2{,}400 \\times 0.06 \\times 0.75 = 108$. $A = 2{,}400 + 108 = 2{,}508$. A is the interest only, C uses $t = 9$, and D uses a whole year.',
         },
       ],
       lines: [
         { say: 'Your turn. A loan of 2,400 dollars is for nine months, at six percent per year simple interest. What is the total to pay back? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Nine months is 0.75 years. The interest is 2,400 times 0.06 times 0.75: 108 dollars. So the total is 2,508 dollars. B is the interest only, C uses nine for t, and D uses a whole year.', show: 'q.answer' },
+        { say: 'The answer is B. Nine months is 0.75 years. The interest is 2,400 times 0.06 times 0.75: 108 dollars. So the total is 2,508 dollars. A is the interest only, C uses nine for t, and D uses a whole year.', show: 'q.answer' },
       ],
     },
     {

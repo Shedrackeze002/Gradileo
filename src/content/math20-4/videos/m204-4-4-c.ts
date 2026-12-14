@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Three roommates share an apartment. Rent is \\$1,350, utilities are \\$180 and internet is \\$60 a month. They split the costs equally. What does each person pay?',
-          choices: ['\\$530', '\\$1,590', '\\$795', '\\$450'],
-          answer: 0,
-          working: 'Total: $1{,}350 + 180 + 60 = 1{,}590$. Each: $1{,}590 \\div 3 = 530$. B is the total, C splits it two ways, and D shares only the rent.',
+          choices: ['\\$1,590', '\\$530', '\\$795', '\\$450'],
+          answer: 1,
+          working: 'Total: $1{,}350 + 180 + 60 = 1{,}590$. Each: $1{,}590 \\div 3 = 530$. A is the total, C splits it two ways, and D shares only the rent.',
         },
       ],
       lines: [
         { say: 'Your turn. Three roommates share an apartment. Rent is 1,350 dollars, utilities are 180 dollars, and internet is sixty dollars a month. They split the costs equally. What does each person pay? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The total is 1,590 dollars, and divided by three, that is 530 dollars each. B is the total, C splits it two ways, and D shares only the rent.', show: 'q.answer' },
+        { say: 'The answer is B. The total is 1,590 dollars, and divided by three, that is 530 dollars each. A is the total, C splits it two ways, and D shares only the rent.', show: 'q.answer' },
       ],
     },
     {

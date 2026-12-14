@@ -59,14 +59,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'To learn how Albertans feel about a new park, a researcher surveys only people walking in the park. What kind of bias is this?',
-          choices: ['sampling bias', 'measurement bias', 'non-response bias', 'There is no bias.'],
-          answer: 0,
+          choices: ['non-response bias', 'measurement bias', 'sampling bias', 'There is no bias.'],
+          answer: 2,
           working: 'People already using the park are not typical of all Albertans, so the sample does not represent the population.',
         },
       ],
       lines: [
         { say: 'Your turn. To learn how Albertans feel about a new park, a researcher surveys only people walking in the park. What kind of bias is this? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A, sampling bias. People already using the park are not typical of all Albertans, so the sample does not represent the population.', show: 'q.answer' },
+        { say: 'The answer is C, sampling bias. People already using the park are not typical of all Albertans, so the sample does not represent the population.', show: 'q.answer' },
       ],
     },
     {

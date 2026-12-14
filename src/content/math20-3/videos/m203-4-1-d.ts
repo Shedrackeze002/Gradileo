@@ -57,14 +57,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A roof has a 4/12 pitch and a rafter run of $12$ ft. How long is each rafter, to the nearest tenth of a foot?',
-          choices: ['$12.6$ ft', '$16.0$ ft', '$12.0$ ft', '$11.4$ ft'],
-          answer: 0,
+          choices: ['$12.0$ ft', '$16.0$ ft', '$12.6$ ft', '$11.4$ ft'],
+          answer: 2,
           working: 'The rise is $12 \\times \\dfrac{4}{12} = 4$ ft, so $L = \\sqrt{12^2 + 4^2} = \\sqrt{160} \\approx 12.6$ ft. B adds the rise and the run.',
         },
       ],
       lines: [
         { say: 'Your turn. A roof has a four-in-twelve pitch, and a rafter run of twelve feet. How long is each rafter? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The rise is twelve times four twelfths, four feet, so the rafter is the square root of 144 plus sixteen, root 160, about 12.6 feet. B just adds the rise and the run.', show: 'q.answer' },
+        { say: 'The answer is C. The rise is twelve times four twelfths, four feet, so the rafter is the square root of 144 plus sixteen, root 160, about 12.6 feet. B just adds the rise and the run.', show: 'q.answer' },
       ],
     },
     {

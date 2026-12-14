@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A car loan of \\$15,000 has payments of \\$295.50 a month for $5$ years. What is the finance charge?',
-          choices: ['\\$2,730.00', '\\$17,730.00', '\\$1,477.50', '\\$3,546.00'],
-          answer: 0,
+          choices: ['\\$3,546.00', '\\$17,730.00', '\\$1,477.50', '\\$2,730.00'],
+          answer: 3,
           working: '$5 \\times 12 = 60$ payments, and $295.50 \\times 60 = 17{,}730.00$. Finance charge: $17{,}730.00 - 15{,}000 = 2{,}730.00$. B is the total paid.',
         },
       ],
       lines: [
         { say: 'Your turn. A car loan of 15,000 dollars has payments of 295 dollars fifty a month, for five years. What is the finance charge? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. There are sixty payments, so the total paid is 295.50 times sixty: 17,730 dollars. Take away the 15,000 borrowed: the finance charge is 2,730 dollars. B is the total paid, not the finance charge.', show: 'q.answer' },
+        { say: 'The answer is D. There are sixty payments, so the total paid is 295.50 times sixty: 17,730 dollars. Take away the 15,000 borrowed: the finance charge is 2,730 dollars. B is the total paid, not the finance charge.', show: 'q.answer' },
       ],
     },
     {

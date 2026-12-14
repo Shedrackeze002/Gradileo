@@ -134,14 +134,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In a top view, one column has a stack of $4$ boxes with a stack of $1$ box behind it. How many boxes high is that column in the front view?',
-          choices: ['$4$', '$5$', '$1$', '$3$'],
-          answer: 0,
+          choices: ['$1$', '$5$', '$4$', '$3$'],
+          answer: 2,
           working: 'The front view shows the tallest stack in the column: $4$ boxes.',
         },
       ],
       lines: [
         { say: 'Your turn. In a top view, one column has a stack of four boxes, with a stack of one box behind it. How many boxes high is that column in the front view? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A, four. The front view shows the tallest stack, and the stack of one hides behind it. B adds the stacks instead of looking.', show: 'q.answer' },
+        { say: 'The answer is C, four. The front view shows the tallest stack, and the stack of one hides behind it. B adds the stacks instead of looking.', show: 'q.answer' },
       ],
     },
     {

@@ -70,14 +70,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A laptop has a cash price of \\$649.99, or $52$ weekly rent-to-own payments of \\$21.99. What is the finance charge?',
-          choices: ['\\$493.49', '\\$1,143.48', '\\$1,793.47', '\\$405.53'],
-          answer: 0,
-          working: '$21.99 \\times 52 = 1{,}143.48$, and $1{,}143.48 - 649.99 = 493.49$. B is the total of the payments, and C adds the cash price instead of subtracting it.',
+          choices: ['\\$1,793.47', '\\$1,143.48', '\\$493.49', '\\$405.53'],
+          answer: 2,
+          working: '$21.99 \\times 52 = 1{,}143.48$, and $1{,}143.48 - 649.99 = 493.49$. B is the total of the payments, and A adds the cash price instead of subtracting it.',
         },
       ],
       lines: [
         { say: 'Your turn. A laptop has a cash price of 649 dollars 99, or 52 weekly rent-to-own payments of 21 dollars 99. What is the finance charge? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The payments total 21.99 times 52, which is 1,143 dollars 48. Take away the cash price: the finance charge is 493 dollars 49. B is the total of the payments, and C adds the cash price instead of subtracting it.', show: 'q.answer' },
+        { say: 'The answer is C. The payments total 21.99 times 52, which is 1,143 dollars 48. Take away the cash price: the finance charge is 493 dollars 49. B is the total of the payments, and A adds the cash price instead of subtracting it.', show: 'q.answer' },
       ],
     },
     {

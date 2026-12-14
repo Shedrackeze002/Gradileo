@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Rationalize the denominator: $\\dfrac{6}{\\sqrt{2}}$.',
-          choices: ['$3\\sqrt{2}$', '$\\dfrac{6}{2}$', '$6\\sqrt{2}$', '$\\sqrt{3}$'],
-          answer: 0,
+          choices: ['$\\sqrt{3}$', '$\\dfrac{6}{2}$', '$6\\sqrt{2}$', '$3\\sqrt{2}$'],
+          answer: 3,
           working: '$\\dfrac{6}{\\sqrt{2}} \\times \\dfrac{\\sqrt{2}}{\\sqrt{2}} = \\dfrac{6\\sqrt{2}}{2} = 3\\sqrt{2}$. B multiplies only the denominator.',
         },
       ],
       lines: [
         { say: 'Your turn. Rationalize the denominator of six over root two. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Multiply the top and bottom by root two to get six root two, over two. Then six over two is three, so the answer is three root two.', show: 'q.answer' },
+        { say: 'The answer is D. Multiply the top and bottom by root two to get six root two, over two. Then six over two is three, so the answer is three root two.', show: 'q.answer' },
       ],
     },
     {

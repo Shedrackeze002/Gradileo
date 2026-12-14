@@ -80,14 +80,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What is the $y$-intercept of $2x + 5y = 20$?',
-          choices: ['$(0, 4)$', '$(10, 0)$', '$(0, 10)$', '$(4, 0)$'],
-          answer: 0,
+          choices: ['$(0, 10)$', '$(10, 0)$', '$(0, 4)$', '$(4, 0)$'],
+          answer: 2,
           working: 'Let $x = 0$: $5y = 20$, so $y = 4$. The $y$-intercept is $(0, 4)$.',
         },
       ],
       lines: [
         { say: 'Your turn. What is the y intercept of two x plus five y equals twenty? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Let x equal zero. Then five y equals twenty, so y is four: the point at zero, four. B is the x intercept.', show: 'q.answer' },
+        { say: 'The answer is C. Let x equal zero. Then five y equals twenty, so y is four: the point at zero, four. B is the x intercept.', show: 'q.answer' },
       ],
     },
     {

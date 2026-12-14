@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Use $E = rh$. Jada earned \\$504.00 at \\$16.80 per hour. How many hours did Jada work?',
-          choices: ['$30$ hours', '$8{,}467.20$ hours', '$487.20$ hours', '$3$ hours'],
-          answer: 0,
-          working: '$504.00 = 16.80h$, so $h = 504.00 \\div 16.80 = 30$. B multiplies instead of dividing, and C subtracts.',
+          choices: ['$487.20$ hours', '$8{,}467.20$ hours', '$30$ hours', '$3$ hours'],
+          answer: 2,
+          working: '$504.00 = 16.80h$, so $h = 504.00 \\div 16.80 = 30$. B multiplies instead of dividing, and A subtracts.',
         },
       ],
       lines: [
         { say: 'Your turn. Use E equals r h. Jada earned 504 dollars at sixteen dollars eighty per hour. How many hours did Jada work? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 504 equals 16.80 h, so h is 504 divided by 16.80: thirty hours. B multiplies instead of dividing, and C subtracts. Neither one makes sense for a work week.', show: 'q.answer' },
+        { say: 'The answer is C. 504 equals 16.80 h, so h is 504 divided by 16.80: thirty hours. B multiplies instead of dividing, and A subtracts. Neither one makes sense for a work week.', show: 'q.answer' },
       ],
     },
     {

@@ -77,14 +77,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A line crosses the $y$-axis at $-2$ and passes through $(4, 1)$. What is its equation?',
-          choices: ['$y = \\tfrac34 x - 2$', '$y = \\tfrac43 x - 2$', '$y = \\tfrac34 x + 2$', '$y = -2x + \\tfrac34$'],
-          answer: 0,
+          choices: ['$y = -2x + \\tfrac34$', '$y = \\tfrac43 x - 2$', '$y = \\tfrac34 x + 2$', '$y = \\tfrac34 x - 2$'],
+          answer: 3,
           working: '$b = -2$. From $(0, -2)$ to $(4, 1)$: rise $3$, run $4$, so $m = \\tfrac34$ and $y = \\tfrac34 x - 2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A line crosses the y axis at negative two, and passes through four, one. What is its equation? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. b is negative two. From zero, negative two, to four, one, the rise is three and the run is four, so m is three quarters. B has run over rise, and C has the wrong sign on b.', show: 'q.answer' },
+        { say: 'The answer is D. b is negative two. From zero, negative two, to four, one, the rise is three and the run is four, so m is three quarters. B has run over rise, and C has the wrong sign on b.', show: 'q.answer' },
       ],
     },
     {

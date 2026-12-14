@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A truck drives $360$ km at an average speed of $90$ km/h. How long does the trip take?',
-          choices: ['$4$ h', '$0.25$ h', '$32\\,400$ h', '$270$ h'],
-          answer: 0,
-          working: '$\\text{time} = 360 \\div 90 = 4$ h. Check: $90 \\times 4 = 360$. B divides the wrong way, and C multiplies.',
+          choices: ['$0.25$ h', '$4$ h', '$32\\,400$ h', '$270$ h'],
+          answer: 1,
+          working: '$\\text{time} = 360 \\div 90 = 4$ h. Check: $90 \\times 4 = 360$. A divides the wrong way, and C multiplies.',
         },
       ],
       lines: [
         { say: 'Your turn. A truck drives 360 kilometres, at an average speed of 90 kilometres per hour. How long does the trip take? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Time equals distance divided by speed: 360 divided by 90 is four hours. Check: 90 times four is 360. B divides the wrong way, and C multiplies.', show: 'q.answer' },
+        { say: 'The answer is B. Time equals distance divided by speed: 360 divided by 90 is four hours. Check: 90 times four is 360. A divides the wrong way, and C multiplies.', show: 'q.answer' },
       ],
     },
     {

@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'An unpaid balance is \\$650. The card charges $1.5\\%$ per month on the unpaid balance. How much interest is charged this month?',
-          choices: ['\\$9.75', '\\$97.50', '\\$975.00', '\\$659.75'],
-          answer: 0,
-          working: '$1.5\\% = 0.015$, and $650 \\times 0.015 = 9.75$. B uses $0.15$, C uses $1.5$, and D is the new balance.',
+          choices: ['\\$97.50', '\\$9.75', '\\$975.00', '\\$659.75'],
+          answer: 1,
+          working: '$1.5\\% = 0.015$, and $650 \\times 0.015 = 9.75$. A uses $0.15$, C uses $1.5$, and D is the new balance.',
         },
       ],
       lines: [
         { say: 'Your turn. An unpaid balance is 650 dollars. The card charges 1.5 percent per month on the unpaid balance. How much interest is charged this month? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 1.5 percent is 0.015, and 650 times 0.015 is nine dollars 75. B uses 0.15, C uses 1.5, and D is the new balance, not the interest.', show: 'q.answer' },
+        { say: 'The answer is B. 1.5 percent is 0.015, and 650 times 0.015 is nine dollars 75. A uses 0.15, C uses 1.5, and D is the new balance, not the interest.', show: 'q.answer' },
       ],
     },
     {

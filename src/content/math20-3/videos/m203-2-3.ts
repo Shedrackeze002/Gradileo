@@ -94,14 +94,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A room needs $45$ square yards of carpet. How many square feet is that?',
-          choices: ['$405\\ \\text{ft}^2$', '$135\\ \\text{ft}^2$', '$5\\ \\text{ft}^2$', '$15\\ \\text{ft}^2$'],
-          answer: 0,
+          choices: ['$5\\ \\text{ft}^2$', '$135\\ \\text{ft}^2$', '$405\\ \\text{ft}^2$', '$15\\ \\text{ft}^2$'],
+          answer: 2,
           working: 'Square feet are smaller, so multiply by $3 \\times 3 = 9$: $45 \\times 9 = 405\\ \\text{ft}^2$. B multiplies by $3$ only.',
         },
       ],
       lines: [
         { say: 'Your turn. A room needs forty-five square yards of carpet. How many square feet is that? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Square feet are smaller, so multiply by three times three, nine: 405 square feet. B multiplies by three only.', show: 'q.answer' },
+        { say: 'The answer is C. Square feet are smaller, so multiply by three times three, nine: 405 square feet. B multiplies by three only.', show: 'q.answer' },
       ],
     },
     {

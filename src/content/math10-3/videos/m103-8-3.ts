@@ -89,14 +89,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'From the top of a $20\\text{ m}$ cliff, a boat is at an angle of depression of $30^\\circ$. How far is the boat from the base of the cliff?',
-          choices: ['$34.6\\text{ m}$', '$11.5\\text{ m}$', '$40\\text{ m}$', '$17.3\\text{ m}$'],
-          answer: 0,
+          choices: ['$17.3\\text{ m}$', '$11.5\\text{ m}$', '$40\\text{ m}$', '$34.6\\text{ m}$'],
+          answer: 3,
           working: 'The angle at the boat is also $30^\\circ$. The height is opposite and the distance is adjacent: $d = \\dfrac{20}{\\tan 30^\\circ} \\approx 34.6\\text{ m}$.',
         },
       ],
       lines: [
         { say: 'Your turn. From the top of a twenty-metre cliff, a boat is at an angle of depression of thirty degrees. How far is the boat from the base of the cliff? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The angle at the boat is also thirty degrees. The height is opposite and the distance is adjacent, so d is twenty over tan thirty degrees: about 34.6 metres. B multiplies instead of dividing.', show: 'q.answer' },
+        { say: 'The answer is D. The angle at the boat is also thirty degrees. The height is opposite and the distance is adjacent, so d is twenty over tan thirty degrees: about 34.6 metres. B multiplies instead of dividing.', show: 'q.answer' },
       ],
     },
     {

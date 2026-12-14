@@ -91,14 +91,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What point and slope does $y - 4 = -3(x + 2)$ show?',
-          choices: ['$(-2, 4)$ and $m = -3$', '$(2, -4)$ and $m = -3$', '$(-2, 4)$ and $m = 3$', '$(4, -2)$ and $m = -3$'],
-          answer: 0,
+          choices: ['$(2, -4)$ and $m = -3$', '$(-2, 4)$ and $m = -3$', '$(-2, 4)$ and $m = 3$', '$(4, -2)$ and $m = -3$'],
+          answer: 1,
           working: '$x + 2 = x - (-2)$, so $x_1 = -2$, and $y_1 = 4$. The slope is $-3$.',
         },
       ],
       lines: [
         { say: 'Your turn. What point and slope does y minus four equals negative three, times x plus two, show? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x plus two is x minus negative two, so x one is negative two, and y one is four. The slope is negative three. B forgets that the signs flip.', show: 'q.answer' },
+        { say: 'The answer is B. x plus two is x minus negative two, so x one is negative two, and y one is four. The slope is negative three. A forgets that the signs flip.', show: 'q.answer' },
       ],
     },
     {

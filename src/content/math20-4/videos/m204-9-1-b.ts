@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Jordan takes home \\$2,400 a month. Transport is $15\\%$ and Phone is $5\\%$. How much more goes to Transport than to Phone?',
-          choices: ['\\$240', '\\$360', '\\$120', '\\$10'],
-          answer: 0,
-          working: '$15\\% - 5\\% = 10\\%$, and $0.10 \\times 2400 = 240$. B is the Transport amount, C is the Phone amount, and D is the percent, not dollars.',
+          choices: ['\\$120', '\\$360', '\\$240', '\\$10'],
+          answer: 2,
+          working: '$15\\% - 5\\% = 10\\%$, and $0.10 \\times 2400 = 240$. B is the Transport amount, A is the Phone amount, and D is the percent, not dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. Jordan takes home 2,400 dollars a month. Transport is fifteen percent, and Phone is five percent. How much more goes to Transport than to Phone? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Fifteen percent minus five percent is ten percent, and ten percent of 2,400 is 240 dollars. B is the Transport amount, C is the Phone amount, and D stops at the percent.', show: 'q.answer' },
+        { say: 'The answer is C. Fifteen percent minus five percent is ten percent, and ten percent of 2,400 is 240 dollars. B is the Transport amount, A is the Phone amount, and D stops at the percent.', show: 'q.answer' },
       ],
     },
     {

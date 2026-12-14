@@ -71,14 +71,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'On a $1:100$ plan, a room is $4.5\\text{ cm}$ long. How long is the real room?',
-          choices: ['$4.5\\text{ m}$', '$450\\text{ m}$', '$45\\text{ m}$', '$0.45\\text{ m}$'],
-          answer: 0,
+          choices: ['$450\\text{ m}$', '$4.5\\text{ m}$', '$45\\text{ m}$', '$0.45\\text{ m}$'],
+          answer: 1,
           working: '$4.5 \\times 100 = 450\\text{ cm}$, and $450 \\div 100 = 4.5\\text{ m}$.',
         },
       ],
       lines: [
         { say: 'Your turn. On a one to 100 plan, a room is 4.5 centimetres long. How long is the real room? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 4.5 times 100 is 450 centimetres, which is 4.5 metres. B forgets to change the centimetres to metres.', show: 'q.answer' },
+        { say: 'The answer is B. 4.5 times 100 is 450 centimetres, which is 4.5 metres. A forgets to change the centimetres to metres.', show: 'q.answer' },
       ],
     },
     {

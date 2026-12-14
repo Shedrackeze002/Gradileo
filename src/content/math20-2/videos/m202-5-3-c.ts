@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'For the heights ($\\mu = 168$ cm, $\\sigma = 8$ cm), what percent of students are taller than $172$ cm? The table gives $0.6915$ for $z = 0.50$.',
-          choices: ['$30.9\\%$', '$69.2\\%$', '$50.5\\%$', '$19.2\\%$'],
-          answer: 0,
+          choices: ['$50.5\\%$', '$69.2\\%$', '$30.9\\%$', '$19.2\\%$'],
+          answer: 2,
           working: '$z = \\dfrac{172 - 168}{8} = 0.5$, and the area to the left is $0.6915$. Taller is to the right: $1 - 0.6915 = 0.3085$, about $30.9\\%$.',
         },
       ],
       lines: [
         { say: 'Your turn. What percent of the students are taller than 172 centimetres? The table gives 0.6915 for a z-score of 0.5. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The z-score is four over eight, which is 0.5. Taller means the area to the right: one minus 0.6915 is 0.3085, about 30.9 percent. B is the area to the left.', show: 'q.answer' },
+        { say: 'The answer is C. The z-score is four over eight, which is 0.5. Taller means the area to the right: one minus 0.6915 is 0.3085, about 30.9 percent. B is the area to the left.', show: 'q.answer' },
       ],
     },
     {

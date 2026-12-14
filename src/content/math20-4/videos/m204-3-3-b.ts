@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Gross pay is \\$850.00. Suppose $5\\%$ is taken for CPP, $2\\%$ for EI and $10\\%$ for income tax. What is the net pay?',
-          choices: ['\\$705.50', '\\$144.50', '\\$833.00', '\\$994.50'],
-          answer: 0,
-          working: 'CPP: $42.50$. EI: $17.00$. Income tax: $85.00$. Total: $144.50$. Net pay: $850.00 - 144.50 = 705.50$. B is the total deductions, C takes off only EI, and D adds the deductions.',
+          choices: ['\\$994.50', '\\$144.50', '\\$833.00', '\\$705.50'],
+          answer: 3,
+          working: 'CPP: $42.50$. EI: $17.00$. Income tax: $85.00$. Total: $144.50$. Net pay: $850.00 - 144.50 = 705.50$. B is the total deductions, C takes off only EI, and A adds the deductions.',
         },
       ],
       lines: [
         { say: 'Your turn. Gross pay is 850 dollars. Suppose five percent is taken for CPP, two percent for EI, and ten percent for income tax. What is the net pay? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. CPP is 42 dollars fifty, EI is seventeen dollars, and income tax is 85 dollars, for a total of 144 dollars fifty. 850 minus 144.50 is 705 dollars fifty. B is the total deductions, C takes off only the EI, and D adds the deductions instead.', show: 'q.answer' },
+        { say: 'The answer is D. CPP is 42 dollars fifty, EI is seventeen dollars, and income tax is 85 dollars, for a total of 144 dollars fifty. 850 minus 144.50 is 705 dollars fifty. B is the total deductions, C takes off only the EI, and A adds the deductions instead.', show: 'q.answer' },
       ],
     },
     {

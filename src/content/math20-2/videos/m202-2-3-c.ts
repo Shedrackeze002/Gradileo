@@ -103,14 +103,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Five angles of a convex hexagon measure $130^\\circ$, $110^\\circ$, $125^\\circ$, $140^\\circ$ and $115^\\circ$. What is the sixth angle?',
-          choices: ['$100^\\circ$', '$80^\\circ$', '$260^\\circ$', '$120^\\circ$'],
-          answer: 0,
+          choices: ['$260^\\circ$', '$80^\\circ$', '$100^\\circ$', '$120^\\circ$'],
+          answer: 2,
           working: 'A hexagon’s angles add to $180^\\circ(4) = 720^\\circ$. The five known angles add to $620^\\circ$, so the sixth is $720^\\circ - 620^\\circ = 100^\\circ$.',
         },
       ],
       lines: [
         { say: 'Your turn. Five angles of a convex hexagon measure 130, 110, 125, 140 and 115 degrees. What is the sixth angle? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A hexagon’s angles add to 720 degrees. The five known angles add to 620, so the sixth angle is 720 minus 620, which is 100 degrees.', show: 'q.answer' },
+        { say: 'The answer is C. A hexagon’s angles add to 720 degrees. The five known angles add to 620, so the sixth angle is 720 minus 620, which is 100 degrees.', show: 'q.answer' },
       ],
     },
     {

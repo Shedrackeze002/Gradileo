@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Ava earns \\$16.00 per hour. Hours over $8$ in a day are paid at time-and-a-half. Ava worked $10$ hours on Monday, $6$ on Tuesday and $9$ on Wednesday. What is the gross pay?',
-          choices: ['\\$424.00', '\\$400.00', '\\$448.00', '\\$600.00'],
-          answer: 0,
-          working: 'Overtime: $2 + 1 = 3$ h at $1.5 \\times 16.00 = 24.00$, so $72.00$. Regular: $8 + 6 + 8 = 22$ h, so $22 \\times 16.00 = 352.00$. Gross pay: $352.00 + 72.00 = 424.00$. B forgets overtime, and C uses double time.',
+          choices: ['\\$400.00', '\\$424.00', '\\$448.00', '\\$600.00'],
+          answer: 1,
+          working: 'Overtime: $2 + 1 = 3$ h at $1.5 \\times 16.00 = 24.00$, so $72.00$. Regular: $8 + 6 + 8 = 22$ h, so $22 \\times 16.00 = 352.00$. Gross pay: $352.00 + 72.00 = 424.00$. A forgets overtime, and C uses double time.',
         },
       ],
       lines: [
         { say: 'Your turn. Ava earns sixteen dollars per hour. Hours over eight in a day are paid at time-and-a-half. Ava worked ten hours on Monday, six on Tuesday and nine on Wednesday. What is the gross pay? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Monday has two overtime hours and Wednesday has one: three hours at 24 dollars is 72 dollars. The regular hours are eight, six and eight, 22 hours at sixteen dollars: 352 dollars. Together, 424 dollars. B forgets the overtime, and C uses double time.', show: 'q.answer' },
+        { say: 'The answer is B. Monday has two overtime hours and Wednesday has one: three hours at 24 dollars is 72 dollars. The regular hours are eight, six and eight, 22 hours at sixteen dollars: 352 dollars. Together, 424 dollars. A forgets the overtime, and C uses double time.', show: 'q.answer' },
       ],
     },
     {

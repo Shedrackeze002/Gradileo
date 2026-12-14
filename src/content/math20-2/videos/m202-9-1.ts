@@ -73,14 +73,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which is the best research question?',
-          choices: ['Is there a relationship between daily screen time and hours of sleep for students in our grade?', 'Is screen time bad?', 'Why are phones ruining teenagers?', 'How many people own a phone?'],
-          answer: 0,
-          working: 'A is focused, measurable and neutral. B asks for an opinion, C assumes the answer, and D is answered by a single fact.',
+          choices: ['Why are phones ruining teenagers?', 'Is screen time bad?', 'Is there a relationship between daily screen time and hours of sleep for students in our grade?', 'How many people own a phone?'],
+          answer: 2,
+          working: 'A is focused, measurable and neutral. B asks for an opinion, A assumes the answer, and D is answered by a single fact.',
         },
       ],
       lines: [
         { say: 'Your turn. Which is the best research question? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. It is focused, measurable, and neutral. B asks for an opinion, C assumes the answer, and D is answered by a single fact.', show: 'q.answer' },
+        { say: 'The answer is C. It is focused, measurable, and neutral. B asks for an opinion, A assumes the answer, and D is answered by a single fact.', show: 'q.answer' },
       ],
     },
     {

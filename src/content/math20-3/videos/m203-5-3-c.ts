@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which part of a garden shed goes on **last**?',
-          choices: ['the roof shingles', 'the floor frame', 'the wall studs', 'the roof rafters'],
-          answer: 0,
+          choices: ['the wall studs', 'the floor frame', 'the roof shingles', 'the roof rafters'],
+          answer: 2,
           working: 'The floor frame holds the walls, the walls hold the rafters, and the shingles cover the rafters, so the shingles go on last.',
         },
       ],
       lines: [
         { say: 'Your turn. Which part of a garden shed goes on last? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The floor frame holds the walls, the walls hold the rafters, and the shingles cover the rafters. So the shingles, the outside layer, go on last.', show: 'q.answer' },
+        { say: 'The answer is C. The floor frame holds the walls, the walls hold the rafters, and the shingles cover the rafters. So the shingles, the outside layer, go on last.', show: 'q.answer' },
       ],
     },
     {

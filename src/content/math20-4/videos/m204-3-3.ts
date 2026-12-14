@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A pay stub shows gross pay of \\$960.00. The deductions are CPP \\$48.00, EI \\$16.00, income tax \\$96.00 and union dues \\$12.00. What is the net pay?',
-          choices: ['\\$788.00', '\\$864.00', '\\$172.00', '\\$1,132.00'],
-          answer: 0,
-          working: 'Total deductions: $48 + 16 + 96 + 12 = 172$. Net pay: $960.00 - 172.00 = 788.00$. B takes off only the income tax, and C is the total deductions.',
+          choices: ['\\$172.00', '\\$864.00', '\\$788.00', '\\$1,132.00'],
+          answer: 2,
+          working: 'Total deductions: $48 + 16 + 96 + 12 = 172$. Net pay: $960.00 - 172.00 = 788.00$. B takes off only the income tax, and A is the total deductions.',
         },
       ],
       lines: [
         { say: 'Your turn. A pay stub shows gross pay of 960 dollars. The deductions are CPP, 48 dollars, EI, sixteen dollars, income tax, 96 dollars, and union dues, twelve dollars. What is the net pay? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The deductions add to 172 dollars, and 960 minus 172 is 788 dollars. B takes off only the income tax, and C is the total deductions, not the net pay.', show: 'q.answer' },
+        { say: 'The answer is C. The deductions add to 172 dollars, and 960 minus 172 is 788 dollars. B takes off only the income tax, and A is the total deductions, not the net pay.', show: 'q.answer' },
       ],
     },
     {

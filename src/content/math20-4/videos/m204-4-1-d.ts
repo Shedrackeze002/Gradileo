@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Kiara wants \\$1,200 for a damage deposit in $8$ months. Right now Kiara has \\$90 left over each month. How much less must Kiara spend each month?',
-          choices: ['\\$60', '\\$150', '\\$90', '\\$1,110'],
-          answer: 0,
+          choices: ['\\$90', '\\$150', '\\$60', '\\$1,110'],
+          answer: 2,
           working: 'Save each month: $1{,}200 \\div 8 = 150$. Short by $150 - 90 = 60$. B is the monthly savings, and D subtracts the \\$90 from the whole goal.',
         },
       ],
       lines: [
         { say: 'Your turn. Kiara wants 1,200 dollars for a damage deposit in eight months. Right now, Kiara has ninety dollars left over each month. How much less must Kiara spend each month? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 1,200 divided by eight is 150 dollars a month, and 150 minus ninety is sixty dollars. B is the monthly savings, not the cut, and D subtracts the ninety dollars from the whole goal.', show: 'q.answer' },
+        { say: 'The answer is C. 1,200 divided by eight is 150 dollars a month, and 150 minus ninety is sixty dollars. B is the monthly savings, not the cut, and D subtracts the ninety dollars from the whole goal.', show: 'q.answer' },
       ],
     },
     {

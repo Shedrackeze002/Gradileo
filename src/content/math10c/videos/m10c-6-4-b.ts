@@ -90,14 +90,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Line 1 has slope $3$. Line 2 passes through $(2, k)$ and $(4, 1)$. Find $k$ so the lines are parallel.',
-          choices: ['$k = -5$', '$k = 7$', '$k = 5$', '$k = -7$'],
-          answer: 0,
+          choices: ['$k = 5$', '$k = 7$', '$k = -5$', '$k = -7$'],
+          answer: 2,
           working: 'Parallel lines have equal slopes: $\\dfrac{1 - k}{4 - 2} = 3$, so $1 - k = 6$ and $k = -5$.',
         },
       ],
       lines: [
         { say: 'Your turn. Line one has a slope of three. Line two passes through two, k, and four, one. Find k, so the lines are parallel. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Parallel lines have equal slopes, so one minus k, over four minus two, equals three. Then one minus k is six, and k is negative five.', show: 'q.answer' },
+        { say: 'The answer is C. Parallel lines have equal slopes, so one minus k, over four minus two, equals three. Then one minus k is six, and k is negative five.', show: 'q.answer' },
       ],
     },
     {

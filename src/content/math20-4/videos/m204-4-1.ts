@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Tomas takes home \\$1,850 a month. His expenses are rent \\$820, phone \\$60, bus pass \\$110, groceries \\$350 and entertainment \\$90. How much is left over each month?',
-          choices: ['\\$420', '\\$1,430', '\\$510', '\\$3,280'],
-          answer: 0,
+          choices: ['\\$3,280', '\\$1,430', '\\$510', '\\$420'],
+          answer: 3,
           working: 'Expenses: $820 + 60 + 110 + 350 + 90 = 1{,}430$. Left over: $1{,}850 - 1{,}430 = 420$. B is the total expenses, and C forgets the entertainment.',
         },
       ],
       lines: [
         { say: 'Your turn. Tomas takes home 1,850 dollars a month. The expenses are rent, 820 dollars, phone, sixty, bus pass, 110, groceries, 350, and entertainment, ninety. How much is left over each month? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The expenses add to 1,430 dollars, and 1,850 minus 1,430 is 420 dollars. B is the total expenses, and C forgets the entertainment.', show: 'q.answer' },
+        { say: 'The answer is D. The expenses add to 1,430 dollars, and 1,850 minus 1,430 is 420 dollars. B is the total expenses, and C forgets the entertainment.', show: 'q.answer' },
       ],
     },
     {

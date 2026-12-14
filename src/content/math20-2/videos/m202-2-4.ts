@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: '$\\triangle JKL \\cong \\triangle RST$. Which side is equal to $KL$?',
-          choices: ['$ST$', '$RS$', '$RT$', '$JK$'],
-          answer: 0,
+          choices: ['$JK$', '$RS$', '$RT$', '$ST$'],
+          answer: 3,
           working: '$K$ matches $S$ and $L$ matches $T$ (second and third letters), so $KL = ST$.',
         },
       ],
       lines: [
         { say: 'Your turn. Triangle J K L is congruent to triangle R S T. Which side is equal to K L? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. K and L are the second and third letters, and they match S and T, the second and third letters of R S T. So K L equals S T.', show: 'q.answer' },
+        { say: 'The answer is D. K and L are the second and third letters, and they match S and T, the second and third letters of R S T. So K L equals S T.', show: 'q.answer' },
       ],
     },
     {

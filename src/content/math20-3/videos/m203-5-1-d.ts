@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A patio is redesigned with every length $3$ times as long. The old patio used $40$ paving stones. About how many does the new patio need?',
-          choices: ['$360$', '$120$', '$1080$', '$43$'],
-          answer: 0,
-          working: 'Area is multiplied by $k^2 = 3^2 = 9$, so it needs about $40 \\times 9 = 360$ stones. B multiplies by $k$, and C by $k^3$.',
+          choices: ['$120$', '$360$', '$1080$', '$43$'],
+          answer: 1,
+          working: 'Area is multiplied by $k^2 = 3^2 = 9$, so it needs about $40 \\times 9 = 360$ stones. A multiplies by $k$, and C by $k^3$.',
         },
       ],
       lines: [
         { say: 'Your turn. A patio is redesigned with every length three times as long. The old patio used forty paving stones. About how many does the new patio need? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Paving stones cover an area, which is multiplied by three squared, nine. Forty times nine is 360 stones. B multiplies by k, and C by k cubed.', show: 'q.answer' },
+        { say: 'The answer is B. Paving stones cover an area, which is multiplied by three squared, nine. Forty times nine is 360 stones. A multiplies by k, and C by k cubed.', show: 'q.answer' },
       ],
     },
     {

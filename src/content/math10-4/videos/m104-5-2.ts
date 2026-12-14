@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A gym charges a \\$25 sign-up fee plus \\$30 per month. Which expression gives the cost for $m$ months?',
-          choices: ['$30m + 25$', '$25m + 30$', '$55m$', '$30 + 25 + m$'],
-          answer: 0,
+          choices: ['$55m$', '$25m + 30$', '$30m + 25$', '$30 + 25 + m$'],
+          answer: 2,
           working: 'The monthly part changes with $m$: $30m$. The sign-up fee is paid once: $+\\,25$.',
         },
       ],
       lines: [
         { say: 'Your turn. A gym charges a 25-dollar sign-up fee, plus thirty dollars per month. Which expression gives the cost for m months? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The monthly part changes with m: thirty m. The sign-up fee is paid once: plus 25. B charges the sign-up fee every month.', show: 'q.answer' },
+        { say: 'The answer is C. The monthly part changes with m: thirty m. The sign-up fee is paid once: plus 25. B charges the sign-up fee every month.', show: 'q.answer' },
       ],
     },
     {

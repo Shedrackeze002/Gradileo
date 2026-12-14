@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A water tank is $100\\text{ cm}$ by $50\\text{ cm}$ by $40\\text{ cm}$. How many litres does it hold?',
-          choices: ['$200\\text{ L}$', '$200\\,000\\text{ L}$', '$190\\text{ L}$', '$20\\text{ L}$'],
-          answer: 0,
+          choices: ['$20\\text{ L}$', '$200\\,000\\text{ L}$', '$190\\text{ L}$', '$200\\text{ L}$'],
+          answer: 3,
           working: '$100 \\times 50 \\times 40 = 200\\,000\\text{ cm}^3$, and $200\\,000 \\div 1000 = 200\\text{ L}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A water tank is 100 by fifty by forty centimetres. How many litres does it hold? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The volume is 200,000 cubic centimetres, and dividing by 1,000 gives 200 litres. B forgets to divide by 1,000.', show: 'q.answer' },
+        { say: 'The answer is D. The volume is 200,000 cubic centimetres, and dividing by 1,000 gives 200 litres. B forgets to divide by 1,000.', show: 'q.answer' },
       ],
     },
     {

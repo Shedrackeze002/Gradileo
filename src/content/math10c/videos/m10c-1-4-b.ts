@@ -106,14 +106,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which is the best estimate of $50\\text{ mi}$ in kilometres?',
-          choices: ['$80\\text{ km}$', '$31\\text{ km}$', '$50\\text{ km}$', '$8\\text{ km}$'],
-          answer: 0,
+          choices: ['$50\\text{ km}$', '$31\\text{ km}$', '$80\\text{ km}$', '$8\\text{ km}$'],
+          answer: 2,
           working: '$50 \\times 1.6 = 80$. A mile is longer than a kilometre, so there are more kilometres than miles.',
         },
       ],
       lines: [
         { say: 'Your turn. Which is the best estimate of fifty miles in kilometres? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Fifty times 1.6 is eighty. A mile is longer than a kilometre, so there must be more kilometres than miles. B divides instead of multiplying.', show: 'q.answer' },
+        { say: 'The answer is C. Fifty times 1.6 is eighty. A mile is longer than a kilometre, so there must be more kilometres than miles. B divides instead of multiplying.', show: 'q.answer' },
       ],
     },
     {

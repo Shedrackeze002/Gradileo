@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Zoe, Raj and Lena share \\$270 in tips by hours worked. Zoe worked $5$ hours, Raj $4$ hours and Lena $6$ hours. How much does Lena get?',
-          choices: ['\\$108.00', '\\$90.00', '\\$18.00', '\\$72.00'],
-          answer: 0,
-          working: 'Total hours: $5 + 4 + 6 = 15$. Per hour: $270 \\div 15 = 18.00$. Lena: $6 \\times 18.00 = 108.00$. B shares equally, C is the tips per hour, and D is Raj’s share.',
+          choices: ['\\$18.00', '\\$90.00', '\\$108.00', '\\$72.00'],
+          answer: 2,
+          working: 'Total hours: $5 + 4 + 6 = 15$. Per hour: $270 \\div 15 = 18.00$. Lena: $6 \\times 18.00 = 108.00$. B shares equally, A is the tips per hour, and D is Raj’s share.',
         },
       ],
       lines: [
         { say: 'Your turn. Zoe, Raj and Lena share 270 dollars in tips by hours worked. Zoe worked five hours, Raj four hours and Lena six hours. How much does Lena get? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The total is fifteen hours, and 270 divided by fifteen is eighteen dollars per hour. Lena worked six hours: six times eighteen is 108 dollars. B shares equally, C is the tips per hour, and D is Raj’s share.', show: 'q.answer' },
+        { say: 'The answer is C. The total is fifteen hours, and 270 divided by fifteen is eighteen dollars per hour. Lena worked six hours: six times eighteen is 108 dollars. B shares equally, A is the tips per hour, and D is Raj’s share.', show: 'q.answer' },
       ],
     },
     {

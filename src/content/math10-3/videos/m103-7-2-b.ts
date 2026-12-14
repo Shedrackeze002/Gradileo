@@ -99,14 +99,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A TV screen is $32\\text{ in}$ wide and $18\\text{ in}$ tall. What size is it, to the nearest inch?',
-          choices: ['$37\\text{ in}$', '$50\\text{ in}$', '$26\\text{ in}$', '$32\\text{ in}$'],
-          answer: 0,
+          choices: ['$26\\text{ in}$', '$50\\text{ in}$', '$37\\text{ in}$', '$32\\text{ in}$'],
+          answer: 2,
           working: '$d^2 = 32^2 + 18^2 = 1024 + 324 = 1348$, so $d = \\sqrt{1348} \\approx 36.7$, or $37\\text{ in}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A TV screen is 32 inches wide and eighteen inches tall. What size is it, to the nearest inch? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 1,024 plus 324 is 1,348, and its square root is about 36.7: a 37-inch TV. B adds the width and the height, and C subtracts the squares.', show: 'q.answer' },
+        { say: 'The answer is C. 1,024 plus 324 is 1,348, and its square root is about 36.7: a 37-inch TV. B adds the width and the height, and A subtracts the squares.', show: 'q.answer' },
       ],
     },
     {

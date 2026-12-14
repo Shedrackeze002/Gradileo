@@ -54,14 +54,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In this example, the speed of a wave in water $d$ m deep is modelled by $s = \\sqrt{9.8d}$ m/s. A wave travels at $50$ m/s. How deep is the water, to the nearest tenth of a metre?',
-          choices: ['$255.1$ m', '$25.5$ m', '$490$ m', '$5.1$ m'],
-          answer: 0,
+          choices: ['$490$ m', '$25.5$ m', '$255.1$ m', '$5.1$ m'],
+          answer: 2,
           working: 'Square both sides: $2500 = 9.8d$, so $d = \\dfrac{2500}{9.8} \\approx 255.1$ m. D divides $50$ by $9.8$ without squaring.',
         },
       ],
       lines: [
         { say: 'Your turn. In this example, the speed of a wave in water d metres deep is the square root of 9.8 d, in metres per second. A wave travels at fifty metres per second. How deep is the water? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Square both sides: 2,500 equals 9.8 d. Divide by 9.8, and d is about 255.1 metres. D forgets to square.', show: 'q.answer' },
+        { say: 'The answer is C. Square both sides: 2,500 equals 9.8 d. Divide by 9.8, and d is about 255.1 metres. D forgets to square.', show: 'q.answer' },
       ],
     },
     {

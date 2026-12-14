@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A shirt costs \\$40 and is $25\\%$ off. Then $5\\%$ GST is added. What is the total?',
-          choices: ['\\$31.50', '\\$30.00', '\\$32.00', '\\$52.50'],
-          answer: 0,
+          choices: ['\\$32.00', '\\$30.00', '\\$31.50', '\\$52.50'],
+          answer: 2,
           working: 'Discount: $0.25 \\times 40 = 10$, so the sale price is \\$30. GST: $0.05 \\times 30 = 1.50$. Total: \\$31.50.',
         },
       ],
       lines: [
         { say: 'Your turn. A shirt costs forty dollars and is 25 percent off. Then five percent G S T is added. What is the total? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A quarter of forty is ten, so the sale price is thirty dollars. Five percent of thirty is 1 dollar 50, so the total is 31 dollars 50. B forgets the G S T, and C finds the G S T on the old price.', show: 'q.answer' },
+        { say: 'The answer is C. A quarter of forty is ten, so the sale price is thirty dollars. Five percent of thirty is 1 dollar 50, so the total is 31 dollars 50. B forgets the G S T, and A finds the G S T on the old price.', show: 'q.answer' },
       ],
     },
     {

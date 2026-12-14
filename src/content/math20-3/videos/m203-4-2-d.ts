@@ -49,14 +49,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'From the top of a lighthouse, the angle of depression to a buoy $50$ m from the base is $40^\\circ$. A ship in line beyond the buoy is at an angle of depression of $15^\\circ$. How far is the ship from the buoy?',
-          choices: ['$106.6$ m', '$156.6$ m', '$42.0$ m', '$206.6$ m'],
-          answer: 0,
-          working: '$h = 50\\tan 40^\\circ \\approx 41.95$ m. Ship: $\\dfrac{41.95}{\\tan 15^\\circ} \\approx 156.57$ m from the base. $156.57 - 50 \\approx 106.6$ m. B is the distance from the base.',
+          choices: ['$156.6$ m', '$106.6$ m', '$42.0$ m', '$206.6$ m'],
+          answer: 1,
+          working: '$h = 50\\tan 40^\\circ \\approx 41.95$ m. Ship: $\\dfrac{41.95}{\\tan 15^\\circ} \\approx 156.57$ m from the base. $156.57 - 50 \\approx 106.6$ m. A is the distance from the base.',
         },
       ],
       lines: [
         { say: 'Your turn. From the top of a lighthouse, the angle of depression to a buoy fifty metres from the base is forty degrees. A ship in line beyond the buoy is at an angle of depression of fifteen degrees. How far is the ship from the buoy? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. First the height: fifty times tangent forty, about 41.95 metres. The ship is 41.95 over tangent fifteen, about 156.57 metres from the base, so 106.6 metres from the buoy. B is the distance from the base.', show: 'q.answer' },
+        { say: 'The answer is B. First the height: fifty times tangent forty, about 41.95 metres. The ship is 41.95 over tangent fifteen, about 156.57 metres from the base, so 106.6 metres from the buoy. A is the distance from the base.', show: 'q.answer' },
       ],
     },
     {

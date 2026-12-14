@@ -104,14 +104,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A transversal crosses two lines. A pair of same-side interior angles measure $95^\\circ$ and $85^\\circ$. Are the lines parallel?',
-          choices: ['Yes: the angles add to $180^\\circ$.', 'No: the angles are not equal.', 'Yes: both angles are acute.', 'No: the angles add to $180^\\circ$.'],
-          answer: 0,
+          choices: ['Yes: both angles are acute.', 'No: the angles are not equal.', 'Yes: the angles add to $180^\\circ$.', 'No: the angles add to $180^\\circ$.'],
+          answer: 2,
           working: '$95^\\circ + 85^\\circ = 180^\\circ$, so the same-side interior angles are supplementary, and the lines are parallel.',
         },
       ],
       lines: [
         { say: 'Your turn. A transversal crosses two lines. A pair of same-side interior angles measure ninety-five and eighty-five degrees. Are the lines parallel? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Ninety-five plus eighty-five is 180, and same-side interior angles that add to 180 mean the lines are parallel. They do not need to be equal.', show: 'q.answer' },
+        { say: 'The answer is C. Ninety-five plus eighty-five is 180, and same-side interior angles that add to 180 mean the lines are parallel. They do not need to be equal.', show: 'q.answer' },
       ],
     },
     {

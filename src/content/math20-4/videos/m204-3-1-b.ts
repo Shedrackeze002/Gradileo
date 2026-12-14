@@ -70,14 +70,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A shift runs from 8:00 a.m. to 2:45 p.m., with a 30-minute unpaid break. How many paid hours is that?',
-          choices: ['$6.25$ h', '$6.75$ h', '$6.15$ h', '$7.25$ h'],
-          answer: 0,
-          working: '8:00 a.m. to noon is $4$ h, noon to 2:00 p.m. is $2$ h, then $45$ min: $6.75$ h. Take away the break: $6.75 - 0.5 = 6.25$ h. B forgets the break, and C treats minutes as decimals.',
+          choices: ['$6.15$ h', '$6.75$ h', '$6.25$ h', '$7.25$ h'],
+          answer: 2,
+          working: '8:00 a.m. to noon is $4$ h, noon to 2:00 p.m. is $2$ h, then $45$ min: $6.75$ h. Take away the break: $6.75 - 0.5 = 6.25$ h. B forgets the break, and A treats minutes as decimals.',
         },
       ],
       lines: [
         { say: 'Your turn. A shift runs from eight a.m. to two forty-five p.m., with a thirty-minute unpaid break. How many paid hours is that? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Eight to noon is four hours, noon to two is two hours, then 45 minutes: 6.75 hours. Take away the half-hour break: 6.25 hours. B forgets the break, and C treats the minutes as decimals.', show: 'q.answer' },
+        { say: 'The answer is C. Eight to noon is four hours, noon to two is two hours, then 45 minutes: 6.75 hours. Take away the half-hour break: 6.25 hours. B forgets the break, and A treats the minutes as decimals.', show: 'q.answer' },
       ],
     },
     {

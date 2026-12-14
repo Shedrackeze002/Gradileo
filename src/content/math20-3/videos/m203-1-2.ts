@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A candle is $24$ cm tall when lit. After $3$ h it is $16.5$ cm tall. What is the rate of change of its height?',
-          choices: ['$-2.5$ cm/h', '$2.5$ cm/h', '$-7.5$ cm/h', '$-0.4$ cm/h'],
-          answer: 0,
+          choices: ['$2.5$ cm/h', '$-2.5$ cm/h', '$-7.5$ cm/h', '$-0.4$ cm/h'],
+          answer: 1,
           working: '$\\dfrac{16.5 - 24}{3 - 0} = \\dfrac{-7.5}{3} = -2.5$ cm/h. The height goes down, so the rate is negative. D divides the wrong way.',
         },
       ],
       lines: [
         { say: 'Your turn. A candle is twenty-four centimetres tall when it is lit. After three hours, it is 16.5 centimetres tall. What is the rate of change of its height? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 16.5 minus twenty-four, over three minus zero, is negative 7.5 over three, negative 2.5 centimetres per hour. The candle gets shorter, so the rate is negative.', show: 'q.answer' },
+        { say: 'The answer is B. 16.5 minus twenty-four, over three minus zero, is negative 7.5 over three, negative 2.5 centimetres per hour. The candle gets shorter, so the rate is negative.', show: 'q.answer' },
       ],
     },
     {

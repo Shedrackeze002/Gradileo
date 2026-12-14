@@ -74,14 +74,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A rectangular yard is $10$ m by $7$ m. Fencing costs \\$12.50 per metre. What will the fencing cost?',
-          choices: ['\\$425.00', '\\$875.00', '\\$212.50', '\\$34.00'],
-          answer: 0,
-          working: 'Perimeter: $10 + 7 + 10 + 7 = 34$ m. Cost: $34 \\times 12.50 = 425.00$. B uses the area, $70$ m², C uses only two sides, and D is the perimeter, not the cost.',
+          choices: ['\\$212.50', '\\$875.00', '\\$425.00', '\\$34.00'],
+          answer: 2,
+          working: 'Perimeter: $10 + 7 + 10 + 7 = 34$ m. Cost: $34 \\times 12.50 = 425.00$. B uses the area, $70$ m², A uses only two sides, and D is the perimeter, not the cost.',
         },
       ],
       lines: [
         { say: 'Your turn. A rectangular yard is ten metres by seven metres. Fencing costs twelve dollars fifty per metre. What will the fencing cost? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The perimeter is 34 metres, and 34 times 12.50 is 425 dollars. B uses the area, C uses only two sides, and D is the perimeter, not the cost.', show: 'q.answer' },
+        { say: 'The answer is C. The perimeter is 34 metres, and 34 times 12.50 is 425 dollars. B uses the area, A uses only two sides, and D is the perimeter, not the cost.', show: 'q.answer' },
       ],
     },
     {

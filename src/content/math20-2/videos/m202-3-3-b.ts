@@ -75,14 +75,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'From a point, it is $300$ m to one end of a pond and $250$ m to the other end, with $48^\\circ$ between the lines of sight. How long is the pond, to the nearest metre?',
-          choices: ['$228$ m', '$391$ m', '$41$ m', '$52\\,130$ m'],
-          answer: 0,
-          working: '$d^2 = 300^2 + 250^2 - 2(300)(250)\\cos 48^\\circ \\approx 52\\,130$, so $d \\approx 228$ m. D forgets the square root, and C subtracts before multiplying.',
+          choices: ['$52\\,130$ m', '$391$ m', '$41$ m', '$228$ m'],
+          answer: 3,
+          working: '$d^2 = 300^2 + 250^2 - 2(300)(250)\\cos 48^\\circ \\approx 52\\,130$, so $d \\approx 228$ m. A forgets the square root, and C subtracts before multiplying.',
         },
       ],
       lines: [
         { say: 'Your turn. From a point, it is 300 metres to one end of a pond, and 250 metres to the other end, with forty-eight degrees between the lines of sight. How long is the pond? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. This is two sides and the contained angle, so use the cosine law. d squared is about 52,130, and d is about 228 metres.', show: 'q.answer' },
+        { say: 'The answer is D. This is two sides and the contained angle, so use the cosine law. d squared is about 52,130, and d is about 228 metres.', show: 'q.answer' },
       ],
     },
     {

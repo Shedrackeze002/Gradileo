@@ -73,14 +73,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $y - 9 = 14$.',
-          choices: ['$y = 23$', '$y = 5$', '$y = -23$', '$y = 126$'],
-          answer: 0,
-          working: 'To undo $-\\ 9$, add $9$ to both sides: $y = 14 + 9 = 23$. Check: $23 - 9 = 14$. B subtracts instead of adding.',
+          choices: ['$y = 5$', '$y = 23$', '$y = -23$', '$y = 126$'],
+          answer: 1,
+          working: 'To undo $-\\ 9$, add $9$ to both sides: $y = 14 + 9 = 23$. Check: $23 - 9 = 14$. A subtracts instead of adding.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve y minus nine equals fourteen. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. To undo minus nine, add nine to both sides: y equals fourteen plus nine, which is 23. Check: 23 minus nine is fourteen. B subtracts nine again instead of adding it.', show: 'q.answer' },
+        { say: 'The answer is B. To undo minus nine, add nine to both sides: y equals fourteen plus nine, which is 23. Check: 23 minus nine is fourteen. A subtracts nine again instead of adding it.', show: 'q.answer' },
       ],
     },
     {

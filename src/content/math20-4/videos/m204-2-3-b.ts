@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A phone costs \\$999 cash, or \\$0 down and $36$ monthly payments of \\$35. What is the finance charge?',
-          choices: ['\\$261', '\\$1,260', '\\$35', '\\$999'],
-          answer: 0,
+          choices: ['\\$35', '\\$1,260', '\\$261', '\\$999'],
+          answer: 2,
           working: 'Total cost: $36 \\times 35 = 1{,}260$. Finance charge: $1{,}260 - 999 = 261$. B is the total cost of the plan.',
         },
       ],
       lines: [
         { say: 'Your turn. A phone costs 999 dollars cash, or no money down and 36 monthly payments of 35 dollars. What is the finance charge? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 36 times 35 is 1,260 dollars, and 1,260 minus 999 is 261 dollars extra. B is the total cost of the plan.', show: 'q.answer' },
+        { say: 'The answer is C. 36 times 35 is 1,260 dollars, and 1,260 minus 999 is 261 dollars extra. B is the total cost of the plan.', show: 'q.answer' },
       ],
     },
     {

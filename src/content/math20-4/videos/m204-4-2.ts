@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Felix puts \\$1,500 in a savings account that pays $4\\%$ per year simple interest. How much interest does it earn in $2$ years?',
-          choices: ['\\$120', '\\$60', '\\$1,620', '\\$12,000'],
-          answer: 0,
-          working: 'One year: $1{,}500 \\times 0.04 = 60$. Two years: $60 \\times 2 = 120$. B is one year only, C is the total in the account, and D uses $4$ instead of $0.04$.',
+          choices: ['\\$1,620', '\\$60', '\\$120', '\\$12,000'],
+          answer: 2,
+          working: 'One year: $1{,}500 \\times 0.04 = 60$. Two years: $60 \\times 2 = 120$. B is one year only, A is the total in the account, and D uses $4$ instead of $0.04$.',
         },
       ],
       lines: [
         { say: 'Your turn. Felix puts 1,500 dollars in a savings account that pays four percent per year simple interest. How much interest does it earn in two years? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. One year of interest is 1,500 times 0.04: sixty dollars. Two years is twice that: 120 dollars. B is one year only, C is the total in the account, and D uses four instead of 0.04.', show: 'q.answer' },
+        { say: 'The answer is C. One year of interest is 1,500 times 0.04: sixty dollars. Two years is twice that: 120 dollars. B is one year only, A is the total in the account, and D uses four instead of 0.04.', show: 'q.answer' },
       ],
     },
     {

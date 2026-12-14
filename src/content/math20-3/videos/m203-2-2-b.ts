@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A party hat is a cone with no base. Its diameter is $16$ cm and its slant height is $20$ cm. How much paper makes the hat, to the nearest square centimetre?',
-          choices: ['$503\\ \\text{cm}^2$', '$1005\\ \\text{cm}^2$', '$704\\ \\text{cm}^2$', '$1257\\ \\text{cm}^2$'],
-          answer: 0,
+          choices: ['$1257\\ \\text{cm}^2$', '$1005\\ \\text{cm}^2$', '$704\\ \\text{cm}^2$', '$503\\ \\text{cm}^2$'],
+          answer: 3,
           working: '$r = 8$, so $\\pi r s = \\pi(8)(20) = 160\\pi \\approx 503\\ \\text{cm}^2$. B uses the diameter, and C adds a base.',
         },
       ],
       lines: [
         { say: 'Your turn. A party hat is a cone with no base. Its diameter is sixteen centimetres, and its slant height is twenty. How much paper makes the hat? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The radius is eight, so pi times eight times twenty is 160 pi, about 503 square centimetres. B uses the diameter, and C adds a base the hat does not have.', show: 'q.answer' },
+        { say: 'The answer is D. The radius is eight, so pi times eight times twenty is 160 pi, about 503 square centimetres. B uses the diameter, and C adds a base the hat does not have.', show: 'q.answer' },
       ],
     },
     {

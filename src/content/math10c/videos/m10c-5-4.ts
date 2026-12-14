@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'For $f(x) = 2x + 1$, what is $f(3)$?',
-          choices: ['$7$', '$6$', '$4$', '$9$'],
-          answer: 0,
+          choices: ['$6$', '$7$', '$4$', '$9$'],
+          answer: 1,
           working: '$f(3) = 2(3) + 1 = 7$.',
         },
       ],
       lines: [
         { say: 'Your turn. For f of x equals two x plus one, what is f of three? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. f of three is two times three, plus one, which is seven. B forgets to add the one.', show: 'q.answer' },
+        { say: 'The answer is B. f of three is two times three, plus one, which is seven. A forgets to add the one.', show: 'q.answer' },
       ],
     },
     {

@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Factor $9x^2 - 64$.',
-          choices: ['$(3x - 8)(3x + 8)$', '$(9x - 8)(x + 8)$', '$(3x - 8)^2$', '$(3x - 32)(3x + 32)$'],
-          answer: 0,
+          choices: ['$(3x - 32)(3x + 32)$', '$(9x - 8)(x + 8)$', '$(3x - 8)^2$', '$(3x - 8)(3x + 8)$'],
+          answer: 3,
           working: '$9x^2 - 64 = (3x)^2 - 8^2 = (3x - 8)(3x + 8)$.',
         },
       ],
       lines: [
         { say: 'Your turn. Factor nine x squared minus 64. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Nine x squared is three x, squared, and 64 is eight squared. So it is three x minus eight, times three x plus eight. C would have a middle term, and D halves 64 instead of taking its square root.', show: 'q.answer' },
+        { say: 'The answer is D. Nine x squared is three x, squared, and 64 is eight squared. So it is three x minus eight, times three x plus eight. C would have a middle term, and A halves 64 instead of taking its square root.', show: 'q.answer' },
       ],
     },
     {

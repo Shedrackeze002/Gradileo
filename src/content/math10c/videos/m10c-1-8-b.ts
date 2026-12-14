@@ -107,14 +107,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A cylinder with radius $2\\text{ m}$ and height $6\\text{ m}$ has a cone with the same radius and height $3\\text{ m}$ on top. What is the total volume, to the nearest tenth?',
-          choices: ['$88.0\\text{ m}^3$', '$113.1\\text{ m}^3$', '$75.4\\text{ m}^3$', '$100.5\\text{ m}^3$'],
-          answer: 0,
+          choices: ['$100.5\\text{ m}^3$', '$113.1\\text{ m}^3$', '$75.4\\text{ m}^3$', '$88.0\\text{ m}^3$'],
+          answer: 3,
           working: 'Cylinder: $\\pi(2)^2(6) = 24\\pi$. Cone: $\\tfrac13\\pi(2)^2(3) = 4\\pi$. Total $28\\pi \\approx 88.0\\text{ m}^3$.',
         },
       ],
       lines: [
         { say: 'Your turn. A cylinder with a radius of two metres and a height of six metres has a cone with the same radius and a height of three metres on top. What is the total volume, to the nearest tenth? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The cylinder is pi times two squared times six, 24 pi. The cone is one third pi times two squared times three, four pi. Together, 28 pi, about 88 cubic metres. B forgets the one third, and C leaves out the cone.', show: 'q.answer' },
+        { say: 'The answer is D. The cylinder is pi times two squared times six, 24 pi. The cone is one third pi times two squared times three, four pi. Together, 28 pi, about 88 cubic metres. B forgets the one third, and C leaves out the cone.', show: 'q.answer' },
       ],
     },
     {

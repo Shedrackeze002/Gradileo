@@ -83,14 +83,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'On a grid map, the Library is in B5 and the Gas station is in E1. Which direction is the Gas station from the Library?',
-          choices: ['southeast (SE)', 'northwest (NW)', 'northeast (NE)', 'southwest (SW)'],
-          answer: 0,
+          choices: ['southwest (SW)', 'northwest (NW)', 'northeast (NE)', 'southeast (SE)'],
+          answer: 3,
           working: 'Start at the Library (B5). E is to the right (east) and row 1 is down (south): southeast. B is the way back.',
         },
       ],
       lines: [
         { say: 'Your turn. On a grid map, the Library is in B5, and the Gas station is in E1. Which direction is the Gas station from the Library? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Start at the Library, in B5. Column E is to the right, which is east, and row one is down, which is south. So the Gas station is southeast. B, northwest, is the way back.', show: 'q.answer' },
+        { say: 'The answer is D. Start at the Library, in B5. Column E is to the right, which is east, and row one is down, which is south. So the Gas station is southeast. B, northwest, is the way back.', show: 'q.answer' },
       ],
     },
     {

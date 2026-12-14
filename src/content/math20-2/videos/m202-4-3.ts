@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Simplify $\\dfrac{20\\sqrt{21}}{5\\sqrt{3}}$.',
-          choices: ['$4\\sqrt{7}$', '$4\\sqrt{18}$', '$15\\sqrt{7}$', '$\\dfrac{4\\sqrt{7}}{3}$'],
-          answer: 0,
+          choices: ['$4\\sqrt{18}$', '$4\\sqrt{7}$', '$15\\sqrt{7}$', '$\\dfrac{4\\sqrt{7}}{3}$'],
+          answer: 1,
           working: '$\\dfrac{20}{5} = 4$ and $\\dfrac{21}{3} = 7$, so the quotient is $4\\sqrt{7}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Simplify twenty root twenty-one, over five root three. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Twenty over five is four, and twenty-one over three is seven. So the answer is four root seven.', show: 'q.answer' },
+        { say: 'The answer is B. Twenty over five is four, and twenty-one over three is seven. So the answer is four root seven.', show: 'q.answer' },
       ],
     },
     {

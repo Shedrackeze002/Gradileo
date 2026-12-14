@@ -113,14 +113,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'How many squares, of all sizes, are in a $4 \\times 4$ grid?',
-          choices: ['$30$', '$16$', '$20$', '$25$'],
-          answer: 0,
+          choices: ['$16$', '$30$', '$20$', '$25$'],
+          answer: 1,
           working: '$16$ squares that are $1 \\times 1$, $9$ that are $2 \\times 2$, $4$ that are $3 \\times 3$ and $1$ that is $4 \\times 4$: $16 + 9 + 4 + 1 = 30$.',
         },
       ],
       lines: [
         { say: 'Your turn. How many squares, of all sizes, are in a four by four grid? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. There are sixteen one by one squares, nine two by two, four three by three, and one four by four. Sixteen plus nine plus four plus one is thirty.', show: 'q.answer' },
+        { say: 'The answer is B. There are sixteen one by one squares, nine two by two, four three by three, and one four by four. Sixteen plus nine plus four plus one is thirty.', show: 'q.answer' },
       ],
     },
     {

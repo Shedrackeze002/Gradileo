@@ -85,14 +85,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find $t_6$ for the geometric sequence $5,\\ 15,\\ 45,\\ \\ldots$',
-          choices: ['$1215$', '$3645$', '$405$', '$30$'],
-          answer: 0,
+          choices: ['$30$', '$3645$', '$405$', '$1215$'],
+          answer: 3,
           working: '$t_1 = 5$ and $r = 3$: $t_6 = 5(3)^5 = 5(243) = 1215$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find t sub six for the geometric sequence five, fifteen, 45. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. t sub one is five and r is three, so t sub six is five times three to the fifth: five times 243, which is 1,215. B uses the sixth power instead of the fifth.', show: 'q.answer' },
+        { say: 'The answer is D. t sub one is five and r is three, so t sub six is five times three to the fifth: five times 243, which is 1,215. B uses the sixth power instead of the fifth.', show: 'q.answer' },
       ],
     },
     {

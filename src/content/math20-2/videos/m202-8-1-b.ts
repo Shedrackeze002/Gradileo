@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A van uses $9.4$ L/100 km and a hybrid uses $5.1$ L/100 km. Which statement is true?',
-          choices: ['The hybrid is more fuel-efficient.', 'The van is more fuel-efficient, because $9.4 > 5.1$.', 'They are equally fuel-efficient.', 'You cannot compare them without the distance.'],
-          answer: 0,
+          choices: ['You cannot compare them without the distance.', 'The van is more fuel-efficient, because $9.4 > 5.1$.', 'They are equally fuel-efficient.', 'The hybrid is more fuel-efficient.'],
+          answer: 3,
           working: 'L/100 km measures fuel used, so a smaller number is better. The hybrid uses less fuel for every $100$ km.',
         },
       ],
       lines: [
         { say: 'Your turn. A van uses 9.4 litres per 100 kilometres, and a hybrid uses 5.1. Which statement is true? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Litres per 100 kilometres measures fuel used, so the smaller number is better. The hybrid uses less fuel for every 100 kilometres.', show: 'q.answer' },
+        { say: 'The answer is D. Litres per 100 kilometres measures fuel used, so the smaller number is better. The hybrid uses less fuel for every 100 kilometres.', show: 'q.answer' },
       ],
     },
     {

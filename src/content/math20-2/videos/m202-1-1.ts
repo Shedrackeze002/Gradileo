@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Mina notices that $2 \\times 3 = 6$, $4 \\times 5 = 20$ and $6 \\times 7 = 42$. Which conjecture fits all three?',
-          choices: ['The product is even.', 'The product is a multiple of 6.', 'The product ends in 0.', 'The product is greater than 10.'],
-          answer: 0,
+          choices: ['The product ends in 0.', 'The product is a multiple of 6.', 'The product is even.', 'The product is greater than 10.'],
+          answer: 2,
           working: '$6$, $20$ and $42$ are all even. $20$ is not a multiple of 6, $6$ and $42$ do not end in 0, and $6$ is not greater than 10.',
         },
       ],
       lines: [
         { say: 'Your turn. Mina notices that two times three is six, four times five is twenty, and six times seven is forty-two. Which conjecture fits all three? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Six, twenty and forty-two are all even. Twenty is not a multiple of six, six and forty-two do not end in zero, and six is not greater than ten.', show: 'q.answer' },
+        { say: 'The answer is C. Six, twenty and forty-two are all even. Twenty is not a multiple of six, six and forty-two do not end in zero, and six is not greater than ten.', show: 'q.answer' },
       ],
     },
     {

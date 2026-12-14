@@ -93,14 +93,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What is the range of $y = |x^2 - 4|$?',
-          choices: ['$\\{y \\mid y \\ge 0,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\ge 4,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\ge -4,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\in \\mathbb{R}\\}$'],
-          answer: 0,
+          choices: ['$\\{y \\mid y \\ge -4,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\ge 4,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\ge 0,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\in \\mathbb{R}\\}$'],
+          answer: 2,
           working: 'The vertex of $y = x^2 - 4$ is $(0, -4)$, below the $x$-axis, and the parabola opens up, so it crosses the axis. The range of $y = |x^2 - 4|$ is $y \\ge 0$.',
         },
       ],
       lines: [
         { say: 'Your turn. What is the range of y equals the absolute value of x squared minus four? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The vertex of x squared minus four is zero, negative four, below the axis, and the parabola opens up, so it crosses the axis. The range is y at least zero. C is the range of the function inside.', show: 'q.answer' },
+        { say: 'The answer is C. The vertex of x squared minus four is zero, negative four, below the axis, and the parabola opens up, so it crosses the axis. The range is y at least zero. A is the range of the function inside.', show: 'q.answer' },
       ],
     },
     {

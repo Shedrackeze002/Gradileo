@@ -58,14 +58,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Jo can paint a fence in $3$ h, and Sam in $6$ h. How long will they take together?',
-          choices: ['$2$ h', '$4.5$ h', '$9$ h', '$1.5$ h'],
-          answer: 0,
+          choices: ['$4.5$ h', '$2$ h', '$9$ h', '$1.5$ h'],
+          answer: 1,
           working: '$\\dfrac{1}{3} + \\dfrac{1}{6} = \\dfrac{2}{6} + \\dfrac{1}{6} = \\dfrac{1}{2}$, so $\\dfrac{1}{t} = \\dfrac{1}{2}$ and $t = 2$.',
         },
       ],
       lines: [
         { say: 'Your turn. Jo can paint a fence in three hours, and Sam in six. How long will they take together? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. One third plus one sixth is one half, so one over t is one half, and t is two hours. B averages the times, and C adds them, but working together must take less time than either one alone.', show: 'q.answer' },
+        { say: 'The answer is B. One third plus one sixth is one half, so one over t is one half, and t is two hours. A averages the times, and C adds them, but working together must take less time than either one alone.', show: 'q.answer' },
       ],
     },
     {

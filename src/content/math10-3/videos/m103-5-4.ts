@@ -75,14 +75,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A patio is $36\\text{ ft}^2$. How many square yards is that?',
-          choices: ['$4\\text{ yd}^2$', '$12\\text{ yd}^2$', '$108\\text{ yd}^2$', '$324\\text{ yd}^2$'],
-          answer: 0,
+          choices: ['$12\\text{ yd}^2$', '$4\\text{ yd}^2$', '$108\\text{ yd}^2$', '$324\\text{ yd}^2$'],
+          answer: 1,
           working: '$1\\text{ yd}^2 = 9\\text{ ft}^2$, and square yards are bigger, so divide: $36 \\div 9 = 4\\text{ yd}^2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A patio is 36 square feet. How many square yards is that? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A square yard is nine square feet, and square yards are bigger, so divide: 36 divided by nine is four square yards. B uses the length factor, three.', show: 'q.answer' },
+        { say: 'The answer is B. A square yard is nine square feet, and square yards are bigger, so divide: 36 divided by nine is four square yards. A uses the length factor, three.', show: 'q.answer' },
       ],
     },
     {

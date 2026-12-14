@@ -86,14 +86,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Eli can save \\$160 a month toward a \\$1,350 laptop. How many months will it take?',
-          choices: ['$9$ months', '$8$ months', '$8.4$ months', '$10$ months'],
-          answer: 0,
+          choices: ['$10$ months', '$8$ months', '$8.4$ months', '$9$ months'],
+          answer: 3,
           working: '$1{,}350 \\div 160 \\approx 8.44$. After $8$ months Eli has only \\$1,280, so it takes $9$ months. B rounds down.',
         },
       ],
       lines: [
         { say: 'Your turn. Eli can save 160 dollars a month toward a laptop that costs 1,350 dollars. How many months will it take? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 1,350 divided by 160 is about 8.44. After eight months, Eli has only 1,280 dollars, so it takes nine months. B rounds down.', show: 'q.answer' },
+        { say: 'The answer is D. 1,350 divided by 160 is about 8.44. After eight months, Eli has only 1,280 dollars, so it takes nine months. B rounds down.', show: 'q.answer' },
       ],
     },
     {

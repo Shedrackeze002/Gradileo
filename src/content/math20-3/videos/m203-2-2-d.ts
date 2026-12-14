@@ -71,14 +71,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A solid wooden hemisphere has a radius of $4$ cm. What is its total surface area, to the nearest square centimetre?',
-          choices: ['$151\\ \\text{cm}^2$', '$101\\ \\text{cm}^2$', '$201\\ \\text{cm}^2$', '$50\\ \\text{cm}^2$'],
-          answer: 0,
+          choices: ['$50\\ \\text{cm}^2$', '$101\\ \\text{cm}^2$', '$201\\ \\text{cm}^2$', '$151\\ \\text{cm}^2$'],
+          answer: 3,
           working: '$3\\pi r^2 = 3\\pi(4)^2 = 48\\pi \\approx 151\\ \\text{cm}^2$. B is the curved part only, and C is a whole sphere.',
         },
       ],
       lines: [
         { say: 'Your turn. A solid wooden hemisphere has a radius of four centimetres. What is its total surface area? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A solid hemisphere has three pi r squared: three pi times sixteen, forty-eight pi, about 151 square centimetres. B leaves out the flat circle, and C is a whole sphere.', show: 'q.answer' },
+        { say: 'The answer is D. A solid hemisphere has three pi r squared: three pi times sixteen, forty-eight pi, about 151 square centimetres. B leaves out the flat circle, and C is a whole sphere.', show: 'q.answer' },
       ],
     },
     {

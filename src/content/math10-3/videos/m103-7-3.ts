@@ -97,14 +97,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Rectangle P is $10\\text{ cm}$ by $4\\text{ cm}$. Which rectangle is similar to P?',
-          choices: ['$15\\text{ cm}$ by $6\\text{ cm}$', '$12\\text{ cm}$ by $6\\text{ cm}$', '$14\\text{ cm}$ by $8\\text{ cm}$', '$10\\text{ cm}$ by $10\\text{ cm}$'],
-          answer: 0,
+          choices: ['$14\\text{ cm}$ by $8\\text{ cm}$', '$12\\text{ cm}$ by $6\\text{ cm}$', '$15\\text{ cm}$ by $6\\text{ cm}$', '$10\\text{ cm}$ by $10\\text{ cm}$'],
+          answer: 2,
           working: '$\\tfrac{15}{10} = 1.5$ and $\\tfrac{6}{4} = 1.5$: the ratios are equal. For B, $\\tfrac{12}{10} = 1.2$ but $\\tfrac{6}{4} = 1.5$.',
         },
       ],
       lines: [
         { say: 'Your turn. Rectangle P is ten centimetres by four. Which rectangle is similar to P? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Fifteen over ten is 1.5, and six over four is 1.5: equal ratios. B adds two to each side, which changes the shape: twelve over ten is only 1.2.', show: 'q.answer' },
+        { say: 'The answer is C. Fifteen over ten is 1.5, and six over four is 1.5: equal ratios. B adds two to each side, which changes the shape: twelve over ten is only 1.2.', show: 'q.answer' },
       ],
     },
     {

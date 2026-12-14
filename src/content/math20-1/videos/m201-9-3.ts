@@ -85,14 +85,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Is $(2, 5)$ a solution of $y \\le x^2 + 1$?',
-          choices: ['Yes: it is on the boundary, which is included.', 'No: it is on the boundary.', 'Yes: it is above the parabola.', 'No: it is below the parabola.'],
-          answer: 0,
+          choices: ['No: it is below the parabola.', 'No: it is on the boundary.', 'Yes: it is above the parabola.', 'Yes: it is on the boundary, which is included.'],
+          answer: 3,
           working: '$2^2 + 1 = 5$, and $5 \\le 5$ is true. The point is on the solid boundary, so it is a solution.',
         },
       ],
       lines: [
         { say: 'Your turn. Is two, five a solution of y at most x squared plus one? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Two squared plus one is five, and five is at most five, so it is true. The point is on the boundary, which is solid, and included, for at most.', show: 'q.answer' },
+        { say: 'The answer is D. Two squared plus one is five, and five is at most five, so it is true. The point is on the boundary, which is solid, and included, for at most.', show: 'q.answer' },
       ],
     },
     {

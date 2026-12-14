@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve the system $x - y = 3$ and $2x + 4y = 3$.',
-          choices: ['$\\left(\\tfrac52, -\\tfrac12\\right)$', '$\\left(-\\tfrac12, \\tfrac52\\right)$', '$(3, 0)$', '$(2, -1)$'],
-          answer: 0,
+          choices: ['$(2, -1)$', '$\\left(-\\tfrac12, \\tfrac52\\right)$', '$(3, 0)$', '$\\left(\\tfrac52, -\\tfrac12\\right)$'],
+          answer: 3,
           working: '$x = 3 + y$, so $2(3 + y) + 4y = 3$, $6 + 6y = 3$ and $y = -\\tfrac12$. Then $x = 3 - \\tfrac12 = \\tfrac52$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve x minus y equals three, and two x plus four y equals three. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Isolate x: x equals three plus y. Substitute: two, times three plus y, plus four y, equals three. So six plus six y equals three, and y is negative one half. Then x is three minus one half, which is five halves.', show: 'q.answer' },
+        { say: 'The answer is D. Isolate x: x equals three plus y. Substitute: two, times three plus y, plus four y, equals three. So six plus six y equals three, and y is negative one half. Then x is three minus one half, which is five halves.', show: 'q.answer' },
       ],
     },
     {

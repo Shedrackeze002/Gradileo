@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A haircut costs \\$32. You leave a $20\\%$ tip. How much is the tip?',
-          choices: ['\\$6.40', '\\$3.20', '\\$640', '\\$38.40'],
-          answer: 0,
+          choices: ['\\$640', '\\$3.20', '\\$6.40', '\\$38.40'],
+          answer: 2,
           working: '$10\\%$ of \\$32 is \\$3.20, and $20\\%$ is double that: \\$6.40.',
         },
       ],
       lines: [
         { say: 'Your turn. A haircut costs 32 dollars, and you leave a twenty percent tip. How much is the tip? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Ten percent of 32 dollars is 3 dollars 20, and twenty percent is double that: 6 dollars 40. D is the total, not the tip.', show: 'q.answer' },
+        { say: 'The answer is C. Ten percent of 32 dollars is 3 dollars 20, and twenty percent is double that: 6 dollars 40. D is the total, not the tip.', show: 'q.answer' },
       ],
     },
     {

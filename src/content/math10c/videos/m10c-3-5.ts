@@ -117,14 +117,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Simplify $(2x^4)^3$.',
-          choices: ['$8x^{12}$', '$2x^{12}$', '$6x^{12}$', '$8x^7$'],
-          answer: 0,
+          choices: ['$2x^{12}$', '$8x^{12}$', '$6x^{12}$', '$8x^7$'],
+          answer: 1,
           working: '$(2x^4)^3 = 2^3 (x^4)^3 = 8x^{12}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Simplify two x to the fourth, cubed. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The cube applies to the two and to x to the fourth. Two cubed is eight, and four times three is twelve. B forgets to cube the two, C multiplies two by three, and D adds the exponents instead of multiplying them.', show: 'q.answer' },
+        { say: 'The answer is B. The cube applies to the two and to x to the fourth. Two cubed is eight, and four times three is twelve. A forgets to cube the two, C multiplies two by three, and D adds the exponents instead of multiplying them.', show: 'q.answer' },
       ],
     },
     {

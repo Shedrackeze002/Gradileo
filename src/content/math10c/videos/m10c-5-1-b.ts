@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which data is discrete?',
-          choices: ['The number of people in a room', 'The temperature outside', 'The height of a tree', 'The time a race takes'],
-          answer: 0,
+          choices: ['The height of a tree', 'The temperature outside', 'The number of people in a room', 'The time a race takes'],
+          answer: 2,
           working: 'You cannot have $2.5$ people, so the count is discrete. Temperature, height and time can take any value in between.',
         },
       ],
       lines: [
         { say: 'Your turn. Which of these data is discrete? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. You cannot have two and a half people, so the number of people is discrete. Temperature, height and time can take any value in between, so they are continuous.', show: 'q.answer' },
+        { say: 'The answer is C. You cannot have two and a half people, so the number of people is discrete. Temperature, height and time can take any value in between, so they are continuous.', show: 'q.answer' },
       ],
     },
     {

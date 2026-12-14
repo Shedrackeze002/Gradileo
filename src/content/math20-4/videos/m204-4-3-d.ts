@@ -54,14 +54,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A statement balance is \\$1,200. The card charges $2\\%$ per month on the unpaid balance. If you pay \\$400, how much interest is charged next month?',
-          choices: ['\\$16.00', '\\$24.00', '\\$8.00', '\\$0.00'],
-          answer: 0,
+          choices: ['\\$0.00', '\\$24.00', '\\$8.00', '\\$16.00'],
+          answer: 3,
           working: 'Unpaid: $1{,}200 - 400 = 800$. Interest: $800 \\times 0.02 = 16.00$. B uses the whole balance, and C uses the amount paid.',
         },
       ],
       lines: [
         { say: 'Your turn. A statement balance is 1,200 dollars. The card charges two percent per month on the unpaid balance. If you pay 400 dollars, how much interest is charged next month? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The unpaid balance is 1,200 minus 400: 800 dollars. Two percent of 800 is sixteen dollars. B uses the whole balance, and C uses the amount paid instead of the amount unpaid. Paying all 1,200 dollars would mean no interest at all.', show: 'q.answer' },
+        { say: 'The answer is D. The unpaid balance is 1,200 minus 400: 800 dollars. Two percent of 800 is sixteen dollars. B uses the whole balance, and C uses the amount paid instead of the amount unpaid. Paying all 1,200 dollars would mean no interest at all.', show: 'q.answer' },
       ],
     },
     {

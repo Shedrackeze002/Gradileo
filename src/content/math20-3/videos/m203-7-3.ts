@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A card charges $18.99\\%$ per year, charged daily. How much interest is charged on an unpaid balance of \\$600 for $31$ days?',
-          choices: ['\\$9.68', '\\$967.71', '\\$113.94', '\\$9.37'],
-          answer: 0,
+          choices: ['\\$9.37', '\\$967.71', '\\$113.94', '\\$9.68'],
+          answer: 3,
           working: '$600 \\times 0.1899 \\div 365 \\times 31 \\approx 9.68$. B uses $18.99$ instead of $0.1899$, and C is the interest for a whole year.',
         },
       ],
       lines: [
         { say: 'Your turn. A card charges 18.99 percent per year, charged daily. How much interest is charged on an unpaid balance of 600 dollars for 31 days? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 600, times 0.1899, divided by 365, times 31, is about nine dollars 68. B uses 18.99 instead of 0.1899, and C is the interest for a whole year.', show: 'q.answer' },
+        { say: 'The answer is D. 600, times 0.1899, divided by 365, times 31, is about nine dollars 68. B uses 18.99 instead of 0.1899, and C is the interest for a whole year.', show: 'q.answer' },
       ],
     },
     {

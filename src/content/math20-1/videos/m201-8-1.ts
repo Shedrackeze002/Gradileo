@@ -96,14 +96,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which point is a solution of the system $y = x^2$ and $y = x + 2$?',
-          choices: ['$(2, 4)$', '$(1, 1)$', '$(0, 2)$', '$(4, 2)$'],
-          answer: 0,
+          choices: ['$(4, 2)$', '$(1, 1)$', '$(0, 2)$', '$(2, 4)$'],
+          answer: 3,
           working: '$(2, 4)$ makes both equations true: $2^2 = 4$ and $2 + 2 = 4$.',
         },
       ],
       lines: [
         { say: 'Your turn. Which point is a solution of the system y equals x squared, and y equals x plus two? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Two squared is four, and two plus two is four, so two, four makes both equations true. B is only on the parabola, and C is only on the line.', show: 'q.answer' },
+        { say: 'The answer is D. Two squared is four, and two plus two is four, so two, four makes both equations true. B is only on the parabola, and C is only on the line.', show: 'q.answer' },
       ],
     },
     {

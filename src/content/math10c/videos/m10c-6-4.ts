@@ -92,14 +92,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A line has slope $-\\tfrac27$. What is the slope of a line perpendicular to it?',
-          choices: ['$\\dfrac72$', '$-\\dfrac72$', '$\\dfrac27$', '$-\\dfrac27$'],
-          answer: 0,
+          choices: ['$\\dfrac27$', '$-\\dfrac72$', '$\\dfrac72$', '$-\\dfrac27$'],
+          answer: 2,
           working: 'Flip $-\\dfrac27$ and change the sign: $\\dfrac72$. Check: $-\\dfrac27 \\times \\dfrac72 = -1$.',
         },
       ],
       lines: [
         { say: 'Your turn. A line has a slope of negative two sevenths. What is the slope of a line perpendicular to it? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Flip the fraction, and change the sign: seven halves. B only flips it, C only changes the sign, and D is the slope of a parallel line.', show: 'q.answer' },
+        { say: 'The answer is C. Flip the fraction, and change the sign: seven halves. B only flips it, A only changes the sign, and D is the slope of a parallel line.', show: 'q.answer' },
       ],
     },
     {

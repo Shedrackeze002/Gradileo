@@ -55,14 +55,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A storage bin is $50\\text{ cm}$ long, $40\\text{ cm}$ wide and $30\\text{ cm}$ high. What is its volume?',
-          choices: ['$60\\,000\\text{ cm}^3$', '$120\\text{ cm}^3$', '$6\\,000\\text{ cm}^3$', '$2\\,000\\text{ cm}^3$'],
-          answer: 0,
+          choices: ['$120\\text{ cm}^3$', '$60\\,000\\text{ cm}^3$', '$6\\,000\\text{ cm}^3$', '$2\\,000\\text{ cm}^3$'],
+          answer: 1,
           working: '$V = 50 \\times 40 \\times 30 = 60\\,000\\text{ cm}^3$.',
         },
       ],
       lines: [
         { say: 'Your turn. A storage bin is fifty centimetres long, forty wide and thirty high. What is its volume? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Fifty times forty is 2,000, and 2,000 times thirty is 60,000 cubic centimetres. B adds instead of multiplying, C drops a zero, and D stops after two measurements.', show: 'q.answer' },
+        { say: 'The answer is B. Fifty times forty is 2,000, and 2,000 times thirty is 60,000 cubic centimetres. A adds instead of multiplying, C drops a zero, and D stops after two measurements.', show: 'q.answer' },
       ],
     },
     {

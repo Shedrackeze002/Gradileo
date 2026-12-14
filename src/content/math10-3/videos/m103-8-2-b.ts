@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A $4\\text{ m}$ ladder makes a $70^\\circ$ angle with the ground. How far is its foot from the wall, to the nearest tenth of a metre?',
-          choices: ['$1.4\\text{ m}$', '$3.8\\text{ m}$', '$11.7\\text{ m}$', '$1.5\\text{ m}$'],
-          answer: 0,
+          choices: ['$1.5\\text{ m}$', '$3.8\\text{ m}$', '$11.7\\text{ m}$', '$1.4\\text{ m}$'],
+          answer: 3,
           working: 'The distance is adjacent and the ladder is the hypotenuse: $d = 4\\cos 70^\\circ \\approx 1.4\\text{ m}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A four-metre ladder makes a seventy-degree angle with the ground. How far is its foot from the wall, to the nearest tenth of a metre? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The distance is adjacent, and the ladder is the hypotenuse, so d is four times cosine seventy degrees: about 1.4 metres. B uses sine, which gives the height, and C divides.', show: 'q.answer' },
+        { say: 'The answer is D. The distance is adjacent, and the ladder is the hypotenuse, so d is four times cosine seventy degrees: about 1.4 metres. B uses sine, which gives the height, and C divides.', show: 'q.answer' },
       ],
     },
     {

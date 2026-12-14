@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Ivy borrows \\$6,000 and pays it back with $36$ monthly payments of \\$189.50. What is the cost of borrowing?',
-          choices: ['\\$822', '\\$6,822', '\\$189.50', '\\$6,189.50'],
-          answer: 0,
+          choices: ['\\$6,189.50', '\\$6,822', '\\$189.50', '\\$822'],
+          answer: 3,
           working: 'Total paid: $189.50 \\times 36 = 6{,}822$. Cost of borrowing: $6{,}822 - 6{,}000 = 822$. B is the total paid.',
         },
       ],
       lines: [
         { say: 'Your turn. Ivy borrows 6,000 dollars, and pays it back with 36 monthly payments of 189 dollars fifty. What is the cost of borrowing? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The total paid is 189.50 times 36: 6,822 dollars. Take away the 6,000 borrowed, and the cost of borrowing is 822 dollars. B is the total paid, not the extra cost.', show: 'q.answer' },
+        { say: 'The answer is D. The total paid is 189.50 times 36: 6,822 dollars. Take away the 6,000 borrowed, and the cost of borrowing is 822 dollars. B is the total paid, not the extra cost.', show: 'q.answer' },
       ],
     },
     {

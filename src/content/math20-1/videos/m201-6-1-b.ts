@@ -58,14 +58,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: '$\\dfrac{(x + 3)(x - 4)}{(x - 4)(x + 1)}$ simplifies to $\\dfrac{x + 3}{x + 1}$. What are the restrictions?',
-          choices: ['$x \\ne 4,\\ -1$', '$x \\ne -1$', '$x \\ne 4$', '$x \\ne -3,\\ 4,\\ -1$'],
-          answer: 0,
+          choices: ['$x \\ne -3,\\ 4,\\ -1$', '$x \\ne -1$', '$x \\ne 4$', '$x \\ne 4,\\ -1$'],
+          answer: 3,
           working: 'The restrictions come from the original denominator, $(x - 4)(x + 1)$: $x \\ne 4$ and $x \\ne -1$.',
         },
       ],
       lines: [
         { say: 'Your turn. x plus three, times x minus four, over x minus four, times x plus one, simplifies to x plus three over x plus one. What are the restrictions? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The restrictions come from the original denominator, so x cannot be four or negative one. B forgets the factor that was divided out, and D uses the numerator.', show: 'q.answer' },
+        { say: 'The answer is D. The restrictions come from the original denominator, so x cannot be four or negative one. B forgets the factor that was divided out, and A uses the numerator.', show: 'q.answer' },
       ],
     },
     {

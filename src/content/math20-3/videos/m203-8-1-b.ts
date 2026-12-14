@@ -77,14 +77,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A circle graph shows how $600$ students get to school, and the Bus sector is $30\\%$. How many students take the bus, and what is the angle of the Bus sector?',
-          choices: ['$180$ students, $108^\\circ$', '$180$ students, $30^\\circ$', '$200$ students, $108^\\circ$', '$18$ students, $10.8^\\circ$'],
-          answer: 0,
+          choices: ['$200$ students, $108^\\circ$', '$180$ students, $30^\\circ$', '$180$ students, $108^\\circ$', '$18$ students, $10.8^\\circ$'],
+          answer: 2,
           working: '$0.30 \\times 600 = 180$ students, and $0.30 \\times 360 = 108^\\circ$. B uses the percent as the angle.',
         },
       ],
       lines: [
         { say: 'Your turn. A circle graph shows how 600 students get to school, and the Bus sector is thirty percent. How many students take the bus, and what is the angle of the Bus sector? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 0.30 times 600 is 180 students, and 0.30 times 360 is 108 degrees. B uses the percent as the angle.', show: 'q.answer' },
+        { say: 'The answer is C. 0.30 times 600 is 180 students, and 0.30 times 360 is 108 degrees. B uses the percent as the angle.', show: 'q.answer' },
       ],
     },
     {

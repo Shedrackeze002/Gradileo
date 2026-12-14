@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Write the equation of the line through $(1, 3)$ and $(4, 9)$ in slope-intercept form.',
-          choices: ['$y = 2x + 1$', '$y = 2x + 3$', '$y = \\tfrac12 x + \\tfrac52$', '$y = 2x - 1$'],
-          answer: 0,
+          choices: ['$y = \\tfrac12 x + \\tfrac52$', '$y = 2x + 3$', '$y = 2x + 1$', '$y = 2x - 1$'],
+          answer: 2,
           working: '$m = \\dfrac{9 - 3}{4 - 1} = 2$. Then $y - 3 = 2(x - 1)$, so $y = 2x + 1$.',
         },
       ],
       lines: [
         { say: 'Your turn. Write the equation of the line through one, three, and four, nine, in slope-intercept form. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The slope is nine minus three, over four minus one: six over three, which is two. Then y minus three equals two, times x minus one, so y equals two x plus one. B uses the point’s y value as b.', show: 'q.answer' },
+        { say: 'The answer is C. The slope is nine minus three, over four minus one: six over three, which is two. Then y minus three equals two, times x minus one, so y equals two x plus one. B uses the point’s y value as b.', show: 'q.answer' },
       ],
     },
     {

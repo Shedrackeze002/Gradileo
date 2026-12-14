@@ -51,14 +51,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A school orders $29$ boxes of paper at \\$41 a box. About how much does it spend?',
-          choices: ['about \\$1,200', 'about \\$120', 'about \\$12,000', 'about \\$70'],
-          answer: 0,
+          choices: ['about \\$120', 'about \\$1,200', 'about \\$12,000', 'about \\$70'],
+          answer: 1,
           working: 'Round: $29 \\approx 30$ and $41 \\approx 40$. Then $30 \\times 40 = 1{,}200$.',
         },
       ],
       lines: [
         { say: 'Your turn. A school orders 29 boxes of paper at 41 dollars a box. About how much does it spend? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Round to thirty and forty: three times four is twelve, then put back both zeros, about 1,200 dollars. B and C have the wrong number of zeros, and D adds instead of multiplying.', show: 'q.answer' },
+        { say: 'The answer is B. Round to thirty and forty: three times four is twelve, then put back both zeros, about 1,200 dollars. A and C have the wrong number of zeros, and D adds instead of multiplying.', show: 'q.answer' },
       ],
     },
     {

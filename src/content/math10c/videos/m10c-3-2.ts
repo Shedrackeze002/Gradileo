@@ -89,14 +89,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which of these is a perfect cube?',
-          choices: ['$2^3 \\times 5^3$', '$2^2 \\times 5^2$', '$2^3 \\times 5^2$', '$2^6 \\times 5$'],
-          answer: 0,
+          choices: ['$2^6 \\times 5$', '$2^2 \\times 5^2$', '$2^3 \\times 5^2$', '$2^3 \\times 5^3$'],
+          answer: 3,
           working: 'Every exponent in $2^3 \\times 5^3$ is divisible by 3: it is $(2 \\times 5)^3 = 10^3 = 1000$.',
         },
       ],
       lines: [
         { say: 'Your turn. Which of these is a perfect cube? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Both exponents are three, so it is two times five, cubed: ten cubed, which is a thousand. B is a perfect square, C has an exponent of two, and in D, five has an exponent of one.', show: 'q.answer' },
+        { say: 'The answer is D. Both exponents are three, so it is two times five, cubed: ten cubed, which is a thousand. B is a perfect square, C has an exponent of two, and in A, five has an exponent of one.', show: 'q.answer' },
       ],
     },
     {

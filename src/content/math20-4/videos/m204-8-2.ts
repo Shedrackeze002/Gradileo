@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A map has a scale of $1 : 500\\,000$. Two lakes are $4$ cm apart on the map. How far apart are they?',
-          choices: ['$20$ km', '$2\\,000\\,000$ km', '$5$ km', '$125$ km'],
-          answer: 0,
-          working: '$1$ cm represents $500\\,000 \\div 100\\,000 = 5$ km. $4 \\times 5 = 20$ km. B forgets to change centimetres to kilometres, and C is the distance for $1$ cm.',
+          choices: ['$5$ km', '$2\\,000\\,000$ km', '$20$ km', '$125$ km'],
+          answer: 2,
+          working: '$1$ cm represents $500\\,000 \\div 100\\,000 = 5$ km. $4 \\times 5 = 20$ km. B forgets to change centimetres to kilometres, and A is the distance for $1$ cm.',
         },
       ],
       lines: [
         { say: 'Your turn. A map has a scale of one to 500 thousand. Two lakes are four centimetres apart on the map. How far apart are they? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 500 thousand divided by 100 thousand is five, so one centimetre represents five kilometres. Four times five is twenty kilometres. B forgets to change to kilometres, and C is only one centimetre’s worth.', show: 'q.answer' },
+        { say: 'The answer is C. 500 thousand divided by 100 thousand is five, so one centimetre represents five kilometres. Four times five is twenty kilometres. B forgets to change to kilometres, and A is only one centimetre’s worth.', show: 'q.answer' },
       ],
     },
     {

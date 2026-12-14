@@ -70,14 +70,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A recipe needs $5$ US quarts of stock. How many cups is that?',
-          choices: ['20 cups', '10 cups', '40 cups', '80 cups'],
-          answer: 0,
+          choices: ['10 cups', '20 cups', '40 cups', '80 cups'],
+          answer: 1,
           working: '$1\\text{ qt} = 2\\text{ pt} = 4$ cups, so $5\\text{ qt} = 5 \\times 4 = 20$ cups.',
         },
       ],
       lines: [
         { say: 'Your turn. A recipe needs five US quarts of stock. How many cups is that? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A quart is two pints, and a pint is two cups, so a quart is four cups. Five quarts is twenty cups. B stops at pints.', show: 'q.answer' },
+        { say: 'The answer is B. A quart is two pints, and a pint is two cups, so a quart is four cups. Five quarts is twenty cups. A stops at pints.', show: 'q.answer' },
       ],
     },
     {

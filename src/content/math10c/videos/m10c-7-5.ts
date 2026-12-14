@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'As the outside temperature rises, sales of hot chocolate tend to fall. What kind of correlation is this?',
-          choices: ['Negative', 'Positive', 'No correlation', 'It cannot be linear'],
-          answer: 0,
+          choices: ['Positive', 'Negative', 'No correlation', 'It cannot be linear'],
+          answer: 1,
           working: 'As one variable increases, the other tends to decrease: a negative correlation.',
         },
       ],
       lines: [
         { say: 'Your turn. As the outside temperature rises, sales of hot chocolate tend to fall. What kind of correlation is this? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. As the temperature increases, the sales tend to decrease, so the correlation is negative. B would mean that sales rise as it gets warmer.', show: 'q.answer' },
+        { say: 'The answer is B. As the temperature increases, the sales tend to decrease, so the correlation is negative. A would mean that sales rise as it gets warmer.', show: 'q.answer' },
       ],
     },
     {

@@ -77,14 +77,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A spherical ornament has a radius of $3$ cm. What is its volume, to the nearest tenth of a cubic centimetre?',
-          choices: ['$113.1\\ \\text{cm}^3$', '$904.8\\ \\text{cm}^3$', '$37.7\\ \\text{cm}^3$', '$56.5\\ \\text{cm}^3$'],
-          answer: 0,
-          working: '$V = \\tfrac43 \\pi(3)^3 = 36\\pi \\approx 113.1\\ \\text{cm}^3$. B uses the diameter, $6$, in place of the radius. D is a hemisphere.',
+          choices: ['$904.8\\ \\text{cm}^3$', '$113.1\\ \\text{cm}^3$', '$37.7\\ \\text{cm}^3$', '$56.5\\ \\text{cm}^3$'],
+          answer: 1,
+          working: '$V = \\tfrac43 \\pi(3)^3 = 36\\pi \\approx 113.1\\ \\text{cm}^3$. A uses the diameter, $6$, in place of the radius. D is a hemisphere.',
         },
       ],
       lines: [
         { say: 'Your turn. A spherical ornament has a radius of three centimetres. What is its volume? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Three cubed is twenty-seven, and four thirds pi times twenty-seven is thirty-six pi, about 113.1 cubic centimetres. B uses the diameter, eight times too big.', show: 'q.answer' },
+        { say: 'The answer is B. Three cubed is twenty-seven, and four thirds pi times twenty-seven is thirty-six pi, about 113.1 cubic centimetres. A uses the diameter, eight times too big.', show: 'q.answer' },
       ],
     },
     {

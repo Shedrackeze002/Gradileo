@@ -98,14 +98,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which is greater, $5\\sqrt{2}$ or $4\\sqrt{3}$?',
-          choices: ['$5\\sqrt{2}$', '$4\\sqrt{3}$', 'They are equal.', 'You cannot tell without a calculator.'],
-          answer: 0,
+          choices: ['They are equal.', '$4\\sqrt{3}$', '$5\\sqrt{2}$', 'You cannot tell without a calculator.'],
+          answer: 2,
           working: '$5\\sqrt{2} = \\sqrt{25 \\times 2} = \\sqrt{50}$ and $4\\sqrt{3} = \\sqrt{16 \\times 3} = \\sqrt{48}$, so $5\\sqrt{2}$ is greater.',
         },
       ],
       lines: [
         { say: 'Your turn. Which is greater, five root two, or four root three? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Five root two is the square root of 25 times two, root 50. Four root three is the square root of sixteen times three, root 48. 50 is larger, so five root two is greater.', show: 'q.answer' },
+        { say: 'The answer is C. Five root two is the square root of 25 times two, root 50. Four root three is the square root of sixteen times three, root 48. 50 is larger, so five root two is greater.', show: 'q.answer' },
       ],
     },
     {

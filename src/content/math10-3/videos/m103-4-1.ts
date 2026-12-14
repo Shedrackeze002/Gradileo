@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A washer lies along a ruler from the $3.7\\text{ cm}$ mark to the $5.2\\text{ cm}$ mark. How wide is it, in millimetres?',
-          choices: ['$15\\text{ mm}$', '$52\\text{ mm}$', '$1.5\\text{ mm}$', '$89\\text{ mm}$'],
-          answer: 0,
+          choices: ['$52\\text{ mm}$', '$15\\text{ mm}$', '$1.5\\text{ mm}$', '$89\\text{ mm}$'],
+          answer: 1,
           working: '$5.2 - 3.7 = 1.5\\text{ cm}$, and $1.5 \\times 10 = 15\\text{ mm}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A washer lies along a ruler from the 3.7 centimetre mark to the 5.2 centimetre mark. How wide is it, in millimetres? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 5.2 minus 3.7 is 1.5 centimetres, and 1.5 times ten is fifteen millimetres. B only reads the end mark.', show: 'q.answer' },
+        { say: 'The answer is B. 5.2 minus 3.7 is 1.5 centimetres, and 1.5 times ten is fifteen millimetres. A only reads the end mark.', show: 'q.answer' },
       ],
     },
     {

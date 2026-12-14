@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A carpenter wants \\$48 per hour. A deck will take 30 hours and the lumber costs \\$1,250. What should the bid be?',
-          choices: ['\\$2,690', '\\$1,440', '\\$1,250', '\\$190'],
-          answer: 0,
+          choices: ['\\$1,250', '\\$1,440', '\\$2,690', '\\$190'],
+          answer: 2,
           working: '$48 \\times 30 = 1440$, and $1440 + 1250 = 2690$ dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. A carpenter wants 48 dollars an hour. A deck will take thirty hours, and the lumber costs 1,250 dollars. What should the bid be? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 48 times thirty is 1,440 dollars for the work. Add the lumber: 1,440 plus 1,250 is 2,690 dollars. B forgets the lumber.', show: 'q.answer' },
+        { say: 'The answer is C. 48 times thirty is 1,440 dollars for the work. Add the lumber: 1,440 plus 1,250 is 2,690 dollars. B forgets the lumber.', show: 'q.answer' },
       ],
     },
     {

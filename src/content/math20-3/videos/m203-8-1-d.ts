@@ -76,14 +76,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Ages: $18,\\ 25,\\ 20,\\ 31,\\ 29,\\ 40,\\ 22,\\ 19,\\ 35,\\ 20$. What is the frequency of the $20$–$29$ interval?',
-          choices: ['$5$', '$3$', '$4$', '$6$'],
-          answer: 0,
-          working: 'The ages from $20$ to $29$ are $20,\\ 20,\\ 22,\\ 25,\\ 29$, so the frequency is $5$. B leaves out the two $20$s on the boundary.',
+          choices: ['$3$', '$5$', '$4$', '$6$'],
+          answer: 1,
+          working: 'The ages from $20$ to $29$ are $20,\\ 20,\\ 22,\\ 25,\\ 29$, so the frequency is $5$. A leaves out the two $20$s on the boundary.',
         },
       ],
       lines: [
         { say: 'Your turn. Here are ten ages. What is the frequency of the twenty to 29 interval? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The ages from twenty to 29 are twenty, twenty, 22, 25 and 29: five ages. B leaves out the two twenties on the boundary.', show: 'q.answer' },
+        { say: 'The answer is B. The ages from twenty to 29 are twenty, twenty, 22, 25 and 29: five ages. A leaves out the two twenties on the boundary.', show: 'q.answer' },
       ],
     },
     {

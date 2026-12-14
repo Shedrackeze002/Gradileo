@@ -59,14 +59,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $\\dfrac{1}{x - 2} + \\dfrac{x}{x + 2} = \\dfrac{4}{x^2 - 4}$.',
-          choices: ['$x = -1$', '$x = 2$ or $x = -1$', '$x = 2$', 'No solution'],
-          answer: 0,
+          choices: ['$x = 2$', '$x = 2$ or $x = -1$', '$x = -1$', 'No solution'],
+          answer: 2,
           working: 'Multiply by $(x - 2)(x + 2)$: $(x + 2) + x(x - 2) = 4$, so $x^2 - x - 2 = 0$ and $x = 2$ or $x = -1$. Reject $x = 2$, which is non-permissible.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve one over x minus two, plus x over x plus two, equals four over x squared minus four. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Multiply by x minus two, times x plus two: x plus two, plus x times x minus two, equals four. That gives x squared, minus x, minus two, equals zero, so x is two, or negative one. Two is non-permissible, so reject it. B keeps the extraneous root.', show: 'q.answer' },
+        { say: 'The answer is C. Multiply by x minus two, times x plus two: x plus two, plus x times x minus two, equals four. That gives x squared, minus x, minus two, equals zero, so x is two, or negative one. Two is non-permissible, so reject it. B keeps the extraneous root.', show: 'q.answer' },
       ],
     },
     {

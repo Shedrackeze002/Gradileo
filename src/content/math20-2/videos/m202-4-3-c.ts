@@ -54,14 +54,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Simplify $\\dfrac{8 + \\sqrt{12}}{\\sqrt{2}}$ so that the denominator has no radical.',
-          choices: ['$4\\sqrt{2} + \\sqrt{6}$', '$4\\sqrt{2} + 2\\sqrt{6}$', '$8\\sqrt{2} + \\sqrt{6}$', '$4 + \\sqrt{6}$'],
-          answer: 0,
+          choices: ['$4\\sqrt{2} + 2\\sqrt{6}$', '$4\\sqrt{2} + \\sqrt{6}$', '$8\\sqrt{2} + \\sqrt{6}$', '$4 + \\sqrt{6}$'],
+          answer: 1,
           working: '$\\dfrac{8\\sqrt{2} + \\sqrt{24}}{2} = \\dfrac{8\\sqrt{2} + 2\\sqrt{6}}{2} = 4\\sqrt{2} + \\sqrt{6}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Simplify eight plus root twelve, over root two, so the denominator has no radical. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Multiply by root two over root two to get eight root two plus root twenty-four, over two. Root twenty-four is two root six, and dividing each term by two gives four root two plus root six.', show: 'q.answer' },
+        { say: 'The answer is B. Multiply by root two over root two to get eight root two plus root twenty-four, over two. Root twenty-four is two root six, and dividing each term by two gives four root two plus root six.', show: 'q.answer' },
       ],
     },
     {

@@ -91,14 +91,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $5x + 3 = 38$.',
-          choices: ['$x = 7$', '$x = 8.2$', '$x = 41$', '$x = 35$'],
-          answer: 0,
+          choices: ['$x = 41$', '$x = 8.2$', '$x = 7$', '$x = 35$'],
+          answer: 2,
           working: 'Subtract $3$: $5x = 35$. Divide by $5$: $x = 7$. Check: $5 \\times 7 + 3 = 38$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve five x plus three equals 38. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Subtract three: five x is 35. Divide by five: x is seven. Check: five times seven plus three is 38. B adds three instead of subtracting it.', show: 'q.answer' },
+        { say: 'The answer is C. Subtract three: five x is 35. Divide by five: x is seven. Check: five times seven plus three is 38. B adds three instead of subtracting it.', show: 'q.answer' },
       ],
     },
     {

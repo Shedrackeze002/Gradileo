@@ -80,14 +80,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Fill in the missing number: $\\dfrac{2}{3} = \\dfrac{?}{12}$',
-          choices: ['$8$', '$11$', '$6$', '$4$'],
-          answer: 0,
+          choices: ['$11$', '$8$', '$6$', '$4$'],
+          answer: 1,
           working: 'The bottom changed from $3$ to $12$, which is $\\times 4$. Do the same to the top: $2 \\times 4 = 8$.',
         },
       ],
       lines: [
         { say: 'Your turn. Two thirds equals how many twelfths? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The bottom changed from three to twelve: times four. Do the same to the top: two times four is eight. B adds nine to both, which changes the amount.', show: 'q.answer' },
+        { say: 'The answer is B. The bottom changed from three to twelve: times four. Do the same to the top: two times four is eight. A adds nine to both, which changes the amount.', show: 'q.answer' },
       ],
     },
     {

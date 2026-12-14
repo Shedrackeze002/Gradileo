@@ -101,14 +101,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Factor $3x^2 + 10x + 8$.',
-          choices: ['$(3x + 4)(x + 2)$', '$(3x + 2)(x + 4)$', '$(3x + 8)(x + 1)$', '$(3x + 1)(x + 8)$'],
-          answer: 0,
+          choices: ['$(3x + 8)(x + 1)$', '$(3x + 2)(x + 4)$', '$(3x + 4)(x + 2)$', '$(3x + 1)(x + 8)$'],
+          answer: 2,
           working: '$ac = 24$, and $4 \\times 6 = 24$, $4 + 6 = 10$: $3x^2 + 4x + 6x + 8 = x(3x + 4) + 2(3x + 4) = (3x + 4)(x + 2)$.',
         },
       ],
       lines: [
         { say: 'Your turn. Factor three x squared plus ten x plus eight. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Three times eight is 24, and four and six multiply to 24 and add to ten. Split the middle term and group: x times three x plus four, plus two times three x plus four. So three x plus four, times x plus two. Expanding B gives fourteen x in the middle, not ten.', show: 'q.answer' },
+        { say: 'The answer is C. Three times eight is 24, and four and six multiply to 24 and add to ten. Split the middle term and group: x times three x plus four, plus two times three x plus four. So three x plus four, times x plus two. Expanding B gives fourteen x in the middle, not ten.', show: 'q.answer' },
       ],
     },
     {

@@ -81,14 +81,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: '$P(-6, -8)$ is on the terminal arm of $\\theta$. What is $\\sin\\theta$?',
-          choices: ['$-\\dfrac{4}{5}$', '$\\dfrac{4}{5}$', '$-\\dfrac{3}{5}$', '$\\dfrac{4}{3}$'],
-          answer: 0,
+          choices: ['$\\dfrac{4}{5}$', '$-\\dfrac{4}{5}$', '$-\\dfrac{3}{5}$', '$\\dfrac{4}{3}$'],
+          answer: 1,
           working: '$r = \\sqrt{36 + 64} = 10$, so $\\sin\\theta = \\dfrac{-8}{10} = -\\dfrac{4}{5}$.',
         },
       ],
       lines: [
         { say: 'Your turn. P, negative six, negative eight, is on the terminal arm of theta. What is the sine of theta? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. r is the square root of 36 plus 64: ten. So the sine is negative eight over ten: negative four fifths. C is the cosine, and D is the tangent.', show: 'q.answer' },
+        { say: 'The answer is B. r is the square root of 36 plus 64: ten. So the sine is negative eight over ten: negative four fifths. C is the cosine, and D is the tangent.', show: 'q.answer' },
       ],
     },
     {

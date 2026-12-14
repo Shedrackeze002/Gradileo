@@ -90,14 +90,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'The sum of two numbers is $30$ and their difference is $8$. What are the numbers?',
-          choices: ['$19$ and $11$', '$22$ and $8$', '$15$ and $15$', '$20$ and $10$'],
-          answer: 0,
+          choices: ['$15$ and $15$', '$22$ and $8$', '$19$ and $11$', '$20$ and $10$'],
+          answer: 2,
           working: '$x + y = 30$ and $x - y = 8$. Add: $2x = 38$, so $x = 19$ and $y = 11$.',
         },
       ],
       lines: [
         { say: 'Your turn. The sum of two numbers is thirty, and their difference is eight. What are the numbers? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x plus y equals thirty, and x minus y equals eight. Add them: two x equals thirty-eight, so x is nineteen, and y is eleven.', show: 'q.answer' },
+        { say: 'The answer is C. x plus y equals thirty, and x minus y equals eight. Add them: two x equals thirty-eight, so x is nineteen, and y is eleven.', show: 'q.answer' },
       ],
     },
     {

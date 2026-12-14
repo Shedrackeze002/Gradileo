@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A recipe uses $3$ cups of flour for every $2$ dozen cookies. How much flour is needed for $7$ dozen cookies?',
-          choices: ['$10.5$ cups', '$4.7$ cups', '$14$ cups', '$0.86$ cups'],
-          answer: 0,
+          choices: ['$0.86$ cups', '$4.7$ cups', '$14$ cups', '$10.5$ cups'],
+          answer: 3,
           working: '$\\dfrac{3 \\text{ cups}}{2 \\text{ dozen}} = \\dfrac{x}{7 \\text{ dozen}}$, so $x = \\dfrac{3 \\times 7}{2} = 10.5$ cups. B flips one ratio.',
         },
       ],
       lines: [
         { say: 'Your turn. A recipe uses three cups of flour for every two dozen cookies. How much flour is needed for seven dozen cookies? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Three cups over two dozen equals x over seven dozen, so x is three times seven, over two: 10.5 cups. B flips one of the ratios.', show: 'q.answer' },
+        { say: 'The answer is D. Three cups over two dozen equals x over seven dozen, so x is three times seven, over two: 10.5 cups. B flips one of the ratios.', show: 'q.answer' },
       ],
     },
     {

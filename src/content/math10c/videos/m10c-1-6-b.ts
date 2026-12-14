@@ -87,14 +87,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A ball has a radius of $5\\text{ cm}$. What is its surface area, to the nearest tenth?',
-          choices: ['$314.2\\text{ cm}^2$', '$78.5\\text{ cm}^2$', '$523.6\\text{ cm}^2$', '$157.1\\text{ cm}^2$'],
-          answer: 0,
+          choices: ['$157.1\\text{ cm}^2$', '$78.5\\text{ cm}^2$', '$523.6\\text{ cm}^2$', '$314.2\\text{ cm}^2$'],
+          answer: 3,
           working: '$SA = 4\\pi(5)^2 = 100\\pi \\approx 314.2\\text{ cm}^2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A ball has a radius of five centimetres. What is its surface area, to the nearest tenth? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Four pi times five squared is 100 pi, about 314.2 square centimetres. B is just one circle, and D is half the sphere.', show: 'q.answer' },
+        { say: 'The answer is D. Four pi times five squared is 100 pi, about 314.2 square centimetres. B is just one circle, and A is half the sphere.', show: 'q.answer' },
       ],
     },
     {

@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'State the restriction on $x$ in $\\sqrt{10 - 5x}$.',
-          choices: ['$x \\le 2$', '$x \\ge 2$', '$x \\ge -2$', '$x \\le 10$'],
-          answer: 0,
+          choices: ['$x \\ge 2$', '$x \\le 2$', '$x \\ge -2$', '$x \\le 10$'],
+          answer: 1,
           working: '$10 - 5x \\ge 0$, so $-5x \\ge -10$. Dividing by $-5$ reverses the inequality: $x \\le 2$.',
         },
       ],
       lines: [
         { say: 'Your turn. State the restriction on x in root ten minus five x. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Ten minus five x is at least zero, so negative five x is at least negative ten. Dividing by negative five reverses the inequality: x is at most two. B forgets to reverse it.', show: 'q.answer' },
+        { say: 'The answer is B. Ten minus five x is at least zero, so negative five x is at least negative ten. Dividing by negative five reverses the inequality: x is at most two. A forgets to reverse it.', show: 'q.answer' },
       ],
     },
     {

@@ -59,14 +59,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Five workers earn \\$15, \\$16, \\$17, \\$18 and \\$64 an hour. Which measure best describes a typical wage?',
-          choices: ['the median, \\$17', 'the mean, \\$26', 'the range, \\$49', 'the highest, \\$64'],
-          answer: 0,
+          choices: ['the highest, \\$64', 'the mean, \\$26', 'the range, \\$49', 'the median, \\$17'],
+          answer: 3,
           working: '\\$64 is an outlier, so use the median: \\$17. The mean, $130 \\div 5 = 26$, is higher than four of the five wages.',
         },
       ],
       lines: [
         { say: 'Your turn. Five workers earn fifteen, sixteen, seventeen, eighteen, and 64 dollars an hour. Which measure best describes a typical wage? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 64 dollars is an outlier, so use the median: seventeen dollars. The mean, 26 dollars, is higher than four of the five wages, so it does not describe a typical worker.', show: 'q.answer' },
+        { say: 'The answer is D. 64 dollars is an outlier, so use the median: seventeen dollars. The mean, 26 dollars, is higher than four of the five wages, so it does not describe a typical worker.', show: 'q.answer' },
       ],
     },
     {

@@ -85,14 +85,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What is the maximum value of $y = -x^2 + 6x + 1$?',
-          choices: ['$10$', '$3$', '$28$', '$-26$'],
-          answer: 0,
+          choices: ['$-26$', '$3$', '$28$', '$10$'],
+          answer: 3,
           working: '$x = -\\dfrac{6}{2(-1)} = 3$, and $y = -(3)^2 + 6(3) + 1 = -9 + 18 + 1 = 10$.',
         },
       ],
       lines: [
         { say: 'Your turn. What is the maximum value of y equals negative x squared, plus six x, plus one? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x equals negative six over negative two, which is three. Then y is negative nine, plus eighteen, plus one: ten. B gives the x-coordinate instead of the maximum value, and C drops the negative sign in front of x squared.', show: 'q.answer' },
+        { say: 'The answer is D. x equals negative six over negative two, which is three. Then y is negative nine, plus eighteen, plus one: ten. B gives the x-coordinate instead of the maximum value, and C drops the negative sign in front of x squared.', show: 'q.answer' },
       ],
     },
     {

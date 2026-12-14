@@ -52,14 +52,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A basketball player is $6$ ft $1$ in tall. Use $1$ in $= 2.54$ cm. What is the height in centimetres, to the nearest tenth?',
-          choices: ['$185.4$ cm', '$154.9$ cm', '$28.7$ cm', '$15.5$ cm'],
-          answer: 0,
-          working: 'Step 1: $6 \\times 12 + 1 = 73$ in. Step 2: $73 \\times 2.54 = 185.42 \\approx 185.4$ cm. B uses $6.1$ ft as $61$ in, and C divides.',
+          choices: ['$154.9$ cm', '$185.4$ cm', '$28.7$ cm', '$15.5$ cm'],
+          answer: 1,
+          working: 'Step 1: $6 \\times 12 + 1 = 73$ in. Step 2: $73 \\times 2.54 = 185.42 \\approx 185.4$ cm. A uses $6.1$ ft as $61$ in, and C divides.',
         },
       ],
       lines: [
         { say: 'Your turn. A basketball player is six feet one inch tall. Use one inch equals 2.54 centimetres. What is the height in centimetres, to the nearest tenth? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Six times twelve plus one is 73 inches, and 73 times 2.54 is 185.42, which rounds to 185.4 centimetres. B treats six feet one inch as 61 inches, and C divides instead of multiplying.', show: 'q.answer' },
+        { say: 'The answer is B. Six times twelve plus one is 73 inches, and 73 times 2.54 is 185.42, which rounds to 185.4 centimetres. A treats six feet one inch as 61 inches, and C divides instead of multiplying.', show: 'q.answer' },
       ],
     },
     {

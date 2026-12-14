@@ -95,14 +95,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which number is irrational?',
-          choices: ['$\\sqrt{12}$', '$\\sqrt{\\tfrac{4}{9}}$', '$0.\\overline{3}$', '$\\sqrt[3]{-8}$'],
-          answer: 0,
+          choices: ['$0.\\overline{3}$', '$\\sqrt{\\tfrac{4}{9}}$', '$\\sqrt{12}$', '$\\sqrt[3]{-8}$'],
+          answer: 2,
           working: '$12$ is not a perfect square, so $\\sqrt{12} = 3.4641\\ldots$ never terminates or repeats. The others are $\\tfrac23$, $\\tfrac13$ and $-2$.',
         },
       ],
       lines: [
         { say: 'Your turn. Which of these numbers is irrational? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Twelve is not a perfect square, so the square root of twelve is irrational. B is two thirds, C is one third, and D is negative two: all rational.', show: 'q.answer' },
+        { say: 'The answer is C. Twelve is not a perfect square, so the square root of twelve is irrational. B is two thirds, A is one third, and D is negative two: all rational.', show: 'q.answer' },
       ],
     },
     {

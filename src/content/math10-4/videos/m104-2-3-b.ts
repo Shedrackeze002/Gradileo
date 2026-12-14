@@ -74,14 +74,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find $4\\dfrac{1}{8} - 1\\dfrac{5}{8}$.',
-          choices: ['$2\\dfrac{1}{2}$', '$3\\dfrac{1}{2}$', '$3\\dfrac{4}{8}$', '$2\\dfrac{3}{8}$'],
-          answer: 0,
+          choices: ['$3\\dfrac{4}{8}$', '$3\\dfrac{1}{2}$', '$2\\dfrac{1}{2}$', '$2\\dfrac{3}{8}$'],
+          answer: 2,
           working: 'Regroup: $4\\tfrac{1}{8} = 3\\tfrac{9}{8}$. Then $3\\tfrac{9}{8} - 1\\tfrac{5}{8} = 2\\tfrac{4}{8} = 2\\tfrac{1}{2}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find four and one eighth, minus one and five eighths. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Regroup four and one eighth as three and nine eighths. Then three minus one is two, and nine eighths minus five eighths is four eighths: two and a half. B and C subtract the smaller fraction from the larger one, which skips the regrouping.', show: 'q.answer' },
+        { say: 'The answer is C. Regroup four and one eighth as three and nine eighths. Then three minus one is two, and nine eighths minus five eighths is four eighths: two and a half. B and A subtract the smaller fraction from the larger one, which skips the regrouping.', show: 'q.answer' },
       ],
     },
     {

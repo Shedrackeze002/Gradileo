@@ -83,14 +83,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Factor $10x^2 - 15x$ completely.',
-          choices: ['$5x(2x - 3)$', '$5(2x^2 - 3x)$', '$x(10x - 15)$', '$5x(2x - 15)$'],
-          answer: 0,
+          choices: ['$x(10x - 15)$', '$5(2x^2 - 3x)$', '$5x(2x - 3)$', '$5x(2x - 15)$'],
+          answer: 2,
           working: 'The GCF is $5x$: $\\dfrac{10x^2}{5x} = 2x$ and $\\dfrac{-15x}{5x} = -3$.',
         },
       ],
       lines: [
         { say: 'Your turn. Factor ten x squared minus fifteen x completely. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The GCF is five x. Ten x squared divided by five x is two x, and negative fifteen x divided by five x is negative three. B and C are true, but not complete: there is still a common factor inside the brackets.', show: 'q.answer' },
+        { say: 'The answer is C. The GCF is five x. Ten x squared divided by five x is two x, and negative fifteen x divided by five x is negative three. B and A are true, but not complete: there is still a common factor inside the brackets.', show: 'q.answer' },
       ],
     },
     {

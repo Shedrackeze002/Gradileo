@@ -73,14 +73,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Is $(4, 1)$ a solution of $2x - 3y > 6$?',
-          choices: ['No', 'Yes', 'Only if the boundary is solid', 'It is on the boundary'],
-          answer: 0,
+          choices: ['Yes', 'No', 'Only if the boundary is solid', 'It is on the boundary'],
+          answer: 1,
           working: '$2(4) - 3(1) = 5$, and $5 > 6$ is false, so $(4, 1)$ is not a solution.',
         },
       ],
       lines: [
         { say: 'Your turn. Is four, one a solution of two x minus three y greater than six? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A, no. Two times four, minus three times one, is five, and five is not greater than six. It is not on the boundary either, because five is not six.', show: 'q.answer' },
+        { say: 'The answer is B, no. Two times four, minus three times one, is five, and five is not greater than six. It is not on the boundary either, because five is not six.', show: 'q.answer' },
       ],
     },
     {

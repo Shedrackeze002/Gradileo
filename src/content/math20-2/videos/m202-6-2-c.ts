@@ -77,14 +77,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A farmer has $80$ m of fencing for a rectangular pen against a barn wall, so only three sides need fencing. What is the greatest possible area?',
-          choices: ['$800\\ \\text{m}^2$', '$400\\ \\text{m}^2$', '$1600\\ \\text{m}^2$', '$20\\ \\text{m}^2$'],
-          answer: 0,
-          working: '$A = x(80 - 2x) = -2x^2 + 80x$. The vertex is at $x = 20$, so the pen is $20$ m by $40$ m, and $A = 800\\ \\text{m}^2$. D gives $x$, not the area.',
+          choices: ['$20\\ \\text{m}^2$', '$400\\ \\text{m}^2$', '$1600\\ \\text{m}^2$', '$800\\ \\text{m}^2$'],
+          answer: 3,
+          working: '$A = x(80 - 2x) = -2x^2 + 80x$. The vertex is at $x = 20$, so the pen is $20$ m by $40$ m, and $A = 800\\ \\text{m}^2$. A gives $x$, not the area.',
         },
       ],
       lines: [
         { say: 'Your turn. A farmer has eighty metres of fencing for a rectangular pen against a barn wall, so only three sides need fencing. What is the greatest possible area? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The area is x times eighty minus two x. The vertex is at x equals twenty, so the pen is twenty by forty metres, for an area of 800 square metres. D answers with x, not the area.', show: 'q.answer' },
+        { say: 'The answer is D. The area is x times eighty minus two x. The vertex is at x equals twenty, so the pen is twenty by forty metres, for an area of 800 square metres. A answers with x, not the area.', show: 'q.answer' },
       ],
     },
     {

@@ -74,14 +74,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve the system $y = x^2 + 1$ and $y = 2x^2 - 3$.',
-          choices: ['$(2, 5)$ and $(-2, 5)$', '$(2, 5)$ only', '$(4, 17)$', 'No solution'],
-          answer: 0,
+          choices: ['$(2, 5)$ only', '$(2, 5)$ and $(-2, 5)$', '$(4, 17)$', 'No solution'],
+          answer: 1,
           working: 'Subtract: $0 = (2x^2 - 3) - (x^2 + 1) = x^2 - 4$, so $x = \\pm 2$, and $y = 2^2 + 1 = 5$ for both.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve the system y equals x squared plus one, and y equals two x squared minus three. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Subtracting gives x squared minus four equals zero, so x is plus or minus two, and y is five for both. B forgets the negative root.', show: 'q.answer' },
+        { say: 'The answer is B. Subtracting gives x squared minus four equals zero, so x is plus or minus two, and y is five for both. A forgets the negative root.', show: 'q.answer' },
       ],
     },
     {

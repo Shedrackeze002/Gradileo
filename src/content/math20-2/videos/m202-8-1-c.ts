@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'On a graph of water in a tank against time, one segment is horizontal and another goes down steeply. What do they show?',
-          choices: ['Horizontal: no change. Steep and down: draining quickly.', 'Horizontal: filling quickly. Steep and down: no change.', 'Both show the tank filling.', 'Horizontal: draining. Steep and down: filling.'],
-          answer: 0,
+          choices: ['Horizontal: draining. Steep and down: filling.', 'Horizontal: filling quickly. Steep and down: no change.', 'Both show the tank filling.', 'Horizontal: no change. Steep and down: draining quickly.'],
+          answer: 3,
           working: 'A horizontal segment has a rate of $0$, and a steep downward segment has a large negative rate: the amount of water drops quickly.',
         },
       ],
       lines: [
         { say: 'Your turn. On a graph of the water in a tank against time, one segment is horizontal, and another goes down steeply. What do they show? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The horizontal segment has a rate of zero, so the amount does not change. The steep downward segment has a large negative rate, so the tank is draining quickly.', show: 'q.answer' },
+        { say: 'The answer is D. The horizontal segment has a rate of zero, so the amount does not change. The steep downward segment has a large negative rate, so the tank is draining quickly.', show: 'q.answer' },
       ],
     },
     {

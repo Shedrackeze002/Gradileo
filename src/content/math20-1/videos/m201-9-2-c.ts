@@ -76,14 +76,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $x^2 \\ge 16$.',
-          choices: ['$x \\le -4$ or $x \\ge 4$', '$x \\ge 4$', '$-4 \\le x \\le 4$', '$x \\ge \\pm 4$'],
-          answer: 0,
+          choices: ['$-4 \\le x \\le 4$', '$x \\ge 4$', '$x \\le -4$ or $x \\ge 4$', '$x \\ge \\pm 4$'],
+          answer: 2,
           working: '$x^2 - 16 = (x - 4)(x + 4) \\ge 0$, which is true outside the roots: $x \\le -4$ or $x \\ge 4$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve x squared, at least sixteen. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Write x squared minus sixteen at least zero, which factors as x minus four, times x plus four. The product is positive outside the roots, so x is at most negative four, or at least four. B takes a square root, and loses half the solution.', show: 'q.answer' },
+        { say: 'The answer is C. Write x squared minus sixteen at least zero, which factors as x minus four, times x plus four. The product is positive outside the roots, so x is at most negative four, or at least four. B takes a square root, and loses half the solution.', show: 'q.answer' },
       ],
     },
     {

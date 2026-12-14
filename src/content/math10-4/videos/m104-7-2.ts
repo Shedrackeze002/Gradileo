@@ -81,14 +81,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A triangular sail has a base of $5\\text{ m}$ and a height of $8\\text{ m}$. What is its area?',
-          choices: ['$20\\text{ m}^2$', '$40\\text{ m}^2$', '$13\\text{ m}^2$', '$26\\text{ m}^2$'],
-          answer: 0,
+          choices: ['$13\\text{ m}^2$', '$40\\text{ m}^2$', '$20\\text{ m}^2$', '$26\\text{ m}^2$'],
+          answer: 2,
           working: '$A = \\tfrac{1}{2} \\times 5 \\times 8 = 20\\text{ m}^2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A triangular sail has a base of five metres and a height of eight. What is its area? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Five times eight is forty, and half of forty is twenty square metres. B forgets the half.', show: 'q.answer' },
+        { say: 'The answer is C. Five times eight is forty, and half of forty is twenty square metres. B forgets the half.', show: 'q.answer' },
       ],
     },
     {

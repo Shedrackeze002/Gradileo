@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'How many cubes are in the stack shown by this top view?',
-          choices: ['$13$', '$6$', '$9$', '$4$'],
-          answer: 0,
+          choices: ['$4$', '$6$', '$9$', '$13$'],
+          answer: 3,
           working: '$4 + 2 + 3 + 1 + 2 + 1 = 13$. B counts the spots, not the cubes.',
         },
       ],
       lines: [
         { say: 'Your turn. How many cubes are in the stack shown by this top view? Pause the video and try it.', show: ['t', 'q'], wait: 6 },
-        { say: 'The answer is A. Add every number: four plus two, three plus one, and two plus one. That is thirteen cubes. B counts the spots, not the cubes.', show: 'q.answer' },
+        { say: 'The answer is D. Add every number: four plus two, three plus one, and two plus one. That is thirteen cubes. B counts the spots, not the cubes.', show: 'q.answer' },
       ],
     },
     {

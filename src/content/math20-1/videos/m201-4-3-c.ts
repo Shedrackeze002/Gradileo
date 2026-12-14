@@ -58,14 +58,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $x^2 - 2x - 4 = 0$. Give exact roots.',
-          choices: ['$x = 1 \\pm \\sqrt{5}$', '$x = -1 \\pm \\sqrt{5}$', '$x = 2 \\pm \\sqrt{5}$', '$x = 1 \\pm 2\\sqrt{5}$'],
-          answer: 0,
+          choices: ['$x = 2 \\pm \\sqrt{5}$', '$x = -1 \\pm \\sqrt{5}$', '$x = 1 \\pm \\sqrt{5}$', '$x = 1 \\pm 2\\sqrt{5}$'],
+          answer: 2,
           working: '$x = \\dfrac{2 \\pm \\sqrt{4 + 16}}{2} = \\dfrac{2 \\pm 2\\sqrt{5}}{2} = 1 \\pm \\sqrt{5}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve x squared, minus two x, minus four, equals zero. Give exact roots. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Negative b is two, and under the root, four plus sixteen is twenty, which is two root five. Divide every term by two: one, plus or minus root five. B gets the sign of negative b wrong, and C divides only the radical by two.', show: 'q.answer' },
+        { say: 'The answer is C. Negative b is two, and under the root, four plus sixteen is twenty, which is two root five. Divide every term by two: one, plus or minus root five. B gets the sign of negative b wrong, and A divides only the radical by two.', show: 'q.answer' },
       ],
     },
     {

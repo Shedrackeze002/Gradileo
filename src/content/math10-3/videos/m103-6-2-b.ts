@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Two vertically opposite angles measure $(4x + 5)^\\circ$ and $(2x + 45)^\\circ$. What is $x$?',
-          choices: ['$x = 20$', '$x = 40$', '$x = 85$', '$x = 25$'],
-          answer: 0,
+          choices: ['$x = 85$', '$x = 40$', '$x = 20$', '$x = 25$'],
+          answer: 2,
           working: 'They are equal: $4x + 5 = 2x + 45$, so $2x = 40$ and $x = 20$. Each angle is $85^\\circ$.',
         },
       ],
       lines: [
         { say: 'Your turn. Two vertically opposite angles measure four x plus five, and two x plus 45 degrees. What is x? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The angles are equal, so four x plus five equals two x plus 45. Then two x is forty, and x is twenty. B forgets to divide by two, and C is the size of each angle.', show: 'q.answer' },
+        { say: 'The answer is C. The angles are equal, so four x plus five equals two x plus 45. Then two x is forty, and x is twenty. B forgets to divide by two, and A is the size of each angle.', show: 'q.answer' },
       ],
     },
     {

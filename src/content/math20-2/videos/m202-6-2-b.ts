@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find the vertex of $y = x^2 - 6x + 2$.',
-          choices: ['$(3, -7)$', '$(-3, 29)$', '$(3, 2)$', '$(6, 2)$'],
-          answer: 0,
-          working: '$x = -\\dfrac{-6}{2(1)} = 3$, and $y = 9 - 18 + 2 = -7$. B uses the wrong sign for $b$.',
+          choices: ['$(-3, 29)$', '$(3, -7)$', '$(3, 2)$', '$(6, 2)$'],
+          answer: 1,
+          working: '$x = -\\dfrac{-6}{2(1)} = 3$, and $y = 9 - 18 + 2 = -7$. A uses the wrong sign for $b$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find the vertex of y equals x squared, minus six x, plus two. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The axis is negative, negative six, over two, which is three. Then nine minus eighteen plus two is negative seven. B uses the wrong sign for b.', show: 'q.answer' },
+        { say: 'The answer is B. The axis is negative, negative six, over two, which is three. Then nine minus eighteen plus two is negative seven. A uses the wrong sign for b.', show: 'q.answer' },
       ],
     },
     {

@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Use $E = rh$. Malik earns \\$17.25 per hour and works $8$ hours. What is the pay?',
-          choices: ['\\$138.00', '\\$25.25', '\\$13.80', '\\$172.50'],
-          answer: 0,
+          choices: ['\\$13.80', '\\$25.25', '\\$138.00', '\\$172.50'],
+          answer: 2,
           working: '$E = 17.25 \\times 8 = 138.00$. B adds instead of multiplying, and D works ten hours.',
         },
       ],
       lines: [
         { say: 'Your turn. Use E equals r h. Malik earns seventeen dollars 25 per hour, and works eight hours. What is the pay? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. E equals 17.25 times eight: 138 dollars. B adds the numbers instead of multiplying, and D works ten hours instead of eight.', show: 'q.answer' },
+        { say: 'The answer is C. E equals 17.25 times eight: 138 dollars. B adds the numbers instead of multiplying, and D works ten hours instead of eight.', show: 'q.answer' },
       ],
     },
     {

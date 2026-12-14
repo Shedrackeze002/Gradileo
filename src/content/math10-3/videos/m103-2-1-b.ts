@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Lee earns \\$20.00 per hour, with time-and-a-half for hours over 40 in a week. Lee worked 44 hours. What is the gross pay?',
-          choices: ['\\$920.00', '\\$1,320.00', '\\$880.00', '\\$960.00'],
-          answer: 0,
+          choices: ['\\$960.00', '\\$1,320.00', '\\$880.00', '\\$920.00'],
+          answer: 3,
           working: '$40 \\times 20 = 800$, and $4 \\times 30 = 120$, so the gross pay is $920$ dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. Lee earns twenty dollars an hour, with time-and-a-half for hours over forty in a week, and worked 44 hours. What is the gross pay? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Forty hours at twenty dollars is 800. Four overtime hours at thirty dollars is 120. So the gross pay is 920 dollars. B pays every hour at the overtime rate.', show: 'q.answer' },
+        { say: 'The answer is D. Forty hours at twenty dollars is 800. Four overtime hours at thirty dollars is 120. So the gross pay is 920 dollars. B pays every hour at the overtime rate.', show: 'q.answer' },
       ],
     },
     {

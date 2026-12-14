@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A bike trail climbs $18$ m over a horizontal distance of $240$ m. What is its grade?',
-          choices: ['$7.5\\%$', '$0.075\\%$', '$13.3\\%$', '$18\\%$'],
-          answer: 0,
-          working: '$\\dfrac{18}{240} = 0.075$, and $0.075 \\times 100\\% = 7.5\\%$. B forgets to multiply by $100\\%$, and C divides the run by the rise.',
+          choices: ['$0.075\\%$', '$7.5\\%$', '$13.3\\%$', '$18\\%$'],
+          answer: 1,
+          working: '$\\dfrac{18}{240} = 0.075$, and $0.075 \\times 100\\% = 7.5\\%$. A forgets to multiply by $100\\%$, and C divides the run by the rise.',
         },
       ],
       lines: [
         { say: 'Your turn. A bike trail climbs eighteen metres over a horizontal distance of 240 metres. What is its grade? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Eighteen over 240 is 0.075, and times 100 percent, that is 7.5 percent. B forgets to multiply by 100 percent.', show: 'q.answer' },
+        { say: 'The answer is B. Eighteen over 240 is 0.075, and times 100 percent, that is 7.5 percent. A forgets to multiply by 100 percent.', show: 'q.answer' },
       ],
     },
     {

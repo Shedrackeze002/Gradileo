@@ -18,3 +18,21 @@ describe('video scripts', () => {
     }
   });
 });
+
+// A viewer noticed the "Your turn" answer was always A (14 December 2026), so no course may put
+// the right answer in one place most of the time.
+describe('quiz answer positions', () => {
+  const byCourse = new Map<string, number[]>();
+  for (const [file, mod] of Object.entries(scripts)) {
+    const course = file.split('/')[3];
+    for (const scene of mod.default.scenes) {
+      for (const el of [...(scene.main ?? []), ...((scene as { side?: unknown[] }).side ?? [])] as Array<{ kind?: string; answer?: number }>) {
+        if (el.kind === 'try' && typeof el.answer === 'number') byCourse.set(course, [...(byCourse.get(course) ?? []), el.answer]);
+      }
+    }
+  }
+  it.each([...byCourse].filter(([, answers]) => answers.length >= 12))('%s spreads its right answers over the choices', (_course, answers) => {
+    const most = Math.max(...[0, 1, 2, 3].map((i) => answers.filter((a) => a === i).length));
+    expect(most / answers.length).toBeLessThanOrEqual(0.5);
+  });
+});

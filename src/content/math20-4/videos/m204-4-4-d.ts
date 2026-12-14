@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Ravi takes home \\$3,100 a month. Using the $30\\%$ guideline, what is the most rent Ravi should pay?',
-          choices: ['\\$930', '\\$2,170', '\\$310', '\\$1,033.33'],
-          answer: 0,
-          working: '$0.3 \\times 3{,}100 = 930$. B is the $70\\%$ that is left, C is only $10\\%$, and D divides by $3$.',
+          choices: ['\\$1,033.33', '\\$2,170', '\\$310', '\\$930'],
+          answer: 3,
+          working: '$0.3 \\times 3{,}100 = 930$. B is the $70\\%$ that is left, C is only $10\\%$, and A divides by $3$.',
         },
       ],
       lines: [
         { say: 'Your turn. Ravi takes home 3,100 dollars a month. Using the thirty percent guideline, what is the most rent Ravi should pay? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 0.3 times 3,100 is 930 dollars. B is the seventy percent that is left, C is only ten percent, and D divides by three instead of taking thirty percent.', show: 'q.answer' },
+        { say: 'The answer is D. 0.3 times 3,100 is 930 dollars. B is the seventy percent that is left, C is only ten percent, and A divides by three instead of taking thirty percent.', show: 'q.answer' },
       ],
     },
     {

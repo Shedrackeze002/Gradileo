@@ -71,14 +71,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A recipe uses $1\\tfrac13$ cups of sugar. How much sugar do $3$ batches need?',
-          choices: ['$4$ cups', '$3\\tfrac13$ cups', '$\\tfrac49$ cup', '$4\\tfrac13$ cups'],
-          answer: 0,
+          choices: ['$4\\tfrac13$ cups', '$3\\tfrac13$ cups', '$\\tfrac49$ cup', '$4$ cups'],
+          answer: 3,
           working: '$1\\tfrac13 = \\tfrac43$, and $3 \\times \\tfrac43 = \\tfrac{12}{3} = 4$. B multiplies only the whole number.',
         },
       ],
       lines: [
         { say: 'Your turn. A recipe uses one and a third cups of sugar. How much sugar do three batches need? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. One and a third is four thirds, and three times four thirds is twelve thirds: exactly four cups. B multiplies only the whole number.', show: 'q.answer' },
+        { say: 'The answer is D. One and a third is four thirds, and three times four thirds is twelve thirds: exactly four cups. B multiplies only the whole number.', show: 'q.answer' },
       ],
     },
     {

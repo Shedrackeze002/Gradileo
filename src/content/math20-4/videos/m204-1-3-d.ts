@@ -71,14 +71,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Trail mix is nuts, raisins and chocolate in the ratio $4 : 3 : 1$. How much chocolate is in $640$ g of trail mix?',
-          choices: ['$80$ g', '$160$ g', '$240$ g', '$640$ g'],
-          answer: 0,
-          working: '$4 + 3 + 1 = 8$ parts, and $640 \\div 8 = 80$ g in one part. Chocolate is $1$ part: $80$ g. C is the raisins.',
+          choices: ['$240$ g', '$160$ g', '$80$ g', '$640$ g'],
+          answer: 2,
+          working: '$4 + 3 + 1 = 8$ parts, and $640 \\div 8 = 80$ g in one part. Chocolate is $1$ part: $80$ g. A is the raisins.',
         },
       ],
       lines: [
         { say: 'Your turn. Trail mix is nuts, raisins and chocolate in the ratio four to three to one. How much chocolate is in 640 grams of trail mix? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Four plus three plus one is eight parts, and 640 divided by eight is eighty grams in one part. Chocolate is one part: eighty grams. C is the raisins.', show: 'q.answer' },
+        { say: 'The answer is C. Four plus three plus one is eight parts, and 640 divided by eight is eighty grams in one part. Chocolate is one part: eighty grams. A is the raisins.', show: 'q.answer' },
       ],
     },
     {

@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A square pyramid has a base side of $6$ m and a height of $10$ m. What is its volume?',
-          choices: ['$120\\ \\text{m}^3$', '$360\\ \\text{m}^3$', '$20\\ \\text{m}^3$', '$180\\ \\text{m}^3$'],
-          answer: 0,
-          working: '$V = \\tfrac13 \\times 36 \\times 10 = 120\\ \\text{m}^3$. B forgets the one third.',
+          choices: ['$360\\ \\text{m}^3$', '$120\\ \\text{m}^3$', '$20\\ \\text{m}^3$', '$180\\ \\text{m}^3$'],
+          answer: 1,
+          working: '$V = \\tfrac13 \\times 36 \\times 10 = 120\\ \\text{m}^3$. A forgets the one third.',
         },
       ],
       lines: [
         { say: 'Your turn. A square pyramid has a base side of six metres and a height of ten metres. What is its volume? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The base is thirty-six square metres, and one third of thirty-six times ten is 120 cubic metres. B forgets the one third.', show: 'q.answer' },
+        { say: 'The answer is B. The base is thirty-six square metres, and one third of thirty-six times ten is 120 cubic metres. A forgets the one third.', show: 'q.answer' },
       ],
     },
     {

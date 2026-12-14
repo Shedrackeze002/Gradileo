@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which list has only **variable** expenses?',
-          choices: ['groceries, gas for a car, eating out', 'rent, groceries, clothing', 'phone plan, bus pass, car insurance', 'rent, gas for a car, phone plan'],
-          answer: 0,
-          working: 'Groceries, gas and eating out change from month to month. Rent, a phone plan, a bus pass and car insurance are fixed. C is a list of fixed expenses only.',
+          choices: ['phone plan, bus pass, car insurance', 'rent, groceries, clothing', 'groceries, gas for a car, eating out', 'rent, gas for a car, phone plan'],
+          answer: 2,
+          working: 'Groceries, gas and eating out change from month to month. Rent, a phone plan, a bus pass and car insurance are fixed. A is a list of fixed expenses only.',
         },
       ],
       lines: [
         { say: 'Your turn. Which list has only variable expenses? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Groceries, gas and eating out all change from month to month. Rent, a phone plan, a bus pass and car insurance are fixed, so B and D each mix the two kinds, and C is a list of fixed expenses only.', show: 'q.answer' },
+        { say: 'The answer is C. Groceries, gas and eating out all change from month to month. Rent, a phone plan, a bus pass and car insurance are fixed, so B and D each mix the two kinds, and A is a list of fixed expenses only.', show: 'q.answer' },
       ],
     },
     {

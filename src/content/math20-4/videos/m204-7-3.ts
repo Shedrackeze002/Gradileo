@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'An L-shaped deck splits into a $5$ m by $3$ m rectangle and a $4$ m by $2$ m rectangle. What is its total area?',
-          choices: ['$23$ m²', '$120$ m²', '$14$ m²', '$15$ m²'],
-          answer: 0,
-          working: '$5 \\times 3 = 15$ and $4 \\times 2 = 8$, so $15 + 8 = 23$ m². B multiplies the two areas, C adds the four lengths, and D is only one part.',
+          choices: ['$15$ m²', '$120$ m²', '$14$ m²', '$23$ m²'],
+          answer: 3,
+          working: '$5 \\times 3 = 15$ and $4 \\times 2 = 8$, so $15 + 8 = 23$ m². B multiplies the two areas, C adds the four lengths, and A is only one part.',
         },
       ],
       lines: [
         { say: 'Your turn. An L-shaped deck splits into a five metre by three metre rectangle, and a four metre by two metre rectangle. What is its total area? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Five times three is fifteen, and four times two is eight. Fifteen plus eight is 23 square metres. B multiplies the two areas, C adds the four lengths, and D is only one part.', show: 'q.answer' },
+        { say: 'The answer is D. Five times three is fifteen, and four times two is eight. Fifteen plus eight is 23 square metres. B multiplies the two areas, C adds the four lengths, and A is only one part.', show: 'q.answer' },
       ],
     },
     {

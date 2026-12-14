@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A jug holds $3500$ mL of juice. How many litres is that?',
-          choices: ['$3.5$ L', '$3\\,500\\,000$ L', '$35$ L', '$350$ L'],
-          answer: 0,
-          working: '$1$ L $= 1000$ mL. Litres are bigger, so divide: $3500 \\div 1000 = 3.5$ L. B multiplies, and C and D divide by $100$ and $10$.',
+          choices: ['$35$ L', '$3\\,500\\,000$ L', '$3.5$ L', '$350$ L'],
+          answer: 2,
+          working: '$1$ L $= 1000$ mL. Litres are bigger, so divide: $3500 \\div 1000 = 3.5$ L. B multiplies, and A and D divide by $100$ and $10$.',
         },
       ],
       lines: [
         { say: 'Your turn. A jug holds 3,500 millilitres of juice. How many litres is that? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. One litre is 1,000 millilitres, and litres are bigger, so divide: 3,500 divided by 1,000 is 3.5 litres. B multiplies, and C and D divide by the wrong number.', show: 'q.answer' },
+        { say: 'The answer is C. One litre is 1,000 millilitres, and litres are bigger, so divide: 3,500 divided by 1,000 is 3.5 litres. B multiplies, and A and D divide by the wrong number.', show: 'q.answer' },
       ],
     },
     {

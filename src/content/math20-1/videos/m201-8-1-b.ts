@@ -95,14 +95,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'How many solutions does the system $y = x^2 + 2$ and $y = x^2 - 3$ have?',
-          choices: ['None', 'One', 'Two', 'Infinitely many'],
-          answer: 0,
+          choices: ['Two', 'One', 'None', 'Infinitely many'],
+          answer: 2,
           working: 'Both parabolas have $a = 1$ and the axis $x = 0$: one is the other translated $5$ units down, so they never meet.',
         },
       ],
       lines: [
         { say: 'Your turn. How many solutions does the system y equals x squared plus two, and y equals x squared minus three, have? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Both parabolas have "a" equal to one, and the same axis. One is the other translated five units down, so they never meet.', show: 'q.answer' },
+        { say: 'The answer is C. Both parabolas have "a" equal to one, and the same axis. One is the other translated five units down, so they never meet.', show: 'q.answer' },
       ],
     },
     {

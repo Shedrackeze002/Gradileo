@@ -86,14 +86,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'The heights have $\\mu = 168$ cm and $\\sigma = 8$ cm. What percent of the students are shorter than $152$ cm?',
-          choices: ['$2.5\\%$', '$5\\%$', '$13.5\\%$', '$47.5\\%$'],
-          answer: 0,
+          choices: ['$47.5\\%$', '$5\\%$', '$13.5\\%$', '$2.5\\%$'],
+          answer: 3,
           working: '$152$ is $2\\sigma$ below the mean. Below it: $2.35\\% + 0.15\\% = 2.5\\%$. B counts both tails.',
         },
       ],
       lines: [
         { say: 'Your turn. What percent of the students are shorter than 152 centimetres? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 152 is two standard deviations below the mean. Below that are 2.35 and 0.15 percent, which make 2.5 percent. B counts both tails.', show: 'q.answer' },
+        { say: 'The answer is D. 152 is two standard deviations below the mean. Below that are 2.35 and 0.15 percent, which make 2.5 percent. B counts both tails.', show: 'q.answer' },
       ],
     },
     {

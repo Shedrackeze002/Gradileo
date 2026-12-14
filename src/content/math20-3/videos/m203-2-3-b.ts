@@ -54,14 +54,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A fence has $620\\ \\text{ft}^2$ to stain, with two coats. One can covers $250\\ \\text{ft}^2$. How many cans are needed?',
-          choices: ['$5$ cans', '$4$ cans', '$3$ cans', '$2.48$ cans'],
-          answer: 0,
+          choices: ['$2.48$ cans', '$4$ cans', '$3$ cans', '$5$ cans'],
+          answer: 3,
           working: 'Two coats: $620 \\times 2 = 1240\\ \\text{ft}^2$. $1240 \\div 250 = 4.96$, so round up to $5$. C forgets the second coat.',
         },
       ],
       lines: [
         { say: 'Your turn. A fence has 620 square feet to stain, with two coats. One can covers 250 square feet. How many cans are needed? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Two coats is 1,240 square feet, and 1,240 divided by 250 is 4.96, so round up to five cans. C forgets the second coat.', show: 'q.answer' },
+        { say: 'The answer is D. Two coats is 1,240 square feet, and 1,240 divided by 250 is 4.96, so round up to five cans. C forgets the second coat.', show: 'q.answer' },
       ],
     },
     {

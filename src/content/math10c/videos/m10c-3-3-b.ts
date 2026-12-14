@@ -98,14 +98,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Between which two whole numbers is $\\sqrt{90}$?',
-          choices: ['$9$ and $10$', '$8$ and $9$', '$44$ and $46$', '$10$ and $11$'],
-          answer: 0,
+          choices: ['$44$ and $46$', '$8$ and $9$', '$9$ and $10$', '$10$ and $11$'],
+          answer: 2,
           working: '$9^2 = 81$ and $10^2 = 100$. Since $81 < 90 < 100$, $9 < \\sqrt{90} < 10$.',
         },
       ],
       lines: [
         { say: 'Your turn. Between which two whole numbers is the square root of 90? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Nine squared is 81, and ten squared is 100. 90 is between them, so its square root is between nine and ten. C halves 90 instead of taking its square root.', show: 'q.answer' },
+        { say: 'The answer is C. Nine squared is 81, and ten squared is 100. 90 is between them, so its square root is between nine and ten. A halves 90 instead of taking its square root.', show: 'q.answer' },
       ],
     },
     {

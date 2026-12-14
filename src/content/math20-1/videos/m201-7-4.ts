@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Where is the vertical asymptote of $y = \\dfrac{1}{x + 4}$?',
-          choices: ['$x = -4$', '$x = 4$', '$y = -4$', '$y = 0$'],
-          answer: 0,
+          choices: ['$y = -4$', '$x = 4$', '$x = -4$', '$y = 0$'],
+          answer: 2,
           working: '$x + 4 = 0$ when $x = -4$, so the reciprocal is undefined there.',
         },
       ],
       lines: [
         { say: 'Your turn. Where is the vertical asymptote of y equals one over x plus four? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x plus four is zero when x is negative four, so the reciprocal is undefined there. D is the horizontal asymptote.', show: 'q.answer' },
+        { say: 'The answer is C. x plus four is zero when x is negative four, so the reciprocal is undefined there. D is the horizontal asymptote.', show: 'q.answer' },
       ],
     },
     {

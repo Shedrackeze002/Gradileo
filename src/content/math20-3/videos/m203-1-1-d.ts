@@ -70,14 +70,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which is steepest: a $10\\%$ grade, a 2/12 pitch, or a slope of $\\dfrac{1}{8}$?',
-          choices: ['the 2/12 pitch', 'the $10\\%$ grade', 'the slope of $\\dfrac{1}{8}$', 'They are all the same.'],
-          answer: 0,
+          choices: ['the $10\\%$ grade', 'the 2/12 pitch', 'the slope of $\\dfrac{1}{8}$', 'They are all the same.'],
+          answer: 1,
           working: 'As decimals: $0.10$, $2 \\div 12 \\approx 0.167$ and $1 \\div 8 = 0.125$. The 2/12 pitch has the largest slope.',
         },
       ],
       lines: [
         { say: 'Your turn. Which is steepest: a ten percent grade, a two-in-twelve pitch, or a slope of one eighth? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. As decimals, they are 0.10, about 0.167, and 0.125. The two-in-twelve pitch has the largest slope.', show: 'q.answer' },
+        { say: 'The answer is B. As decimals, they are 0.10, about 0.167, and 0.125. The two-in-twelve pitch has the largest slope.', show: 'q.answer' },
       ],
     },
     {

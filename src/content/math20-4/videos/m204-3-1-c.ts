@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Theo earns \\$20.00 per hour. Hours over $8$ in a day are paid at time-and-a-half. On Friday Theo worked $10$ hours. What is the gross pay for the day?',
-          choices: ['\\$220.00', '\\$300.00', '\\$200.00', '\\$240.00'],
-          answer: 0,
-          working: 'Regular: $8 \\times 20.00 = 160.00$. Overtime: $2 \\times 30.00 = 60.00$. Gross pay: $160.00 + 60.00 = 220.00$. B pays every hour at time-and-a-half, C forgets overtime, and D uses double time.',
+          choices: ['\\$240.00', '\\$300.00', '\\$200.00', '\\$220.00'],
+          answer: 3,
+          working: 'Regular: $8 \\times 20.00 = 160.00$. Overtime: $2 \\times 30.00 = 60.00$. Gross pay: $160.00 + 60.00 = 220.00$. B pays every hour at time-and-a-half, C forgets overtime, and A uses double time.',
         },
       ],
       lines: [
         { say: 'Your turn. Theo earns twenty dollars per hour. Hours over eight in a day are paid at time-and-a-half. On Friday, Theo worked ten hours. What is the gross pay for the day? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Eight regular hours at twenty dollars is 160 dollars. The time-and-a-half rate is thirty dollars, and two overtime hours earn sixty dollars. Together, 220 dollars. B pays every hour at time-and-a-half, C forgets the overtime, and D uses double time.', show: 'q.answer' },
+        { say: 'The answer is D. Eight regular hours at twenty dollars is 160 dollars. The time-and-a-half rate is thirty dollars, and two overtime hours earn sixty dollars. Together, 220 dollars. B pays every hour at time-and-a-half, C forgets the overtime, and A uses double time.', show: 'q.answer' },
       ],
     },
     {

@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A closed wedge is a triangular prism $10$ cm long. Its ends are right triangles with legs $6$ cm and $8$ cm and hypotenuse $10$ cm. What is its surface area?',
-          choices: ['$288\\ \\text{cm}^2$', '$240\\ \\text{cm}^2$', '$336\\ \\text{cm}^2$', '$264\\ \\text{cm}^2$'],
-          answer: 0,
+          choices: ['$264\\ \\text{cm}^2$', '$240\\ \\text{cm}^2$', '$336\\ \\text{cm}^2$', '$288\\ \\text{cm}^2$'],
+          answer: 3,
           working: 'Ends: $2 \\times \\tfrac12 \\times 6 \\times 8 = 48$. Rectangles: $(6 + 8 + 10) \\times 10 = 240$. $48 + 240 = 288\\ \\text{cm}^2$. B forgets the ends.',
         },
       ],
       lines: [
         { say: 'Your turn. A closed wedge is a triangular prism ten centimetres long. Its ends are right triangles with legs of six and eight centimetres, and a hypotenuse of ten. What is its surface area? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The two ends are forty-eight square centimetres. The three rectangles are six plus eight plus ten, times ten: 240. Together, 288. B forgets the ends.', show: 'q.answer' },
+        { say: 'The answer is D. The two ends are forty-eight square centimetres. The three rectangles are six plus eight plus ten, times ten: 240. Together, 288. B forgets the ends.', show: 'q.answer' },
       ],
     },
     {

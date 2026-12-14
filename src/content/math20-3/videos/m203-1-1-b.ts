@@ -95,14 +95,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In this example, a ramp may have a slope of at most $\\dfrac{1}{15}$. It must rise $40$ cm. What is the shortest run it can have?',
-          choices: ['$600$ cm', '$2.7$ cm', '$55$ cm', '$40$ cm'],
-          answer: 0,
-          working: '$\\text{run} = \\dfrac{\\text{rise}}{\\text{slope}} = 40 \\div \\dfrac{1}{15} = 40 \\times 15 = 600$ cm. B divides $40$ by $15$ instead.',
+          choices: ['$2.7$ cm', '$600$ cm', '$55$ cm', '$40$ cm'],
+          answer: 1,
+          working: '$\\text{run} = \\dfrac{\\text{rise}}{\\text{slope}} = 40 \\div \\dfrac{1}{15} = 40 \\times 15 = 600$ cm. A divides $40$ by $15$ instead.',
         },
       ],
       lines: [
         { say: 'Your turn. In this example, a ramp may have a slope of at most one fifteenth. It must rise forty centimetres. What is the shortest run it can have? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The run is the rise divided by the slope: forty divided by one fifteenth, which is forty times fifteen, 600 centimetres. B divides forty by fifteen instead.', show: 'q.answer' },
+        { say: 'The answer is B. The run is the rise divided by the slope: forty divided by one fifteenth, which is forty times fifteen, 600 centimetres. A divides forty by fifteen instead.', show: 'q.answer' },
       ],
     },
     {

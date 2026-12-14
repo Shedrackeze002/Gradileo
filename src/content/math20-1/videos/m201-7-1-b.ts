@@ -93,14 +93,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A hiker goes from an elevation of 1,200 m down to 950 m, then up to 1,400 m. What is the total vertical distance?',
-          choices: ['$700$ m', '$200$ m', '$2{,}350$ m', '$450$ m'],
-          answer: 0,
+          choices: ['$450$ m', '$200$ m', '$2{,}350$ m', '$700$ m'],
+          answer: 3,
           working: '$|950 - 1200| + |1400 - 950| = 250 + 450 = 700$ m.',
         },
       ],
       lines: [
         { say: 'Your turn. A hiker goes from an elevation of 1,200 metres down to 950 metres, then up to 1,400 metres. What is the total vertical distance? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The changes are 250 metres down, and 450 metres up, so the total is 700 metres. B is the net change, from 1,200 to 1,400.', show: 'q.answer' },
+        { say: 'The answer is D. The changes are 250 metres down, and 450 metres up, so the total is 700 metres. B is the net change, from 1,200 to 1,400.', show: 'q.answer' },
       ],
     },
     {

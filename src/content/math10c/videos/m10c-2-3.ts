@@ -106,14 +106,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In $\\triangle PQR$, $\\angle R = 90^\\circ$, $\\angle P = \\thc{50^\\circ}$ and $PQ = 10$. How long is $QR$, the side [[opp:opposite]] $\\angle P$?',
-          choices: ['$10\\sin 50^\\circ \\approx 7.66$', '$10\\cos 50^\\circ \\approx 6.43$', '$10\\tan 50^\\circ \\approx 11.92$', '$\\dfrac{10}{\\sin 50^\\circ} \\approx 13.05$'],
-          answer: 0,
+          choices: ['$\\dfrac{10}{\\sin 50^\\circ} \\approx 13.05$', '$10\\cos 50^\\circ \\approx 6.43$', '$10\\tan 50^\\circ \\approx 11.92$', '$10\\sin 50^\\circ \\approx 7.66$'],
+          answer: 3,
           working: '$PQ$ is the [[hyp:hypotenuse]] and $QR$ is [[opp:opposite]] $\\angle P$, so use sine: $QR = 10\\sin 50^\\circ \\approx 7.66$.',
         },
       ],
       lines: [
         { say: 'Your turn. In triangle P Q R, angle R is ninety degrees, angle P is fifty degrees, and P Q is ten. How long is Q R, the side opposite angle P? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. P Q is the hypotenuse, and Q R is opposite angle P, so we use sine. Q R equals ten times sine fifty degrees, which is about 7.66.', show: 'q.answer' },
+        { say: 'The answer is D. P Q is the hypotenuse, and Q R is opposite angle P, so we use sine. Q R equals ten times sine fifty degrees, which is about 7.66.', show: 'q.answer' },
       ],
     },
     {

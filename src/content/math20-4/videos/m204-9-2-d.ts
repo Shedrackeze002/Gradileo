@@ -57,14 +57,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A town wants to know if people want a new swimming pool. Which survey is **biased**?',
-          choices: ['asking only people at the old pool', 'asking every 10th name on the voters’ list', 'asking 500 people at random', 'asking people at many different places in town'],
-          answer: 0,
+          choices: ['asking people at many different places in town', 'asking every 10th name on the voters’ list', 'asking 500 people at random', 'asking only people at the old pool'],
+          answer: 3,
           working: 'People at the pool already swim, so they are likely to want a new one. The other surveys reach a fair mix of the town.',
         },
       ],
       lines: [
         { say: 'Your turn. A town wants to know if people want a new swimming pool. Which survey is biased? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. People at the old pool already swim, so they are likely to want a new pool. The other surveys reach a fair mix of people from the whole town.', show: 'q.answer' },
+        { say: 'The answer is D. People at the old pool already swim, so they are likely to want a new pool. The other surveys reach a fair mix of people from the whole town.', show: 'q.answer' },
       ],
     },
     {

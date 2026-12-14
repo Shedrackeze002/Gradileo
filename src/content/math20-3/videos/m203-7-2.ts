@@ -80,14 +80,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'An investment earns $9\\%$ per year, compounded annually. About how long will it take to double?',
-          choices: ['about $8$ years', 'about $800$ years', 'about $648$ years', 'about $63$ years'],
-          answer: 0,
+          choices: ['about $648$ years', 'about $800$ years', 'about $8$ years', 'about $63$ years'],
+          answer: 2,
           working: '$72 \\div 9 = 8$, so about $8$ years. B divides by $0.09$ instead of $9$.',
         },
       ],
       lines: [
         { say: 'Your turn. An investment earns nine percent per year, compounded annually. About how long will it take to double? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 72 divided by nine is eight, so about eight years. B divides by 0.09 instead of nine.', show: 'q.answer' },
+        { say: 'The answer is C. 72 divided by nine is eight, so about eight years. B divides by 0.09 instead of nine.', show: 'q.answer' },
       ],
     },
     {

@@ -88,14 +88,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What is the vertex of $y = x^2 + 4x - 1$?',
-          choices: ['$(-2, -5)$', '$(2, 11)$', '$(-4, -1)$', '$(-2, -13)$'],
-          answer: 0,
+          choices: ['$(-4, -1)$', '$(2, 11)$', '$(-2, -5)$', '$(-2, -13)$'],
+          answer: 2,
           working: '$x = -\\dfrac{4}{2(1)} = -2$, and $y = (-2)^2 + 4(-2) - 1 = 4 - 8 - 1 = -5$.',
         },
       ],
       lines: [
         { say: 'Your turn. What is the vertex of y equals x squared, plus four x, minus one? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x equals negative four, over two, which is negative two. Then y is four, minus eight, minus one: negative five. B gets the sign of x wrong, and C uses negative b over "a", without the two.', show: 'q.answer' },
+        { say: 'The answer is C. x equals negative four, over two, which is negative two. Then y is four, minus eight, minus one: negative five. B gets the sign of x wrong, and A uses negative b over "a", without the two.', show: 'q.answer' },
       ],
     },
     {

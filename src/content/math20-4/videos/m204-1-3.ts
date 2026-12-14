@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A crew has $15$ carpenters and $10$ labourers. What is the ratio of labourers to carpenters, in simplest form?',
-          choices: ['$2 : 3$', '$3 : 2$', '$10 : 15$', '$2 : 5$'],
-          answer: 0,
-          working: 'Labourers first: $10 : 15$. Both divide by $5$: $2 : 3$. B has the terms in the wrong order, and C is not in simplest form.',
+          choices: ['$3 : 2$', '$2 : 3$', '$10 : 15$', '$2 : 5$'],
+          answer: 1,
+          working: 'Labourers first: $10 : 15$. Both divide by $5$: $2 : 3$. A has the terms in the wrong order, and C is not in simplest form.',
         },
       ],
       lines: [
         { say: 'Your turn. A crew has fifteen carpenters and ten labourers. What is the ratio of labourers to carpenters, in simplest form? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Labourers come first: ten to fifteen. Both divide by five, which gives two to three. B has the terms in the wrong order, and C is not in simplest form.', show: 'q.answer' },
+        { say: 'The answer is B. Labourers come first: ten to fifteen. Both divide by five, which gives two to three. A has the terms in the wrong order, and C is not in simplest form.', show: 'q.answer' },
       ],
     },
     {

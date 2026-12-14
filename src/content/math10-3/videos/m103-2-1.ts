@@ -75,14 +75,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A shift runs from 9:30 a.m. to 5:00 p.m. with a 30-minute unpaid break, at \\$16.80 per hour. What is the gross pay?',
-          choices: ['\\$117.60', '\\$126.00', '\\$114.24', '\\$134.40'],
-          answer: 0,
+          choices: ['\\$114.24', '\\$126.00', '\\$117.60', '\\$134.40'],
+          answer: 2,
           working: '9:30 a.m. to 5:00 p.m. is 7 h 30 min. Minus 30 min: 7 h. Then $7 \\times 16.80 = 117.60$ dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. A shift runs from nine thirty a.m. to five p.m., with a thirty-minute unpaid break, at sixteen eighty an hour. What is the gross pay? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Nine thirty to five is seven hours thirty minutes. Take off the break: seven hours. Seven times sixteen eighty is 117 dollars sixty. B forgets to take off the break.', show: 'q.answer' },
+        { say: 'The answer is C. Nine thirty to five is seven hours thirty minutes. Take off the break: seven hours. Seven times sixteen eighty is 117 dollars sixty. B forgets to take off the break.', show: 'q.answer' },
       ],
     },
     {

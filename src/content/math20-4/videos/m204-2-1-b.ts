@@ -74,14 +74,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A $400$ g jar of peanut butter costs \\$3.20. What is the price per $100$ g?',
-          choices: ['\\$0.80', '\\$0.008', '\\$1.25', '\\$12.80'],
-          answer: 0,
-          working: '$400 \\div 100 = 4$ groups, and $3.20 \\div 4 = 0.80$. B divides by $400$ instead of $4$, and C divides the wrong way.',
+          choices: ['\\$1.25', '\\$0.008', '\\$0.80', '\\$12.80'],
+          answer: 2,
+          working: '$400 \\div 100 = 4$ groups, and $3.20 \\div 4 = 0.80$. B divides by $400$ instead of $4$, and A divides the wrong way.',
         },
       ],
       lines: [
         { say: 'Your turn. A 400-gram jar of peanut butter costs three dollars twenty. What is the price per 100 grams? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 400 grams is four groups of 100 grams, and 3.20 divided by four is eighty cents. B divides by 400 instead of four, and C divides the wrong way.', show: 'q.answer' },
+        { say: 'The answer is C. 400 grams is four groups of 100 grams, and 3.20 divided by four is eighty cents. B divides by 400 instead of four, and A divides the wrong way.', show: 'q.answer' },
       ],
     },
     {

@@ -71,14 +71,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Write $\\dfrac{2}{5}$ as a percent.',
-          choices: ['$40\\%$', '$25\\%$', '$2.5\\%$', '$20\\%$'],
-          answer: 0,
+          choices: ['$25\\%$', '$40\\%$', '$2.5\\%$', '$20\\%$'],
+          answer: 1,
           working: '$5 \\times 20 = 100$, so $\\dfrac{2}{5} = \\dfrac{40}{100} = 40\\%$.',
         },
       ],
       lines: [
         { say: 'Your turn. Write two fifths as a percent. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Five times twenty is 100, so two fifths is forty out of 100: forty percent. B writes the digits as a percent.', show: 'q.answer' },
+        { say: 'The answer is B. Five times twenty is 100, so two fifths is forty out of 100: forty percent. A writes the digits as a percent.', show: 'q.answer' },
       ],
     },
     {

@@ -88,14 +88,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What is the prime factorization of $84$?',
-          choices: ['$2^2 \\times 3 \\times 7$', '$2 \\times 42$', '$4 \\times 21$', '$2^2 \\times 21$'],
-          answer: 0,
+          choices: ['$2 \\times 42$', '$2^2 \\times 3 \\times 7$', '$4 \\times 21$', '$2^2 \\times 21$'],
+          answer: 1,
           working: '$84 = 2 \\times 42 = 2 \\times 2 \\times 21 = 2^2 \\times 3 \\times 7$.',
         },
       ],
       lines: [
         { say: 'Your turn. What is the prime factorization of 84? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 84 is two times 42, 42 is two times 21, and 21 is three times seven. The other choices still have composite factors, like 42, four or 21.', show: 'q.answer' },
+        { say: 'The answer is B. 84 is two times 42, 42 is two times 21, and 21 is three times seven. The other choices still have composite factors, like 42, four or 21.', show: 'q.answer' },
       ],
     },
     {

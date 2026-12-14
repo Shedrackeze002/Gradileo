@@ -86,14 +86,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $\\sqrt{x + 1} = x - 1$.',
-          choices: ['$x = 3$', '$x = 0$ or $x = 3$', '$x = 0$', 'No solution'],
-          answer: 0,
+          choices: ['$x = 0$', '$x = 0$ or $x = 3$', '$x = 3$', 'No solution'],
+          answer: 2,
           working: 'Squaring gives $x + 1 = x^2 - 2x + 1$, so $x^2 - 3x = 0$ and $x = 0$ or $x = 3$. Check: $x = 0$ gives $1 \\ne -1$, so it is extraneous; $x = 3$ gives $2 = 2$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve root x plus one equals x minus one. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Squaring gives x squared minus three x equals zero, so x is zero, or three. Check zero: the left side is one, and the right side is negative one, so zero is extraneous. Three gives two equals two. B forgets to check.', show: 'q.answer' },
+        { say: 'The answer is C. Squaring gives x squared minus three x equals zero, so x is zero, or three. Check zero: the left side is one, and the right side is negative one, so zero is extraneous. Three gives two equals two. B forgets to check.', show: 'q.answer' },
       ],
     },
     {

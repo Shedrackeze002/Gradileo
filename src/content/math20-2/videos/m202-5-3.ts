@@ -78,14 +78,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Battery lives have $\\mu = 50$ h and $\\sigma = 4$ h. What is the z-score of a battery that lasts $44$ h?',
-          choices: ['$-1.5$', '$1.5$', '$-6$', '$-0.67$'],
-          answer: 0,
+          choices: ['$-6$', '$1.5$', '$-1.5$', '$-0.67$'],
+          answer: 2,
           working: '$z = \\dfrac{44 - 50}{4} = \\dfrac{-6}{4} = -1.5$. It is below the mean, so the z-score is negative.',
         },
       ],
       lines: [
         { say: 'Your turn. Battery lives have a mean of fifty hours, and a standard deviation of four hours. What is the z-score of a battery that lasts forty-four hours? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Forty-four minus fifty is negative six, and negative six over four is negative 1.5. The battery is below the mean, so its z-score is negative.', show: 'q.answer' },
+        { say: 'The answer is C. Forty-four minus fifty is negative six, and negative six over four is negative 1.5. The battery is below the mean, so its z-score is negative.', show: 'q.answer' },
       ],
     },
     {

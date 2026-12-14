@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: '\\$4,000 earns $3\\%$ per year, compounded annually. Use the Rule of 72 to estimate its value in $48$ years.',
-          choices: ['about \\$16,000', 'about \\$8,000', 'about \\$12,000', 'about \\$32,000'],
-          answer: 0,
+          choices: ['about \\$12,000', 'about \\$8,000', 'about \\$16,000', 'about \\$32,000'],
+          answer: 2,
           working: 'Doubling time: $72 \\div 3 = 24$ years, so $48 \\div 24 = 2$ doublings: \\$4,000 to \\$8,000 to \\$16,000. B doubles only once.',
         },
       ],
       lines: [
         { say: 'Your turn. 4,000 dollars earns three percent per year, compounded annually. Use the Rule of 72 to estimate its value in 48 years. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The doubling time is 72 divided by three, 24 years, so 48 years is two doublings: 4,000 becomes 8,000, then 16,000. B doubles only once.', show: 'q.answer' },
+        { say: 'The answer is C. The doubling time is 72 divided by three, 24 years, so 48 years is two doublings: 4,000 becomes 8,000, then 16,000. B doubles only once.', show: 'q.answer' },
       ],
     },
     {

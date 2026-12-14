@@ -83,14 +83,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which is greater, $5\\sqrt{2}$ or $3\\sqrt{6}$?',
-          choices: ['$3\\sqrt{6}$', '$5\\sqrt{2}$', 'They are equal.', 'It cannot be decided without a calculator.'],
-          answer: 0,
+          choices: ['They are equal.', '$5\\sqrt{2}$', '$3\\sqrt{6}$', 'It cannot be decided without a calculator.'],
+          answer: 2,
           working: '$5\\sqrt{2} = \\sqrt{50}$ and $3\\sqrt{6} = \\sqrt{54}$. Since $54 > 50$, $3\\sqrt{6}$ is greater.',
         },
       ],
       lines: [
         { say: 'Your turn. Which is greater, five root two, or three root six? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Five root two is root fifty, and three root six is root fifty-four. Fifty-four is greater than fifty, so three root six is greater, even though its coefficient is smaller.', show: 'q.answer' },
+        { say: 'The answer is C. Five root two is root fifty, and three root six is root fifty-four. Fifty-four is greater than fifty, so three root six is greater, even though its coefficient is smaller.', show: 'q.answer' },
       ],
     },
     {

@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A conveyor belt moves at $15$ m/s. What is its speed in km/h?',
-          choices: ['$54$ km/h', '$4.17$ km/h', '$0.25$ km/h', '$900$ km/h'],
-          answer: 0,
+          choices: ['$900$ km/h', '$4.17$ km/h', '$0.25$ km/h', '$54$ km/h'],
+          answer: 3,
           working: '$\\dfrac{15\\text{ m}}{1\\text{ s}} \\times \\dfrac{1\\text{ km}}{1000\\text{ m}} \\times \\dfrac{3600\\text{ s}}{1\\text{ h}} = \\dfrac{15 \\times 3600}{1000} = 54$ km/h.',
         },
       ],
       lines: [
         { say: 'Your turn. A conveyor belt moves at fifteen metres per second. What is its speed in kilometres per hour? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Multiply by one kilometre over 1,000 metres, and by 3,600 seconds over one hour. Fifteen times 3,600, over 1,000, is fifty-four kilometres per hour.', show: 'q.answer' },
+        { say: 'The answer is D. Multiply by one kilometre over 1,000 metres, and by 3,600 seconds over one hour. Fifteen times 3,600, over 1,000, is fifty-four kilometres per hour.', show: 'q.answer' },
       ],
     },
     {

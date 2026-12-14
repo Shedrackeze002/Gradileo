@@ -86,14 +86,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A square pyramid has a base of $6\\text{ cm}$ and a height of $4\\text{ cm}$. What is its slant height?',
-          choices: ['$5\\text{ cm}$', '$7.2\\text{ cm}$', '$4\\text{ cm}$', '$2.6\\text{ cm}$'],
-          answer: 0,
+          choices: ['$4\\text{ cm}$', '$7.2\\text{ cm}$', '$5\\text{ cm}$', '$2.6\\text{ cm}$'],
+          answer: 2,
           working: 'Half the base is $3$, so $s = \\sqrt{4^2 + 3^2} = \\sqrt{25} = 5\\text{ cm}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A square pyramid has a base of six centimetres and a height of four centimetres. What is its slant height? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Half the base is three, so s is the square root of four squared plus three squared: the square root of 25, which is five centimetres. B uses the whole base instead of half.', show: 'q.answer' },
+        { say: 'The answer is C. Half the base is three, so s is the square root of four squared plus three squared: the square root of 25, which is five centimetres. B uses the whole base instead of half.', show: 'q.answer' },
       ],
     },
     {

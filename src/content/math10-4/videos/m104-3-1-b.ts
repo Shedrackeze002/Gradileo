@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A total is \\$7.38. You pay with a \\$10 bill by card. What is your change?',
-          choices: ['\\$2.62', '\\$2.60', '\\$3.62', '\\$2.72'],
-          answer: 0,
+          choices: ['\\$2.72', '\\$2.60', '\\$3.62', '\\$2.62'],
+          answer: 3,
           working: 'Card payments are not rounded: $10.00 - 7.38 = 2.62$.',
         },
       ],
       lines: [
         { say: 'Your turn. A total is 7 dollars 38, and you pay ten dollars by card. What is your change? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Card payments are not rounded, so the change is ten minus 7.38: 2 dollars 62. B rounds the total, which only happens with cash.', show: 'q.answer' },
+        { say: 'The answer is D. Card payments are not rounded, so the change is ten minus 7.38: 2 dollars 62. B rounds the total, which only happens with cash.', show: 'q.answer' },
       ],
     },
     {

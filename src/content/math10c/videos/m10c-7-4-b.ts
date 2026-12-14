@@ -76,14 +76,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A gym charges a joining fee plus a monthly fee. Three months cost \\$140 and seven months cost \\$260. What is the joining fee?',
-          choices: ['\\$50', '\\$30', '\\$140', '\\$20'],
-          answer: 0,
+          choices: ['\\$140', '\\$30', '\\$50', '\\$20'],
+          answer: 2,
           working: 'Rate: $\\dfrac{260 - 140}{7 - 3} = 30$ dollars per month. Then $140 = 30(3) + b$, so $b = 50$.',
         },
       ],
       lines: [
         { say: 'Your turn. A gym charges a joining fee plus a monthly fee. Three months cost 140 dollars, and seven months cost 260 dollars. What is the joining fee? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The rate is 260 minus 140, over seven minus three: 120 over four, which is thirty dollars a month. Then 140 equals thirty times three, plus b, so b is fifty. B is the monthly rate.', show: 'q.answer' },
+        { say: 'The answer is C. The rate is 260 minus 140, over seven minus three: 120 over four, which is thirty dollars a month. Then 140 equals thirty times three, plus b, so b is fifty. B is the monthly rate.', show: 'q.answer' },
       ],
     },
     {

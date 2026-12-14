@@ -96,14 +96,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Triangles in a row are made of toothpicks. Figure $1$ uses $3$ toothpicks, figure $2$ uses $5$ and figure $3$ uses $7$. How many does figure $15$ use?',
-          choices: ['$31$', '$45$', '$30$', '$33$'],
-          answer: 0,
+          choices: ['$30$', '$45$', '$31$', '$33$'],
+          answer: 2,
           working: 'Each figure adds $2$. From figure $1$ to figure $15$ there are $14$ steps: $3 + 14 \\times 2 = 31$. B counts $15$ separate triangles.',
         },
       ],
       lines: [
         { say: 'Your turn. Triangles in a row are made of toothpicks. Figure one uses three toothpicks, figure two uses five, and figure three uses seven. How many does figure fifteen use? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Each figure adds two. From figure one to figure fifteen, there are fourteen steps, so three plus fourteen times two is 31. B counts fifteen separate triangles.', show: 'q.answer' },
+        { say: 'The answer is C. Each figure adds two. From figure one to figure fifteen, there are fourteen steps, so three plus fourteen times two is 31. B counts fifteen separate triangles.', show: 'q.answer' },
       ],
     },
     {

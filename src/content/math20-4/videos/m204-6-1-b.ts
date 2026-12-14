@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A roll of fabric is $4$ yd long. How many feet is that?',
-          choices: ['$12$ ft', '$48$ ft', '$1.33$ ft', '$400$ ft'],
-          answer: 0,
-          working: '$1$ yd $= 3$ ft. Feet are smaller, so multiply: $4 \\times 3 = 12$ ft. B uses $12$, C divides, and D uses $100$.',
+          choices: ['$48$ ft', '$12$ ft', '$1.33$ ft', '$400$ ft'],
+          answer: 1,
+          working: '$1$ yd $= 3$ ft. Feet are smaller, so multiply: $4 \\times 3 = 12$ ft. A uses $12$, C divides, and D uses $100$.',
         },
       ],
       lines: [
         { say: 'Your turn. A roll of fabric is four yards long. How many feet is that? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. One yard is three feet, and feet are smaller, so multiply: four times three is twelve feet. B uses twelve, the inches in a foot, C divides, and D uses 100.', show: 'q.answer' },
+        { say: 'The answer is B. One yard is three feet, and feet are smaller, so multiply: four times three is twelve feet. A uses twelve, the inches in a foot, C divides, and D uses 100.', show: 'q.answer' },
       ],
     },
     {

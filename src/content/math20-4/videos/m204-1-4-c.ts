@@ -74,14 +74,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'The price of gas drops from \\$1.50 to \\$1.20 per litre. What is the percent decrease?',
-          choices: ['$20\\%$', '$25\\%$', '$30\\%$', '$80\\%$'],
-          answer: 0,
+          choices: ['$30\\%$', '$25\\%$', '$20\\%$', '$80\\%$'],
+          answer: 2,
           working: 'Change: $1.50 - 1.20 = 0.30$. Divide by the original: $0.30 \\div 1.50 = 0.2$, which is $20\\%$. B divides by the new price.',
         },
       ],
       lines: [
         { say: 'Your turn. The price of gas drops from one dollar fifty to one dollar twenty per litre. What is the percent decrease? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The change is thirty cents, and thirty cents divided by the original one dollar fifty is 0.2, which is twenty percent. B divides by the new price.', show: 'q.answer' },
+        { say: 'The answer is C. The change is thirty cents, and thirty cents divided by the original one dollar fifty is 0.2, which is twenty percent. B divides by the new price.', show: 'q.answer' },
       ],
     },
     {

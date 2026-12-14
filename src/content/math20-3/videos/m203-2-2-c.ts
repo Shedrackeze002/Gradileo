@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A cone has a radius of $6$ cm and a height of $8$ cm. What is its slant height?',
-          choices: ['$10$ cm', '$14$ cm', '$5.3$ cm', '$100$ cm'],
-          answer: 0,
-          working: '$s = \\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$ cm. B adds the lengths, and D forgets the square root.',
+          choices: ['$14$ cm', '$10$ cm', '$5.3$ cm', '$100$ cm'],
+          answer: 1,
+          working: '$s = \\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$ cm. A adds the lengths, and D forgets the square root.',
         },
       ],
       lines: [
         { say: 'Your turn. A cone has a radius of six centimetres and a height of eight. What is its slant height? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The square root of eight squared plus six squared is the square root of 100, which is ten centimetres. B just adds the lengths, and D forgets the square root.', show: 'q.answer' },
+        { say: 'The answer is B. The square root of eight squared plus six squared is the square root of 100, which is ten centimetres. A just adds the lengths, and D forgets the square root.', show: 'q.answer' },
       ],
     },
     {

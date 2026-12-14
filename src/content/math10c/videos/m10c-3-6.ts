@@ -84,14 +84,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Evaluate $32^{\\frac35}$.',
-          choices: ['$8$', '$19.2$', '$\\tfrac{1}{8}$', '$96$'],
-          answer: 0,
+          choices: ['$96$', '$19.2$', '$\\tfrac{1}{8}$', '$8$'],
+          answer: 3,
           working: '$32^{\\frac35} = \\left(\\sqrt[5]{32}\\right)^3 = 2^3 = 8$.',
         },
       ],
       lines: [
         { say: 'Your turn. Evaluate 32 to the three fifths. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The fifth root of 32 is two, and two cubed is eight. B multiplies 32 by three fifths, and C would need a negative exponent.', show: 'q.answer' },
+        { say: 'The answer is D. The fifth root of 32 is two, and two cubed is eight. B multiplies 32 by three fifths, and C would need a negative exponent.', show: 'q.answer' },
       ],
     },
     {

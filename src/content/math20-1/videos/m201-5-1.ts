@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Write $\\sqrt{72}$ in simplest form.',
-          choices: ['$6\\sqrt{2}$', '$2\\sqrt{18}$', '$3\\sqrt{8}$', '$36\\sqrt{2}$'],
-          answer: 0,
+          choices: ['$2\\sqrt{18}$', '$6\\sqrt{2}$', '$3\\sqrt{8}$', '$36\\sqrt{2}$'],
+          answer: 1,
           working: 'The largest perfect square dividing $72$ is $36$: $\\sqrt{72} = \\sqrt{36}\\,\\sqrt{2} = 6\\sqrt{2}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Write root seventy-two in simplest form. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The largest perfect square that divides seventy-two is thirty-six, so root seventy-two is six root two. B and C are equal to it, but eighteen and eight still contain perfect squares. D forgets to take the square root of thirty-six.', show: 'q.answer' },
+        { say: 'The answer is B. The largest perfect square that divides seventy-two is thirty-six, so root seventy-two is six root two. A and C are equal to it, but eighteen and eight still contain perfect squares. D forgets to take the square root of thirty-six.', show: 'q.answer' },
       ],
     },
     {

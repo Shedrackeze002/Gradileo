@@ -75,14 +75,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which temperature is the coldest?',
-          choices: ['$-12^\\circ\\text{C}$', '$-3^\\circ\\text{C}$', '$0^\\circ\\text{C}$', '$5^\\circ\\text{C}$'],
-          answer: 0,
+          choices: ['$-3^\\circ\\text{C}$', '$-12^\\circ\\text{C}$', '$0^\\circ\\text{C}$', '$5^\\circ\\text{C}$'],
+          answer: 1,
           working: '$-12$ is farthest left on a number line, so it is the least, and the coldest.',
         },
       ],
       lines: [
         { say: 'Your turn. Which temperature is the coldest? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A, negative twelve degrees. It is farthest left on a number line, so it is the least. B is closer to zero, so it is warmer.', show: 'q.answer' },
+        { say: 'The answer is B, negative twelve degrees. It is farthest left on a number line, so it is the least. A is closer to zero, so it is warmer.', show: 'q.answer' },
       ],
     },
     {

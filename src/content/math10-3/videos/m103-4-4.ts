@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'How many $60\\text{ cm}$ pieces can be cut from a $4\\text{ m}$ rod, ignoring the kerf?',
-          choices: ['$6$ pieces', '$7$ pieces', '$6.67$ pieces', '$66$ pieces'],
-          answer: 0,
+          choices: ['$7$ pieces', '$6$ pieces', '$6.67$ pieces', '$66$ pieces'],
+          answer: 1,
           working: '$400 \\div 60 \\approx 6.67$. Round down: $6$ whole pieces, with $40\\text{ cm}$ left over.',
         },
       ],
       lines: [
         { say: 'Your turn. How many sixty-centimetre pieces can be cut from a four-metre rod, ignoring the kerf? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Four metres is 400 centimetres, and 400 divided by sixty is about 6.67. Round down: six whole pieces, with forty centimetres left over. B rounds up.', show: 'q.answer' },
+        { say: 'The answer is B. Four metres is 400 centimetres, and 400 divided by sixty is about 6.67. Round down: six whole pieces, with forty centimetres left over. A rounds up.', show: 'q.answer' },
       ],
     },
     {

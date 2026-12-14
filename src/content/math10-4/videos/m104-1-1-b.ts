@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Round $7{,}952$ to the nearest hundred.',
-          choices: ['$8{,}000$', '$7{,}900$', '$7{,}950$', '$7{,}000$'],
-          answer: 0,
+          choices: ['$7{,}900$', '$8{,}000$', '$7{,}950$', '$7{,}000$'],
+          answer: 1,
           working: 'The hundreds digit is $9$ and the digit to its right is $5$, so round up. One more hundred than $7{,}900$ is $8{,}000$.',
         },
       ],
       lines: [
         { say: 'Your turn. Round 7,952 to the nearest hundred. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The hundreds digit is nine, and the digit to its right is five, so round up. One more hundred than 7,900 is 8,000. B rounds down, and C rounds to the nearest ten.', show: 'q.answer' },
+        { say: 'The answer is B. The hundreds digit is nine, and the digit to its right is five, so round up. One more hundred than 7,900 is 8,000. A rounds down, and C rounds to the nearest ten.', show: 'q.answer' },
       ],
     },
     {

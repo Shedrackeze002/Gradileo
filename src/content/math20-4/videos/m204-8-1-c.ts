@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A deck plan uses a scale of $1 : 40$. The deck is $9$ cm long on the plan. How long is the real deck, in metres?',
-          choices: ['$3.6$ m', '$360$ m', '$0.225$ m', '$36$ m'],
-          answer: 0,
+          choices: ['$36$ m', '$360$ m', '$0.225$ m', '$3.6$ m'],
+          answer: 3,
           working: '$9 \\times 40 = 360$ cm, and $360 \\div 100 = 3.6$ m. B forgets to change centimetres to metres, and C divides.',
         },
       ],
       lines: [
         { say: 'Your turn. A deck plan uses a scale of one to forty. The deck is nine centimetres long on the plan. How long is the real deck, in metres? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Nine times forty is 360 centimetres, and 360 divided by 100 is 3.6 metres. B forgets to change centimetres to metres, and C divides by the scale.', show: 'q.answer' },
+        { say: 'The answer is D. Nine times forty is 360 centimetres, and 360 divided by 100 is 3.6 metres. B forgets to change centimetres to metres, and C divides by the scale.', show: 'q.answer' },
       ],
     },
     {

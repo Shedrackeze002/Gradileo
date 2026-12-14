@@ -74,14 +74,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A $1.5\\text{ L}$ bottle of dish soap costs \\$6.30. What is the unit price per $100\\text{ mL}$?',
-          choices: ['\\$0.42', '\\$4.20', '\\$0.24', '\\$2.38'],
-          answer: 0,
+          choices: ['\\$0.24', '\\$4.20', '\\$0.42', '\\$2.38'],
+          answer: 2,
           working: '$1.5\\text{ L} = 1500\\text{ mL}$, which is $15$ groups of $100\\text{ mL}$. Then $6.30 \\div 15 = 0.42$ dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. A 1.5-litre bottle of dish soap costs six dollars thirty. What is the unit price per hundred millilitres? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 1.5 litres is 1,500 millilitres, which is fifteen groups of a hundred millilitres. Six thirty divided by fifteen is 42 cents. B is the price per litre.', show: 'q.answer' },
+        { say: 'The answer is C. 1.5 litres is 1,500 millilitres, which is fifteen groups of a hundred millilitres. Six thirty divided by fifteen is 42 cents. B is the price per litre.', show: 'q.answer' },
       ],
     },
     {

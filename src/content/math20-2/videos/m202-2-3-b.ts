@@ -97,14 +97,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Each interior angle of a regular polygon measures $140^\\circ$. How many sides does it have?',
-          choices: ['$9$', '$8$', '$10$', '$7$'],
-          answer: 0,
+          choices: ['$7$', '$8$', '$10$', '$9$'],
+          answer: 3,
           working: 'Each exterior angle is $180^\\circ - 140^\\circ = 40^\\circ$, so $n = 360^\\circ \\div 40^\\circ = 9$.',
         },
       ],
       lines: [
         { say: 'Your turn. Each interior angle of a regular polygon measures 140 degrees. How many sides does it have? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Each exterior angle is 180 minus 140, which is forty degrees, and 360 divided by forty is nine. So the polygon has nine sides.', show: 'q.answer' },
+        { say: 'The answer is D. Each exterior angle is 180 minus 140, which is forty degrees, and 360 divided by forty is nine. So the polygon has nine sides.', show: 'q.answer' },
       ],
     },
     {

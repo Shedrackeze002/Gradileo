@@ -71,14 +71,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A statement balance is \\$820.00. A cheque for \\$120.00 is outstanding, and a deposit of \\$200.00 is not on the statement. What is the adjusted statement balance?',
-          choices: ['\\$900.00', '\\$740.00', '\\$1,140.00', '\\$500.00'],
-          answer: 0,
-          working: '$820.00 + 200.00 - 120.00 = 900.00$. B subtracts the deposit and adds the cheque.',
+          choices: ['\\$740.00', '\\$900.00', '\\$1,140.00', '\\$500.00'],
+          answer: 1,
+          working: '$820.00 + 200.00 - 120.00 = 900.00$. A subtracts the deposit and adds the cheque.',
         },
       ],
       lines: [
         { say: 'Your turn. A statement balance is 820 dollars. A cheque for 120 dollars is outstanding, and a deposit of 200 dollars is not on the statement. What is the adjusted statement balance? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Add the deposit, and subtract the outstanding cheque: 820 plus 200, minus 120, is 900 dollars. B subtracts the deposit and adds the cheque.', show: 'q.answer' },
+        { say: 'The answer is B. Add the deposit, and subtract the outstanding cheque: 820 plus 200, minus 120, is 900 dollars. A subtracts the deposit and adds the cheque.', show: 'q.answer' },
       ],
     },
     {

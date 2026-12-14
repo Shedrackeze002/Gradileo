@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In Kai’s $120$ rolls, a $5$ came up $17$ times. The prediction was $20$. How does the real result compare?',
-          choices: ['$3$ fewer than predicted', '$3$ more than predicted', '$17$ fewer than predicted', 'exactly as predicted'],
-          answer: 0,
+          choices: ['exactly as predicted', '$3$ more than predicted', '$17$ fewer than predicted', '$3$ fewer than predicted'],
+          answer: 3,
           working: '$20 - 17 = 3$, so $3$ fewer than predicted. That is normal for $120$ rolls.',
         },
       ],
       lines: [
         { say: 'Your turn. In Kai’s 120 rolls, a five came up seventeen times. The prediction was twenty. How does the real result compare? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Twenty minus seventeen is three, so three fewer than predicted. That is normal for 120 rolls: close, but not exact.', show: 'q.answer' },
+        { say: 'The answer is D. Twenty minus seventeen is three, so three fewer than predicted. That is normal for 120 rolls: close, but not exact.', show: 'q.answer' },
       ],
     },
     {

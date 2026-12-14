@@ -81,14 +81,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Players take $1$, $2$ or $3$ counters, and whoever takes the last counter wins. There are $15$ counters, and it is your turn. How many should you take?',
-          choices: ['$3$', '$1$', '$2$', 'It does not matter.'],
-          answer: 0,
+          choices: ['$2$', '$1$', '$3$', 'It does not matter.'],
+          answer: 2,
           working: 'Leave a multiple of $4$: $15 - 3 = 12$. Taking $1$ leaves $14$, and taking $2$ leaves $13$, neither a multiple of $4$.',
         },
       ],
       lines: [
         { say: 'Your turn. Players take one, two or three counters, and whoever takes the last counter wins. There are fifteen counters, and it is your turn. How many should you take? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. You want to leave a multiple of four, and fifteen minus three is twelve. Taking one or two leaves fourteen or thirteen, which hands your opponent the advantage.', show: 'q.answer' },
+        { say: 'The answer is C. You want to leave a multiple of four, and fifteen minus three is twelve. Taking one or two leaves fourteen or thirteen, which hands your opponent the advantage.', show: 'q.answer' },
       ],
     },
     {

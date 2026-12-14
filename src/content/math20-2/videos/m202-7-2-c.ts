@@ -70,14 +70,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'How many real roots does $4x^2 - 12x + 9 = 0$ have?',
-          choices: ['One', 'Two', 'None', 'It cannot be told without graphing.'],
-          answer: 0,
+          choices: ['None', 'Two', 'One', 'It cannot be told without graphing.'],
+          answer: 2,
           working: '$b^2 - 4ac = 144 - 4(4)(9) = 144 - 144 = 0$, so there is one real root. Indeed $4x^2 - 12x + 9 = (2x - 3)^2$.',
         },
       ],
       lines: [
         { say: 'Your turn. How many real roots does four x squared, minus twelve x, plus nine, equals zero, have? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. b squared minus four "a" c is 144 minus 144, which is zero, so there is exactly one real root. In fact, the expression is two x minus three, all squared.', show: 'q.answer' },
+        { say: 'The answer is C. b squared minus four "a" c is 144 minus 144, which is zero, so there is exactly one real root. In fact, the expression is two x minus three, all squared.', show: 'q.answer' },
       ],
     },
     {

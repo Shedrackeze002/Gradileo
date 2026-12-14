@@ -59,14 +59,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve the system $y = x + 2$ and $2x + y = 11$.',
-          choices: ['$(3, 5)$', '$(5, 3)$', '$(3, 1)$', '$(2, 4)$'],
-          answer: 0,
+          choices: ['$(3, 1)$', '$(5, 3)$', '$(3, 5)$', '$(2, 4)$'],
+          answer: 2,
           working: '$2x + (x + 2) = 11$, so $3x = 9$ and $x = 3$. Then $y = 3 + 2 = 5$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve y equals x plus two, and two x plus y equals eleven. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Substitute x plus two for y: two x plus x plus two equals eleven, so three x equals nine, and x is three. Then y is three plus two, which is five. B swaps the coordinates.', show: 'q.answer' },
+        { say: 'The answer is C. Substitute x plus two for y: two x plus x plus two equals eleven, so three x equals nine, and x is three. Then y is three plus two, which is five. B swaps the coordinates.', show: 'q.answer' },
       ],
     },
     {

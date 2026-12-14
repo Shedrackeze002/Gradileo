@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Using the table (bank buys euros at $1.4870$ CAD, sells at $1.5810$ CAD), what does it cost to buy €250?',
-          choices: ['\\$395.25', '\\$371.75', '\\$158.13', '\\$250.00'],
-          answer: 0,
+          choices: ['\\$158.13', '\\$371.75', '\\$395.25', '\\$250.00'],
+          answer: 2,
           working: 'You are buying euros, so the bank is selling: $250 \\times 1.5810 = 395.25$ dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. Using the table, what does it cost to buy 250 euros? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. You are buying euros, so the bank is selling: use the sell rate. 250 times 1.5810 is 395 dollars and 25 cents. B uses the buy rate.', show: 'q.answer' },
+        { say: 'The answer is C. You are buying euros, so the bank is selling: use the sell rate. 250 times 1.5810 is 395 dollars and 25 cents. B uses the buy rate.', show: 'q.answer' },
       ],
     },
     {

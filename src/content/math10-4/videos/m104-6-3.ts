@@ -59,14 +59,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A shift runs from 9:30 a.m. to 5:00 p.m. How long is it?',
-          choices: ['7 h 30 min', '8 h 30 min', '4 h 30 min', '7 h 70 min'],
-          answer: 0,
+          choices: ['4 h 30 min', '8 h 30 min', '7 h 30 min', '7 h 70 min'],
+          answer: 2,
           working: '9:30 to 10:00 is 30 min, 10:00 a.m. to 5:00 p.m. is 7 h. Total: 7 h 30 min.',
         },
       ],
       lines: [
         { say: 'Your turn. A shift runs from nine thirty in the morning to five in the afternoon. How long is it? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Nine thirty to ten is thirty minutes, and ten in the morning to five in the afternoon is seven hours. Altogether, seven hours and thirty minutes.', show: 'q.answer' },
+        { say: 'The answer is C. Nine thirty to ten is thirty minutes, and ten in the morning to five in the afternoon is seven hours. Altogether, seven hours and thirty minutes.', show: 'q.answer' },
       ],
     },
     {

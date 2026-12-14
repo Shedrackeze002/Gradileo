@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A plumber charges \\$150 for a $2$ h job and \\$255 for a $3.5$ h job. What is the rate of change, and what does it mean?',
-          choices: ['\\$70 per hour: each extra hour adds \\$70', '\\$75 per hour: the plumber earns \\$75 per job', '\\$105 per hour: each hour adds \\$105', '\\$0.014 per hour'],
-          answer: 0,
-          working: '$\\dfrac{255 - 150}{3.5 - 2} = \\dfrac{105}{1.5} = 70$ dollars per hour. C forgets to divide by the change in time.',
+          choices: ['\\$105 per hour: each hour adds \\$105', '\\$75 per hour: the plumber earns \\$75 per job', '\\$70 per hour: each extra hour adds \\$70', '\\$0.014 per hour'],
+          answer: 2,
+          working: '$\\dfrac{255 - 150}{3.5 - 2} = \\dfrac{105}{1.5} = 70$ dollars per hour. A forgets to divide by the change in time.',
         },
       ],
       lines: [
         { say: 'Your turn. A plumber charges 150 dollars for a two-hour job, and 255 dollars for a 3.5-hour job. What is the rate of change, and what does it mean? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 255 minus 150 is 105 dollars, over 1.5 hours, which is seventy dollars per hour. Each extra hour adds seventy dollars to the bill. C forgets to divide by the change in time.', show: 'q.answer' },
+        { say: 'The answer is C. 255 minus 150 is 105 dollars, over 1.5 hours, which is seventy dollars per hour. Each extra hour adds seventy dollars to the bill. A forgets to divide by the change in time.', show: 'q.answer' },
       ],
     },
     {

@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A line of best fit for data from $x = 1$ to $x = 10$ is $y = 2x + 3$. Predict $y$ when $x = 6$.',
-          choices: ['$y = 15$, by interpolation', '$y = 15$, by extrapolation', '$y = 11$, by interpolation', '$y = 9$, by interpolation'],
-          answer: 0,
+          choices: ['$y = 15$, by extrapolation', '$y = 15$, by interpolation', '$y = 11$, by interpolation', '$y = 9$, by interpolation'],
+          answer: 1,
           working: '$y = 2(6) + 3 = 15$. Since $6$ is between $1$ and $10$, this is interpolation.',
         },
       ],
       lines: [
         { say: 'Your turn. A line of best fit for data from x equals one to x equals ten is y equals two x plus three. Predict y when x is six. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Two times six plus three is fifteen. And six is between one and ten, so this is interpolation.', show: 'q.answer' },
+        { say: 'The answer is B. Two times six plus three is fifteen. And six is between one and ten, so this is interpolation.', show: 'q.answer' },
       ],
     },
     {

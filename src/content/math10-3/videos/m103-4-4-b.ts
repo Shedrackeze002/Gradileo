@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Fencing costs \\$8.75 per linear metre. A rectangular yard is $20\\text{ m}$ by $15\\text{ m}$, with a $1\\text{ m}$ gate that needs no fencing. What does the fencing cost, before tax?',
-          choices: ['\\$603.75', '\\$612.50', '\\$306.25', '\\$2625.00'],
-          answer: 0,
+          choices: ['\\$306.25', '\\$612.50', '\\$603.75', '\\$2625.00'],
+          answer: 2,
           working: '$P = 2(20 + 15) = 70\\text{ m}$, minus the gate: $69\\text{ m}$. Then $69 \\times 8.75 = 603.75$ dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. Fencing costs eight seventy-five per linear metre. A rectangular yard is twenty metres by fifteen, with a one-metre gate that needs no fencing. What does the fencing cost, before tax? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The perimeter is seventy metres, minus the gate, 69 metres. 69 times eight seventy-five is 603 dollars seventy-five. B forgets the gate, and D uses the area.', show: 'q.answer' },
+        { say: 'The answer is C. The perimeter is seventy metres, minus the gate, 69 metres. 69 times eight seventy-five is 603 dollars seventy-five. B forgets the gate, and D uses the area.', show: 'q.answer' },
       ],
     },
     {

@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A room is $5.2$ m long and $3.5$ m wide. Carpet costs \\$32.00 per square metre. What will the carpet cost?',
-          choices: ['\\$582.40', '\\$556.80', '\\$18.20', '\\$544.00'],
-          answer: 0,
+          choices: ['\\$544.00', '\\$556.80', '\\$18.20', '\\$582.40'],
+          answer: 3,
           working: 'Area: $5.2 \\times 3.5 = 18.2\\ \\text{m}^2$. Cost: $18.2 \\times 32.00 = 582.40$. B uses the perimeter, $17.4$ m, and C is the area, not the cost.',
         },
       ],
       lines: [
         { say: 'Your turn. A room is 5.2 metres long and 3.5 metres wide. Carpet costs 32 dollars per square metre. What will the carpet cost? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The area is 5.2 times 3.5: 18.2 square metres. Times 32, that is 582 dollars 40. B uses the perimeter instead of the area, and C is the area, not the cost.', show: 'q.answer' },
+        { say: 'The answer is D. The area is 5.2 times 3.5: 18.2 square metres. Times 32, that is 582 dollars 40. B uses the perimeter instead of the area, and C is the area, not the cost.', show: 'q.answer' },
       ],
     },
     {

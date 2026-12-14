@@ -75,14 +75,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Expand $(3x - 2)(x + 5)$.',
-          choices: ['$3x^2 + 13x - 10$', '$3x^2 + 17x - 10$', '$3x^2 - 10$', '$3x^2 + 13x + 10$'],
-          answer: 0,
+          choices: ['$3x^2 + 13x + 10$', '$3x^2 + 17x - 10$', '$3x^2 - 10$', '$3x^2 + 13x - 10$'],
+          answer: 3,
           working: '$3x^2 + 15x - 2x - 10 = 3x^2 + 13x - 10$.',
         },
       ],
       lines: [
         { say: 'Your turn. Expand three x minus two, times x plus five. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. First, three x squared. Outer, fifteen x. Inner, negative two x. Last, negative ten. Fifteen x minus two x is thirteen x. B gets the sign of the inner product wrong, and C forgets the middle terms.', show: 'q.answer' },
+        { say: 'The answer is D. First, three x squared. Outer, fifteen x. Inner, negative two x. Last, negative ten. Fifteen x minus two x is thirteen x. B gets the sign of the inner product wrong, and C forgets the middle terms.', show: 'q.answer' },
       ],
     },
     {

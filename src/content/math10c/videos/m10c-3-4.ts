@@ -107,14 +107,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Write $\\sqrt{48}$ in simplest form.',
-          choices: ['$4\\sqrt{3}$', '$2\\sqrt{12}$', '$16\\sqrt{3}$', '$3\\sqrt{4}$'],
-          answer: 0,
+          choices: ['$2\\sqrt{12}$', '$4\\sqrt{3}$', '$16\\sqrt{3}$', '$3\\sqrt{4}$'],
+          answer: 1,
           working: 'The largest perfect square factor of $48$ is $16$: $\\sqrt{48} = \\sqrt{16 \\times 3} = 4\\sqrt{3}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Write the square root of 48 in simplest form. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The largest perfect square factor of 48 is sixteen, so root 48 is four root three. B is equal, but not simplified, because twelve still has a factor of four.', show: 'q.answer' },
+        { say: 'The answer is B. The largest perfect square factor of 48 is sixteen, so root 48 is four root three. A is equal, but not simplified, because twelve still has a factor of four.', show: 'q.answer' },
       ],
     },
     {

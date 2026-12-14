@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A line on a plan starts at the $2$ cm mark and ends at the $8.5$ cm mark. On the plan, $1$ cm represents $3$ m. How long is the real wall?',
-          choices: ['$19.5$ m', '$25.5$ m', '$6.5$ m', '$31.5$ m'],
-          answer: 0,
-          working: 'Plan length: $8.5 - 2 = 6.5$ cm. Real: $6.5 \\times 3 = 19.5$ m. B uses only the end mark, C is the plan length, and D adds the marks.',
+          choices: ['$25.5$ m', '$19.5$ m', '$6.5$ m', '$31.5$ m'],
+          answer: 1,
+          working: 'Plan length: $8.5 - 2 = 6.5$ cm. Real: $6.5 \\times 3 = 19.5$ m. A uses only the end mark, C is the plan length, and D adds the marks.',
         },
       ],
       lines: [
         { say: 'Your turn. A line on a plan starts at the two centimetre mark and ends at the 8.5 centimetre mark. On the plan, one centimetre represents three metres. How long is the real wall? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The plan length is 8.5 minus two: 6.5 centimetres. Times three, that is 19.5 metres. B uses only the end mark, and C is the plan length, not the real length.', show: 'q.answer' },
+        { say: 'The answer is B. The plan length is 8.5 minus two: 6.5 centimetres. Times three, that is 19.5 metres. A uses only the end mark, and C is the plan length, not the real length.', show: 'q.answer' },
       ],
     },
     {
