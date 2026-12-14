@@ -111,14 +111,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Two triangles are similar with scale factor $k = 4$. The small triangle has an area of $5\\ \\text{cm}^2$. What is the area of the large triangle?',
-          choices: ['$80\\ \\text{cm}^2$', '$20\\ \\text{cm}^2$', '$320\\ \\text{cm}^2$', '$25\\ \\text{cm}^2$'],
-          answer: 0,
-          working: 'Areas are multiplied by $k^2 = 16$, so the area is $5 \\times 16 = 80\\ \\text{cm}^2$. B multiplies by $k$, and C by $k^3$.',
+          choices: ['$20\\ \\text{cm}^2$', '$80\\ \\text{cm}^2$', '$320\\ \\text{cm}^2$', '$25\\ \\text{cm}^2$'],
+          answer: 1,
+          working: 'Areas are multiplied by $k^2 = 16$, so the area is $5 \\times 16 = 80\\ \\text{cm}^2$. A multiplies by $k$, and C by $k^3$.',
         },
       ],
       lines: [
         { say: 'Your turn. Two triangles are similar, with a scale factor of four. The small triangle has an area of five square centimetres. What is the area of the large triangle? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Areas are multiplied by k squared, which is sixteen, so the area is eighty square centimetres. B multiplies by k, and C by k cubed.', show: 'q.answer' },
+        { say: 'The answer is B. Areas are multiplied by k squared, which is sixteen, so the area is eighty square centimetres. A multiplies by k, and C by k cubed.', show: 'q.answer' },
       ],
     },
     {

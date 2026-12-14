@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Exam marks are normally distributed with a mean of $72\\%$. What percent of students scored above the mean?',
-          choices: ['$50\\%$', '$68\\%$', '$34\\%$', '$72\\%$'],
-          answer: 0,
+          choices: ['$72\\%$', '$68\\%$', '$34\\%$', '$50\\%$'],
+          answer: 3,
           working: 'The normal curve is symmetric about the mean, so half of the data is above it.',
         },
       ],
       lines: [
         { say: 'Your turn. Exam marks are normally distributed, with a mean of seventy-two percent. What percent of students scored above the mean? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The normal curve is symmetric about the mean, so half of the students, fifty percent, scored above it.', show: 'q.answer' },
+        { say: 'The answer is D. The normal curve is symmetric about the mean, so half of the students, fifty percent, scored above it.', show: 'q.answer' },
       ],
     },
     {

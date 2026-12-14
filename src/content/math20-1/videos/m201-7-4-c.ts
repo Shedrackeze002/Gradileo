@@ -98,14 +98,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'How many vertical asymptotes does $y = \\dfrac{1}{x^2 + 4}$ have?',
-          choices: ['None', 'One', 'Two', 'Four'],
-          answer: 0,
+          choices: ['Two', 'One', 'None', 'Four'],
+          answer: 2,
           working: '$x^2 + 4 \\ge 4$, so it is never $0$. There are no vertical asymptotes, and the graph has one branch.',
         },
       ],
       lines: [
         { say: 'Your turn. How many vertical asymptotes does y equals one over x squared plus four have? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x squared plus four is at least four, so it is never zero. There are no vertical asymptotes, and the graph is a single branch, with a maximum at zero, one quarter.', show: 'q.answer' },
+        { say: 'The answer is C. x squared plus four is at least four, so it is never zero. There are no vertical asymptotes, and the graph is a single branch, with a maximum at zero, one quarter.', show: 'q.answer' },
       ],
     },
     {

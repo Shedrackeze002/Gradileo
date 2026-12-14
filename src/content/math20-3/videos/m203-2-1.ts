@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'An open-top planter box is $4$ ft long, $2$ ft wide and $1$ ft high. How much wood covers its outside faces?',
-          choices: ['$20\\ \\text{ft}^2$', '$28\\ \\text{ft}^2$', '$8\\ \\text{ft}^2$', '$14\\ \\text{ft}^2$'],
-          answer: 0,
-          working: 'Bottom: $4 \\times 2 = 8$. Front and back: $2 \\times 4 \\times 1 = 8$. Ends: $2 \\times 2 \\times 1 = 4$. $8 + 8 + 4 = 20\\ \\text{ft}^2$. B includes a top.',
+          choices: ['$28\\ \\text{ft}^2$', '$20\\ \\text{ft}^2$', '$8\\ \\text{ft}^2$', '$14\\ \\text{ft}^2$'],
+          answer: 1,
+          working: 'Bottom: $4 \\times 2 = 8$. Front and back: $2 \\times 4 \\times 1 = 8$. Ends: $2 \\times 2 \\times 1 = 4$. $8 + 8 + 4 = 20\\ \\text{ft}^2$. A includes a top.',
         },
       ],
       lines: [
         { say: 'Your turn. An open-top planter box is four feet long, two feet wide, and one foot high. How much wood covers its outside faces? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The bottom is eight, the front and back are eight, and the ends are four: twenty square feet. B includes a top the planter does not have.', show: 'q.answer' },
+        { say: 'The answer is B. The bottom is eight, the front and back are eight, and the ends are four: twenty square feet. A includes a top the planter does not have.', show: 'q.answer' },
       ],
     },
     {

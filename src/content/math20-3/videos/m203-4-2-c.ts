@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'From $25$ m away, the angle of elevation to the bottom of a flag on a pole is $20^\\circ$, and to the top of the flag is $28^\\circ$. How tall is the flag?',
-          choices: ['$4.2$ m', '$22.4$ m', '$13.3$ m', '$9.1$ m'],
-          answer: 0,
+          choices: ['$13.3$ m', '$22.4$ m', '$4.2$ m', '$9.1$ m'],
+          answer: 2,
           working: '$25\\tan 28^\\circ \\approx 13.29$ and $25\\tan 20^\\circ \\approx 9.10$. Subtract: about $4.2$ m. B adds the two heights.',
         },
       ],
       lines: [
         { say: 'Your turn. From twenty-five metres away, the angle of elevation to the bottom of a flag on a pole is twenty degrees, and to the top of the flag is twenty-eight degrees. How tall is the flag? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The top is twenty-five times tangent twenty-eight, about 13.29 metres up, and the bottom is twenty-five times tangent twenty, about 9.10. Subtract: about 4.2 metres. B adds instead.', show: 'q.answer' },
+        { say: 'The answer is C. The top is twenty-five times tangent twenty-eight, about 13.29 metres up, and the bottom is twenty-five times tangent twenty, about 9.10. Subtract: about 4.2 metres. B adds instead.', show: 'q.answer' },
       ],
     },
     {

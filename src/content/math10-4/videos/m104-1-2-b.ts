@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find the value of $18 - 4 \\times 3$.',
-          choices: ['$6$', '$42$', '$14$', '$3$'],
-          answer: 0,
+          choices: ['$42$', '$6$', '$14$', '$3$'],
+          answer: 1,
           working: 'Multiply first: $4 \\times 3 = 12$. Then subtract: $18 - 12 = 6$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find the value of eighteen minus four times three. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Multiply first: four times three is twelve. Then subtract: eighteen minus twelve is six. B subtracts first.', show: 'q.answer' },
+        { say: 'The answer is B. Multiply first: four times three is twelve. Then subtract: eighteen minus twelve is six. A subtracts first.', show: 'q.answer' },
       ],
     },
     {

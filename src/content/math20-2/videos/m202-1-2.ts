@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Conjecture: "If a number is a multiple of 3, then it is odd." Which number is a counterexample?',
-          choices: ['$12$', '$9$', '$7$', '$15$'],
-          answer: 0,
+          choices: ['$9$', '$12$', '$7$', '$15$'],
+          answer: 1,
           working: '$12$ is a multiple of 3, so it meets the condition, but it is even, so the conclusion is false. $7$ is not a multiple of 3.',
         },
       ],
       lines: [
         { say: 'Your turn. Conjecture: if a number is a multiple of three, then it is odd. Which number is a counterexample? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Twelve is a multiple of three, so it meets the condition, but it is even, so the conclusion is false. Nine and fifteen support the conjecture, and seven does not meet the condition.', show: 'q.answer' },
+        { say: 'The answer is B. Twelve is a multiple of three, so it meets the condition, but it is even, so the conclusion is false. Nine and fifteen support the conjecture, and seven does not meet the condition.', show: 'q.answer' },
       ],
     },
     {

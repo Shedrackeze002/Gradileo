@@ -73,14 +73,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find the sum of the first $10$ terms of $2 + 5 + 8 + \\cdots$',
-          choices: ['$155$', '$29$', '$145$', '$310$'],
-          answer: 0,
+          choices: ['$145$', '$29$', '$155$', '$310$'],
+          answer: 2,
           working: '$S_{10} = \\dfrac{10}{2}\\left[2(2) + 9(3)\\right] = 5(31) = 155$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find the sum of the first ten terms of two plus five plus eight, and so on. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. S sub ten is five times four plus 27: five times 31, which is 155. B is the tenth term, not the sum, and D forgets to divide by two.', show: 'q.answer' },
+        { say: 'The answer is C. S sub ten is five times four plus 27: five times 31, which is 155. B is the tenth term, not the sum, and D forgets to divide by two.', show: 'q.answer' },
       ],
     },
     {

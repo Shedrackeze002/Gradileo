@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A line graph of a hiker’s elevation passes through $(1, 1350)$ and $(4, 1800)$, with time in hours and elevation in metres. What is the rate of change?',
-          choices: ['$150$ m/h', '$450$ m/h', '$-150$ m/h', '$0.0067$ m/h'],
-          answer: 0,
+          choices: ['$0.0067$ m/h', '$450$ m/h', '$-150$ m/h', '$150$ m/h'],
+          answer: 3,
           working: '$\\dfrac{1800 - 1350}{4 - 1} = \\dfrac{450}{3} = 150$ m/h. B forgets to divide by the change in time.',
         },
       ],
       lines: [
         { say: 'Your turn. A line graph of a hiker’s elevation passes through one, 1,350, and four, 1,800, with time in hours and elevation in metres. What is the rate of change? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 1,800 minus 1,350 is 450, over four minus one, three. That is 150 metres per hour: the hiker climbs 150 metres each hour.', show: 'q.answer' },
+        { say: 'The answer is D. 1,800 minus 1,350 is 450, over four minus one, three. That is 150 metres per hour: the hiker climbs 150 metres each hour.', show: 'q.answer' },
       ],
     },
     {

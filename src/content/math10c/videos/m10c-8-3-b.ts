@@ -91,14 +91,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve the system $2x + 5y = 1$ and $3x + 2y = -4$.',
-          choices: ['$(-2, 1)$', '$(1, -2)$', '$(2, -1)$', '$(-2, -1)$'],
-          answer: 0,
+          choices: ['$(1, -2)$', '$(-2, 1)$', '$(2, -1)$', '$(-2, -1)$'],
+          answer: 1,
           working: 'Multiply by $3$ and $2$: $6x + 15y = 3$ and $6x + 4y = -8$. Subtract: $11y = 11$, so $y = 1$. Then $2x + 5 = 1$, so $x = -2$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve two x plus five y equals one, and three x plus two y equals negative four. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Multiply the first equation by three and the second by two, so both have six x. Subtract: eleven y equals eleven, so y is one. Then two x plus five equals one, so x is negative two.', show: 'q.answer' },
+        { say: 'The answer is B. Multiply the first equation by three and the second by two, so both have six x. Subtract: eleven y equals eleven, so y is one. Then two x plus five equals one, so x is negative two.', show: 'q.answer' },
       ],
     },
     {

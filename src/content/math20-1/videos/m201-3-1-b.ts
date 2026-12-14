@@ -83,14 +83,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What is the vertex of $y = 3(x - 2)^2 + 7$, and is it a maximum or a minimum?',
-          choices: ['$(2, 7)$, minimum', '$(-2, 7)$, minimum', '$(2, 7)$, maximum', '$(7, 2)$, minimum'],
-          answer: 0,
+          choices: ['$(-2, 7)$, minimum', '$(2, 7)$, minimum', '$(2, 7)$, maximum', '$(7, 2)$, minimum'],
+          answer: 1,
           working: '$p = 2$ and $q = 7$, so the vertex is $(2, 7)$. $a = 3 > 0$, so the parabola opens up and $7$ is the minimum value.',
         },
       ],
       lines: [
         { say: 'Your turn. What is the vertex of y equals three times x minus two, squared, plus seven, and is it a maximum or a minimum? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. p is two and q is seven, so the vertex is two, seven. "a" is three, which is positive, so the parabola opens up and the vertex is a minimum. B gets the sign of p wrong.', show: 'q.answer' },
+        { say: 'The answer is B. p is two and q is seven, so the vertex is two, seven. "a" is three, which is positive, so the parabola opens up and the vertex is a minimum. A gets the sign of p wrong.', show: 'q.answer' },
       ],
     },
     {

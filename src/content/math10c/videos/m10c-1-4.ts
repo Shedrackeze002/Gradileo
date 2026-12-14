@@ -92,14 +92,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A board is $8\\text{ ft}$ long. How long is it in metres? Use $1\\text{ ft} = 0.3048\\text{ m}$.',
-          choices: ['$2.44\\text{ m}$', '$26.25\\text{ m}$', '$24.4\\text{ m}$', '$0.24\\text{ m}$'],
-          answer: 0,
+          choices: ['$0.24\\text{ m}$', '$26.25\\text{ m}$', '$24.4\\text{ m}$', '$2.44\\text{ m}$'],
+          answer: 3,
           working: '$8\\,\\text{ft} \\times \\dfrac{0.3048\\text{ m}}{1\\text{ ft}} \\approx 2.44\\text{ m}$. A metre is longer than a foot, so the number gets smaller.',
         },
       ],
       lines: [
         { say: 'Your turn. A board is eight feet long. How long is it in metres? Use one foot equals 0.3048 metres. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Eight times 0.3048 is about 2.44 metres. A metre is longer than a foot, so the number should get smaller. B divides instead of multiplying, and goes the wrong way.', show: 'q.answer' },
+        { say: 'The answer is D. Eight times 0.3048 is about 2.44 metres. A metre is longer than a foot, so the number should get smaller. B divides instead of multiplying, and goes the wrong way.', show: 'q.answer' },
       ],
     },
     {

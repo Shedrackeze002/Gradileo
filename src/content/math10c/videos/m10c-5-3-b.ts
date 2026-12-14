@@ -90,14 +90,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A graph starts with a closed dot at $(1, 2)$ and goes up to the right forever. What is its domain?',
-          choices: ['$[1, \\infty)$', '$(1, \\infty)$', '$[2, \\infty)$', '$(-\\infty, 1]$'],
-          answer: 0,
+          choices: ['$[2, \\infty)$', '$(1, \\infty)$', '$[1, \\infty)$', '$(-\\infty, 1]$'],
+          answer: 2,
           working: 'The closed dot includes $x = 1$, and the graph goes on forever to the right: $[1, \\infty)$.',
         },
       ],
       lines: [
         { say: 'Your turn. A graph starts with a closed dot at one, two, and goes up to the right forever. What is its domain? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The closed dot includes x equals one, so a square bracket, and the graph goes on forever, so infinity with a round bracket. C gives the range instead.', show: 'q.answer' },
+        { say: 'The answer is C. The closed dot includes x equals one, so a square bracket, and the graph goes on forever, so infinity with a round bracket. A gives the range instead.', show: 'q.answer' },
       ],
     },
     {

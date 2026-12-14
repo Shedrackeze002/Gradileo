@@ -152,14 +152,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'From the top of a $45$ m building, the angle of depression to a car is $\\thc{32^\\circ}$. How far is the car from the base of the building?',
-          choices: ['$\\dfrac{45}{\\tan 32^\\circ} \\approx 72.0$ m', '$45\\tan 32^\\circ \\approx 28.1$ m', '$45\\sin 32^\\circ \\approx 23.8$ m', '$\\dfrac{45}{\\sin 32^\\circ} \\approx 84.9$ m'],
-          answer: 0,
+          choices: ['$\\dfrac{45}{\\sin 32^\\circ} \\approx 84.9$ m', '$45\\tan 32^\\circ \\approx 28.1$ m', '$45\\sin 32^\\circ \\approx 23.8$ m', '$\\dfrac{45}{\\tan 32^\\circ} \\approx 72.0$ m'],
+          answer: 3,
           working: 'The angle of elevation from the car is also $32^\\circ$ (alternate angles). The height $45$ m is [[opp:opposite]] it and the distance $x$ is [[adj:adjacent]], so $\\tan 32^\\circ = \\dfrac{45}{x}$ and $x = \\dfrac{45}{\\tan 32^\\circ} \\approx 72.0$ m.',
         },
       ],
       lines: [
         { say: 'Your turn. From the top of a forty-five metre building, the angle of depression to a car is thirty-two degrees. How far is the car from the base of the building? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The angle of elevation from the car is also thirty-two degrees. The height is opposite it and the distance is adjacent, so x equals forty-five divided by tan thirty-two degrees, which is about 72.0 metres.', show: 'q.answer' },
+        { say: 'The answer is D. The angle of elevation from the car is also thirty-two degrees. The height is opposite it and the distance is adjacent, so x equals forty-five divided by tan thirty-two degrees, which is about 72.0 metres.', show: 'q.answer' },
       ],
     },
     {

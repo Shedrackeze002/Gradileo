@@ -74,14 +74,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A salary of \\$46,800 a year is paid weekly. How much is each pay cheque?',
-          choices: ['\\$900.00', '\\$1,800.00', '\\$1,950.00', '\\$3,900.00'],
-          answer: 0,
+          choices: ['\\$3,900.00', '\\$1,800.00', '\\$1,950.00', '\\$900.00'],
+          answer: 3,
           working: 'Weekly means 52 pays: $46{,}800 \\div 52 = 900$ dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. A salary of 46,800 dollars a year is paid weekly. How much is each pay cheque? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Weekly means 52 pays, and 46,800 divided by 52 is 900 dollars. B is biweekly, C is semi-monthly, and D is monthly.', show: 'q.answer' },
+        { say: 'The answer is D. Weekly means 52 pays, and 46,800 divided by 52 is 900 dollars. B is biweekly, C is semi-monthly, and A is monthly.', show: 'q.answer' },
       ],
     },
     {

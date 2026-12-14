@@ -101,14 +101,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A right triangle has one angle of $34^\\circ$. What is its third angle?',
-          choices: ['$56^\\circ$', '$146^\\circ$', '$34^\\circ$', '$66^\\circ$'],
-          answer: 0,
+          choices: ['$34^\\circ$', '$146^\\circ$', '$56^\\circ$', '$66^\\circ$'],
+          answer: 2,
           working: 'The angles are $90^\\circ$, $34^\\circ$ and $x$: $x = 180^\\circ - 90^\\circ - 34^\\circ = 56^\\circ$.',
         },
       ],
       lines: [
         { say: 'Your turn. A right triangle has one angle of thirty-four degrees. What is its third angle? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The angles are ninety, thirty-four and x, so x is 180 minus ninety minus thirty-four, which is fifty-six degrees. The two acute angles add to ninety.', show: 'q.answer' },
+        { say: 'The answer is C. The angles are ninety, thirty-four and x, so x is 180 minus ninety minus thirty-four, which is fifty-six degrees. The two acute angles add to ninety.', show: 'q.answer' },
       ],
     },
     {

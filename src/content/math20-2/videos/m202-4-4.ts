@@ -56,14 +56,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $3\\sqrt{x + 2} - 1 = 11$.',
-          choices: ['$x = 14$', '$x = 16$', '$x = 2$', '$x = 18$'],
-          answer: 0,
+          choices: ['$x = 18$', '$x = 16$', '$x = 2$', '$x = 14$'],
+          answer: 3,
           working: '$3\\sqrt{x + 2} = 12$, so $\\sqrt{x + 2} = 4$ and $x + 2 = 16$, giving $x = 14$. Check: $3\\sqrt{16} - 1 = 11$ ✓',
         },
       ],
       lines: [
         { say: 'Your turn. Solve three root x plus two, minus one, equals eleven. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Add one, and divide by three: root x plus two equals four. Square: x plus two is sixteen, so x is fourteen. And three root sixteen, minus one, is eleven.', show: 'q.answer' },
+        { say: 'The answer is D. Add one, and divide by three: root x plus two equals four. Square: x plus two is sixteen, so x is fourteen. And three root sixteen, minus one, is eleven.', show: 'q.answer' },
       ],
     },
     {

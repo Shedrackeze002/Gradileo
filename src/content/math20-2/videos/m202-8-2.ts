@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In this example, gas costs \\$1.459 per litre. How many litres can you buy with \\$50? Round to the nearest tenth.',
-          choices: ['$34.3$ L', '$73.0$ L', '$48.5$ L', '$0.03$ L'],
-          answer: 0,
-          working: 'You know dollars and the rate is dollars per litre, so divide: \\$50 ÷ \\$1.459 per litre ≈ $34.3$ L. B multiplies instead.',
+          choices: ['$73.0$ L', '$34.3$ L', '$48.5$ L', '$0.03$ L'],
+          answer: 1,
+          working: 'You know dollars and the rate is dollars per litre, so divide: \\$50 ÷ \\$1.459 per litre ≈ $34.3$ L. A multiplies instead.',
         },
       ],
       lines: [
         { say: 'Your turn. In this example, gas costs 145.9 cents per litre. How many litres can you buy with fifty dollars? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. You know the dollars, and the rate is dollars per litre, so divide: fifty divided by 1.459 is about 34.3 litres. B multiplies instead, and its units would be dollars squared per litre.', show: 'q.answer' },
+        { say: 'The answer is B. You know the dollars, and the rate is dollars per litre, so divide: fifty divided by 1.459 is about 34.3 litres. A multiplies instead, and its units would be dollars squared per litre.', show: 'q.answer' },
       ],
     },
     {

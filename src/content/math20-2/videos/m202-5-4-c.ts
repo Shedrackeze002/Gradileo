@@ -76,14 +76,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A poll finds $52\\%$ support for a new bylaw, accurate to within $3$ percentage points, 19 times out of 20. Can supporters be confident of a majority?',
-          choices: ['No: the interval includes values below $50\\%$.', 'Yes: $52\\%$ is more than $50\\%$.', 'Yes: the margin of error is small.', 'No: $52\\%$ is less than $95\\%$.'],
-          answer: 0,
+          choices: ['No: $52\\%$ is less than $95\\%$.', 'Yes: $52\\%$ is more than $50\\%$.', 'Yes: the margin of error is small.', 'No: the interval includes values below $50\\%$.'],
+          answer: 3,
           working: 'The interval is $49\\%$ to $55\\%$. It includes values below $50\\%$, so a majority is not certain at this confidence level.',
         },
       ],
       lines: [
         { say: 'Your turn. A poll finds fifty-two percent support for a new bylaw, accurate to within three percentage points, nineteen times out of twenty. Can supporters be confident of a majority? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The interval is forty-nine to fifty-five percent. It includes values below fifty, so a majority is not certain.', show: 'q.answer' },
+        { say: 'The answer is D. The interval is forty-nine to fifty-five percent. It includes values below fifty, so a majority is not certain.', show: 'q.answer' },
       ],
     },
     {

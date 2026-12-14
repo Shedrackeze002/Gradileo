@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A kit needs $6$ brackets at \\$2.40 each and $24$ screws at \\$0.15 each. What do they cost in all?',
-          choices: ['\\$18.00', '\\$2.55', '\\$14.40', '\\$3.60'],
-          answer: 0,
+          choices: ['\\$3.60', '\\$2.55', '\\$14.40', '\\$18.00'],
+          answer: 3,
           working: '$6 \\times 2.40 = 14.40$ and $24 \\times 0.15 = 3.60$, so the total is \\$18.00. B adds only the unit prices.',
         },
       ],
       lines: [
         { say: 'Your turn. A kit needs six brackets at two dollars forty each, and twenty-four screws at fifteen cents each. What do they cost in all? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Six times two forty is fourteen forty, and twenty-four times fifteen cents is three sixty. Together, eighteen dollars. B adds only the unit prices.', show: 'q.answer' },
+        { say: 'The answer is D. Six times two forty is fourteen forty, and twenty-four times fifteen cents is three sixty. Together, eighteen dollars. B adds only the unit prices.', show: 'q.answer' },
       ],
     },
     {

@@ -90,14 +90,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find the slope of the line through $(-1, 4)$ and $(3, -4)$.',
-          choices: ['$-2$', '$2$', '$-\\dfrac12$', '$0$'],
-          answer: 0,
+          choices: ['$-\\dfrac12$', '$2$', '$-2$', '$0$'],
+          answer: 2,
           working: '$m = \\dfrac{-4 - 4}{3 - (-1)} = \\dfrac{-8}{4} = -2$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find the slope of the line through negative one, four, and three, negative four. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Negative four minus four is negative eight, and three minus negative one is four. Negative eight over four is negative two. C turned the fraction upside down: run over rise.', show: 'q.answer' },
+        { say: 'The answer is C. Negative four minus four is negative eight, and three minus negative one is four. Negative eight over four is negative two. A turned the fraction upside down: run over rise.', show: 'q.answer' },
       ],
     },
     {

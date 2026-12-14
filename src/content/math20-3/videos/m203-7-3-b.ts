@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A statement balance is \\$900.00, and \\$300.00 is paid. Interest is charged on the unpaid amount at $19.99\\%$ per year for $30$ days, and there are \\$75.50 in new purchases. What is the new balance?',
-          choices: ['\\$685.36', '\\$690.29', '\\$609.86', '\\$990.29'],
-          answer: 0,
-          working: 'Unpaid: $900 - 300 = 600$. Interest: $600 \\times 0.1999 \\div 365 \\times 30 \\approx 9.86$. New balance: $600 + 9.86 + 75.50 = 685.36$. B charges interest on the whole \\$900, and C leaves out the new purchases.',
+          choices: ['\\$690.29', '\\$685.36', '\\$609.86', '\\$990.29'],
+          answer: 1,
+          working: 'Unpaid: $900 - 300 = 600$. Interest: $600 \\times 0.1999 \\div 365 \\times 30 \\approx 9.86$. New balance: $600 + 9.86 + 75.50 = 685.36$. A charges interest on the whole \\$900, and C leaves out the new purchases.',
         },
       ],
       lines: [
         { say: 'Your turn. A statement balance is 900 dollars, and 300 dollars is paid. Interest is charged on the unpaid amount at 19.99 percent per year for thirty days, and there are 75 dollars fifty in new purchases. What is the new balance? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The unpaid amount is 600 dollars, and its interest is about nine dollars 86. Add the new purchases: 685 dollars 36. B charges interest on the whole 900 dollars, and C leaves out the new purchases.', show: 'q.answer' },
+        { say: 'The answer is B. The unpaid amount is 600 dollars, and its interest is about nine dollars 86. Add the new purchases: 685 dollars 36. A charges interest on the whole 900 dollars, and C leaves out the new purchases.', show: 'q.answer' },
       ],
     },
     {

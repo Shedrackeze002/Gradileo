@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Simplify $\\sqrt{75} - \\sqrt{12}$.',
-          choices: ['$3\\sqrt{3}$', '$\\sqrt{63}$', '$7\\sqrt{3}$', '$3$'],
-          answer: 0,
+          choices: ['$7\\sqrt{3}$', '$\\sqrt{63}$', '$3\\sqrt{3}$', '$3$'],
+          answer: 2,
           working: '$\\sqrt{75} = 5\\sqrt{3}$ and $\\sqrt{12} = 2\\sqrt{3}$, so $\\sqrt{75} - \\sqrt{12} = 3\\sqrt{3}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Simplify root seventy-five, minus root twelve. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Root seventy-five is five root three, and root twelve is two root three. Five minus two is three, so the result is three root three. B subtracts the radicands, and C adds the coefficients.', show: 'q.answer' },
+        { say: 'The answer is C. Root seventy-five is five root three, and root twelve is two root three. Five minus two is three, so the result is three root three. B subtracts the radicands, and A adds the coefficients.', show: 'q.answer' },
       ],
     },
     {

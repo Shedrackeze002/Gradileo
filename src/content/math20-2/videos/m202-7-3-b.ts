@@ -90,14 +90,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A ball’s height is $h = -4.9t^2 + 9.8t + 2$. When does it hit the ground? Round to the nearest hundredth of a second.',
-          choices: ['$2.19$ s', '$0.19$ s', '$1.00$ s', '$2.00$ s'],
-          answer: 0,
+          choices: ['$2.00$ s', '$0.19$ s', '$1.00$ s', '$2.19$ s'],
+          answer: 3,
           working: '$b^2 - 4ac = 96.04 + 39.2 = 135.24$, so $t = \\dfrac{-9.8 \\pm \\sqrt{135.24}}{-9.8} \\approx -0.19$ or $2.19$. Reject the negative time. C is when it is highest.',
         },
       ],
       lines: [
         { say: 'Your turn. A ball’s height is negative 4.9 t squared, plus 9.8 t, plus two. When does it hit the ground? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. b squared minus four "a" c is 135.24, and the formula gives about negative 0.19, or 2.19. Reject the negative time: the ball lands after about 2.19 seconds. One second is when it is highest.', show: 'q.answer' },
+        { say: 'The answer is D. b squared minus four "a" c is 135.24, and the formula gives about negative 0.19, or 2.19. Reject the negative time: the ball lands after about 2.19 seconds. One second is when it is highest.', show: 'q.answer' },
       ],
     },
     {

@@ -74,14 +74,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A truss spans $30$ ft, and its rafters make a $22^\\circ$ angle with the bottom chord. How tall is the king post, to the nearest tenth of a foot?',
-          choices: ['$6.1$ ft', '$12.1$ ft', '$5.6$ ft', '$37.1$ ft'],
-          answer: 0,
-          working: 'Half the span is $15$ ft, adjacent to $22^\\circ$: $k = 15\\tan 22^\\circ \\approx 6.06$ ft. B uses the whole span, and C uses sine.',
+          choices: ['$12.1$ ft', '$6.1$ ft', '$5.6$ ft', '$37.1$ ft'],
+          answer: 1,
+          working: 'Half the span is $15$ ft, adjacent to $22^\\circ$: $k = 15\\tan 22^\\circ \\approx 6.06$ ft. A uses the whole span, and C uses sine.',
         },
       ],
       lines: [
         { say: 'Your turn. A truss spans thirty feet, and its rafters make a twenty-two degree angle with the bottom chord. How tall is the king post? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Half the span, fifteen feet, is adjacent to the angle, so k is fifteen times tangent twenty-two degrees, about 6.1 feet. B uses the whole span, and C uses sine.', show: 'q.answer' },
+        { say: 'The answer is B. Half the span, fifteen feet, is adjacent to the angle, so k is fifteen times tangent twenty-two degrees, about 6.1 feet. A uses the whole span, and C uses sine.', show: 'q.answer' },
       ],
     },
     {

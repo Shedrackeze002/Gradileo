@@ -88,14 +88,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Factor $x^2 - 3x - 28$.',
-          choices: ['$(x - 7)(x + 4)$', '$(x + 7)(x - 4)$', '$(x - 7)(x - 4)$', '$(x - 14)(x + 2)$'],
-          answer: 0,
+          choices: ['$(x - 7)(x - 4)$', '$(x + 7)(x - 4)$', '$(x - 7)(x + 4)$', '$(x - 14)(x + 2)$'],
+          answer: 2,
           working: 'The product is $-28$ and the sum is $-3$: $-7$ and $4$.',
         },
       ],
       lines: [
         { say: 'Your turn. Factor x squared minus three x minus 28. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The product is negative, so the signs are opposite, and the sum is negative, so the larger number is negative: negative seven and four. B has the signs the wrong way round, so its middle term would be positive three x.', show: 'q.answer' },
+        { say: 'The answer is C. The product is negative, so the signs are opposite, and the sum is negative, so the larger number is negative: negative seven and four. B has the signs the wrong way round, so its middle term would be positive three x.', show: 'q.answer' },
       ],
     },
     {

@@ -85,14 +85,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find the sum of $4 + 9 + 14 + \\cdots + 99$.',
-          choices: ['$1030$', '$2060$', '$103$', '$5098.5$'],
-          answer: 0,
+          choices: ['$5098.5$', '$2060$', '$103$', '$1030$'],
+          answer: 3,
           working: '$99 = 4 + 5(n - 1)$, so $n = 20$. $S_{20} = \\dfrac{20(4 + 99)}{2} = 1030$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find the sum of four plus nine plus fourteen, and so on, up to 99. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. First, 99 equals four plus five times n minus one, so n is twenty. Then S sub twenty is twenty times 103, over two: 1,030. B forgets to divide by two, C adds only the first and last terms, and D uses 99 as n.', show: 'q.answer' },
+        { say: 'The answer is D. First, 99 equals four plus five times n minus one, so n is twenty. Then S sub twenty is twenty times 103, over two: 1,030. B forgets to divide by two, C adds only the first and last terms, and A uses 99 as n.', show: 'q.answer' },
       ],
     },
     {

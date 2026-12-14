@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A floor is $200\\text{ ft}^2$. Add 10% for waste. Each box of tile covers $15\\text{ ft}^2$. How many boxes are needed?',
-          choices: ['15 boxes', '14 boxes', '14.67 boxes', '13 boxes'],
-          answer: 0,
+          choices: ['13 boxes', '14 boxes', '14.67 boxes', '15 boxes'],
+          answer: 3,
           working: '$200 \\times 1.10 = 220\\text{ ft}^2$, and $220 \\div 15 \\approx 14.67$. Round up: $15$ boxes.',
         },
       ],
       lines: [
         { say: 'Your turn. A floor is 200 square feet. Add ten percent for waste. Each box of tile covers fifteen square feet. How many boxes are needed? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 200 times 1.10 is 220 square feet, and 220 divided by fifteen is about 14.67. Round up: fifteen boxes. D forgets the waste.', show: 'q.answer' },
+        { say: 'The answer is D. 200 times 1.10 is 220 square feet, and 220 divided by fifteen is about 14.67. Round up: fifteen boxes. A forgets the waste.', show: 'q.answer' },
       ],
     },
     {

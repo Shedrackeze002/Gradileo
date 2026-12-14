@@ -114,14 +114,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'How many squares, of all sizes, are in a $4 \\times 4$ grid?',
-          choices: ['$30$', '$16$', '$25$', '$20$'],
-          answer: 0,
+          choices: ['$20$', '$16$', '$25$', '$30$'],
+          answer: 3,
           working: '$16 + 9 + 4 + 1 = 30$ squares: sixteen $1 \\times 1$, nine $2 \\times 2$, four $3 \\times 3$ and one $4 \\times 4$.',
         },
       ],
       lines: [
         { say: 'Your turn. How many squares, of all sizes, are in a four-by-four grid? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Sixteen small squares, nine two-by-two, four three-by-three and one four-by-four: thirty. B counts only the small squares.', show: 'q.answer' },
+        { say: 'The answer is D. Sixteen small squares, nine two-by-two, four three-by-three and one four-by-four: thirty. B counts only the small squares.', show: 'q.answer' },
       ],
     },
     {

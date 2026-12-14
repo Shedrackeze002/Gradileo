@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A crew of $30$ workers is told that $\\dfrac{2}{5}$ of them work the night shift. How many work nights?',
-          choices: ['$12$', '$15$', '$6$', '$75$'],
-          answer: 0,
+          choices: ['$75$', '$15$', '$6$', '$12$'],
+          answer: 3,
           working: 'One part: $30 \\div 5 = 6$. Two parts: $2 \\times 6 = 12$.',
         },
       ],
       lines: [
         { say: 'Your turn. Two fifths of a crew of thirty workers work the night shift. How many work nights? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Thirty divided by five is six, and two times six is twelve. C stops after the first step.', show: 'q.answer' },
+        { say: 'The answer is D. Thirty divided by five is six, and two times six is twelve. C stops after the first step.', show: 'q.answer' },
       ],
     },
     {

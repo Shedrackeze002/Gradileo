@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A storage box is $60$ cm long, $40$ cm wide and $30$ cm high. What is the longest straight rod that fits inside, to the nearest centimetre?',
-          choices: ['$78$ cm', '$72$ cm', '$130$ cm', '$50$ cm'],
-          answer: 0,
-          working: '$p^2 = 60^2 + 40^2 + 30^2 = 3600 + 1600 + 900 = 6100$, so $p \\approx 78.1$ cm. B is the floor diagonal only.',
+          choices: ['$72$ cm', '$78$ cm', '$130$ cm', '$50$ cm'],
+          answer: 1,
+          working: '$p^2 = 60^2 + 40^2 + 30^2 = 3600 + 1600 + 900 = 6100$, so $p \\approx 78.1$ cm. A is the floor diagonal only.',
         },
       ],
       lines: [
         { say: 'Your turn. A storage box is sixty centimetres long, forty wide, and thirty high. What is the longest straight rod that fits inside? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Sixty squared plus forty squared plus thirty squared is 6,100, and the square root is about seventy-eight centimetres. B is only the floor diagonal.', show: 'q.answer' },
+        { say: 'The answer is B. Sixty squared plus forty squared plus thirty squared is 6,100, and the square root is about seventy-eight centimetres. A is only the floor diagonal.', show: 'q.answer' },
       ],
     },
     {

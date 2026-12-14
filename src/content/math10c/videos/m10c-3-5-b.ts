@@ -94,14 +94,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Evaluate $5^{-2}$.',
-          choices: ['$\\tfrac{1}{25}$', '$-25$', '$-10$', '$\\tfrac{1}{10}$'],
-          answer: 0,
+          choices: ['$-10$', '$-25$', '$\\tfrac{1}{25}$', '$\\tfrac{1}{10}$'],
+          answer: 2,
           working: '$5^{-2} = \\dfrac{1}{5^2} = \\dfrac{1}{25}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Evaluate five to the negative two. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Five to the negative two is one over five squared: one twenty-fifth. B makes the answer negative, but a negative exponent means a reciprocal, not a negative number.', show: 'q.answer' },
+        { say: 'The answer is C. Five to the negative two is one over five squared: one twenty-fifth. B makes the answer negative, but a negative exponent means a reciprocal, not a negative number.', show: 'q.answer' },
       ],
     },
     {

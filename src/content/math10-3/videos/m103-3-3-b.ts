@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A board is $8\\text{ ft}$ long. How long is it in centimetres? Use $1\\text{ ft} = 30.48\\text{ cm}$.',
-          choices: ['$243.84\\text{ cm}$', '$3.81\\text{ cm}$', '$96\\text{ cm}$', '$20.32\\text{ cm}$'],
-          answer: 0,
+          choices: ['$3.81\\text{ cm}$', '$243.84\\text{ cm}$', '$96\\text{ cm}$', '$20.32\\text{ cm}$'],
+          answer: 1,
           working: 'Centimetres are smaller, so multiply: $8 \\times 30.48 = 243.84\\text{ cm}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A board is eight feet long. How long is it in centimetres? Use one foot is 30.48 centimetres. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Centimetres are smaller, so multiply: eight times 30.48 is 243.84 centimetres, about two and a half metres. That fits an eight-foot board.', show: 'q.answer' },
+        { say: 'The answer is B. Centimetres are smaller, so multiply: eight times 30.48 is 243.84 centimetres, about two and a half metres. That fits an eight-foot board.', show: 'q.answer' },
       ],
     },
     {

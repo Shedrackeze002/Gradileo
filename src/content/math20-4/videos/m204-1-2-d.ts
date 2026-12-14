@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A roll has $20$ feet of ribbon. You cut $4$ pieces, each $3\\tfrac12$ feet long. How much ribbon is left?',
-          choices: ['$6$ feet', '$16\\tfrac12$ feet', '$14$ feet', '$8$ feet'],
-          answer: 0,
-          working: '$4 \\times 3\\tfrac12 = 4 \\times \\tfrac72 = 14$ feet, and $20 - 14 = 6$ feet. B subtracts only one piece, and C is the ribbon used.',
+          choices: ['$14$ feet', '$16\\tfrac12$ feet', '$6$ feet', '$8$ feet'],
+          answer: 2,
+          working: '$4 \\times 3\\tfrac12 = 4 \\times \\tfrac72 = 14$ feet, and $20 - 14 = 6$ feet. B subtracts only one piece, and A is the ribbon used.',
         },
       ],
       lines: [
         { say: 'Your turn. A roll has twenty feet of ribbon. You cut four pieces, each three and a half feet long. How much ribbon is left? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Four times three and a half is four times seven halves: fourteen feet used. Twenty minus fourteen leaves six feet. B subtracts only one piece, and C is the ribbon used.', show: 'q.answer' },
+        { say: 'The answer is C. Four times three and a half is four times seven halves: fourteen feet used. Twenty minus fourteen leaves six feet. B subtracts only one piece, and A is the ribbon used.', show: 'q.answer' },
       ],
     },
     {

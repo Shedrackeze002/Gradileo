@@ -100,14 +100,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A can with radius $3\\text{ cm}$ and height $10\\text{ cm}$ has **no lid**. How much metal is it made of, to the nearest tenth?',
-          choices: ['$216.8\\text{ cm}^2$', '$245.0\\text{ cm}^2$', '$188.5\\text{ cm}^2$', '$122.5\\text{ cm}^2$'],
-          answer: 0,
+          choices: ['$122.5\\text{ cm}^2$', '$245.0\\text{ cm}^2$', '$188.5\\text{ cm}^2$', '$216.8\\text{ cm}^2$'],
+          answer: 3,
           working: 'One circle and the curved surface: $\\pi(3)^2 + 2\\pi(3)(10) = 9\\pi + 60\\pi = 69\\pi \\approx 216.8\\text{ cm}^2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A can with radius three centimetres and height ten centimetres has no lid. How much metal is it made of, to the nearest tenth? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. There is only one circle, the bottom: pi times three squared is nine pi. The curved surface is two pi times three times ten, sixty pi. Together, 69 pi, about 216.8 square centimetres. B counts a lid too.', show: 'q.answer' },
+        { say: 'The answer is D. There is only one circle, the bottom: pi times three squared is nine pi. The curved surface is two pi times three times ten, sixty pi. Together, 69 pi, about 216.8 square centimetres. B counts a lid too.', show: 'q.answer' },
       ],
     },
     {

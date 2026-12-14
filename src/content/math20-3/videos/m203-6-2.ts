@@ -85,14 +85,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A plan costs \\$5.50 a month, includes $15$ transactions, and charges \\$0.75 for each extra. Ana makes $23$ transactions in a month. What is Ana’s service charge?',
-          choices: ['\\$11.50', '\\$22.75', '\\$6.00', '\\$5.50'],
-          answer: 0,
+          choices: ['\\$5.50', '\\$22.75', '\\$6.00', '\\$11.50'],
+          answer: 3,
           working: 'Extras: $23 - 15 = 8$, and $8 \\times 0.75 = 6.00$. Service charge: $5.50 + 6.00 = 11.50$. B charges for all $23$ transactions, and C leaves out the monthly fee.',
         },
       ],
       lines: [
         { say: 'Your turn. A plan costs five dollars fifty a month, includes fifteen transactions, and charges 75 cents for each extra. Ana makes 23 transactions in a month. What is Ana’s service charge? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Ana made 23 minus fifteen, which is eight extra transactions, and eight times 75 cents is six dollars. Add the monthly fee: eleven dollars fifty. B charges for all 23 transactions, and C leaves out the monthly fee.', show: 'q.answer' },
+        { say: 'The answer is D. Ana made 23 minus fifteen, which is eight extra transactions, and eight times 75 cents is six dollars. Add the monthly fee: eleven dollars fifty. B charges for all 23 transactions, and C leaves out the monthly fee.', show: 'q.answer' },
       ],
     },
     {

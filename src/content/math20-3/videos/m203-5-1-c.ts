@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A model train car is $16$ cm long. The real car is $13.92$ m long. What is the scale?',
-          choices: ['$1 : 87$', '$1 : 0.87$', '$1 : 8.7$', '$87 : 1$'],
-          answer: 0,
+          choices: ['$1 : 0.87$', '$1 : 87$', '$1 : 8.7$', '$87 : 1$'],
+          answer: 1,
           working: '$13.92$ m $= 1392$ cm, and $1392 \\div 16 = 87$, so the scale is $1 : 87$. D has the parts the wrong way round.',
         },
       ],
       lines: [
         { say: 'Your turn. A model train car is sixteen centimetres long. The real car is 13.92 metres long. What is the scale? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 13.92 metres is 1,392 centimetres, and 1,392 divided by sixteen is eighty-seven. The scale is one to eighty-seven. D has the parts the wrong way round.', show: 'q.answer' },
+        { say: 'The answer is B. 13.92 metres is 1,392 centimetres, and 1,392 divided by sixteen is eighty-seven. The scale is one to eighty-seven. D has the parts the wrong way round.', show: 'q.answer' },
       ],
     },
     {

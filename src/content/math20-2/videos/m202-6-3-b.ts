@@ -84,14 +84,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What is the vertex of $y = (x - 1)(x - 7)$?',
-          choices: ['$(4, -9)$', '$(4, 9)$', '$(-4, 55)$', '$(0, 7)$'],
-          answer: 0,
+          choices: ['$(-4, 55)$', '$(4, 9)$', '$(4, -9)$', '$(0, 7)$'],
+          answer: 2,
           working: 'The axis is $x = \\dfrac{1 + 7}{2} = 4$, and $y = (4 - 1)(4 - 7) = (3)(-3) = -9$.',
         },
       ],
       lines: [
         { say: 'Your turn. What is the vertex of y equals x minus one, times x minus seven? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The zeros are one and seven, so the axis is x equals four. Then three times negative three is negative nine, so the vertex is four, negative nine. D is the y-intercept.', show: 'q.answer' },
+        { say: 'The answer is C. The zeros are one and seven, so the axis is x equals four. Then three times negative three is negative nine, so the vertex is four, negative nine. D is the y-intercept.', show: 'q.answer' },
       ],
     },
     {

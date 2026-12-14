@@ -71,14 +71,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $x^2 - x = 12$.',
-          choices: ['$x = 4$ or $x = -3$', '$x = -4$ or $x = 3$', '$x = 12$ or $x = 13$', '$x = 0$ or $x = 1$'],
-          answer: 0,
+          choices: ['$x = -4$ or $x = 3$', '$x = 4$ or $x = -3$', '$x = 12$ or $x = 13$', '$x = 0$ or $x = 1$'],
+          answer: 1,
           working: '$x^2 - x - 12 = 0$, so $(x - 4)(x + 3) = 0$, and $x = 4$ or $x = -3$. Check: $16 - 4 = 12$ ✓',
         },
       ],
       lines: [
         { say: 'Your turn. Solve x squared minus x equals twelve. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Subtract twelve first: x squared, minus x, minus twelve, equals zero. That factors as x minus four, times x plus three. So x is four, or negative three.', show: 'q.answer' },
+        { say: 'The answer is B. Subtract twelve first: x squared, minus x, minus twelve, equals zero. That factors as x minus four, times x plus three. So x is four, or negative three.', show: 'q.answer' },
       ],
     },
     {

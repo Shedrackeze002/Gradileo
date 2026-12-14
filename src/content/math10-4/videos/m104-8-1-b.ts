@@ -104,14 +104,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A triangle has sides of $5\\text{ cm}$, $7\\text{ cm}$ and $9\\text{ cm}$. Name it by its sides.',
-          choices: ['scalene', 'isosceles', 'equilateral', 'right'],
-          answer: 0,
+          choices: ['right', 'isosceles', 'equilateral', 'scalene'],
+          answer: 3,
           working: 'No two sides are equal, so the triangle is scalene.',
         },
       ],
       lines: [
         { say: 'Your turn. A triangle has sides of five, seven and nine centimetres. Name it by its sides. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A, scalene: no two sides are equal. D names a triangle by its angles, not its sides.', show: 'q.answer' },
+        { say: 'The answer is D, scalene: no two sides are equal. A names a triangle by its angles, not its sides.', show: 'q.answer' },
       ],
     },
     {

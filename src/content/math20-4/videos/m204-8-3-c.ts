@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A driver goes $150$ km at an average speed of $60$ km/h. How long does the trip take, in hours and minutes?',
-          choices: ['$2$ h $30$ min', '$2$ h $50$ min', '$2$ h $5$ min', '$3$ h $30$ min'],
-          answer: 0,
-          working: '$150 \\div 60 = 2.5$ h. $0.5 \\times 60 = 30$ min, so $2$ h $30$ min. B reads $0.5$ as $50$ minutes, and C as $5$ minutes.',
+          choices: ['$2$ h $5$ min', '$2$ h $50$ min', '$2$ h $30$ min', '$3$ h $30$ min'],
+          answer: 2,
+          working: '$150 \\div 60 = 2.5$ h. $0.5 \\times 60 = 30$ min, so $2$ h $30$ min. B reads $0.5$ as $50$ minutes, and A as $5$ minutes.',
         },
       ],
       lines: [
         { say: 'Your turn. A driver goes 150 kilometres, at an average speed of sixty kilometres per hour. How long does the trip take, in hours and minutes? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 150 divided by sixty is 2.5 hours. 0.5 times sixty is thirty minutes, so the trip takes two hours thirty minutes. B reads the decimal as fifty minutes, and C as five minutes.', show: 'q.answer' },
+        { say: 'The answer is C. 150 divided by sixty is 2.5 hours. 0.5 times sixty is thirty minutes, so the trip takes two hours thirty minutes. B reads the decimal as fifty minutes, and A as five minutes.', show: 'q.answer' },
       ],
     },
     {

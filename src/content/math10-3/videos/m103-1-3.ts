@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A drill is regularly \\$120 and is on sale for $15\\%$ off. What is the sale price?',
-          choices: ['\\$102.00', '\\$18.00', '\\$138.00', '\\$105.00'],
-          answer: 0,
+          choices: ['\\$138.00', '\\$18.00', '\\$102.00', '\\$105.00'],
+          answer: 2,
           working: '$15\\%$ off means you pay $85\\%$: $120 \\times 0.85 = 102$ dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. A drill is regularly 120 dollars, and is on sale for fifteen percent off. What is the sale price? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Fifteen percent off means you pay 85 percent, and 120 times 0.85 is 102 dollars. B is the discount, and C adds it instead of taking it off.', show: 'q.answer' },
+        { say: 'The answer is C. Fifteen percent off means you pay 85 percent, and 120 times 0.85 is 102 dollars. B is the discount, and A adds it instead of taking it off.', show: 'q.answer' },
       ],
     },
     {

@@ -74,14 +74,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A rectangle is $4$ m longer than it is wide. Its area is $60\\ \\text{m}^2$. How wide is it?',
-          choices: ['$6$ m', '$10$ m', '$-10$ m', '$15$ m'],
-          answer: 0,
+          choices: ['$10$ m', '$6$ m', '$-10$ m', '$15$ m'],
+          answer: 1,
           working: '$w(w + 4) = 60$, so $w^2 + 4w - 60 = 0$ and $(w + 10)(w - 6) = 0$. Reject $w = -10$: the width is $6$ m (and the length $10$ m).',
         },
       ],
       lines: [
         { say: 'Your turn. A rectangle is four metres longer than it is wide, and its area is sixty square metres. How wide is it? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. w times w plus four is sixty, so w squared plus four w minus sixty is zero. That factors as w plus ten, times w minus six. Reject negative ten: the width is six metres. Ten metres is the length.', show: 'q.answer' },
+        { say: 'The answer is B. w times w plus four is sixty, so w squared plus four w minus sixty is zero. That factors as w plus ten, times w minus six. Reject negative ten: the width is six metres. Ten metres is the length.', show: 'q.answer' },
       ],
     },
     {

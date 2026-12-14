@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'On a floor plan, $1$ cm represents $2$ m. A bedroom is $2.5$ cm long on the plan. How long is the real bedroom?',
-          choices: ['$5$ m', '$1.25$ m', '$4.5$ m', '$50$ m'],
-          answer: 0,
+          choices: ['$50$ m', '$1.25$ m', '$4.5$ m', '$5$ m'],
+          answer: 3,
           working: '$2.5 \\times 2 = 5$ m. B divides, and C adds.',
         },
       ],
       lines: [
         { say: 'Your turn. On a floor plan, one centimetre represents two metres. A bedroom is 2.5 centimetres long on the plan. How long is the real bedroom? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 2.5 times two is five metres. B divides, which makes the real room smaller than the drawing, and C adds instead of multiplying.', show: 'q.answer' },
+        { say: 'The answer is D. 2.5 times two is five metres. B divides, which makes the real room smaller than the drawing, and C adds instead of multiplying.', show: 'q.answer' },
       ],
     },
     {

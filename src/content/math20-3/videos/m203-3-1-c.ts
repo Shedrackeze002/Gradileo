@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A cooler’s inside is $50$ cm by $30$ cm by $32$ cm. How many litres does it hold?',
-          choices: ['$48$ L', '$48\\,000$ L', '$4.8$ L', '$480$ L'],
-          answer: 0,
+          choices: ['$4.8$ L', '$48\\,000$ L', '$48$ L', '$480$ L'],
+          answer: 2,
           working: '$V = 50 \\times 30 \\times 32 = 48\\,000\\ \\text{cm}^3$, and $48\\,000 \\div 1000 = 48$ L.',
         },
       ],
       lines: [
         { say: 'Your turn. The inside of a cooler is fifty centimetres by thirty by thirty-two. How many litres does it hold? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Fifty times thirty times thirty-two is 48,000 cubic centimetres, and dividing by 1,000 gives forty-eight litres.', show: 'q.answer' },
+        { say: 'The answer is C. Fifty times thirty times thirty-two is 48,000 cubic centimetres, and dividing by 1,000 gives forty-eight litres.', show: 'q.answer' },
       ],
     },
     {

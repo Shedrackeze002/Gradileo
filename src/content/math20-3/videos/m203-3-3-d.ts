@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A rectangular planter $2$ m long and $0.5$ m wide holds $0.4\\ \\text{m}^3$ of soil. How deep is the soil?',
-          choices: ['$0.4$ m', '$0.8$ m', '$0.2$ m', '$2.5$ m'],
-          answer: 0,
+          choices: ['$0.8$ m', '$0.4$ m', '$0.2$ m', '$2.5$ m'],
+          answer: 1,
           working: '$0.4 = 2 \\times 0.5 \\times h = 1 \\times h$, so $h = 0.4$ m.',
         },
       ],
       lines: [
         { say: 'Your turn. A rectangular planter two metres long and half a metre wide holds 0.4 cubic metres of soil. How deep is the soil? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 0.4 equals two times 0.5 times h, and two times 0.5 is one, so h is 0.4 metres.', show: 'q.answer' },
+        { say: 'The answer is B. 0.4 equals two times 0.5 times h, and two times 0.5 is one, so h is 0.4 metres.', show: 'q.answer' },
       ],
     },
     {

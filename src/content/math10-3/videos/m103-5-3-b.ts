@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A closed can has a radius of $4\\text{ cm}$ and a height of $10\\text{ cm}$. What is its surface area, to the nearest square centimetre?',
-          choices: ['$352\\text{ cm}^2$', '$302\\text{ cm}^2$', '$251\\text{ cm}^2$', '$503\\text{ cm}^2$'],
-          answer: 0,
+          choices: ['$503\\text{ cm}^2$', '$302\\text{ cm}^2$', '$251\\text{ cm}^2$', '$352\\text{ cm}^2$'],
+          answer: 3,
           working: '$2\\pi(4)^2 + 2\\pi(4)(10) = 32\\pi + 80\\pi = 112\\pi \\approx 352\\text{ cm}^2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A closed can has a radius of four centimetres, and a height of ten centimetres. What is its surface area, to the nearest square centimetre? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Two pi times four squared is 32 pi, and two pi times four times ten is eighty pi. Together, 112 pi is about 352 square centimetres. B has only one circle, and C is the curved side alone.', show: 'q.answer' },
+        { say: 'The answer is D. Two pi times four squared is 32 pi, and two pi times four times ten is eighty pi. Together, 112 pi is about 352 square centimetres. B has only one circle, and C is the curved side alone.', show: 'q.answer' },
       ],
     },
     {

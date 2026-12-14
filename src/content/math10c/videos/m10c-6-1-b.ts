@@ -77,14 +77,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which equation is linear?',
-          choices: ['$3x - 4y = 12$', '$y = x^2 + 1$', '$xy = 8$', '$y = \\dfrac{2}{x}$'],
-          answer: 0,
+          choices: ['$y = x^2 + 1$', '$3x - 4y = 12$', '$xy = 8$', '$y = \\dfrac{2}{x}$'],
+          answer: 1,
           working: 'In $3x - 4y = 12$ both variables are to the first power and are not multiplied together.',
         },
       ],
       lines: [
         { say: 'Your turn. Which of these equations is linear? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Both variables are to the first power, and they are not multiplied together. B has x squared, C multiplies x and y, and D has x in a denominator.', show: 'q.answer' },
+        { say: 'The answer is B. Both variables are to the first power, and they are not multiplied together. A has x squared, C multiplies x and y, and D has x in a denominator.', show: 'q.answer' },
       ],
     },
     {

@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A gazebo roof is a square pyramid with a base side of $12$ ft and a slant height of $10$ ft. How much roofing covers the four faces?',
-          choices: ['$240\\ \\text{ft}^2$', '$384\\ \\text{ft}^2$', '$480\\ \\text{ft}^2$', '$120\\ \\text{ft}^2$'],
-          answer: 0,
+          choices: ['$120\\ \\text{ft}^2$', '$384\\ \\text{ft}^2$', '$480\\ \\text{ft}^2$', '$240\\ \\text{ft}^2$'],
+          answer: 3,
           working: 'A roof has no base: $4 \\times \\tfrac12 \\times 12 \\times 10 = 240\\ \\text{ft}^2$. B adds the base, and C forgets the one half.',
         },
       ],
       lines: [
         { say: 'Your turn. A gazebo roof is a square pyramid, with a base side of twelve feet and a slant height of ten feet. How much roofing covers the four faces? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A roof has no base, so only the triangles: four times one half, times twelve, times ten, is 240 square feet. B adds the base, and C forgets the one half.', show: 'q.answer' },
+        { say: 'The answer is D. A roof has no base, so only the triangles: four times one half, times twelve, times ten, is 240 square feet. B adds the base, and C forgets the one half.', show: 'q.answer' },
       ],
     },
     {

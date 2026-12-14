@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A sidewalk section is $10$ m long, $1.5$ m wide and $8$ cm thick. How much concrete does it need?',
-          choices: ['$1.2\\ \\text{m}^3$', '$120\\ \\text{m}^3$', '$12\\ \\text{m}^3$', '$0.12\\ \\text{m}^3$'],
-          answer: 0,
-          working: '$8$ cm $= 0.08$ m, so $V = 10 \\times 1.5 \\times 0.08 = 1.2\\ \\text{m}^3$. B forgets to convert the thickness.',
+          choices: ['$120\\ \\text{m}^3$', '$1.2\\ \\text{m}^3$', '$12\\ \\text{m}^3$', '$0.12\\ \\text{m}^3$'],
+          answer: 1,
+          working: '$8$ cm $= 0.08$ m, so $V = 10 \\times 1.5 \\times 0.08 = 1.2\\ \\text{m}^3$. A forgets to convert the thickness.',
         },
       ],
       lines: [
         { say: 'Your turn. A sidewalk section is ten metres long, 1.5 metres wide, and eight centimetres thick. How much concrete does it need? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Eight centimetres is 0.08 metres, so ten times 1.5 times 0.08 is 1.2 cubic metres. B forgets to convert the thickness.', show: 'q.answer' },
+        { say: 'The answer is B. Eight centimetres is 0.08 metres, so ten times 1.5 times 0.08 is 1.2 cubic metres. A forgets to convert the thickness.', show: 'q.answer' },
       ],
     },
     {

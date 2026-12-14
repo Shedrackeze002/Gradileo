@@ -102,14 +102,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Factor $2x^2 - 12x + 18$ completely.',
-          choices: ['$2(x - 3)^2$', '$(2x - 6)(x - 3)$', '$2(x - 9)(x + 1)$', '$2(x + 3)^2$'],
-          answer: 0,
+          choices: ['$2(x + 3)^2$', '$(2x - 6)(x - 3)$', '$2(x - 9)(x + 1)$', '$2(x - 3)^2$'],
+          answer: 3,
           working: '$2x^2 - 12x + 18 = 2(x^2 - 6x + 9) = 2(x - 3)^2$.',
         },
       ],
       lines: [
         { say: 'Your turn. Factor two x squared minus twelve x plus eighteen completely. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Take out the common factor two, which leaves x squared minus six x plus nine: a perfect square, x minus three, squared. B is equal, but not complete, because two x minus six still has a factor of two.', show: 'q.answer' },
+        { say: 'The answer is D. Take out the common factor two, which leaves x squared minus six x plus nine: a perfect square, x minus three, squared. B is equal, but not complete, because two x minus six still has a factor of two.', show: 'q.answer' },
       ],
     },
     {

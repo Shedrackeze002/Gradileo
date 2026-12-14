@@ -76,14 +76,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A small box holds $3$ L. A similar box has every length twice as long. How much does it hold?',
-          choices: ['$24$ L', '$6$ L', '$12$ L', '$9$ L'],
-          answer: 0,
+          choices: ['$9$ L', '$6$ L', '$12$ L', '$24$ L'],
+          answer: 3,
           working: 'Capacity is a volume, so multiply by $k^3 = 2^3 = 8$: $3 \\times 8 = 24$ L. B multiplies by $k$, and C by $k^2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A small box holds three litres. A similar box has every length twice as long. How much does it hold? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Capacity is a volume, so multiply by two cubed, which is eight: twenty-four litres. B multiplies by k, and C by k squared.', show: 'q.answer' },
+        { say: 'The answer is D. Capacity is a volume, so multiply by two cubed, which is eight: twenty-four litres. B multiplies by k, and C by k squared.', show: 'q.answer' },
       ],
     },
     {

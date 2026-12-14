@@ -110,14 +110,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In an isosceles triangle, the angle between the two equal sides is $52^\\circ$. What is each of the other two angles?',
-          choices: ['$64^\\circ$', '$52^\\circ$', '$128^\\circ$', '$76^\\circ$'],
-          answer: 0,
+          choices: ['$76^\\circ$', '$52^\\circ$', '$128^\\circ$', '$64^\\circ$'],
+          answer: 3,
           working: 'The other two angles are equal: $2x + 52^\\circ = 180^\\circ$, so $2x = 128^\\circ$ and $x = 64^\\circ$.',
         },
       ],
       lines: [
         { say: 'Your turn. In an isosceles triangle, the angle between the two equal sides is fifty-two degrees. What is each of the other two angles? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The other two angles are opposite the equal sides, so they are equal. Two x plus fifty-two is 180, so two x is 128, and each angle is sixty-four degrees.', show: 'q.answer' },
+        { say: 'The answer is D. The other two angles are opposite the equal sides, so they are equal. Two x plus fifty-two is 180, so two x is 128, and each angle is sixty-four degrees.', show: 'q.answer' },
       ],
     },
     {

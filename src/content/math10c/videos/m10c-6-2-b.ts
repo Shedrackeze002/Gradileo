@@ -99,14 +99,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A candle is $30\\text{ cm}$ tall and burns $2\\text{ cm}$ per hour: $h = 30 - 2t$. What does the $t$-intercept mean?',
-          choices: ['The candle burns out after $15$ hours.', 'The candle starts $30\\text{ cm}$ tall.', 'The candle burns $2\\text{ cm}$ each hour.', 'The candle burns out after $30$ hours.'],
-          answer: 0,
+          choices: ['The candle burns $2\\text{ cm}$ each hour.', 'The candle starts $30\\text{ cm}$ tall.', 'The candle burns out after $15$ hours.', 'The candle burns out after $30$ hours.'],
+          answer: 2,
           working: 'At the $t$-intercept, $h = 0$: $0 = 30 - 2t$, so $t = 15$. The candle has burned down after $15$ hours.',
         },
       ],
       lines: [
         { say: 'Your turn. A candle is thirty centimetres tall and burns two centimetres per hour, so h equals thirty minus two t. What does the t intercept mean? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. At the t intercept the height is zero: zero equals thirty minus two t, so t is fifteen. The candle has burned out after fifteen hours. B describes the h intercept, and C the rate of change.', show: 'q.answer' },
+        { say: 'The answer is C. At the t intercept the height is zero: zero equals thirty minus two t, so t is fifteen. The candle has burned out after fifteen hours. B describes the h intercept, and A the rate of change.', show: 'q.answer' },
       ],
     },
     {

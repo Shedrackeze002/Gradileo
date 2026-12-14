@@ -81,14 +81,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Order $3\\sqrt{2}$, $2\\sqrt{5}$ and $4$ from least to greatest.',
-          choices: ['$4 < 3\\sqrt{2} < 2\\sqrt{5}$', '$3\\sqrt{2} < 2\\sqrt{5} < 4$', '$2\\sqrt{5} < 3\\sqrt{2} < 4$', '$4 < 2\\sqrt{5} < 3\\sqrt{2}$'],
-          answer: 0,
+          choices: ['$3\\sqrt{2} < 2\\sqrt{5} < 4$', '$4 < 3\\sqrt{2} < 2\\sqrt{5}$', '$2\\sqrt{5} < 3\\sqrt{2} < 4$', '$4 < 2\\sqrt{5} < 3\\sqrt{2}$'],
+          answer: 1,
           working: '$3\\sqrt{2} = \\sqrt{18}$, $2\\sqrt{5} = \\sqrt{20}$ and $4 = \\sqrt{16}$, and $16 < 18 < 20$.',
         },
       ],
       lines: [
         { say: 'Your turn. Order three root two, two root five, and four, from least to greatest. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Three root two is root eighteen, two root five is root twenty, and four is root sixteen. Sixteen, eighteen, twenty: so four, three root two, then two root five.', show: 'q.answer' },
+        { say: 'The answer is B. Three root two is root eighteen, two root five is root twenty, and four is root sixteen. Sixteen, eighteen, twenty: so four, three root two, then two root five.', show: 'q.answer' },
       ],
     },
     {

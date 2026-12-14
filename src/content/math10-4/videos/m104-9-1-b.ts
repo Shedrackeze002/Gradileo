@@ -91,14 +91,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A school asks whether to build a new sports field. Which sample is fair?',
-          choices: ['$30$ students picked at random from the school list', 'the soccer team', 'your friends', 'fans at a soccer game'],
-          answer: 0,
+          choices: ['your friends', 'the soccer team', '$30$ students picked at random from the school list', 'fans at a soccer game'],
+          answer: 2,
           working: 'Picking at random from the whole school gives every student the same chance to be asked.',
         },
       ],
       lines: [
         { say: 'Your turn. A school asks whether to build a new sports field. Which sample is fair? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Picking at random from the whole school list gives every student the same chance. The soccer team and the fans probably want the field more than most students do.', show: 'q.answer' },
+        { say: 'The answer is C. Picking at random from the whole school list gives every student the same chance. The soccer team and the fans probably want the field more than most students do.', show: 'q.answer' },
       ],
     },
     {

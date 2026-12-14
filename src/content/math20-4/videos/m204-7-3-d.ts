@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A floor is $20$ m². Add $10\\%$ for waste. Each box covers $2.5$ m² and costs \\$30.00. GST is $5\\%$. What is the total cost?',
-          choices: ['\\$283.50', '\\$270.00', '\\$252.00', '\\$13.50'],
-          answer: 0,
-          working: '$20 \\times 1.1 = 22$ m². $22 \\div 2.5 = 8.8$, so $9$ boxes. $9 \\times 30 = 270.00$. GST: $13.50$. Total: $283.50$. B forgets GST, C forgets the waste, and D is the GST only.',
+          choices: ['\\$13.50', '\\$270.00', '\\$252.00', '\\$283.50'],
+          answer: 3,
+          working: '$20 \\times 1.1 = 22$ m². $22 \\div 2.5 = 8.8$, so $9$ boxes. $9 \\times 30 = 270.00$. GST: $13.50$. Total: $283.50$. B forgets GST, C forgets the waste, and A is the GST only.',
         },
       ],
       lines: [
         { say: 'Your turn. A floor is twenty square metres. Add ten percent for waste. Each box covers 2.5 square metres and costs thirty dollars. GST is five percent. What is the total cost? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. With waste, the area is 22 square metres. 22 divided by 2.5 is 8.8, so nine boxes. Nine times thirty is 270 dollars, and the GST is thirteen fifty, for a total of 283 dollars fifty. B forgets the GST, and C forgets the waste.', show: 'q.answer' },
+        { say: 'The answer is D. With waste, the area is 22 square metres. 22 divided by 2.5 is 8.8, so nine boxes. Nine times thirty is 270 dollars, and the GST is thirteen fifty, for a total of 283 dollars fifty. B forgets the GST, and C forgets the waste.', show: 'q.answer' },
       ],
     },
     {

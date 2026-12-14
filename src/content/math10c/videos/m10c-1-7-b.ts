@@ -90,14 +90,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A cone has radius $3\\text{ cm}$ and height $4\\text{ cm}$. What is its volume, to the nearest tenth?',
-          choices: ['$37.7\\text{ cm}^3$', '$113.1\\text{ cm}^3$', '$47.1\\text{ cm}^3$', '$12.6\\text{ cm}^3$'],
-          answer: 0,
+          choices: ['$113.1\\text{ cm}^3$', '$37.7\\text{ cm}^3$', '$47.1\\text{ cm}^3$', '$12.6\\text{ cm}^3$'],
+          answer: 1,
           working: '$V = \\tfrac13\\pi(3)^2(4) = 12\\pi \\approx 37.7\\text{ cm}^3$.',
         },
       ],
       lines: [
         { say: 'Your turn. A cone has a radius of three centimetres and a height of four. What is its volume, to the nearest tenth? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. One third pi, times three squared, times four, is twelve pi, about 37.7 cubic centimetres. B forgets the one third; it is the cylinder.', show: 'q.answer' },
+        { say: 'The answer is B. One third pi, times three squared, times four, is twelve pi, about 37.7 cubic centimetres. A forgets the one third; it is the cylinder.', show: 'q.answer' },
       ],
     },
     {

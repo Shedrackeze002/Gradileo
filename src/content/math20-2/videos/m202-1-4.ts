@@ -102,14 +102,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Kai is thinking of a two-digit multiple of $8$. The sum of its digits is $10$. What is the number?',
-          choices: ['$64$', '$46$', '$28$', '$82$'],
-          answer: 0,
+          choices: ['$28$', '$46$', '$64$', '$82$'],
+          answer: 2,
           working: 'Two-digit multiples of 8: $16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96$. Only $64$ has a digit sum of $10$. The others are not multiples of 8.',
         },
       ],
       lines: [
         { say: 'Your turn. Kai is thinking of a two-digit multiple of eight. The sum of its digits is ten. What is the number? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. List the two-digit multiples of eight, from sixteen to ninety-six. Only sixty-four has digits that add to ten. The other choices add to ten, but are not multiples of eight.', show: 'q.answer' },
+        { say: 'The answer is C. List the two-digit multiples of eight, from sixteen to ninety-six. Only sixty-four has digits that add to ten. The other choices add to ten, but are not multiples of eight.', show: 'q.answer' },
       ],
     },
     {

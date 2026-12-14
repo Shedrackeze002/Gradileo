@@ -76,14 +76,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'On a line graph, the water in a dugout is $240$ cm deep on June 1 and $180$ cm deep on August 1. What is the average rate of change?',
-          choices: ['$-30$ cm per month', '$-60$ cm per month', '$30$ cm per month', '$-20$ cm per month'],
-          answer: 0,
-          working: 'Change in depth: $180 - 240 = -60$ cm, over $2$ months, so $-60 \\div 2 = -30$ cm per month. B forgets to divide by the time.',
+          choices: ['$-60$ cm per month', '$-30$ cm per month', '$30$ cm per month', '$-20$ cm per month'],
+          answer: 1,
+          working: 'Change in depth: $180 - 240 = -60$ cm, over $2$ months, so $-60 \\div 2 = -30$ cm per month. A forgets to divide by the time.',
         },
       ],
       lines: [
         { say: 'Your turn. On a line graph, the water in a dugout is 240 centimetres deep on June first, and 180 centimetres deep on August first. What is the average rate of change? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The depth changes by 180 minus 240, negative sixty centimetres, over two months. That is negative thirty centimetres per month. B forgets to divide by the time.', show: 'q.answer' },
+        { say: 'The answer is B. The depth changes by 180 minus 240, negative sixty centimetres, over two months. That is negative thirty centimetres per month. A forgets to divide by the time.', show: 'q.answer' },
       ],
     },
     {

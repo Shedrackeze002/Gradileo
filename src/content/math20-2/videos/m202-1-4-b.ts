@@ -119,14 +119,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In the same game, there are $22$ counters and you go first. How many should you take?',
-          choices: ['$2$', '$1$', '$3$', 'You cannot win.'],
-          answer: 0,
+          choices: ['$3$', '$1$', '$2$', 'You cannot win.'],
+          answer: 2,
           working: 'The nearest multiple of 4 below 22 is 20, so take $22 - 20 = 2$. Then leave 16, 12, 8, 4 and 0.',
         },
       ],
       lines: [
         { say: 'Your turn. In the same game, there are twenty-two counters, and you go first. How many should you take? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The nearest multiple of four below twenty-two is twenty, so take two. Then keep leaving a multiple of four: sixteen, twelve, eight, four, and zero.', show: 'q.answer' },
+        { say: 'The answer is C. The nearest multiple of four below twenty-two is twenty, so take two. Then keep leaving a multiple of four: sixteen, twelve, eight, four, and zero.', show: 'q.answer' },
       ],
     },
     {

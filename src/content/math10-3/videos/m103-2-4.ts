@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Gross pay is \\$800. Income tax is 15% of gross pay above \\$500. What is the income tax?',
-          choices: ['\\$45.00', '\\$120.00', '\\$75.00', '\\$300.00'],
-          answer: 0,
+          choices: ['\\$300.00', '\\$120.00', '\\$75.00', '\\$45.00'],
+          answer: 3,
           working: '$800 - 500 = 300$, and $0.15 \\times 300 = 45$ dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. Gross pay is 800 dollars. Income tax is fifteen percent of gross pay above 500 dollars. What is the income tax? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Subtract the exemption first: 800 minus 500 is 300. Fifteen percent of 300 is 45 dollars. B uses the whole gross pay.', show: 'q.answer' },
+        { say: 'The answer is D. Subtract the exemption first: 800 minus 500 is 300. Fifteen percent of 300 is 45 dollars. B uses the whole gross pay.', show: 'q.answer' },
       ],
     },
     {

@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A concrete pad is $6$ m long, $4$ m wide and $0.15$ m thick. How much concrete does it need?',
-          choices: ['$3.6\\ \\text{m}^3$', '$24\\ \\text{m}^3$', '$10.15\\ \\text{m}^3$', '$36\\ \\text{m}^3$'],
-          answer: 0,
-          working: '$V = 6 \\times 4 \\times 0.15 = 3.6\\ \\text{m}^3$. B is the area of the top, not the volume.',
+          choices: ['$24\\ \\text{m}^3$', '$3.6\\ \\text{m}^3$', '$10.15\\ \\text{m}^3$', '$36\\ \\text{m}^3$'],
+          answer: 1,
+          working: '$V = 6 \\times 4 \\times 0.15 = 3.6\\ \\text{m}^3$. A is the area of the top, not the volume.',
         },
       ],
       lines: [
         { say: 'Your turn. A concrete pad is six metres long, four metres wide, and 0.15 metres thick. How much concrete does it need? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Six times four times 0.15 is 3.6 cubic metres. B is only the area of the top.', show: 'q.answer' },
+        { say: 'The answer is B. Six times four times 0.15 is 3.6 cubic metres. A is only the area of the top.', show: 'q.answer' },
       ],
     },
     {

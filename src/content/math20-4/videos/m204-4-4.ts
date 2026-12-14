@@ -58,14 +58,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A car payment is \\$310 a month. Insurance is \\$1,920 a year, gas is \\$140 a month and maintenance is \\$45 a month. What is the total monthly cost?',
-          choices: ['\\$655', '\\$495', '\\$2,415', '\\$310'],
-          answer: 0,
-          working: 'Insurance: $1{,}920 \\div 12 = 160$. Total: $310 + 160 + 140 + 45 = 655$. B forgets the insurance, C adds the yearly insurance, and D is only the payment.',
+          choices: ['\\$310', '\\$495', '\\$2,415', '\\$655'],
+          answer: 3,
+          working: 'Insurance: $1{,}920 \\div 12 = 160$. Total: $310 + 160 + 140 + 45 = 655$. B forgets the insurance, C adds the yearly insurance, and A is only the payment.',
         },
       ],
       lines: [
         { say: 'Your turn. A car payment is 310 dollars a month. Insurance is 1,920 dollars a year, gas is 140 dollars a month, and maintenance is 45 dollars a month. What is the total monthly cost? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The insurance is 1,920 divided by twelve: 160 dollars a month. Then 310 plus 160 plus 140 plus 45 is 655 dollars. B forgets the insurance, C adds the yearly insurance, and D is only the payment.', show: 'q.answer' },
+        { say: 'The answer is D. The insurance is 1,920 divided by twelve: 160 dollars a month. Then 310 plus 160 plus 140 plus 45 is 655 dollars. B forgets the insurance, C adds the yearly insurance, and A is only the payment.', show: 'q.answer' },
       ],
     },
     {

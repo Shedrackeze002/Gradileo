@@ -89,14 +89,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A $4\\text{ m}$ ladder makes a $70^\\circ$ angle with the ground. You want the distance from the wall to its foot. Which ratio should you use?',
-          choices: ['cosine', 'sine', 'tangent', 'none of them'],
-          answer: 0,
+          choices: ['none of them', 'sine', 'tangent', 'cosine'],
+          answer: 3,
           working: 'The ladder is the hypotenuse, and the distance along the ground touches the $70^\\circ$ angle, so it is adjacent. Adjacent and hypotenuse: CAH, cosine.',
         },
       ],
       lines: [
         { say: 'Your turn. A four-metre ladder makes a seventy-degree angle with the ground. You want the distance from the wall to its foot. Which ratio should you use? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A, cosine. The ladder is the hypotenuse, and the distance along the ground touches the angle, so it is adjacent. Adjacent and hypotenuse: CAH.', show: 'q.answer' },
+        { say: 'The answer is D, cosine. The ladder is the hypotenuse, and the distance along the ground touches the angle, so it is adjacent. Adjacent and hypotenuse: CAH.', show: 'q.answer' },
       ],
     },
     {

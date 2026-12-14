@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'The value $1$ occurs twice, $2$ occurs four times and $3$ occurs twice. Find the population standard deviation.',
-          choices: ['$0.71$', '$0.82$', '$0.76$', '$2$'],
-          answer: 0,
+          choices: ['$0.82$', '$0.71$', '$0.76$', '$2$'],
+          answer: 1,
           working: '$N = 8$ and $\\mu = \\dfrac{2 + 8 + 6}{8} = 2$. $\\Sigma f(x - \\mu)^2 = 2(1) + 4(0) + 2(1) = 4$, so $\\sigma = \\sqrt{\\dfrac{4}{8}} \\approx 0.71$.',
         },
       ],
       lines: [
         { say: 'Your turn. The value one occurs twice, two occurs four times, and three occurs twice. Find the population standard deviation. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. N is eight, and the mean is two. The weighted squared deviations add to four, so sigma is the square root of four over eight, about 0.71. B ignores the frequencies, and C divides by seven.', show: 'q.answer' },
+        { say: 'The answer is B. N is eight, and the mean is two. The weighted squared deviations add to four, so sigma is the square root of four over eight, about 0.71. A ignores the frequencies, and C divides by seven.', show: 'q.answer' },
       ],
     },
     {

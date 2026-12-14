@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A baby weighs $7$ lb $6$ oz. What is the weight in ounces?',
-          choices: ['$118$ oz', '$76$ oz', '$90$ oz', '$7.6$ oz'],
-          answer: 0,
-          working: '$7 \\times 16 = 112$ oz, and $112 + 6 = 118$ oz. B uses $10$ instead of $16$, and C uses $12$.',
+          choices: ['$76$ oz', '$118$ oz', '$90$ oz', '$7.6$ oz'],
+          answer: 1,
+          working: '$7 \\times 16 = 112$ oz, and $112 + 6 = 118$ oz. A uses $10$ instead of $16$, and C uses $12$.',
         },
       ],
       lines: [
         { say: 'Your turn. A baby weighs seven pounds six ounces. What is the weight in ounces? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Seven times sixteen is 112 ounces, plus six is 118 ounces. B uses ten instead of sixteen, and C uses twelve, the number for feet and inches.', show: 'q.answer' },
+        { say: 'The answer is B. Seven times sixteen is 112 ounces, plus six is 118 ounces. A uses ten instead of sixteen, and C uses twelve, the number for feet and inches.', show: 'q.answer' },
       ],
     },
     {

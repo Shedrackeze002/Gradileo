@@ -58,14 +58,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $\\sqrt{x + 5} = \\sqrt{x} + 1$.',
-          choices: ['$x = 4$', '$x = 2$', '$x = 16$', 'No solution'],
-          answer: 0,
+          choices: ['$x = 16$', '$x = 2$', '$x = 4$', 'No solution'],
+          answer: 2,
           working: 'Squaring gives $x + 5 = x + 2\\sqrt{x} + 1$, so $2\\sqrt{x} = 4$, $\\sqrt{x} = 2$ and $x = 4$. Check: $\\sqrt{9} = 3 = \\sqrt{4} + 1$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve root x plus five equals root x, plus one. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Squaring gives x plus five equals x, plus two root x, plus one. So two root x is four, root x is two, and x is four. Check: root nine is three, and root four plus one is three. B stops at root x.', show: 'q.answer' },
+        { say: 'The answer is C. Squaring gives x plus five equals x, plus two root x, plus one. So two root x is four, root x is two, and x is four. Check: root nine is three, and root four plus one is three. B stops at root x.', show: 'q.answer' },
       ],
     },
     {

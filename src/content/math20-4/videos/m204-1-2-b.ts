@@ -73,14 +73,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A pipe is $4\\tfrac38$ feet long. You cut off $1\\tfrac34$ feet. How much is left?',
-          choices: ['$2\\tfrac58$ feet', '$3\\tfrac38$ feet', '$6\\tfrac18$ feet', '$2\\tfrac38$ feet'],
-          answer: 0,
+          choices: ['$3\\tfrac38$ feet', '$2\\tfrac58$ feet', '$6\\tfrac18$ feet', '$2\\tfrac38$ feet'],
+          answer: 1,
           working: '$4\\tfrac38 = \\tfrac{35}{8}$ and $1\\tfrac34 = \\tfrac{14}{8}$, so $\\tfrac{35}{8} - \\tfrac{14}{8} = \\tfrac{21}{8} = 2\\tfrac58$. C adds instead of subtracting.',
         },
       ],
       lines: [
         { say: 'Your turn. A pipe is four and three eighths feet long. You cut off one and three quarters feet. How much is left? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Four and three eighths is 35 eighths, and one and three quarters is fourteen eighths. 35 minus fourteen is 21 eighths, which is two and five eighths feet. C adds instead of subtracting.', show: 'q.answer' },
+        { say: 'The answer is B. Four and three eighths is 35 eighths, and one and three quarters is fourteen eighths. 35 minus fourteen is 21 eighths, which is two and five eighths feet. C adds instead of subtracting.', show: 'q.answer' },
       ],
     },
     {

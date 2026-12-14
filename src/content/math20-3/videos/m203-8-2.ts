@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'The table gives the points of a line graph of the water in a dugout. Which describes the trend?',
-          choices: ['down from May to August, then up in September', 'down the whole time', 'up from May to August, then down', 'about the same the whole time'],
-          answer: 0,
+          choices: ['about the same the whole time', 'down the whole time', 'up from May to August, then down', 'down from May to August, then up in September'],
+          answer: 3,
           working: 'The depth falls from $240$ to $150$ cm by August, then rises to $160$ cm in September. B misses the change of direction.',
         },
       ],
       lines: [
         { say: 'Your turn. The table gives the points of a line graph of the water in a dugout. Which describes the trend? Pause the video and try it.', show: ['t', 'q'], wait: 6 },
-        { say: 'The answer is A. The depth falls from 240 centimetres to 150 by August, then rises to 160 in September. B misses the change of direction at the end.', show: 'q.answer' },
+        { say: 'The answer is D. The depth falls from 240 centimetres to 150 by August, then rises to 160 in September. B misses the change of direction at the end.', show: 'q.answer' },
       ],
     },
     {

@@ -70,14 +70,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A $12$ m zip line drops $3$ m from start to finish. What angle does it make with the horizontal, to the nearest tenth of a degree?',
-          choices: ['$14.5^\\circ$', '$75.5^\\circ$', '$14.0^\\circ$', '$0.3^\\circ$'],
-          answer: 0,
-          working: 'The drop is opposite and the line is the hypotenuse: $\\sin\\theta = \\dfrac{3}{12} = 0.25$, so $\\theta = \\sin^{-1}(0.25) \\approx 14.5^\\circ$. B uses cosine, and C uses tangent.',
+          choices: ['$14.0^\\circ$', '$75.5^\\circ$', '$14.5^\\circ$', '$0.3^\\circ$'],
+          answer: 2,
+          working: 'The drop is opposite and the line is the hypotenuse: $\\sin\\theta = \\dfrac{3}{12} = 0.25$, so $\\theta = \\sin^{-1}(0.25) \\approx 14.5^\\circ$. B uses cosine, and A uses tangent.',
         },
       ],
       lines: [
         { say: 'Your turn. A twelve-metre zip line drops three metres from start to finish. What angle does it make with the horizontal? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The drop is opposite, and the line is the hypotenuse: SOH. Sine theta is three over twelve, 0.25, and the inverse sine is about 14.5 degrees. B uses cosine, and C uses tangent.', show: 'q.answer' },
+        { say: 'The answer is C. The drop is opposite, and the line is the hypotenuse: SOH. Sine theta is three over twelve, 0.25, and the inverse sine is about 14.5 degrees. B uses cosine, and A uses tangent.', show: 'q.answer' },
       ],
     },
     {

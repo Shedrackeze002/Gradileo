@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'For $2x^2 - 3x - 5 = 0$, what is $b^2 - 4ac$?',
-          choices: ['$49$', '$-31$', '$-49$', '$31$'],
-          answer: 0,
+          choices: ['$-49$', '$-31$', '$49$', '$31$'],
+          answer: 2,
           working: '$a = 2$, $b = -3$ and $c = -5$: $(-3)^2 - 4(2)(-5) = 9 + 40 = 49$.',
         },
       ],
       lines: [
         { say: 'Your turn. For two x squared, minus three x, minus five, equals zero, what is b squared, minus four "a" c? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. b is negative three, so b squared is nine. And negative four, times two, times negative five, is plus forty. So the total is forty-nine. B forgets that c is negative.', show: 'q.answer' },
+        { say: 'The answer is C. b is negative three, so b squared is nine. And negative four, times two, times negative five, is plus forty. So the total is forty-nine. B forgets that c is negative.', show: 'q.answer' },
       ],
     },
     {

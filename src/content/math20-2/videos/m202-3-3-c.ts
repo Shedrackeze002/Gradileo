@@ -57,14 +57,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Two points are $500$ m apart, with a balloon between them. Its angles of elevation are $58^\\circ$ and $50^\\circ$. How high is the balloon, to the nearest metre?',
-          choices: ['$342$ m', '$403$ m', '$213$ m', '$446$ m'],
-          answer: 0,
+          choices: ['$213$ m', '$403$ m', '$342$ m', '$446$ m'],
+          answer: 2,
           working: 'The top angle is $72^\\circ$. The slanted side from the $58^\\circ$ point is $\\dfrac{500\\sin 50^\\circ}{\\sin 72^\\circ} \\approx 402.73$, so $h \\approx 402.73\\sin 58^\\circ \\approx 342$ m.',
         },
       ],
       lines: [
         { say: 'Your turn. Two points are 500 metres apart, with a balloon between them. Its angles of elevation are fifty-eight and fifty degrees. How high is the balloon? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The top angle is seventy-two degrees. The slanted side from the fifty-eight degree point is about 402.73 metres, and that times sine fifty-eight is about 342 metres. B stops after the first step.', show: 'q.answer' },
+        { say: 'The answer is C. The top angle is seventy-two degrees. The slanted side from the fifty-eight degree point is about 402.73 metres, and that times sine fifty-eight is about 342 metres. B stops after the first step.', show: 'q.answer' },
       ],
     },
     {

@@ -98,14 +98,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: '$\\triangle PQS$ and $\\triangle RQS$ share side $QS$. $PQ = RQ$ and $\\angle PQS = \\angle RQS$. Which condition proves them congruent?',
-          choices: ['SAS', 'SSS', 'ASA', 'None: this is SSA.'],
-          answer: 0,
+          choices: ['SSS', 'SAS', 'ASA', 'None: this is SSA.'],
+          answer: 1,
           working: '$PQ = RQ$ (given), $\\angle PQS = \\angle RQS$ (given) and $QS = QS$ (common side). The angle at $Q$ is between $PQ$ and $QS$, so it is included: SAS.',
         },
       ],
       lines: [
         { say: 'Your turn. Triangles P Q S and R Q S share side Q S. P Q equals R Q, and angle P Q S equals angle R Q S. Which condition proves them congruent? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Two sides are given equal, and Q S is a common side. The angle at Q is between P Q and Q S, so it is the included angle. That is S A S.', show: 'q.answer' },
+        { say: 'The answer is B. Two sides are given equal, and Q S is a common side. The angle at Q is between P Q and Q S, so it is the included angle. That is S A S.', show: 'q.answer' },
       ],
     },
     {

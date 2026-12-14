@@ -106,14 +106,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What kind of angle measures $181^\\circ$?',
-          choices: ['reflex', 'straight', 'obtuse', 'acute'],
-          answer: 0,
+          choices: ['straight', 'reflex', 'obtuse', 'acute'],
+          answer: 1,
           working: '$181^\\circ$ is more than $180^\\circ$, so it is reflex. Only exactly $180^\\circ$ is a straight angle.',
         },
       ],
       lines: [
         { say: 'Your turn. What kind of angle measures 181 degrees? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A, reflex. 181 degrees is more than 180, so it is reflex. B is close, but a straight angle is exactly 180 degrees.', show: 'q.answer' },
+        { say: 'The answer is B, reflex. 181 degrees is more than 180, so it is reflex. A is close, but a straight angle is exactly 180 degrees.', show: 'q.answer' },
       ],
     },
     {

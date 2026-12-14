@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A parabola has zeros $0$ and $6$ and passes through $(2, 16)$. What is its equation?',
-          choices: ['$y = -2x(x - 6)$', '$y = 2x(x - 6)$', '$y = -2x(x + 6)$', '$y = 16x(x - 6)$'],
-          answer: 0,
+          choices: ['$y = 2x(x - 6)$', '$y = -2x(x - 6)$', '$y = -2x(x + 6)$', '$y = 16x(x - 6)$'],
+          answer: 1,
           working: '$y = ax(x - 6)$. Substitute $(2, 16)$: $16 = a(2)(-4) = -8a$, so $a = -2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A parabola has zeros zero and six, and passes through two, sixteen. What is its equation? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Start with y equals "a" x, times x minus six. Substitute two, sixteen: sixteen equals negative eight "a", so "a" is negative two.', show: 'q.answer' },
+        { say: 'The answer is B. Start with y equals "a" x, times x minus six. Substitute two, sixteen: sixteen equals negative eight "a", so "a" is negative two.', show: 'q.answer' },
       ],
     },
     {

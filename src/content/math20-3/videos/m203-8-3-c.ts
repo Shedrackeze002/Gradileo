@@ -103,14 +103,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'I am a two-digit number. My digits add up to $9$. I am a multiple of $4$. My tens digit is less than my ones digit. What number am I?',
-          choices: ['$36$', '$72$', '$18$', '$45$'],
-          answer: 0,
+          choices: ['$18$', '$72$', '$36$', '$45$'],
+          answer: 2,
           working: 'Digits adding to $9$: $18, 27, 36, 45, 54, 63, 72, 81, 90$. Multiples of $4$: $36$ and $72$. Tens digit less than ones digit: $36$. B breaks the last clue.',
         },
       ],
       lines: [
         { say: 'Your turn. I am a two-digit number. My digits add up to nine. I am a multiple of four. My tens digit is less than my ones digit. What number am I? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Of the numbers whose digits add to nine, only 36 and 72 are multiples of four. In 36, the tens digit is less than the ones digit. B breaks the last clue.', show: 'q.answer' },
+        { say: 'The answer is C. Of the numbers whose digits add to nine, only 36 and 72 are multiples of four. In 36, the tens digit is less than the ones digit. B breaks the last clue.', show: 'q.answer' },
       ],
     },
     {

@@ -112,14 +112,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A $2\\text{ m}$ post casts a $3\\text{ m}$ shadow. At the same time, a tree casts a $12\\text{ m}$ shadow. How tall is the tree?',
-          choices: ['$8\\text{ m}$', '$18\\text{ m}$', '$11\\text{ m}$', '$6\\text{ m}$'],
-          answer: 0,
+          choices: ['$6\\text{ m}$', '$18\\text{ m}$', '$11\\text{ m}$', '$8\\text{ m}$'],
+          answer: 3,
           working: '$\\dfrac{h}{12} = \\dfrac{2}{3}$, so $h = 12 \\times \\dfrac{2}{3} = 8\\text{ m}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A two-metre post casts a three-metre shadow. At the same time, a tree casts a twelve-metre shadow. How tall is the tree? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The height over the shadow is the same: twelve times two thirds is eight metres. B turns the ratio upside down, and C subtracts one, as if the difference stayed the same.', show: 'q.answer' },
+        { say: 'The answer is D. The height over the shadow is the same: twelve times two thirds is eight metres. B turns the ratio upside down, and C subtracts one, as if the difference stayed the same.', show: 'q.answer' },
       ],
     },
     {

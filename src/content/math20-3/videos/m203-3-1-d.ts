@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A can has a diameter of $8$ cm and a height of $12$ cm. How many millilitres does it hold, to the nearest millilitre?',
-          choices: ['$603$ mL', '$2413$ mL', '$302$ mL', '$151$ mL'],
-          answer: 0,
+          choices: ['$302$ mL', '$2413$ mL', '$603$ mL', '$151$ mL'],
+          answer: 2,
           working: '$r = 4$, so $V = \\pi(4)^2(12) = 192\\pi \\approx 603\\ \\text{cm}^3 = 603$ mL. B squares the diameter.',
         },
       ],
       lines: [
         { say: 'Your turn. A can has a diameter of eight centimetres, and a height of twelve. How many millilitres does it hold? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The radius is four, so the volume is pi times sixteen times twelve, 192 pi, about 603 cubic centimetres. That is 603 millilitres. B squares the diameter.', show: 'q.answer' },
+        { say: 'The answer is C. The radius is four, so the volume is pi times sixteen times twelve, 192 pi, about 603 cubic centimetres. That is 603 millilitres. B squares the diameter.', show: 'q.answer' },
       ],
     },
     {

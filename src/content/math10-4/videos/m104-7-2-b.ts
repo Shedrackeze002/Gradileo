@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Flooring costs \\$30 per square metre. A room is $5\\text{ m}$ by $4\\text{ m}$. What does the flooring cost?',
-          choices: ['\\$600', '\\$540', '\\$150', '\\$270'],
-          answer: 0,
+          choices: ['\\$540', '\\$600', '\\$150', '\\$270'],
+          answer: 1,
           working: 'Area: $5 \\times 4 = 20\\text{ m}^2$. Cost: $20 \\times 30 = 600$ dollars.',
         },
       ],
       lines: [
         { say: 'Your turn. Flooring costs thirty dollars per square metre. A room is five metres by four. What does the flooring cost? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The area is twenty square metres, and twenty times thirty is 600 dollars. B uses the perimeter, eighteen metres, instead of the area.', show: 'q.answer' },
+        { say: 'The answer is B. The area is twenty square metres, and twenty times thirty is 600 dollars. A uses the perimeter, eighteen metres, instead of the area.', show: 'q.answer' },
       ],
     },
     {

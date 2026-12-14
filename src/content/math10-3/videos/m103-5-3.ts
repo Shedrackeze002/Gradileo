@@ -68,14 +68,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A closed box is $10\\text{ cm}$ by $8\\text{ cm}$ by $5\\text{ cm}$. What is its surface area?',
-          choices: ['$340\\text{ cm}^2$', '$400\\text{ cm}^2$', '$170\\text{ cm}^2$', '$260\\text{ cm}^2$'],
-          answer: 0,
+          choices: ['$170\\text{ cm}^2$', '$400\\text{ cm}^2$', '$340\\text{ cm}^2$', '$260\\text{ cm}^2$'],
+          answer: 2,
           working: '$2(10 \\times 8) + 2(10 \\times 5) + 2(8 \\times 5) = 160 + 100 + 80 = 340\\text{ cm}^2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A closed box is ten centimetres by eight by five. What is its surface area? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Two times eighty, plus two times fifty, plus two times forty: 160 plus a hundred plus eighty is 340 square centimetres. B is the volume, and C counts only one face of each pair.', show: 'q.answer' },
+        { say: 'The answer is C. Two times eighty, plus two times fifty, plus two times forty: 160 plus a hundred plus eighty is 340 square centimetres. B is the volume, and A counts only one face of each pair.', show: 'q.answer' },
       ],
     },
     {

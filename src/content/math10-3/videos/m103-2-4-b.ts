@@ -73,14 +73,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A job pays \\$1,500 a month plus 5% commission. What monthly sales give earnings of \\$2,700?',
-          choices: ['\\$24,000', '\\$54,000', '\\$60', '\\$1,200'],
-          answer: 0,
+          choices: ['\\$60', '\\$54,000', '\\$24,000', '\\$1,200'],
+          answer: 2,
           working: '$S = \\dfrac{E - B}{r} = \\dfrac{2700 - 1500}{0.05} = \\dfrac{1200}{0.05} = 24{,}000$.',
         },
       ],
       lines: [
         { say: 'Your turn. A job pays 1,500 dollars a month plus five percent commission. What monthly sales give earnings of 2,700 dollars? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Subtract the base: 2,700 minus 1,500 is 1,200 dollars of commission. Divide by 0.05: 24,000 dollars of sales. B forgets to subtract the base.', show: 'q.answer' },
+        { say: 'The answer is C. Subtract the base: 2,700 minus 1,500 is 1,200 dollars of commission. Divide by 0.05: 24,000 dollars of sales. B forgets to subtract the base.', show: 'q.answer' },
       ],
     },
     {

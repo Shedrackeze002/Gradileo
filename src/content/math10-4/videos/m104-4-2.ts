@@ -78,14 +78,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'The temperature is $-9^\\circ\\text{C}$ at night and $4^\\circ\\text{C}$ the next afternoon. By how many degrees did it rise?',
-          choices: ['$13$', '$5$', '$-5$', '$-13$'],
-          answer: 0,
+          choices: ['$-13$', '$5$', '$-5$', '$13$'],
+          answer: 3,
           working: 'Rise = higher − lower: $4 - (-9) = 4 + 9 = 13$ degrees.',
         },
       ],
       lines: [
         { say: 'Your turn. It is negative nine degrees at night, and four degrees the next afternoon. By how many degrees did it rise? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Four minus negative nine is four plus nine: thirteen degrees. Nine degrees up to zero, then four more. B subtracts only the digits.', show: 'q.answer' },
+        { say: 'The answer is D. Four minus negative nine is four plus nine: thirteen degrees. Nine degrees up to zero, then four more. B subtracts only the digits.', show: 'q.answer' },
       ],
     },
     {

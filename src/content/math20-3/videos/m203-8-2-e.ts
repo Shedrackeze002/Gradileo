@@ -97,14 +97,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A bar graph’s vertical axis starts at $200$. Its bars show $210$ and $230$, so the second bar looks $3$ times as tall. What was the real percent increase?',
-          choices: ['about $9.5\\%$', '$200\\%$', '$300\\%$', '$20\\%$'],
-          answer: 0,
-          working: '$230 - 210 = 20$, and $\\dfrac{20}{210} \\times 100 \\approx 9.5\\%$. B trusts the cut-off bars, and D is the increase, not a percent.',
+          choices: ['$20\\%$', '$200\\%$', '$300\\%$', 'about $9.5\\%$'],
+          answer: 3,
+          working: '$230 - 210 = 20$, and $\\dfrac{20}{210} \\times 100 \\approx 9.5\\%$. B trusts the cut-off bars, and A is the increase, not a percent.',
         },
       ],
       lines: [
         { say: 'Your turn. A bar graph’s vertical axis starts at 200. Its bars show 210 and 230, so the second bar looks three times as tall. What was the real percent increase? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The increase is twenty, and twenty over 210, times 100, is about 9.5 percent. B trusts the cut-off bars, and D is the increase, not a percent.', show: 'q.answer' },
+        { say: 'The answer is D. The increase is twenty, and twenty over 210, times 100, is about 9.5 percent. B trusts the cut-off bars, and A is the increase, not a percent.', show: 'q.answer' },
       ],
     },
     {

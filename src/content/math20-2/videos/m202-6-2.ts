@@ -80,14 +80,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'The points $(-3, 8)$ and $(5, 8)$ are on a parabola. What is its axis of symmetry?',
-          choices: ['$x = 1$', '$x = 4$', '$y = 8$', '$x = -4$'],
-          answer: 0,
+          choices: ['$y = 8$', '$x = 4$', '$x = 1$', '$x = -4$'],
+          answer: 2,
           working: 'Both points have $y = 8$, so the axis is halfway between them: $x = \\dfrac{-3 + 5}{2} = 1$.',
         },
       ],
       lines: [
         { say: 'Your turn. The points negative three, eight and five, eight are on a parabola. What is its axis of symmetry? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Both points are at height eight, so the axis is halfway between them: negative three plus five, over two, is one. The axis is x equals one.', show: 'q.answer' },
+        { say: 'The answer is C. Both points are at height eight, so the axis is halfway between them: negative three plus five, over two, is one. The axis is x equals one.', show: 'q.answer' },
       ],
     },
     {

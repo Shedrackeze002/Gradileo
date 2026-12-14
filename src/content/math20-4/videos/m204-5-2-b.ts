@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $4x - 3 = 25$.',
-          choices: ['$x = 7$', '$x = 5.5$', '$x = 112$', '$x = 3.25$'],
-          answer: 0,
-          working: 'Add $3$ to both sides: $4x = 28$. Divide by $4$: $x = 7$. Check: $4 \\times 7 - 3 = 25$. B subtracts $3$ instead of adding, and D divides first.',
+          choices: ['$x = 5.5$', '$x = 7$', '$x = 112$', '$x = 3.25$'],
+          answer: 1,
+          working: 'Add $3$ to both sides: $4x = 28$. Divide by $4$: $x = 7$. Check: $4 \\times 7 - 3 = 25$. A subtracts $3$ instead of adding, and D divides first.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve four x minus three equals 25. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Undo the minus three first: add three to both sides, so four x equals 28. Then divide by four: x equals seven. Check: four times seven, minus three, is 25. B subtracts three instead of adding it, and D divides first.', show: 'q.answer' },
+        { say: 'The answer is B. Undo the minus three first: add three to both sides, so four x equals 28. Then divide by four: x equals seven. Check: four times seven, minus three, is 25. A subtracts three instead of adding it, and D divides first.', show: 'q.answer' },
       ],
     },
     {

@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which is the best estimate for the height of a classroom door?',
-          choices: ['$2\\text{ m}$', '$2\\text{ cm}$', '$20\\text{ m}$', '$2\\text{ km}$'],
-          answer: 0,
+          choices: ['$20\\text{ m}$', '$2\\text{ cm}$', '$2\\text{ m}$', '$2\\text{ km}$'],
+          answer: 2,
           working: 'A door is a little taller than an adult, about two big steps: $2\\text{ m}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Which is the best estimate for the height of a classroom door? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A, about two metres: a little taller than an adult, or about two big steps. Twenty metres would be a six-storey building.', show: 'q.answer' },
+        { say: 'The answer is C, about two metres: a little taller than an adult, or about two big steps. Twenty metres would be a six-storey building.', show: 'q.answer' },
       ],
     },
     {

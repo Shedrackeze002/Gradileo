@@ -83,14 +83,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'From the top of a $60$ m cliff, the angle of depression to a canoe is $25^\\circ$. How far is the canoe from the base of the cliff?',
-          choices: ['$128.7$ m', '$28.0$ m', '$142.0$ m', '$54.4$ m'],
-          answer: 0,
+          choices: ['$142.0$ m', '$28.0$ m', '$128.7$ m', '$54.4$ m'],
+          answer: 2,
           working: 'The angle at the canoe is $25^\\circ$. $\\tan 25^\\circ = \\dfrac{60}{d}$, so $d = \\dfrac{60}{\\tan 25^\\circ} \\approx 128.7$ m. B multiplies instead of dividing.',
         },
       ],
       lines: [
         { say: 'Your turn. From the top of a sixty-metre cliff, the angle of depression to a canoe is twenty-five degrees. How far is the canoe from the base of the cliff? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The angle at the canoe is also twenty-five degrees, so d is sixty over tangent twenty-five degrees, about 128.7 metres. B multiplies instead of dividing.', show: 'q.answer' },
+        { say: 'The answer is C. The angle at the canoe is also twenty-five degrees, so d is sixty over tangent twenty-five degrees, about 128.7 metres. B multiplies instead of dividing.', show: 'q.answer' },
       ],
     },
     {

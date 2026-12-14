@@ -83,14 +83,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A taxi charges \\$4 plus \\$2 per kilometre. What is the rate of change of the cost?',
-          choices: ['\\$2 per km', '\\$4 per km', '\\$6 per km', '\\$2'],
-          answer: 0,
+          choices: ['\\$6 per km', '\\$4 per km', '\\$2 per km', '\\$2'],
+          answer: 2,
           working: 'Each extra kilometre adds \\$2: the rate of change is \\$2 per km. The \\$4 is the starting fee.',
         },
       ],
       lines: [
         { say: 'Your turn. A taxi charges four dollars, plus two dollars per kilometre. What is the rate of change of the cost? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Each extra kilometre adds two dollars, so the rate of change is two dollars per kilometre. The four dollars is the starting fee, and D forgets the units.', show: 'q.answer' },
+        { say: 'The answer is C. Each extra kilometre adds two dollars, so the rate of change is two dollars per kilometre. The four dollars is the starting fee, and D forgets the units.', show: 'q.answer' },
       ],
     },
     {

@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $x^2 - 4x < 0$.',
-          choices: ['$0 < x < 4$', '$0 \\le x \\le 4$', '$x < 0$ or $x > 4$', '$x < 4$'],
-          answer: 0,
+          choices: ['$x < 0$ or $x > 4$', '$0 \\le x \\le 4$', '$0 < x < 4$', '$x < 4$'],
+          answer: 2,
           working: '$x(x - 4) = 0$ at $x = 0$ and $x = 4$. Testing $x = 2$ gives $4 - 8 = -4 < 0$, so the middle interval works, and $<$ leaves out the roots.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve x squared minus four x, less than zero. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The roots of x times x minus four are zero and four. Testing two gives negative four, so the middle interval works, and less than leaves out the roots. B includes them, and C is the other two intervals.', show: 'q.answer' },
+        { say: 'The answer is C. The roots of x times x minus four are zero and four. Testing two gives negative four, so the middle interval works, and less than leaves out the roots. B includes them, and A is the other two intervals.', show: 'q.answer' },
       ],
     },
     {

@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Simplify $\\dfrac{x^2 - 9}{x^2 + 5x + 6}$.',
-          choices: ['$\\dfrac{x - 3}{x + 2}$, $x \\ne -2,\\ -3$', '$\\dfrac{x - 3}{x + 2}$, $x \\ne -2$', '$\\dfrac{-9}{5x + 6}$', '$\\dfrac{x + 3}{x + 2}$, $x \\ne -2,\\ -3$'],
-          answer: 0,
+          choices: ['$\\dfrac{x + 3}{x + 2}$, $x \\ne -2,\\ -3$', '$\\dfrac{x - 3}{x + 2}$, $x \\ne -2$', '$\\dfrac{-9}{5x + 6}$', '$\\dfrac{x - 3}{x + 2}$, $x \\ne -2,\\ -3$'],
+          answer: 3,
           working: '$\\dfrac{(x - 3)(x + 3)}{(x + 2)(x + 3)} = \\dfrac{x - 3}{x + 2}$, with $x \\ne -2,\\ -3$ from the original denominator.',
         },
       ],
       lines: [
         { say: 'Your turn. Simplify x squared minus nine, over x squared, plus five x, plus six. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The numerator is x minus three, times x plus three, and the denominator is x plus two, times x plus three. Divide out x plus three, and keep both restrictions. B loses one restriction, and C cancels terms.', show: 'q.answer' },
+        { say: 'The answer is D. The numerator is x minus three, times x plus three, and the denominator is x plus two, times x plus three. Divide out x plus three, and keep both restrictions. B loses one restriction, and C cancels terms.', show: 'q.answer' },
       ],
     },
     {

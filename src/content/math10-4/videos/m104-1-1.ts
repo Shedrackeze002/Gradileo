@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What is the value of the $8$ in $38{,}516$?',
-          choices: ['$8{,}000$', '$8$', '$800$', '$80{,}000$'],
-          answer: 0,
+          choices: ['$80{,}000$', '$8$', '$800$', '$8{,}000$'],
+          answer: 3,
           working: 'The $8$ is in the thousands place, so it is worth $8 \\times 1{,}000 = 8{,}000$.',
         },
       ],
       lines: [
         { say: 'Your turn. What is the value of the eight in 38,516? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Count from the right: ones, tens, hundreds, thousands. The eight is in the thousands place, so it is worth 8,000. B is the digit, not its value.', show: 'q.answer' },
+        { say: 'The answer is D. Count from the right: ones, tens, hundreds, thousands. The eight is in the thousands place, so it is worth 8,000. B is the digit, not its value.', show: 'q.answer' },
       ],
     },
     {

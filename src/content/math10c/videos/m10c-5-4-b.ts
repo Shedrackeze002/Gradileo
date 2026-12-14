@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'For $f(x) = 2x - 3$, find $x$ when $f(x) = 9$.',
-          choices: ['$6$', '$15$', '$3$', '$4.5$'],
-          answer: 0,
+          choices: ['$15$', '$6$', '$3$', '$4.5$'],
+          answer: 1,
           working: '$2x - 3 = 9$, so $2x = 12$ and $x = 6$.',
         },
       ],
       lines: [
         { say: 'Your turn. For f of x equals two x minus three, find x when f of x is nine. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Two x minus three equals nine, so two x is twelve, and x is six. B finds f of nine instead: the input and the output are swapped.', show: 'q.answer' },
+        { say: 'The answer is B. Two x minus three equals nine, so two x is twelve, and x is six. A finds f of nine instead: the input and the output are swapped.', show: 'q.answer' },
       ],
     },
     {

@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'You drive $100$ km at $50$ km/h, then $100$ km at $100$ km/h. What is your average speed for the whole trip?',
-          choices: ['about $66.7$ km/h', '$75$ km/h', '$80$ km/h', '$150$ km/h'],
-          answer: 0,
+          choices: ['$80$ km/h', '$75$ km/h', 'about $66.7$ km/h', '$150$ km/h'],
+          answer: 2,
           working: 'The times are $100 \\div 50 = 2$ h and $100 \\div 100 = 1$ h, so you drive $200$ km in $3$ h: $200 \\div 3 \\approx 66.7$ km/h. B is the mean of the speeds.',
         },
       ],
       lines: [
         { say: 'Your turn. You drive 100 kilometres at fifty kilometres per hour, then 100 kilometres at 100 kilometres per hour. What is your average speed for the whole trip? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The two parts take two hours and one hour, so you drive 200 kilometres in three hours: about 66.7 kilometres per hour. B is the mean of the speeds, the trap from before.', show: 'q.answer' },
+        { say: 'The answer is C. The two parts take two hours and one hour, so you drive 200 kilometres in three hours: about 66.7 kilometres per hour. B is the mean of the speeds, the trap from before.', show: 'q.answer' },
       ],
     },
     {

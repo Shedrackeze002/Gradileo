@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A transversal crosses two parallel lines. A pair of alternate interior angles measure $(2x + 30)^\\circ$ and $(4x - 10)^\\circ$. What is $x$?',
-          choices: ['$x = 20$', '$x = 70$', '$x = 10$', '$x = 26.7$'],
-          answer: 0,
+          choices: ['$x = 10$', '$x = 70$', '$x = 20$', '$x = 26.7$'],
+          answer: 2,
           working: 'Alternate interior angles are equal: $2x + 30 = 4x - 10$, so $40 = 2x$ and $x = 20$. Each angle is $70^\\circ$.',
         },
       ],
       lines: [
         { say: 'Your turn. A pair of alternate interior angles measure two x plus thirty, and four x minus ten degrees. What is x? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Alternate interior angles are equal, so two x plus thirty equals four x minus ten. Then forty is two x, and x is twenty. B is the angle, and D adds the angles to make 180, as if they were co-interior.', show: 'q.answer' },
+        { say: 'The answer is C. Alternate interior angles are equal, so two x plus thirty equals four x minus ten. Then forty is two x, and x is twenty. B is the angle, and D adds the angles to make 180, as if they were co-interior.', show: 'q.answer' },
       ],
     },
     {

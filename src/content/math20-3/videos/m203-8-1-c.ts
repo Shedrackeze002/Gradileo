@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A farm supply store sold $120$ bags of seed, and $45$ were canola. What angle would the Canola sector have on a circle graph?',
-          choices: ['$135^\\circ$', '$37.5^\\circ$', '$45^\\circ$', '$225^\\circ$'],
-          answer: 0,
-          working: '$\\dfrac{45}{120} = 0.375$, and $0.375 \\times 360 = 135^\\circ$. B is the percent, not the angle, and D is the angle for the other bags.',
+          choices: ['$37.5^\\circ$', '$135^\\circ$', '$45^\\circ$', '$225^\\circ$'],
+          answer: 1,
+          working: '$\\dfrac{45}{120} = 0.375$, and $0.375 \\times 360 = 135^\\circ$. A is the percent, not the angle, and D is the angle for the other bags.',
         },
       ],
       lines: [
         { say: 'Your turn. A farm supply store sold 120 bags of seed, and 45 were canola. What angle would the Canola sector have on a circle graph? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 45 over 120 is 0.375, and 0.375 times 360 is 135 degrees. B is the percent, not the angle, and D is the angle for all the other bags.', show: 'q.answer' },
+        { say: 'The answer is B. 45 over 120 is 0.375, and 0.375 times 360 is 135 degrees. A is the percent, not the angle, and D is the angle for all the other bags.', show: 'q.answer' },
       ],
     },
     {

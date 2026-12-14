@@ -83,14 +83,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A diagonal path across a rectangular plot is $13$ m long. One side is $7$ m longer than the other. Find the side lengths.',
-          choices: ['$5$ m and $12$ m', '$6$ m and $13$ m', '$3$ m and $10$ m', '$-12$ m and $-5$ m'],
-          answer: 0,
+          choices: ['$6$ m and $13$ m', '$5$ m and $12$ m', '$3$ m and $10$ m', '$-12$ m and $-5$ m'],
+          answer: 1,
           working: '$x^2 + (x + 7)^2 = 169$, so $2x^2 + 14x - 120 = 0$ and $x^2 + 7x - 60 = 0$. $(x + 12)(x - 5) = 0$; reject $-12$. The sides are $5$ m and $12$ m.',
         },
       ],
       lines: [
         { say: 'Your turn. A diagonal path across a rectangular plot is thirteen metres long. One side is seven metres longer than the other. Find the side lengths. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. By the Pythagorean theorem, x squared plus x plus seven, squared, is 169, which simplifies to x squared, plus seven x, minus sixty, equals zero. Reject negative twelve: the sides are five and twelve metres.', show: 'q.answer' },
+        { say: 'The answer is B. By the Pythagorean theorem, x squared plus x plus seven, squared, is 169, which simplifies to x squared, plus seven x, minus sixty, equals zero. Reject negative twelve: the sides are five and twelve metres.', show: 'q.answer' },
       ],
     },
     {

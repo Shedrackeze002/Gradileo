@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'An arrow diagram has arrows $1 \\to 5$, $2 \\to 5$ and $3 \\to 7$. Which set of ordered pairs shows the same relation?',
-          choices: ['$\\{(1, 5), (2, 5), (3, 7)\\}$', '$\\{(5, 1), (5, 2), (7, 3)\\}$', '$\\{(1, 2, 3), (5, 7)\\}$', '$\\{(1, 5), (2, 7)\\}$'],
-          answer: 0,
+          choices: ['$\\{(1, 5), (2, 7)\\}$', '$\\{(5, 1), (5, 2), (7, 3)\\}$', '$\\{(1, 2, 3), (5, 7)\\}$', '$\\{(1, 5), (2, 5), (3, 7)\\}$'],
+          answer: 3,
           working: 'Each arrow becomes an ordered pair, from its start to its end.',
         },
       ],
       lines: [
         { say: 'Your turn. An arrow diagram has arrows from one to five, from two to five, and from three to seven. Which set of ordered pairs shows the same relation? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Each arrow becomes an ordered pair, from the start of the arrow to its end. B reverses the arrows, and D leaves one out.', show: 'q.answer' },
+        { say: 'The answer is D. Each arrow becomes an ordered pair, from the start of the arrow to its end. B reverses the arrows, and A leaves one out.', show: 'q.answer' },
       ],
     },
     {

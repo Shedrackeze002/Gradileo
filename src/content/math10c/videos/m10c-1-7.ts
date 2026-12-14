@@ -84,14 +84,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A cylinder has radius $3\\text{ cm}$ and height $10\\text{ cm}$. What is its volume, to the nearest tenth?',
-          choices: ['$282.7\\text{ cm}^3$', '$188.5\\text{ cm}^3$', '$1131.0\\text{ cm}^3$', '$90.0\\text{ cm}^3$'],
-          answer: 0,
+          choices: ['$188.5\\text{ cm}^3$', '$282.7\\text{ cm}^3$', '$1131.0\\text{ cm}^3$', '$90.0\\text{ cm}^3$'],
+          answer: 1,
           working: '$V = \\pi(3)^2(10) = 90\\pi \\approx 282.7\\text{ cm}^3$.',
         },
       ],
       lines: [
         { say: 'Your turn. A cylinder has a radius of three centimetres and a height of ten. What is its volume, to the nearest tenth? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Pi times three squared, times ten, is ninety pi, about 282.7 cubic centimetres. B is the curved surface area, and C uses the diameter instead of the radius.', show: 'q.answer' },
+        { say: 'The answer is B. Pi times three squared, times ten, is ninety pi, about 282.7 cubic centimetres. A is the curved surface area, and C uses the diameter instead of the radius.', show: 'q.answer' },
       ],
     },
     {

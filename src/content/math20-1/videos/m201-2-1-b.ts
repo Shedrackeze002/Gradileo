@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What is the exact value of $\\cos 60^\\circ$?',
-          choices: ['$\\dfrac{1}{2}$', '$\\dfrac{\\sqrt{3}}{2}$', '$\\sqrt{3}$', '$\\dfrac{\\sqrt{2}}{2}$'],
-          answer: 0,
+          choices: ['$\\sqrt{3}$', '$\\dfrac{\\sqrt{3}}{2}$', '$\\dfrac{1}{2}$', '$\\dfrac{\\sqrt{2}}{2}$'],
+          answer: 2,
           working: 'In the $30^\\circ$–$60^\\circ$–$90^\\circ$ triangle, the side adjacent to $60^\\circ$ is $1$ and the hypotenuse is $2$: $\\cos 60^\\circ = \\dfrac{1}{2}$.',
         },
       ],
       lines: [
         { say: 'Your turn. What is the exact value of the cosine of sixty degrees? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. From sixty degrees, the adjacent side is one and the hypotenuse is two, so the cosine is one half. B is the sine of sixty.', show: 'q.answer' },
+        { say: 'The answer is C. From sixty degrees, the adjacent side is one and the hypotenuse is two, so the cosine is one half. B is the sine of sixty.', show: 'q.answer' },
       ],
     },
     {

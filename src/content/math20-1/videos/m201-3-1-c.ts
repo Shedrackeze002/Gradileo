@@ -110,14 +110,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What is the range of $y = -(x - 1)^2 + 4$?',
-          choices: ['$\\{y \\mid y \\le 4,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\ge 4,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\le 1,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\in \\mathbb{R}\\}$'],
-          answer: 0,
+          choices: ['$\\{y \\mid y \\ge 4,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\le 4,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\le 1,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\in \\mathbb{R}\\}$'],
+          answer: 1,
           working: 'The vertex is $(1, 4)$ and $a = -1 < 0$, so the parabola opens down and $4$ is the maximum value: $y \\le 4$.',
         },
       ],
       lines: [
         { say: 'Your turn. What is the range of y equals negative, x minus one, squared, plus four? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The vertex is one, four, and "a" is negative one, so the parabola opens down, and four is the maximum value. B has the inequality the wrong way, and C uses p instead of q.', show: 'q.answer' },
+        { say: 'The answer is B. The vertex is one, four, and "a" is negative one, so the parabola opens down, and four is the maximum value. A has the inequality the wrong way, and C uses p instead of q.', show: 'q.answer' },
       ],
     },
     {

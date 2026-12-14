@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A box is $4$ ft long across the front, $2$ ft deep and $3$ ft tall. What is its top view?',
-          choices: ['a rectangle $4$ ft by $2$ ft', 'a rectangle $4$ ft by $3$ ft', 'a rectangle $2$ ft by $3$ ft', 'a square $4$ ft by $4$ ft'],
-          answer: 0,
-          working: 'Looking down, you see the length and the depth: $4$ ft by $2$ ft. B is the front view, and C is the side view.',
+          choices: ['a rectangle $4$ ft by $3$ ft', 'a rectangle $4$ ft by $2$ ft', 'a rectangle $2$ ft by $3$ ft', 'a square $4$ ft by $4$ ft'],
+          answer: 1,
+          working: 'Looking down, you see the length and the depth: $4$ ft by $2$ ft. A is the front view, and C is the side view.',
         },
       ],
       lines: [
         { say: 'Your turn. A box is four feet long across the front, two feet deep, and three feet tall. What is its top view? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Looking down, you see the length and the depth: four feet by two feet. B is the front view, and C is the side view.', show: 'q.answer' },
+        { say: 'The answer is B. Looking down, you see the length and the depth: four feet by two feet. A is the front view, and C is the side view.', show: 'q.answer' },
       ],
     },
     {

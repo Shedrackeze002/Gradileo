@@ -77,14 +77,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A town of $8000$ people grows by $5\\%$ each year. Which expression gives its population after $6$ years?',
-          choices: ['$8000(1.05)^6$', '$8000(0.95)^6$', '$8000(1.05)^5$', '$8000(5)^6$'],
-          answer: 0,
+          choices: ['$8000(0.95)^6$', '$8000(1.05)^6$', '$8000(1.05)^5$', '$8000(5)^6$'],
+          answer: 1,
           working: 'Growth by $5\\%$ multiplies by $r = 1.05$ each year, and the starting value is at time $0$, so after $6$ years: $8000(1.05)^6$.',
         },
       ],
       lines: [
         { say: 'Your turn. In this example, a town of 8,000 people grows by five percent each year. Which expression gives its population after six years? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Growth by five percent multiplies by 1.05 each year, and 8,000 is the value at time zero, so use the sixth power. B is decay, and C uses one year too few.', show: 'q.answer' },
+        { say: 'The answer is B. Growth by five percent multiplies by 1.05 each year, and 8,000 is the value at time zero, so use the sixth power. A is decay, and C uses one year too few.', show: 'q.answer' },
       ],
     },
     {

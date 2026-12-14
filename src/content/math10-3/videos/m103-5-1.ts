@@ -90,14 +90,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A triangular sail has a base of $12\\text{ m}$ and a perpendicular height of $5\\text{ m}$. Its slanted side is $7\\text{ m}$. What is its area?',
-          choices: ['$30\\text{ m}^2$', '$60\\text{ m}^2$', '$42\\text{ m}^2$', '$35\\text{ m}^2$'],
-          answer: 0,
+          choices: ['$35\\text{ m}^2$', '$60\\text{ m}^2$', '$42\\text{ m}^2$', '$30\\text{ m}^2$'],
+          answer: 3,
           working: '$A = \\tfrac12 bh = \\tfrac12 \\times 12 \\times 5 = 30\\text{ m}^2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A triangular sail has a base of twelve metres, and a perpendicular height of five metres. Its slanted side is seven metres. What is its area? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Half of twelve times five is thirty square metres. B forgets the half, and C uses the slanted side.', show: 'q.answer' },
+        { say: 'The answer is D. Half of twelve times five is thirty square metres. B forgets the half, and C uses the slanted side.', show: 'q.answer' },
       ],
     },
     {

@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A rectangular patio is $12$ m long and $7.5$ m wide. What is its perimeter?',
-          choices: ['$39$ m', '$19.5$ m', '$90$ m', '$27$ m'],
-          answer: 0,
+          choices: ['$27$ m', '$19.5$ m', '$90$ m', '$39$ m'],
+          answer: 3,
           working: '$P = 2 \\times (12 + 7.5) = 2 \\times 19.5 = 39$ m. B adds only two sides, and C multiplies, which gives the area.',
         },
       ],
       lines: [
         { say: 'Your turn. A rectangular patio is twelve metres long and 7.5 metres wide. What is its perimeter? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Twelve plus 7.5 is 19.5, and two times 19.5 is 39 metres. B adds only two sides, and C multiplies, which gives the area, not the perimeter.', show: 'q.answer' },
+        { say: 'The answer is D. Twelve plus 7.5 is 19.5, and two times 19.5 is 39 metres. B adds only two sides, and C multiplies, which gives the area, not the perimeter.', show: 'q.answer' },
       ],
     },
     {

@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What are the restrictions on $\\dfrac{x}{x + 1} \\div \\dfrac{x - 5}{x + 2}$?',
-          choices: ['$x \\ne -2,\\ -1,\\ 5$', '$x \\ne -2,\\ -1$', '$x \\ne -1,\\ 5$', '$x \\ne 0,\\ -1,\\ -2,\\ 5$'],
-          answer: 0,
+          choices: ['$x \\ne -1,\\ 5$', '$x \\ne -2,\\ -1$', '$x \\ne -2,\\ -1,\\ 5$', '$x \\ne 0,\\ -1,\\ -2,\\ 5$'],
+          answer: 2,
           working: 'The denominators give $x \\ne -1$ and $x \\ne -2$, and the divisor’s numerator gives $x \\ne 5$.',
         },
       ],
       lines: [
         { say: 'Your turn. What are the restrictions on x over x plus one, divided by x minus five over x plus two? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The denominators give x not equal to negative one, or negative two, and the divisor’s numerator gives x not equal to five. B misses the hidden restriction, and D adds one from the first numerator, which is allowed to be zero.', show: 'q.answer' },
+        { say: 'The answer is C. The denominators give x not equal to negative one, or negative two, and the divisor’s numerator gives x not equal to five. B misses the hidden restriction, and D adds one from the first numerator, which is allowed to be zero.', show: 'q.answer' },
       ],
     },
     {

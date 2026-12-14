@@ -58,14 +58,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A propane tank is a cylinder $2$ m long with a hemisphere on each end. The radius is $0.5$ m. What is its surface area, to the nearest hundredth of a square metre?',
-          choices: ['$9.42\\ \\text{m}^2$', '$7.85\\ \\text{m}^2$', '$11.00\\ \\text{m}^2$', '$6.28\\ \\text{m}^2$'],
-          answer: 0,
+          choices: ['$7.85\\ \\text{m}^2$', '$9.42\\ \\text{m}^2$', '$11.00\\ \\text{m}^2$', '$6.28\\ \\text{m}^2$'],
+          answer: 1,
           working: 'Curved side: $2\\pi(0.5)(2) = 2\\pi$. Two hemispheres make one sphere: $4\\pi(0.5)^2 = \\pi$. Total $3\\pi \\approx 9.42\\ \\text{m}^2$. No flat circles: they are joins.',
         },
       ],
       lines: [
         { say: 'Your turn. A propane tank is a cylinder two metres long, with a hemisphere on each end. The radius is half a metre. What is its surface area? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The curved side of the cylinder is two pi. The two hemispheres make one whole sphere, four pi times 0.25, which is pi. So the total is three pi, about 9.42 square metres. The flat circles are joins, so they are not counted.', show: 'q.answer' },
+        { say: 'The answer is B. The curved side of the cylinder is two pi. The two hemispheres make one whole sphere, four pi times 0.25, which is pi. So the total is three pi, about 9.42 square metres. The flat circles are joins, so they are not counted.', show: 'q.answer' },
       ],
     },
     {

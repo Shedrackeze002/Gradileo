@@ -73,14 +73,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A route has three legs: $2.4$ cm, $1.8$ cm and $3.3$ cm on the map. On the map, $1$ cm represents $4$ km. How long is the route?',
-          choices: ['$30$ km', '$22.8$ km', '$7.5$ km', '$9.6$ km'],
-          answer: 0,
-          working: 'Map total: $2.4 + 1.8 + 3.3 = 7.5$ cm. Real: $7.5 \\times 4 = 30$ km. B leaves out the middle leg, and C is the map length.',
+          choices: ['$7.5$ km', '$22.8$ km', '$30$ km', '$9.6$ km'],
+          answer: 2,
+          working: 'Map total: $2.4 + 1.8 + 3.3 = 7.5$ cm. Real: $7.5 \\times 4 = 30$ km. B leaves out the middle leg, and A is the map length.',
         },
       ],
       lines: [
         { say: 'Your turn. A route has three legs: 2.4 centimetres, 1.8 centimetres and 3.3 centimetres on the map. On the map, one centimetre represents four kilometres. How long is the route? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The map total is 7.5 centimetres, and 7.5 times four is thirty kilometres. B leaves out the middle leg, and C is the map length, not the real distance.', show: 'q.answer' },
+        { say: 'The answer is C. The map total is 7.5 centimetres, and 7.5 times four is thirty kilometres. B leaves out the middle leg, and A is the map length, not the real distance.', show: 'q.answer' },
       ],
     },
     {

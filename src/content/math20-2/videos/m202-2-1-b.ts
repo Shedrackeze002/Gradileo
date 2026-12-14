@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Two parallel lines are crossed by a transversal. A pair of same-side interior angles measure $(2x + 20)^\\circ$ and $(3x + 10)^\\circ$. What is $x$?',
-          choices: ['$30$', '$10$', '$34$', '$50$'],
-          answer: 0,
+          choices: ['$34$', '$10$', '$30$', '$50$'],
+          answer: 2,
           working: 'Same-side interior angles add to $180^\\circ$: $5x + 30 = 180$, so $5x = 150$ and $x = 30$. The angles are $80^\\circ$ and $100^\\circ$. Setting them equal gives the wrong answer, $10$.',
         },
       ],
       lines: [
         { say: 'Your turn. A pair of same-side interior angles measure two x plus twenty degrees, and three x plus ten degrees. What is x? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Same-side interior angles add to 180, so five x plus thirty is 180, and x is thirty. The angles are eighty and 100 degrees. Setting them equal gives ten, which is wrong.', show: 'q.answer' },
+        { say: 'The answer is C. Same-side interior angles add to 180, so five x plus thirty is 180, and x is thirty. The angles are eighty and 100 degrees. Setting them equal gives ten, which is wrong.', show: 'q.answer' },
       ],
     },
     {

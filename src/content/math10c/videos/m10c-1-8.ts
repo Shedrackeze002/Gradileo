@@ -91,14 +91,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A sphere has a volume of $36\\pi\\text{ cm}^3$. What is its radius?',
-          choices: ['$3\\text{ cm}$', '$5.2\\text{ cm}$', '$9\\text{ cm}$', '$27\\text{ cm}$'],
-          answer: 0,
+          choices: ['$5.2\\text{ cm}$', '$3\\text{ cm}$', '$9\\text{ cm}$', '$27\\text{ cm}$'],
+          answer: 1,
           working: '$36\\pi = \\tfrac43\\pi r^3$, so $r^3 = 36 \\times \\tfrac34 = 27$ and $r = \\sqrt[3]{27} = 3\\text{ cm}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A sphere has a volume of 36 pi cubic centimetres. What is its radius? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 36 pi equals four thirds pi r cubed, so r cubed is 36 times three quarters, which is 27. The cube root of 27 is three centimetres. B takes a square root instead of a cube root.', show: 'q.answer' },
+        { say: 'The answer is B. 36 pi equals four thirds pi r cubed, so r cubed is 36 times three quarters, which is 27. The cube root of 27 is three centimetres. A takes a square root instead of a cube root.', show: 'q.answer' },
       ],
     },
     {

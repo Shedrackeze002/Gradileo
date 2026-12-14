@@ -57,14 +57,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Expand and simplify $\\left(3 + \\sqrt{2}\\right)\\left(1 + \\sqrt{2}\\right)$.',
-          choices: ['$5 + 4\\sqrt{2}$', '$5$', '$5 + 3\\sqrt{2}$', '$3 + 4\\sqrt{2}$'],
-          answer: 0,
+          choices: ['$3 + 4\\sqrt{2}$', '$5$', '$5 + 3\\sqrt{2}$', '$5 + 4\\sqrt{2}$'],
+          answer: 3,
           working: '$3 + 3\\sqrt{2} + \\sqrt{2} + 2 = 5 + 4\\sqrt{2}$. B keeps only two of the four products.',
         },
       ],
       lines: [
         { say: 'Your turn. Expand and simplify three plus root two, times one plus root two. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The four products are three, three root two, root two, and two. Collect like terms: five plus four root two. B keeps only two of the four products.', show: 'q.answer' },
+        { say: 'The answer is D. The four products are three, three root two, root two, and two. Collect like terms: five plus four root two. B keeps only two of the four products.', show: 'q.answer' },
       ],
     },
     {

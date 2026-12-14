@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'The coffee shop’s records show $P(\\text{small}) = 23\\%$. About how many of $300$ customers will order a small?',
-          choices: ['about $69$', 'about $23$', 'about $230$', 'about $75$'],
-          answer: 0,
-          working: '$0.23 \\times 300 = 69$. B is the percent, C multiplies by $10$, and D assumes the four sizes are equally likely.',
+          choices: ['about $75$', 'about $23$', 'about $230$', 'about $69$'],
+          answer: 3,
+          working: '$0.23 \\times 300 = 69$. B is the percent, C multiplies by $10$, and A assumes the four sizes are equally likely.',
         },
       ],
       lines: [
         { say: 'Your turn. The coffee shop’s records show the probability of a small is 23 percent. About how many of 300 customers will order a small? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 0.23 times 300 is 69, so about 69 smalls. B is just the percent, and D assumes the four sizes are equally likely.', show: 'q.answer' },
+        { say: 'The answer is D. 0.23 times 300 is 69, so about 69 smalls. B is just the percent, and A assumes the four sizes are equally likely.', show: 'q.answer' },
       ],
     },
     {

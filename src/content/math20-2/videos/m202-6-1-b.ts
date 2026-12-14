@@ -86,14 +86,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A parabola opens up and has its vertex at $(3, -2)$. What is its range?',
-          choices: ['$\\{y \\mid y \\ge -2,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\le -2,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\ge 3,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\in \\mathbb{R}\\}$'],
-          answer: 0,
+          choices: ['$\\{y \\mid y \\ge 3,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\le -2,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\ge -2,\\ y \\in \\mathbb{R}\\}$', '$\\{y \\mid y \\in \\mathbb{R}\\}$'],
+          answer: 2,
           working: 'It opens up, so the vertex is the lowest point, and its $y$-coordinate, $-2$, is the minimum value: $y \\ge -2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A parabola opens up, and has its vertex at three, negative two. What is its range? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. It opens up, so the vertex is the lowest point, and the minimum value is negative two. The range is y at least negative two. C uses the x-coordinate.', show: 'q.answer' },
+        { say: 'The answer is C. It opens up, so the vertex is the lowest point, and the minimum value is negative two. The range is y at least negative two. A uses the x-coordinate.', show: 'q.answer' },
       ],
     },
     {

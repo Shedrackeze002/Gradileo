@@ -65,14 +65,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A $13\\text{ ft}$ ladder leans against a wall with its foot $5\\text{ ft}$ from the wall. How high up the wall does it reach?',
-          choices: ['$12\\text{ ft}$', '$13.9\\text{ ft}$', '$8\\text{ ft}$', '$144\\text{ ft}$'],
-          answer: 0,
+          choices: ['$13.9\\text{ ft}$', '$12\\text{ ft}$', '$8\\text{ ft}$', '$144\\text{ ft}$'],
+          answer: 1,
           working: 'The ladder is the hypotenuse: $h^2 = 13^2 - 5^2 = 169 - 25 = 144$, so $h = 12\\text{ ft}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A thirteen-foot ladder leans against a wall, with its foot five feet from the wall. How high up the wall does it reach? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The ladder is the hypotenuse, so subtract: 169 minus 25 is 144, and its square root is twelve feet. B adds the squares, which would make the wall taller than the ladder.', show: 'q.answer' },
+        { say: 'The answer is B. The ladder is the hypotenuse, so subtract: 169 minus 25 is 144, and its square root is twelve feet. A adds the squares, which would make the wall taller than the ladder.', show: 'q.answer' },
       ],
     },
     {

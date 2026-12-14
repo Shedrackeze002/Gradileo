@@ -74,14 +74,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Sam earns \\$17.50 an hour and works $120$ hours in a month. In this example, deductions take $18\\%$ of gross pay. What is Sam’s net pay?',
-          choices: ['\\$1,722.00', '\\$2,100.00', '\\$378.00', '\\$2,478.00'],
-          answer: 0,
+          choices: ['\\$2,478.00', '\\$2,100.00', '\\$378.00', '\\$1,722.00'],
+          answer: 3,
           working: 'Gross: $17.50 \\times 120 = 2{,}100.00$. Deductions: $2{,}100.00 \\times 0.18 = 378.00$. Net: $2{,}100.00 - 378.00 = 1{,}722.00$. B is the gross pay.',
         },
       ],
       lines: [
         { say: 'Your turn. Sam earns seventeen dollars fifty an hour, and works 120 hours in a month. In this example, deductions take eighteen percent of gross pay. What is Sam’s net pay? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Gross pay is 17.50 times 120, which is 2,100 dollars. The deductions are 0.18 times 2,100, which is 378 dollars. So net pay is 2,100 minus 378: 1,722 dollars. B is the gross pay, before deductions.', show: 'q.answer' },
+        { say: 'The answer is D. Gross pay is 17.50 times 120, which is 2,100 dollars. The deductions are 0.18 times 2,100, which is 378 dollars. So net pay is 2,100 minus 378: 1,722 dollars. B is the gross pay, before deductions.', show: 'q.answer' },
       ],
     },
     {

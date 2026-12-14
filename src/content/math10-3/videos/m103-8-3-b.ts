@@ -94,14 +94,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A $10\\text{ m}$ ladder is set at $75^\\circ$ to the ground. How high up the wall does it reach, to the nearest tenth of a metre?',
-          choices: ['$9.7\\text{ m}$', '$2.6\\text{ m}$', '$37.3\\text{ m}$', '$10.4\\text{ m}$'],
-          answer: 0,
+          choices: ['$37.3\\text{ m}$', '$2.6\\text{ m}$', '$9.7\\text{ m}$', '$10.4\\text{ m}$'],
+          answer: 2,
           working: 'The height is opposite and the ladder is the hypotenuse: $h = 10 \\sin 75^\\circ \\approx 9.7\\text{ m}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A ten-metre ladder is set at 75 degrees to the ground. How high up the wall does it reach, to the nearest tenth of a metre? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The height is opposite, and the ladder is the hypotenuse, so h is ten times sine 75 degrees: about 9.7 metres. B uses cosine, which gives the distance from the wall.', show: 'q.answer' },
+        { say: 'The answer is C. The height is opposite, and the ladder is the hypotenuse, so h is ten times sine 75 degrees: about 9.7 metres. B uses cosine, which gives the distance from the wall.', show: 'q.answer' },
       ],
     },
     {

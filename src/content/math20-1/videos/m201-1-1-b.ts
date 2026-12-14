@@ -94,14 +94,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In an arithmetic sequence, $t_3 = 11$ and $t_8 = 31$. Find the common difference $d$.',
-          choices: ['$4$', '$5$', '$20$', '$3.875$'],
-          answer: 0,
+          choices: ['$5$', '$4$', '$20$', '$3.875$'],
+          answer: 1,
           working: 'From $t_3$ to $t_8$ is $5$ steps: $31 - 11 = 20 = 5d$, so $d = 4$.',
         },
       ],
       lines: [
         { say: 'Your turn. In an arithmetic sequence, t sub three is eleven and t sub eight is 31. Find the common difference. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. From term three to term eight is five steps, and the terms grow by 31 minus eleven: twenty. So five d is twenty, and d is four. B counts the steps, and C is the total change.', show: 'q.answer' },
+        { say: 'The answer is B. From term three to term eight is five steps, and the terms grow by 31 minus eleven: twenty. So five d is twenty, and d is four. A counts the steps, and C is the total change.', show: 'q.answer' },
       ],
     },
     {

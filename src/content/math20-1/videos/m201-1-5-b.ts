@@ -70,14 +70,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find the sum of $12 - 6 + 3 - \\cdots$',
-          choices: ['$8$', '$24$', '$4$', '$-12$'],
-          answer: 0,
+          choices: ['$-12$', '$24$', '$4$', '$8$'],
+          answer: 3,
           working: '$r = -\\frac{1}{2}$, and $S_\\infty = \\dfrac{12}{1 - \\left(-\\frac{1}{2}\\right)} = \\dfrac{12}{1.5} = 8$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find the sum of twelve minus six plus three, and so on. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The ratio is negative one half, so the sum is twelve over one plus one half: twelve over 1.5, which is eight. B uses one minus one half, dropping the negative sign.', show: 'q.answer' },
+        { say: 'The answer is D. The ratio is negative one half, so the sum is twelve over one plus one half: twelve over 1.5, which is eight. B uses one minus one half, dropping the negative sign.', show: 'q.answer' },
       ],
     },
     {

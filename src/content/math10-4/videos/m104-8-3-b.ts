@@ -142,14 +142,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A game piece at $(3, 1)$ slides $2$ units left and $4$ units up. Where is its image?',
-          choices: ['$(1, 5)$', '$(5, 5)$', '$(5, 1)$', '$(3, 5)$'],
-          answer: 0,
+          choices: ['$(5, 5)$', '$(1, 5)$', '$(5, 1)$', '$(3, 5)$'],
+          answer: 1,
           working: 'Left subtracts from $x$: $3 - 2 = 1$. Up adds to $y$: $1 + 4 = 5$. The image is $(1, 5)$.',
         },
       ],
       lines: [
         { say: 'Your turn. A game piece at three, one slides two units left and four units up. Where is its image? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Left subtracts from x: three minus two is one. Up adds to y: one plus four is five. B moves right instead of left, and C writes the numbers in the wrong order.', show: 'q.answer' },
+        { say: 'The answer is B. Left subtracts from x: three minus two is one. Up adds to y: one plus four is five. A moves right instead of left, and C writes the numbers in the wrong order.', show: 'q.answer' },
       ],
     },
     {

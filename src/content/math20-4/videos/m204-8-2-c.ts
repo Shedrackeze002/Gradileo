@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'On a grid map, a place is in column D and row $3$. How is its square named?',
-          choices: ['D3', '3D', 'C3', 'D4'],
-          answer: 0,
-          working: 'Letter first, then number: D3. B writes the number first, and C and D are one square off.',
+          choices: ['C3', '3D', 'D3', 'D4'],
+          answer: 2,
+          working: 'Letter first, then number: D3. B writes the number first, and A and D are one square off.',
         },
       ],
       lines: [
         { say: 'Your turn. On a grid map, a place is in column D and row three. How is its square named? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The letter comes first, then the number: D3. B writes the number first, and C and D are each one square off.', show: 'q.answer' },
+        { say: 'The answer is C. The letter comes first, then the number: D3. B writes the number first, and A and D are each one square off.', show: 'q.answer' },
       ],
     },
     {

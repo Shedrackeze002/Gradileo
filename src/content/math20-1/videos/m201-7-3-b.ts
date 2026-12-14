@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $|x - 1| = 2x + 4$.',
-          choices: ['$x = -1$', '$x = -5$ or $x = -1$', '$x = -5$', 'No solution'],
-          answer: 0,
+          choices: ['$x = -5$', '$x = -5$ or $x = -1$', '$x = -1$', 'No solution'],
+          answer: 2,
           working: 'Case 1 gives $x = -5$, but then the right side is $-6$, so it is extraneous. Case 2 gives $3x = -3$ and $x = -1$: $|{-}2| = 2 = 2(-1) + 4$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve the absolute value of x minus one equals two x plus four. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Case one gives x equals negative five, but then the right side is negative six, so it is extraneous. Case two gives three x equals negative three, so x is negative one, and both sides are two. B forgets to check.', show: 'q.answer' },
+        { say: 'The answer is C. Case one gives x equals negative five, but then the right side is negative six, so it is extraneous. Case two gives three x equals negative three, so x is negative one, and both sides are two. B forgets to check.', show: 'q.answer' },
       ],
     },
     {

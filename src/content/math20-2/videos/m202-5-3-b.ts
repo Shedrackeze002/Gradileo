@@ -57,14 +57,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which result is better compared with the others: $82$ on a test with $\\mu = 70$, $\\sigma = 6$, or $90$ on a test with $\\mu = 80$, $\\sigma = 8$?',
-          choices: ['$82$, with $z = 2$', '$90$, with $z = 1.25$', '$90$, because it is higher', 'They are equal.'],
-          answer: 0,
+          choices: ['They are equal.', '$90$, with $z = 1.25$', '$90$, because it is higher', '$82$, with $z = 2$'],
+          answer: 3,
           working: '$\\dfrac{82 - 70}{6} = 2$ and $\\dfrac{90 - 80}{8} = 1.25$. The $82$ is further above its mean.',
         },
       ],
       lines: [
         { say: 'Your turn. Which result is better compared with the others: eighty-two on a test with a mean of seventy and a standard deviation of six, or ninety on a test with a mean of eighty and a standard deviation of eight? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Eighty-two has a z-score of twelve over six, which is two. Ninety has ten over eight, which is 1.25. The eighty-two is further above its mean.', show: 'q.answer' },
+        { say: 'The answer is D. Eighty-two has a z-score of twelve over six, which is two. Ninety has ten over eight, which is 1.25. The eighty-two is further above its mean.', show: 'q.answer' },
       ],
     },
     {

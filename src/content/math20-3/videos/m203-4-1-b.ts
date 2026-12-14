@@ -76,14 +76,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A ramp makes an angle of $5^\\circ$ with the ground and has a horizontal run of $8$ m. How high does it rise, to the nearest hundredth of a metre?',
-          choices: ['$0.70$ m', '$91.44$ m', '$8.03$ m', '$7.97$ m'],
-          answer: 0,
+          choices: ['$8.03$ m', '$91.44$ m', '$0.70$ m', '$7.97$ m'],
+          answer: 2,
           working: 'The run is adjacent and the rise is opposite: $\\tan 5^\\circ = \\dfrac{h}{8}$, so $h = 8\\tan 5^\\circ \\approx 0.70$ m. B divides instead of multiplying.',
         },
       ],
       lines: [
         { say: 'Your turn. A ramp makes an angle of five degrees with the ground, and has a horizontal run of eight metres. How high does it rise? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The run is adjacent and the rise is opposite: TOA. h is eight times tangent five degrees, about 0.70 metres. B divides instead of multiplying.', show: 'q.answer' },
+        { say: 'The answer is C. The run is adjacent and the rise is opposite: TOA. h is eight times tangent five degrees, about 0.70 metres. B divides instead of multiplying.', show: 'q.answer' },
       ],
     },
     {

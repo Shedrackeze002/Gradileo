@@ -90,14 +90,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'How many real roots does $3x^2 + 2x + 1 = 0$ have?',
-          choices: ['No real roots', 'One real root', 'Two distinct real roots', 'Two rational roots'],
-          answer: 0,
+          choices: ['Two distinct real roots', 'One real root', 'No real roots', 'Two rational roots'],
+          answer: 2,
           working: '$b^2 - 4ac = 2^2 - 4(3)(1) = 4 - 12 = -8 < 0$, so there are no real roots.',
         },
       ],
       lines: [
         { say: 'Your turn. How many real roots does three x squared, plus two x, plus one, equals zero, have? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The discriminant is two squared, minus four times three times one: four minus twelve, which is negative eight. It is negative, so there are no real roots.', show: 'q.answer' },
+        { say: 'The answer is C. The discriminant is two squared, minus four times three times one: four minus twelve, which is negative eight. It is negative, so there are no real roots.', show: 'q.answer' },
       ],
     },
     {

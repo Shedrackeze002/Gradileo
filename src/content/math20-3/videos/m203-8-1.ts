@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'On a bar graph of seed sales, the grid lines go up by $50$. The Canola bar stops halfway between $300$ and $350$, and the Barley bar stops on $200$. How many more bags of canola than barley were sold?',
-          choices: ['$125$', '$150$', '$100$', '$2.5$'],
-          answer: 0,
-          working: 'Halfway between $300$ and $350$ is $325$, and $325 - 200 = 125$. B reads the Canola bar as $350$, and C reads it as $300$.',
+          choices: ['$150$', '$125$', '$100$', '$2.5$'],
+          answer: 1,
+          working: 'Halfway between $300$ and $350$ is $325$, and $325 - 200 = 125$. A reads the Canola bar as $350$, and C reads it as $300$.',
         },
       ],
       lines: [
         { say: 'Your turn. On a bar graph of seed sales, the grid lines go up by fifty. The Canola bar stops halfway between 300 and 350, and the Barley bar stops on 200. How many more bags of canola than barley were sold? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Halfway between 300 and 350 is 325, and 325 minus 200 is 125. B reads the Canola bar as 350, and C reads it as 300.', show: 'q.answer' },
+        { say: 'The answer is B. Halfway between 300 and 350 is 325, and 325 minus 200 is 125. A reads the Canola bar as 350, and C reads it as 300.', show: 'q.answer' },
       ],
     },
     {

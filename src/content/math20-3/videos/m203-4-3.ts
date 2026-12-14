@@ -83,14 +83,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Two stakes are in line with the base of a $40$ m tower. The angles of elevation to the top are $50^\\circ$ and $30^\\circ$. How far apart are the stakes?',
-          choices: ['$35.7$ m', '$69.3$ m', '$33.6$ m', '$102.9$ m'],
-          answer: 0,
+          choices: ['$33.6$ m', '$69.3$ m', '$35.7$ m', '$102.9$ m'],
+          answer: 2,
           working: '$\\dfrac{40}{\\tan 30^\\circ} \\approx 69.28$ and $\\dfrac{40}{\\tan 50^\\circ} \\approx 33.56$. Subtract: about $35.7$ m.',
         },
       ],
       lines: [
         { say: 'Your turn. Two stakes are in line with the base of a forty-metre tower. The angles of elevation to the top are fifty degrees and thirty degrees. How far apart are the stakes? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The far stake is forty over tangent thirty, about 69.28 metres from the base, and the near one is forty over tangent fifty, about 33.56. Subtract: about 35.7 metres.', show: 'q.answer' },
+        { say: 'The answer is C. The far stake is forty over tangent thirty, about 69.28 metres from the base, and the near one is forty over tangent fifty, about 33.56. Subtract: about 35.7 metres.', show: 'q.answer' },
       ],
     },
     {

@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In this example, a line graph shows a calf’s mass rising steadily from $250$ kg, by $1.2$ kg a day. If the trend continues, what will its mass be after $30$ days?',
-          choices: ['$286$ kg', '$280$ kg', '$36$ kg', '$322$ kg'],
-          answer: 0,
+          choices: ['$322$ kg', '$280$ kg', '$36$ kg', '$286$ kg'],
+          answer: 3,
           working: '$30 \\times 1.2 = 36$ kg gained, and $250 + 36 = 286$ kg. B adds $30$ instead of $30 \\times 1.2$, and C is only the gain.',
         },
       ],
       lines: [
         { say: 'Your turn. In this example, a line graph shows a calf’s mass rising steadily from 250 kilograms, by 1.2 kilograms a day. If the trend continues, what will its mass be after thirty days? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. In thirty days, the calf gains thirty times 1.2, which is 36 kilograms, so its mass is 250 plus 36: 286 kilograms. B adds thirty instead, and C is only the gain.', show: 'q.answer' },
+        { say: 'The answer is D. In thirty days, the calf gains thirty times 1.2, which is 36 kilograms, so its mass is 250 plus 36: 286 kilograms. B adds thirty instead, and C is only the gain.', show: 'q.answer' },
       ],
     },
     {

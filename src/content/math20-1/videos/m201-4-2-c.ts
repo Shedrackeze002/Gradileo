@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $2x^2 = 8x$.',
-          choices: ['$x = 0$ or $x = 4$', '$x = 4$', '$x = 0$', '$x = -4$ or $x = 4$'],
-          answer: 0,
+          choices: ['$x = -4$ or $x = 4$', '$x = 4$', '$x = 0$', '$x = 0$ or $x = 4$'],
+          answer: 3,
           working: '$2x^2 - 8x = 0$, so $2x(x - 4) = 0$ and $x = 0$ or $x = 4$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve two x squared equals eight x. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Subtract eight x: two x squared, minus eight x, equals zero. Factor out two x: two x, times x minus four. So x is zero, or four. B divides by x, and loses the root zero.', show: 'q.answer' },
+        { say: 'The answer is D. Subtract eight x: two x squared, minus eight x, equals zero. Factor out two x: two x, times x minus four. So x is zero, or four. B divides by x, and loses the root zero.', show: 'q.answer' },
       ],
     },
     {

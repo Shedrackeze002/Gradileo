@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'In a survey of $60$ people, $15$ chose hockey. What angle should the hockey slice have?',
-          choices: ['$90^\\circ$', '$25^\\circ$', '$15^\\circ$', '$144^\\circ$'],
-          answer: 0,
-          working: '$\\tfrac{15}{60} \\times 360 = 90^\\circ$. B is the percent, $25\\%$, and C is the count.',
+          choices: ['$25^\\circ$', '$90^\\circ$', '$15^\\circ$', '$144^\\circ$'],
+          answer: 1,
+          working: '$\\tfrac{15}{60} \\times 360 = 90^\\circ$. A is the percent, $25\\%$, and C is the count.',
         },
       ],
       lines: [
         { say: 'Your turn. In a survey of sixty people, fifteen chose hockey. What angle should the hockey slice have? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Fifteen out of sixty is a quarter, and a quarter of 360 is ninety degrees. B is the percent, 25 percent, not the angle, and C is the count.', show: 'q.answer' },
+        { say: 'The answer is B. Fifteen out of sixty is a quarter, and a quarter of 360 is ninety degrees. A is the percent, 25 percent, not the angle, and C is the count.', show: 'q.answer' },
       ],
     },
     {

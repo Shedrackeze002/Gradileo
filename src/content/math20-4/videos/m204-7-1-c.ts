@@ -79,14 +79,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A bike wheel has a radius of $0.35$ m. What is its circumference, to the nearest tenth of a metre?',
-          choices: ['$2.2$ m', '$1.1$ m', '$0.7$ m', '$0.4$ m'],
-          answer: 0,
-          working: '$d = 2 \\times 0.35 = 0.7$ m. $C = \\pi \\times 0.7 \\approx 2.20$ m. B uses the radius, and C is the diameter.',
+          choices: ['$0.7$ m', '$1.1$ m', '$2.2$ m', '$0.4$ m'],
+          answer: 2,
+          working: '$d = 2 \\times 0.35 = 0.7$ m. $C = \\pi \\times 0.7 \\approx 2.20$ m. B uses the radius, and A is the diameter.',
         },
       ],
       lines: [
         { say: 'Your turn. A bike wheel has a radius of 0.35 metres. What is its circumference, to the nearest tenth of a metre? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The diameter is two times 0.35, which is 0.7 metres, and pi times 0.7 is about 2.2 metres. B uses the radius, and C is the diameter, not the distance around.', show: 'q.answer' },
+        { say: 'The answer is C. The diameter is two times 0.35, which is 0.7 metres, and pi times 0.7 is about 2.2 metres. B uses the radius, and A is the diameter, not the distance around.', show: 'q.answer' },
       ],
     },
     {

@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A suitcase weighs $44$ lb. Use $1$ kg $\\approx 2.2$ lb. What is its mass in kilograms?',
-          choices: ['$20$ kg', '$96.8$ kg', '$41.8$ kg', '$46.2$ kg'],
-          answer: 0,
-          working: 'A kilogram is bigger, so divide: $44 \\div 2.2 = 20$ kg. B multiplies, and C and D subtract or add.',
+          choices: ['$96.8$ kg', '$20$ kg', '$41.8$ kg', '$46.2$ kg'],
+          answer: 1,
+          working: 'A kilogram is bigger, so divide: $44 \\div 2.2 = 20$ kg. A multiplies, and C and D subtract or add.',
         },
       ],
       lines: [
         { say: 'Your turn. A suitcase weighs 44 pounds. Use one kilogram is about 2.2 pounds. What is its mass in kilograms? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A kilogram is bigger than a pound, so divide: 44 divided by 2.2 is twenty kilograms. B multiplies, so the number gets bigger instead of smaller.', show: 'q.answer' },
+        { say: 'The answer is B. A kilogram is bigger than a pound, so divide: 44 divided by 2.2 is twenty kilograms. A multiplies, so the number gets bigger instead of smaller.', show: 'q.answer' },
       ],
     },
     {

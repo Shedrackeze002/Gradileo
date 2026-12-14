@@ -132,14 +132,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Hot dogs come in packs of $10$ and buns in packs of $8$. What is the smallest number of each you can buy to have the same number of hot dogs and buns?',
-          choices: ['$40$', '$80$', '$2$', '$18$'],
-          answer: 0,
+          choices: ['$18$', '$80$', '$2$', '$40$'],
+          answer: 3,
           working: '$10 = 2 \\times 5$ and $8 = 2^3$, so $\\text{LCM} = 2^3 \\times 5 = 40$: four packs of hot dogs and five packs of buns.',
         },
       ],
       lines: [
         { say: 'Your turn. Hot dogs come in packs of ten, and buns in packs of eight. What is the smallest number of each you can buy to have the same number of hot dogs and buns? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A, forty. This is an LCM problem. Ten is two times five, and eight is two cubed, so the LCM is two cubed times five: four packs of hot dogs and five packs of buns. B is a common multiple, but not the least, and C is the GCF.', show: 'q.answer' },
+        { say: 'The answer is D, forty. This is an LCM problem. Ten is two times five, and eight is two cubed, so the LCM is two cubed times five: four packs of hot dogs and five packs of buns. B is a common multiple, but not the least, and C is the GCF.', show: 'q.answer' },
       ],
     },
     {

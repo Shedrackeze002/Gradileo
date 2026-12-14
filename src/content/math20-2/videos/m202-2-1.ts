@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Two angles are between two parallel lines, on the same side of a transversal. What kind of pair are they, and how are they related?',
-          choices: ['Same-side interior; they add to $180^\\circ$.', 'Alternate interior; they are equal.', 'Corresponding; they are equal.', 'Same-side interior; they are equal.'],
-          answer: 0,
+          choices: ['Same-side interior; they are equal.', 'Alternate interior; they are equal.', 'Corresponding; they are equal.', 'Same-side interior; they add to $180^\\circ$.'],
+          answer: 3,
           working: 'Between the lines is interior, and on the same side of the transversal is same-side. With parallel lines, same-side interior angles are supplementary.',
         },
       ],
       lines: [
         { say: 'Your turn. Two angles are between two parallel lines, on the same side of a transversal. What kind of pair are they, and how are they related? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Between the lines means interior, and on the same side means same-side. With parallel lines, same-side interior angles add to 180 degrees.', show: 'q.answer' },
+        { say: 'The answer is D. Between the lines means interior, and on the same side means same-side. With parallel lines, same-side interior angles add to 180 degrees.', show: 'q.answer' },
       ],
     },
     {

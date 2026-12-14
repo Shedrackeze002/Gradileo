@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A coolant gauge reads $230^\\circ\\text{F}$. What is that in degrees Celsius?',
-          choices: ['$110^\\circ\\text{C}$', '$95.8^\\circ\\text{C}$', '$446^\\circ\\text{C}$', '$127.8^\\circ\\text{C}$'],
-          answer: 0,
+          choices: ['$446^\\circ\\text{C}$', '$95.8^\\circ\\text{C}$', '$110^\\circ\\text{C}$', '$127.8^\\circ\\text{C}$'],
+          answer: 2,
           working: '$C = \\tfrac59(230 - 32) = \\tfrac59(198) = 110$.',
         },
       ],
       lines: [
         { say: 'Your turn. A coolant gauge reads 230 degrees Fahrenheit. What is that in degrees Celsius? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 230 minus 32 is 198, and five ninths of 198 is 110 degrees Celsius. B forgets the brackets, and D forgets to subtract 32.', show: 'q.answer' },
+        { say: 'The answer is C. 230 minus 32 is 198, and five ninths of 198 is 110 degrees Celsius. B forgets the brackets, and D forgets to subtract 32.', show: 'q.answer' },
       ],
     },
     {

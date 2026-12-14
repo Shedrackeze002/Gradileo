@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Two people stand on opposite sides of a $30$ m flagpole, in line with it. Their angles of elevation to the top are $40^\\circ$ and $55^\\circ$. How far apart are they?',
-          choices: ['$56.8$ m', '$14.7$ m', '$68.0$ m', '$35.8$ m'],
-          answer: 0,
-          working: '$\\dfrac{30}{\\tan 40^\\circ} \\approx 35.75$ and $\\dfrac{30}{\\tan 55^\\circ} \\approx 21.01$. Opposite sides, so add: about $56.8$ m. B subtracts.',
+          choices: ['$14.7$ m', '$56.8$ m', '$68.0$ m', '$35.8$ m'],
+          answer: 1,
+          working: '$\\dfrac{30}{\\tan 40^\\circ} \\approx 35.75$ and $\\dfrac{30}{\\tan 55^\\circ} \\approx 21.01$. Opposite sides, so add: about $56.8$ m. A subtracts.',
         },
       ],
       lines: [
         { say: 'Your turn. Two people stand on opposite sides of a thirty-metre flagpole, in line with it. Their angles of elevation to the top are forty degrees and fifty-five degrees. How far apart are they? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The distances are thirty over tangent forty, about 35.75, and thirty over tangent fifty-five, about 21.01. They are on opposite sides, so add: about 56.8 metres. B subtracts.', show: 'q.answer' },
+        { say: 'The answer is B. The distances are thirty over tangent forty, about 35.75, and thirty over tangent fifty-five, about 21.01. They are on opposite sides, so add: about 56.8 metres. A subtracts.', show: 'q.answer' },
       ],
     },
     {

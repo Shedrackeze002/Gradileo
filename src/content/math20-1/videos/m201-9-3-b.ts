@@ -100,14 +100,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which inequality describes the region on and above the solid parabola $y = x^2 - 4$?',
-          choices: ['$y \\ge x^2 - 4$', '$y > x^2 - 4$', '$y \\le x^2 - 4$', '$y < x^2 - 4$'],
-          answer: 0,
+          choices: ['$y < x^2 - 4$', '$y > x^2 - 4$', '$y \\le x^2 - 4$', '$y \\ge x^2 - 4$'],
+          answer: 3,
           working: 'A solid boundary is included, so the sign is $\\ge$ or $\\le$; shading above means $y \\ge$.',
         },
       ],
       lines: [
         { say: 'Your turn. Which inequality describes the region on and above the solid parabola y equals x squared minus four? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A solid boundary is included, so the sign is at least, or at most, and shading above means y is at least x squared minus four. B would need a dashed boundary.', show: 'q.answer' },
+        { say: 'The answer is D. A solid boundary is included, so the sign is at least, or at most, and shading above means y is at least x squared minus four. B would need a dashed boundary.', show: 'q.answer' },
       ],
     },
     {

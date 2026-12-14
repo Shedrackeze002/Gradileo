@@ -83,14 +83,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A grain silo is a cylinder with a radius of $3$ m and a height of $10$ m, topped with a hemisphere. What is its volume, to the nearest tenth of a cubic metre?',
-          choices: ['$339.3\\ \\text{m}^3$', '$395.8\\ \\text{m}^3$', '$282.7\\ \\text{m}^3$', '$113.1\\ \\text{m}^3$'],
-          answer: 0,
-          working: 'Cylinder: $\\pi(3)^2(10) = 90\\pi$. Hemisphere: $\\tfrac23 \\pi(3)^3 = 18\\pi$. Total $108\\pi \\approx 339.3\\ \\text{m}^3$. B uses a whole sphere, and C leaves out the top.',
+          choices: ['$282.7\\ \\text{m}^3$', '$395.8\\ \\text{m}^3$', '$339.3\\ \\text{m}^3$', '$113.1\\ \\text{m}^3$'],
+          answer: 2,
+          working: 'Cylinder: $\\pi(3)^2(10) = 90\\pi$. Hemisphere: $\\tfrac23 \\pi(3)^3 = 18\\pi$. Total $108\\pi \\approx 339.3\\ \\text{m}^3$. B uses a whole sphere, and A leaves out the top.',
         },
       ],
       lines: [
         { say: 'Your turn. A grain silo is a cylinder with a radius of three metres and a height of ten metres, topped with a hemisphere. What is its volume? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The cylinder is ninety pi, and the hemisphere is eighteen pi, so the total is 108 pi, about 339.3 cubic metres. B uses a whole sphere, and C leaves out the top.', show: 'q.answer' },
+        { say: 'The answer is C. The cylinder is ninety pi, and the hemisphere is eighteen pi, so the total is 108 pi, about 339.3 cubic metres. B uses a whole sphere, and A leaves out the top.', show: 'q.answer' },
       ],
     },
     {

@@ -92,14 +92,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A parabola has vertex $(1, -2)$ and passes through $(3, 6)$. What is $a$?',
-          choices: ['$2$', '$4$', '$\\tfrac{1}{2}$', '$-2$'],
-          answer: 0,
+          choices: ['$\\tfrac{1}{2}$', '$4$', '$2$', '$-2$'],
+          answer: 2,
           working: '$6 = a(3 - 1)^2 - 2$, so $6 = 4a - 2$, $4a = 8$ and $a = 2$.',
         },
       ],
       lines: [
         { say: 'Your turn. A parabola has its vertex at one, negative two, and passes through three, six. What is "a"? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Six equals "a" times three minus one, squared, minus two: four "a" minus two. So four "a" is eight, and "a" is two. B forgets to subtract the two.', show: 'q.answer' },
+        { say: 'The answer is C. Six equals "a" times three minus one, squared, minus two: four "a" minus two. So four "a" is eight, and "a" is two. B forgets to subtract the two.', show: 'q.answer' },
       ],
     },
     {

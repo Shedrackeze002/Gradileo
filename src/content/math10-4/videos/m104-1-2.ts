@@ -69,14 +69,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Each shelf holds $15$ boxes. How many shelves do you need for $100$ boxes?',
-          choices: ['$7$', '$6$', '$6.67$', '$85$'],
-          answer: 0,
+          choices: ['$6$', '$7$', '$6.67$', '$85$'],
+          answer: 1,
           working: '$100 \\div 15 = 6$ remainder $10$. The $10$ extra boxes still need a shelf, so round up to $7$.',
         },
       ],
       lines: [
         { say: 'Your turn. Each shelf holds fifteen boxes. How many shelves do you need for 100 boxes? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 100 divided by fifteen is six, remainder ten. The ten extra boxes still need a shelf, so round up to seven. B leaves ten boxes on the floor.', show: 'q.answer' },
+        { say: 'The answer is B. 100 divided by fifteen is six, remainder ten. The ten extra boxes still need a shelf, so round up to seven. A leaves ten boxes on the floor.', show: 'q.answer' },
       ],
     },
     {

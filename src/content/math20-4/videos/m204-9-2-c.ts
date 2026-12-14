@@ -97,14 +97,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A graph’s axis starts at $50$. The bars show $52$ and $60$, so the second bar looks $5$ times as tall. By about what percent did the value really grow?',
-          choices: ['about $15\\%$', '$5$ times', '$8\\%$', '$500\\%$'],
-          answer: 0,
-          working: 'Increase: $60 - 52 = 8$. Percent: $8 \\div 52 \\times 100 \\approx 15\\%$. B and D believe the bars, and C forgets to divide by $52$.',
+          choices: ['$8\\%$', '$5$ times', 'about $15\\%$', '$500\\%$'],
+          answer: 2,
+          working: 'Increase: $60 - 52 = 8$. Percent: $8 \\div 52 \\times 100 \\approx 15\\%$. B and D believe the bars, and A forgets to divide by $52$.',
         },
       ],
       lines: [
         { say: 'Your turn. A graph’s axis starts at fifty. The bars show 52 and sixty, so the second bar looks five times as tall. By about what percent did the value really grow? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The increase is sixty minus 52, eight. Eight divided by 52, times 100, is about fifteen percent. B and D believe the bars, and C forgets to divide by 52.', show: 'q.answer' },
+        { say: 'The answer is C. The increase is sixty minus 52, eight. Eight divided by 52, times 100, is about fifteen percent. B and D believe the bars, and A forgets to divide by 52.', show: 'q.answer' },
       ],
     },
     {

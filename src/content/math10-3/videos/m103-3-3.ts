@@ -80,14 +80,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A trip is $240\\text{ km}$. About how many miles is it? Use $1\\text{ mi} \\approx 1.609\\text{ km}$.',
-          choices: ['about $149\\text{ mi}$', 'about $386\\text{ mi}$', 'about $240\\text{ mi}$', 'about $1.5\\text{ mi}$'],
-          answer: 0,
+          choices: ['about $240\\text{ mi}$', 'about $386\\text{ mi}$', 'about $149\\text{ mi}$', 'about $1.5\\text{ mi}$'],
+          answer: 2,
           working: 'Miles are bigger than kilometres, so divide: $240 \\div 1.609 \\approx 149\\text{ mi}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A trip is 240 kilometres. About how many miles is it? Use one mile is about 1.609 kilometres. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A mile is longer than a kilometre, so there are fewer miles: divide. 240 divided by 1.609 is about 149 miles. B multiplies.', show: 'q.answer' },
+        { say: 'The answer is C. A mile is longer than a kilometre, so there are fewer miles: divide. 240 divided by 1.609 is about 149 miles. B multiplies.', show: 'q.answer' },
       ],
     },
     {

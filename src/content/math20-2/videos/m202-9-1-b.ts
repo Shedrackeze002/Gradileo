@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Which survey question is **not** biased?',
-          choices: ['How many hours of homework do you do on a typical school night?', 'Don’t you agree that we get too much homework?', 'Most students think homework is useless. Do you?', 'Is the pointless homework load too heavy?'],
-          answer: 0,
-          working: 'A asks for a number without suggesting an answer. B opens with “Don’t you agree”, C tells people what others think, and D uses the loaded word “pointless”.',
+          choices: ['Don’t you agree that we get too much homework?', 'How many hours of homework do you do on a typical school night?', 'Most students think homework is useless. Do you?', 'Is the pointless homework load too heavy?'],
+          answer: 1,
+          working: 'A asks for a number without suggesting an answer. A opens with “Don’t you agree”, C tells people what others think, and D uses the loaded word “pointless”.',
         },
       ],
       lines: [
         { say: 'Your turn. Which survey question is not biased? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. It asks for a number without suggesting an answer. B opens with don’t you agree, C tells people what others think, and D uses the loaded word pointless.', show: 'q.answer' },
+        { say: 'The answer is B. It asks for a number without suggesting an answer. A opens with don’t you agree, C tells people what others think, and D uses the loaded word pointless.', show: 'q.answer' },
       ],
     },
     {

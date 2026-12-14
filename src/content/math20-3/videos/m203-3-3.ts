@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A trench needs $135\\ \\text{ft}^3$ of gravel. How many cubic yards is that?',
-          choices: ['$5\\ \\text{yd}^3$', '$45\\ \\text{yd}^3$', '$15\\ \\text{yd}^3$', '$3645\\ \\text{yd}^3$'],
-          answer: 0,
-          working: 'Cubic yards are bigger, so divide by $27$: $135 \\div 27 = 5\\ \\text{yd}^3$. B divides by $3$, and C by $9$.',
+          choices: ['$15\\ \\text{yd}^3$', '$45\\ \\text{yd}^3$', '$5\\ \\text{yd}^3$', '$3645\\ \\text{yd}^3$'],
+          answer: 2,
+          working: 'Cubic yards are bigger, so divide by $27$: $135 \\div 27 = 5\\ \\text{yd}^3$. B divides by $3$, and A by $9$.',
         },
       ],
       lines: [
         { say: 'Your turn. A trench needs 135 cubic feet of gravel. How many cubic yards is that? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Cubic yards are bigger, so divide by twenty-seven: five cubic yards. B divides by three, the length factor, and C divides by nine, the factor for square yards. Only twenty-seven works for cubic yards.', show: 'q.answer' },
+        { say: 'The answer is C. Cubic yards are bigger, so divide by twenty-seven: five cubic yards. B divides by three, the length factor, and A divides by nine, the factor for square yards. Only twenty-seven works for cubic yards.', show: 'q.answer' },
       ],
     },
     {

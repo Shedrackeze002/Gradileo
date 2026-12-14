@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A car has a $15$-gallon (US) tank. Gas costs \\$1.60 per litre. Use $1$ US gallon $\\approx 3.79$ L. What does it cost to fill the empty tank?',
-          choices: ['\\$90.96', '\\$24.00', '\\$91.20', '\\$6.33'],
-          answer: 0,
-          working: 'Litres: $15 \\times 3.79 = 56.85$ L. Cost: $56.85 \\times 1.60 = 90.96$. B forgets to convert, and C rounds to $57$ L too early.',
+          choices: ['\\$91.20', '\\$24.00', '\\$90.96', '\\$6.33'],
+          answer: 2,
+          working: 'Litres: $15 \\times 3.79 = 56.85$ L. Cost: $56.85 \\times 1.60 = 90.96$. B forgets to convert, and A rounds to $57$ L too early.',
         },
       ],
       lines: [
         { say: 'Your turn. A car has a fifteen-gallon US tank. Gas costs one dollar sixty per litre. Use one US gallon is about 3.79 litres. What does it cost to fill the empty tank? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Fifteen times 3.79 is 56.85 litres, and 56.85 times 1.60 is 90 dollars 96. B forgets to convert to litres, and C rounds to 57 litres too early.', show: 'q.answer' },
+        { say: 'The answer is C. Fifteen times 3.79 is 56.85 litres, and 56.85 times 1.60 is 90 dollars 96. B forgets to convert to litres, and A rounds to 57 litres too early.', show: 'q.answer' },
       ],
     },
     {

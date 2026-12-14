@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What are the non-permissible values of $\\dfrac{x - 3}{x^2 - 9x + 14}$?',
-          choices: ['$x \\ne 2,\\ 7$', '$x \\ne 3$', '$x \\ne 2,\\ 3,\\ 7$', '$x \\ne -2,\\ -7$'],
-          answer: 0,
+          choices: ['$x \\ne -2,\\ -7$', '$x \\ne 3$', '$x \\ne 2,\\ 3,\\ 7$', '$x \\ne 2,\\ 7$'],
+          answer: 3,
           working: '$x^2 - 9x + 14 = (x - 2)(x - 7)$, which is $0$ when $x = 2$ or $x = 7$.',
         },
       ],
       lines: [
         { say: 'Your turn. What are the non-permissible values of x minus three, over x squared, minus nine x, plus fourteen? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The denominator factors as x minus two, times x minus seven, which is zero when x is two or seven. B and C use the numerator, and D gets the signs wrong.', show: 'q.answer' },
+        { say: 'The answer is D. The denominator factors as x minus two, times x minus seven, which is zero when x is two or seven. B and C use the numerator, and A gets the signs wrong.', show: 'q.answer' },
       ],
     },
     {

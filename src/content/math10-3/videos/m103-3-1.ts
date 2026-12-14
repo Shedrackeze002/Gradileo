@@ -84,14 +84,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A truck carries $4.2$ tonnes of gravel. How many kilograms is that?',
-          choices: ['$4200\\text{ kg}$', '$420\\text{ kg}$', '$0.0042\\text{ kg}$', '$42\\,000\\text{ kg}$'],
-          answer: 0,
+          choices: ['$420\\text{ kg}$', '$4200\\text{ kg}$', '$0.0042\\text{ kg}$', '$42\\,000\\text{ kg}$'],
+          answer: 1,
           working: '$1\\text{ t} = 1000\\text{ kg}$. Kilograms are smaller, so multiply: $4.2 \\times 1000 = 4200\\text{ kg}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A truck carries 4.2 tonnes of gravel. How many kilograms is that? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A tonne is 1,000 kilograms. Kilograms are smaller, so multiply: 4.2 times 1,000 is 4,200 kilograms. C divides instead.', show: 'q.answer' },
+        { say: 'The answer is B. A tonne is 1,000 kilograms. Kilograms are smaller, so multiply: 4.2 times 1,000 is 4,200 kilograms. C divides instead.', show: 'q.answer' },
       ],
     },
     {

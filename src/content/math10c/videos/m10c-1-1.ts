@@ -125,14 +125,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A phone is about $4\\text{ in}$ wide. About how many centimetres is that? Use $1\\text{ in} \\approx 2.5\\text{ cm}$.',
-          choices: ['about $10\\text{ cm}$', 'about $1.6\\text{ cm}$', 'about $4\\text{ cm}$', 'about $48\\text{ cm}$'],
-          answer: 0,
+          choices: ['about $48\\text{ cm}$', 'about $1.6\\text{ cm}$', 'about $4\\text{ cm}$', 'about $10\\text{ cm}$'],
+          answer: 3,
           working: '$4 \\times 2.5 = 10\\text{ cm}$. An inch is longer than a centimetre, so there are more centimetres than inches.',
         },
       ],
       lines: [
         { say: 'Your turn. A phone is about four inches wide. About how many centimetres is that? Use one inch is about two and a half centimetres. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Four times two and a half is ten, so the phone is about ten centimetres wide. An inch is longer than a centimetre, so there must be more centimetres than inches.', show: 'q.answer' },
+        { say: 'The answer is D. Four times two and a half is ten, so the phone is about ten centimetres wide. An inch is longer than a centimetre, so there must be more centimetres than inches.', show: 'q.answer' },
       ],
     },
     {

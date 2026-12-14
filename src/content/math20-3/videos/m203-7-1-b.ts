@@ -81,14 +81,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A loan of \\$2,000 charges $6\\%$ simple interest per year. How much interest is charged for $8$ months?',
-          choices: ['\\$80.00', '\\$960.00', '\\$120.00', '\\$10.00'],
-          answer: 0,
-          working: '$t = \\dfrac{8}{12}$ of a year, so $I = 2{,}000 \\times 0.06 \\times \\dfrac{8}{12} = 80$. B uses $t = 8$, and C is the interest for a whole year.',
+          choices: ['\\$120.00', '\\$960.00', '\\$80.00', '\\$10.00'],
+          answer: 2,
+          working: '$t = \\dfrac{8}{12}$ of a year, so $I = 2{,}000 \\times 0.06 \\times \\dfrac{8}{12} = 80$. B uses $t = 8$, and A is the interest for a whole year.',
         },
       ],
       lines: [
         { say: 'Your turn. A loan of 2,000 dollars charges six percent simple interest per year. How much interest is charged for eight months? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Eight months is eight twelfths of a year, so the interest is 2,000 times 0.06 times eight twelfths, which is eighty dollars. B uses eight years, and C is the interest for a whole year.', show: 'q.answer' },
+        { say: 'The answer is C. Eight months is eight twelfths of a year, so the interest is 2,000 times 0.06 times eight twelfths, which is eighty dollars. B uses eight years, and A is the interest for a whole year.', show: 'q.answer' },
       ],
     },
     {

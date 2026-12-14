@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A cattle trough is $2.4\\text{ m}$ long, $60\\text{ cm}$ wide and $50\\text{ cm}$ deep. How many litres does it hold?',
-          choices: ['$720\\text{ L}$', '$7.2\\text{ L}$', '$72\\,000\\text{ L}$', '$72\\text{ L}$'],
-          answer: 0,
+          choices: ['$72\\text{ L}$', '$7.2\\text{ L}$', '$72\\,000\\text{ L}$', '$720\\text{ L}$'],
+          answer: 3,
           working: '$2.4\\text{ m} = 240\\text{ cm}$. $V = 240 \\times 60 \\times 50 = 720\\,000\\text{ cm}^3 = 720\\,000\\text{ mL} = 720\\text{ L}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A cattle trough is 2.4 metres long, sixty centimetres wide and fifty centimetres deep. How many litres does it hold? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Use one unit: 2.4 metres is 240 centimetres. The volume is 240 times sixty times fifty: 720,000 cubic centimetres, or millilitres. Divide by 1,000: 720 litres.', show: 'q.answer' },
+        { say: 'The answer is D. Use one unit: 2.4 metres is 240 centimetres. The volume is 240 times sixty times fifty: 720,000 cubic centimetres, or millilitres. Divide by 1,000: 720 litres.', show: 'q.answer' },
       ],
     },
     {

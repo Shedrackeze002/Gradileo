@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'For the heights ($\\mu = 168$ cm, $\\sigma = 8$ cm), what height separates the shortest $20\\%$? The closest table area to $0.20$ is $0.2005$, at $z = -0.84$.',
-          choices: ['$161.3$ cm', '$174.7$ cm', '$166.4$ cm', '$160.0$ cm'],
-          answer: 0,
+          choices: ['$160.0$ cm', '$174.7$ cm', '$166.4$ cm', '$161.3$ cm'],
+          answer: 3,
           working: 'The shortest $20\\%$ is to the left, so use $z = -0.84$: $x = 168 + (-0.84)(8) = 161.28$, about $161.3$ cm. B is the tallest $20\\%$.',
         },
       ],
       lines: [
         { say: 'Your turn. For the heights, what height separates the shortest twenty percent? The closest table area to 0.20 is 0.2005, at a z-score of negative 0.84. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The shortest twenty percent is on the left, so use negative 0.84. 168 plus negative 0.84 times eight is about 161.3 centimetres. B is the cut-off for the tallest twenty percent.', show: 'q.answer' },
+        { say: 'The answer is D. The shortest twenty percent is on the left, so use negative 0.84. 168 plus negative 0.84 times eight is about 161.3 centimetres. B is the cut-off for the tallest twenty percent.', show: 'q.answer' },
       ],
     },
     {

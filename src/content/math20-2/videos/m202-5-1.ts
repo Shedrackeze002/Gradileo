@@ -83,14 +83,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find the population standard deviation of $4,\\ 6,\\ 8,\\ 10,\\ 12$.',
-          choices: ['$2.83$', '$8$', '$3.16$', '$40$'],
-          answer: 0,
+          choices: ['$8$', '$2.83$', '$3.16$', '$40$'],
+          answer: 1,
           working: '$\\mu = 8$. The squared deviations are $16, 4, 0, 4, 16$, which add to $40$. $\\sigma = \\sqrt{\\dfrac{40}{5}} = \\sqrt{8} \\approx 2.83$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find the population standard deviation of four, six, eight, ten and twelve. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The mean is eight. The squared deviations are sixteen, four, zero, four and sixteen, which add to forty. Forty over five is eight, and root eight is about 2.83.', show: 'q.answer' },
+        { say: 'The answer is B. The mean is eight. The squared deviations are sixteen, four, zero, four and sixteen, which add to forty. Forty over five is eight, and root eight is about 2.83.', show: 'q.answer' },
       ],
     },
     {

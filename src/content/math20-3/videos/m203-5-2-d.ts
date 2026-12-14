@@ -59,14 +59,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A structure on a $2$ by $2$ base has a front view of two columns, each $2$ tall, and a right side view of two columns, each $2$ tall. What is the most cubes it could have?',
-          choices: ['$8$', '$4$', '$6$', '$16$'],
-          answer: 0,
+          choices: ['$16$', '$4$', '$6$', '$8$'],
+          answer: 3,
           working: 'Every column and every row is $2$ tall, so each of the $4$ spots can hold up to $2$: at most $2 \\times 4 = 8$ cubes.',
         },
       ],
       lines: [
         { say: 'Your turn. A structure on a two-by-two base has a front view of two columns, each two tall, and a right side view of two columns, each two tall. What is the most cubes it could have? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Every column and every row is two tall, so each of the four spots can hold up to two cubes: at most eight. The fewest would be four, two stacks of two placed corner to corner.', show: 'q.answer' },
+        { say: 'The answer is D. Every column and every row is two tall, so each of the four spots can hold up to two cubes: at most eight. The fewest would be four, two stacks of two placed corner to corner.', show: 'q.answer' },
       ],
     },
     {

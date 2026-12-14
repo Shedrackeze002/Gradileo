@@ -56,14 +56,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Ella solved $5p - 12 = 33$ and got $p = 4.2$. Check the answer. What is the correct solution?',
-          choices: ['$p = 9$', '$p = 4.2$', '$p = 6.6$', '$p = 225$'],
-          answer: 0,
+          choices: ['$p = 225$', '$p = 4.2$', '$p = 6.6$', '$p = 9$'],
+          answer: 3,
           working: 'Check: $5 \\times 4.2 - 12 = 9$, not $33$. Add $12$: $5p = 45$, so $p = 9$. Check: $5 \\times 9 - 12 = 33$. B subtracted $12$ instead of adding it, and C forgets the $12$.',
         },
       ],
       lines: [
         { say: 'Your turn. Ella solved five p minus twelve equals 33, and got p equals 4.2. Check the answer. What is the correct solution? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Five times 4.2, minus twelve, is nine, not 33, so 4.2 is wrong. Add twelve to both sides: five p equals 45, so p equals nine. Check: five times nine, minus twelve, is 33. B is Ella’s answer, and C forgets the twelve.', show: 'q.answer' },
+        { say: 'The answer is D. Five times 4.2, minus twelve, is nine, not 33, so 4.2 is wrong. Add twelve to both sides: five p equals 45, so p equals nine. Check: five times nine, minus twelve, is 33. B is Ella’s answer, and C forgets the twelve.', show: 'q.answer' },
       ],
     },
     {

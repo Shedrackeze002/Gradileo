@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $|x + 2| = 6$.',
-          choices: ['$x = 4$ or $x = -8$', '$x = 4$', '$x = -4$ or $x = 8$', 'No solution'],
-          answer: 0,
+          choices: ['$x = 4$', '$x = 4$ or $x = -8$', '$x = -4$ or $x = 8$', 'No solution'],
+          answer: 1,
           working: '$x + 2 = 6$ gives $x = 4$, and $x + 2 = -6$ gives $x = -8$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve the absolute value of x plus two equals six. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x plus two is six, so x is four. Or x plus two is negative six, so x is negative eight. B forgets the second case, and C gets both signs wrong.', show: 'q.answer' },
+        { say: 'The answer is B. x plus two is six, so x is four. Or x plus two is negative six, so x is negative eight. A forgets the second case, and C gets both signs wrong.', show: 'q.answer' },
       ],
     },
     {

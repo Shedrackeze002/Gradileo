@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A cone-shaped funnel has a radius of $6$ cm and a height of $8$ cm. How much does it hold, to the nearest cubic centimetre?',
-          choices: ['$302\\ \\text{cm}^3$', '$905\\ \\text{cm}^3$', '$101\\ \\text{cm}^3$', '$377\\ \\text{cm}^3$'],
-          answer: 0,
-          working: '$V = \\tfrac13 \\pi(6)^2(8) = 96\\pi \\approx 302\\ \\text{cm}^3$. B forgets the one third.',
+          choices: ['$905\\ \\text{cm}^3$', '$302\\ \\text{cm}^3$', '$101\\ \\text{cm}^3$', '$377\\ \\text{cm}^3$'],
+          answer: 1,
+          working: '$V = \\tfrac13 \\pi(6)^2(8) = 96\\pi \\approx 302\\ \\text{cm}^3$. A forgets the one third.',
         },
       ],
       lines: [
         { say: 'Your turn. A cone-shaped funnel has a radius of six centimetres and a height of eight centimetres. How much does it hold? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. One third pi times thirty-six times eight is ninety-six pi, about 302 cubic centimetres. B forgets the one third.', show: 'q.answer' },
+        { say: 'The answer is B. One third pi times thirty-six times eight is ninety-six pi, about 302 cubic centimetres. A forgets the one third.', show: 'q.answer' },
       ],
     },
     {

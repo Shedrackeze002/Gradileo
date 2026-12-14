@@ -91,14 +91,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Figure 1 has $5$ tiles, Figure 2 has $8$ and Figure 3 has $11$. Which rule fits?',
-          choices: ['$3n + 2$', '$5n$', '$n + 4$', '$3n + 5$'],
-          answer: 0,
+          choices: ['$n + 4$', '$5n$', '$3n + 2$', '$3n + 5$'],
+          answer: 2,
           working: '$3(1) + 2 = 5$, $3(2) + 2 = 8$ and $3(3) + 2 = 11$. The other rules fit Figure 1 at most.',
         },
       ],
       lines: [
         { say: 'Your turn. Figure one has five tiles, Figure two has eight, and Figure three has eleven. Which rule fits? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Each figure adds three tiles, and three times one, plus two, is five. Then three n plus two gives eight and eleven. B and C fit Figure one, but not Figure two.', show: 'q.answer' },
+        { say: 'The answer is C. Each figure adds three tiles, and three times one, plus two, is five. Then three n plus two gives eight and eleven. B and A fit Figure one, but not Figure two.', show: 'q.answer' },
       ],
     },
     {

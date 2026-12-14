@@ -205,15 +205,15 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'From $40$ m away, the angles of elevation to the bottom and the top of a sign on a roof are $\\thc{28^\\circ}$ and $\\thc{33^\\circ}$. How tall is the sign?',
-          choices: ['$4.7$ m', '$47.2$ m', '$3.5$ m', '$26.0$ m'],
-          answer: 0,
+          choices: ['$3.5$ m', '$47.2$ m', '$4.7$ m', '$26.0$ m'],
+          answer: 2,
           working: 'To the top: $40\\tan 33^\\circ \\approx 25.98$ m. To the bottom: $40\\tan 28^\\circ \\approx 21.27$ m. The triangles are stacked, so subtract: $25.98 - 21.27 \\approx 4.7$ m. (Subtracting the angles first, $40\\tan 5^\\circ \\approx 3.5$ m, is a common mistake.)',
         },
       ],
       lines: [
         { say: 'Your turn. From forty metres away, the angles of elevation to the bottom and the top of a sign on a roof are twenty-eight degrees and thirty-three degrees. How tall is the sign? Pause the video and try it.', show: 'q', wait: 7 },
         {
-          say: 'The answer is A. To the top, forty times tan thirty-three degrees is about 25.98 metres. To the bottom, forty times tan twenty-eight degrees is about 21.27 metres. The triangles are stacked, so subtract: about 4.7 metres. Be careful not to subtract the angles first.',
+          say: 'The answer is C. To the top, forty times tan thirty-three degrees is about 25.98 metres. To the bottom, forty times tan twenty-eight degrees is about 21.27 metres. The triangles are stacked, so subtract: about 4.7 metres. Be careful not to subtract the angles first.',
           show: 'q.answer',
         },
       ],

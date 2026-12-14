@@ -73,14 +73,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Suppose $1$ US dollar $= 1.35$ CAD. How many US dollars do you get for \\$270 CAD?',
-          choices: ['US\\$200', 'US\\$364.50', 'US\\$270', 'US\\$135'],
-          answer: 0,
+          choices: ['US\\$135', 'US\\$364.50', 'US\\$270', 'US\\$200'],
+          answer: 3,
           working: 'The rate starts with US dollars, but you have CAD, so divide: $270 \\div 1.35 = 200$.',
         },
       ],
       lines: [
         { say: 'Your turn. Suppose one US dollar equals 1.35 Canadian dollars. How many US dollars do you get for 270 Canadian dollars? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. You have Canadian dollars, but the rate starts with one US dollar, so divide: 270 divided by 1.35 is 200. A US dollar is worth more, so you get fewer of them. B multiplies.', show: 'q.answer' },
+        { say: 'The answer is D. You have Canadian dollars, but the rate starts with one US dollar, so divide: 270 divided by 1.35 is 200. A US dollar is worth more, so you get fewer of them. B multiplies.', show: 'q.answer' },
       ],
     },
     {

@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A wall is $11\\text{ ft } 3\\text{ in}$ long. A cabinet run takes $6\\text{ ft } 8\\text{ in}$. How much wall is left?',
-          choices: ['$4\\text{ ft } 7\\text{ in}$', '$5\\text{ ft } 5\\text{ in}$', '$4.95\\text{ ft}$', '$5\\text{ ft } 7\\text{ in}$'],
-          answer: 0,
+          choices: ['$5\\text{ ft } 5\\text{ in}$', '$4\\text{ ft } 7\\text{ in}$', '$4.95\\text{ ft}$', '$5\\text{ ft } 7\\text{ in}$'],
+          answer: 1,
           working: '$11\\text{ ft } 3\\text{ in} = 10\\text{ ft } 15\\text{ in}$, and $10\\text{ ft } 15\\text{ in} - 6\\text{ ft } 8\\text{ in} = 4\\text{ ft } 7\\text{ in}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A wall is eleven feet three inches long, and a cabinet run takes six feet eight inches. How much wall is left? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Borrow a foot: eleven feet three inches is ten feet fifteen inches. Subtract: four feet seven inches.', show: 'q.answer' },
+        { say: 'The answer is B. Borrow a foot: eleven feet three inches is ten feet fifteen inches. Subtract: four feet seven inches.', show: 'q.answer' },
       ],
     },
     {

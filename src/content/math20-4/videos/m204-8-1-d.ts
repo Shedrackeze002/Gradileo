@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A model boat is $30$ cm long. The real boat is $9$ m long. What is the scale?',
-          choices: ['$1 : 30$', '$1 : 0.3$', '$1 : 3.3$', '$1 : 270$'],
-          answer: 0,
-          working: '$9$ m $= 900$ cm. $900 \\div 30 = 30$, so the scale is $1 : 30$. B divides $9$ by $30$, mixing metres and centimetres, and D multiplies.',
+          choices: ['$1 : 270$', '$1 : 0.3$', '$1 : 3.3$', '$1 : 30$'],
+          answer: 3,
+          working: '$9$ m $= 900$ cm. $900 \\div 30 = 30$, so the scale is $1 : 30$. B divides $9$ by $30$, mixing metres and centimetres, and A multiplies.',
         },
       ],
       lines: [
         { say: 'Your turn. A model boat is thirty centimetres long. The real boat is nine metres long. What is the scale? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Nine metres is 900 centimetres, and 900 divided by thirty is thirty. So the scale is one to thirty. B divides nine by thirty, mixing metres and centimetres, and D multiplies instead of dividing.', show: 'q.answer' },
+        { say: 'The answer is D. Nine metres is 900 centimetres, and 900 divided by thirty is thirty. So the scale is one to thirty. B divides nine by thirty, mixing metres and centimetres, and A multiplies instead of dividing.', show: 'q.answer' },
       ],
     },
     {

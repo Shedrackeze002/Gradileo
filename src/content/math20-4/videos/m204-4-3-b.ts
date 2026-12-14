@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'An unpaid balance is \\$2,400. The card charges $18\\%$ per year. What is the interest for one month?',
-          choices: ['\\$36.00', '\\$432.00', '\\$133.33', '\\$2,436.00'],
-          answer: 0,
-          working: '$2{,}400 \\times 0.18 \\div 12 = 36.00$. B is the interest for a whole year, and D is the new balance.',
+          choices: ['\\$432.00', '\\$36.00', '\\$133.33', '\\$2,436.00'],
+          answer: 1,
+          working: '$2{,}400 \\times 0.18 \\div 12 = 36.00$. A is the interest for a whole year, and D is the new balance.',
         },
       ],
       lines: [
         { say: 'Your turn. An unpaid balance is 2,400 dollars. The card charges eighteen percent per year. What is the interest for one month? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 2,400 times 0.18 is 432, and divided by twelve, that is 36 dollars. B is the interest for a whole year, and D is the new balance.', show: 'q.answer' },
+        { say: 'The answer is B. 2,400 times 0.18 is 432, and divided by twelve, that is 36 dollars. A is the interest for a whole year, and D is the new balance.', show: 'q.answer' },
       ],
     },
     {

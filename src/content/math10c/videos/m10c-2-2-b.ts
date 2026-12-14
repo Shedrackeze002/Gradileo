@@ -82,14 +82,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A ramp is $4$ m long and makes an angle of $\\thc{12^\\circ}$ with the ground. How high does it rise?',
-          choices: ['$4\\sin 12^\\circ \\approx 0.83$ m', '$4\\cos 12^\\circ \\approx 3.91$ m', '$4\\tan 12^\\circ \\approx 0.85$ m', '$\\dfrac{4}{\\sin 12^\\circ} \\approx 19.2$ m'],
-          answer: 0,
+          choices: ['$4\\cos 12^\\circ \\approx 3.91$ m', '$4\\sin 12^\\circ \\approx 0.83$ m', '$4\\tan 12^\\circ \\approx 0.85$ m', '$\\dfrac{4}{\\sin 12^\\circ} \\approx 19.2$ m'],
+          answer: 1,
           working: 'The ramp is the [[hyp:hypotenuse]] and the rise is [[opp:opposite]] the angle, so use sine: $h = 4\\sin 12^\\circ \\approx 0.83$ m.',
         },
       ],
       lines: [
         { say: 'Your turn. A ramp is four metres long and makes a twelve degree angle with the ground. How high does it rise? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The ramp is the hypotenuse, and the rise is opposite the angle, so we use sine. h equals four times sine twelve degrees, which is about 0.83 metres.', show: 'q.answer' },
+        { say: 'The answer is B. The ramp is the hypotenuse, and the rise is opposite the angle, so we use sine. h equals four times sine twelve degrees, which is about 0.83 metres.', show: 'q.answer' },
       ],
     },
     {

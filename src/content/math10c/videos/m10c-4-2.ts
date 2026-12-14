@@ -91,14 +91,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Expand $(x - 2)(x^2 + 3x - 1)$.',
-          choices: ['$x^3 + x^2 - 7x + 2$', '$x^3 + 5x^2 + 5x + 2$', '$x^3 + x^2 - 7x - 2$', '$x^3 - 6x + 2$'],
-          answer: 0,
+          choices: ['$x^3 + 5x^2 + 5x + 2$', '$x^3 + x^2 - 7x + 2$', '$x^3 + x^2 - 7x - 2$', '$x^3 - 6x + 2$'],
+          answer: 1,
           working: '$x^3 + 3x^2 - x - 2x^2 - 6x + 2 = x^3 + x^2 - 7x + 2$.',
         },
       ],
       lines: [
         { say: 'Your turn. Expand x minus two, times x squared plus three x minus one. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x times each term gives x cubed plus three x squared minus x. Negative two times each term gives negative two x squared minus six x plus two. Combined, that is x cubed plus x squared minus seven x plus two. C has the wrong sign on the last term: negative two times negative one is positive two.', show: 'q.answer' },
+        { say: 'The answer is B. x times each term gives x cubed plus three x squared minus x. Negative two times each term gives negative two x squared minus six x plus two. Combined, that is x cubed plus x squared minus seven x plus two. C has the wrong sign on the last term: negative two times negative one is positive two.', show: 'q.answer' },
       ],
     },
     {

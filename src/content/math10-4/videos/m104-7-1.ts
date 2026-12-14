@@ -89,14 +89,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A square patio has sides of $3.5\\text{ m}$. What is its perimeter?',
-          choices: ['$14\\text{ m}$', '$7\\text{ m}$', '$12.25\\text{ m}$', '$10.5\\text{ m}$'],
-          answer: 0,
+          choices: ['$12.25\\text{ m}$', '$7\\text{ m}$', '$14\\text{ m}$', '$10.5\\text{ m}$'],
+          answer: 2,
           working: 'A square has four equal sides: $P = 4 \\times 3.5 = 14\\text{ m}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A square patio has sides of 3.5 metres. What is its perimeter? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. A square has four equal sides, so four times 3.5 is fourteen metres. B adds only two sides.', show: 'q.answer' },
+        { say: 'The answer is C. A square has four equal sides, so four times 3.5 is fourteen metres. B adds only two sides.', show: 'q.answer' },
       ],
     },
     {

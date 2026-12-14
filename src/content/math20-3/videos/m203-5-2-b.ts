@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What are the column heights of the front view, left to right?',
-          choices: ['$3$, $4$', '$4$, $6$', '$1$, $4$', '$3$, $2$'],
-          answer: 0,
+          choices: ['$1$, $4$', '$4$, $6$', '$3$, $4$', '$3$, $2$'],
+          answer: 2,
           working: 'Left column: $1$ and $3$, tallest $3$. Right column: $4$ and $2$, tallest $4$. B adds the stacks.',
         },
       ],
       lines: [
         { say: 'Your turn. What are the column heights of the front view of this stack, left to right? Pause the video and try it.', show: ['t', 'q'], wait: 6 },
-        { say: 'The answer is A. The left column has one and three, so it looks three tall. The right column has four and two, so it looks four tall. B adds the stacks instead.', show: 'q.answer' },
+        { say: 'The answer is C. The left column has one and three, so it looks three tall. The right column has four and two, so it looks four tall. B adds the stacks instead.', show: 'q.answer' },
       ],
     },
     {

@@ -79,14 +79,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A recipe uses $3$ cups of flour for $24$ cookies. How much flour is needed for $40$ cookies?',
-          choices: ['$5$ cups', '$19$ cups', '$15$ cups', '$8$ cups'],
-          answer: 0,
-          working: 'For one cookie: $3 \\div 24 = \\tfrac18$ cup. For $40$: $40 \\times \\tfrac18 = 5$ cups. B adds $16$ instead of multiplying.',
+          choices: ['$19$ cups', '$5$ cups', '$15$ cups', '$8$ cups'],
+          answer: 1,
+          working: 'For one cookie: $3 \\div 24 = \\tfrac18$ cup. For $40$: $40 \\times \\tfrac18 = 5$ cups. A adds $16$ instead of multiplying.',
         },
       ],
       lines: [
         { say: 'Your turn. A recipe uses three cups of flour for 24 cookies. How much flour is needed for forty cookies? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. For one cookie, it is three divided by 24, one eighth of a cup. For forty cookies, forty times one eighth is five cups. B adds sixteen instead of multiplying.', show: 'q.answer' },
+        { say: 'The answer is B. For one cookie, it is three divided by 24, one eighth of a cup. For forty cookies, forty times one eighth is five cups. A adds sixteen instead of multiplying.', show: 'q.answer' },
       ],
     },
     {

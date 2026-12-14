@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $\\cos\\theta = \\dfrac{1}{2}$ for $0^\\circ \\le \\theta < 360^\\circ$.',
-          choices: ['$60^\\circ$ and $300^\\circ$', '$60^\\circ$ only', '$60^\\circ$ and $120^\\circ$', '$120^\\circ$ and $240^\\circ$'],
-          answer: 0,
+          choices: ['$120^\\circ$ and $240^\\circ$', '$60^\\circ$ only', '$60^\\circ$ and $120^\\circ$', '$60^\\circ$ and $300^\\circ$'],
+          answer: 3,
           working: '$\\theta_R = 60^\\circ$, and cosine is positive in quadrants I and IV: $60^\\circ$ and $360^\\circ - 60^\\circ = 300^\\circ$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve the cosine of theta equals one half, for theta from zero to 360 degrees. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The reference angle is sixty degrees, and the cosine is positive in quadrants one and four: sixty and 300 degrees. B stops at the calculator’s answer, and D solves cosine equals negative one half.', show: 'q.answer' },
+        { say: 'The answer is D. The reference angle is sixty degrees, and the cosine is positive in quadrants one and four: sixty and 300 degrees. B stops at the calculator’s answer, and A solves cosine equals negative one half.', show: 'q.answer' },
       ],
     },
     {

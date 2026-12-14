@@ -70,14 +70,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What are the invariant points of $y = \\dfrac{1}{x - 5}$?',
-          choices: ['$(6, 1)$ and $(4, -1)$', '$(5, 0)$', '$(6, -1)$ and $(4, 1)$', '$(1, 6)$ and $(-1, 4)$'],
-          answer: 0,
+          choices: ['$(1, 6)$ and $(-1, 4)$', '$(5, 0)$', '$(6, -1)$ and $(4, 1)$', '$(6, 1)$ and $(4, -1)$'],
+          answer: 3,
           working: '$x - 5 = 1$ gives $x = 6$, the point $(6, 1)$; $x - 5 = -1$ gives $x = 4$, the point $(4, -1)$.',
         },
       ],
       lines: [
         { say: 'Your turn. What are the invariant points of y equals one over x minus five? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x minus five is one when x is six, giving six, one. And x minus five is negative one when x is four, giving four, negative one. C swaps the y-values, and D swaps the coordinates.', show: 'q.answer' },
+        { say: 'The answer is D. x minus five is one when x is six, giving six, one. And x minus five is negative one when x is four, giving four, negative one. C swaps the y-values, and A swaps the coordinates.', show: 'q.answer' },
       ],
     },
     {

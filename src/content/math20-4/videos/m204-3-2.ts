@@ -64,14 +64,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Diego earns a salary of \\$45,600 a year, paid monthly. How much is each pay?',
-          choices: ['\\$3,800.00', '\\$1,900.00', '\\$1,753.85', '\\$876.92'],
-          answer: 0,
-          working: 'Monthly means $12$ pays: $45{,}600 \\div 12 = 3{,}800.00$. B divides by $24$, C by $26$, and D by $52$.',
+          choices: ['\\$1,753.85', '\\$1,900.00', '\\$3,800.00', '\\$876.92'],
+          answer: 2,
+          working: 'Monthly means $12$ pays: $45{,}600 \\div 12 = 3{,}800.00$. B divides by $24$, A by $26$, and D by $52$.',
         },
       ],
       lines: [
         { say: 'Your turn. Diego earns a salary of 45,600 dollars a year, paid monthly. How much is each pay? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Monthly means twelve pays, and 45,600 divided by twelve is 3,800 dollars. B divides by 24, C by 26, and D by 52.', show: 'q.answer' },
+        { say: 'The answer is C. Monthly means twelve pays, and 45,600 divided by twelve is 3,800 dollars. B divides by 24, A by 26, and D by 52.', show: 'q.answer' },
       ],
     },
     {

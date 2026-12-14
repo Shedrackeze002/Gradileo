@@ -72,14 +72,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve the system $x + 2y = 7$ and $3x - 2y = 5$.',
-          choices: ['$(3, 2)$', '$(2, 3)$', '$(3, -2)$', '$(1, 3)$'],
-          answer: 0,
+          choices: ['$(2, 3)$', '$(3, 2)$', '$(3, -2)$', '$(1, 3)$'],
+          answer: 1,
           working: 'Add: $4x = 12$, so $x = 3$. Then $3 + 2y = 7$, so $y = 2$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve x plus two y equals seven, and three x minus two y equals five. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The y coefficients are opposites, so add: four x equals twelve, and x is three. Then three plus two y equals seven, so y is two.', show: 'q.answer' },
+        { say: 'The answer is B. The y coefficients are opposites, so add: four x equals twelve, and x is three. Then three plus two y equals seven, so y is two.', show: 'q.answer' },
       ],
     },
     {

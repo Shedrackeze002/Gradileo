@@ -89,14 +89,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A right triangle has legs of $5$ and $12$. What is the angle $\\thc{\\theta}$ [[opp:opposite]] the side of length $5$?',
-          choices: ['$\\tan^{-1}\\left(\\tfrac{5}{12}\\right) \\approx 22.6^\\circ$', '$\\tan^{-1}\\left(\\tfrac{12}{5}\\right) \\approx 67.4^\\circ$', '$\\sin^{-1}\\left(\\tfrac{5}{12}\\right) \\approx 24.6^\\circ$', '$\\cos^{-1}\\left(\\tfrac{5}{12}\\right) \\approx 65.4^\\circ$'],
-          answer: 0,
+          choices: ['$\\sin^{-1}\\left(\\tfrac{5}{12}\\right) \\approx 24.6^\\circ$', '$\\tan^{-1}\\left(\\tfrac{12}{5}\\right) \\approx 67.4^\\circ$', '$\\tan^{-1}\\left(\\tfrac{5}{12}\\right) \\approx 22.6^\\circ$', '$\\cos^{-1}\\left(\\tfrac{5}{12}\\right) \\approx 65.4^\\circ$'],
+          answer: 2,
           working: '$5$ is [[opp:opposite]] $\\theta$ and $12$ is [[adj:adjacent]], so use tangent: $\\theta = \\tan^{-1}\\left(\\tfrac{5}{12}\\right) \\approx 22.6^\\circ$. Neither leg is the hypotenuse, so sine and cosine do not fit.',
         },
       ],
       lines: [
         { say: 'Your turn. A right triangle has legs of five and twelve. What is the angle opposite the side of length five? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Five is opposite the angle and twelve is adjacent, so we use tangent: the inverse tangent of five over twelve, which is about 22.6 degrees. Neither leg is the hypotenuse, so sine and cosine do not fit.', show: 'q.answer' },
+        { say: 'The answer is C. Five is opposite the angle and twelve is adjacent, so we use tangent: the inverse tangent of five over twelve, which is about 22.6 degrees. Neither leg is the hypotenuse, so sine and cosine do not fit.', show: 'q.answer' },
       ],
     },
     {

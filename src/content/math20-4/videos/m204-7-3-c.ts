@@ -71,14 +71,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A lawn is $5$ m by $5$ m. One roll of sod covers $0.8$ m². How many rolls are needed?',
-          choices: ['$32$ rolls', '$31$ rolls', '$20$ rolls', '$31.25$ rolls'],
-          answer: 0,
-          working: 'Area: $5 \\times 5 = 25$ m². $25 \\div 0.8 = 31.25$, so round up to $32$ rolls. B rounds down, C multiplies, and D cannot be bought.',
+          choices: ['$31.25$ rolls', '$31$ rolls', '$20$ rolls', '$32$ rolls'],
+          answer: 3,
+          working: 'Area: $5 \\times 5 = 25$ m². $25 \\div 0.8 = 31.25$, so round up to $32$ rolls. B rounds down, C multiplies, and A cannot be bought.',
         },
       ],
       lines: [
         { say: 'Your turn. A lawn is five metres by five metres. One roll of sod covers 0.8 square metres. How many rolls are needed? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The area is 25 square metres, and 25 divided by 0.8 is 31.25. Round up: 32 rolls. B rounds down and leaves a bare patch, C multiplies instead of dividing, and D is a part of a roll you cannot buy.', show: 'q.answer' },
+        { say: 'The answer is D. The area is 25 square metres, and 25 divided by 0.8 is 31.25. Round up: 32 rolls. B rounds down and leaves a bare patch, C multiplies instead of dividing, and A is a part of a roll you cannot buy.', show: 'q.answer' },
       ],
     },
     {

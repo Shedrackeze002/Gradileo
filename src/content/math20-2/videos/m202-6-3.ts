@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What are the zeros of $y = -3(x + 4)(x - 2)$?',
-          choices: ['$-4$ and $2$', '$4$ and $-2$', '$-3$, $-4$ and $2$', '$4$ and $2$'],
-          answer: 0,
+          choices: ['$4$ and $2$', '$4$ and $-2$', '$-3$, $-4$ and $2$', '$-4$ and $2$'],
+          answer: 3,
           working: '$x + 4 = 0$ gives $x = -4$, and $x - 2 = 0$ gives $x = 2$. The $-3$ is $a$; it is not a zero.',
         },
       ],
       lines: [
         { say: 'Your turn. What are the zeros of y equals negative three, times x plus four, times x minus two? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x plus four is zero at negative four, and x minus two is zero at two. The negative three is "a": it makes the parabola open down, but it is not a zero.', show: 'q.answer' },
+        { say: 'The answer is D. x plus four is zero at negative four, and x minus two is zero at two. The negative three is "a": it makes the parabola open down, but it is not a zero.', show: 'q.answer' },
       ],
     },
     {

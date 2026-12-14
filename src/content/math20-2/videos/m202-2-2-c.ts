@@ -86,14 +86,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'An exterior angle of a triangle measures $120^\\circ$. One of its non-adjacent interior angles measures $45^\\circ$. What is the other one?',
-          choices: ['$75^\\circ$', '$60^\\circ$', '$165^\\circ$', '$15^\\circ$'],
-          answer: 0,
+          choices: ['$165^\\circ$', '$60^\\circ$', '$75^\\circ$', '$15^\\circ$'],
+          answer: 2,
           working: 'The exterior angle equals the sum of the non-adjacent interior angles: $45^\\circ + x = 120^\\circ$, so $x = 75^\\circ$.',
         },
       ],
       lines: [
         { say: 'Your turn. An exterior angle of a triangle measures 120 degrees. One of its non-adjacent interior angles measures forty-five degrees. What is the other one? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Forty-five plus the other angle must equal 120, so the other angle is seventy-five degrees. The interior angle next to the exterior angle would be sixty.', show: 'q.answer' },
+        { say: 'The answer is C. Forty-five plus the other angle must equal 120, so the other angle is seventy-five degrees. The interior angle next to the exterior angle would be sixty.', show: 'q.answer' },
       ],
     },
     {

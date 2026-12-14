@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Factor $(x + 3)^2 - 4$.',
-          choices: ['$(x + 1)(x + 5)$', '$(x - 1)(x + 5)$', '$(x + 1)(x - 5)$', '$(x - 2)(x + 2)$'],
-          answer: 0,
+          choices: ['$(x - 1)(x + 5)$', '$(x + 1)(x + 5)$', '$(x + 1)(x - 5)$', '$(x - 2)(x + 2)$'],
+          answer: 1,
           working: 'Let $u = x + 3$: $u^2 - 4 = (u - 2)(u + 2) = (x + 3 - 2)(x + 3 + 2) = (x + 1)(x + 5)$.',
         },
       ],
       lines: [
         { say: 'Your turn. Factor x plus three, squared, minus four. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Let u equal x plus three. Then u squared minus four is u minus two, times u plus two. Substitute back, and simplify: x plus one, times x plus five. D drops the three.', show: 'q.answer' },
+        { say: 'The answer is B. Let u equal x plus three. Then u squared minus four is u minus two, times u plus two. Substitute back, and simplify: x plus one, times x plus five. D drops the three.', show: 'q.answer' },
       ],
     },
     {

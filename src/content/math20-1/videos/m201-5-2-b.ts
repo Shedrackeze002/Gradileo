@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Rationalize $\\dfrac{3}{\\sqrt{6}}$.',
-          choices: ['$\\dfrac{\\sqrt{6}}{2}$', '$\\dfrac{\\sqrt{6}}{6}$', '$\\dfrac{1}{2}$', '$\\dfrac{\\sqrt{3}}{2}$'],
-          answer: 0,
+          choices: ['$\\dfrac{1}{2}$', '$\\dfrac{\\sqrt{6}}{6}$', '$\\dfrac{\\sqrt{6}}{2}$', '$\\dfrac{\\sqrt{3}}{2}$'],
+          answer: 2,
           working: '$\\dfrac{3}{\\sqrt{6}} \\times \\dfrac{\\sqrt{6}}{\\sqrt{6}} = \\dfrac{3\\sqrt{6}}{6} = \\dfrac{\\sqrt{6}}{2}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Rationalize three over root six. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Multiply by root six over root six, to get three root six over six. Then reduce three sixths to one half: root six over two. B drops the three, and D cancels inside the radical.', show: 'q.answer' },
+        { say: 'The answer is C. Multiply by root six over root six, to get three root six over six. Then reduce three sixths to one half: root six over two. B drops the three, and D cancels inside the radical.', show: 'q.answer' },
       ],
     },
     {

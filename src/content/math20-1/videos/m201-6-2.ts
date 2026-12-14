@@ -60,14 +60,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Simplify $\\dfrac{x + 1}{x - 2} \\times \\dfrac{x^2 - 4}{3x + 3}$.',
-          choices: ['$\\dfrac{x + 2}{3}$, $x \\ne -1,\\ 2$', '$\\dfrac{x + 2}{3}$, $x \\ne 2$', '$\\dfrac{x - 2}{3}$, $x \\ne -1,\\ 2$', '$\\dfrac{x + 2}{3x}$, $x \\ne -1,\\ 2$'],
-          answer: 0,
+          choices: ['$\\dfrac{x - 2}{3}$, $x \\ne -1,\\ 2$', '$\\dfrac{x + 2}{3}$, $x \\ne 2$', '$\\dfrac{x + 2}{3}$, $x \\ne -1,\\ 2$', '$\\dfrac{x + 2}{3x}$, $x \\ne -1,\\ 2$'],
+          answer: 2,
           working: '$\\dfrac{x + 1}{x - 2} \\times \\dfrac{(x - 2)(x + 2)}{3(x + 1)} = \\dfrac{x + 2}{3}$. The denominators give $x \\ne 2$ and $x \\ne -1$.',
         },
       ],
       lines: [
         { say: 'Your turn. Simplify x plus one over x minus two, times x squared minus four, over three x plus three. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Factor: x squared minus four is x minus two times x plus two, and three x plus three is three times x plus one. Divide out x minus two and x plus one, to get x plus two over three, with x not equal to two or negative one. B loses a restriction.', show: 'q.answer' },
+        { say: 'The answer is C. Factor: x squared minus four is x minus two times x plus two, and three x plus three is three times x plus one. Divide out x minus two and x plus one, to get x plus two over three, with x not equal to two or negative one. B loses a restriction.', show: 'q.answer' },
       ],
     },
     {

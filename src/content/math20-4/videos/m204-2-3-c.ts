@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A fridge costs \\$1,200 cash. The plan is $10\\%$ down, then $18$ monthly payments of \\$66. What is the total cost of the plan?',
-          choices: ['\\$1,308.00', '\\$1,188.00', '\\$1,200.00', '\\$108.00'],
-          answer: 0,
-          working: 'Down: $0.1 \\times 1{,}200 = 120$. Payments: $18 \\times 66 = 1{,}188$. Total: $120 + 1{,}188 = 1{,}308$. B forgets the down payment, and D is the finance charge.',
+          choices: ['\\$1,188.00', '\\$1,308.00', '\\$1,200.00', '\\$108.00'],
+          answer: 1,
+          working: 'Down: $0.1 \\times 1{,}200 = 120$. Payments: $18 \\times 66 = 1{,}188$. Total: $120 + 1{,}188 = 1{,}308$. A forgets the down payment, and D is the finance charge.',
         },
       ],
       lines: [
         { say: 'Your turn. A fridge costs 1,200 dollars cash. The plan is ten percent down, then eighteen monthly payments of 66 dollars. What is the total cost of the plan? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The down payment is ten percent of 1,200: 120 dollars. The payments are eighteen times 66: 1,188 dollars. Together, 1,308 dollars. B forgets the down payment, and D is the finance charge.', show: 'q.answer' },
+        { say: 'The answer is B. The down payment is ten percent of 1,200: 120 dollars. The payments are eighteen times 66: 1,188 dollars. Together, 1,308 dollars. A forgets the down payment, and D is the finance charge.', show: 'q.answer' },
       ],
     },
     {

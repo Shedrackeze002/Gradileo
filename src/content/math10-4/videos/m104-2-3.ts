@@ -76,14 +76,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find $\\dfrac{1}{2} + \\dfrac{1}{3}$.',
-          choices: ['$\\dfrac{5}{6}$', '$\\dfrac{2}{5}$', '$\\dfrac{2}{6}$', '$\\dfrac{1}{6}$'],
-          answer: 0,
+          choices: ['$\\dfrac{2}{6}$', '$\\dfrac{2}{5}$', '$\\dfrac{5}{6}$', '$\\dfrac{1}{6}$'],
+          answer: 2,
           working: 'Common denominator $6$: $\\dfrac{3}{6} + \\dfrac{2}{6} = \\dfrac{5}{6}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find one half plus one third. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Use six: one half is three sixths and one third is two sixths, so the sum is five sixths. B adds the tops and the bottoms, which never works.', show: 'q.answer' },
+        { say: 'The answer is C. Use six: one half is three sixths and one third is two sixths, so the sum is five sixths. B adds the tops and the bottoms, which never works.', show: 'q.answer' },
       ],
     },
     {

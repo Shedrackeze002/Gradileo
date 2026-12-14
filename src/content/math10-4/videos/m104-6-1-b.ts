@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A bag of flour has a mass of $2.5\\text{ kg}$. How many grams is that?',
-          choices: ['$2500\\text{ g}$', '$0.0025\\text{ g}$', '$250\\text{ g}$', '$25\\text{ g}$'],
-          answer: 0,
+          choices: ['$25\\text{ g}$', '$0.0025\\text{ g}$', '$250\\text{ g}$', '$2500\\text{ g}$'],
+          answer: 3,
           working: 'Kilograms to grams is big to small, so multiply: $2.5 \\times 1000 = 2500\\text{ g}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A bag of flour has a mass of 2.5 kilograms. How many grams is that? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Kilograms to grams is big to small, so multiply by 1,000: 2,500 grams. B divides, which makes the number smaller.', show: 'q.answer' },
+        { say: 'The answer is D. Kilograms to grams is big to small, so multiply by 1,000: 2,500 grams. B divides, which makes the number smaller.', show: 'q.answer' },
       ],
     },
     {

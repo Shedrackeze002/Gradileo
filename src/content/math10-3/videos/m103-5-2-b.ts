@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'On a grid of $1\\text{ m}^2$ squares, a pond covers $20$ full squares and $12$ partly covered squares. Estimate its area.',
-          choices: ['about $26\\text{ m}^2$', 'about $32\\text{ m}^2$', 'about $20\\text{ m}^2$', 'about $16\\text{ m}^2$'],
-          answer: 0,
+          choices: ['about $20\\text{ m}^2$', 'about $32\\text{ m}^2$', 'about $26\\text{ m}^2$', 'about $16\\text{ m}^2$'],
+          answer: 2,
           working: 'Full squares plus half of the partly covered ones: $20 + 12 \\div 2 = 26\\text{ m}^2$.',
         },
       ],
       lines: [
         { say: 'Your turn. On a grid of one-square-metre squares, a pond covers twenty full squares, and twelve partly covered squares. Estimate its area. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Twenty full squares, plus half of twelve, which is six: about 26 square metres. B counts every partly covered square as full.', show: 'q.answer' },
+        { say: 'The answer is C. Twenty full squares, plus half of twelve, which is six: about 26 square metres. B counts every partly covered square as full.', show: 'q.answer' },
       ],
     },
     {

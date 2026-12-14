@@ -48,14 +48,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve the system $y = x^2$ and $y = x + 6$.',
-          choices: ['$(3, 9)$ and $(-2, 4)$', '$(3, 9)$ only', '$(-3, 9)$ and $(2, 4)$', '$(3, 6)$ and $(-2, 6)$'],
-          answer: 0,
+          choices: ['$(3, 9)$ only', '$(3, 9)$ and $(-2, 4)$', '$(-3, 9)$ and $(2, 4)$', '$(3, 6)$ and $(-2, 6)$'],
+          answer: 1,
           working: '$x^2 = x + 6$, so $x^2 - x - 6 = (x - 3)(x + 2) = 0$. Then $y = x + 6$ gives $(3, 9)$ and $(-2, 4)$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve the system y equals x squared, and y equals x plus six. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x squared equals x plus six, so x squared, minus x, minus six, is zero, and x is three, or negative two. Then y is x plus six: nine, and four. C gets the signs of x wrong.', show: 'q.answer' },
+        { say: 'The answer is B. x squared equals x plus six, so x squared, minus x, minus six, is zero, and x is three, or negative two. Then y is x plus six: nine, and four. C gets the signs of x wrong.', show: 'q.answer' },
       ],
     },
     {

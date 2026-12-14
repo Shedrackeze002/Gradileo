@@ -76,14 +76,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A courier drives $207\\text{ km}$ in $2$ h $15$ min. What is the average speed?',
-          choices: ['$92\\text{ km/h}$', '$96.3\\text{ km/h}$', '$103.5\\text{ km/h}$', '$86\\text{ km/h}$'],
-          answer: 0,
+          choices: ['$96.3\\text{ km/h}$', '$92\\text{ km/h}$', '$103.5\\text{ km/h}$', '$86\\text{ km/h}$'],
+          answer: 1,
           working: '$15\\text{ min} = 0.25\\text{ h}$, so the time is $2.25\\text{ h}$, and $207 \\div 2.25 = 92\\text{ km/h}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A courier drives 207 kilometres in two hours fifteen minutes. What is the average speed? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Fifteen minutes is 0.25 hours, so the time is 2.25 hours, and 207 divided by 2.25 is 92 kilometres per hour. B treats the time as 2.15 hours, and C leaves out the minutes.', show: 'q.answer' },
+        { say: 'The answer is B. Fifteen minutes is 0.25 hours, so the time is 2.25 hours, and 207 divided by 2.25 is 92 kilometres per hour. A treats the time as 2.15 hours, and C leaves out the minutes.', show: 'q.answer' },
       ],
     },
     {

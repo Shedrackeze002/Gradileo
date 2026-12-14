@@ -62,14 +62,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A report says that between $27\\%$ and $35\\%$ of students walk to school. What were the survey result and the margin of error?',
-          choices: ['$31\\%$, with a margin of $4$ points', '$31\\%$, with a margin of $8$ points', '$27\\%$, with a margin of $8$ points', '$35\\%$, with a margin of $4$ points'],
-          answer: 0,
-          working: 'Midpoint: $\\dfrac{27 + 35}{2} = 31$. Half the width: $\\dfrac{35 - 27}{2} = 4$. B uses the whole width.',
+          choices: ['$31\\%$, with a margin of $8$ points', '$31\\%$, with a margin of $4$ points', '$27\\%$, with a margin of $8$ points', '$35\\%$, with a margin of $4$ points'],
+          answer: 1,
+          working: 'Midpoint: $\\dfrac{27 + 35}{2} = 31$. Half the width: $\\dfrac{35 - 27}{2} = 4$. A uses the whole width.',
         },
       ],
       lines: [
         { say: 'Your turn. A report says that between twenty-seven and thirty-five percent of students walk to school. What were the survey result and the margin of error? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The midpoint is thirty-one percent, and half the width of eight is four percentage points. B uses the whole width as the margin.', show: 'q.answer' },
+        { say: 'The answer is B. The midpoint is thirty-one percent, and half the width of eight is four percentage points. A uses the whole width as the margin.', show: 'q.answer' },
       ],
     },
     {

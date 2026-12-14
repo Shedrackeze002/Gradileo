@@ -86,14 +86,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A ramp rises $20$ cm over a horizontal run of $3$ m. What is its slope?',
-          choices: ['$\\dfrac{1}{15}$', '$\\dfrac{20}{3}$', '$\\dfrac{3}{20}$', '$15$'],
-          answer: 0,
-          working: '$3$ m $= 300$ cm, so the slope is $\\dfrac{20}{300} = \\dfrac{1}{15}$. B mixes centimetres and metres, and C divides the run by the rise.',
+          choices: ['$\\dfrac{20}{3}$', '$\\dfrac{1}{15}$', '$\\dfrac{3}{20}$', '$15$'],
+          answer: 1,
+          working: '$3$ m $= 300$ cm, so the slope is $\\dfrac{20}{300} = \\dfrac{1}{15}$. A mixes centimetres and metres, and C divides the run by the rise.',
         },
       ],
       lines: [
         { say: 'Your turn. A ramp rises twenty centimetres over a horizontal run of three metres. What is its slope? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Three metres is 300 centimetres, so the slope is twenty over 300, which is one fifteenth. B mixes centimetres and metres, and C divides the run by the rise.', show: 'q.answer' },
+        { say: 'The answer is B. Three metres is 300 centimetres, so the slope is twenty over 300, which is one fifteenth. A mixes centimetres and metres, and C divides the run by the rise.', show: 'q.answer' },
       ],
     },
     {

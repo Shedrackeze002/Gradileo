@@ -67,14 +67,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Find $5.6 - 2.35$.',
-          choices: ['$3.25$', '$3.35$', '$2.21$', '$3.31$'],
-          answer: 0,
+          choices: ['$2.21$', '$3.35$', '$3.25$', '$3.31$'],
+          answer: 2,
           working: 'Write $5.6$ as $5.60$, line up the points, and subtract: $5.60 - 2.35 = 3.25$.',
         },
       ],
       lines: [
         { say: 'Your turn. Find 5.6 minus 2.35. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Write 5.6 as 5.60, line up the decimal points, and subtract: 3.25. C lines up the last digits instead of the points.', show: 'q.answer' },
+        { say: 'The answer is C. Write 5.6 as 5.60, line up the decimal points, and subtract: 3.25. A lines up the last digits instead of the points.', show: 'q.answer' },
       ],
     },
     {

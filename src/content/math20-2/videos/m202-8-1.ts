@@ -61,14 +61,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Juice costs \\$3.29 for $1.89$ L or \\$1.99 for $1$ L. Which has the lower price per litre?',
-          choices: ['The $1.89$ L carton, at about \\$1.74 per litre', 'The $1$ L carton, at \\$1.99 per litre', 'They cost the same per litre.', 'The $1.89$ L carton, at about \\$6.22 per litre'],
-          answer: 0,
-          working: '\\$3.29 ÷ 1.89 ≈ \\$1.74 per litre, which is less than \\$1.99 per litre. D multiplies instead of dividing.',
+          choices: ['The $1.89$ L carton, at about \\$6.22 per litre', 'The $1$ L carton, at \\$1.99 per litre', 'They cost the same per litre.', 'The $1.89$ L carton, at about \\$1.74 per litre'],
+          answer: 3,
+          working: '\\$3.29 ÷ 1.89 ≈ \\$1.74 per litre, which is less than \\$1.99 per litre. A multiplies instead of dividing.',
         },
       ],
       lines: [
         { say: 'Your turn. Juice costs three dollars twenty-nine for 1.89 litres, or one dollar ninety-nine for one litre. Which has the lower price per litre? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Three twenty-nine divided by 1.89 is about one dollar seventy-four per litre, which is less than one ninety-nine. D multiplies instead of dividing.', show: 'q.answer' },
+        { say: 'The answer is D. Three twenty-nine divided by 1.89 is about one dollar seventy-four per litre, which is less than one ninety-nine. A multiplies instead of dividing.', show: 'q.answer' },
       ],
     },
     {

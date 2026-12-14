@@ -104,14 +104,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'What are the $x$-intercepts of $y = (x + 2)^2 - 9$?',
-          choices: ['$1$ and $-5$', '$1$ only', '$-1$ and $5$', '$7$ and $-11$'],
-          answer: 0,
+          choices: ['$-1$ and $5$', '$1$ only', '$1$ and $-5$', '$7$ and $-11$'],
+          answer: 2,
           working: '$(x + 2)^2 = 9$, so $x + 2 = \\pm 3$ and $x = 1$ or $x = -5$.',
         },
       ],
       lines: [
         { say: 'Your turn. What are the x-intercepts of y equals x plus two, squared, minus nine? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. x plus two, squared, is nine, so x plus two is plus or minus three. Then x is one, or negative five. B forgets the negative root.', show: 'q.answer' },
+        { say: 'The answer is C. x plus two, squared, is nine, so x plus two is plus or minus three. Then x is one, or negative five. B forgets the negative root.', show: 'q.answer' },
       ],
     },
     {

@@ -58,14 +58,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A job needs $52\\ \\text{m}^3$ of gravel. A dump truck carries $12\\ \\text{m}^3$ per load. How many loads are needed?',
-          choices: ['$5$ loads', '$4$ loads', '$4.3$ loads', '$624$ loads'],
-          answer: 0,
+          choices: ['$4.3$ loads', '$4$ loads', '$5$ loads', '$624$ loads'],
+          answer: 2,
           working: '$52 \\div 12 \\approx 4.33$. Four loads leave $4\\ \\text{m}^3$ short, so round up to $5$.',
         },
       ],
       lines: [
         { say: 'Your turn. A job needs fifty-two cubic metres of gravel. A dump truck carries twelve cubic metres per load. How many loads are needed? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Fifty-two divided by twelve is about 4.33. Four loads would leave the job four cubic metres short, so round up to five.', show: 'q.answer' },
+        { say: 'The answer is C. Fifty-two divided by twelve is about 4.33. Four loads would leave the job four cubic metres short, so round up to five.', show: 'q.answer' },
       ],
     },
     {

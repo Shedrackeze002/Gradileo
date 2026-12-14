@@ -75,14 +75,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Factor $x^2 + 8x + 12$.',
-          choices: ['$(x + 2)(x + 6)$', '$(x + 3)(x + 4)$', '$(x + 1)(x + 12)$', '$(x + 4)(x + 4)$'],
-          answer: 0,
+          choices: ['$(x + 4)(x + 4)$', '$(x + 3)(x + 4)$', '$(x + 1)(x + 12)$', '$(x + 2)(x + 6)$'],
+          answer: 3,
           working: '$2 \\times 6 = 12$ and $2 + 6 = 8$.',
         },
       ],
       lines: [
         { say: 'Your turn. Factor x squared plus eight x plus twelve. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Two and six multiply to twelve, and add to eight. B multiplies to twelve too, but adds to seven, and D adds to eight but multiplies to sixteen.', show: 'q.answer' },
+        { say: 'The answer is D. Two and six multiply to twelve, and add to eight. B multiplies to twelve too, but adds to seven, and A adds to eight but multiplies to sixteen.', show: 'q.answer' },
       ],
     },
     {

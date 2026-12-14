@@ -66,14 +66,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'A pipe is $103\\text{ in}$ long. What is this in feet and inches?',
-          choices: ['$8\\text{ ft } 7\\text{ in}$', '$8\\text{ ft } 5\\text{ in}$', '$8.58\\text{ ft}$, or 8 ft 58 in', '$9\\text{ ft } 1\\text{ in}$'],
-          answer: 0,
+          choices: ['$8.58\\text{ ft}$, or 8 ft 58 in', '$8\\text{ ft } 5\\text{ in}$', '$8\\text{ ft } 7\\text{ in}$', '$9\\text{ ft } 1\\text{ in}$'],
+          answer: 2,
           working: '$103 \\div 12 = 8$ remainder $7$, since $8 \\times 12 = 96$. So $103\\text{ in} = 8\\text{ ft } 7\\text{ in}$.',
         },
       ],
       lines: [
         { say: 'Your turn. A pipe is 103 inches long. What is this in feet and inches? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. 103 divided by twelve is eight, remainder seven, because eight twelves are 96. So it is eight feet seven inches. C reads the decimal part as inches.', show: 'q.answer' },
+        { say: 'The answer is C. 103 divided by twelve is eight, remainder seven, because eight twelves are 96. So it is eight feet seven inches. A reads the decimal part as inches.', show: 'q.answer' },
       ],
     },
     {

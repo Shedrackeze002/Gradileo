@@ -63,14 +63,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $x^2 - 4x - 1 = 0$ by completing the square.',
-          choices: ['$x = 2 \\pm \\sqrt{5}$', '$x = -2 \\pm \\sqrt{5}$', '$x = 2 \\pm \\sqrt{3}$', '$x = 2 + \\sqrt{5}$'],
-          answer: 0,
+          choices: ['$x = 2 + \\sqrt{5}$', '$x = -2 \\pm \\sqrt{5}$', '$x = 2 \\pm \\sqrt{3}$', '$x = 2 \\pm \\sqrt{5}$'],
+          answer: 3,
           working: '$x^2 - 4x = 1$. Add $(-2)^2 = 4$ to both sides: $(x - 2)^2 = 5$, so $x = 2 \\pm \\sqrt{5}$.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve x squared, minus four x, minus one, equals zero, by completing the square. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Move the constant: x squared, minus four x, equals one. Add four to both sides: x minus two, squared, equals five. So x is two, plus or minus root five. C moves the one with the wrong sign, and D forgets the negative root.', show: 'q.answer' },
+        { say: 'The answer is D. Move the constant: x squared, minus four x, equals one. Add four to both sides: x minus two, squared, equals five. So x is two, plus or minus root five. C moves the one with the wrong sign, and A forgets the negative root.', show: 'q.answer' },
       ],
     },
     {

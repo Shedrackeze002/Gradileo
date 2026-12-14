@@ -79,14 +79,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'The grid lines on a bar graph go up by $4$. A bar stops halfway between the lines for $12$ and $16$. What value does it show?',
-          choices: ['$14$', '$12$', '$16$', '$13$'],
-          answer: 0,
+          choices: ['$12$', '$14$', '$16$', '$13$'],
+          answer: 1,
           working: 'Halfway between $12$ and $16$ is $14$.',
         },
       ],
       lines: [
         { say: 'Your turn. The grid lines on a bar graph go up by four. A bar stops halfway between the lines for twelve and sixteen. What value does it show? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Halfway between twelve and sixteen is fourteen. B and C read the nearest line instead of halfway.', show: 'q.answer' },
+        { say: 'The answer is B. Halfway between twelve and sixteen is fourteen. A and C read the nearest line instead of halfway.', show: 'q.answer' },
       ],
     },
     {

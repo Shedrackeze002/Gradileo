@@ -77,14 +77,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: '\\$3,000 earns $6\\%$ per year, compounded quarterly. What is it worth after $2$ years?',
-          choices: ['\\$3,379.48', '\\$3,360.00', '\\$3,370.80', '\\$3,180.00'],
-          answer: 0,
-          working: '$n = 4$ and $nt = 8$: $A = 3{,}000\\left(1 + \\dfrac{0.06}{4}\\right)^{8} = 3{,}000(1.015)^8 \\approx 3{,}379.48$. B is simple interest, and C compounds once a year.',
+          choices: ['\\$3,360.00', '\\$3,379.48', '\\$3,370.80', '\\$3,180.00'],
+          answer: 1,
+          working: '$n = 4$ and $nt = 8$: $A = 3{,}000\\left(1 + \\dfrac{0.06}{4}\\right)^{8} = 3{,}000(1.015)^8 \\approx 3{,}379.48$. A is simple interest, and C compounds once a year.',
         },
       ],
       lines: [
         { say: 'Your turn. 3,000 dollars earns six percent per year, compounded quarterly. What is it worth after two years? Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. Quarterly means n is four, so n t is eight. 3,000 times 1.015 to the power eight is about 3,379 dollars 48. B is simple interest, and C compounds only once a year.', show: 'q.answer' },
+        { say: 'The answer is B. Quarterly means n is four, so n t is eight. 3,000 times 1.015 to the power eight is about 3,379 dollars 48. A is simple interest, and C compounds only once a year.', show: 'q.answer' },
       ],
     },
     {

@@ -84,14 +84,14 @@ const video: Explainer = {
           kind: 'try',
           id: 'q',
           prompt: 'Solve $(x - 1)(x + 5) \\ge 0$.',
-          choices: ['$x \\le -5$ or $x \\ge 1$', '$-5 \\le x \\le 1$', '$x < -5$ or $x > 1$', '$x \\ge 1$'],
-          answer: 0,
+          choices: ['$-5 \\le x \\le 1$', '$x \\le -5$ or $x \\ge 1$', '$x < -5$ or $x > 1$', '$x \\ge 1$'],
+          answer: 1,
           working: 'The roots are $-5$ and $1$. Both factors are negative when $x < -5$, and both positive when $x > 1$, so the product is positive outside the roots; $\\ge$ includes them.',
         },
       ],
       lines: [
         { say: 'Your turn. Solve x minus one, times x plus five, at least zero. Pause the video and try it.', show: 'q', wait: 6 },
-        { say: 'The answer is A. The roots are negative five and one. Outside them, both factors have the same sign, so the product is positive, and at least includes the roots. C leaves them out, and B is where the product is negative.', show: 'q.answer' },
+        { say: 'The answer is B. The roots are negative five and one. Outside them, both factors have the same sign, so the product is positive, and at least includes the roots. C leaves them out, and A is where the product is negative.', show: 'q.answer' },
       ],
     },
     {
