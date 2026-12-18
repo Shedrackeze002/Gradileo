@@ -1,6 +1,6 @@
 # Gradileo
 
-Gradileo is a mastery-based learning platform for mathematics, chemistry, physics and English. Teachers publish lessons,
+Gradileo is a mastery-based learning platform for mathematics, chemistry, physics, computer science and English. Teachers publish lessons,
 present them in class, and assign work in one click. Students learn, practise and get
 feedback. An AI teaching assistant reads every answer and suggests the next step for each
 student and for the class.
