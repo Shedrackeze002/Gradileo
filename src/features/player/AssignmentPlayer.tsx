@@ -287,7 +287,7 @@ function Player({ assignment, submission }: { assignment: NonNullable<ReturnType
         />
       )}
       <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-4xl 2xl:max-w-5xl items-center gap-3 px-4">
+        <div className="focus-col flex h-14 items-center gap-3 px-4">
           <button type="button" onClick={() => navigate(`/s/work/${assignment.id}`)} className="rounded-lg p-2 text-ink-2 hover:bg-surface-2" aria-label="Save and exit">
             <X className="h-5 w-5" />
           </button>
@@ -310,7 +310,7 @@ function Player({ assignment, submission }: { assignment: NonNullable<ReturnType
           )}
         </div>
         {/* One scrolling row on phones and tablets; on a large screen every number shows, wrapping onto more rows. */}
-        <div className="mx-auto flex max-w-4xl gap-1.5 overflow-x-auto px-4 pb-2.5 pt-1 scrollbar-thin lg:max-h-[7.5rem] lg:flex-wrap lg:overflow-y-auto 2xl:max-w-5xl">
+        <div className="focus-col flex gap-1.5 overflow-x-auto px-4 pb-2.5 pt-1 scrollbar-thin lg:max-h-[7.5rem] lg:flex-wrap lg:overflow-y-auto">
           {items.map((_, i) => {
             const r = results[i];
             const st = instant && responses[i]?.checked ? (r?.correct ? 'right' : 'wrong') : answered(i) ? 'answered' : 'empty';
@@ -336,7 +336,7 @@ function Player({ assignment, submission }: { assignment: NonNullable<ReturnType
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl 2xl:max-w-5xl px-4 pb-32 pt-6">
+      <main className="focus-col px-4 pb-32 pt-6">
         <div className="card p-5 sm:p-7">
           <div className="mb-4 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wide text-ink-3">
             <span>Question {idx + 1}</span>
@@ -394,7 +394,7 @@ function Player({ assignment, submission }: { assignment: NonNullable<ReturnType
       </main>
 
       <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-        <div className="mx-auto flex max-w-4xl 2xl:max-w-5xl items-center gap-3 px-4 py-3">
+        <div className="focus-col flex items-center gap-3 px-4 py-3">
           <Button variant="ghost" icon={<ArrowLeft className="h-4 w-4" />} disabled={idx === 0} onClick={() => go(-1)}>
             <span className="hidden sm:inline">Previous</span>
           </Button>

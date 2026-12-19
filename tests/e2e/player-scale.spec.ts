@@ -42,6 +42,17 @@ test('the question screen grows on a large display and returns to normal size on
   expect(await strip.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
   await expectNoHorizontalScroll(page);
 
+  // A 4K monitor at 100%, or a browser zoomed out on a large screen, is wider than the old 32px
+  // limit could follow: the column still fills the window instead of shrinking to the middle.
+  await page.setViewportSize({ width: 3840, height: 2160 });
+  expect(await rootPx(page)).toBeGreaterThan(40);
+  expect(await width(page, 'main .card')).toBeGreaterThan(3840 * 0.85);
+  await expectNoHorizontalScroll(page);
+
+  // A short, wide window (a laptop with a docked taskbar, a browser not maximised) fills the width too.
+  await page.setViewportSize({ width: 1920, height: 700 });
+  expect(await width(page, 'main .card')).toBeGreaterThan(1920 * 0.85);
+
   // Leaving the quiz puts the rest of the app back to its usual size.
   await page.getByRole('button', { name: 'Save and exit' }).click();
   await page.waitForURL(/\/s\/work\/a_[^/]+$/);

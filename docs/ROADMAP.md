@@ -140,6 +140,12 @@ items ship or decisions change.
   CSS pixels wide) was still at the normal size, so from 1024 pixels wide the screen now grows
   sooner (about 20px text on a laptop) and the question, options and answer box are larger; phones
   and tablets keep their usual size.
+  19 Dec 2026: the owner still saw the question in the middle third of a large screen. The size
+  stopped at twice the default once the window passed about 2,200 CSS pixels (a 4K or ultrawide
+  monitor, or a zoomed-out browser), and the column was tied to that size, so it stopped widening.
+  The column now takes 94% of the window from laptop width whatever the size, the size can reach
+  three times the default, and graph and diagram choices grow to fill their boxes (no taller than
+  about half the window).
 - Adding questions to an assignment with Draft with AI (owner, 29 Nov 2026): when the work
   already has questions, "Add to them" is now the choice it starts on, the AI is shown the
   questions already there and told not to repeat them, and any question it writes that copies
