@@ -230,24 +230,49 @@
   html.screen-lock {
     touch-action: manipulation;
   }
-  /* Homework, quiz, exam and practice screens (FocusShell) grow with a large display, so a student
-     on a wide monitor is not reading a narrow column of small text. The root size follows the
-     smaller of the width and the height, never drops below the reader's own default (phones,
-     tablets and laptops stay as they are) and stops at twice that default: about 21px on a
-     1920 by 1080 monitor, 28px at 2560 by 1440 and 32px on the widest screens. */
+  /* Homework, quiz, exam and practice screens (FocusShell) grow with the window, so a student on a
+     wide monitor is not reading a narrow column of small text. The root size follows the smaller of
+     the width and the height and never drops below the reader's own default (phones and tablets stay
+     as they are). It used to stop at twice that default, so once the window was more than about
+     2,200 CSS pixels wide (a 4K or ultrawide monitor, or a zoomed-out browser) the text and the
+     column stopped growing and the question shrank into the middle third of the screen. It can now
+     reach three times the default, and the column itself follows the window (.focus-col). */
   html.focus-scale {
-    font-size: clamp(100%, min(1.1vw, 2.4vh), 200%);
+    font-size: clamp(100%, min(1.1vw, 2.4vh), 300%);
   }
-  /* From laptop width up the screen grows sooner, so a laptop or a monitor at 125% or 150%
-     Windows scaling (about 1280 to 1440 CSS pixels wide) is not left at the phone size. */
+  /* From laptop width up the screen grows sooner, so a laptop or a monitor at 125% or 150% Windows
+     scaling (about 1280 to 1440 CSS pixels wide) is not left at the phone size. */
   @media (min-width: 1024px) {
     html.focus-scale {
-      font-size: clamp(100%, min(1.45vw, 2.6vh), 200%);
+      font-size: clamp(100%, min(1.45vw, 2.6vh), 300%);
     }
   }
 }
 
 @layer components {
+  /* The column of the focused screens (header, question strip, question card and footer). On a
+     phone or tablet it is the full width up to 56rem. From laptop width it is 94% of the window,
+     set in viewport units so it fills the screen however large the root size is. */
+  .focus-col {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 56rem;
+  }
+  @media (min-width: 1024px) {
+    .focus-col {
+      max-width: 94vw;
+    }
+  }
+  /* Graphs and diagrams on the focused screens grow with the space they have: never smaller than
+     before, as wide as their box allows, and no taller than about half the window for a choice (so
+     two rows of graph choices fit) or the window less the header and footer for the question's own
+     figure. */
+  html.focus-scale .fig-box-compact {
+    max-width: min(100%, max(16.25rem, calc(50dvh - 12rem)));
+  }
+  html.focus-scale .fig-box {
+    max-width: min(100%, max(26.25rem, calc(100dvh - 24rem)));
+  }
   .card {
     @apply rounded-2xl border border-line bg-surface shadow-card;
   }
