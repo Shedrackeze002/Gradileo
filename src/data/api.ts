@@ -159,6 +159,12 @@ export interface DataApi {
   listRoster(classId: string): Promise<Profile[]>;
   getProfile(id: string): Promise<Profile | null>;
   removeStudent(classId: string, studentId: string): Promise<void>;
+  /**
+   * A teacher moves students from one of their classes into another of their active classes, or
+   * adds them to it while they stay in the first (keepInSource). Past work stays with the class it
+   * was done in; skill mastery goes with the student. Returns how many students were moved or added.
+   */
+  moveStudents(input: { fromClassId: string; toClassId: string; studentIds: string[]; keepInSource: boolean }): Promise<number>;
   createStudentAccounts(classId: string, names: string[]): Promise<NewStudentCredential[]>;
   /** A teacher gives a student who signs in with a username a new temporary password. */
   resetStudentPassword(classId: string, studentId: string): Promise<NewStudentCredential>;

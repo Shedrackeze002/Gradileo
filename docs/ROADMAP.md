@@ -17,6 +17,13 @@ items ship or decisions change.
   2016 program of studies, every outcome checked word for word against new LearnAlberta. Every
   Alberta mathematics course from Grade 5 to Grade 12 is now available.
 - Platform administration: admin console, teacher approval, account controls, audit log.
+- Moving students between classes (20 December 2026, the owner's request): on the Students page a
+  teacher ticks students (or uses a row's menu) and moves them to another of their active classes,
+  for example a Grade 6 student who goes down to Grade 5, or adds them to it while they stay in
+  both. "Add students" has a "From another class" tab that does the same from the other side. Past
+  work and grades stay with the class they were done in; skill mastery goes with the student, and
+  each student is told about the new class. Only the teacher of both classes can do it
+  (`move_students`).
 - Present mode as a slide deck, with a whiteboard: 16:9 slides that build point by point with
   transitions, worked examples step by step, "Your turn" slides with the interactive questions,
   drawing on slides, a whiteboard with pen pressure and palm rejection saved to the lesson (and

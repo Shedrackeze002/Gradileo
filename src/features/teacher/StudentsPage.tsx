@@ -1,18 +1,19 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowUpDown, Copy, Download, KeyRound, MoreHorizontal, Printer, Search, Trash2, UserPlus, UserRound } from 'lucide-react';
+import { ArrowRightLeft, ArrowUpDown, Copy, Download, KeyRound, MoreHorizontal, Printer, Search, Trash2, UserPlus, UserRound } from 'lucide-react';
 import { getCourse } from '@engine/curriculum/index.ts';
 import { summarize } from '@engine/mastery.ts';
 import { api } from '@/data/index.ts';
 import { useQueryClient } from '@tanstack/react-query';
 import { qk, useAssignments, useClass, useEvents, useMastery, usePublications, useRoster, useSubmissions } from '@/data/hooks.ts';
 import type { ClassRoom, NewStudentCredential } from '@/data/types.ts';
-import { Avatar, Badge, Button, EmptyState, IconButton, Menu, MenuItem, Modal, PageHeader, PageSpinner, ProgressBar, Tabs, Textarea, useToast } from '@/components/ui/index.ts';
+import { Avatar, Badge, Button, Checkbox, EmptyState, IconButton, Menu, MenuItem, Modal, PageHeader, PageSpinner, ProgressBar, Tabs, Textarea, useToast } from '@/components/ui/index.ts';
 import { relative } from '@/lib/dates.ts';
 import { cn } from '@/lib/cn.ts';
 import { downloadText, masteryMap, toCsv } from '../shared/derive.ts';
 import { pct, scoreCell, useClassId } from './shared.tsx';
 import { JoinRequestsCard } from './JoinRequests.tsx';
+import { MoveStudentsModal, useFromAnotherClass } from './MoveStudents.tsx';
 
 type Sort = 'name' | 'mastery' | 'average' | 'missing' | 'active';
 
@@ -33,6 +34,8 @@ export default function StudentsPage() {
   const [q, setQ] = useState('');
   const [sort, setSort] = useState<Sort>('name');
   const [adding, setAdding] = useState(false);
+  const [selected, setSelected] = useState<Set<string>>(new Set());
+  const [moving, setMoving] = useState<string[] | null>(null);
   const qc = useQueryClient();
   const toast = useToast();
   const navigate = useNavigate();
@@ -72,6 +75,19 @@ export default function StudentsPage() {
       }
     });
 
+  // Only students still on the roster count (one may have been moved or removed meanwhile).
+  const chosen = (roster.data ?? []).filter((s) => selected.has(s.id));
+  const allShown = list.length > 0 && list.every((r) => selected.has(r.s.id));
+  const toggle = (ids: string[], on: boolean) =>
+    setSelected((cur) => {
+      const next = new Set(cur);
+      for (const id of ids) {
+        if (on) next.add(id);
+        else next.delete(id);
+      }
+      return next;
+    });
+
   if (roster.isLoading || !cls.data) return <PageSpinner />;
   const SortBtn = ({ k, children }: { k: Sort; children: React.ReactNode }) => (
     <button type="button" onClick={() => setSort(k)} className={cn('inline-flex items-center gap-1 font-semibold', sort === k ? 'text-ink' : 'text-ink-3 hover:text-ink')}>
@@ -107,11 +123,25 @@ export default function StudentsPage() {
               Class code <strong className="font-mono text-ink">{cls.data.joinCode}</strong>
             </span>
           </div>
+          {chosen.length > 0 && (
+            <div className="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-brand/30 bg-brand-50/70 px-3 py-2 text-sm" role="region" aria-label="Selected students">
+              <span className="font-medium text-ink">{chosen.length} selected</span>
+              <Button size="sm" icon={<ArrowRightLeft className="h-4 w-4" />} onClick={() => setMoving(chosen.map((s) => s.id))}>
+                Move to another class
+              </Button>
+              <Button size="sm" variant="ghost" onClick={() => setSelected(new Set())}>
+                Clear
+              </Button>
+            </div>
+          )}
           <div className="card overflow-hidden">
             <div className="table-wrap">
               <table className="w-full text-sm">
                 <thead className="border-b border-line bg-surface-2/60 text-left text-xs">
                   <tr>
+                    <th className="w-10 pl-4 pr-0 py-2.5">
+                      <Checkbox checked={allShown} onChange={(on) => toggle(list.map((r) => r.s.id), on)} label={<span className="sr-only">Select all students shown</span>} />
+                    </th>
                     <th className="px-4 py-2.5">
                       <SortBtn k="name">Student</SortBtn>
                     </th>
@@ -132,7 +162,10 @@ export default function StudentsPage() {
                 </thead>
                 <tbody className="divide-y divide-line">
                   {list.map((r) => (
-                    <tr key={r.s.id} className="hover:bg-surface-2/40">
+                    <tr key={r.s.id} className={cn('hover:bg-surface-2/40', selected.has(r.s.id) && 'bg-brand-50/50')}>
+                      <td className="w-10 pl-4 pr-0 py-2.5">
+                        <Checkbox checked={selected.has(r.s.id)} onChange={(on) => toggle([r.s.id], on)} label={<span className="sr-only">Select {r.s.fullName}</span>} />
+                      </td>
                       <td className="px-4 py-2.5">
                         <Link to={`/t/c/${classId}/students/${r.s.id}`} className="flex items-center gap-2.5 hover:text-brand">
                           <Avatar name={r.s.fullName} color={r.s.avatarColor} size={32} />
@@ -180,6 +213,15 @@ export default function StudentsPage() {
                                 View profile
                               </MenuItem>
                               <MenuItem
+                                icon={<ArrowRightLeft className="h-4 w-4" />}
+                                onClick={() => {
+                                  close();
+                                  setMoving([r.s.id]);
+                                }}
+                              >
+                                Move to another class
+                              </MenuItem>
+                              <MenuItem
                                 danger
                                 icon={<Trash2 className="h-4 w-4" />}
                                 onClick={async () => {
@@ -205,12 +247,20 @@ export default function StudentsPage() {
         </>
       )}
       {adding && <AddStudentsModal cls={cls.data} onClose={() => setAdding(false)} />}
+      {moving && (
+        <MoveStudentsModal
+          from={cls.data}
+          students={(roster.data ?? []).filter((s) => moving.includes(s.id))}
+          onClose={() => setMoving(null)}
+          onDone={() => toggle(moving, false)}
+        />
+      )}
     </div>
   );
 }
 
 function AddStudentsModal({ cls, onClose }: { cls: ClassRoom; onClose: () => void }) {
-  const [tab, setTab] = useState<'create' | 'code'>('create');
+  const [tab, setTab] = useState<'create' | 'code' | 'move'>('create');
   const [names, setNames] = useState('');
   const [busy, setBusy] = useState(false);
   const [created, setCreated] = useState<NewStudentCredential[] | null>(null);
@@ -221,6 +271,7 @@ function AddStudentsModal({ cls, onClose }: { cls: ClassRoom; onClose: () => voi
     .map((n) => n.trim())
     .filter(Boolean);
   const link = joinLink(cls.joinCode);
+  const fromOther = useFromAnotherClass(cls, onClose);
 
   async function create() {
     setBusy(true);
@@ -262,6 +313,13 @@ function AddStudentsModal({ cls, onClose }: { cls: ClassRoom; onClose: () => voi
               Create {list.length || ''} account{list.length === 1 ? '' : 's'}
             </Button>
           </>
+        ) : tab === 'move' ? (
+          <>
+            <Button variant="ghost" onClick={onClose}>
+              Cancel
+            </Button>
+            {fromOther.footer}
+          </>
         ) : (
           <Button onClick={onClose}>Done</Button>
         )
@@ -302,9 +360,12 @@ function AddStudentsModal({ cls, onClose }: { cls: ClassRoom; onClose: () => voi
             items={[
               { value: 'create', label: 'Create accounts' },
               { value: 'code', label: 'Share class link' },
+              { value: 'move', label: 'From another class' },
             ]}
           />
-          {tab === 'create' ? (
+          {tab === 'move' ? (
+            fromOther.body
+          ) : tab === 'create' ? (
             <>
               <p className="text-sm text-ink-3">Paste names from your class list, one per line. Gradileo creates a username and a temporary password for each student, with no email needed.</p>
               <Textarea rows={8} value={names} onChange={(e) => setNames(e.target.value)} placeholder={'Amara Okafor\nLiam Chen\nSofia Martinez'} aria-label="Student names" />
