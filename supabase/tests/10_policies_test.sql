@@ -1102,4 +1102,54 @@ select _assert((select count(*) from notification_emails) = 0, 'teachers cannot 
 reset role;
 delete from notification_emails;
 
+-- ---------------------------------------------------------------- moving students between classes
+-- The teacher of both classes moves students they already teach, or adds them to a second class;
+-- past work stays with the class it was done in.
+insert into enrollments (class_id, student_id) select class_id, s from ctx, unnest(array['00000000-0000-0000-0000-0000000000b1'::uuid, '00000000-0000-0000-0000-0000000000b2'::uuid]) s on conflict do nothing;
+insert into classes (teacher_id, name, section, course_id) values ('00000000-0000-0000-0000-0000000000a1', 'Grade 5 move', 'Move test', 'math-10c');
+insert into classes (teacher_id, name, section, course_id, archived) values ('00000000-0000-0000-0000-0000000000a1', 'Old move', 'Move test old', 'math-10c', true);
+insert into classes (teacher_id, name, section, course_id) values ('00000000-0000-0000-0000-0000000000a2', 'Other move', 'Move test', 'math-10c');
+create temp table mv as select
+  (select id from classes where name = 'Grade 5 move') as g5,
+  (select id from classes where name = 'Old move') as old,
+  (select id from classes where name = 'Other move') as other,
+  (select count(*) from submissions where class_id = (select class_id from ctx) and student_id = '00000000-0000-0000-0000-0000000000b1') as b1_work;
+grant select on mv to authenticated;
+
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000b1","role":"authenticated"}', false);
+set role authenticated;
+select _fails($$select move_students((select class_id from ctx), (select g5 from mv), array['00000000-0000-0000-0000-0000000000b1'::uuid])$$, 'a student cannot move anyone');
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a2","role":"authenticated"}', false);
+set role authenticated;
+select _fails($$select move_students((select class_id from ctx), (select other from mv), array['00000000-0000-0000-0000-0000000000b1'::uuid])$$, 'another teacher cannot take students out of a class they do not teach');
+reset role;
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a1","role":"authenticated"}', false);
+set role authenticated;
+select _fails($$select move_students((select class_id from ctx), (select other from mv), array['00000000-0000-0000-0000-0000000000b1'::uuid])$$, 'a teacher cannot move students into another teacher''s class');
+select _fails($$select move_students((select class_id from ctx), (select old from mv), array['00000000-0000-0000-0000-0000000000b1'::uuid])$$, 'not into an archived class');
+select _fails($$select move_students((select class_id from ctx), (select class_id from ctx), array['00000000-0000-0000-0000-0000000000b1'::uuid])$$, 'not into the same class');
+select _fails($$select move_students((select class_id from ctx), (select g5 from mv), array['00000000-0000-0000-0000-0000000000b8'::uuid])$$, 'only students who are in the first class');
+select _fails($$select move_students((select class_id from ctx), (select g5 from mv), '{}'::uuid[])$$, 'at least one student');
+select _fails($$insert into enrollments (class_id, student_id) values ((select g5 from mv), '00000000-0000-0000-0000-0000000000b1')$$, 'enrolments still go through the function');
+-- Add: Sam stays in the first class and joins the second.
+select _assert(move_students((select class_id from ctx), (select g5 from mv), array['00000000-0000-0000-0000-0000000000b1'::uuid], true) = 1, 'adds one student');
+select _assert((select count(*) from enrollments where student_id = '00000000-0000-0000-0000-0000000000b1' and class_id in ((select class_id from ctx), (select g5 from mv))) = 2, 'an added student is in both classes');
+-- Move: Lee leaves the first class for the second.
+select _assert(move_students((select class_id from ctx), (select g5 from mv), array['00000000-0000-0000-0000-0000000000b2'::uuid]) = 1, 'moves one student');
+select _assert(not exists (select 1 from enrollments where class_id = (select class_id from ctx) and student_id = '00000000-0000-0000-0000-0000000000b2'), 'a moved student leaves the first class');
+select _assert(exists (select 1 from enrollments where class_id = (select g5 from mv) and student_id = '00000000-0000-0000-0000-0000000000b2'), 'a moved student is in the new class');
+select _assert((select count(*) from submissions where class_id = (select class_id from ctx) and student_id = '00000000-0000-0000-0000-0000000000b1') = (select b1_work from mv), 'past work stays with its class');
+reset role;
+select _assert((select count(*) from notifications where user_id in ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000b2') and title = 'You are now in Grade 5 move') = 2, 'each student is told about the new class');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000a2","role":"authenticated"}', false);
+set role authenticated;
+select _fails($$select move_students((select g5 from mv), (select other from mv), array['00000000-0000-0000-0000-0000000000b2'::uuid])$$, 'the other teacher still cannot move them');
+reset role;
+-- Back as it was for anything after this.
+insert into enrollments (class_id, student_id) select class_id, '00000000-0000-0000-0000-0000000000b2' from ctx on conflict do nothing;
+delete from notifications where title = 'You are now in Grade 5 move';
+delete from classes where section in ('Move test', 'Move test old');
+drop table mv;
+
 select 'ALL DATABASE TESTS PASSED' as result;

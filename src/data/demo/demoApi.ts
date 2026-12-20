@@ -666,6 +666,36 @@ export class DemoApi implements DataApi {
     this.persist();
   }
 
+  async moveStudents(input: { fromClassId: string; toClassId: string; studentIds: string[]; keepInSource: boolean }): Promise<number> {
+    await this.ready;
+    const me = this.me();
+    const src = this.db.classes.find((c) => c.id === input.fromClassId);
+    const dst = this.db.classes.find((c) => c.id === input.toClassId);
+    if (!src || !dst || src.teacherId !== me.id || dst.teacherId !== me.id) throw new Error('You can only move students between your own classes.');
+    if (src.id === dst.id) throw new Error('Choose a different class.');
+    if (dst.kind !== 'teacher' || dst.archived) throw new Error('Choose one of your active classes.');
+    const ids = [...new Set(input.studentIds.filter(Boolean))];
+    if (!ids.length) throw new Error('Choose at least one student.');
+    if (ids.length > 200) throw new Error('Move at most 200 students at a time.');
+    const inSource = (id: string) => this.db.enrollments.some((e) => e.classId === src.id && e.studentId === id);
+    if (!ids.every(inSource)) throw new Error(`Some of those students are not in ${src.name}.`);
+    for (const id of ids) {
+      const added = !this.db.enrollments.some((e) => e.classId === dst.id && e.studentId === id);
+      if (added) this.db.enrollments.push({ classId: dst.id, studentId: id, joinedAt: nowIso() });
+      if (!input.keepInSource) this.db.enrollments = this.db.enrollments.filter((e) => !(e.classId === src.id && e.studentId === id));
+      if (added)
+        this.notify(
+          id,
+          'announcement',
+          `You are now in ${dst.name}`,
+          input.keepInSource ? `Your teacher added you to ${dst.name}. You are still in ${src.name} too.` : `Your teacher moved you from ${src.name} to ${dst.name}. Your earlier work is kept.`,
+          '/s',
+        );
+    }
+    this.persist();
+    return ids.length;
+  }
+
   async createStudentAccounts(classId: string, names: string[]): Promise<NewStudentCredential[]> {
     this.requireTeacherOf(classId);
     const out: NewStudentCredential[] = [];

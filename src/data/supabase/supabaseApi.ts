@@ -433,6 +433,12 @@ export class SupabaseApi implements DataApi {
     fail(error);
   }
 
+  async moveStudents(input: { fromClassId: string; toClassId: string; studentIds: string[]; keepInSource: boolean }) {
+    const { data, error } = await this.client.rpc('move_students', { p_from: input.fromClassId, p_to: input.toClassId, p_student_ids: input.studentIds, p_keep_in_source: input.keepInSource });
+    fail(error);
+    return Number(data ?? 0);
+  }
+
   async createStudentAccounts(classId: string, names: string[]) {
     const res = await this.invoke<{ students: NewStudentCredential[] }>('create-students', { classId, names });
     return res.students;
