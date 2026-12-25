@@ -23,7 +23,7 @@ export function LearningPath({ courseId, now, open, map }: { courseId: string; n
   const steps = unit.lessons.map((id, i) => {
     const lesson = courseLesson(course.id, id)!;
     const mastered = lesson.skills.length > 0 && lesson.skills.every((s) => ['proficient', 'mastered'].includes(map.get(s)?.level ?? ''));
-    const state: keyof typeof NODE_CLASS = !open.has(id) ? 'later' : id === now ? 'now' : mastered ? 'done' : 'open';
+    const state: keyof typeof NODE_CLASS = !open.has(id) ? 'later' : mastered ? 'done' : id === now ? 'now' : 'open';
     return { lesson, state, x: BENDS[i % BENDS.length], y: i * ROW };
   });
   const height = steps.length * ROW;

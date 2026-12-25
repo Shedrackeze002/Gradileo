@@ -33,6 +33,7 @@ import {
   UserCircle2,
   Users,
   X,
+  KeyRound,
 } from 'lucide-react';
 import { useAuth } from '@/features/auth/AuthProvider.tsx';
 import { useClasses } from '@/data/hooks.ts';
@@ -164,6 +165,7 @@ export function AppShell({ role }: { role: ShellRole }) {
             <NotificationBell />
             <UserMenu name={user?.fullName ?? ''} color={user?.avatarColor} email={user?.email ?? ''} onSignOut={user?.nameOnly ? nameOnlySignOut : signOut} role={role} isAdmin={isAdmin} />
           </div>
+          {role === 'student' && <FindCourseBar />}
         </header>
         <main className={cn('mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 print:max-w-none print:p-0', role === 'student' && 'pb-32 lg:pb-10')}>
           {role === 'student' && (
@@ -218,20 +220,32 @@ function StudentPills() {
   );
 }
 
-/** The course switcher in the student's top bar, or the ways to find a course before there is one. */
+/** The course switcher in the student's top bar. */
 function StudentHeaderCourse() {
+  const { cls } = useStudentClass();
+  return cls ? <StudentClassBadge /> : null;
+}
+
+const FIND_LINKS = [
+  { to: '/s/welcome', label: 'Find my course', icon: Compass },
+  { to: '/s/join', label: 'Join a class', icon: KeyRound },
+  { to: '/s/topics', label: 'Browse by topic', icon: Search },
+];
+
+/** Before a student has a course: the ways to get one, in a row of their own so the menu never covers them. */
+function FindCourseBar() {
   const { cls, isLoading } = useStudentClass();
-  if (cls) return <StudentClassBadge />;
-  if (isLoading) return null;
+  if (cls || isLoading) return null;
   return (
-    <div className="flex min-w-0 items-center gap-1">
-      <Link to="/s/welcome" className="hidden items-center gap-1.5 whitespace-nowrap rounded-full border-2 border-dashed border-line-strong px-3 py-1.5 text-sm font-bold text-brand hover:bg-brand-50 md:flex">
-        <Compass className="h-4 w-4" /> Find my course
-      </Link>
-      <Link to="/s/topics" className="hidden items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-bold text-ink-2 hover:bg-surface-2 hover:text-ink md:flex">
-        <Search className="h-4 w-4" /> Browse by topic
-      </Link>
-    </div>
+    <nav className="border-t-2 border-line" aria-label="Find a course">
+      <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-2 sm:px-6">
+        {FIND_LINKS.map((l) => (
+          <Link key={l.to} to={l.to} className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-bold text-ink-2 hover:bg-surface-2 hover:text-ink">
+            <l.icon className="h-4 w-4" /> {l.label}
+          </Link>
+        ))}
+      </div>
+    </nav>
   );
 }
 

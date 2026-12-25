@@ -685,4 +685,9 @@
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
+  /* These loop for ever, so a very short duration would make them jitter: stop them. */
+  .float-shape,
+  .animate-bob {
+    animation: none !important;
+  }
 }

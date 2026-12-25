@@ -128,7 +128,11 @@ export default function StudentHome() {
         </div>
 
         <div className="min-w-0 space-y-8 lg:col-start-1 lg:row-span-2 lg:row-start-1 xl:col-start-2 xl:row-span-1">
-          {current ? (
+          {!self && pubs.isLoading ? (
+            <PageSpinner />
+          ) : !self && pubs.isError ? (
+            <div className="rounded-4xl border-2 border-dashed border-line-strong p-8 text-center text-ink-2">Your lessons did not load. Please refresh the page.</div>
+          ) : current ? (
             <LearningPath courseId={cls.courseId} now={current} open={open} map={map} />
           ) : (
             <div className="rounded-4xl border-2 border-dashed border-line-strong p-8 text-center text-ink-2">Your learning path starts when your teacher opens the first lesson.</div>

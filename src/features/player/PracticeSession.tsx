@@ -177,7 +177,7 @@ function Session({ sub, skillIds, initial }: { sub: Submission; skillIds: string
         </div>
       </header>
 
-      <main className="focus-col px-4 pb-32 pt-6">
+      <main className={cn('focus-col px-4 pt-6', checked && result ? 'pb-56 sm:pb-32' : 'pb-32')}>
         {reachedGoal && (
           <div className="mb-4 flex animate-pop items-center gap-3 rounded-2xl border border-good/30 bg-good-soft p-4">
             <Sparkles className="h-5 w-5 text-good" />
