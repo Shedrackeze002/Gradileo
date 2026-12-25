@@ -25,7 +25,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="pointer-events-none fixed inset-x-0 bottom-20 z-[60] flex flex-col items-center gap-2 px-4 sm:bottom-6 sm:items-end" aria-live="polite">
         {items.map((t) => (
-          <div key={t.id} className="pointer-events-auto flex w-full max-w-sm animate-slide-up items-start gap-3 rounded-2xl border border-line bg-surface p-3.5 shadow-pop">
+          <div key={t.id} className="pointer-events-auto flex w-full max-w-sm animate-slide-up items-start gap-3 rounded-2xl border-2 border-line bg-surface p-3.5 shadow-pop">
             <span className={cn('mt-0.5', t.kind === 'success' ? 'text-good' : t.kind === 'error' ? 'text-bad' : 'text-info')}>
               {t.kind === 'success' ? <CheckCircle2 className="h-5 w-5" /> : t.kind === 'error' ? <XCircle className="h-5 w-5" /> : <Info className="h-5 w-5" />}
             </span>

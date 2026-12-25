@@ -7,6 +7,7 @@ import { useMe } from '@/features/auth/AuthProvider.tsx';
 import { Button, Card, EmptyState, PageHeader, PageSpinner, ProgressRing } from '@/components/ui/index.ts';
 import { MasteryBar, MasteryLegend } from '@/components/mastery/Mastery.tsx';
 import { lessonMastery, masteryMap, selfPacedLessons, unitMastery } from '../shared/derive.ts';
+import { subjectStyle } from '../shared/subjects.ts';
 import { useStudentClass } from '../shared/useStudentClass.ts';
 import { cn } from '@/lib/cn.ts';
 
@@ -54,8 +55,8 @@ export default function LearnPage() {
               <button type="button" onClick={() => setOpen(isOpen ? '__none__' : u.id)} className="flex w-full items-center gap-4 p-5 text-left hover:bg-surface-2/50">
                 <ProgressRing value={um.percent} size={56} stroke={6} />
                 <div className="min-w-0 flex-1">
-                  <div className="text-xs font-semibold uppercase tracking-wide text-ink-3">Unit {u.number}</div>
-                  <div className="text-lg font-semibold">{u.title}</div>
+                  <span className={cn('on-pop inline-block rounded-full px-2.5 py-0.5 text-xs font-extrabold', subjectStyle(course.subject).bg)}>Unit {u.number}</span>
+                  <div className="mt-1 font-display text-xl font-extrabold">{u.title}</div>
                   <MasteryBar className="mt-2 max-w-md" counts={um.counts} total={um.maxPoints / 100} />
                 </div>
                 <ChevronDown className={cn('h-5 w-5 text-ink-3 transition', isOpen && 'rotate-180')} />
@@ -70,9 +71,9 @@ export default function LearnPage() {
                       <Link key={lid} to={`/s/learn/${lid}`} className={cn('flex items-center gap-4 border-b border-line px-5 py-3.5 last:border-0 hover:bg-surface-2/60', lid === next && 'bg-brand-50/50')}>
                         <span className="w-10 text-sm font-semibold text-ink-3">{l.number}</span>
                         <div className="min-w-0 flex-1">
-                          <div className="font-medium">
+                          <div className="font-bold">
                             {l.title}
-                            {lid === next && <span className="ml-2 rounded-full bg-brand px-2 py-0.5 align-middle text-[11px] font-semibold text-brand-ink">Next</span>}
+                            {lid === next && <span className="on-pop ml-2 rounded-full bg-sun px-2 py-0.5 align-middle text-[11px] font-extrabold">Next</span>}
                           </div>
                           <MasteryBar className="mt-1.5 max-w-xs" counts={lm.counts} total={l.skills.length} />
                         </div>

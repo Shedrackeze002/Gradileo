@@ -9,6 +9,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, Check, CheckCircle2, ClipboardCheck, Compass, KeyRound, Sparkles, XCircle } from 'lucide-react';
 import { LISTED_COURSES as COURSES, SUBJECTS, getCourse, getSkill, mappedCourses, skillInfo } from '@engine/curriculum/index.ts';
+import { subjectStyle } from '../shared/subjects.ts';
 import { CURRICULA, curriculumById, guessCurriculum, levelIn, yearsFor } from '@engine/curricula.ts';
 import { gradeItem } from '@engine/grade.ts';
 import { placementResult, placementSkills, PREREQUISITE, recommendCourse, type Feeling, type PlacementAnswers, type Plan, type PlacementResult } from '@engine/placement.ts';
@@ -161,13 +162,13 @@ export default function WelcomePage() {
   );
 }
 
-function Choice({ selected, onClick, children, className }: { selected: boolean; onClick: () => void; children: React.ReactNode; className?: string }) {
+function Choice({ selected, onClick, children, className, tone }: { selected: boolean; onClick: () => void; children: React.ReactNode; className?: string; tone?: string }) {
   return (
     <button
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={cn('rounded-xl border px-3 py-2.5 text-left text-[15px] font-medium transition', selected ? 'border-brand bg-brand-50 text-brand-800 ring-2 ring-brand/20' : 'border-line bg-surface text-ink-2 hover:border-line-strong hover:text-ink', className)}
+      className={cn('rounded-2xl border-2 px-3 py-2.5 text-left text-[15px] font-bold transition active:translate-y-px', !selected ? 'border-line bg-surface text-ink-2 hover:border-brand-300 hover:text-ink' : tone ? cn('on-pop border-transparent', tone) : 'border-brand bg-brand-50 text-brand-800 shadow-[0_3px_0_rgb(var(--brand-edge))]', className)}
     >
       {children}
     </button>
@@ -217,7 +218,7 @@ function About({ initial, saved, onDone }: { initial: PlacementAnswers | null; s
           <Question label="What do you want to study?">
             <div className={cn('grid grid-cols-2 gap-2', SUBJECTS.length > 3 ? 'sm:w-[40rem] sm:grid-cols-4' : SUBJECTS.length > 2 ? 'sm:w-[34rem] sm:grid-cols-3' : 'sm:w-96')}>
               {SUBJECTS.map((s) => (
-                <Choice key={s} selected={subject === s} onClick={() => chooseSubject(s)}>
+                <Choice key={s} selected={subject === s} onClick={() => chooseSubject(s)} tone={subjectStyle(s).bg}>
                   {s}
                 </Choice>
               ))}
@@ -300,7 +301,7 @@ function CourseCard({ courseId, selected, onClick, badge, why }: { courseId: str
   const c = getCourse(courseId);
   if (!c) return null;
   return (
-    <button type="button" onClick={onClick} aria-pressed={selected} className={cn('card flex w-full items-start gap-3 p-4 text-left transition', selected ? 'border-brand ring-2 ring-brand/20' : 'hover:border-line-strong')}>
+    <button type="button" onClick={onClick} aria-pressed={selected} className={cn('card flex w-full items-start gap-3 p-4 text-left transition', selected ? 'border-brand ring-2 ring-brand/20' : 'hover:border-brand-300')}>
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
         <BookOpen className="h-5 w-5" />
       </span>

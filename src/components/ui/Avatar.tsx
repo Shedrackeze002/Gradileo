@@ -23,8 +23,8 @@ export function readableBackground(hex: string): string {
 export function Avatar({ name, color, size = 32, className }: { name: string; color?: string; size?: number; className?: string }) {
   return (
     <span
-      className={cn('inline-flex shrink-0 select-none items-center justify-center rounded-full font-semibold text-white', className)}
-      style={{ width: size, height: size, fontSize: Math.max(10, size * 0.38), background: readableBackground(color ?? '#6a43e3') }}
+      className={cn('inline-flex shrink-0 select-none items-center justify-center rounded-[34%] font-bold text-white', className)}
+      style={{ width: size, height: size, fontSize: Math.max(10, size * 0.38), background: readableBackground(color ?? '#4a36e8') }}
       aria-hidden="true"
     >
       {initials(name)}

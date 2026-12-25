@@ -9,9 +9,9 @@ export function CardHeader({ title, subtitle, action, icon, className }: { title
   return (
     <div className={cn('flex items-start justify-between gap-3 px-5 pt-5', className)}>
       <div className="flex min-w-0 items-start gap-3">
-        {icon && <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">{icon}</div>}
+        {icon && <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-brand-100 text-brand-800">{icon}</div>}
         <div className="min-w-0">
-          <h3 className="text-[15px] font-semibold text-ink">{title}</h3>
+          <h3 className="text-lg font-extrabold leading-snug text-ink">{title}</h3>
           {subtitle && <p className="mt-0.5 text-sm text-ink-3">{subtitle}</p>}
         </div>
       </div>

@@ -12,3 +12,4 @@ export * from './EmptyState.tsx';
 export * from './PageHeader.tsx';
 export * from './StatTile.tsx';
 export * from './Toast.tsx';
+export * from './Confetti.tsx';

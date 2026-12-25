@@ -415,7 +415,7 @@ function printCards(cls: ClassRoom, creds: NewStudentCredential[]) {
     body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;margin:24px;color:#14161f}
     .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
     .card{border:1.5px dashed #8b8fa3;border-radius:12px;padding:14px 16px;break-inside:avoid}
-    .brand{font-size:11px;font-weight:700;color:#6a43e3;text-transform:uppercase;letter-spacing:.06em}
+    .brand{font-size:11px;font-weight:700;color:#4a36e8;text-transform:uppercase;letter-spacing:.06em}
     .name{font-size:18px;font-weight:700;margin:6px 0 10px}
     .row{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}.row b{font-family:ui-monospace,Menlo,monospace}
     .url{margin-top:10px;font-size:11px;color:#5b6070}

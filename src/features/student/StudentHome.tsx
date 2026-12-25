@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, CalendarClock, Compass, Flame, KeyRound, Megaphone, PlayCircle, RotateCcw, Sparkles, Target, X } from 'lucide-react';
+import { ArrowRight, CalendarClock, Check, Compass, KeyRound, Megaphone, PlayCircle, RotateCcw, Sparkles, Target, X } from 'lucide-react';
 import { courseLesson, courseOfSkill, lessonById, getCourse } from '@engine/curriculum/index.ts';
 import { analyzeStudent, buildStudentContext } from '@engine/ai/index.ts';
 import type { SkillState } from '@engine/mastery.ts';
@@ -17,6 +17,7 @@ import { clearReviewSkills, reviewSkills } from './review.ts';
 import { MyRequests } from './JoinClassPage.tsx';
 import { WaitingToJoin } from './WaitingToJoin.tsx';
 import { TypeIcon } from '../shared/TypeIcon.tsx';
+import { LearningPath } from './LearningPath.tsx';
 import { cn } from '@/lib/cn.ts';
 
 export default function StudentHome() {
@@ -62,102 +63,43 @@ export default function StudentHome() {
     return analyzeStudent(ctx);
   }, [cls, mastery.data, events.data, assignments.data, subs.data, published, me.id, me.fullName]);
 
-  const activeDays = useMemo(() => {
-    const days = new Set((events.data ?? []).filter((e) => Date.now() - new Date(e.at).getTime() < 7 * 86_400_000).map((e) => e.at.slice(0, 10)));
-    return days.size;
+  const week = useMemo(() => {
+    const practised = new Set((events.data ?? []).map((e) => new Date(e.at).toDateString()));
+    return Array.from({ length: 7 }, (_, i) => {
+      const day = new Date();
+      day.setDate(day.getDate() - (6 - i));
+      return { letter: day.toLocaleDateString('en', { weekday: 'narrow' }), name: day.toLocaleDateString('en', { weekday: 'long' }), on: practised.has(day.toDateString()) };
+    });
   }, [events.data]);
+  const activeDays = week.filter((d) => d.on).length;
 
   if (isLoading) return <PageSpinner />;
   if (!cls) return me.nameOnly ? <WaitingToJoin /> : <GetStarted name={me.fullName.split(' ')[0]} />;
 
+  const open = new Set(published);
+  const current = frontier ? frontier.next : published[published.length - 1];
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold sm:text-[28px]">
+        <h1 className="text-3xl font-extrabold sm:text-4xl">
           {greeting()}, {me.fullName.split(' ')[0]}
         </h1>
         <p className="text-ink-3">{self ? `${course?.title} · Self-paced with your AI tutor` : `${cls.name}${cls.section ? ` · ${cls.section}` : ''} · ${course?.title}`}</p>
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
-        {next ? <UpNext w={next} /> : self && latestLesson ? <NextLesson lesson={latestLesson} /> : <AllDone />}
-        <Card className="flex items-center gap-5 p-5">
-          <ProgressRing value={cm?.percent ?? 0} size={96} stroke={9} sublabel="mastery" />
-          <div className="min-w-0 flex-1">
-            <div className="text-sm text-ink-3">Course mastery</div>
-            <div className="mt-1 text-sm text-ink-2">
-              <strong className="text-ink">{cm?.counts.mastered ?? 0}</strong> mastered · <strong className="text-ink">{cm?.counts.proficient ?? 0}</strong> proficient · <strong className="text-ink">{cm?.counts.familiar ?? 0}</strong> familiar
-            </div>
-            <div className="mt-3 flex items-center gap-2 text-sm">
-              <Flame className={cn('h-4 w-4', activeDays ? 'text-accent' : 'text-ink-3')} style={{ color: activeDays ? 'rgb(var(--accent))' : undefined }} />
-              <span className="text-ink-2">
-                Practised on <strong>{activeDays}</strong> of the last 7 days
-              </span>
-            </div>
-            <Link to="/s/progress" className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
-              See my progress <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </Card>
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-[1.5fr_1fr]">
-        <div className="min-w-0 space-y-6">
-          <Card>
-            <CardHeader title="To do" subtitle={`${upcoming.length} upcoming${missing.length ? ` · ${missing.length} missing` : ''}`} icon={<CalendarClock className="h-5 w-5" />} action={<Button variant="ghost" size="sm" to="/s/work">View all</Button>} />
-            <CardBody className="space-y-2 pt-4">
-              {todo.length === 0 && <p className="py-6 text-center text-sm text-ink-3">Nothing due. Great time to practise a skill!</p>}
-              {todo.slice(0, 6).map((w) => (
-                <WorkRow key={w.assignment.id} w={w} />
-              ))}
-            </CardBody>
-          </Card>
-
-          <Card>
-            <CardHeader title="Recommended practice" subtitle="Short, focused sets build mastery fastest." icon={<Target className="h-5 w-5" />} />
-            <CardBody className="grid gap-3 pt-4 sm:grid-cols-2">
-              {recs.length === 0 && <p className="text-sm text-ink-3">{self ? 'Open your next lesson to start; recommended skills appear as you practise.' : 'When your teacher publishes lessons, recommended skills appear here.'}</p>}
-              {recs.map((r) => (
-                <Link key={r.skillId} to={`/s/practice?skills=${r.skillId}`} className="group rounded-2xl border border-line p-4 transition hover:border-brand-300 hover:bg-brand-50/40">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="font-medium text-ink">{skillLabel(r.skillId)}</div>
-                    <PlayCircle className="h-5 w-5 shrink-0 text-brand opacity-70 group-hover:opacity-100" />
-                  </div>
-                  <div className="mt-2 flex items-center gap-2">
-                    <MasteryChip level={r.level} />
-                    <span className="text-xs text-ink-3">{r.reason === 'weak' ? 'Needs practice' : r.reason === 'review' ? 'Review due' : 'Not started'}</span>
-                  </div>
-                </Link>
-              ))}
-            </CardBody>
-          </Card>
-        </div>
-
-        <div className="min-w-0 space-y-6">
-          <MyRequests pendingOnly className="" />
-          <PlacementReview classId={cls.id} map={map} />
-          {coach?.studentNote && (
-            <Card className="border-brand-200 bg-gradient-to-br from-brand-50 to-surface">
-              <CardBody>
-                <div className="flex items-center gap-2 text-sm font-semibold text-brand-800">
-                  <Sparkles className="h-4 w-4" /> {self ? 'Your AI tutor' : 'Your study coach'}
-                </div>
-                <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{coach.studentNote}</p>
-                {coach.strengths.length > 0 && (
-                  <div className="mt-3 text-sm text-ink-3">
-                    Strongest: <span className="font-medium text-ink-2">{coach.strengths.slice(0, 2).map((s) => skillLabel(s.skillId ?? '')).join(', ')}</span>
-                  </div>
-                )}
-              </CardBody>
-            </Card>
-          )}
+      {/* Phones read it top to bottom: what to do next, the path, then the week. */}
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:grid-rows-[auto_1fr] xl:grid-cols-[280px_minmax(0,1fr)_320px] xl:grid-rows-none">
+        <div className="min-w-0 space-y-5 lg:col-start-2 lg:row-start-1 xl:col-start-3">
+          {next ? <UpNext w={next} /> : self && latestLesson ? <NextLesson lesson={latestLesson} /> : <AllDone />}
           {latestLesson && !(self && !next) && (
             <Card>
-              <CardHeader title={self ? 'Your next lesson' : 'Continue learning'} icon={<BookOpen className="h-5 w-5" />} />
-              <CardBody className="pt-3">
-                <div className="text-xs font-semibold uppercase tracking-wide text-ink-3">Lesson {latestLesson.number}</div>
-                <div className="mt-1 font-semibold">{latestLesson.title}</div>
-                <div className="mt-4 flex flex-wrap gap-2">
+              <CardBody>
+                <div className="text-sm font-bold text-brand">
+                  {self ? 'Your next lesson' : 'Continue learning'} · Lesson {latestLesson.number}
+                </div>
+                <h2 className="mt-1 text-xl font-extrabold leading-snug">{latestLesson.title}</h2>
+                <div className="mt-4 flex flex-wrap gap-2.5">
                   <Button to={`/s/learn/${latestLesson.id}/tutor`} icon={<Sparkles className="h-4 w-4" />}>
                     Start with your AI tutor
                   </Button>
@@ -168,22 +110,111 @@ export default function StudentHome() {
               </CardBody>
             </Card>
           )}
-          {!self && (
-          <Card>
-            <CardHeader title="Announcements" icon={<Megaphone className="h-5 w-5" />} />
-            <CardBody className="space-y-4 pt-4">
-              {(ann.data ?? []).length === 0 && <p className="text-sm text-ink-3">No announcements yet.</p>}
-              {(ann.data ?? []).slice(0, 3).map((a) => (
-                <div key={a.id}>
-                  <div className="flex items-baseline justify-between gap-2">
-                    <div className="font-medium">{a.title}</div>
-                    <div className="shrink-0 text-xs text-ink-3">{relative(a.createdAt)}</div>
-                  </div>
-                  <Markdown md={a.body} className="mt-1 text-sm text-ink-2" sanitize />
+          {coach?.studentNote && (
+            <div className="rounded-4xl bg-surface-2 p-5">
+              <div className="flex items-center gap-2 text-sm font-extrabold text-brand">
+                <Sparkles className="h-4 w-4" /> {self ? 'Your AI tutor' : 'Your study coach'}
+              </div>
+              <p className="mt-2 text-[15px] font-semibold leading-relaxed text-ink-2">{coach.studentNote}</p>
+              {coach.strengths.length > 0 && (
+                <div className="mt-3 text-sm text-ink-3">
+                  Strongest: <span className="font-bold text-ink-2">{coach.strengths.slice(0, 2).map((s) => skillLabel(s.skillId ?? '')).join(', ')}</span>
                 </div>
+              )}
+            </div>
+          )}
+          <MyRequests pendingOnly className="" />
+          <PlacementReview classId={cls.id} map={map} />
+        </div>
+
+        <div className="min-w-0 space-y-8 lg:col-start-1 lg:row-span-2 lg:row-start-1 xl:col-start-2 xl:row-span-1">
+          {current ? (
+            <LearningPath courseId={cls.courseId} now={current} open={open} map={map} />
+          ) : (
+            <div className="rounded-4xl border-2 border-dashed border-line-strong p-8 text-center text-ink-2">Your learning path starts when your teacher opens the first lesson.</div>
+          )}
+          <section>
+            <h2 className="flex items-center gap-2 text-2xl font-extrabold">
+              <Target className="h-6 w-6 text-brand" /> Recommended practice
+            </h2>
+            <p className="mt-1 text-sm text-ink-3">Short, focused sets build mastery fastest.</p>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {recs.length === 0 && <p className="text-sm text-ink-3">{self ? 'Open your next lesson to start; recommended skills appear as you practise.' : 'When your teacher publishes lessons, recommended skills appear here.'}</p>}
+              {recs.map((r) => (
+                <Link key={r.skillId} to={`/s/practice?skills=${r.skillId}`} className="card card-lift group p-4">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="font-bold text-ink">{skillLabel(r.skillId)}</div>
+                    <PlayCircle className="h-6 w-6 shrink-0 text-brand transition group-hover:scale-110" />
+                  </div>
+                  <div className="mt-2 flex items-center gap-2">
+                    <MasteryChip level={r.level} />
+                    <span className="text-xs text-ink-3">{r.reason === 'weak' ? 'Needs practice' : r.reason === 'review' ? 'Review due' : 'Not started'}</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <div className="min-w-0 space-y-5 lg:col-start-2 lg:row-start-2 xl:col-start-1 xl:row-start-1">
+          <Card className="p-5">
+            <h2 className="text-xl font-extrabold">This week</h2>
+            <p className="mt-0.5 text-sm font-semibold text-ink-2">
+              Practised on <strong>{activeDays}</strong> of the last 7 days
+            </p>
+            <ol className="mt-3 grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-ink-3">
+              {week.map((d, i) => (
+                <li key={i} aria-label={`${d.name}: ${d.on ? 'practised' : 'no practice'}`}>
+                  <span className={cn('mb-1 flex aspect-square items-center justify-center rounded-full', d.on ? 'bg-sun text-pop-ink' : 'bg-surface-3')}>{d.on && <Check className="h-3.5 w-3.5" strokeWidth={4} />}</span>
+                  <span aria-hidden="true">{d.letter}</span>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-5 flex items-center gap-4 border-t-2 border-line pt-5">
+              <ProgressRing value={cm?.percent ?? 0} size={84} stroke={9} sublabel="mastery" />
+              <div className="min-w-0 text-sm text-ink-2">
+                <div>
+                  <strong className="text-ink">{cm?.counts.mastered ?? 0}</strong> mastered
+                </div>
+                <div>
+                  <strong className="text-ink">{cm?.counts.proficient ?? 0}</strong> proficient
+                </div>
+                <div>
+                  <strong className="text-ink">{cm?.counts.familiar ?? 0}</strong> familiar
+                </div>
+              </div>
+            </div>
+            <Link to="/s/progress" className="mt-4 inline-flex items-center gap-1 text-sm font-extrabold text-brand hover:underline">
+              See my progress <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Card>
+
+          <Card>
+            <CardHeader title="To do" subtitle={`${upcoming.length} upcoming${missing.length ? ` · ${missing.length} missing` : ''}`} icon={<CalendarClock className="h-5 w-5" />} action={<Button variant="ghost" size="sm" to="/s/work">View all</Button>} />
+            <CardBody className="space-y-1 pt-3">
+              {todo.length === 0 && <p className="py-6 text-center text-sm text-ink-3">Nothing due. Great time to practise a skill!</p>}
+              {todo.slice(0, 5).map((w) => (
+                <WorkRow key={w.assignment.id} w={w} />
               ))}
             </CardBody>
           </Card>
+
+          {!self && (
+            <Card>
+              <CardHeader title="Announcements" icon={<Megaphone className="h-5 w-5" />} />
+              <CardBody className="space-y-4 pt-4">
+                {(ann.data ?? []).length === 0 && <p className="text-sm text-ink-3">No announcements yet.</p>}
+                {(ann.data ?? []).slice(0, 3).map((a) => (
+                  <div key={a.id}>
+                    <div className="flex items-baseline justify-between gap-2">
+                      <div className="font-bold">{a.title}</div>
+                      <div className="shrink-0 text-xs text-ink-3">{relative(a.createdAt)}</div>
+                    </div>
+                    <Markdown md={a.body} className="mt-1 text-sm text-ink-2" sanitize />
+                  </div>
+                ))}
+              </CardBody>
+            </Card>
           )}
         </div>
       </div>
@@ -191,53 +222,62 @@ export default function StudentHome() {
   );
 }
 
+/** The big "do this next" panel. */
+function NextPanel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="relative overflow-hidden rounded-4xl bg-spotlight p-6 text-white shadow-[0_8px_0_rgb(46_31_176)]">
+      <svg className="float-shape -right-5 -top-5" aria-hidden="true" width="80" height="80" viewBox="0 0 90 90">
+        <circle cx="45" cy="45" r="32" fill="none" strokeWidth="18" className="stroke-mint" />
+      </svg>
+      <div className="relative">{children}</div>
+    </div>
+  );
+}
+
+const panelButton = 'on-pop inline-flex h-12 items-center gap-2 rounded-2xl bg-sun px-5 font-extrabold shadow-[0_5px_0_rgb(var(--sun-edge))] transition hover:-translate-y-0.5 active:translate-y-1 active:shadow-none';
+
 function UpNext({ w }: { w: StudentWork }) {
   const due = dueLabel(w.assignment.dueAt);
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-spotlight p-6 text-white shadow-pop">
-      <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-spotlight-glow/40 blur-2xl" />
-      <div className="relative">
-        <div className="flex items-center gap-2 text-sm text-white/75">
-          <Badge tone={due.tone === 'overdue' ? 'bad' : due.tone === 'urgent' ? 'warn' : 'brand'}>{w.status === 'missing' ? 'Missing' : due.text}</Badge>
-          <span>{TYPE_LABEL[w.assignment.type]}</span>
-        </div>
-        <h2 className="mt-3 font-display text-2xl font-semibold leading-snug">{w.assignment.title}</h2>
-        {w.assignment.instructions && <p className="mt-2 line-clamp-2 max-w-xl text-white/80">{w.assignment.instructions}</p>}
-        <Link to={`/s/work/${w.assignment.id}`} className="mt-5 inline-flex h-11 items-center gap-2 rounded-xl bg-white px-5 font-semibold text-spotlight hover:bg-white/90">
-          {w.status === 'in_progress' ? 'Continue' : 'Start'} <ArrowRight className="h-4 w-4" />
-        </Link>
+    <NextPanel>
+      <div className="text-sm font-extrabold text-sun">Next up</div>
+      <h2 className="mt-1 text-2xl font-extrabold leading-snug text-white">{w.assignment.title}</h2>
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-sm font-semibold text-white/85">
+        <Badge tone={due.tone === 'overdue' ? 'bad' : due.tone === 'urgent' ? 'warn' : 'brand'}>{w.status === 'missing' ? 'Missing' : due.text}</Badge>
+        <span>{TYPE_LABEL[w.assignment.type]}</span>
       </div>
-    </div>
+      {w.assignment.instructions && <p className="mt-3 line-clamp-3 text-sm text-white/85">{w.assignment.instructions}</p>}
+      <Link to={`/s/work/${w.assignment.id}`} className={cn(panelButton, 'mt-5')}>
+        {w.status === 'in_progress' ? 'Continue' : 'Start'} <ArrowRight className="h-4 w-4" />
+      </Link>
+    </NextPanel>
   );
 }
 
 /** Self-paced students with nothing due: their next lesson is the thing to do. */
 function NextLesson({ lesson }: { lesson: NonNullable<ReturnType<typeof lessonById>> }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl bg-spotlight p-6 text-white shadow-pop">
-      <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-spotlight-glow/40 blur-2xl" />
-      <div className="relative">
-        <div className="text-sm text-white/75">Your next lesson · Lesson {lesson.number}</div>
-        <h2 className="mt-3 font-display text-2xl font-semibold leading-snug">{lesson.title}</h2>
-        <p className="mt-2 max-w-xl text-white/80">Your AI tutor takes you through the lesson step by step, out loud. Try its questions, then practise its skills. You move on once you are proficient.</p>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <Link to={`/s/learn/${lesson.id}/tutor`} className="inline-flex h-11 items-center gap-2 rounded-xl bg-white px-5 font-semibold text-spotlight hover:bg-white/90">
-            <Sparkles className="h-4 w-4" /> Start with your AI tutor
-          </Link>
-          <Link to={`/s/learn/${lesson.id}`} className="inline-flex h-11 items-center gap-2 rounded-xl px-5 font-semibold text-white ring-1 ring-white/40 hover:bg-white/10">
-            Read it myself <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
+    <NextPanel>
+      <div className="text-sm font-extrabold text-sun">Your next lesson · Lesson {lesson.number}</div>
+      <h2 className="mt-1 text-2xl font-extrabold leading-snug text-white">{lesson.title}</h2>
+      <p className="mt-3 text-sm text-white/85">Your AI tutor takes you through the lesson step by step, out loud. Try its questions, then practise its skills. You move on once you are proficient.</p>
+      <div className="mt-5 flex flex-wrap items-center gap-3">
+        <Link to={`/s/learn/${lesson.id}/tutor`} className={panelButton}>
+          <Sparkles className="h-4 w-4" /> Start with your AI tutor
+        </Link>
+        <Link to={`/s/learn/${lesson.id}`} className="inline-flex h-12 items-center gap-2 rounded-2xl px-4 font-bold text-white ring-2 ring-white/35 hover:bg-white/10">
+          Read it myself <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
-    </div>
+    </NextPanel>
   );
 }
 
 function AllDone() {
   return (
-    <div className="rounded-2xl border border-good/30 bg-good-soft/50 p-6">
-      <div className="font-display text-2xl font-semibold">You’re all caught up 🎉</div>
-      <p className="mt-2 text-ink-2">No assignments due. Practise a recommended skill below to keep your mastery growing.</p>
+    <div className="on-pop rounded-4xl bg-mint p-6">
+      <div className="font-display text-2xl font-extrabold">You’re all caught up 🎉</div>
+      <p className="mt-2 font-semibold">No assignments due. Practise a recommended skill to keep your mastery growing.</p>
     </div>
   );
 }
@@ -245,10 +285,10 @@ function AllDone() {
 export function WorkRow({ w }: { w: StudentWork }) {
   const due = dueLabel(w.assignment.dueAt, w.best);
   return (
-    <Link to={`/s/work/${w.assignment.id}`} className="flex items-center gap-3 rounded-xl px-2 py-2.5 transition hover:bg-surface-2">
+    <Link to={`/s/work/${w.assignment.id}`} className="flex items-center gap-3 rounded-2xl px-2 py-2.5 transition hover:translate-x-0.5 hover:bg-surface-2">
       <TypeIcon type={w.assignment.type} />
       <div className="min-w-0 flex-1">
-        <div className="truncate font-medium">{w.assignment.title}</div>
+        <div className="truncate font-bold">{w.assignment.title}</div>
         <div className={cn('text-xs', due.tone === 'overdue' ? 'text-bad-ink' : due.tone === 'urgent' ? 'text-warn-ink' : 'text-ink-3')}>
           {TYPE_LABEL[w.assignment.type]} · {due.text}
         </div>
@@ -263,26 +303,26 @@ function GetStarted({ name }: { name: string }) {
   return (
     <div className="mx-auto max-w-3xl space-y-6 py-4">
       <div>
-        <h1 className="text-2xl font-semibold sm:text-[28px]">Welcome, {name}</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Welcome, {name}</h1>
         <p className="mt-1 text-ink-3">Choose how you want to learn. You can do both.</p>
       </div>
       <MyRequests pendingOnly className="" />
       <div className="grid gap-4 sm:grid-cols-2">
-        <Link to="/s/welcome" className="card group flex flex-col gap-3 p-6 transition hover:border-brand-300">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+        <Link to="/s/welcome" className="card card-lift group flex flex-col gap-3 p-6">
+          <span className="on-pop flex h-12 w-12 items-center justify-center rounded-2xl bg-sun">
             <Compass className="h-6 w-6" />
           </span>
-          <span className="text-lg font-semibold">Find my course</span>
+          <span className="font-display text-xl font-extrabold">Find my course</span>
           <span className="text-[15px] text-ink-2">Tell us your grade and plans, take an optional placement check, and study at your own pace with an AI tutor.</span>
           <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-brand">
             Get started <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
           </span>
         </Link>
-        <Link to="/s/join" className="card group flex flex-col gap-3 p-6 transition hover:border-brand-300">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-2 text-ink-2">
+        <Link to="/s/join" className="card card-lift group flex flex-col gap-3 p-6">
+          <span className="on-pop flex h-12 w-12 items-center justify-center rounded-2xl bg-sky">
             <KeyRound className="h-6 w-6" />
           </span>
-          <span className="text-lg font-semibold">Join my teacher’s class</span>
+          <span className="font-display text-xl font-extrabold">Join my teacher’s class</span>
           <span className="text-[15px] text-ink-2">Enter the 6-character class code your teacher gave you to see their lessons, classwork and announcements.</span>
           <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-brand">
             Enter a class code <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />

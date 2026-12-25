@@ -275,20 +275,20 @@ function ChoiceList({
             disabled={locked}
             onClick={() => onToggle(c.id)}
             className={cn(
-              'group flex w-full items-start gap-3 rounded-xl border-2 bg-surface px-3.5 py-3 text-left transition',
-              !locked && 'hover:border-brand-300 hover:bg-brand-50/50',
-              isSel && !correct && 'border-brand bg-brand-50',
-              !isSel && !showRight && 'border-line',
-              showGood && 'border-good bg-good-soft/50',
-              showWrong && 'border-bad bg-bad-soft/50',
-              showRight && !isSel && 'border-good border-dashed',
+              'group flex w-full items-start gap-3 rounded-2xl border-[3px] bg-surface px-3.5 py-3 text-left transition duration-100',
+              !locked && 'hover:-translate-y-0.5 hover:border-brand hover:shadow-[0_6px_0_rgb(var(--brand))] active:translate-y-1 active:shadow-none',
+              isSel && !correct && 'border-brand bg-brand-50 shadow-[0_4px_0_rgb(var(--brand))]',
+              !isSel && !showRight && 'border-line-strong shadow-[0_4px_0_rgb(var(--line-strong))]',
+              showGood && 'animate-boing border-good bg-good-soft shadow-[0_4px_0_rgb(var(--good))]',
+              showWrong && 'animate-shake border-bad bg-bad-soft shadow-[0_4px_0_rgb(var(--bad))]',
+              showRight && !isSel && 'border-dashed border-good',
               locked && 'cursor-default',
             )}
           >
             <span
               className={cn(
-                'mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center text-xs font-bold',
-                multi ? 'rounded-md' : 'rounded-full',
+                'mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center text-sm font-extrabold',
+                multi ? 'rounded-lg' : 'rounded-full',
                 isSel ? 'bg-brand text-brand-ink' : 'border border-line-strong text-ink-3',
                 showGood && 'bg-good text-white',
                 showWrong && 'bg-bad text-white',

@@ -1,7 +1,8 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/inter';
-import '@fontsource-variable/lexend';
+import '@fontsource-variable/bricolage-grotesque/opsz.css';
+import '@fontsource-variable/plus-jakarta-sans';
 import './index.css';
 import App from './App.tsx';
 import { startAnalytics } from './analytics';

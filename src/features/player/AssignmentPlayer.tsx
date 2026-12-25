@@ -17,7 +17,7 @@ import { useAssignment, useSubmit } from '@/data/hooks.ts';
 import type { Submission } from '@/data/types.ts';
 import { useMe } from '@/features/auth/AuthProvider.tsx';
 import { FocusShell } from '@/components/layout/AppShell.tsx';
-import { Button, Modal, PageSpinner, useToast } from '@/components/ui/index.ts';
+import { Button, Confetti, Modal, PageSpinner, useToast } from '@/components/ui/index.ts';
 import { HintPanel, QuestionView, SolutionPanel } from '@/components/question/QuestionView.tsx';
 import { cn } from '@/lib/cn.ts';
 import { endExamMode, ExamMode } from './ExamMode.tsx';
@@ -358,12 +358,6 @@ function Player({ assignment, submission }: { assignment: NonNullable<ReturnType
           />
           <div className="mt-5 space-y-3">
             {assignment.settings.hints && !checked && !isManual && <HintPanel hints={item.hints} used={resp.hintsUsed} onReveal={() => update({ hintsUsed: resp.hintsUsed + 1 })} />}
-            {instant && checked && result && (
-              <div className={cn('flex animate-pop items-center gap-2 rounded-xl px-4 py-3 font-semibold', result.correct ? 'bg-good-soft text-good-ink' : 'bg-bad-soft text-bad-ink')}>
-                {result.correct ? <Check className="h-5 w-5" /> : <AlertTriangle className="h-5 w-5" />}
-                {result.correct ? (resp.hintsUsed ? 'Correct — next time, try it without hints.' : 'Correct!') : result.score > 0 ? 'Partly correct.' : 'Not quite.'}
-              </div>
-            )}
             {instant && checked && result && !result.correct && (
               <div className="flex flex-wrap gap-2">
                 {!resp.revealed && assignment.settings.showSolutions && (
@@ -393,7 +387,22 @@ function Player({ assignment, submission }: { assignment: NonNullable<ReturnType
         )}
       </main>
 
-      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+      {instant && checked && result?.correct && (
+        <div className="pointer-events-none fixed inset-0 z-30">
+          <Confetti key={idx} />
+        </div>
+      )}
+      <footer className={cn('fixed inset-x-0 bottom-0 z-20 border-t-2 pb-[env(safe-area-inset-bottom)] backdrop-blur', !(instant && checked && result) ? 'border-line bg-surface/95' : result.correct ? 'animate-sheet-up border-good/30 bg-good-soft' : 'animate-sheet-up border-bad/30 bg-bad-soft')}>
+        {instant && checked && result && (
+          <div className={cn('focus-col flex items-center gap-3 px-4 pt-3', result.correct ? 'text-good-ink' : 'text-bad-ink')} aria-live="polite">
+            <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white', result.correct ? 'bg-good' : 'bg-bad')}>
+              {result.correct ? <Check className="h-6 w-6" strokeWidth={3} /> : <AlertTriangle className="h-5 w-5" />}
+            </span>
+            <div className="font-display text-xl font-extrabold">
+              {result.correct ? (resp.hintsUsed ? 'Correct! Next time, try it without hints.' : 'Correct!') : result.score > 0 ? 'Partly correct.' : 'Not quite.'}
+            </div>
+          </div>
+        )}
         <div className="focus-col flex items-center gap-3 px-4 py-3">
           <Button variant="ghost" icon={<ArrowLeft className="h-4 w-4" />} disabled={idx === 0} onClick={() => go(-1)}>
             <span className="hidden sm:inline">Previous</span>

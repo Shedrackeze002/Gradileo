@@ -69,7 +69,7 @@ export function Menu({ trigger, children, align = 'right', className }: { trigge
           <div
             ref={pop}
             style={{ position: 'fixed', top: pos?.top ?? 0, left: pos?.left, right: pos?.right, visibility: pos ? undefined : 'hidden' }}
-            className={cn('z-[65] max-h-[calc(100vh-16px)] min-w-[220px] animate-slide-up overflow-y-auto rounded-xl border border-line bg-surface p-1.5 shadow-pop', className)}
+            className={cn('z-[65] max-h-[calc(100vh-16px)] min-w-[220px] animate-slide-up overflow-y-auto rounded-2xl border-2 border-line bg-surface p-1.5 shadow-pop', className)}
           >
             {children(() => setOpen(false))}
           </div>,
@@ -81,7 +81,7 @@ export function Menu({ trigger, children, align = 'right', className }: { trigge
 
 export function MenuItem({ onClick, icon, children, danger }: { onClick: () => void; icon?: ReactNode; children: ReactNode; danger?: boolean }) {
   return (
-    <button type="button" onClick={onClick} className={cn('flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-sm transition hover:bg-surface-2', danger ? 'text-bad-ink' : 'text-ink')}>
+    <button type="button" onClick={onClick} className={cn('flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm font-semibold transition hover:bg-surface-2', danger ? 'text-bad-ink' : 'text-ink')}>
       {icon && <span className="text-ink-3">{icon}</span>}
       {children}
     </button>

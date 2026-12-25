@@ -5,7 +5,7 @@ test('landing page renders', async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await page.getByRole('button', { name: 'Try the teacher demo' }).click();
+  await page.getByRole('button', { name: 'Open the teacher view' }).click();
   await page.waitForURL(/\/t\/c\//);
   expect(errors).toEqual([]);
 });
