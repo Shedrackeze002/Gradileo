@@ -18,7 +18,7 @@ import { useMastery } from '@/data/hooks.ts';
 import type { Submission } from '@/data/types.ts';
 import { useMe } from '@/features/auth/AuthProvider.tsx';
 import { FocusShell } from '@/components/layout/AppShell.tsx';
-import { Button, PageSpinner, useToast } from '@/components/ui/index.ts';
+import { Button, Confetti, PageSpinner, useToast } from '@/components/ui/index.ts';
 import { HintPanel, QuestionView, SolutionPanel } from '@/components/question/QuestionView.tsx';
 import { MasterySwatch } from '@/components/mastery/Mastery.tsx';
 import { useStudentClass } from '../shared/useStudentClass.ts';
@@ -142,16 +142,19 @@ function Session({ sub, skillIds, initial }: { sub: Submission; skillIds: string
   return (
     <FocusShell>
       <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur">
-        <div className="focus-col flex h-14 items-center gap-3 px-4">
-          <button type="button" onClick={() => finish()} className="rounded-lg p-2 text-ink-2 hover:bg-surface-2" aria-label="Finish practice">
+        <div className="focus-col flex min-h-16 items-center gap-3 px-4 py-2">
+          <button type="button" onClick={() => finish()} className="rounded-xl p-2 text-ink-2 hover:bg-surface-2" aria-label="Finish practice">
             <X className="h-5 w-5" />
           </button>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-semibold">Practice: {skillIds.map((s) => skillInfo(s)?.name).join(', ')}</div>
-            <div className="text-xs text-ink-3">Question {items.length} · goal: {GOAL_STREAK} in a row</div>
+            <div className="truncate text-sm font-extrabold">Practice: {skillIds.map((s) => skillInfo(s)?.name).join(', ')}</div>
+            <div className="truncate text-xs font-semibold text-ink-3">Question {items.length} · goal: {GOAL_STREAK} in a row</div>
+            <div className="mt-1 h-3 overflow-hidden rounded-full bg-surface-3" aria-hidden="true">
+              <div className="h-full rounded-full bg-mint transition-[width] duration-500 ease-[cubic-bezier(.3,1.6,.5,1)]" style={{ width: `${Math.min(streak, GOAL_STREAK) * (100 / GOAL_STREAK)}%` }} />
+            </div>
           </div>
-          <div className="flex items-center gap-1.5 rounded-xl bg-surface-2 px-3 py-1.5 text-sm font-semibold" title="Correct answers in a row">
-            <Flame className="h-4 w-4" style={{ color: streak ? 'rgb(var(--accent))' : undefined }} /> {streak}
+          <div className="flex items-center gap-1.5 rounded-2xl bg-sun px-3 py-1.5 text-sm font-extrabold text-pop-ink" title="Correct answers in a row">
+            <Flame className={cn('h-4 w-4', streak > 0 && 'animate-boing')} key={streak} /> {streak}
           </div>
           <Button size="sm" variant="secondary" icon={<Flag className="h-4 w-4" />} loading={finishing} onClick={() => finish()}>
             Finish
@@ -174,7 +177,7 @@ function Session({ sub, skillIds, initial }: { sub: Submission; skillIds: string
         </div>
       </header>
 
-      <main className="focus-col px-4 pb-32 pt-6">
+      <main className={cn('focus-col px-4 pt-6', checked && result ? 'pb-56 sm:pb-32' : 'pb-32')}>
         {reachedGoal && (
           <div className="mb-4 flex animate-pop items-center gap-3 rounded-2xl border border-good/30 bg-good-soft p-4">
             <Sparkles className="h-5 w-5 text-good" />
@@ -204,12 +207,6 @@ function Session({ sub, skillIds, initial }: { sub: Submission; skillIds: string
           />
           <div className="mt-5 space-y-3">
             {!checked && <HintPanel hints={item.hints} used={resp.hintsUsed} onReveal={() => setResponses((x) => ({ ...x, [idx]: { ...resp, hintsUsed: resp.hintsUsed + 1 } }))} />}
-            {checked && result && (
-              <div className={cn('flex animate-pop items-center gap-2 rounded-xl px-4 py-3 font-semibold', result.correct ? 'bg-good-soft text-good-ink' : 'bg-bad-soft text-bad-ink')}>
-                {result.correct ? <Check className="h-5 w-5" /> : <X className="h-5 w-5" />}
-                {result.correct ? 'Correct!' : 'Not quite — read the worked solution, then try the next one.'}
-              </div>
-            )}
             {checked && !revealed && (
               <Button variant="secondary" size="sm" icon={<Eye className="h-4 w-4" />} onClick={() => setRevealed(true)}>
                 {result?.correct ? 'See the worked solution' : 'Show worked solution'}
@@ -220,14 +217,32 @@ function Session({ sub, skillIds, initial }: { sub: Submission; skillIds: string
         </div>
       </main>
 
-      <footer className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-        <div className="focus-col flex items-center justify-end gap-3 px-4 py-3">
+      {checked && result?.correct && (
+        <div className="pointer-events-none fixed inset-0 z-30">
+          <Confetti key={idx} />
+        </div>
+      )}
+      <footer className={cn('fixed inset-x-0 bottom-0 z-20 border-t-2 pb-[env(safe-area-inset-bottom)] backdrop-blur', !checked || !result ? 'border-line bg-surface/95' : result.correct ? 'animate-sheet-up border-good/30 bg-good-soft' : 'animate-sheet-up border-bad/30 bg-bad-soft')}>
+        <div className="focus-col flex flex-wrap items-center justify-end gap-3 px-4 py-3">
+          <div className="min-w-0 basis-full sm:flex-1 sm:basis-0" aria-live="polite">
+            {checked && result && (
+              <div className={cn('flex items-center gap-3', result.correct ? 'text-good-ink' : 'text-bad-ink')}>
+                <span className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white', result.correct ? 'bg-good' : 'bg-bad')}>
+                  {result.correct ? <Check className="h-6 w-6" strokeWidth={3} /> : <X className="h-6 w-6" strokeWidth={3} />}
+                </span>
+                <div className="min-w-0">
+                  <div className="font-display text-xl font-extrabold">{result.correct ? 'Correct!' : 'Not quite.'}</div>
+                  {!result.correct && <div className="text-sm font-semibold">Read the worked solution, then try the next one.</div>}
+                </div>
+              </div>
+            )}
+          </div>
           {!checked ? (
-            <Button size="lg" onClick={check} disabled={!resp.answers.some((a) => a && a.trim())}>
+            <Button size="lg" className="w-full sm:w-auto" onClick={check} disabled={!resp.answers.some((a) => a && a.trim())}>
               Check answer
             </Button>
           ) : (
-            <Button size="lg" onClick={nextQ}>
+            <Button size="lg" className="w-full sm:w-auto" onClick={nextQ}>
               Next question <ArrowRight className="h-4 w-4" />
             </Button>
           )}

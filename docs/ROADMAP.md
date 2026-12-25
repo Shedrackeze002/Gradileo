@@ -184,6 +184,13 @@ items ship or decisions change.
 
 ## Next, in order
 
+- **Website redesign, the Colour lab look** (25 December 2026, the owner's choice from three
+  clickable samples: Studio notebook, Colour lab and Observatory). Indigo, coral, sun, mint and sky
+  on white, Bricolage Grotesque headings with Plus Jakarta Sans, buttons that press down, a
+  learning path on the student home page and feedback sheets on practice screens. The old design
+  is commit `66ca270` on `main`, kept as the checkpoint: reverting the redesign's merge brings it
+  back. Lesson videos keep their own paper style.
+
 0. **Rename EduCore to Gradileo** (the owner's decision, after the Math 10C Unit 2 videos and
    before any new work). Gradileo, from *gradient* and *Galileo*, said "grad-ih-LAY-oh"
    (gradileo.com, .net, .io, .app and .academy were free when checked).

@@ -18,6 +18,7 @@ import { BlockView } from '@/features/lessons/LessonBlocks.tsx';
 import { Markdown } from '@/components/math/Markdown.tsx';
 import { Logo } from '@/components/layout/Logo.tsx';
 import { Figure } from '@/components/figures/Figure.tsx';
+import { subjectStyle } from '../features/shared/subjects.ts';
 import { ABOUT_PATH, coursePath, COURSES_PATH, lessonPath } from './paths.ts';
 import { CONTACT_EMAIL as CONTACT } from '@/features/legal/LegalLayout.tsx';
 import overrides from './overrides.json';
@@ -139,9 +140,6 @@ function Shell({ children }: { children: ReactNode }) {
             </a>
             <a href="https://www.facebook.com/learnwithgradileo" rel="noopener me" className="hover:text-ink hover:underline">
               Facebook
-            </a>
-            <a href="https://www.instagram.com/learnwithgradileo/" rel="noopener me" className="hover:text-ink hover:underline">
-              Instagram
             </a>
           </nav>
           <nav aria-label="Legal" className="flex gap-4">
@@ -554,7 +552,12 @@ function coursesPage(courses: CourseMeta[], lessonCount: number, modified?: stri
       <p className="mt-3 max-w-3xl text-lg text-ink-2">{description.replace('Every Gradileo course: ', 'Every course on Gradileo, with ')}</p>
       {subjects.map((s) => (
         <section key={s} className="mt-10">
-          <h2 className="font-display text-2xl font-semibold">{subjectName(courses.find((c) => c.subject === s)!)}</h2>
+          <h2 className="flex items-center gap-3 font-display text-2xl font-extrabold">
+            <span aria-hidden="true" className={`on-pop flex h-10 w-10 items-center justify-center rounded-2xl text-lg ${subjectStyle(subjectName(courses.find((c) => c.subject === s)!)).bg}`}>
+              {subjectStyle(subjectName(courses.find((c) => c.subject === s)!)).glyph}
+            </span>
+            {subjectName(courses.find((c) => c.subject === s)!)}
+          </h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
             {courses
               .filter((c) => c.subject === s)

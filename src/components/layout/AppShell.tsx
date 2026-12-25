@@ -33,6 +33,7 @@ import {
   UserCircle2,
   Users,
   X,
+  KeyRound,
 } from 'lucide-react';
 import { useAuth } from '@/features/auth/AuthProvider.tsx';
 import { useClasses } from '@/data/hooks.ts';
@@ -49,7 +50,8 @@ import { NotificationBell, NotificationsBridge } from './NotificationBell.tsx';
 import { LiveBanner } from '@/features/live/LiveBanner.tsx';
 import { PresentingBanner } from '@/features/live/AskQuestion.tsx';
 import { chooseStudentClass, studentClassName, useStudentClass } from '@/features/shared/useStudentClass.ts';
-import { Logo } from './Logo.tsx';
+import { subjectStyle } from '@/features/shared/subjects.ts';
+import { Logo, LogoMark } from './Logo.tsx';
 
 interface NavItem {
   to: string;
@@ -115,18 +117,21 @@ export function AppShell({ role }: { role: ShellRole }) {
     if (classId) setItem(LAST_CLASS_KEY, classId);
   }, [classId]);
 
+  const sidebar = role !== 'student';
   return (
     <div className="min-h-screen bg-canvas">
       <NotificationsBridge />
       {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-surface lg:flex print:!hidden">
-        <Sidebar role={role} classId={classId} nav={nav} isAdmin={isAdmin} />
-      </aside>
+      {sidebar && (
+        <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r-2 border-line bg-surface lg:flex print:!hidden">
+          <Sidebar role={role} classId={classId} nav={nav} isAdmin={isAdmin} />
+        </aside>
+      )}
       {/* Mobile drawer */}
       {drawer && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setDrawer(false)} />
-          <aside className="absolute inset-y-0 left-0 flex w-72 animate-slide-up flex-col bg-surface shadow-pop">
+          <div className="absolute inset-0 bg-[rgb(16_11_42/0.55)]" onClick={() => setDrawer(false)} />
+          <aside className="absolute inset-y-0 left-0 flex w-72 animate-slide-up flex-col rounded-r-3xl bg-surface shadow-pop">
             <button type="button" className="absolute right-3 top-3 rounded-lg p-1.5 text-ink-3 hover:bg-surface-2" onClick={() => setDrawer(false)} aria-label="Close menu">
               <X className="h-5 w-5" />
             </button>
@@ -134,44 +139,57 @@ export function AppShell({ role }: { role: ShellRole }) {
           </aside>
         </div>
       )}
-      <div className="lg:pl-64 print:!pl-0">
-        <header className="sticky top-0 z-20 border-b border-line bg-canvas/85 backdrop-blur print:hidden">
-          <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:px-6">
-            {role !== 'student' && (
+      <div className={cn(sidebar && 'lg:pl-64', 'print:!pl-0')}>
+        <header className="sticky top-0 z-20 border-b-2 border-line bg-canvas/90 backdrop-blur print:hidden">
+          <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 sm:h-[4.5rem] sm:px-6">
+            {sidebar && (
               <button type="button" className="rounded-xl p-2 text-ink-2 hover:bg-surface-2 lg:hidden" onClick={() => setDrawer(true)} aria-label="Open menu">
                 <MenuIcon className="h-5 w-5" />
               </button>
             )}
-            <Link to={homeFor(role)} className="lg:hidden">
-              <Logo compact />
+            <Link to={homeFor(role)} className={cn('shrink-0', sidebar && 'lg:hidden')} aria-label="Gradileo home">
+              {role === 'student' && (
+                <span className="sm:hidden">
+                  <LogoMark size={34} />
+                </span>
+              )}
+              <span className={cn(role === 'student' && 'hidden sm:inline')}>
+                <Logo compact />
+              </span>
             </Link>
-            {role === 'student' && (
-              <div className="min-w-0 lg:hidden">
-                <StudentClassBadge compact />
-              </div>
-            )}
+            {role === 'student' && <StudentHeaderCourse />}
+            <div className="flex-1" />
+            {role === 'student' && <StudentPills />}
             <div className="flex-1" />
             {demoApi() && <Badge tone="warn" className="hidden sm:inline-flex">Demo mode</Badge>}
             <NotificationBell />
             <UserMenu name={user?.fullName ?? ''} color={user?.avatarColor} email={user?.email ?? ''} onSignOut={user?.nameOnly ? nameOnlySignOut : signOut} role={role} isAdmin={isAdmin} />
           </div>
+          {role === 'student' && <FindCourseBar />}
         </header>
-        <main className={cn('mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 print:max-w-none print:p-0', role === 'student' && 'pb-28 lg:pb-8')}>
+        <main className={cn('mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 print:max-w-none print:p-0', role === 'student' && 'pb-32 lg:pb-10')}>
           {role === 'student' && (
             <div className="print:hidden">
               <LiveBanner />
               <PresentingBanner />
             </div>
           )}
-          <Outlet />
+          <div key={loc.pathname} className="animate-slide-up print:animate-none">
+            <Outlet />
+          </div>
         </main>
       </div>
-      {/* Student bottom tabs on mobile */}
+      {/* Student bottom dock on phones and tablets */}
       {role === 'student' && (
-        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden print:hidden" aria-label="Main">
+        <nav className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-30 mx-auto max-w-md rounded-[1.75rem] bg-[#150F3D] p-1.5 shadow-pop ring-1 ring-white/10 lg:hidden print:hidden" aria-label="Main">
           <div className="grid grid-cols-5">
             {STUDENT_NAV.map((n) => (
-              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => cn('flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium', isActive ? 'text-brand' : 'text-ink-3')}>
+              <NavLink
+                key={n.to}
+                to={n.to}
+                end={n.end}
+                className={({ isActive }) => cn('flex min-h-[3.25rem] flex-col items-center justify-center gap-0.5 rounded-[1.25rem] text-[11px] font-bold transition', isActive ? 'bg-sun text-pop-ink' : 'text-white/80 hover:text-white')}
+              >
                 <n.icon className="h-5 w-5" />
                 {n.label}
               </NavLink>
@@ -183,30 +201,77 @@ export function AppShell({ role }: { role: ShellRole }) {
   );
 }
 
+/** The student's main navigation on a wide screen. */
+function StudentPills() {
+  return (
+    <nav className="hidden items-center gap-1 rounded-full bg-surface-2 p-1 lg:flex" aria-label="Main">
+      {STUDENT_NAV.map((n) => (
+        <NavLink
+          key={n.to}
+          to={n.to}
+          end={n.end}
+          className={({ isActive }) => cn('flex items-center gap-2 rounded-full px-3 py-2 text-sm font-bold transition xl:px-4', isActive ? 'bg-ink text-canvas' : 'text-ink-2 hover:bg-surface hover:text-ink')}
+        >
+          <n.icon className="hidden h-4 w-4 xl:block" />
+          {n.label}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
+
+/** The course switcher in the student's top bar. */
+function StudentHeaderCourse() {
+  const { cls } = useStudentClass();
+  return cls ? <StudentClassBadge /> : null;
+}
+
+const FIND_LINKS = [
+  { to: '/s/welcome', label: 'Find my course', icon: Compass },
+  { to: '/s/join', label: 'Join a class', icon: KeyRound },
+  { to: '/s/topics', label: 'Browse by topic', icon: Search },
+];
+
+/** Before a student has a course: the ways to get one, in a row of their own so the menu never covers them. */
+function FindCourseBar() {
+  const { cls, isLoading } = useStudentClass();
+  if (cls || isLoading) return null;
+  return (
+    <nav className="border-t-2 border-line" aria-label="Find a course">
+      <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-2 sm:px-6">
+        {FIND_LINKS.map((l) => (
+          <Link key={l.to} to={l.to} className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-bold text-ink-2 hover:bg-surface-2 hover:text-ink">
+            <l.icon className="h-4 w-4" /> {l.label}
+          </Link>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 function Sidebar({ role, classId, nav, isAdmin }: { role: ShellRole; classId?: string; nav: NavItem[]; isAdmin: boolean }) {
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-16 items-center px-5">
+      <div className="flex h-[4.5rem] items-center px-5">
         <Link to={homeFor(role)}>
           <Logo />
         </Link>
       </div>
       {role === 'teacher' && <ClassSwitcher classId={classId} />}
-      {role === 'student' && <StudentClassBadge />}
       {role === 'admin' && <AdminBadge />}
-      <nav className="flex-1 space-y-0.5 overflow-y-auto px-3 py-3" aria-label="Main">
+      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-3" aria-label="Main">
         {nav.map((n) => (
           <NavLink
             key={n.to}
             to={n.to}
             end={n.end}
             className={({ isActive }) =>
-              cn('flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium transition', isActive ? 'bg-brand-50 text-brand-800' : 'text-ink-2 hover:bg-surface-2 hover:text-ink')
+              cn('flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[15px] font-bold transition', isActive ? 'bg-brand text-brand-ink shadow-[0_4px_0_rgb(var(--brand-edge))]' : 'text-ink-2 hover:translate-x-0.5 hover:bg-surface-2 hover:text-ink')
             }
           >
             {({ isActive }) => (
               <>
-                <n.icon className={cn('h-[18px] w-[18px]', isActive ? 'text-brand' : 'text-ink-3')} />
+                <n.icon className={cn('h-[18px] w-[18px]', isActive ? 'text-brand-ink' : 'text-ink-3')} />
                 {n.label}
               </>
             )}
@@ -215,7 +280,7 @@ function Sidebar({ role, classId, nav, isAdmin }: { role: ShellRole; classId?: s
       </nav>
       {role === 'teacher' && isAdmin && (
         <div className="px-3 pb-3">
-          <Link to="/admin" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium text-ink-2 transition hover:bg-surface-2 hover:text-ink">
+          <Link to="/admin" className="flex items-center gap-3 rounded-2xl px-3 py-2.5 text-[15px] font-bold text-ink-2 transition hover:bg-surface-2 hover:text-ink">
             <ShieldCheck className="h-[18px] w-[18px] text-ink-3" />
             Admin console
           </Link>
@@ -243,8 +308,8 @@ function ClassSwitcher({ classId }: { classId?: string }) {
         align="left"
         className="w-[232px]"
         trigger={() => (
-          <button type="button" className="flex w-full items-center gap-3 rounded-xl border border-line bg-surface-2/60 px-3 py-2.5 text-left hover:bg-surface-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-sm font-bold text-brand-ink">{(current?.name ?? 'C').slice(0, 1)}</span>
+          <button type="button" className="flex w-full items-center gap-3 rounded-2xl border-2 border-line bg-surface-2/60 px-3 py-2.5 text-left hover:bg-surface-2">
+            <span className={cn('on-pop flex h-9 w-9 items-center justify-center rounded-xl text-sm font-extrabold', current && getCourse(current.courseId) ? subjectStyle(getCourse(current.courseId)!.subject).bg : 'bg-sun')}>{(current?.name ?? 'C').slice(0, 1)}</span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm font-semibold text-ink">{current ? current.name : 'Choose a class'}</span>
               <span className="block truncate text-xs text-ink-3">{current?.section ?? `${classes.length} class${classes.length === 1 ? '' : 'es'}`}</span>
@@ -304,8 +369,8 @@ function CourseLabel({ classId, role }: { classId?: string; role: ShellRole }) {
 function AdminBadge() {
   return (
     <div className="px-3">
-      <div className="flex items-center gap-3 rounded-xl border border-line bg-surface-2/60 px-3 py-2.5">
-        <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand text-brand-ink">
+      <div className="flex items-center gap-3 rounded-2xl border-2 border-line bg-surface-2/60 px-3 py-2.5">
+        <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-sun text-pop-ink">
           <ShieldCheck className="h-5 w-5" />
         </span>
         <span className="min-w-0 flex-1">
@@ -319,47 +384,22 @@ function AdminBadge() {
   );
 }
 
-function StudentClassBadge({ compact = false }: { compact?: boolean }) {
+function StudentClassBadge() {
   const { cls, classes } = useStudentClass();
   const navigate = useNavigate();
-  if (!cls && compact) return null;
-  if (!cls)
-    return (
-      <div className="space-y-1 px-3">
-        <Link to="/s/welcome" className="flex items-center gap-2 rounded-xl border border-dashed border-line-strong px-3 py-2.5 text-sm font-medium text-brand hover:bg-brand-50">
-          <Compass className="h-4 w-4" /> Find my course
-        </Link>
-        <Link to="/s/join" className="flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm font-medium text-ink-2 hover:bg-surface-2 hover:text-ink">
-          <Plus className="h-4 w-4" /> Join a class
-        </Link>
-        <Link to="/s/topics" className="flex items-center gap-2 rounded-xl px-3 py-1.5 text-sm font-medium text-ink-2 hover:bg-surface-2 hover:text-ink">
-          <Search className="h-4 w-4" /> Browse by topic
-        </Link>
-      </div>
-    );
+  if (!cls) return null;
   const name = studentClassName(cls);
   return (
-    <div className={compact ? 'min-w-0' : 'px-3'}>
+    <div className="min-w-0">
       <Menu
         align="left"
         className="w-[232px]"
-        trigger={() =>
-          compact ? (
-            <button type="button" className="flex max-w-[11rem] items-center gap-1.5 rounded-xl border border-line bg-surface px-2.5 py-1.5 text-sm font-semibold text-ink" aria-label="Switch course">
-              <span className="truncate">{name.title}</span>
-              <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-ink-3" />
-            </button>
-          ) : (
-            <button type="button" className="flex w-full items-center gap-3 rounded-xl border border-line bg-surface-2/60 px-3 py-2.5 text-left hover:bg-surface-2" aria-label="Switch course">
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs text-ink-3">{cls.kind === 'self' ? 'Studying' : 'Your class'}</span>
-                <span className="block truncate text-sm font-semibold text-ink">{name.title}</span>
-                {name.detail && <span className="block truncate text-xs text-ink-3">{name.detail}</span>}
-              </span>
-              <ChevronsUpDown className="h-4 w-4 shrink-0 text-ink-3" />
-            </button>
-          )
-        }
+        trigger={() => (
+          <button type="button" className="flex max-w-[11rem] items-center gap-1.5 rounded-full border-2 border-line bg-surface px-3 py-1.5 text-sm font-bold text-ink hover:border-brand-300 lg:max-w-[9rem] xl:max-w-[14rem]" aria-label="Switch course">
+            <span className="truncate">{name.title}</span>
+            <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-ink-3" />
+          </button>
+        )}
       >
         {(close) => (
           <div>
@@ -423,9 +463,9 @@ function UserMenu({ name, color, email, onSignOut, role, isAdmin }: { name: stri
   return (
     <Menu
       trigger={() => (
-        <button type="button" className="flex items-center gap-2 rounded-xl p-1 pr-2 hover:bg-surface-2" aria-label="Account menu">
+        <button type="button" className="flex items-center gap-2 rounded-full p-1 hover:bg-surface-2 xl:pr-3" aria-label="Account menu">
           <Avatar name={name || '?'} color={color} size={32} />
-          <span className="hidden max-w-[140px] truncate text-sm font-medium text-ink md:inline">{name}</span>
+          <span className={cn('hidden max-w-[140px] truncate text-sm font-bold text-ink', role === 'student' ? '2xl:inline' : 'md:inline')}>{name}</span>
         </button>
       )}
     >

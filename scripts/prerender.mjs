@@ -122,7 +122,7 @@ try {
     <title>${escapeHtml(p.title)}</title>
     <meta name="description" content="${escapeHtml(p.description)}" />
     <link rel="canonical" href="${url}" />
-    <meta name="theme-color" content="#6a43e3" />
+    <meta name="theme-color" content="#4a36e8" />
     ${favicon}
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Gradileo" />

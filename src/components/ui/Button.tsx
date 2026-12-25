@@ -6,23 +6,27 @@ import { Spinner } from './Spinner.tsx';
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'soft' | 'outline';
 type Size = 'xs' | 'sm' | 'md' | 'lg';
 
+// Solid buttons sit on an edge of their own colour and press down into it (--lift is its depth).
 const base =
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl font-medium transition-[background,color,box-shadow,transform] duration-150 active:translate-y-px disabled:opacity-55 disabled:active:translate-y-0 select-none';
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl font-bold transition-[background,color,border-color,box-shadow,transform] duration-100 disabled:opacity-55 select-none';
+
+const lift =
+  'shadow-[0_var(--lift)_0_rgb(var(--btn-edge))] hover:-translate-y-px hover:shadow-[0_calc(var(--lift)+1px)_0_rgb(var(--btn-edge))] active:translate-y-[var(--lift)] active:shadow-none disabled:hover:translate-y-0 disabled:hover:shadow-[0_var(--lift)_0_rgb(var(--btn-edge))] disabled:active:translate-y-0';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-brand text-brand-ink shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_1px_2px_rgb(0_0_0/0.12)] hover:bg-brand-700',
-  secondary: 'border border-line-strong bg-surface text-ink shadow-card hover:bg-surface-2',
-  outline: 'border border-brand-300 bg-transparent text-brand-700 hover:bg-brand-50',
-  ghost: 'text-ink-2 hover:bg-surface-2 hover:text-ink',
-  soft: 'bg-brand-50 text-brand-700 hover:bg-brand-100',
-  danger: 'bg-bad text-white hover:brightness-95',
+  primary: cn('bg-brand text-brand-ink [--btn-edge:var(--brand-edge)] hover:brightness-110', lift),
+  secondary: cn('border-2 border-line bg-surface text-ink [--btn-edge:var(--edge)] hover:border-brand-300', lift),
+  outline: 'border-2 border-brand-300 bg-transparent text-brand-700 hover:bg-brand-50 active:translate-y-px',
+  ghost: 'text-ink-2 hover:bg-surface-2 hover:text-ink active:translate-y-px',
+  soft: 'bg-brand-50 text-brand-700 hover:bg-brand-100 active:translate-y-px',
+  danger: cn('bg-danger text-white [--btn-edge:var(--danger-edge)] hover:brightness-110', lift),
 };
 
 const sizes: Record<Size, string> = {
-  xs: 'h-7 px-2.5 text-xs rounded-lg',
-  sm: 'h-9 px-3 text-sm',
-  md: 'h-10 px-4 text-[0.9375rem]',
-  lg: 'h-12 px-6 text-base',
+  xs: 'h-7 px-2.5 text-xs rounded-lg [--lift:2px]',
+  sm: 'h-9 px-3.5 text-sm rounded-xl [--lift:3px]',
+  md: 'h-10 px-4 text-[0.9375rem] [--lift:4px]',
+  lg: 'h-12 px-6 text-base [--lift:5px]',
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -64,7 +68,7 @@ export function IconButton({ label, className, children, ...rest }: ButtonHTMLAt
       type="button"
       aria-label={label}
       title={label}
-      className={cn('inline-flex h-9 w-9 items-center justify-center rounded-xl text-ink-2 transition hover:bg-surface-2 hover:text-ink', className)}
+      className={cn('inline-flex h-9 w-9 items-center justify-center rounded-xl text-ink-2 transition hover:bg-surface-2 hover:text-brand active:translate-y-px', className)}
       {...rest}
     >
       {children}

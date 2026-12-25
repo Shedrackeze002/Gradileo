@@ -4,7 +4,7 @@ export function ProgressBar({ value, className, tone = 'brand', label }: { value
   const v = Math.max(0, Math.min(100, value));
   const c = { brand: 'bg-brand', good: 'bg-good', warn: 'bg-warn', bad: 'bg-bad' }[tone];
   return (
-    <div className={cn('h-2 w-full overflow-hidden rounded-full bg-surface-3', className)} role="progressbar" aria-valuenow={Math.round(v)} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
+    <div className={cn('h-3 w-full overflow-hidden rounded-full bg-surface-3', className)} role="progressbar" aria-valuenow={Math.round(v)} aria-valuemin={0} aria-valuemax={100} aria-label={label}>
       <div className={cn('h-full rounded-full transition-[width] duration-500', c)} style={{ width: `${v}%` }} />
     </div>
   );
