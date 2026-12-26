@@ -12,7 +12,7 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 /** The status Supabase answers with when it stops a worker for using up its time or memory. */
 const WORKER_STOPPED = 546;
 const REPEATABLE = new Set(['ai-agent']);
-export const STOPPED_MESSAGE = 'The server stopped this request because it ran too long. Please try again, or ask for less at once.';
+export const STOPPED_MESSAGE = 'The server stopped this request before it could finish. Please try again, or ask for less at once.';
 
 export async function callFunction<T>(functions: SupabaseClient['functions'], fn: string, body: Record<string, unknown>): Promise<T> {
   const status = (error: unknown) => (error as { context?: { status?: number } } | null)?.context?.status;
