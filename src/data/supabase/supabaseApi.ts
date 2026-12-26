@@ -7,6 +7,7 @@
  */
 import { createClient, type SupabaseClient, type RealtimeChannel } from '@supabase/supabase-js';
 import { allRows } from './pages.ts';
+import { callFunction } from './functions.ts';
 import { freshSeed } from '@engine/rng.ts';
 import { getCourse } from '@engine/curriculum/index.ts';
 import { isQuestionType, type StoredResponse } from '@engine/assemble.ts';
@@ -145,24 +146,8 @@ export class SupabaseApi implements DataApi {
     return this.profile;
   }
 
-  private async invoke<T>(fn: string, body: Record<string, unknown>): Promise<T> {
-    const { data, error } = await this.client.functions.invoke(fn, { body });
-    if (error) {
-      // Surface the function's JSON error message when available.
-      let message = error.message;
-      try {
-        const ctx = (error as { context?: Response }).context;
-        if (ctx && typeof ctx.json === 'function') {
-          const j = await ctx.json();
-          if (j?.error) message = j.error;
-        }
-      } catch {
-        /* keep default message */
-      }
-      throw new Error(message);
-    }
-    if (data && typeof data === 'object' && 'error' in (data as Record<string, unknown>)) throw new Error(String((data as { error: unknown }).error));
-    return data as T;
+  private invoke<T>(fn: string, body: Record<string, unknown>): Promise<T> {
+    return callFunction<T>(this.client.functions, fn, body);
   }
 
   // ------------------------------------------------------------------ auth

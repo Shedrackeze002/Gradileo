@@ -181,6 +181,12 @@ items ship or decisions change.
   Correct tabs with counts (and Needs grading while written answers wait for a mark), so the wrong
   answers can be reviewed on their own. Partly correct answers count as incorrect, and the question
   numbers stay as they were.
+- AI requests stopped part way (26 December 2026, the owner's report of "Edge Function returned a
+  non-2xx status code" while drafting a quiz): the free plan keeps an Edge Function worker for 150
+  seconds, shared between requests. Opening Draft with AI asked the `ai-agent` function for its
+  status, so a draft sent about a minute later ran out of time (status 546). Administrators' dialogs
+  no longer make that call, a stopped `ai-agent` call is repeated once on a fresh worker, and the
+  message is in plain words if it still fails.
 
 ## Next, in order
 
