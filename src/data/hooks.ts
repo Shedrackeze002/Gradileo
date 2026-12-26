@@ -71,7 +71,7 @@ export const useNotifications = (enabled = true) => useQuery({ queryKey: qk.noti
 export const useAnnouncements = (classId: string | undefined) => useQuery({ queryKey: qk.announcements(classId ?? ''), queryFn: () => api().listAnnouncements(classId!), enabled: !!classId });
 export const useInsights = (classId: string | undefined, studentId?: string | null) =>
   useQuery({ queryKey: qk.insights(classId ?? '', studentId), queryFn: () => api().listInsights(classId!, studentId), enabled: !!classId });
-export const useAiStatus = () => useQuery({ queryKey: qk.aiStatus, queryFn: () => api().aiStatus(), staleTime: 5 * 60_000 });
+export const useAiStatus = (enabled = true) => useQuery({ queryKey: qk.aiStatus, queryFn: () => api().aiStatus(), staleTime: 5 * 60_000, enabled });
 
 // ---------------------------------------------------------------- mutations
 

@@ -63,8 +63,10 @@ export function DraftWithAI({
   // Administrators, and teachers using their own AI key (billed to them), may ask for any number:
   // the draft is then made in rounds of MAX_DRAFT_QUESTIONS.
   const me = useMe();
-  const ownKey = !!useAiStatus().data?.own;
   const admin = me.platformAdmin && !me.disabled;
+  // Not asked for administrators, who do not need it: the question starts the ai-agent worker, which
+  // lives 150 seconds, so a draft sent to it a minute later would have too little time left.
+  const ownKey = !!useAiStatus(!admin).data?.own;
   const max = admin || ownKey ? MAX_ADMIN_DRAFT_QUESTIONS : MAX_DRAFT_QUESTIONS;
   const [busy, setBusy] = useState(false);
   const [made, setMade] = useState(0);
@@ -94,7 +96,7 @@ export function DraftWithAI({
       setBusy(false);
     }
   }
-  const label = !busy ? 'Draft with AI' : count > MAX_DRAFT_QUESTIONS ? `Drafting… ${made} of ${count}` : 'Drafting… (up to a minute)';
+  const label = !busy ? 'Draft with AI' : count > MAX_DRAFT_QUESTIONS ? `Drafting… ${made} of ${count}` : 'Drafting… (a minute or two)';
 
   return (
     <Modal
