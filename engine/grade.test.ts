@@ -372,6 +372,9 @@ describe('close answers', () => {
     expect(credit(custom(2.5, 0), '2.51')).toBe(0);
     expect(credit({ kind: 'text', accepted: ['$30^\\circ$', '30 degrees'] }, '30.2')).toBe(0);
     expect(credit({ kind: 'text', accepted: ['\\$4.50'] }, '4.52')).toBe(0);
+    // Courses mark money to the cent with this tolerance, whatever the label says ('Cost', '£').
+    expect(credit({ kind: 'numeric', value: 546.11, decimals: 2, tolerance: 0.011 }, '546.9')).toBe(0);
+    expect(credit({ kind: 'numeric', value: 546.11, decimals: 2, tolerance: 0.01 + 0.001 }, '546.9')).toBe(0);
     const item = (id: string, prompt: string, label?: string) => ({ id, skillId: 's', difficulty: 2 as const, prompt, parts: [{ answer: rounded, label }], hints: [], solution: [] });
     expect(gradeItem(item('g', 'A kite', '\\$'), ['48.8']).score).toBe(0);
     expect(gradeItem(item('custom:a:0', 'It costs \\$53.'), ['48.8']).score).toBe(0);

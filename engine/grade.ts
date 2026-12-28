@@ -71,6 +71,8 @@ const isClose = (got: number, want: number) => Math.abs(got - want) <= Math.abs(
  */
 function isRounded(spec: Extract<AnswerSpec, { kind: 'numeric' }>): boolean {
   if (spec.fraction || spec.tolerance === 0) return false;
+  // Two decimals within 0.011 is how the courses mark money to the cent (CLAUDE.md).
+  if (spec.decimals === 2 && Math.abs((spec.tolerance ?? 0) - 0.011) < 1e-9) return false;
   if (spec.decimals !== undefined) return spec.decimals >= 1;
   return spec.tolerance !== undefined && !Number.isInteger(spec.value);
 }
