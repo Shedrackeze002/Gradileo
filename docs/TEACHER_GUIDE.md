@@ -134,7 +134,8 @@ view. You see their working page by page above anything they typed.
 
 **The AI marks written responses when a student submits**, typed or drawn, hand-drawn graphs
 included. Its mark counts straight away and is labelled **marked by AI**, with a comment for the
-student. To change one, open the attempt, pick a score and press **Save grade**; your mark always
+student. When a question asks for a drawing and the student only describes it in words, the answer
+gets at most one mark less than full marks. To change one, open the attempt, pick a score and press **Save grade**; your mark always
 replaces the AI's. An answer the AI is not sure of, or cannot read, waits for you under
 **To grade**, and **Mark with AI** on an attempt has it mark older work that is still waiting.
 
