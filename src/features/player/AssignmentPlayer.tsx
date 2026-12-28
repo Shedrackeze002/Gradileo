@@ -19,6 +19,7 @@ import { useMe } from '@/features/auth/AuthProvider.tsx';
 import { FocusShell } from '@/components/layout/AppShell.tsx';
 import { Button, Confetti, Modal, PageSpinner, useToast } from '@/components/ui/index.ts';
 import { HintPanel, QuestionView, SolutionPanel } from '@/components/question/QuestionView.tsx';
+import { clearCalculator } from '@/components/question/Calculator.tsx';
 import { cn } from '@/lib/cn.ts';
 import { endExamMode, ExamMode } from './ExamMode.tsx';
 
@@ -105,6 +106,8 @@ function Player({ assignment, submission }: { assignment: NonNullable<ReturnType
   const examMode = !!assignment.settings.lockdown;
   const locked = examMode && isLocked(assignment.settings, integrity);
   const done = useRef(false);
+  // The calculator's history and memory belong to this attempt only.
+  useEffect(() => clearCalculator, []);
 
   // Exam mode: record an exit (a tab switch and leaving full screen at the same moment count once).
   const record = useCallback((kind: IntegrityEventKind) => {
@@ -360,6 +363,7 @@ function Player({ assignment, submission }: { assignment: NonNullable<ReturnType
             showAnswers={checked && !!resp.revealed}
             onEnter={() => (instant && !checked ? check() : undefined)}
             autoFocus
+            calculator={assignment.settings.calculator !== false}
           />
           <div className="mt-5 space-y-3">
             {assignment.settings.hints && !checked && !isManual && <HintPanel hints={item.hints} used={resp.hintsUsed} onReveal={() => update({ hintsUsed: resp.hintsUsed + 1 })} />}

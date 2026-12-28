@@ -491,7 +491,7 @@ export default function AssignmentBuilder() {
                 <Switch checked={d.settings.showSolutions} onChange={(showSolutions) => setSettings({ showSolutions })} label="Worked solutions" description="Show full solutions when feedback is released." />
                 <Switch checked={d.settings.retrySimilar} onChange={(retrySimilar) => setSettings({ retrySimilar })} label="Try a similar question" description="After a miss, students can try a fresh version (up to 3 times)." />
                 <Switch checked={!!d.content.shuffle} onChange={(shuffle) => setContent({ shuffle })} label="Shuffle question order" description="Each student sees the questions in a different order." />
-                <Switch checked={d.settings.calculator} onChange={(calculator) => setSettings({ calculator })} label="Calculator allowed" description="Shown to students on the start screen." />
+                <Switch checked={d.settings.calculator} onChange={(calculator) => setSettings({ calculator })} label="Calculator allowed" description="Puts a scientific calculator on questions that need one." />
                 {(d.type === 'quiz' || d.type === 'exam') && <ExamModeSettings settings={d.settings} setSettings={setSettings} />}
               </CardBody>
             </Card>
@@ -597,7 +597,7 @@ export default function AssignmentBuilder() {
         </aside>
       </div>
       {picker && <SkillPicker courseId={course.id} d={d} setContent={setContent} published={published} onClose={() => setPicker(false)} />}
-      {preview && <PreviewModal content={d.content} title={title} onClose={() => setPreview(false)} />}
+      {preview && <PreviewModal content={d.content} title={title} calculator={d.settings.calculator} onClose={() => setPreview(false)} />}
       {drafting && (
         <DraftWithAI
           classId={classId}
@@ -1172,7 +1172,7 @@ function StudentPicker({ d, set, roster, mastery }: { d: Draft; set: (p: Partial
 
 // ---------------------------------------------------------------- preview
 
-function PreviewModal({ content, title, onClose }: { content: AssignmentContent; title: string; onClose: () => void }) {
+function PreviewModal({ content, title, calculator, onClose }: { content: AssignmentContent; title: string; calculator: boolean; onClose: () => void }) {
   const [seed, setSeed] = useState(() => freshSeed());
   const [show, setShow] = useState(false);
   const [resp, setResp] = useState<Record<number, string[]>>({});
@@ -1227,6 +1227,7 @@ function PreviewModal({ content, title, onClose }: { content: AssignmentContent;
               onCanvasChange={(c) => setCanvases((x) => ({ ...x, [i]: c }))}
               locked={show}
               showAnswers={show}
+              calculator={calculator}
             />
           </div>
         ))}

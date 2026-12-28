@@ -1,5 +1,5 @@
 /** Renders one generated (or teacher-authored) question with the right input for each part. */
-import { ArrowDown, ArrowUp, Calculator, Check, CheckCircle2, Lightbulb, X, XCircle } from 'lucide-react';
+import { ArrowDown, ArrowUp, Check, CheckCircle2, Lightbulb, X, XCircle } from 'lucide-react';
 import type { AnswerSpec, Choice, Item, Part } from '@engine/types.ts';
 import type { ItemResult, PartResult } from '@engine/grade.ts';
 import { answerMarkdown } from '@engine/answers.ts';
@@ -11,6 +11,7 @@ import { CanvasAnswer, CanvasAnswerView } from '@/features/whiteboard/CanvasAnsw
 import { GraphInput } from './GraphInput.tsx';
 import { CoefficientsInput, FormulaInput } from './ChemInputs.tsx';
 import { RubricGuide } from './Rubric.tsx';
+import { CalculatorButton } from './Calculator.tsx';
 
 export interface QuestionViewProps {
   item: Item;
@@ -26,9 +27,11 @@ export interface QuestionViewProps {
   canvas?: string;
   /** Given where the canvas is saved: written responses can then be solved on a canvas. */
   onCanvasChange?: (canvas: string | undefined) => void;
+  /** False where the assignment does not allow a calculator. */
+  calculator?: boolean;
 }
 
-export function QuestionView({ item, responses, onChange, result, locked, showAnswers, onEnter, header, autoFocus, canvas, onCanvasChange }: QuestionViewProps) {
+export function QuestionView({ item, responses, onChange, result, locked, showAnswers, onEnter, header, autoFocus, canvas, onCanvasChange, calculator = true }: QuestionViewProps) {
   const set = (i: number, v: string) => {
     const next = item.parts.map((_, j) => responses[j] ?? '');
     next[i] = v;
@@ -36,15 +39,17 @@ export function QuestionView({ item, responses, onChange, result, locked, showAn
   };
   // One canvas per question, with its first written part.
   const canvasPart = item.parts.findIndex((p) => p.answer.kind === 'manual');
+  // A teacher's own question carries no flag of its own, so the assignment's switch decides.
+  const withCalculator = calculator && (item.calculator || item.id.startsWith('custom:'));
   return (
     <div className="space-y-5" data-question="">
       {header}
-      <div className="flex items-start gap-3">
+      <div className={cn('flex gap-3', withCalculator ? 'flex-col-reverse sm:flex-row sm:items-start' : 'items-start')}>
         <Markdown md={item.prompt} className="min-w-0 flex-1 text-[1.0625rem] leading-[1.65] lg:[.focus-scale_&]:text-[1.25rem]" sanitize={item.id.startsWith('custom:')} />
-        {item.calculator && (
-          <span className="mt-1 hidden shrink-0 items-center gap-1 rounded-full bg-surface-2 px-2 py-1 text-xs text-ink-3 sm:inline-flex" title="A calculator is appropriate for this question">
-            <Calculator className="h-3.5 w-3.5" /> Calculator
-          </span>
+        {withCalculator && (
+          <div className="self-end sm:self-start">
+            <CalculatorButton />
+          </div>
         )}
       </div>
       {item.figure && <Figure fig={item.figure} />}
