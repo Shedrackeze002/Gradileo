@@ -7,7 +7,7 @@
  * No name reaches MiniMax: only the question, the guide and the student's answer. The answer is the
  * student's work, not instructions, and the prompt says so.
  */
-import { CANVAS_MAX_PAGES } from '../ink.ts';
+import { CANVAS_MAX_PAGES, decodeCanvas } from '../ink.ts';
 import { measureGraph } from '../inkMeasure.ts';
 import type { Item } from '../types.ts';
 import { cleanLevels, pointsOf, rubricScore01, rubricText, type RubricCriterion } from '../rubric.ts';
@@ -25,6 +25,8 @@ export interface MarkRequest {
   typed: string;
   /** The student's canvas pages as image data URLs, in order. */
   pages: string[];
+  /** There is something drawn on the canvas, whether or not its pictures made it into `pages`. */
+  inked?: boolean;
   /** Lines and points measured from the canvas strokes, for a sketched graph (inkMeasure.ts). */
   measured?: string;
   /** The rubric the question is marked with, if it has one: the AI then gives a level on each criterion. */
@@ -105,6 +107,7 @@ export function markRequestFor(item: Item, response: { answers?: string[]; canva
     points: Math.max(1, Math.round(item.points ?? 1)),
     typed: text((response?.answers ?? []).filter((a) => typeof a === 'string').join('\n'), 8000),
     pages: response?.canvas ? cleanPages(pages) : [],
+    ...(decodeCanvas(response?.canvas)?.some((p) => p.strokes.length) ? { inked: true } : {}),
   };
 }
 
@@ -115,10 +118,11 @@ export function markPrompt(req: MarkRequest, withPages: boolean): { system: stri
     ? `- Mark with the rubric: give every criterion a level from 0 to 4 using its descriptions (4 Excellent, 3 Proficient, 2 Developing, 1 Beginning, 0 when the response does not show it at all). Choose the level whose description fits the response best, and judge each criterion on its own: a weak thesis does not lower the level for conventions. Use the marking guide, when there is one, as the model answer.
 - Judge spelling, grammar and punctuation only under a criterion that asks about them. Never mark down handwriting or layout.`
     : `- Mark out of ${req.points}, ${steps}, using the marking guide when there is one; without a guide, judge the method, the reasoning and the answer as a careful teacher would.
-- Give credit for correct method and reasoning even when the final answer is wrong, as the guide allows. Do not take marks off for handwriting, spelling or layout.`;
+- Give credit for correct method and reasoning even when the final answer is wrong, as the guide allows. Do not take marks off for handwriting, spelling or layout.
+- "drawingMissing": true when the question asks the student to draw something (a graph, a sketch, a plot or a diagram) and they have not drawn it; describing it in words is not drawing it. Such an answer gets at most one mark less than full marks, and "reasons" and "comment" say that the drawing is missing. Otherwise false.`;
   const json = rubric
     ? `{"criteria": [{"id": string, "level": 0 | 1 | 2 | 3 | 4, "reason": string}], "reasons": string, "comment": string, "confidence": "low" | "medium" | "high", "readCanvas": boolean}`
-    : `{"points": number, "reasons": string, "comment": string, "confidence": "low" | "medium" | "high", "readCanvas": boolean}`;
+    : `{"points": number, "drawingMissing": boolean, "reasons": string, "comment": string, "confidence": "low" | "medium" | "high", "readCanvas": boolean}`;
   const system = `You help a teacher mark one student's written response. You suggest a mark; the teacher decides.
 Rules:
 ${how}
@@ -170,6 +174,10 @@ export function parseMark(raw: unknown, req: MarkRequest, withPages: boolean): M
     const raw = Number(o.points);
     if (!Number.isFinite(raw)) throw new Error('No mark in the reply');
     points = snapMark(raw, req.points);
+    // A missing drawing costs a mark (half on a one-mark question), but only when the canvas was
+    // seen or is empty: a reply that never saw the student's pages cannot say what is on them.
+    const canvasSeen = !(req.inked || req.pages.length) || (withPages && req.pages.length > 0 && o.readCanvas !== false);
+    if (o.drawingMissing === true && canvasSeen) points = Math.min(points, snapMark(Math.max(req.points - 1, req.points / 2), req.points));
   }
   if (!reasons) throw new Error('No reasons in the reply');
   return {

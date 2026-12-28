@@ -54,6 +54,23 @@ describe('the reply', () => {
     expect(() => parseMark({ points: 1 }, request(), true)).toThrow(/No reasons/);
   });
 
+  it('takes a mark off when the drawing the question asks for is missing', () => {
+    const mark = (points: number, extra: Record<string, unknown>, req = request(), withPages = true) => parseMark({ points, reasons: 'x', ...extra }, req, withPages).points;
+    const typed = { ...request(), points: 3, pages: [] };
+    expect(mark(3, { drawingMissing: true }, typed, false)).toBe(2);
+    // Never a second deduction on an answer that already lost more than a mark, and none otherwise.
+    expect(mark(1.5, { drawingMissing: true }, typed, false)).toBe(1.5);
+    expect(mark(3, { drawingMissing: false }, typed, false)).toBe(3);
+    expect(mark(1, { drawingMissing: true }, { ...typed, points: 1 }, false)).toBe(0.5);
+    // A reply that did not see the canvas pages cannot say the drawing is missing.
+    const drawn = { ...typed, pages: ['data:image/png;base64,AAAA'] };
+    expect(mark(3, { drawingMissing: true }, drawn, false)).toBe(3);
+    expect(mark(3, { drawingMissing: true, readCanvas: false }, drawn, true)).toBe(3);
+    expect(mark(3, { drawingMissing: true, readCanvas: true }, drawn, true)).toBe(2);
+    // Something is drawn but its picture was never sent.
+    expect(mark(3, { drawingMissing: true }, { ...typed, inked: true }, false)).toBe(3);
+  });
+
   it('shows maths in a comment as plain text and leaves money alone', () => {
     const comment = (c: string) => parseMark({ points: 1, reasons: 'x', comment: c }, request(), true).comment;
     expect(comment('Check $b$ in the $y$-intercept, so $y = x + 3$.')).toBe('Check b in the y-intercept, so y = x + 3.');
