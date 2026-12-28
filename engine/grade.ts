@@ -58,14 +58,37 @@ const some = (credit: number, message?: string): PartResult => (credit > 0 ? { c
 const listCredit = (right: number, wrong: number, wanted: number) => (wanted > 0 ? Math.max(0, right - wrong) / wanted : 0);
 const invalid = (message: string): PartResult => ({ correct: false, invalid: true, message });
 
+/** A wrong but close answer to a rounded value earns this share of the marks. */
+export const CLOSE_CREDIT = 0.5;
+/** "Close" is within this share of the correct value: 48.8 for 48.4, not 192.2 for 195.2. */
+export const CLOSE_WITHIN = 0.01;
+const CLOSE_MESSAGE = 'Close, so this earns half marks. Check your rounding and your calculation.';
+const isClose = (got: number, want: number) => Math.abs(got - want) <= Math.abs(want) * CLOSE_WITHIN + 1e-12;
+
+/**
+ * Whether a numeric answer is a rounded value, where a near miss is likely a slip in rounding or on
+ * the calculator. Whole numbers (101 for 100), fractions and exact forms are marked all or nothing.
+ */
+function isRounded(spec: Extract<AnswerSpec, { kind: 'numeric' }>): boolean {
+  if (spec.fraction || spec.tolerance === 0) return false;
+  if (spec.decimals !== undefined) return spec.decimals >= 1;
+  return spec.tolerance !== undefined && !Number.isInteger(spec.value);
+}
+
+/** Money is marked to the cent. A generated part says so in its label, a teacher's question in its prompt. */
+function isMoney(item: Item, part: Item['parts'][number]): boolean {
+  const dollar = /\\\$|dollar/i;
+  return dollar.test(`${part.label ?? ''} ${part.suffix ?? ''}`) || (item.id.startsWith('custom:') && dollar.test(item.prompt));
+}
+
 export function gradeItem(item: Item, responses: string[]): ItemResult {
-  const parts = item.parts.map((p, i) => gradePart(p.answer, responses[i] ?? ''));
+  const parts = item.parts.map((p, i) => gradePart(p.answer, responses[i] ?? '', { money: isMoney(item, p) }));
   const nCorrect = parts.filter((p) => p.correct).length;
   const earned = parts.reduce((sum, p) => sum + (p.correct ? 1 : Math.max(0, Math.min(1, p.credit ?? 0))), 0);
   return { correct: nCorrect === parts.length, score: parts.length ? earned / parts.length : 0, parts };
 }
 
-export function gradePart(spec: AnswerSpec, raw: string): PartResult {
+export function gradePart(spec: AnswerSpec, raw: string, { money = false }: { money?: boolean } = {}): PartResult {
   const response = (raw ?? '').trim();
   try {
     switch (spec.kind) {
@@ -103,10 +126,10 @@ export function gradePart(spec: AnswerSpec, raw: string): PartResult {
         if (spec.accepted.some((a) => sameSlopeIntercept(a, response))) return ok();
         // A number or a point kept as text, as Draft with AI and teachers write them ("(2, 2)"),
         // is compared as maths: "2,2", "( 2 , 2 )", "(4/2, 2.0)" and "(−8, 6)" all match.
-        return gradeMathText(spec.accepted, response);
+        return gradeMathText(spec.accepted, response, money);
       }
       case 'numeric':
-        return gradeNumeric(spec, response);
+        return gradeNumeric(spec, response, money);
       case 'numbers':
         return gradeNumbers(spec, response);
       case 'expression':
@@ -223,7 +246,7 @@ function isPlainNumber(n: Node): boolean {
   return false;
 }
 
-function gradeNumeric(spec: Extract<AnswerSpec, { kind: 'numeric' }>, response: string): PartResult {
+function gradeNumeric(spec: Extract<AnswerSpec, { kind: 'numeric' }>, response: string, money = false): PartResult {
   if (!response) return invalid('Enter an answer.');
   // "x = 30", "θ = 30°" and "≈ 30" name the answer before giving it.
   const value = response.trim().replace(ASSIGNED, '');
@@ -237,7 +260,10 @@ function gradeNumeric(spec: Extract<AnswerSpec, { kind: 'numeric' }>, response: 
   const allowExpr = spec.allowExpression ?? spec.decimals === undefined;
   const parsed = parseNumber(value, allowExpr, spec.allowFunctions, spec.scientific);
   if (!parsed) return invalid('Enter an answer.');
-  if (!numericMatches(spec, parsed.value)) return no();
+  if (!numericMatches(spec, parsed.value)) {
+    const close = !money && isRounded(spec) && isClose(parsed.value, spec.value);
+    return close ? some(CLOSE_CREDIT, CLOSE_MESSAGE) : no();
+  }
   const issue = spec.fraction ? fractionIssue(value, spec.fraction) : spec.asDecimal && value.includes('/') ? 'Write your answer as a decimal.' : null;
   return issue ? no(issue) : ok();
 }
@@ -898,7 +924,7 @@ function sameSlopeIntercept(key: string, response: string): boolean {
   return !!want && !!got && sameLine(want, got);
 }
 
-function gradeMathText(accepted: string[], response: string): PartResult {
+function gradeMathText(accepted: string[], response: string, money: boolean): PartResult {
   const got = mathTextValues(response, false);
   const near = (a: number, b: number) => approxEqual(a, b, 1e-9, 1e-9);
   let swapped = false;
@@ -913,10 +939,16 @@ function gradeMathText(accepted: string[], response: string): PartResult {
       if (near(want.point[0], got.point[1]) && near(want.point[1], got.point[0])) swapped = true;
       else if (okX) half ??= some(0.5, 'The x-coordinate is right; check the y-coordinate.');
       else if (okY) half ??= some(0.5, 'The y-coordinate is right; check the x-coordinate.');
-    } else if (want.number !== null && got.number !== null && near(want.number, got.number)) {
+    } else if (want.number !== null && got.number !== null) {
       // A key with a unit takes that unit or none, never one it cannot read ("12 gallons" for metres).
-      if (!want.unit || (got.unit ? sameUnit(want.unit, got.unit) : !got.words)) return ok();
-      wrongUnit = true;
+      const unitFits = !want.unit || (got.unit ? sameUnit(want.unit, got.unit) : !got.words);
+      if (near(want.number, got.number)) {
+        if (unitFits) return ok();
+        wrongUnit = true;
+      } else if (unitFits && !money && want.unit !== '$' && /\d\.\d/.test(a) && isClose(got.number, want.number)) {
+        // A key written with decimals ("26.6°") is a rounded value, like a rounded numeric answer.
+        half ??= some(CLOSE_CREDIT, CLOSE_MESSAGE);
+      }
     }
   }
   if (swapped) return no('Check the order: (x, y).');

@@ -347,6 +347,38 @@ describe('degrees, units and symbols', () => {
   });
 });
 
+describe('close answers', () => {
+  const rounded = { kind: 'numeric' as const, value: 53 * Math.sin((66 * Math.PI) / 180), decimals: 1 };
+  const custom = (value: number, tolerance: number) => ({ kind: 'numeric' as const, value, tolerance, allowExpression: true });
+  const credit = (spec: Parameters<typeof gradePart>[0], r: string) => {
+    const g = gradePart(spec, r);
+    return g.correct ? 1 : (g.credit ?? 0);
+  };
+
+  it('earn half marks within 1% of a rounded value', () => {
+    expect(credit(rounded, '48.4')).toBe(1);
+    expect(gradePart(rounded, '48.8')).toMatchObject({ correct: false, credit: 0.5, message: expect.stringMatching(/half marks/) });
+    expect(credit(rounded, '49')).toBe(0);
+    expect(credit({ kind: 'numeric', value: 195.2236, decimals: 1 }, '192.2')).toBe(0);
+    expect(credit(custom(26.6, 0.05), '26.5')).toBe(0.5);
+    expect(credit({ kind: 'text', accepted: ['26.6°', '26.6 degrees'] }, '26.5')).toBe(0.5);
+    expect(credit({ kind: 'text', accepted: ['26.6°'] }, '26.5 m')).toBe(0);
+  });
+
+  it('are all or nothing for whole numbers, exact values and money', () => {
+    expect(credit(custom(100, 1e-6), '101')).toBe(0);
+    expect(credit({ kind: 'numeric', value: 100, decimals: 0 }, '101')).toBe(0);
+    expect(credit({ kind: 'numeric', value: 5 / 12 }, '0.418')).toBe(0);
+    expect(credit(custom(2.5, 0), '2.51')).toBe(0);
+    expect(credit({ kind: 'text', accepted: ['$30^\\circ$', '30 degrees'] }, '30.2')).toBe(0);
+    expect(credit({ kind: 'text', accepted: ['\\$4.50'] }, '4.52')).toBe(0);
+    const item = (id: string, prompt: string, label?: string) => ({ id, skillId: 's', difficulty: 2 as const, prompt, parts: [{ answer: rounded, label }], hints: [], solution: [] });
+    expect(gradeItem(item('g', 'A kite', '\\$'), ['48.8']).score).toBe(0);
+    expect(gradeItem(item('custom:a:0', 'It costs \\$53.'), ['48.8']).score).toBe(0);
+    expect(gradeItem(item('g', 'A kite', '$h =$'), ['48.8']).score).toBe(0.5);
+  });
+});
+
 describe('partial marks', () => {
   const score = (answer: Parameters<typeof gradePart>[0], r: string) => gradeItem({ id: 'q', skillId: 's', difficulty: 2, prompt: '', parts: [{ answer }], hints: [], solution: [] }, [r]).score;
 
