@@ -272,14 +272,113 @@ describe('points and numbers kept as text', () => {
     expect(gradePart({ kind: 'text', accepted: ['(-8, 6)'] }, '(6, -8)').message).toMatch(/order/);
   });
 
-  it('compare a single number as a number, and leave words and units alone', () => {
+  it('compare a single number as a number, and leave words alone', () => {
     expect(right(['0.5'], '1/2')).toBe(true);
     expect(right(['1,000'], '1000')).toBe(true);
     expect(right(['1,000'], '1, 0')).toBe(false);
-    expect(right(['5 km'], '5')).toBe(false);
+    // A unit in the key may be left off, as on a number question, but not swapped for another.
+    expect(right(['5 km'], '5')).toBe(true);
+    expect(right(['5 km'], '5 m')).toBe(false);
+    expect(right(['4 thousand'], '4')).toBe(false);
+    expect(right(['5m'], '5')).toBe(false); // may be algebra
     expect(right(['x = 2'], '2')).toBe(false);
     expect(right(['hypotenuse'], 'hypotenuse ')).toBe(true);
     expect(right(['hypotenuse'], '2')).toBe(false);
+  });
+});
+
+describe('degrees, units and symbols', () => {
+  const right = (accepted: string[], r: string) => gradePart({ kind: 'text', accepted }, r).correct;
+
+  it('accept a bare number when the key writes the angle with a degree sign or word', () => {
+    // The key Draft with AI wrote for "Give the angle in degrees", which marked "30" wrong.
+    const key = ['$30^\\circ$', '30 degrees'];
+    for (const r of ['30', '30 ', '30°', '30 °', '30º', '30 deg', '30 degrees', '30 degree', 'θ = 30°', 'x=30']) expect(right(key, r), r).toBe(true);
+    for (const k of ['$30^{\\circ}$', '30^\\circ', '30º', '30 deg', '$30$ degrees', 'θ = 30°']) expect(right([k], '30'), k).toBe(true);
+    for (const r of ['31', '30 m', '30 rad', '60']) expect(right(key, r), r).toBe(false);
+    expect(gradePart({ kind: 'text', accepted: key }, '30 cm').message).toMatch(/unit/);
+  });
+
+  it('accept a bare number when the key carries another unit or a LaTeX sign', () => {
+    for (const k of ['12 m', '$12$ m', '$12\\text{ m}$', '$12\\,\\text{cm}$', '12cm', '12 metres', '12 cm²', '12 cm^2', '12 square units', '12 kg', '12 m/s', '12 km/h', '12 °C', '12 years', '$12\\%$', '\\$12']) {
+      expect(right([k], '12'), k).toBe(true);
+      expect(right([k], '13'), k).toBe(false);
+    }
+    expect(right(['12 m'], '12m')).toBe(true);
+    expect(right(['12 square metres'], '12 m^2')).toBe(true);
+    expect(right(['12 m²'], '12 m')).toBe(false);
+    expect(right(['$5\\sqrt{3}$ m'], '5√3')).toBe(true);
+    expect(right(['$1{,}000$'], '1000')).toBe(true);
+    expect(right(['$2\\frac{1}{4}$'], '9/4')).toBe(true);
+    expect(right(['$2\\frac{1}{4}$'], '21/4')).toBe(false);
+  });
+
+  it('refuse a unit the key does not have, known or not', () => {
+    for (const r of ['12 gallons', '12 cups', '12 apples', '12/kg', '12 K', '12 feet squared']) expect(right(['12 m'], r), r).toBe(false);
+    expect(right(['\\$12'], '12 kg')).toBe(false);
+    expect(right(['298 K'], '298')).toBe(true);
+    expect(right(['0.5 M'], '0.5 mol/L')).toBe(true);
+    expect(right(['(2, 3)'], 'x = 2, 3')).toBe(false);
+  });
+
+  it('ignore spacing and how a symbol was typed, but not the form', () => {
+    expect(right(['$x^{2} + 1$'], 'x^2+1')).toBe(true);
+    for (const r of ['y = 2.25x + 1', 'y = (9/4)x + 1']) expect(right(['$y = 2\\frac{1}{4}x + 1$'], r), r).toBe(true);
+    expect(right(['y = 3x - 1'], 'y=3x−1')).toBe(true);
+    expect(right(['y = 3x - 1'], 'y = -1 + 3x')).toBe(true);
+    expect(right(['y = 3x - 1'], 'y = 3x + 1')).toBe(false);
+    expect(right(['y = 2x + 2'], 'y = 2(x + 1)')).toBe(false);
+    const line = ['y = -0.5x + 2.5', 'y = -\\frac{1}{2}x + \\frac{5}{2}', '2y = -x + 5'];
+    for (const r of ['y = -1/2x + 5/2', 'y = -(1/2)x + 5/2', 'y=2.5-x/2', '2y=-x+5']) expect(right(line, r), r).toBe(true);
+    expect(right(line, 'y = -(x - 5)/2')).toBe(false);
+    expect(right(['y = 3x - 1'], 'y = 2x + x - 1')).toBe(false);
+    expect(right(line, 'x + 2y - 5 = 0')).toBe(false);
+    expect(right(['[0, 10]'], '[0,10]')).toBe(true);
+    expect(right(['[0, 10]'], '(0,10)')).toBe(false);
+    expect(right(['x ≤ 3'], 'x<=3')).toBe(true);
+    expect(right(['x = 5'], 'x=5')).toBe(true);
+    expect(right(['1 1/6'], '11/6')).toBe(false);
+  });
+
+  it('read a named or signed answer on a number question', () => {
+    const angle = { kind: 'numeric' as const, value: 30 };
+    for (const r of ['30º', '30^\\circ', '30degree', 'θ = 30°', 'x = 30', 'angle = 30', '≈ 30', '30 metres']) expect(gradePart(angle, r).correct, r).toBe(true);
+    expect(gradePart(angle, 'x = 31').correct).toBe(false);
+  });
+});
+
+describe('close answers', () => {
+  const rounded = { kind: 'numeric' as const, value: 53 * Math.sin((66 * Math.PI) / 180), decimals: 1 };
+  const custom = (value: number, tolerance: number) => ({ kind: 'numeric' as const, value, tolerance, allowExpression: true });
+  const credit = (spec: Parameters<typeof gradePart>[0], r: string) => {
+    const g = gradePart(spec, r);
+    return g.correct ? 1 : (g.credit ?? 0);
+  };
+
+  it('earn half marks within 1% of a rounded value', () => {
+    expect(credit(rounded, '48.4')).toBe(1);
+    expect(gradePart(rounded, '48.8')).toMatchObject({ correct: false, credit: 0.5, message: expect.stringMatching(/half marks/) });
+    expect(credit(rounded, '49')).toBe(0);
+    expect(credit({ kind: 'numeric', value: 195.2236, decimals: 1 }, '192.2')).toBe(0);
+    expect(credit(custom(26.6, 0.05), '26.5')).toBe(0.5);
+    expect(credit({ kind: 'text', accepted: ['26.6°', '26.6 degrees'] }, '26.5')).toBe(0.5);
+    expect(credit({ kind: 'text', accepted: ['26.6°'] }, '26.5 m')).toBe(0);
+  });
+
+  it('are all or nothing for whole numbers, exact values and money', () => {
+    expect(credit(custom(100, 1e-6), '101')).toBe(0);
+    expect(credit({ kind: 'numeric', value: 100, decimals: 0 }, '101')).toBe(0);
+    expect(credit({ kind: 'numeric', value: 5 / 12 }, '0.418')).toBe(0);
+    expect(credit(custom(2.5, 0), '2.51')).toBe(0);
+    expect(credit({ kind: 'text', accepted: ['$30^\\circ$', '30 degrees'] }, '30.2')).toBe(0);
+    expect(credit({ kind: 'text', accepted: ['\\$4.50'] }, '4.52')).toBe(0);
+    // Courses mark money to the cent with this tolerance, whatever the label says ('Cost', '£').
+    expect(credit({ kind: 'numeric', value: 546.11, decimals: 2, tolerance: 0.011 }, '546.9')).toBe(0);
+    expect(credit({ kind: 'numeric', value: 546.11, decimals: 2, tolerance: 0.01 + 0.001 }, '546.9')).toBe(0);
+    const item = (id: string, prompt: string, label?: string) => ({ id, skillId: 's', difficulty: 2 as const, prompt, parts: [{ answer: rounded, label }], hints: [], solution: [] });
+    expect(gradeItem(item('g', 'A kite', '\\$'), ['48.8']).score).toBe(0);
+    expect(gradeItem(item('custom:a:0', 'It costs \\$53.'), ['48.8']).score).toBe(0);
+    expect(gradeItem(item('g', 'A kite', '$h =$'), ['48.8']).score).toBe(0.5);
   });
 });
 

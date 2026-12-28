@@ -58,14 +58,39 @@ const some = (credit: number, message?: string): PartResult => (credit > 0 ? { c
 const listCredit = (right: number, wrong: number, wanted: number) => (wanted > 0 ? Math.max(0, right - wrong) / wanted : 0);
 const invalid = (message: string): PartResult => ({ correct: false, invalid: true, message });
 
+/** A wrong but close answer to a rounded value earns this share of the marks. */
+export const CLOSE_CREDIT = 0.5;
+/** "Close" is within this share of the correct value: 48.8 for 48.4, not 192.2 for 195.2. */
+export const CLOSE_WITHIN = 0.01;
+const CLOSE_MESSAGE = 'Close, so this earns half marks. Check your rounding and your calculation.';
+const isClose = (got: number, want: number) => Math.abs(got - want) <= Math.abs(want) * CLOSE_WITHIN + 1e-12;
+
+/**
+ * Whether a numeric answer is a rounded value, where a near miss is likely a slip in rounding or on
+ * the calculator. Whole numbers (101 for 100), fractions and exact forms are marked all or nothing.
+ */
+function isRounded(spec: Extract<AnswerSpec, { kind: 'numeric' }>): boolean {
+  if (spec.fraction || spec.tolerance === 0) return false;
+  // Two decimals within 0.011 is how the courses mark money to the cent (CLAUDE.md).
+  if (spec.decimals === 2 && Math.abs((spec.tolerance ?? 0) - 0.011) < 1e-9) return false;
+  if (spec.decimals !== undefined) return spec.decimals >= 1;
+  return spec.tolerance !== undefined && !Number.isInteger(spec.value);
+}
+
+/** Money is marked to the cent. A generated part says so in its label, a teacher's question in its prompt. */
+function isMoney(item: Item, part: Item['parts'][number]): boolean {
+  const dollar = /\\\$|dollar/i;
+  return dollar.test(`${part.label ?? ''} ${part.suffix ?? ''}`) || (item.id.startsWith('custom:') && dollar.test(item.prompt));
+}
+
 export function gradeItem(item: Item, responses: string[]): ItemResult {
-  const parts = item.parts.map((p, i) => gradePart(p.answer, responses[i] ?? ''));
+  const parts = item.parts.map((p, i) => gradePart(p.answer, responses[i] ?? '', { money: isMoney(item, p) }));
   const nCorrect = parts.filter((p) => p.correct).length;
   const earned = parts.reduce((sum, p) => sum + (p.correct ? 1 : Math.max(0, Math.min(1, p.credit ?? 0))), 0);
   return { correct: nCorrect === parts.length, score: parts.length ? earned / parts.length : 0, parts };
 }
 
-export function gradePart(spec: AnswerSpec, raw: string): PartResult {
+export function gradePart(spec: AnswerSpec, raw: string, { money = false }: { money?: boolean } = {}): PartResult {
   const response = (raw ?? '').trim();
   try {
     switch (spec.kind) {
@@ -97,12 +122,16 @@ export function gradePart(spec: AnswerSpec, raw: string): PartResult {
           return spec.caseSensitive ? t : t.toLowerCase();
         };
         if (spec.accepted.some((a) => norm(a) === norm(response))) return ok();
+        // Maths typed with other spacing or symbols: "y=3x−1" for "y = 3x - 1", "[0,10]" for "[0, 10]".
+        const typed = symbolsOnly(norm(response));
+        if (typed !== null && spec.accepted.some((a) => symbolsOnly(norm(a)) === typed)) return ok();
+        if (spec.accepted.some((a) => sameSlopeIntercept(a, response))) return ok();
         // A number or a point kept as text, as Draft with AI and teachers write them ("(2, 2)"),
         // is compared as maths: "2,2", "( 2 , 2 )", "(4/2, 2.0)" and "(−8, 6)" all match.
-        return gradeMathText(spec.accepted, response);
+        return gradeMathText(spec.accepted, response, money);
       }
       case 'numeric':
-        return gradeNumeric(spec, response);
+        return gradeNumeric(spec, response, money);
       case 'numbers':
         return gradeNumbers(spec, response);
       case 'expression':
@@ -134,6 +163,8 @@ export function gradePart(spec: AnswerSpec, raw: string): PartResult {
 // Numeric
 // ---------------------------------------------------------------------------
 
+/** A name or sign a student may put before a number: "x = ", "θ = ", "angle = ", "≈". */
+const ASSIGNED = /^\s*(?:(?:[a-z]|θ|theta|angle)\s*[=≈]|[=≈])\s*/i;
 const MIXED = /^(-?)\s*(\d+)\s+(\d+)\s*\/\s*(\d+)$/;
 const GROUPED = /^-?\d{1,3}(,\d{3})+(\.\d+)?$/;
 /** Digits grouped by spaces, the SI and Canadian style: 250 000 or 1 250 000.5. */
@@ -143,13 +174,16 @@ const SPACED = /^-?\d{1,3}([ \u00a0\u2009\u202f]\d{3})+(\.\d+)?$/;
 function stripUnits(s: string): string {
   // A unit is never the end of a longer word: the "in" of "min" is not inches.
   return s
+    // The degree sign as some keyboards type it, and as LaTeX.
+    .replace(/[º˚]/g, '°')
+    .replace(/\^\s*\{?\s*\\circ\s*\}?/g, '°')
     .replace(/\s*(?<![a-z])(km\/h|kph|mph|m\/s|km\/l|l\/100\s*km|mpg)\s*$/i, '')
     // Chemistry: pressure, amount, concentration and molar mass units, and kelvins ("298 K").
     .replace(/\s*(?<![a-z])(kpa|atm|mm\s*hg|mol\/l|g\/mol|mol)\s*$/i, '')
     .replace(/(\d)\s*K$/, '$1')
     // A rate written with a slash ("2.50/kg", "18/h"); never maths such as 1/pi.
     .replace(/(\d)\s*\/\s*(?!(?:pi|sqrt|root|cbrt)\b)[a-z]+\s*$/i, '$1')
-    .replace(/\s*(?<![a-z])(cm|mm|km|m|in|inches|inch|ft|feet|foot|yd|yards|yard|mi|miles|mile|degrees|deg|°|units?)(\^?[23²³])?\s*$/i, '')
+    .replace(/\s*(?<![a-z])(cm|mm|km|m|in|inches|inch|ft|feet|foot|yd|yards|yard|mi|miles|mile|metres?|meters?|degrees?|deg|°|units?)(\^?[23²³])?\s*$/i, '')
     .replace(/\s*(?<![a-z])(kg|mg|g|ml|l|litres?|liters?|lbs?|pounds?|oz|fl\.?\s*oz|gal|gallons?|qt|quarts?|pt|pints?|cups?|tons?|tonnes?|°\s*[cf]|percent|%|h|hrs?|hours?|mins?|minutes?|dollars?)\s*$/i, '')
     .replace(/°$/, '')
     // A word naming what was counted ("48 tiles", "3 cans of paint"), but not maths such as "3 pi".
@@ -214,9 +248,11 @@ function isPlainNumber(n: Node): boolean {
   return false;
 }
 
-function gradeNumeric(spec: Extract<AnswerSpec, { kind: 'numeric' }>, response: string): PartResult {
+function gradeNumeric(spec: Extract<AnswerSpec, { kind: 'numeric' }>, response: string, money = false): PartResult {
   if (!response) return invalid('Enter an answer.');
-  const r = response.trim().toLowerCase();
+  // "x = 30", "θ = 30°" and "≈ 30" name the answer before giving it.
+  const value = response.trim().replace(ASSIGNED, '');
+  const r = value.toLowerCase();
   if (spec.undefinedValue) {
     return ['undefined', 'undef', 'und', 'none', 'no slope', 'dne'].includes(r)
       ? ok()
@@ -224,11 +260,13 @@ function gradeNumeric(spec: Extract<AnswerSpec, { kind: 'numeric' }>, response: 
   }
   if (['undefined', 'undef', 'und', 'dne'].includes(r)) return no();
   const allowExpr = spec.allowExpression ?? spec.decimals === undefined;
-  const parsed = parseNumber(response, allowExpr, spec.allowFunctions, spec.scientific);
+  const parsed = parseNumber(value, allowExpr, spec.allowFunctions, spec.scientific);
   if (!parsed) return invalid('Enter an answer.');
-  const v = parsed.value;
-  if (!numericMatches(spec, v)) return no();
-  const issue = spec.fraction ? fractionIssue(response, spec.fraction) : spec.asDecimal && response.includes('/') ? 'Write your answer as a decimal.' : null;
+  if (!numericMatches(spec, parsed.value)) {
+    const close = !money && isRounded(spec) && isClose(parsed.value, spec.value);
+    return close ? some(CLOSE_CREDIT, CLOSE_MESSAGE) : no();
+  }
+  const issue = spec.fraction ? fractionIssue(value, spec.fraction) : spec.asDecimal && value.includes('/') ? 'Write your answer as a decimal.' : null;
   return issue ? no(issue) : ok();
 }
 
@@ -723,15 +761,24 @@ function gradePoint(spec: Extract<AnswerSpec, { kind: 'point' }>, response: stri
 
 /**
  * A text answer read as maths, for an answer key kept as text: `point` when it reads as two
- * coordinates ("(2, -3)", "2,-3", "2; -3", never an interval such as "[0, 10]"), `number` when it reads as one value ("0.5", "1/2",
- * "1,000"). Either is null when it does not read that way. With `strict`, letters other than sqrt
- * and pi are refused, so an answer key such as "5 km" or "x = 2" is still matched only as written.
+ * coordinates ("(2, -3)", "2,-3", "2; -3", never an interval such as "[0, 10]"), `number` when it
+ * reads as one value ("0.5", "1/2", "1,000", "30°", "$12$ m"). Either is null when it does not read
+ * that way. `unit` is the unit written after the number. With `strict`, for an answer key, other
+ * letters are refused, so a key such as "x = 2" or "4 thousand" is still matched only as written.
  */
-export function mathTextValues(raw: string, strict: boolean): { point: [number, number] | null; number: number | null } {
-  const none = { point: null, number: null };
-  const s = normalizeInput(plainLatex(raw.replace(/\$/g, ''))).trim();
+export function mathTextValues(raw: string, strict: boolean): { point: [number, number] | null; number: number | null; unit: string | null; words: boolean } {
+  const none = { point: null, number: null, unit: null, words: false };
+  // A key may name an angle ("θ = 30°"); "x = 2" stays as written, as it may be an equation.
+  const plain = plainLatex(raw).replace(/[º˚]/g, '°').trim();
+  let unnamed = plain.replace(strict ? NAMED_ANGLE : ASSIGNED, '');
+  // "x = 2, 3" gives two values of x, not the point (2, 3).
+  if (unnamed !== plain && splitPoint(normalizeInput(unnamed)) && !GROUPED.test(unnamed)) unnamed = plain;
+  const measured = trailingUnit(unnamed, !strict);
+  const s = normalizeInput(measured?.rest ?? unnamed).trim();
   if (!s) return none;
-  if (strict && /[a-z]/i.test(s.replace(/sqrt|pi/gi, ''))) return none;
+  // Letters left once the unit is read: a unit or word that is not in the table.
+  const words = /[a-z]/i.test(s.replace(/sqrt|cbrt|pi/gi, ''));
+  if (strict && words) return none;
   const read = (x: string) => {
     try {
       return parseNumber(x, true)?.value ?? null;
@@ -745,20 +792,145 @@ export function mathTextValues(raw: string, strict: boolean): { point: [number, 
   const y = parts ? read(parts[1]) : null;
   const point: [number, number] | null = x !== null && y !== null ? [x, y] : null;
   // "1,000" is a number in an answer key, though a student's "2,200" may be the point (2, 200).
-  return { point: strict && GROUPED.test(s) ? null : point, number: read(s) };
+  return { point: strict && GROUPED.test(s) ? null : point, number: read(s), unit: measured?.unit ?? (strict && raw.includes('\\$') ? '$' : null), words };
 }
 
-/** Simple LaTeX an answer key may hold: \\frac{1}{2}, \\sqrt{3}, \\pi, \\left( \\right). */
+const NAMED_ANGLE = /^\s*(?:(?:θ|theta|angle)\s*[=≈]|[=≈])\s*/i;
+
+/** Each unit, and the spellings read as that unit. */
+const UNITS: Array<[string, string]> = [
+  ['°C', 'degrees?\\s*celsius|°\\s*c'],
+  ['°F', 'degrees?\\s*fahrenheit|°\\s*f'],
+  ['deg', '°|degrees?|deg'],
+  ['rad', 'radians?|rad'],
+  ['%', '%|percent'],
+  ['$', 'dollars?'],
+  ['km/h', 'km\\/h|kph'],
+  ['mph', 'mph'],
+  ['m/s', 'm\\/s'],
+  ['g/mol', 'g\\/mol'],
+  ['mol/L', 'mol\\/l'],
+  ['mol', 'mol'],
+  ['K', 'k|kelvins?'],
+  ['kPa', 'kpa'],
+  ['atm', 'atm'],
+  ['mm', 'mm|millimet(?:re|er)s?'],
+  ['cm', 'cm|centimet(?:re|er)s?'],
+  ['km', 'km|kilomet(?:re|er)s?'],
+  ['m', 'm|met(?:re|er)s?'],
+  ['in', 'in|inch(?:es)?'],
+  ['ft', 'ft|feet|foot'],
+  ['yd', 'yd|yards?'],
+  ['mi', 'mi|miles?'],
+  ['kg', 'kg'],
+  ['mg', 'mg'],
+  ['g', 'g|grams?'],
+  ['t', 'tons?|tonnes?'],
+  ['lb', 'lbs?|pounds?'],
+  ['mL', 'ml|millilit(?:re|er)s?'],
+  ['L', 'l|lit(?:re|er)s?'],
+  ['h', 'h|hrs?|hours?'],
+  ['min', 'mins?|minutes?'],
+  ['s', 's|secs?|seconds?'],
+  ['year', 'years?'],
+  ['unit', 'units?'],
+];
+const UNIT_AT_END = new RegExp(`(\\d|\\)|π|\\bpi)(\\s*)(?<![a-z])(?:(square|sq\\.?|cubic)\\s+)?(${UNITS.map(([, spellings]) => spellings).join('|')})(\\s*(?:\\^\\s*[23]|[²³]))?\\s*\\.?\\s*$`, 'i');
+
+/**
+ * The unit written after a number, and the text without it. One letter straight after a number may
+ * be algebra ("5m"), so it counts as a unit only when `glued` (a student's answer) or spaced.
+ */
+function trailingUnit(s: string, glued: boolean): { rest: string; unit: string } | null {
+  const m = UNIT_AT_END.exec(s);
+  if (!m) return null;
+  const [, last, space, shape, written, power] = m;
+  if (!glued && !space && written.length === 1 && written !== '°' && written !== '%') return null;
+  // A capital M is molar (or a metre typed large); a small k is a thousand, not kelvins.
+  if (written === 'k') return null;
+  const name = written === 'M' ? 'M' : UNITS.find(([, spellings]) => new RegExp(`^(?:${spellings})$`, 'i').test(written))![0];
+  const exponent = shape ? (/^c/i.test(shape) ? '3' : '2') : power ? (/[3³]/.test(power) ? '3' : '2') : '';
+  return { rest: s.slice(0, m.index + last.length), unit: name + exponent };
+}
+
+/** The same unit, a plain degree sign for a temperature, or M for mol/L. */
+function sameUnit(a: string, b: string): boolean {
+  const reads = (x: string, y: string) => (x === 'deg' && /^°[CF]$/.test(y)) || (x === 'M' && (y === 'mol/L' || y === 'm'));
+  return a === b || reads(a, b) || reads(b, a);
+}
+
+/** Simple LaTeX an answer key may hold: \\frac{1}{2}, \\sqrt{3}, \\pi, 30^\\circ, \\text{ m}, \\left( \\right). */
 function plainLatex(s: string): string {
-  let t = s.replace(/\\left|\\right|\\,|\\!|\\ /g, '').replace(/\\pi\b/g, 'pi').replace(/\\cdot|\\times/g, '*');
+  let t = s
+    .replace(/\\\$|\$/g, '')
+    .replace(/\\%/g, '%')
+    .replace(/\\left|\\right/g, '')
+    .replace(/\\(?:text|textrm|mathrm|mbox|operatorname)\s*\{([^{}]*)\}/g, ' $1 ')
+    .replace(/\^\s*\{\s*\\circ\s*\}|\^?\s*\\circ(?![a-z])|\\degree(?![a-z])/g, '°')
+    .replace(/\{,\}/g, ',')
+    .replace(/\\,(?=\s*[a-z])|\\[;: ]|~/gi, ' ')
+    .replace(/\\[,!]/g, '')
+    .replace(/\\pi(?![a-z])/g, 'pi')
+    .replace(/\\theta(?![a-z])/g, 'θ')
+    .replace(/\\cdot|\\times/g, '*')
+    .replace(/\\sqrt\s*(\d)/g, 'sqrt($1)')
+    // A mixed number: 2\frac{1}{4} is 2 1/4, not 2 times 1/4.
+    .replace(/(\d)\s*\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, '$1 $2/$3');
   for (let i = 0; i < 4; i++) t = t.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '(($1)/($2))').replace(/\\sqrt\{([^{}]*)\}/g, 'sqrt($1)');
   return t;
 }
 
-function gradeMathText(accepted: string[], response: string): PartResult {
+/**
+ * A maths answer with its spacing and typed symbols evened out, to compare it with a key written the
+ * same way, or null for an answer in words. Square brackets stay, so an interval stays an interval.
+ */
+function symbolsOnly(raw: string): string | null {
+  // A fraction of whole numbers is typed 1/2.
+  const t = normalizeInput(
+    plainLatex(raw.replace(/(?<![\d^]\s*)\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, '$1/$2').replace(/\^\{\s*(-?\w+)\s*\}/g, '^$1'))
+      .replace(/\[/g, '⟦')
+      .replace(/\]/g, '⟧')
+      .replace(/≤/g, '<=')
+      .replace(/≥/g, '>='),
+  );
+  if (!/\d/.test(t) || /[a-z]{2}/i.test(t.replace(/sqrt|cbrt|pi/gi, ''))) return null;
+  // The space in a mixed number (1 1/6) stays: "11/6" is another number.
+  return t.replace(/(\d)\s+(?=\d)/g, '$1_').replace(/\s+/g, '');
+}
+
+/** One x term and one number at most, with no sum in brackets: "-(1/2)x + 5/2", not "2(x + 1)". */
+function collected(rhs: Node): boolean {
+  const terms = sumTerms(rhs);
+  const withX = terms.filter((t) => variablesOf(t.node).size > 0).length;
+  const sum = (n: Node) => ['add', 'sub'].includes(unparen(n).t);
+  return withX <= 1 && terms.length - withX <= 1 && !containsNode(rhs, (n) => ((n.t === 'mul' || n.t === 'div') && (sum(n.a) || sum(n.b))) || (n.t === 'neg' && sum(n.a)));
+}
+
+/**
+ * A key "y = …" is also met by the same line written with y alone on the left and the right side
+ * collected ("y = 2.5 - x/2"), so an unsimplified or rearranged equation is still refused.
+ */
+function sameSlopeIntercept(key: string, response: string): boolean {
+  const read = (source: string, tidy: boolean): Line | null => {
+    try {
+      // 2\frac{1}{4}x is (2 + 1/4)x here.
+      const { lhs, rhs } = parseEquation(plainLatex(source.replace(/(\d+)\s*\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, '($1+$2/$3)')));
+      if (!isVar(lhs, 'y') || [...variablesOf(rhs)].some((v) => v !== 'x') || (tidy && !collected(rhs))) return null;
+      return lineFromEquation(lhs, rhs);
+    } catch {
+      return null;
+    }
+  };
+  const want = read(key, false);
+  const got = want && read(response, true);
+  return !!want && !!got && sameLine(want, got);
+}
+
+function gradeMathText(accepted: string[], response: string, money: boolean): PartResult {
   const got = mathTextValues(response, false);
   const near = (a: number, b: number) => approxEqual(a, b, 1e-9, 1e-9);
   let swapped = false;
+  let wrongUnit = false;
   let half: PartResult | null = null;
   for (const a of accepted) {
     const want = mathTextValues(a, true);
@@ -769,9 +941,20 @@ function gradeMathText(accepted: string[], response: string): PartResult {
       if (near(want.point[0], got.point[1]) && near(want.point[1], got.point[0])) swapped = true;
       else if (okX) half ??= some(0.5, 'The x-coordinate is right; check the y-coordinate.');
       else if (okY) half ??= some(0.5, 'The y-coordinate is right; check the x-coordinate.');
-    } else if (want.number !== null && got.number !== null && near(want.number, got.number)) return ok();
+    } else if (want.number !== null && got.number !== null) {
+      // A key with a unit takes that unit or none, never one it cannot read ("12 gallons" for metres).
+      const unitFits = !want.unit || (got.unit ? sameUnit(want.unit, got.unit) : !got.words);
+      if (near(want.number, got.number)) {
+        if (unitFits) return ok();
+        wrongUnit = true;
+      } else if (unitFits && !money && want.unit !== '$' && /\d\.\d/.test(a) && isClose(got.number, want.number)) {
+        // A key written with decimals ("26.6°") is a rounded value, like a rounded numeric answer.
+        half ??= some(CLOSE_CREDIT, CLOSE_MESSAGE);
+      }
+    }
   }
-  return swapped ? no('Check the order: (x, y).') : (half ?? no());
+  if (swapped) return no('Check the order: (x, y).');
+  return half ?? no(wrongUnit ? 'Check the unit.' : undefined);
 }
 
 export function parseGraphResponse(response: string): Array<[number, number]> | null {
