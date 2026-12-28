@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Assignment } from '../types.ts';
-import { assignmentChanges, fromAssignment } from './mappers.ts';
+import { assignmentChanges, fromAssignment, toSubmission } from './mappers.ts';
 
 /** The columns of public.assignments that the latest migration granting them lets a signed-in user write. */
 function granted(privilege: 'insert' | 'update'): string[] {
@@ -49,5 +49,13 @@ describe('assignment rows', () => {
     expect(changes).not.toHaveProperty('class_id');
     expect(changes).toMatchObject({ title: 'Quiz 1', due_at: '2026-11-01T12:00:00Z' });
     for (const column of Object.keys(changes)) expect(updatable).toContain(column);
+  });
+});
+
+describe('comments kept off a submission row', () => {
+  it('go back on their answers without replacing a comment that is already there', () => {
+    const answer = { answers: ['x'], hintsUsed: 0 };
+    const s = toSubmission({ responses: { 0: answer, 1: { ...answer, comment: 'On the row.' } }, held_comments: [{ question: 0, comment: 'Held.' }, { question: 1, comment: 'Old.' }, { question: 7, comment: 'No answer.' }] });
+    expect(s.responses).toEqual({ 0: { ...answer, comment: 'Held.' }, 1: { ...answer, comment: 'On the row.' } });
   });
 });

@@ -52,6 +52,11 @@ export async function aiMarkResponses({ items, responses, content, assignmentId,
     const unread = !!resp?.canvas && !m.readCanvas;
     const aiMark = { status: m.confidence === 'low' || unread ? ('unsure' as const) : ('marked' as const), confidence: m.confidence, model: res.model, at: now() };
     if (aiMark.status === 'unsure') return onMark(i, { aiMark });
+    // Nothing is taken off without telling the student why; a reply that says nothing is asked again.
+    if (m.points < req.points && !m.comment.trim()) {
+      errors.push('No explanation for the marks taken off');
+      return;
+    }
     const scored = markResponse(item, resp, {
       score: m.points / req.points,
       comment: m.comment,
