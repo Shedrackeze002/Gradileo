@@ -47,7 +47,7 @@ Students who have already finished are never reminded.
 
 **Quiz** gives one timed attempt with results after submitting. **Unit test** (on each unit in
 Curriculum) builds a test across the whole unit and releases results after the due date.
-Add your own written questions in the builder; they wait for you in the grading queue.
+Add your own written questions in the builder; the AI marks them when students submit.
 
 ### 6. Drafting with AI
 
@@ -132,9 +132,14 @@ write with a pen, a finger or the mouse (a pen's pressure sets the line width, a
 is ignored), on squared, lined, dotted or plain paper, with up to four pages and a full-screen
 view. You see their working page by page above anything they typed.
 
-Open **To grade** on the overview, or the assignment's student list. Choose a score for each
-written response, add a comment if you like, then **Return to student** with overall feedback.
-Use **Previous / Next** to move through the class.
+**The AI marks written responses when a student submits**, typed or drawn, hand-drawn graphs
+included. Its mark counts straight away and is labelled **marked by AI**, with a comment for the
+student. To change one, open the attempt, pick a score and press **Save grade**; your mark always
+replaces the AI's. An answer the AI is not sure of, or cannot read, waits for you under
+**To grade**, and **Mark with AI** on an attempt has it mark older work that is still waiting.
+
+Then **Return to student** with overall feedback if you like, and use **Previous / Next** to move
+through the class.
 
 **Suggest a mark** asks the AI to read the answer against the question's marking guide, the
 working on the canvas included. It suggests a mark with its reasons, how sure it is, and a comment

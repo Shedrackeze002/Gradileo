@@ -3,7 +3,7 @@
  * (board units, pages, checking saved pages, canvas answers) is in the shared engine, so the
  * server can check canvas answers with the same code.
  */
-import type { BoardBackground, InkColor, InkTool, Stroke } from '@engine/ink.ts';
+import { widthAt, type BoardBackground, type InkColor, type InkTool, type Stroke } from '@engine/ink.ts';
 
 export {
   BACKGROUNDS,
@@ -17,6 +17,7 @@ export {
   hasInk,
   INK_COLORS,
   parsePages,
+  widthAt,
   type BoardBackground,
   type BoardPage,
   type InkColor,
@@ -31,12 +32,6 @@ export function inkPalette(dark: boolean): Record<InkColor, string> {
   return dark
     ? { ink: '#eceef7', blue: '#60a5fa', red: '#f87171', green: '#4ade80', orange: '#fb923c', purple: '#a78bfa', yellow: '#fde047' }
     : { ink: '#111626', blue: '#2563eb', red: '#dc2626', green: '#16a34a', orange: '#ea580c', purple: '#7c3aed', yellow: '#facc15' };
-}
-
-/** Line width at a given pressure: thinner for a light touch, thicker for a firm one. */
-export function widthAt(stroke: Pick<Stroke, 'tool' | 'size'>, pressure: number): number {
-  if (stroke.tool === 'highlighter') return stroke.size * 3;
-  return stroke.size * (0.35 + 1.3 * Math.min(1, Math.max(0, pressure)));
 }
 
 const r1 = (v: number) => Math.round(v * 10) / 10;

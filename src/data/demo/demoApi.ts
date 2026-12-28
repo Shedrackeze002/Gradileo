@@ -19,6 +19,7 @@ import { writeReportCard, type ReportCardContent } from '@engine/ai/reportCard.t
 import { answerTutorQuestion, normalizeChunk, normalizeQuestion, writeTutorScript, type TutorAnswer, type TutorChunk, type TutorQuestion, type TutorScript } from '@engine/ai/tutor.ts';
 import { classMastery, draftAssignment, draftContext, normalizeDraftRequest, normalizeRegenerateRequest, regenerateQuestion, type DraftRequest, type DraftResult, type RegenerateRequest, type RegenerateResult } from '@engine/ai/builder.ts';
 import { markRequestFor, suggestMark, type MarkResult } from '@engine/ai/marking.ts';
+import { aiMarkResponses, mergeAiMarks } from '@engine/ai/automark.ts';
 import type { SkillState } from '@engine/mastery.ts';
 import type { RubricLevels } from '@engine/rubric.ts';
 import { exitCount, isLocked, mergeIntegrity, overtimeLabel, overtimeSeconds, type Integrity } from '@engine/integrity.ts';
@@ -1345,6 +1346,8 @@ export class DemoApi implements DataApi {
     }
     if (a) this.afterSubmit(s, a);
     this.persist();
+    // Like the server, mark written answers in the background when an AI is set up.
+    if (a && s.pendingManual && this.aiConfig()) void this.autoMark(s.id).catch(() => {});
     // After practice too: self-paced students have no teacher, so the AI tutor assigns their practice.
     await this.autopilot(s.classId, me.id);
     return { ...s };
@@ -1355,7 +1358,7 @@ export class DemoApi implements DataApi {
     if (!s.pendingManual && !s.late && !s.integrity.autoSubmitted && !s.integrity.overtimeSeconds) return;
     const c = this.db.classes.find((x) => x.id === a.classId)!;
     const student = this.db.users.find((u) => u.id === s.studentId)!;
-    this.notify(c.teacherId, 'submission', `${student.fullName} submitted ${a.title}${s.integrity.autoSubmitted ? ' (automatically, after leaving exam mode)' : s.integrity.overtimeSeconds ? ` (${overtimeLabel(s.integrity.overtimeSeconds)} after the time limit)` : s.late ? ' (late)' : ''}`, s.percent !== null && isQuestionType(a.type) ? `Score: ${Math.round(s.percent)}%${s.pendingManual ? ` · ${s.pendingManual} to grade` : ''}` : 'Completed.', s.pendingManual ? `/t/c/${c.id}/submissions/${s.id}` : `/t/c/${c.id}/assignments/${a.id}`, a.id);
+    this.notify(c.teacherId, 'submission', `${student.fullName} submitted ${a.title}${s.integrity.autoSubmitted ? ' (automatically, after leaving exam mode)' : s.integrity.overtimeSeconds ? ` (${overtimeLabel(s.integrity.overtimeSeconds)} after the time limit)` : s.late ? ' (late)' : ''}`, s.percent !== null && isQuestionType(a.type) ? `Score: ${Math.round(s.percent)}%${s.pendingManual ? ` · ${this.aiConfig() ? `the AI is marking ${s.pendingManual} written answer${s.pendingManual === 1 ? '' : 's'}` : `${s.pendingManual} to grade`}` : ''}` : 'Completed.', s.pendingManual ? `/t/c/${c.id}/submissions/${s.id}` : `/t/c/${c.id}/assignments/${a.id}`, a.id);
   }
 
   /** If autopilot is on, let the AI assistant assign targeted practice for a weak skill. */
@@ -1400,6 +1403,40 @@ export class DemoApi implements DataApi {
     this.db.submissions[at] = s;
     this.persist();
     return { ...s };
+  }
+
+  async autoMark(submissionId: string): Promise<Submission> {
+    await this.ready;
+    const find = () => this.db.submissions.find((x) => x.id === submissionId);
+    const s = find();
+    if (!s) throw new Error('Submission not found.');
+    if (s.studentId !== this.me().id) this.requireTeacherOf(s.classId);
+    const a = s.assignmentId ? this.db.assignments.find((x) => x.id === s.assignmentId) : null;
+    const ai = this.aiConfig();
+    if (!a || !ai || s.status === 'in_progress') return { ...s };
+    const { gradeSubmission, waitingForAi } = await import('@engine/assemble.ts');
+    await loadSkills(refSkillIds(a.content, s.items));
+    await aiMarkResponses({
+      items: s.items,
+      responses: s.responses,
+      content: a.content,
+      assignmentId: a.id,
+      indices: waitingForAi(s.items, s.responses, a.content),
+      ai,
+      onMark: (i, patch) => {
+        const at = this.db.submissions.findIndex((x) => x.id === submissionId);
+        if (at < 0) return;
+        const now = { ...this.db.submissions[at] };
+        const merged = mergeAiMarks(now.responses, { [i]: patch });
+        if (!merged.changed) return;
+        const g = gradeSubmission(now.items, merged.responses, a.content, a.id);
+        Object.assign(now, { responses: merged.responses, score: g.score, maxScore: g.maxScore, percent: g.percent, pendingManual: g.pendingManual });
+        if (now.status === 'submitted' && g.pendingManual === 0) now.status = 'graded';
+        this.db.submissions[at] = now;
+        this.persist();
+      },
+    });
+    return { ...find()! };
   }
 
   async reopenSubmission(submissionId: string) {

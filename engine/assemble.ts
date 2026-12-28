@@ -174,6 +174,15 @@ export function nextAdaptiveRef(skillId: string, state: SkillState | undefined, 
   return { skillId, seed, difficulty };
 }
 
+/** What the AI did with a written response after submission (engine/ai/automark.ts). */
+export interface AiMark {
+  /** 'marked': the mark in manualScore is the AI's. 'unsure': it left the answer for the teacher. */
+  status: 'marked' | 'unsure';
+  confidence: 'low' | 'medium' | 'high';
+  model: string | null;
+  at: string;
+}
+
 export interface StoredResponse {
   answers: string[];
   hintsUsed: number;
@@ -183,14 +192,17 @@ export interface StoredResponse {
   /** A written response's working on the answer canvas (encodeCanvas in ink.ts). */
   canvas?: string;
   /**
-   * The teacher's score, 0..1: the grade of a 'manual' item, or, on an auto-graded item, a mark
-   * that replaces the automatic one (when its answer key was wrong, say).
+   * The grade of a 'manual' item, 0..1, given by the teacher or, when `aiMark` is set, by the AI.
+   * On an auto-graded item, a teacher's mark that replaces the automatic one (when its answer key
+   * was wrong, say).
    */
   manualScore?: number | null;
-  /** Teacher comment on this item. */
+  /** Comment on this item, from the teacher or, when `aiMark` says 'marked', from the AI. */
   comment?: string | null;
-  /** The level the teacher gave on each criterion of the question's rubric (engine/rubric.ts). */
+  /** The level given on each criterion of the question's rubric (engine/rubric.ts). */
   rubric?: RubricLevels | null;
+  /** Set when the AI, not the teacher, handled a written response; a teacher's mark removes it. */
+  aiMark?: AiMark | null;
   /** The student checked this answer (instant-feedback mode); it is locked. */
   checked?: boolean;
   /** Earlier tries on this slot when the student asked for a similar question. */
@@ -216,6 +228,15 @@ export interface GradeSummary {
   pendingManual: number;
 }
 
+/** The questions (by position) with a written response that has no mark and that the AI has not tried. */
+export function waitingForAi(items: ItemRef[], responses: Record<number, StoredResponse>, content: AssignmentContent): number[] {
+  return items.flatMap((ref, i) => {
+    // Only a teacher's own or AI-drafted questions can be written responses.
+    if (!('custom' in ref) || content.custom[ref.custom]?.kind !== 'manual') return [];
+    return typeof responses[i]?.manualScore === 'number' || responses[i]?.aiMark ? [] : [i];
+  });
+}
+
 /** The rubric criteria a question is marked with, if it is a written response with a rubric. */
 export function rubricOf(item: Item | null | undefined): RubricCriterion[] | null {
   const spec = item?.parts.find((p) => p.answer.kind === 'manual')?.answer;
@@ -238,17 +259,17 @@ export interface TeacherMark {
 export function markResponse(item: Item | null, resp: StoredResponse | undefined, mark: TeacherMark): StoredResponse {
   const base = resp ?? { answers: [], hintsUsed: 0 };
   const comment = mark.comment?.trim() || null;
-  if (mark.score === null) return { ...base, manualScore: null, comment, rubric: null };
+  if (mark.score === null) return { ...base, manualScore: null, comment, rubric: null, aiMark: null };
   const criteria = rubricOf(item);
   if (criteria && mark.rubric && typeof mark.rubric === 'object') {
     const levels = cleanLevels(criteria, mark.rubric);
     const score = rubricScore01(criteria, levels);
     if (score === null) throw new Error('Give a level on every criterion of the rubric.');
-    return { ...base, manualScore: score, comment, rubric: levels };
+    return { ...base, manualScore: score, comment, rubric: levels, aiMark: null };
   }
   const score = Math.max(0, Math.min(1, Number(mark.score)));
   if (!Number.isFinite(score)) throw new Error('Invalid score.');
-  return { ...base, manualScore: score, comment, rubric: null };
+  return { ...base, manualScore: score, comment, rubric: null, aiMark: null };
 }
 
 /**

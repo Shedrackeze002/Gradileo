@@ -187,6 +187,12 @@ items ship or decisions change.
   status, so a draft sent about a minute later ran out of time (status 546). Administrators' dialogs
   no longer make that call, a stopped `ai-agent` call is repeated once on a fresh worker, and the
   message is in plain words if it still fails.
+- AI marking after submission (28 December 2026, the owner's request): written answers, typed or
+  drawn, hand-drawn graphs included, are marked by the AI when a student submits. The mark counts at
+  once and is labelled "marked by AI"; the teacher can change it, and a teacher's mark is never
+  overwritten. An answer the AI is unsure of or cannot read waits for the teacher, and **Mark with
+  AI** on an attempt handles older work. The server draws the canvas pages itself and measures the
+  lines and points of a sketched graph, so marking does not depend on the student's browser.
 
 ## Next, in order
 

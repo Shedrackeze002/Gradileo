@@ -106,7 +106,7 @@ function Rows({ items, responses, content, assignmentId, showSolutions = true, r
                 </span>
               )}
               {(resp.history?.length ?? 0) > 0 && <span className="hidden text-xs text-ink-3 sm:inline">{resp.history!.length + 1} tries</span>}
-              <span className="text-xs text-ink-3">{status === 'pending' ? 'Needs grading' : manual ? `${Math.round((ms ?? 0) * 100)}%` : `${status === 'right' ? 'Correct' : status === 'partial' ? 'Partly correct' : 'Incorrect'}${overridden ? ' · marked by the teacher' : ''}`}</span>
+              <span className="text-xs text-ink-3">{status === 'pending' ? 'Needs grading' : manual ? `${Math.round((ms ?? 0) * 100)}%${resp.aiMark?.status === 'marked' ? ' · marked by AI' : ''}` : `${status === 'right' ? 'Correct' : status === 'partial' ? 'Partly correct' : 'Incorrect'}${overridden ? ' · marked by the teacher' : ''}`}</span>
               <ChevronDown className={cn('h-4 w-4 text-ink-3 transition', isOpen && 'rotate-180')} />
             </button>
             {isOpen && (
@@ -120,10 +120,11 @@ function Rows({ items, responses, content, assignmentId, showSolutions = true, r
                 {showRubric && manual && <Rubric criteria={rubricOf(item)} levels={resp.rubric} scored={typeof ms === 'number'} points={Math.max(1, Math.round(item.points ?? 1))} />}
                 {resp.comment && (
                   <div className="rounded-xl bg-info-soft px-3 py-2 text-sm text-info-ink">
-                    <span className="font-semibold">Teacher comment: </span>
+                    <span className="font-semibold">{resp.aiMark?.status === 'marked' ? 'AI comment: ' : 'Teacher comment: '}</span>
                     {resp.comment}
                   </div>
                 )}
+                {!renderExtra && resp.aiMark?.status === 'marked' && <p className="text-xs text-ink-3">The AI marked this answer after it was submitted. Your teacher can change the mark.</p>}
                 {renderExtra?.(i)}
                 {showSolutions && item.solution.length > 0 && <SolutionPanel item={item} />}
               </div>

@@ -15,6 +15,7 @@ import { MasterySwatch } from '@/components/mastery/Mastery.tsx';
 import { dueLabel, fmtDateTime } from '@/lib/dates.ts';
 import { VideoEmbed } from '../lessons/LessonBlocks.tsx';
 import { bestSubmission, heldUntilDue, itemCount, percentTone, shownSubmission } from '../shared/derive.ts';
+import { useAiMarking } from '../shared/useAiMarking.ts';
 import { TypeIcon } from '../shared/TypeIcon.tsx';
 import { cn } from '@/lib/cn.ts';
 
@@ -31,6 +32,9 @@ export default function AssignmentIntro() {
   const [consent, setConsent] = useState(false);
 
   const mine = useMemo(() => (subs.data ?? []).filter((s) => s.studentId === me.id), [subs.data, me.id]);
+  // The newest attempt, not the best one: a new attempt scores low until its answers are marked.
+  const latest = mine.filter((s) => s.status !== 'in_progress').sort((x, y) => (y.submittedAt ?? '').localeCompare(x.submittedAt ?? ''))[0];
+  const marking = useAiMarking(latest, a.data?.content, () => void qc.invalidateQueries({ queryKey: ['submissions'] }));
   if (a.isLoading || subs.isLoading) return <PageSpinner />;
   if (!a.data) return <EmptyState title="Assignment not found" action={<Button to="/s/work">Back to classwork</Button>} />;
   const as = a.data;
@@ -152,9 +156,10 @@ export default function AssignmentIntro() {
                 <div className="text-xs text-ink-3">{qType ? 'Your best result' : 'Status'}</div>
                 {qType ? (
                   shown ? (
-                    <div className="mt-1 flex items-baseline gap-2">
+                    <div className="mt-1 flex flex-wrap items-baseline gap-2">
                       <span className="font-display text-3xl font-semibold">{shown.percent !== null ? `${Math.round(shown.percent)}%` : '—'}</span>
                       <Badge tone={percentTone(shown.percent)}>{shown.pendingManual ? 'Partly graded' : shown.status === 'returned' ? 'Returned' : shown.late ? 'Late' : 'Submitted'}</Badge>
+                      {marking && <p className="w-full text-xs text-ink-3">The AI is marking your written answers. Your score will update shortly.</p>}
                     </div>
                   ) : (
                     <div className="mt-1 text-sm text-ink-2">Submitted {fmtDateTime(best.submittedAt)}. Results appear after the due date.</div>

@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <LegalLayout
       title="Terms of Service"
-      updated="November 11, 2026"
+      updated="December 28, 2026"
       intro={
         <p>
           These terms explain the rules for using Gradileo (gradileo.com), an online, mastery-based learning platform for teachers and learners anywhere
@@ -88,9 +88,10 @@ export default function TermsPage() {
       <Section id="ai" title="6. Automatic grading and AI features">
         <p>
           Gradileo grades many answers automatically, and it has AI features in every subject: an AI tutor that presents lessons and answers students’
-          questions, and, for teachers, an AI teaching assistant that analyzes a class, drafts assignments, suggests marks for written answers and drafts report
-          cards. These tools can make mistakes. Teachers should review grades, drafts and suggestions and use their own judgement before relying on them,
-          since the teacher, not the AI, decides a mark or what goes on a report card. Students can ask their teacher about a grade.
+          questions, automatic AI marking of written answers and hand-drawn graphs after they are submitted, and, for teachers, an AI teaching assistant
+          that analyzes a class, drafts assignments, suggests marks and drafts report cards. These tools can make mistakes. Teachers should review grades,
+          drafts and suggestions and use their own judgement before relying on them. A teacher can change any mark the AI gives and has the final say on
+          marks and on what goes on a report card. Students can ask their teacher about a grade.
         </p>
         <p>
           Use the AI features for learning and teaching. Do not type personal information into the AI tutor, and do not present work the AI wrote as

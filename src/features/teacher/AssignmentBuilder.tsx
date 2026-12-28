@@ -939,7 +939,7 @@ const KIND_LABEL: Record<CustomQuestion['kind'], string> = {
   multi: 'Select all that apply',
   numeric: 'Numeric answer',
   text: 'Short answer',
-  manual: 'Written response (you grade)',
+  manual: 'Written response (AI marks)',
 };
 
 function newQuestion(kind: CustomQuestion['kind']): CustomQuestion {
@@ -968,7 +968,7 @@ function CustomEditor({ d, setContent, classId }: { d: Draft; setContent: (p: Pa
         <div>
           <div className="label mb-0">Your own questions{qs.length > 0 && <span className="font-normal text-ink-3"> · {range(offset + 1, offset + qs.length)}</span>}</div>
           <div className="text-xs text-ink-3">
-            {offset > 0 && qs.length > 0 && `They come after the generated questions (${range(1, offset).toLowerCase()}, above). `}Optional. Students answer written responses on a canvas or by typing, and they appear in your grading queue.
+            {offset > 0 && qs.length > 0 && `They come after the generated questions (${range(1, offset).toLowerCase()}, above). `}Optional. Students answer written responses on a canvas or by typing. The AI marks them after submission, you can change any mark, and any it is unsure of appear in your grading queue.
           </div>
         </div>
         <div className="flex flex-wrap gap-1.5">

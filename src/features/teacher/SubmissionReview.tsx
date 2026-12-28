@@ -2,12 +2,12 @@ import { useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { CameraOff, ChevronLeft, ChevronRight, Clock, Eye, Lightbulb, RotateCcw, Send, ShieldCheck, Sparkles } from 'lucide-react';
-import { isQuestionType, itemFromRef, rubricOf } from '@engine/assemble.ts';
+import { isQuestionType, itemFromRef, rubricOf, waitingForAi } from '@engine/assemble.ts';
 import { cameraOffCount, exitCount, overtimeLabel } from '@engine/integrity.ts';
 import { markSteps, type MarkResult, type MarkSuggestion } from '@engine/ai/marking.ts';
 import { levelName, rubricScore01, type RubricCriterion, type RubricLevels } from '@engine/rubric.ts';
 import { api } from '@/data/index.ts';
-import { qk, useAssignment, useProfile, useRoster, useSubmission, useSubmissions, useSuggestMark } from '@/data/hooks.ts';
+import { qk, useAiStatus, useAssignment, useProfile, useRoster, useSubmission, useSubmissions, useSuggestMark } from '@/data/hooks.ts';
 import type { Assignment, Submission } from '@/data/types.ts';
 import { Avatar, Badge, Button, Card, CardBody, EmptyState, PageHeader, PageSpinner, Textarea, useToast } from '@/components/ui/index.ts';
 import { Markdown } from '@/components/math/Markdown.tsx';
@@ -18,6 +18,7 @@ import { SkillsGate } from '@/components/SkillsGate.tsx';
 import { refSkillIds } from '@/lib/useSkills.ts';
 import { fmtDateTime } from '@/lib/dates.ts';
 import { cn } from '@/lib/cn.ts';
+import { useAiMarking } from '../shared/useAiMarking.ts';
 
 const fmtTime = (iso: string) => {
   const d = new Date(iso);
@@ -48,6 +49,8 @@ function Review() {
   const siblings = useSubmissions({ assignmentId: sub.data?.assignmentId ?? undefined, includeReopened: true }, !!sub.data?.assignmentId);
   const roster = useRoster(classId);
   const navigate = useNavigate();
+  const qc = useQueryClient();
+  const marking = useAiMarking(sub.data, a.data?.content, () => void qc.invalidateQueries({ queryKey: qk.submission(submissionId) }));
 
   const order = useMemo(() => {
     const names = new Map((roster.data ?? []).map((p) => [p.id, p.fullName]));
@@ -129,7 +132,7 @@ function Review() {
               renderExtra={(i) =>
                 a.data ? (
                   <>
-                    <ManualGrader key={`${s.id}-${i}`} s={s} a={a.data} index={i} />
+                    <ManualGrader key={`${s.id}-${i}-${s.responses[i]?.aiMark?.at ?? ''}`} s={s} a={a.data} index={i} />
                     <MarkOverride key={`${s.id}-${i}-mark`} s={s} a={a.data} index={i} />
                   </>
                 ) : null
@@ -150,7 +153,12 @@ function Review() {
                 </div>
               ) : null}
             </div>
-            {s.pendingManual > 0 && <p className="mt-3 rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn-ink">{s.pendingManual} written response{s.pendingManual === 1 ? '' : 's'} to grade.</p>}
+            {s.pendingManual > 0 && (
+              <p className="mt-3 rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn-ink">
+                {marking ? `The AI is marking ${s.pendingManual} written response${s.pendingManual === 1 ? '' : 's'}…` : `${s.pendingManual} written response${s.pendingManual === 1 ? '' : 's'} to grade.`}
+              </p>
+            )}
+            {a.data && !marking && <MarkWithAi s={s} content={a.data.content} />}
             <dl className="mt-4 space-y-2 text-sm">
               <div className="flex justify-between">
                 <dt className="flex items-center gap-1.5 text-ink-3">
@@ -213,6 +221,40 @@ function Review() {
   );
 }
 
+/** Has the AI mark the written answers still waiting, such as work submitted before it did so itself. */
+function MarkWithAi({ s, content }: { s: Submission; content: Assignment['content'] }) {
+  const [busy, setBusy] = useState(false);
+  const qc = useQueryClient();
+  const toast = useToast();
+  const waiting = s.status === 'in_progress' ? 0 : waitingForAi(s.items, s.responses, content).length;
+  const status = useAiStatus(waiting > 0);
+  if (!waiting || !status.data?.live) return null;
+  return (
+    <Button
+      className="mt-2 w-full"
+      size="sm"
+      variant="soft"
+      icon={<Sparkles className="h-4 w-4" />}
+      loading={busy}
+      onClick={async () => {
+        setBusy(true);
+        try {
+          const updated = await api().autoMark(s.id);
+          qc.setQueryData(qk.submission(s.id), updated);
+          await qc.invalidateQueries({ queryKey: ['submissions'] });
+          toast({ kind: 'success', title: updated.pendingManual ? 'Some answers still need your mark' : 'Marked by AI' });
+        } catch (e) {
+          toast({ kind: 'error', title: 'Could not mark', body: (e as Error).message });
+        } finally {
+          setBusy(false);
+        }
+      }}
+    >
+      {busy ? 'Marking…' : 'Mark with AI'}
+    </Button>
+  );
+}
+
 function ManualGrader({ s, a, index }: { s: Submission; a: Assignment; index: number }) {
   const item = itemFromRef(s.items[index], a.content, a.id);
   const resp = s.responses[index];
@@ -249,8 +291,14 @@ function ManualGrader({ s, a, index }: { s: Submission; a: Assignment; index: nu
           if (!comment.trim() && m.comment) setComment(m.comment);
         }}
       />
+      {resp?.aiMark?.status === 'marked' && (
+        <p className="rounded-lg bg-info-soft px-3 py-2 text-sm text-info-ink">
+          Marked by AI after submission ({CONFIDENCE[resp.aiMark.confidence].toLowerCase()}). Change it and press Save grade if you disagree.
+        </p>
+      )}
+      {resp?.aiMark?.status === 'unsure' && <p className="rounded-lg bg-warn-soft px-3 py-2 text-sm text-warn-ink">The AI was not sure about this answer, so it is waiting for you.</p>}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="text-sm font-semibold">Your grade{byRubric && ' on the rubric'}</div>
+        <div className="text-sm font-semibold">{resp?.aiMark?.status === 'marked' ? 'Grade' : 'Your grade'}{byRubric && ' on the rubric'}</div>
         {criteria && (
           <button type="button" className="text-xs font-semibold text-brand hover:underline" onClick={() => setSingle(!single)}>
             {single ? 'Mark with the rubric' : 'Give one mark instead'}

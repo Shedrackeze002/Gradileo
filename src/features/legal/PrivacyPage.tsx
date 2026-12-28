@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
-      updated="November 30, 2026"
+      updated="December 28, 2026"
       intro={
         <>
           <p>
@@ -105,9 +105,11 @@ export default function PrivacyPage() {
           question, its skill and the teacher’s note.
         </p>
         <p>
-          When a teacher asks for a suggested mark on a student’s written answer, Gradileo sends MiniMax the question, its marking guide and rubric, what the
-          student typed and pictures of the student’s working on the answer canvas. We do not send the student’s name or email address, and the
-          suggestion is not saved: it is shown only to the teacher, who decides the mark.
+          When a student submits work with a written answer or a hand-drawn graph, or a teacher asks the AI to mark or suggest a mark for one, Gradileo
+          sends MiniMax the question, its marking guide and rubric, what the student typed, pictures of the student’s working on the answer canvas and,
+          for a graph, positions measured from the pen strokes. We do not send the student’s name or email address. A mark given after submission is
+          saved with the work, together with a short comment for the student, and the teacher can change it. A suggested mark is shown only to the
+          teacher and is not saved.
         </p>
         <p>
           When a teacher asks the AI to draft a student’s report card, Gradileo sends MiniMax the student’s progress on each skill, their scores and

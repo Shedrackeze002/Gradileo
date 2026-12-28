@@ -151,7 +151,7 @@ export function gradePart(spec: AnswerSpec, raw: string, { money = false }: { mo
       case 'coefficients':
         return gradeCoefficients(spec.reactants, spec.products, response);
       case 'manual':
-        return response ? { correct: false, message: 'Your teacher will review this response.' } : invalid('Write a response.');
+        return response ? { correct: false, message: 'This response is marked after you submit.' } : invalid('Write a response.');
     }
   } catch (e) {
     if (e instanceof ParseError || e instanceof FormulaError) return invalid(e.message);
