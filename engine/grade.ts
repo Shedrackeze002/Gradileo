@@ -738,14 +738,19 @@ function gradePoint(spec: Extract<AnswerSpec, { kind: 'point' }>, response: stri
  * that way. `unit` is the unit written after the number. With `strict`, for an answer key, other
  * letters are refused, so a key such as "x = 2" or "4 thousand" is still matched only as written.
  */
-export function mathTextValues(raw: string, strict: boolean): { point: [number, number] | null; number: number | null; unit: string | null } {
-  const none = { point: null, number: null, unit: null };
+export function mathTextValues(raw: string, strict: boolean): { point: [number, number] | null; number: number | null; unit: string | null; words: boolean } {
+  const none = { point: null, number: null, unit: null, words: false };
   // A key may name an angle ("θ = 30°"); "x = 2" stays as written, as it may be an equation.
-  const unnamed = plainLatex(raw).replace(/[º˚]/g, '°').trim().replace(strict ? NAMED_ANGLE : ASSIGNED, '');
+  const plain = plainLatex(raw).replace(/[º˚]/g, '°').trim();
+  let unnamed = plain.replace(strict ? NAMED_ANGLE : ASSIGNED, '');
+  // "x = 2, 3" gives two values of x, not the point (2, 3).
+  if (unnamed !== plain && splitPoint(normalizeInput(unnamed)) && !GROUPED.test(unnamed)) unnamed = plain;
   const measured = trailingUnit(unnamed, !strict);
   const s = normalizeInput(measured?.rest ?? unnamed).trim();
   if (!s) return none;
-  if (strict && /[a-z]/i.test(s.replace(/sqrt|pi/gi, ''))) return none;
+  // Letters left once the unit is read: a unit or word that is not in the table.
+  const words = /[a-z]/i.test(s.replace(/sqrt|cbrt|pi/gi, ''));
+  if (strict && words) return none;
   const read = (x: string) => {
     try {
       return parseNumber(x, true)?.value ?? null;
@@ -759,7 +764,7 @@ export function mathTextValues(raw: string, strict: boolean): { point: [number, 
   const y = parts ? read(parts[1]) : null;
   const point: [number, number] | null = x !== null && y !== null ? [x, y] : null;
   // "1,000" is a number in an answer key, though a student's "2,200" may be the point (2, 200).
-  return { point: strict && GROUPED.test(s) ? null : point, number: read(s), unit: measured?.unit ?? null };
+  return { point: strict && GROUPED.test(s) ? null : point, number: read(s), unit: measured?.unit ?? (strict && raw.includes('\\$') ? '$' : null), words };
 }
 
 const NAMED_ANGLE = /^\s*(?:(?:θ|theta|angle)\s*[=≈]|[=≈])\s*/i;
@@ -778,6 +783,7 @@ const UNITS: Array<[string, string]> = [
   ['g/mol', 'g\\/mol'],
   ['mol/L', 'mol\\/l'],
   ['mol', 'mol'],
+  ['K', 'k|kelvins?'],
   ['kPa', 'kpa'],
   ['atm', 'atm'],
   ['mm', 'mm|millimet(?:re|er)s?'],
@@ -812,14 +818,17 @@ function trailingUnit(s: string, glued: boolean): { rest: string; unit: string }
   if (!m) return null;
   const [, last, space, shape, written, power] = m;
   if (!glued && !space && written.length === 1 && written !== '°' && written !== '%') return null;
-  const name = UNITS.find(([, spellings]) => new RegExp(`^(?:${spellings})$`, 'i').test(written))![0];
+  // A capital M is molar (or a metre typed large); a small k is a thousand, not kelvins.
+  if (written === 'k') return null;
+  const name = written === 'M' ? 'M' : UNITS.find(([, spellings]) => new RegExp(`^(?:${spellings})$`, 'i').test(written))![0];
   const exponent = shape ? (/^c/i.test(shape) ? '3' : '2') : power ? (/[3³]/.test(power) ? '3' : '2') : '';
   return { rest: s.slice(0, m.index + last.length), unit: name + exponent };
 }
 
-/** The same unit, or a plain degree sign for a temperature. */
+/** The same unit, a plain degree sign for a temperature, or M for mol/L. */
 function sameUnit(a: string, b: string): boolean {
-  return a === b || (a === 'deg' && /^°[CF]$/.test(b)) || (b === 'deg' && /^°[CF]$/.test(a));
+  const reads = (x: string, y: string) => (x === 'deg' && /^°[CF]$/.test(y)) || (x === 'M' && (y === 'mol/L' || y === 'm'));
+  return a === b || reads(a, b) || reads(b, a);
 }
 
 /** Simple LaTeX an answer key may hold: \\frac{1}{2}, \\sqrt{3}, \\pi, 30^\\circ, \\text{ m}, \\left( \\right). */
@@ -850,7 +859,7 @@ function plainLatex(s: string): string {
 function symbolsOnly(raw: string): string | null {
   // A fraction of whole numbers is typed 1/2.
   const t = normalizeInput(
-    plainLatex(raw.replace(/(?<![\d^]\s*)\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, '$1/$2'))
+    plainLatex(raw.replace(/(?<![\d^]\s*)\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, '$1/$2').replace(/\^\{\s*(-?\w+)\s*\}/g, '^$1'))
       .replace(/\[/g, '⟦')
       .replace(/\]/g, '⟧')
       .replace(/≤/g, '<=')
@@ -861,15 +870,24 @@ function symbolsOnly(raw: string): string | null {
   return t.replace(/(\d)\s+(?=\d)/g, '$1_').replace(/\s+/g, '');
 }
 
+/** One x term and one number at most, with no sum in brackets: "-(1/2)x + 5/2", not "2(x + 1)". */
+function collected(rhs: Node): boolean {
+  const terms = sumTerms(rhs);
+  const withX = terms.filter((t) => variablesOf(t.node).size > 0).length;
+  const sum = (n: Node) => ['add', 'sub'].includes(unparen(n).t);
+  return withX <= 1 && terms.length - withX <= 1 && !containsNode(rhs, (n) => ((n.t === 'mul' || n.t === 'div') && (sum(n.a) || sum(n.b))) || (n.t === 'neg' && sum(n.a)));
+}
+
 /**
  * A key "y = …" is also met by the same line written with y alone on the left and the right side
- * expanded ("y = 2.5 - x/2"), so an unsimplified or rearranged equation is still refused.
+ * collected ("y = 2.5 - x/2"), so an unsimplified or rearranged equation is still refused.
  */
 function sameSlopeIntercept(key: string, response: string): boolean {
-  const read = (source: string, expanded: boolean): Line | null => {
+  const read = (source: string, tidy: boolean): Line | null => {
     try {
-      const { lhs, rhs } = parseEquation(plainLatex(source));
-      if (!isVar(lhs, 'y') || [...variablesOf(rhs)].some((v) => v !== 'x') || (expanded && expandedIssue(rhs))) return null;
+      // 2\frac{1}{4}x is (2 + 1/4)x here.
+      const { lhs, rhs } = parseEquation(plainLatex(source.replace(/(\d+)\s*\\[dt]?frac\s*\{(\d+)\}\s*\{(\d+)\}/g, '($1+$2/$3)')));
+      if (!isVar(lhs, 'y') || [...variablesOf(rhs)].some((v) => v !== 'x') || (tidy && !collected(rhs))) return null;
       return lineFromEquation(lhs, rhs);
     } catch {
       return null;
@@ -896,7 +914,8 @@ function gradeMathText(accepted: string[], response: string): PartResult {
       else if (okX) half ??= some(0.5, 'The x-coordinate is right; check the y-coordinate.');
       else if (okY) half ??= some(0.5, 'The y-coordinate is right; check the x-coordinate.');
     } else if (want.number !== null && got.number !== null && near(want.number, got.number)) {
-      if (!want.unit || !got.unit || sameUnit(want.unit, got.unit)) return ok();
+      // A key with a unit takes that unit or none, never one it cannot read ("12 gallons" for metres).
+      if (!want.unit || (got.unit ? sameUnit(want.unit, got.unit) : !got.words)) return ok();
       wrongUnit = true;
     }
   }

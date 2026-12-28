@@ -313,13 +313,25 @@ describe('degrees, units and symbols', () => {
     expect(right(['$2\\frac{1}{4}$'], '21/4')).toBe(false);
   });
 
+  it('refuse a unit the key does not have, known or not', () => {
+    for (const r of ['12 gallons', '12 cups', '12 apples', '12/kg', '12 K', '12 feet squared']) expect(right(['12 m'], r), r).toBe(false);
+    expect(right(['\\$12'], '12 kg')).toBe(false);
+    expect(right(['298 K'], '298')).toBe(true);
+    expect(right(['0.5 M'], '0.5 mol/L')).toBe(true);
+    expect(right(['(2, 3)'], 'x = 2, 3')).toBe(false);
+  });
+
   it('ignore spacing and how a symbol was typed, but not the form', () => {
+    expect(right(['$x^{2} + 1$'], 'x^2+1')).toBe(true);
+    for (const r of ['y = 2.25x + 1', 'y = (9/4)x + 1']) expect(right(['$y = 2\\frac{1}{4}x + 1$'], r), r).toBe(true);
     expect(right(['y = 3x - 1'], 'y=3x−1')).toBe(true);
     expect(right(['y = 3x - 1'], 'y = -1 + 3x')).toBe(true);
     expect(right(['y = 3x - 1'], 'y = 3x + 1')).toBe(false);
     expect(right(['y = 2x + 2'], 'y = 2(x + 1)')).toBe(false);
     const line = ['y = -0.5x + 2.5', 'y = -\\frac{1}{2}x + \\frac{5}{2}', '2y = -x + 5'];
-    for (const r of ['y = -1/2x + 5/2', 'y=2.5-x/2', '2y=-x+5']) expect(right(line, r), r).toBe(true);
+    for (const r of ['y = -1/2x + 5/2', 'y = -(1/2)x + 5/2', 'y=2.5-x/2', '2y=-x+5']) expect(right(line, r), r).toBe(true);
+    expect(right(line, 'y = -(x - 5)/2')).toBe(false);
+    expect(right(['y = 3x - 1'], 'y = 2x + x - 1')).toBe(false);
     expect(right(line, 'x + 2y - 5 = 0')).toBe(false);
     expect(right(['[0, 10]'], '[0,10]')).toBe(true);
     expect(right(['[0, 10]'], '(0,10)')).toBe(false);
