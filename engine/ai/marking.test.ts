@@ -75,7 +75,7 @@ describe('the reply', () => {
     const typed = { ...request(), points: 3, pages: [] };
     const comment = (c: string) => parseMark({ points: 3, drawingMissing: true, reasons: 'x', comment: c }, typed, false).comment;
     expect(comment('You explained how to graph the line well.')).toBe('You explained how to graph the line well. Marks were lost because there is no drawing.');
-    expect(comment('You did not draw the line.')).toBe('You did not draw the line.');
+    for (const says of ['You did not draw the line.', 'You described it but did not actually draw it.', 'Your answer does not include the graph itself.', 'The starting point is wrong and the graph was missing.', 'You didn’t plot the points.', 'You also needed to draw the line.', 'You only described the line.', 'You should have drawn it.']) expect(comment(says)).toBe(says);
   });
 
   it('shows maths in a comment as plain text and leaves money alone', () => {
