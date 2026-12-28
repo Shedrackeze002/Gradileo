@@ -109,6 +109,8 @@ function failClassWrite(error: { message: string; code?: string } | null): void 
 const ASSIGNMENT_COLUMNS = 'id, class_id, title, type, instructions, settings, open_at, due_at, allow_late, reminder_hours, assigned_to, status, created_at, published_at, notified_at, created_by, ai_rationale';
 type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
+/** A submission with the comments its reader may see that are not on the row itself (held_comments). */
+const WITH_HELD_COMMENTS = '*, held_comments(question, comment)';
 const DISABLED_MESSAGE = 'This account has been disabled. Please contact your school administrator.';
 
 /** A random sign-in from the join-class function, used once by this device (never shown). */
@@ -718,7 +720,7 @@ export class SupabaseApi implements DataApi {
 
   async listSubmissions(filter: SubmissionFilter) {
     const page = (from: number, to: number) => {
-      let q = this.client.from('submissions').select('*');
+      let q = this.client.from('submissions').select(WITH_HELD_COMMENTS);
       if (!filter.includeReopened) q = q.is('reopened_at', null);
       if (filter.classId) q = q.eq('class_id', filter.classId);
       if (filter.assignmentId) q = q.eq('assignment_id', filter.assignmentId);
@@ -729,7 +731,7 @@ export class SupabaseApi implements DataApi {
   }
 
   async getSubmission(id: string) {
-    const { data, error } = await this.client.from('submissions').select('*').eq('id', id).maybeSingle();
+    const { data, error } = await this.client.from('submissions').select(WITH_HELD_COMMENTS).eq('id', id).maybeSingle();
     fail(error);
     return data ? toSubmission(data) : null;
   }
@@ -774,19 +776,24 @@ export class SupabaseApi implements DataApi {
     fail(error);
   }
 
+  /** A saved attempt as this user may see it: the function's row has no held comments on it. */
+  private async reread(row: Record<string, unknown>): Promise<Submission> {
+    return (await this.getSubmission(String(row.id)).catch(() => null)) ?? toSubmission(row);
+  }
+
   async gradeManual(submissionId: string, itemIndex: number, score01: number | null, comment?: string, rubric?: RubricLevels) {
     const res = await this.invoke<{ submission: Record<string, unknown> }>('grade-submission', { action: 'manual', submissionId, itemIndex, score: score01, comment, rubric });
-    return toSubmission(res.submission);
+    return this.reread(res.submission);
   }
 
   async autoMark(submissionId: string) {
     const res = await this.invoke<{ submission: Record<string, unknown> }>('grade-submission', { action: 'automark', submissionId });
-    return toSubmission(res.submission);
+    return this.reread(res.submission);
   }
 
   async returnSubmission(submissionId: string, feedback: string) {
     const res = await this.invoke<{ submission: Record<string, unknown> }>('grade-submission', { action: 'return', submissionId, feedback });
-    return toSubmission(res.submission);
+    return this.reread(res.submission);
   }
 
   async reopenSubmission(submissionId: string) {

@@ -167,6 +167,17 @@ export const assignmentChanges = (a: Partial<Assignment>): Row => {
   return r;
 };
 
+/** Puts comments kept in `held_comments` back on their answers. Who gets any is up to the database. */
+function withHeldComments(responses: Submission['responses'], held: Array<{ question: number; comment: string }> | null | undefined): Submission['responses'] {
+  if (!held?.length) return responses;
+  const out = { ...responses };
+  for (const h of held) {
+    const r = out[h.question];
+    if (r && !r.comment) out[h.question] = { ...r, comment: h.comment };
+  }
+  return out;
+}
+
 export const toSubmission = (r: Row): Submission => ({
   id: r.id,
   assignmentId: r.assignment_id,
@@ -176,7 +187,7 @@ export const toSubmission = (r: Row): Submission => ({
   status: r.status,
   seed: Number(r.seed),
   items: r.items ?? [],
-  responses: r.responses ?? {},
+  responses: withHeldComments(r.responses ?? {}, r.held_comments),
   practiceSkillIds: r.practice_skill_ids,
   startedAt: r.started_at,
   submittedAt: r.submitted_at,

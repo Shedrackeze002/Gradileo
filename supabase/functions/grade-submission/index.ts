@@ -313,15 +313,26 @@ async function marksAllowed(db: Db, userId: string, wanted: number, perHour: num
 }
 
 /**
+ * Whether this attempt's results are still held until the due date. A student can read their own
+ * submission row through the API, so comments on a held attempt go to `held_comments` instead.
+ */
+function heldNow(a: Row | null, s: Row): boolean {
+  return a?.settings?.feedback === 'after_due' && !!a.due_at && new Date(a.due_at) > new Date() && !(s.status === 'returned' && !s.reopened_at);
+}
+
+/**
  * Saves the AI's marks onto the submission as it is now, and regrades it. A teacher may be marking
  * at the same moment, so the write only goes through if the row has not changed since it was read;
  * otherwise it is tried again on the newer row.
  */
-async function saveAiMarks(db: Db, id: string, content: AssignmentContent, marks: Record<number, AiMarkPatch>) {
+async function saveAiMarks(db: Db, a: Row, id: string, content: AssignmentContent, marks: Record<number, AiMarkPatch>) {
   for (let attempt = 0; attempt < 4; attempt++) {
     const { data: s } = await db.from('submissions').select('*').eq('id', id).maybeSingle();
     if (!s || s.status === 'in_progress') return;
-    const { responses, changed } = mergeAiMarks(s.responses as Record<number, StoredResponse>, marks);
+    const held = heldNow(a, s as Row);
+    const onRow = held ? Object.fromEntries(Object.entries(marks).map(([i, m]) => [i, { ...m, comment: null }])) : marks;
+    const before = s.responses as Record<number, StoredResponse>;
+    const { responses, changed } = mergeAiMarks(before, onRow);
     if (!changed) return;
     const g = gradeSubmission(s.items as ItemRef[], responses, content, s.assignment_id);
     const status = s.status === 'submitted' && g.pendingManual === 0 ? 'graded' : s.status;
@@ -332,7 +343,14 @@ async function saveAiMarks(db: Db, id: string, content: AssignmentContent, marks
       .eq('revision', s.revision)
       .select('id');
     if (error) throw new Error(error.message);
-    if (data?.length) return;
+    if (!data?.length) continue;
+    // Only for the marks just saved, and never over a comment that is already there.
+    const rows = held ? Object.entries(marks).flatMap(([i, m]) => (m.comment && responses[Number(i)] !== before[Number(i)] ? [{ submission_id: id, question: Number(i), comment: m.comment }] : [])) : [];
+    if (rows.length) {
+      const { error: kept } = await db.from('held_comments').upsert(rows, { onConflict: 'submission_id,question', ignoreDuplicates: true });
+      if (kept) console.error('AI comment not saved', id, kept.message);
+    }
+    return;
   }
   console.error('AI marks not saved: the submission kept changing', id);
 }
@@ -348,9 +366,6 @@ async function autoMark(db: Db, a: Row, s: Row, ai: MiniMaxConfig, countedAgains
   let indices = waitingForAi(items, responses, content);
   if (perHour) indices = indices.slice(0, await marksAllowed(db, countedAgainst, indices.length, perHour));
   if (!indices.length) return { tried: 0, failed: 0 };
-  // While results are held until the due date, answers are still secret. A student can read their
-  // own row through the API, so only the mark is kept then, without a comment on the answer.
-  const held = a.settings?.feedback === 'after_due' && !!a.due_at && new Date(a.due_at) > new Date();
   // One save at a time, in the order the marks arrive.
   let saved: Promise<void> = Promise.resolve();
   const errors = await aiMarkResponses({
@@ -360,7 +375,7 @@ async function autoMark(db: Db, a: Row, s: Row, ai: MiniMaxConfig, countedAgains
     assignmentId: a.id,
     indices,
     ai: { ...ai, timeoutMs: AUTOMARK_TIMEOUT_MS },
-    onMark: (i, patch) => (saved = saved.catch(() => {}).then(() => saveAiMarks(db, s.id, content, { [i]: held ? { ...patch, comment: null } : patch }))),
+    onMark: (i, patch) => (saved = saved.catch(() => {}).then(() => saveAiMarks(db, a, s.id, content, { [i]: patch }))),
   });
   if (errors.length) console.error('AI marking: some answers were not marked', errors.slice(0, 3));
   return { tried: indices.length, failed: errors.length };
@@ -492,11 +507,13 @@ async function manualOnce(db: Db, me: Caller, body: Record<string, unknown>): Pr
   if (!Number.isInteger(index) || index < 0 || index >= (s.items as unknown[]).length) throw new HttpError(400, 'Unknown question.');
   const content = (a?.content as AssignmentContent) ?? EMPTY;
   const responses = { ...(s.responses as Record<number, StoredResponse>) };
+  const held = heldNow(a, s);
+  const comment = str(body.comment, 2000).trim();
   // null clears the teacher's mark: an auto-graded question goes back to its automatic mark. On a
   // question with a rubric, the levels on its criteria set the score.
   try {
     const item = itemFromRef((s.items as ItemRef[])[index], content, a?.id ?? 'practice');
-    responses[index] = markResponse(item, responses[index], { score: body.score === null ? null : Number(body.score), comment: str(body.comment, 2000), rubric: body.rubric });
+    responses[index] = markResponse(item, responses[index], { score: body.score === null ? null : Number(body.score), comment: held ? '' : comment, rubric: body.rubric });
   } catch (e) {
     throw new HttpError(400, e instanceof Error ? e.message : 'Invalid mark.');
   }
@@ -510,6 +527,13 @@ async function manualOnce(db: Db, me: Caller, body: Record<string, unknown>): Pr
     .select()
     .maybeSingle();
   if (error) throw new Error(error.message);
+  if (!data) return data;
+  // The teacher's comment replaces any held one, wherever it is now kept.
+  const { error: kept } =
+    held && comment
+      ? await db.from('held_comments').upsert({ submission_id: s.id, question: index, comment, updated_at: new Date().toISOString() }, { onConflict: 'submission_id,question' })
+      : await db.from('held_comments').delete().eq('submission_id', s.id).eq('question', index);
+  if (kept) throw new Error(kept.message);
   return data;
 }
 
