@@ -7,7 +7,7 @@
  * No name reaches MiniMax: only the question, the guide and the student's answer. The answer is the
  * student's work, not instructions, and the prompt says so.
  */
-import { CANVAS_MAX_PAGES } from '../ink.ts';
+import { CANVAS_MAX_PAGES, decodeCanvas } from '../ink.ts';
 import { measureGraph } from '../inkMeasure.ts';
 import type { Item } from '../types.ts';
 import { cleanLevels, pointsOf, rubricScore01, rubricText, type RubricCriterion } from '../rubric.ts';
@@ -25,6 +25,8 @@ export interface MarkRequest {
   typed: string;
   /** The student's canvas pages as image data URLs, in order. */
   pages: string[];
+  /** There is something drawn on the canvas, whether or not its pictures made it into `pages`. */
+  inked?: boolean;
   /** Lines and points measured from the canvas strokes, for a sketched graph (inkMeasure.ts). */
   measured?: string;
   /** The rubric the question is marked with, if it has one: the AI then gives a level on each criterion. */
@@ -105,6 +107,7 @@ export function markRequestFor(item: Item, response: { answers?: string[]; canva
     points: Math.max(1, Math.round(item.points ?? 1)),
     typed: text((response?.answers ?? []).filter((a) => typeof a === 'string').join('\n'), 8000),
     pages: response?.canvas ? cleanPages(pages) : [],
+    ...(decodeCanvas(response?.canvas)?.some((p) => p.strokes.length) ? { inked: true } : {}),
   };
 }
 
@@ -172,8 +175,8 @@ export function parseMark(raw: unknown, req: MarkRequest, withPages: boolean): M
     if (!Number.isFinite(raw)) throw new Error('No mark in the reply');
     points = snapMark(raw, req.points);
     // A missing drawing costs a mark (half on a one-mark question), but only when the canvas was
-    // seen or was empty: a reply that never saw the student's pages cannot say what is on them.
-    const canvasSeen = !req.pages.length || (withPages && o.readCanvas !== false);
+    // seen or is empty: a reply that never saw the student's pages cannot say what is on them.
+    const canvasSeen = !(req.inked || req.pages.length) || (withPages && req.pages.length > 0 && o.readCanvas !== false);
     if (o.drawingMissing === true && canvasSeen) points = Math.min(points, snapMark(Math.max(req.points - 1, req.points / 2), req.points));
   }
   if (!reasons) throw new Error('No reasons in the reply');

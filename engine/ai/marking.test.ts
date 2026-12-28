@@ -67,6 +67,8 @@ describe('the reply', () => {
     expect(mark(3, { drawingMissing: true }, drawn, false)).toBe(3);
     expect(mark(3, { drawingMissing: true, readCanvas: false }, drawn, true)).toBe(3);
     expect(mark(3, { drawingMissing: true, readCanvas: true }, drawn, true)).toBe(2);
+    // Something is drawn but its picture was never sent.
+    expect(mark(3, { drawingMissing: true }, { ...typed, inked: true }, false)).toBe(3);
   });
 
   it('shows maths in a comment as plain text and leaves money alone', () => {
