@@ -779,6 +779,11 @@ export class SupabaseApi implements DataApi {
     return toSubmission(res.submission);
   }
 
+  async autoMark(submissionId: string) {
+    const res = await this.invoke<{ submission: Record<string, unknown> }>('grade-submission', { action: 'automark', submissionId });
+    return toSubmission(res.submission);
+  }
+
   async returnSubmission(submissionId: string, feedback: string) {
     const res = await this.invoke<{ submission: Record<string, unknown> }>('grade-submission', { action: 'return', submissionId, feedback });
     return toSubmission(res.submission);

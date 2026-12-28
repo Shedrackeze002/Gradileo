@@ -2,7 +2,11 @@
  * grade-submission: everything that creates or changes a graded attempt.
  *   start  — student starts an assignment; the server chooses the questions.
  *   submit — student submits; the server re-grades with the shared engine,
- *            updates mastery and records analytics events.
+ *            updates mastery and records analytics events. Written responses are then marked by
+ *            the AI in the background (engine/ai/automark.ts); it gets the question, its marking
+ *            guide, the typed answer and pictures of the canvas pages, never a name.
+ *   automark — marks the written responses still waiting: for the class's teacher at any time, and
+ *            for the student in the day after submitting, if the background run did not finish.
  *   manual — teacher scores a written response.
  *   return — teacher returns the work with feedback.
  *   reopen — teacher reopens a submitted attempt: it is kept for the record but stops
@@ -27,19 +31,26 @@ import {
   processSubmission,
   TYPE_LABEL,
   validateRefs,
+  waitingForAi,
   type AssignmentContent,
   type AssignmentType,
   type ItemRef,
   type SkillState,
   type StoredResponse,
 } from '../_shared/engine/index.ts';
-import { generateInsight } from '../_shared/engine/ai/index.ts';
+import { aiMarkResponses, generateInsight, mergeAiMarks, type AiMarkPatch, type MiniMaxConfig } from '../_shared/engine/ai/index.ts';
+import { ownAiConfig } from '../_shared/ownAi.ts';
 // Every course's question generators, for grading any class on the server.
 import '../_shared/engine/curriculum/all.ts';
 
 // deno-lint-ignore no-explicit-any
 type Row = Record<string, any>;
 const EMPTY: AssignmentContent = { sections: [], custom: [] };
+const MARKS_PER_HOUR = Number(Deno.env.get('AI_MARKS_PER_HOUR') ?? 150);
+/** Written answers of one student the AI marks in an hour, so resubmitting practice cannot run up cost. */
+const AUTOMARKS_PER_HOUR = 40;
+/** Short enough that a request the AI is slow to answer still ends within the function's limit. */
+const AUTOMARK_TIMEOUT_MS = 60_000;
 
 serve(async (req) => {
   const db = adminClient();
@@ -55,6 +66,8 @@ serve(async (req) => {
       return { submission: await submit(db, me, body) };
     case 'manual':
       return { submission: await manual(db, me, body) };
+    case 'automark':
+      return { submission: await automarkAgain(db, me, str(body.submissionId, 64)) };
     case 'return':
       return { submission: await giveBack(db, me, body) };
     case 'reopen':
@@ -272,7 +285,9 @@ async function submit(db: Db, me: Caller, body: Record<string, unknown>): Promis
   }
 
   if (a) {
-    if (saved.pending_manual > 0 || saved.late || integrity.autoSubmitted || integrity.overtimeSeconds) await tellTeacher(db, a, me, saved);
+    const marker = saved.pending_manual > 0 ? await classAi(db, a.class_id) : null;
+    if (saved.pending_manual > 0 || saved.late || integrity.autoSubmitted || integrity.overtimeSeconds) await tellTeacher(db, a, me, saved, !!marker);
+    if (marker) background(autoMarkAfterSubmit(db, a, me, saved, marker));
     background(autopilot(db, a.class_id, me.id));
   } else {
     // Self-paced students have no teacher: the AI tutor may assign targeted practice after their own
@@ -282,7 +297,119 @@ async function submit(db: Db, me: Caller, body: Record<string, unknown>): Promis
   return saved;
 }
 
-async function tellTeacher(db: Db, a: Row, me: Caller, s: Row) {
+/** The AI that marks a class's written answers: the teacher's own, or Gradileo's; null when neither. */
+async function classAi(db: Db, classId: string): Promise<MiniMaxConfig | null> {
+  const { data: c } = await db.from('classes').select('teacher_id').eq('id', classId).single();
+  return (c?.teacher_id ? await ownAiConfig(db, c.teacher_id) : null) ?? aiConfig();
+}
+
+/** Counts up to `wanted` marks towards a user's hourly limit and returns how many are allowed. */
+async function marksAllowed(db: Db, userId: string, wanted: number, perHour: number): Promise<number> {
+  const since = new Date(Date.now() - 3_600_000).toISOString();
+  const { count } = await db.from('tutor_requests').select('id', { count: 'exact', head: true }).eq('user_id', userId).eq('kind', 'mark').gte('created_at', since);
+  const n = Math.max(0, Math.min(wanted, perHour - (count ?? 0)));
+  if (n) await db.from('tutor_requests').insert(Array.from({ length: n }, () => ({ user_id: userId, kind: 'mark' })));
+  return n;
+}
+
+/**
+ * Saves the AI's marks onto the submission as it is now, and regrades it. A teacher may be marking
+ * at the same moment, so the write only goes through if the row has not changed since it was read;
+ * otherwise it is tried again on the newer row.
+ */
+async function saveAiMarks(db: Db, id: string, content: AssignmentContent, marks: Record<number, AiMarkPatch>) {
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const { data: s } = await db.from('submissions').select('*').eq('id', id).maybeSingle();
+    if (!s || s.status === 'in_progress') return;
+    const { responses, changed } = mergeAiMarks(s.responses as Record<number, StoredResponse>, marks);
+    if (!changed) return;
+    const g = gradeSubmission(s.items as ItemRef[], responses, content, s.assignment_id);
+    const status = s.status === 'submitted' && g.pendingManual === 0 ? 'graded' : s.status;
+    const { data, error } = await db
+      .from('submissions')
+      .update({ responses, score: g.score, max_score: g.maxScore, percent: g.percent, pending_manual: g.pendingManual, status })
+      .eq('id', id)
+      .eq('revision', s.revision)
+      .select('id');
+    if (error) throw new Error(error.message);
+    if (data?.length) return;
+  }
+  console.error('AI marks not saved: the submission kept changing', id);
+}
+
+/**
+ * Has the AI mark the written responses of a submitted attempt that are still waiting. Says how
+ * many it tried and how many of those it could not mark at all.
+ */
+async function autoMark(db: Db, a: Row, s: Row, ai: MiniMaxConfig, countedAgainst: string, perHour: number): Promise<{ tried: number; failed: number }> {
+  const content = (a.content as AssignmentContent) ?? EMPTY;
+  const items = s.items as ItemRef[];
+  const responses = s.responses as Record<number, StoredResponse>;
+  let indices = waitingForAi(items, responses, content);
+  if (perHour) indices = indices.slice(0, await marksAllowed(db, countedAgainst, indices.length, perHour));
+  if (!indices.length) return { tried: 0, failed: 0 };
+  // While results are held until the due date, answers are still secret. A student can read their
+  // own row through the API, so only the mark is kept then, without a comment on the answer.
+  const held = a.settings?.feedback === 'after_due' && !!a.due_at && new Date(a.due_at) > new Date();
+  // One save at a time, in the order the marks arrive.
+  let saved: Promise<void> = Promise.resolve();
+  const errors = await aiMarkResponses({
+    items,
+    responses,
+    content,
+    assignmentId: a.id,
+    indices,
+    ai: { ...ai, timeoutMs: AUTOMARK_TIMEOUT_MS },
+    onMark: (i, patch) => (saved = saved.catch(() => {}).then(() => saveAiMarks(db, s.id, content, { [i]: held ? { ...patch, comment: null } : patch }))),
+  });
+  if (errors.length) console.error('AI marking: some answers were not marked', errors.slice(0, 3));
+  return { tried: indices.length, failed: errors.length };
+}
+
+/** The AI's marking after a student submits; the teacher hears about any answer it left to them. */
+async function autoMarkAfterSubmit(db: Db, a: Row, me: Caller, s: Row, ai: MiniMaxConfig) {
+  await autoMark(db, a, s, ai, me.id, AUTOMARKS_PER_HOUR);
+  const { data: now } = await db.from('submissions').select('pending_manual').eq('id', s.id).maybeSingle();
+  const left = Number(now?.pending_manual ?? 0);
+  if (!left) return;
+  const { data: c } = await db.from('classes').select('id, teacher_id').eq('id', a.class_id).single();
+  if (!c?.teacher_id) return;
+  await notify(db, [
+    {
+      user_id: c.teacher_id,
+      kind: 'submission',
+      title: `${a.title}: ${left} written answer${left === 1 ? '' : 's'} from ${me.full_name} need${left === 1 ? 's' : ''} your mark`,
+      body: 'The AI did not mark everything.',
+      link: `/t/c/${c.id}/submissions/${s.id}`,
+      assignment_id: a.id,
+    },
+  ]);
+}
+
+/** A second run, for the teacher or for a student whose answers are still waiting soon after submitting. */
+async function automarkAgain(db: Db, me: Caller, id: string): Promise<Row> {
+  const { data: s } = await db.from('submissions').select('*').eq('id', id).maybeSingle();
+  if (!s) throw new HttpError(404, 'Submission not found.');
+  const own = s.student_id === me.id;
+  if (!own) await requireTeacherOf(db, s.class_id, me);
+  if (s.status === 'in_progress') throw new HttpError(400, 'This attempt has not been submitted yet.');
+  if (own && !(Date.now() - new Date(s.submitted_at).getTime() < 86_400_000)) throw new HttpError(403, 'Ask your teacher to mark this attempt.');
+  if (!s.assignment_id || !s.pending_manual) return s;
+  const a = await loadAssignment(db, s.assignment_id);
+  const ai = await classAi(db, a.class_id);
+  if (!ai) throw new HttpError(400, 'The AI is not set up, so these answers wait for a mark by hand.');
+  // A teacher who added a key of their own pays for their own use, so it is not limited.
+  const limit = own ? AUTOMARKS_PER_HOUR : (await ownAiConfig(db, me.id)) ? 0 : MARKS_PER_HOUR;
+  const { tried, failed } = await autoMark(db, a, s, ai, me.id, limit);
+  if (!own && waitingForAi(s.items as ItemRef[], s.responses as Record<number, StoredResponse>, (a.content as AssignmentContent) ?? EMPTY).length) {
+    if (!tried) throw new HttpError(429, 'You have asked for many AI marks this hour. Please try again later.');
+    if (failed === tried) throw new HttpError(503, 'The AI could not mark these just now. Please try again, or mark them yourself.');
+  }
+  const { data } = await db.from('submissions').select('*').eq('id', id).single();
+  return data;
+}
+
+async function tellTeacher(db: Db, a: Row, me: Caller, s: Row, aiMarking = false) {
   const { data: c } = await db.from('classes').select('id, teacher_id').eq('id', a.class_id).single();
   if (!c?.teacher_id) return;
   const score = s.percent !== null && isQuestionType(a.type as AssignmentType) ? `Score: ${Math.round(Number(s.percent))}%` : 'Completed.';
@@ -291,7 +418,7 @@ async function tellTeacher(db: Db, a: Row, me: Caller, s: Row) {
       user_id: c.teacher_id,
       kind: 'submission',
       title: `${me.full_name} submitted ${a.title}${s.integrity?.autoSubmitted ? ' (automatically, after leaving exam mode)' : s.integrity?.overtimeSeconds ? ` (${overtimeLabel(s.integrity.overtimeSeconds)} after the time limit)` : s.late ? ' (late)' : ''}`,
-      body: s.pending_manual > 0 ? `${score} · ${s.pending_manual} to grade` : score,
+      body: s.pending_manual > 0 ? `${score} · ${aiMarking ? `the AI is marking ${s.pending_manual} written answer${s.pending_manual === 1 ? '' : 's'}` : `${s.pending_manual} to grade`}` : score,
       link: s.pending_manual > 0 ? `/t/c/${c.id}/submissions/${s.id}` : `/t/c/${c.id}/assignments/${a.id}`,
       assignment_id: a.id,
     },
@@ -350,6 +477,15 @@ async function teacherSubmission(db: Db, me: Caller, id: string) {
 }
 
 async function manual(db: Db, me: Caller, body: Record<string, unknown>): Promise<Row> {
+  // The AI may save a mark on this attempt while the teacher does; try again on the newer row.
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const saved = await manualOnce(db, me, body);
+    if (saved) return saved;
+  }
+  throw new HttpError(409, 'This attempt changed while you were saving. Please try again.');
+}
+
+async function manualOnce(db: Db, me: Caller, body: Record<string, unknown>): Promise<Row | null> {
   const { s, a } = await teacherSubmission(db, me, str(body.submissionId, 64));
   if (s.status === 'in_progress') throw new HttpError(400, 'The student has not submitted yet.');
   const index = Number(body.itemIndex);
@@ -370,8 +506,9 @@ async function manual(db: Db, me: Caller, body: Record<string, unknown>): Promis
     .from('submissions')
     .update({ responses, score: g.score, max_score: g.maxScore, percent: g.percent, pending_manual: g.pendingManual, status })
     .eq('id', s.id)
+    .eq('revision', s.revision)
     .select()
-    .single();
+    .maybeSingle();
   if (error) throw new Error(error.message);
   return data;
 }

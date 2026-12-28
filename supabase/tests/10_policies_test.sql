@@ -182,6 +182,8 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 set role authenticated;
 update submissions set responses = '{"0":{"answers":["b"],"hintsUsed":0}}' where assignment_id is not null;
 select _assert((select responses -> '0' ->> 'hintsUsed' from submissions where assignment_id is not null) = '0', 'student saves answers');
+select _assert((select revision from submissions where assignment_id is not null) >= 1, 'each save moves the revision on');
+select _fails($$update submissions set revision = 0 where assignment_id is not null$$, 'student cannot set the revision');
 select _fails($$update submissions set score = 10, percent = 100 where assignment_id is not null$$, 'student cannot set a score');
 select _fails($$update submissions set status = 'graded' where assignment_id is not null$$, 'student cannot change status');
 -- Homework allows "try a similar question", so the item list may change.

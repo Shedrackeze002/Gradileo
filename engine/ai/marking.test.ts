@@ -53,6 +53,12 @@ describe('the reply', () => {
     expect(() => parseMark({ reasons: 'x' }, request(), true)).toThrow(/No mark/);
     expect(() => parseMark({ points: 1 }, request(), true)).toThrow(/No reasons/);
   });
+
+  it('shows maths in a comment as plain text and leaves money alone', () => {
+    const comment = (c: string) => parseMark({ points: 1, reasons: 'x', comment: c }, request(), true).comment;
+    expect(comment('Check $b$ in the $y$-intercept, so $y = x + 3$.')).toBe('Check b in the y-intercept, so y = x + 3.');
+    expect(comment('You spent $5 and then $10.')).toBe('You spent $5 and then $10.');
+  });
 });
 
 describe('suggesting a mark', () => {

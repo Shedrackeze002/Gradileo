@@ -66,6 +66,12 @@ export function parsePages(raw: unknown, maxPages = 50): BoardPage[] {
   return pages;
 }
 
+/** How wide a stroke is drawn where the pen pressed with `pressure`, in board units. */
+export function widthAt(stroke: Pick<Stroke, 'tool' | 'size'>, pressure: number): number {
+  if (stroke.tool === 'highlighter') return stroke.size * 3;
+  return stroke.size * (0.35 + 1.3 * Math.min(1, Math.max(0, pressure)));
+}
+
 /** Whether a set of pages has any ink at all. */
 export const hasInk = (pages: BoardPage[]) => pages.some((p) => p.strokes.length > 0);
 

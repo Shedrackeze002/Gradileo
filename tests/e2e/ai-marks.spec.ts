@@ -112,3 +112,57 @@ test('a teacher asks the AI for a mark on a canvas answer, and decides it', asyn
   await expect(page.getByText('Grade saved')).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test('the AI marks a written answer when it is submitted, and the teacher can change the mark', async ({ page }) => {
+  const errors = trackErrors(page);
+  const title = `Slopes ${Date.now() % 100000}`;
+
+  await signInDemo(page, 'Teacher');
+  await useAiKey(page);
+  await page.goto('/t/c/c_math10a/assignments/new?type=homework');
+  await page.getByLabel('Title').fill(title);
+  await page.getByRole('button', { name: 'Written', exact: true }).click();
+  await page.getByPlaceholder(/Explain why/).fill('Explain how to find the slope of the line through $(-2, 1)$ and $(4, 7)$.');
+  await page.getByRole('button', { name: 'Publish & notify students' }).click();
+  await page.waitForURL(/\/assignments\/a_/);
+  const assignmentId = page.url().split('/assignments/')[1];
+  await signOut(page);
+
+  let sent = '';
+  await page.route('https://api.minimax.io/**', (route) => {
+    sent = route.request().postData() ?? '';
+    return route.fulfill(minimax({ points: 3, reasons: 'The slope is right; the formula is not named.', comment: 'Clear subtraction. Name the formula you used.', confidence: 'high', readCanvas: true }));
+  });
+
+  // The student types an answer and hands it in; no one has to press anything.
+  await signInDemo(page, 'Student');
+  await page.goto(`/s/work/${assignmentId}`);
+  await page.getByRole('button', { name: /^Start/ }).click();
+  await page.waitForURL(/\/take$/);
+  await page.getByRole('tab', { name: 'Type' }).click();
+  await page.getByLabel('Typed answer').fill('6 divided by 6 is 1, so the slope is 1.');
+  await page.getByRole('button', { name: 'Finish' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Submit' }).click();
+  await page.waitForURL(/\/s\/work\/a_[^/]+$/);
+  await page.getByRole('button', { name: 'Show' }).click();
+  await expect(page.getByText('75% · marked by AI')).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText('AI comment:')).toBeVisible();
+  expect(sent).toContain('so the slope is 1.');
+  const subId = await page.evaluate((id) => {
+    const db = JSON.parse(localStorage.getItem('educore-demo-db-v1')!);
+    return db.submissions.find((s: { assignmentId: string }) => s.assignmentId === id).id as string;
+  }, assignmentId);
+  await signOut(page);
+
+  // The teacher sees that the AI marked it, changes the mark, and it becomes their own.
+  await signInDemo(page, 'Teacher');
+  await page.goto(`/t/c/c_math10a/submissions/${subId}`);
+  await page.getByRole('button', { name: /^Q1/ }).click();
+  await expect(page.getByText(/Marked by AI after submission/)).toBeVisible();
+  await page.getByRole('radiogroup', { name: 'Points' }).getByRole('radio', { name: '4', exact: true }).click();
+  await page.getByRole('button', { name: 'Save grade' }).click();
+  await expect(page.getByText('Grade saved')).toBeVisible();
+  await expect(page.getByText(/Marked by AI after submission/)).toHaveCount(0);
+  await expect(page.getByText('100%').first()).toBeVisible();
+  expect(errors).toEqual([]);
+});

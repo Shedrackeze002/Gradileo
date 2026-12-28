@@ -275,6 +275,11 @@ export interface DataApi {
    * pages as images (the teacher's browser draws them); no name is sent. Nothing is saved.
    */
   suggestMark(submissionId: string, itemIndex: number, pages: string[]): Promise<MarkResult>;
+  /**
+   * Has the AI mark the written responses of a submitted attempt that are still waiting. It runs by
+   * itself after a student submits; this is the second try, and the teacher's button for older work.
+   */
+  autoMark(submissionId: string): Promise<Submission>;
 
   // Class forum: students' questions and replies; the teacher sees every author and moderates
   /** The class's forum as the caller may see it, oldest first. */
