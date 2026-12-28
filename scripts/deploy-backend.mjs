@@ -1,6 +1,6 @@
 // Deploys the Supabase backend without GitHub Actions: applies the database migrations that the
 // project has not had yet, and redeploys each Edge Function whose code changed in git after it was
-// last deployed. scripts/cloudflare-deploy.sh runs the migrations before each deploy of the site,
+// last deployed, or within an hour before (see OVERLAP_MS). scripts/cloudflare-deploy.sh runs the migrations before each deploy of the site,
 // so a failed migration stops the site deploy too, and the functions after it (docs/SETUP.md,
 // "2.7 Deploy the backend automatically"). It can be run by hand from any computer with the token:
 //
@@ -61,6 +61,11 @@ const git = (...a) => execFileSync('git', a, { cwd: root, encoding: 'utf8' }).tr
 const functions = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'))
   .scripts['functions:deploy'].split('supabase functions deploy ')[1].trim().split(/\s+/);
 
+// A build that is still running when the next change is merged deploys its functions after that
+// change's commit time, so the next build would wrongly call them up to date. A function is also
+// redeployed when its code changed within this long before its last deploy.
+const OVERLAP_MS = 60 * 60 * 1000;
+
 /** When the code a function is built from last changed in git (seconds since 1970); 0 when the
  * history does not say (a shallow clone), which counts as changed. */
 function lastChange(fn) {
@@ -113,7 +118,7 @@ async function deployFunctions(ref) {
   const stale = functions.filter((fn) => {
     if (all || !deployed.has(fn)) return true;
     const changed = lastChange(fn);
-    return changed === 0 || changed * 1000 > deployed.get(fn);
+    return changed === 0 || changed * 1000 > deployed.get(fn) - OVERLAP_MS;
   });
   if (!stale.length) {
     console.log(`Functions: all ${functions.length} are up to date with git.`);

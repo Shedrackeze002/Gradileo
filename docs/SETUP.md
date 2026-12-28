@@ -146,7 +146,8 @@ code, and reminders go there once it is typed back.
 ### 2.7 Deploy the backend automatically (optional)
 
 `scripts/deploy-backend.mjs` applies the migrations the project has not had yet and redeploys each
-Edge Function whose code changed in git after it was last deployed. Cloudflare's deploy command
+Edge Function whose code changed in git after it was last deployed, or within the hour before that
+(a build still running during the next merge deploys after that merge's commit). Cloudflare's deploy command
 (`scripts/cloudflare-deploy.sh`, section 3.1) applies the migrations before the site goes out, so a
 failed migration stops the deploy, and redeploys the functions after it. It needs the build secret
 `SUPABASE_ACCESS_TOKEN`, a personal access token from [supabase.com/dashboard/account/tokens](https://supabase.com/dashboard/account/tokens)
