@@ -62,6 +62,14 @@ describe('the written answers waiting for the AI', () => {
 });
 
 describe('marking after submission', () => {
+  it('marks a blank answer 0 and says that nothing was given', async () => {
+    const content = { sections: [], custom: [{ id: 'q', kind: 'manual' as const, prompt: 'Explain.', points: 4, solution: 'x' }] };
+    const marks: AiMarkPatch[] = [];
+    const errors = await aiMarkResponses({ items: [{ custom: 0 }], responses: { 0: response({ answers: [''] }) }, content, assignmentId: 'a', indices: [0], ai: { apiKey: 'k' }, onMark: (_, m) => void marks.push(m) });
+    expect(errors).toEqual([]);
+    expect(marks[0]).toMatchObject({ manualScore: 0, comment: 'No answer was given.' });
+  });
+
   it('takes nothing off without saying why', async () => {
     const content = { sections: [], custom: [{ id: 'q', kind: 'manual' as const, prompt: 'Explain.', points: 4, solution: 'x' }] };
     const run = async (points: number, comment: string) => {

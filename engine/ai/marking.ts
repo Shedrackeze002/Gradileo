@@ -185,8 +185,8 @@ export function parseMark(raw: unknown, req: MarkRequest, withPages: boolean): M
   }
   if (!reasons) throw new Error('No reasons in the reply');
   let comment = text(o.comment, 500);
-  // The student is always told that the missing drawing cost a mark.
-  if (noDrawing && !/draw|sketch|plot|graph|diagram/i.test(comment)) comment = `${comment} A mark was taken off because there is no drawing.`.trim();
+  // The student is always told that the missing drawing cost marks.
+  if (noDrawing && !/no drawing|drawing is missing|not (yet )?draw|did ?n[o’']t draw|without (a|the|any) (drawing|graph|sketch)/i.test(comment)) comment = `${comment} Marks were lost because there is no drawing.`.trim();
   return {
     points,
     ...(criteria ? { criteria } : {}),
@@ -207,7 +207,7 @@ export async function suggestMark(req: MarkRequest, ai?: MiniMaxConfig | null, {
         points: 0,
         ...(req.criteria?.length ? { criteria: req.criteria.map((c) => ({ id: c.id, level: 0, reason: '' })) } : {}),
         reasons: 'The student gave no answer: nothing was typed and the canvas is empty.',
-        comment: '',
+        comment: 'No answer was given.',
         confidence: 'high',
         readCanvas: false,
       },

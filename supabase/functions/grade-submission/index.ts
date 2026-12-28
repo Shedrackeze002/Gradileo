@@ -321,6 +321,19 @@ function heldNow(a: Row | null, s: Row): boolean {
 }
 
 /**
+ * Regrades a submission with these responses and saves it, held comments included, unless the row
+ * has moved on since it was read (then null).
+ */
+async function saveMarks(db: Db, s: Row, content: AssignmentContent, assignmentId: string, responses: Record<number, StoredResponse>, held: Array<{ question: number; comment: string | null }>, keepExisting: boolean): Promise<Row | null> {
+  const g = gradeSubmission(s.items as ItemRef[], responses, content, assignmentId);
+  const status = s.status === 'submitted' && g.pendingManual === 0 ? 'graded' : s.status;
+  const row = { responses, score: g.score, max_score: g.maxScore, percent: g.percent, pending_manual: g.pendingManual, status };
+  const { data, error } = await db.rpc('save_marks', { p_id: s.id, p_revision: s.revision, p_row: row, p_held: held, p_keep_existing: keepExisting }).maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data as Row | null) ?? null;
+}
+
+/**
  * Saves the AI's marks onto the submission as it is now, and regrades it. A teacher may be marking
  * at the same moment, so the write only goes through if the row has not changed since it was read;
  * otherwise it is tried again on the newer row.
@@ -334,23 +347,9 @@ async function saveAiMarks(db: Db, a: Row, id: string, content: AssignmentConten
     const before = s.responses as Record<number, StoredResponse>;
     const { responses, changed } = mergeAiMarks(before, onRow);
     if (!changed) return;
-    const g = gradeSubmission(s.items as ItemRef[], responses, content, s.assignment_id);
-    const status = s.status === 'submitted' && g.pendingManual === 0 ? 'graded' : s.status;
-    const { data, error } = await db
-      .from('submissions')
-      .update({ responses, score: g.score, max_score: g.maxScore, percent: g.percent, pending_manual: g.pendingManual, status })
-      .eq('id', id)
-      .eq('revision', s.revision)
-      .select('id');
-    if (error) throw new Error(error.message);
-    if (!data?.length) continue;
-    // Only for the marks just saved, and never over a comment that is already there.
-    const rows = held ? Object.entries(marks).flatMap(([i, m]) => (m.comment && responses[Number(i)] !== before[Number(i)] ? [{ submission_id: id, question: Number(i), comment: m.comment }] : [])) : [];
-    if (rows.length) {
-      const { error: kept } = await db.from('held_comments').upsert(rows, { onConflict: 'submission_id,question', ignoreDuplicates: true });
-      if (kept) console.error('AI comment not saved', id, kept.message);
-    }
-    return;
+    // Held comments for the marks being saved, never over one that is already there.
+    const comments = held ? Object.entries(marks).flatMap(([i, m]) => (m.comment && responses[Number(i)] !== before[Number(i)] ? [{ question: Number(i), comment: m.comment }] : [])) : [];
+    if (await saveMarks(db, s as Row, content, s.assignment_id, responses, comments, true)) return;
   }
   console.error('AI marks not saved: the submission kept changing', id);
 }
@@ -517,24 +516,8 @@ async function manualOnce(db: Db, me: Caller, body: Record<string, unknown>): Pr
   } catch (e) {
     throw new HttpError(400, e instanceof Error ? e.message : 'Invalid mark.');
   }
-  const g = gradeSubmission(s.items as ItemRef[], responses, content, a?.id ?? 'practice');
-  const status = s.status === 'submitted' && g.pendingManual === 0 ? 'graded' : s.status;
-  const { data, error } = await db
-    .from('submissions')
-    .update({ responses, score: g.score, max_score: g.maxScore, percent: g.percent, pending_manual: g.pendingManual, status })
-    .eq('id', s.id)
-    .eq('revision', s.revision)
-    .select()
-    .maybeSingle();
-  if (error) throw new Error(error.message);
-  if (!data) return data;
   // The teacher's comment replaces any held one, wherever it is now kept.
-  const { error: kept } =
-    held && comment
-      ? await db.from('held_comments').upsert({ submission_id: s.id, question: index, comment, updated_at: new Date().toISOString() }, { onConflict: 'submission_id,question' })
-      : await db.from('held_comments').delete().eq('submission_id', s.id).eq('question', index);
-  if (kept) throw new Error(kept.message);
-  return data;
+  return saveMarks(db, s, content, a?.id ?? 'practice', responses, [{ question: index, comment: held && comment ? comment : null }], false);
 }
 
 async function giveBack(db: Db, me: Caller, body: Record<string, unknown>): Promise<Row> {

@@ -44,3 +44,38 @@ revoke all on public.held_comments from anon, authenticated;
 grant select on public.held_comments to authenticated;
 create policy held_comments_select on public.held_comments for select to authenticated
   using (public.can_read_held_comments(submission_id));
+
+-- Saves a marked attempt and its held comments in one step, so that a mark is never left without
+-- its explanation. Only goes through if the row is still at the revision the caller read. A comment
+-- of null removes the held one; with p_keep_existing a comment that is already held stays.
+create or replace function public.save_marks(p_id uuid, p_revision integer, p_row jsonb, p_held jsonb, p_keep_existing boolean)
+returns setof public.submissions language plpgsql set search_path = '' as $$
+declare
+  saved public.submissions;
+  h record;
+begin
+  update public.submissions set
+    responses = p_row -> 'responses',
+    score = (p_row ->> 'score')::numeric,
+    max_score = (p_row ->> 'max_score')::numeric,
+    percent = (p_row ->> 'percent')::numeric,
+    pending_manual = (p_row ->> 'pending_manual')::integer,
+    status = p_row ->> 'status'
+  where id = p_id and revision = p_revision
+  returning * into saved;
+  if not found then
+    return;
+  end if;
+  for h in select * from jsonb_to_recordset(p_held) as x(question integer, comment text) loop
+    if h.comment is null then
+      delete from public.held_comments c where c.submission_id = p_id and c.question = h.question;
+    else
+      insert into public.held_comments as c (submission_id, question, comment) values (p_id, h.question, h.comment)
+      on conflict (submission_id, question) do update set comment = excluded.comment, updated_at = now() where not p_keep_existing;
+    end if;
+  end loop;
+  return next saved;
+end $$;
+
+revoke execute on function public.save_marks(uuid, integer, jsonb, jsonb, boolean) from public, anon, authenticated;
+grant execute on function public.save_marks(uuid, integer, jsonb, jsonb, boolean) to service_role;

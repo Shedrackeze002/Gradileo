@@ -71,6 +71,13 @@ describe('the reply', () => {
     expect(mark(3, { drawingMissing: true }, { ...typed, inked: true }, false)).toBe(3);
   });
 
+  it('tells the student that the missing drawing cost marks, even when the comment praises the graph', () => {
+    const typed = { ...request(), points: 3, pages: [] };
+    const comment = (c: string) => parseMark({ points: 3, drawingMissing: true, reasons: 'x', comment: c }, typed, false).comment;
+    expect(comment('You explained how to graph the line well.')).toBe('You explained how to graph the line well. Marks were lost because there is no drawing.');
+    expect(comment('You did not draw the line.')).toBe('You did not draw the line.');
+  });
+
   it('shows maths in a comment as plain text and leaves money alone', () => {
     const comment = (c: string) => parseMark({ points: 1, reasons: 'x', comment: c }, request(), true).comment;
     expect(comment('Check $b$ in the $y$-intercept, so $y = x + 3$.')).toBe('Check b in the y-intercept, so y = x + 3.');

@@ -248,6 +248,16 @@ select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000
 set role authenticated;
 select _assert((select count(*) from held_comments) = 1, 'a returned attempt releases its comments');
 reset role;
+-- A mark and its held comment are saved together, and only by the server.
+select save_marks(id, revision, jsonb_build_object('responses', responses, 'score', 1, 'max_score', 2, 'percent', 50, 'pending_manual', 0, 'status', status), '[{"question":1,"comment":"Because"},{"question":0,"comment":null}]', true)
+from submissions where assignment_id is not null and student_id = '00000000-0000-0000-0000-0000000000b1';
+select _assert((select count(*) from held_comments where question = 1 and comment = 'Because') = 1 and (select count(*) from held_comments where question = 0) = 0, 'saving marks writes and removes held comments');
+select save_marks(id, revision - 1, '{}', '[{"question":1,"comment":null}]', false) from submissions where assignment_id is not null and student_id = '00000000-0000-0000-0000-0000000000b1';
+select _assert((select count(*) from held_comments where question = 1) = 1, 'an out of date save changes nothing');
+select set_config('request.jwt.claims', '{"sub":"00000000-0000-0000-0000-0000000000b1","role":"authenticated"}', false);
+set role authenticated;
+select _fails($$select save_marks(gen_random_uuid(), 0, '{}', '[]', false)$$, 'a student cannot save marks');
+reset role;
 -- Back as it was for anything after this.
 delete from held_comments;
 update submissions set status = 'in_progress' where assignment_id is not null and student_id = '00000000-0000-0000-0000-0000000000b1';
