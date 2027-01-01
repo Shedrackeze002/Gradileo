@@ -19,11 +19,11 @@ import { Markdown } from '@/components/math/Markdown.tsx';
 import { Logo } from '@/components/layout/Logo.tsx';
 import { Figure } from '@/components/figures/Figure.tsx';
 import { subjectStyle } from '../features/shared/subjects.ts';
-import { ABOUT_PATH, coursePath, COURSES_PATH, lessonPath } from './paths.ts';
+import { ABOUT_PATH, coursePath, COURSES_PATH, CREDITS_PATH, lessonPath } from './paths.ts';
 import { CONTACT_EMAIL as CONTACT } from '@/features/legal/LegalLayout.tsx';
 import overrides from './overrides.json';
 
-export { ABOUT_PATH, coursePath, COURSES_PATH, lessonPath, slugify } from './paths.ts';
+export { ABOUT_PATH, coursePath, COURSES_PATH, CREDITS_PATH, lessonPath, slugify } from './paths.ts';
 
 export const SITE = 'https://gradileo.com';
 
@@ -142,9 +142,12 @@ function Shell({ children }: { children: ReactNode }) {
               Facebook
             </a>
           </nav>
-          <nav aria-label="Legal" className="flex gap-4">
+          <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-2">
             <a href={ABOUT_PATH} className="hover:text-ink hover:underline">
               About
+            </a>
+            <a href={CREDITS_PATH} className="hover:text-ink hover:underline">
+              Video credits
             </a>
             <a href="/privacy" className="hover:text-ink hover:underline">
               Privacy Policy
@@ -661,6 +664,83 @@ function aboutPage(courses: CourseMeta[], lessonCount: number): PublicPage {
 }
 
 /**
+ * The credits for the science films and Cyber Café episodes, in one place, so a post that has no
+ * room for them can link here. Several of these lines are wordings the sources ask for, so change
+ * them only against the source's own licence page:
+ * - the head scan (CC BY 3.0) and the Unreal notices, for every film with the characters;
+ * - Sentinel-2 cloudless, whose 2016 map (layer s2cloudless_3857) all three films use;
+ * - Terrain Tiles, https://github.com/tilezen/joerd/blob/master/docs/attribution.md, by country.
+ * A film that uses a new source needs its credit added here.
+ */
+function creditsPage(): PublicPage {
+  const title = 'Credits for Gradileo videos';
+  const description = 'The people and projects whose maps, models, scans and tools help make Gradileo’s science films and Cyber Café episodes.';
+  const h2 = 'mt-10 font-display text-2xl font-semibold';
+  const para = 'mt-3 text-ink-2 leading-relaxed';
+  const link = (href: string, text: string) => (
+    <a href={href} rel="noopener" className="font-medium text-brand hover:underline">
+      {text}
+    </a>
+  );
+  const body = renderToStaticMarkup(
+    <Shell>
+      <h1 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">{title}</h1>
+      <p className="mt-3 max-w-3xl text-lg text-ink-2">
+        Gradileo’s science films and Cyber Café episodes are made with the help of work that other people have shared. The narrator’s voice is synthetic.
+      </p>
+
+      <h2 className={h2}>Characters</h2>
+      <p className="mt-1 text-sm text-ink-3">Maya, Tobi, Mallory and the Cyber Café cast</p>
+      <p className={para}>
+        Lip relief adapted from “Infinite, 3D Head Scan” by Lee Perry-Smith (Infinite-Realities),{' '}
+        {link('https://creativecommons.org/licenses/by/3.0/', 'CC BY 3.0')}.
+      </p>
+      <p className={para}>
+        Characters built with Humanoit using Epic Games MetaHuman assets. Gradileo Cyber Café uses Unreal® Engine. Unreal® is a trademark or registered
+        trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal® Engine, Copyright 1998 - 2027, Epic Games, Inc. All rights
+        reserved.
+      </p>
+
+      <h2 className={h2}>Satellite maps</h2>
+      <p className="mt-1 text-sm text-ink-3">Satellite, wind turbine and earthquake films</p>
+      <p className={para}>
+        {link('https://s2maps.eu', 'Sentinel-2 cloudless, s2maps.eu')} by {link('https://eox.at', 'EOX IT Services GmbH')} (contains modified Copernicus
+        Sentinel data 2016 and 2017), {link('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0')}, adapted.
+      </p>
+
+      <h2 className={h2}>Mountains and ground</h2>
+      <p className="mt-1 text-sm text-ink-3">Dam, satellite, wind turbine, earthquake and avalanche films</p>
+      <p className={para}>
+        {link('https://registry.opendata.aws/terrain-tiles/', 'Terrain Tiles on AWS')}. United States 3DEP and global GMTED2010 and SRTM terrain data
+        courtesy of the U.S. Geological Survey. Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration. New Zealand terrain data
+        Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved). Europe terrain data produced
+        using Copernicus data and information funded by the European Union (EU-DEM layers). Val Frisal heights ©{' '}
+        {link('https://www.swisstopo.admin.ch/en', 'swisstopo')}.
+      </p>
+
+      <h2 className={h2}>With thanks to</h2>
+      <p className={para}>
+        {link('https://polyhaven.com', 'Poly Haven')} for scanned rocks, plants and skies, NASA for the Earth, Moon, stars and space station, the City and
+        County of San Francisco for its open city data, Chuanixn Yu and {link('https://www.phylopic.org', 'PhyloPic')} for the elephant outline, Google for
+        the Noto Emoji pictures, and the makers of Godot, Three.js, Kokoro, Chatterbox and VoxCPM2.
+      </p>
+    </Shell>,
+  );
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': SITE + CREDITS_PATH,
+    url: SITE + CREDITS_PATH,
+    name: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: { '@id': `${SITE}/#organization` },
+  };
+  return { path: CREDITS_PATH, file: 'credits.html', title, description, body, data, listed: true };
+}
+
+/**
  * Every public page. `sources` maps a lesson id to its Markdown; a lesson without Markdown has no
  * page. `links` are the videos on YouTube; a lesson shows only the videos that are there. `written`
  * maps a lesson id to when its Markdown last changed (from git); without it the pages carry no dates.
@@ -683,7 +763,7 @@ export function publicPages(sources: Map<string, string>, links: VideoLink[], wr
   }
   pages.push(...courses.map((c, i) => coursePage(c, published, courseDates[i])));
   pages.push(coursesPage(courses, published.size, newest(courseDates)));
-  pages.push(aboutPage(courses, published.size));
+  pages.push(aboutPage(courses, published.size), creditsPage());
   return pages;
 }
 

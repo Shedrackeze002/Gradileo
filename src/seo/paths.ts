@@ -22,3 +22,4 @@ export const lessonPath = (l: LessonMeta) => `/lessons/${slugify(`${l.id} ${l.ti
 export const coursePath = (c: CourseMeta) => `/courses/${slugify(c.title)}`;
 export const COURSES_PATH = '/courses/';
 export const ABOUT_PATH = '/about';
+export const CREDITS_PATH = '/credits';

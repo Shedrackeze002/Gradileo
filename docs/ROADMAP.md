@@ -2327,6 +2327,9 @@ items ship or decisions change.
   property and also feeds ChatGPT search). Not adopted from the posts: Google Business Profile and local citation work, paid
   backlinks, competitor comparison pages and paid rank trackers, since Gradileo is a free online
   platform with no local customers.
+- Credits page (1 January 2027, the owner's request): the build writes `/credits`, one page with the
+  credits for every science film and Cyber Café episode, so a post on X can link to it. It is in
+  `src/seo/pages.tsx` (`creditsPage`); a film that uses a new source needs its credit added there.
 - About page and lesson dates (26 November 2026, after Google's guide "Attribution and factuality
   in Search generative AI features", which asks sites to say who is behind them, for example on an
   About page, and to keep pages up to date without changing a date unless the content changed).

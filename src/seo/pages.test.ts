@@ -141,4 +141,22 @@ describe('the dates on public pages and the About page', () => {
     // Every public page links to it from the footer.
     for (const p of pages) expect(p.body).toContain('href="/about"');
   });
+
+  it('writes a credits page for the films, with the wording the sources ask for', () => {
+    const credits = pages.find((p) => p.path === '/credits')!;
+    expect(credits.file).toBe('credits.html');
+    expect(credits.listed).toBe(true);
+    expect(credits.description.length).toBeLessThanOrEqual(158);
+    const text = credits.body.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+    for (const line of [
+      '“Infinite, 3D Head Scan” by Lee Perry-Smith (Infinite-Realities), CC BY 3.0',
+      'Unreal® is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere.',
+      'by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016 and 2017), CC BY 4.0',
+      'courtesy of the U.S. Geological Survey',
+      'Copyright 2011 Crown copyright (c) Land Information New Zealand and the New Zealand Government (All rights reserved)',
+      'European Union (EU-DEM layers). Val Frisal heights © swisstopo.',
+    ])
+      expect(text).toContain(line);
+    for (const p of pages) expect(p.body).toContain('href="/credits"');
+  });
 });
